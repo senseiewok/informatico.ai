@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Folio A.08 (ARCHITECTURE): AI-Designed Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan Phase-Change Envelopes."""
+"""Folio A.08 (ARCHITECTURE): Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan Phase-Change Envelopes."""
 from __future__ import annotations
 
 SLUG = 'a08'
@@ -23,7 +23,7 @@ _SCITE_RECORD = {
 }
 
 _DROPCAP = (
-    'In 2014, Aaswath Raman, Marc Abou Anoma, Linxiao Zhu, Eli Rephaeli, and Shanhui Fan placed '
+    'In 2014, Aaswath Raman, Marc Abou Anoma, Linxiao Zhu, Eden Rephaeli, and Shanhui Fan placed '
     'a thin multilayer mirror panel on a Stanford rooftop under direct California sunlight. '
     'Without any wire or compressor, the sunlit panel cooled below air. Centuries earlier, '
     'builders across Iran had used clear desert nights to freeze shallow ponds beside thick mud '
@@ -56,7 +56,7 @@ FOLIO = {
     'pillar': 'architecture',
     'category_code': 'A',
     'title': (
-        'AI-Designed Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan '
+        'Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan '
         'Phase-Change Envelopes'
     ),
     'subtitle': (
@@ -205,16 +205,16 @@ FOLIO = {
     ],
     'volume': 4,
     'volume_code': 'VOL. 04',
-    'reading_time': '20 MIN READ',
-    'word_count': '4,525 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,540 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '4,525 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,540 WORDS',
     'scite': _SCITE_RECORD,
-    'act1_title': 'Act I — Nocturnal Ice Domes, Daytime Sky Windows & Passive Envelope Limits',
+    'act1_title': 'Act I — The Stanford rooftop panel that cooled in sunlight',
     'act1_dropcap': _DROPCAP,
     'act1_plain_bridge': _PLAIN_BRIDGE,
     'act1_body': (
@@ -468,6 +468,7 @@ ES_TRANSLATION = {
         'Explicación arquitectónica y de física de edificios, no un método de diseño de cubiertas '
         'ni de climatización, sobre techos selectivos y plafones de cambio de fase.'
     ),
+    'act1_title_es': 'Acto I — El panel en una azotea de Stanford que se enfrió bajo el sol',
     'why_es': (
         'Bajo una sombrilla clara en una tarde despejada, la tela refleja el sol antes de que '
         'llegue a los hombros mientras el calor sube al aire abierto. Donde termina la '
@@ -494,7 +495,7 @@ ES_TRANSLATION = {
         'λ_s ≈ 0.203, 420 Wh/m²; Kuznik et al. 2011, DOI 10.1016/j.rser.2010.08.019) no '
         'dimensiona obras reales (Song et al. 2022, DOI 10.1038/s41467-022-32409-7).'
     ),
- 'act1_dropcap_es': 'En 2014, Aaswath Raman, Marc Abou Anoma, Linxiao Zhu, Eli Rephaeli y Shanhui Fan colocaron un panel de espejo multicapa delgado en una azotea de Stanford bajo la luz directa del sol de California. Sin cables ni compresores, el panel iluminado por el sol se enfrió por debajo de la temperatura del aire. Siglos antes, los constructores en Irán habían aprovechado las noches despejadas del desierto para congelar estanques poco profundos junto a domos de lodo gruesos, permitiendo que el agua oscura irradiara calor hacia el cielo antes del amanecer. Hacer algo comparable al mediodía parecía imposible porque la intensa luz solar del día calienta los techos expuestos más rápido de lo que la suave radiación térmica los abandona. Combinar una fuerte reflexión solar con una emisión infrarroja selectiva reabrió la posibilidad del enfriamiento pasivo por cielo para las envolventes de edificios modernos, junto con paneles de techo de cambio de fase que podrían absorber el calor interior. Este folio es una explicación, no un techo, envolvente o método de diseño de enfriamiento, y ninguno de sus valores de modelo asumidos puede usarse en un edificio o estructura real.',
+ 'act1_dropcap_es': 'En 2014, Aaswath Raman, Marc Abou Anoma, Linxiao Zhu, Eden Rephaeli y Shanhui Fan colocaron un panel de espejo multicapa delgado en una azotea de Stanford bajo la luz directa del sol de California. Sin cables ni compresores, el panel iluminado por el sol se enfrió por debajo de la temperatura del aire. Siglos antes, los constructores en Irán habían aprovechado las noches despejadas del desierto para congelar estanques poco profundos junto a domos de lodo gruesos, permitiendo que el agua oscura irradiara calor hacia el cielo antes del amanecer. Hacer algo comparable al mediodía parecía imposible porque la intensa luz solar del día calienta los techos expuestos más rápido de lo que la suave radiación térmica los abandona. Combinar una fuerte reflexión solar con una emisión infrarroja selectiva reabrió la posibilidad del enfriamiento pasivo por cielo para las envolventes de edificios modernos, junto con paneles de techo de cambio de fase que podrían absorber el calor interior. Este folio es una explicación, no un techo, envolvente o método de diseño de enfriamiento, y ninguno de sus valores de modelo asumidos puede usarse en un edificio o estructura real.',
  'act1_body_es': 'El enfriamiento nocturno selectivo fue analizado con monóxido de silicio y películas de polímero por Catalanotti et al. (1975, DOI 10.1016/0038-092X(75)90062-6) y Granqvist & Hjortsberg (1981, DOI 10.1063/1.329270), haciendo eco de los domos de hielo yakhchāl iraníes documentados por Bahadori (1978, DOI 10.1038/scientificamerican0278-144). Debido a que el sol del mediodía entrega aproximadamente 1,000 W/m² entre 0.3–2.5 μm, mientras que un techo caliente emite aproximadamente 100–150 W/m² entre 8–13 μm, Raman et al. (2014, DOI 10.1038/nature13883; indexado por la clasificación Scite ML, Nicholson et al. 2021, DOI 10.1162/qss_a_00146, incluyendo una declaración contrastante junto con citas de apoyo y mención) usaron siete capas de hafnia-sílice sobre plata para reflejar cerca del 97% de la luz solar, midiendo aproximadamente 4.9 °C por debajo del aire ambiente y 40.1 W/m². Zhai et al. (2017, DOI 10.1126/science.aai7899) integraron microesferas de vidrio en una película de polímero, y Mandal et al. (2018, DOI 10.1126/science.aat9513) reportaron recubrimientos de P(VdF-HFP) porosos con una reflectancia solar de cerca de 0.96 y un enfriamiento subambiental de unos 6 °C (aproximadamente 96 W/m²). Combinar ese balance del techo con un cálculo separado de techo de cambio de fase a 21 °C (Kuznik et al. 2011, DOI 10.1016/j.rser.2010.08.019) es una explicación no probada que no ha sido verificada para edificios reales.',
  'act1_stakes_es': 'Las pinturas blancas convencionales para techos todavía absorben aproximadamente el 10–15% de la irradiancia solar en el espectro visible e infrarrojo cercano, añadiendo unos 100–150 W/m² bajo el sol pico y calentándose por encima del aire exterior (Raman et al. 2014, DOI 10.1038/nature13883; Mandal et al. 2018, DOI 10.1126/science.aat9513). Los programas de simulación de edificios completos, como EnergyPlus, simulan cómo las ganancias de calor de la envolvente impulsan las cargas del chiller (Crawley et al. 2001, DOI 10.1016/S0378-7788(00)00114-6); los recubrimientos radiativos pasivos pueden reducir las temperaturas de la superficie del techo unos pocos grados, aunque podrían complementar en lugar de reemplazar el enfriamiento mecánico.',
  'pullquote_es': '"El cielo despejado podría actuar como un sumidero de calor radiativo durante el día cuando una envolvente refleja cerca del 97% de la luz solar mientras emite a través de la ventana de 8–13 micrómetros (Raman et al. 2014)."',

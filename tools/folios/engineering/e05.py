@@ -196,19 +196,16 @@ FOLIO = {
     ],
     'volume': 3,
     'volume_code': 'VOL. 03',
-    'reading_time': '20 MIN READ',
-    'word_count': '~4,450 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,660 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '~4,450 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,660 WORDS',
     'scite': _SCITE_RECORD,
-    'act1_title': (
-        "Act I — Karl Terzaghi's Effective Stress Principle and Continuous Flight Auger "
-        '(CFA) Deep Piling'
-    ),
+    'act1_title': 'Act I — Why buildings on soft clay settle for years',
     'act1_dropcap': (
         'In 1925 in Vienna, the Austrian civil engineer Karl Terzaghi published Erdbaumechanik, '
         'setting out a two-phase physical description of waterlogged ground. Builders had long '
@@ -493,6 +490,7 @@ META_3D = (
 )
 
 ES_TRANSLATION = {
+    'act1_title_es': 'Acto I — Por qué los edificios sobre arcilla blanda se asientan durante años',
     'title_es': 'Mecánica de Suelos de Terzaghi, Pilotes Profundos CFA y Presión de Poro en Exceso',
     'subtitle_es': (
         'Modelo geotécnico explicativo, no un método de diseño estructural ni de cimentaciones: '

@@ -733,49 +733,6 @@ ESSAY: dict = {
     ),
     "instrument_kind": "multipartite_witness",
     "instrument": {"kind": "multipartite_witness"},
-    "predict": {
-        "question_en": (
-            "Three 10⁻¹⁴ kg interferometers (Δx = 250 µm) sit at the vertices of a D = 75 µm equilateral prism at "
-            "T = 2.0 K (η = 0.9442 at t_π = 2.6120 s). How do environmental dephasing on the Mermin witness "
-            "M₃ = X₁X₂X₃ − X₁Z₂Z₃ − Z₁X₂Z₃ − Z₁Z₂X₃ and swapping ¹²C diamond for ¹⁷³Yb at fixed total mass M behave?"
-        ),
-        "question_es": (
-            "Tres interferómetros de 10⁻¹⁴ kg (Δx = 250 µm) ocupan un prisma equilátero de lado D = 75 µm a "
-            "T = 2.0 K (η = 0.9442 en t_π = 2.6120 s). ¿Cómo actúan el desfase ambiental sobre el testigo de Mermin "
-            "M₃ = X₁X₂X₃ − X₁Z₂Z₃ − Z₁X₂Z₃ − Z₁Z₂X₃ y el cambio de diamante ¹²C a ¹⁷³Yb a masa total M fija?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Every 3-qubit Mermin term decays as η³, pulling ⟨M₃⟩ below the 2.0 local bound, while Newtonian phase shifts with atomic mass m_atom.",
-                "es": "Todo término de 3 qubits decae como η³, bajando ⟨M₃⟩ por debajo del límite local de 2.0, mientras la fase newtoniana cambia con la masa atómica m_atom.",
-            },
-            {
-                "id": "b",
-                "en": "⟨M₃⟩ exceeds 2.0, which already suffices to witness genuine tripartite entanglement, and Aziz–Howl classical-gravity coupling is composition-independent.",
-                "es": "⟨M₃⟩ supera 2.0, lo cual ya basta para atestiguar entrelazamiento tripartito genuino, y el acoplamiento clásico de Aziz–Howl es independiente de la composición.",
-            },
-            {
-                "id": "c",
-                "en": "Spatial pointers Z_j commute with localization so −X_iZ_jZ_k decays only as η¹, giving ⟨M₃⟩ = 3.6741 > 2√2 = 2.8284 (GTE), while ¹⁷³Yb leaves Δφ_Q invariant (1.0000×) and boosts Aziz–Howl ϑ_AH by 27,500×.",
-                "es": "Los punteros espaciales Z_j conmutan con la localización y −X_iZ_jZ_k solo decae como η¹, dando ⟨M₃⟩ = 3.6741 > 2√2 = 2.8284 (GTE), mientras ¹⁷³Yb deja Δφ_Q invariante (1.0000×) y eleva ϑ_AH de Aziz–Howl por 27,500×.",
-            },
-        ],
-        "answer": "c",
-        "explain_en": (
-            "Because localization acts in the Z spatial-branch basis, Z_j Z_k suffers zero dephasing and −X_i Z_j Z_k "
-            "decays linearly as η¹ rather than η³, yielding ⟨M₃(t_π)⟩ = η³ + 3η = 3.6741—clearing not merely the 2.0 "
-            "local bound (which biseparable 2-body entanglement can violate up to 2√2 = 2.8284) but witnessing Genuine "
-            "Tripartite Entanglement. Meanwhile, replacing ¹²C with ¹⁷³Yb at fixed M = 10⁻¹⁴ kg preserves passive "
-            "Newtonian phase identically (1.0000×) while amplifying Aziz–Howl √ϑ_AH by 165.8× and ϑ_AH by 27,500×."
-        ),
-        "explain_es": (
-            "Como la localización actúa en la base espacial Z, Z_j Z_k no sufre desfase y −X_i Z_j Z_k decae "
-            "linealmente como η¹ en vez de η³, entregando ⟨M₃(t_π)⟩ = η³ + 3η = 3.6741, por encima no solo de 2.0 sino "
-            "del umbral biseparable de 2 cuerpos 2√2 = 2.8284. A la vez, cambiar ¹²C por ¹⁷³Yb con M = 10⁻¹⁴ kg fijo "
-            "preserva la fase newtoniana (1.0000×) y amplifica √ϑ_AH de Aziz–Howl por 165.8× y ϑ_AH por 27,500×."
-        ),
-    },
     "sections": [
         {
             "id": "tripartite-prism-witness",
@@ -1113,8 +1070,7 @@ ESSAY: dict = {
                         "branches accumulate Newtonian action phase Δφ_pair / 2 = (M / ħ) ΔΦ_grav t, where "
                         "ΔΦ_grav = G m_src (1 / D − 1 / √(D² + Δx²)). What changes when each delocalized mass also carries "
                         "an active internal two-level quantum clock prepared in (|g⟩ + |e⟩) / √2 at transition frequency "
-                        "ω_clock? As shown by Zych, Costa, Pikovski, and Brukner (2011), recently tested in optical-ion "
-                        "proper-time protocols by Sorci et al. (2026), and extended to gravitationally induced entanglement "
+                        "ω_clock? As shown by Zych, Costa, Pikovski, and Brukner (2011), recently worked out in theory for optical ion clocks by Sorci et al. (2026), and extended to gravitationally induced entanglement "
                         "with massive clocks by Tobar, Aspelmeyer, and Zych (2026), general-relativistic time dilation "
                         "Δτ = ΔΦ_grav t / c² entangles the internal clock state with the spatial path, modulating spatial "
                         "interferometric visibility as V_clock(t) = |cos(ΔΦ_clock / 2)| with "
@@ -1125,7 +1081,7 @@ ESSAY: dict = {
                         "cuyas ramas acumulan fase de acción newtoniana Δφ_pair / 2 = (M / ħ) ΔΦ_grav t, con "
                         "ΔΦ_grav = G m_src (1 / D − 1 / √(D² + Δx²)). ¿Qué cambia cuando cada masa deslocalizada porta "
                         "además un reloj cuántico interno activo en (|g⟩ + |e⟩) / √2 a frecuencia ω_clock? Como demostraron "
-                        "Zych, Costa, Pikovski y Brukner (2011), exploraron en relojes iónicos ópticos Sorci et al. (2026) y "
+                        "Zych, Costa, Pikovski y Brukner (2011), exploraron en teoría para relojes iónicos ópticos Sorci et al. (2026) y "
                         "extendieron al entrelazamiento gravitatorio con relojes masivos Tobar, Aspelmeyer y Zych (2026), la "
                         "dilatación relativista del tiempo propio Δτ = ΔΦ_grav t / c² entrelaza el reloj interno con la "
                         "trayectoria espacial, modulando la visibilidad según V_clock(t) = |cos(ΔΦ_clock / 2)| con "
@@ -1413,11 +1369,11 @@ ESSAY: dict = {
         },
         {
             "id": "ES09-SORCI2026",
-            "citation": "Sorci, J., et al. — Quantum signatures of proper time in optical ion clocks, Physical Review Letters",
+            "citation": "Sorci, G., Foo, J., Leibfried, D., Sanner, C., & Pikovski, I. — Quantum signatures of proper time in optical ion clocks, Physical Review Letters 136(16), 163602",
             "doi": "10.1103/qhj9-pc2b",
             "year": 2026,
-            "role_en": "Demonstrates quantum proper-time interferometric signatures in trapped optical ion clock transitions.",
-            "role_es": "Muestra firmas interferométricas cuánticas de tiempo propio en transiciones ópticas de relojes de iones.",
+            "role_en": "Shows in theory that trapped-ion optical clocks could reveal quantum signatures of proper time; no measurement is reported.",
+            "role_es": "Muestra en teoría que los relojes ópticos de iones atrapados podrían revelar firmas cuánticas del tiempo propio; no reporta ninguna medición.",
         },
         {
             "id": "ES09-TOBAR2026",

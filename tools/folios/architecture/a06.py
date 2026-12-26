@@ -240,18 +240,16 @@ FOLIO = {
     ],
     'volume': 3,
     'volume_code': 'VOL. 03',
-    'reading_time': '20 MIN READ',
-    'word_count': '4,400 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,480 WORDS',
     'scite': dict(_SCITE_RECORD),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '4,400 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,480 WORDS',
     'scite': dict(_SCITE_RECORD),
-    'act1_title': (
-        'Act I — From Käthe Seidel’s Reed Troughs to Separate Outdoor Wetland & Indoor Water Models'
-    ),
+    'act1_title': "Act I — Käthe Seidel's reeds in gravel troughs",
     'act1_dropcap': _DROPCAP,
     'act1_plain_bridge': (
         'Most buildings use municipal water only once. Tap and shower water runs straight to the '
@@ -441,6 +439,7 @@ ES_TRANSLATION = {
         'modela una reducción de DBO_5 afuera mientras una red interior separada combina '
         'texto fijo de 60 °C con un modelo UV-C de 254 nm.'
     ),
+    'act1_title_es': 'Acto I — Los carrizos de Käthe Seidel en canales de grava',
     'why_es': (
         'Una manguera tibia estancada al sol forma una película viscosa en pocos días, mientras '
         'un arroyo somero sobre grava limpia se mantiene más claro. Donde termina la '

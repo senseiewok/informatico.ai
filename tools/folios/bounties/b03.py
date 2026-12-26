@@ -17,13 +17,9 @@ FOLIO = {'slug': 'b03',
              'compliance curve and curing balance give 39.40 kg CO₂e/m²; none of these numbers may be used on a real structure.',
  'subtitle_es': 'Una explicación estructural, no un método de diseño: una curva sustituta SIMP y un balance '
                 'de mineralización dan 39.40 kg CO₂e/m²; ningún número aplica a estructuras reales.',
- 'why_en': 'Conventional and novel concrete floor systems involve multi-criteria trade-offs (Küpfer et al., '
-           '2025, DOI 10.1088/1755-1315/1554/1/012083). Because concrete near a slab\'s neutral plane '
-           'carries little bending stress, this teaching model pairs 65% volume removal with assumed CO₂ '
-           'mineralization below 45 kg CO₂e/m².',
- 'why_es': 'Los sistemas de piso de concreto convencionales y nuevos implican criterios múltiples (Küpfer '
-           'et al., 2025, DOI 10.1088/1755-1315/1554/1/012083). Como el plano neutro soporta poco esfuerzo '
-           'a flexión, este modelo educativo une 65% menos volumen y mineralización supuesta bajo 45 kg CO₂e/m².',
+ 'why_en': "Making cement releases carbon dioxide, and a solid floor slab keeps concrete in its low-stress middle that adds weight to columns, walls and foundations. In this page's teaching model, removing 65% of the slab volume keeps the modeled flexibility within its bound.",
+ 'why_es': 'Fabricar cemento libera dióxido de carbono, y en el centro de una losa maciza hay concreto que casi no trabaja pero sí suma peso a columnas, muros y cimentaciones. En el modelo educativo de esta página, retirar 65% del volumen de la losa mantiene la flexibilidad modelada dentro de su límite.',
+ 'why_it_matters': "Making cement releases carbon dioxide, and a solid floor slab keeps concrete in its low-stress middle that adds weight to columns, walls and foundations. In this page's teaching model, removing 65% of the slab volume keeps the modeled flexibility within its bound.",
  'governing_law': 'e_net = e_0 (V/V_0) − m_CO2 = 39.40 kg CO₂e/m² < 45.0 · c/c_0 = 1 + 0.40(1 − '
                   'V/V_0)^1.35 = 1.224 < 1.35',
  'governing_law_latex': r"e_{\mathrm{net}} = e_0\frac{V}{V_0} - m_{\mathrm{CO}_2}, \\ = 39.40\;\mathrm{kg\;CO_2e/m^2} < 45.0, \\ \frac{c}{c_0} = 1 + 0.40\left(1 - \frac{V}{V_0}\right)^{1.35}, \\ = 1.224 < 1.35",
@@ -64,17 +60,7 @@ FOLIO = {'slug': 'b03',
                     ('IStructE Structural Awards (Commissioned Built Structures Only)',
                      'https://www.istructe.org/'),
                     ('FEniCS/dolfinx (Finite Element PDE)', 'https://github.com/FEniCS/dolfinx')],
- 'act1_dropcap': 'In 1904, Australian mechanical engineer Anthony George Maldon Michell studied how slender '
-                 'frames carry a given weight between supports with minimal material. Rather than pouring '
-                 'solid rectangular beams, he traced curving tensile and compressive ribs along principal '
-                 'load paths, much like the porous lattice inside human bone. A flat concrete floor slab '
-                 'carries bending stress mainly near its top and bottom faces, while concrete near its '
-                 'neutral middle plane adds dead weight without adding proportional bending stiffness. Extra '
-                 'floor weight increases gravity loads on columns, walls, and foundations. Flat timber '
-                 'formwork made solid slabs convenient to cast on site, leaving that low-stress interior '
-                 'concrete in place across multi-story frames. Removing low-stress middle material in a '
-                 'structural model reduces concrete volume while keeping modeled deflection bounded, though '
-                 'real floor slabs require licensed structural engineering and physical testing.',
+ 'act1_dropcap': 'In 1904 the Australian engineer Anthony George Maldon Michell worked out how a frame can carry a given weight between supports with the least material. His answer was a set of slender curving ribs along the main load paths, not a solid block. A flat concrete floor is built the other way. It carries bending stress mainly near its top and bottom faces, while the concrete near its middle plane adds dead weight without adding proportional stiffness, and that weight loads the columns, walls and foundations below. Flat timber formwork made solid slabs convenient to cast on site, so the low-stress concrete stayed in place across multi-story frames. How much of it could a model take out before the floor bends too much? Real floor slabs require licensed structural engineering and physical testing.',
  'act1_body': 'This folio is an explanation of a simplified two-equation model, not a structural design '
               'method, and none of its numbers may be used on a real structure. Bendsøe (1989, DOI '
               '10.1007/bf01650949), Bendsøe and Sigmund (1999, DOI 10.1007/s004190050248), and Sigmund '
@@ -87,8 +73,8 @@ FOLIO = {'slug': 'b03',
               'under assumed e₀ = 148.0 kg CO₂e/m² and m_CO₂ = 12.4 kg CO₂e/m² (Ca(OH)₂ + CO₂ → CaCO₃ + '
               'H₂O context). At V/V₀ = 0.35, c/c₀ = 1.224 (< 1.35) and e_net = 39.40 kg CO₂e/m² (< 45.0 '
               'folio target, not an XPRIZE or IStructE rule); no slab has been built or tested.',
- 'pullquote': 'Bone concentrates material along load paths; this teaching model pairs an algebraic SIMP '
-              'compliance curve with a carbon mass balance to examine ribbed floor slabs.',
+ 'pullquote': "In this page's model, removing 65 percent of a slab's concrete makes it 1.224 times as flexible, inside the model's limit of 1.35.",
+ 'act1_title': 'Act I — The low-stress concrete in the middle of a slab',
  'chronology': [('1904',
                  'A. G. M. Michell studies minimum-weight frames aligned with principal strain trajectories '
                  '(DOI 10.1080/14786440409463229).'),
@@ -270,27 +256,8 @@ FOLIO = {'slug': 'b03',
             'bajo e₀ = 148.0 y m_CO₂ = 12.4 kg CO₂e/m² supuestos, dando 39.40 kg CO₂e/m² (< 45.0).',
  'easy_history_title_en': 'How Researchers Framed This Question: From Michell Frames to SIMP Codes',
  'easy_history_title_es': 'Cómo se Planteó Esta Pregunta: De Michell al Código Topológico SIMP',
- 'easy_history_en': 'In 1904, Australian engineer Anthony George Maldon Michell derived minimum-weight '
-                    'conditions for frame structures (DOI 10.1080/14786440409463229). He showed that '
-                    'orthogonal members aligned with principal strains use less material than solid blocks, '
-                    'whereas building floors balance mass, fabrication, and environmental criteria (Küpfer '
-                    'et al., 2025, DOI 10.1088/1755-1315/1554/1/012083).\n'
-                    '\n'
-                    'Between 1989 and 2001, Martin Bendsøe and Ole Sigmund formulated SIMP topology '
-                    'optimization and the 99-line code (DOI 10.1007/bf01650949; DOI 10.1007/s001580050176). '
-                    'Printable concrete rheology (Roussel, 2018, DOI 10.1016/j.cemconres.2018.04.005) and '
-                    'FEniCS/dolfinx finite-element tools (Scroggs et al., 2022, DOI 10.1145/3524456) form '
-                    'the literature context behind this folio\'s simplified two-equation model.',
- 'easy_history_es': 'En 1904, Anthony George Maldon Michell derivó criterios de peso mínimo para armaduras '
-                    '(DOI 10.1080/14786440409463229), alineando barras con las deformaciones principales, '
-                    'mientras que los pisos de edificios equilibran masa, construcción e impacto ambiental '
-                    '(Küpfer et al., 2025, DOI 10.1088/1755-1315/1554/1/012083).\n'
-                    '\n'
-                    'Entre 1989 y 2001, Martin Bendsøe y Ole Sigmund formularon el método SIMP y su código '
-                    'de 99 líneas (DOI 10.1007/bf01650949; DOI 10.1007/s001580050176). La reología de '
-                    'concreto imprimible (Roussel, 2018, DOI 10.1016/j.cemconres.2018.04.005) y '
-                    'FEniCS/dolfinx (Scroggs et al., 2022, DOI 10.1145/3524456) dan contexto al modelo '
-                    'algebraico de este folio.',
+ 'easy_history_en': "In 1904 the Australian engineer Anthony George Maldon Michell derived minimum-weight conditions for frame structures. He showed that orthogonal members aligned with principal strains use less material than solid blocks. Building floors also have to balance mass, fabrication, and environmental criteria (Küpfer et al., 2025).\n\nBetween 1989 and 2001, Martin Bendsøe and Ole Sigmund formulated SIMP topology optimization and the 99-line code. Printable concrete rheology (Roussel, 2018) and FEniCS/dolfinx finite-element tools (Scroggs et al., 2022) form the literature context behind this folio's simplified two-equation model.",
+ 'easy_history_es': 'En 1904, el ingeniero australiano Anthony George Maldon Michell derivó criterios de peso mínimo para armaduras. Mostró que las barras ortogonales alineadas con las deformaciones principales usan menos material que los bloques macizos. Los pisos de los edificios además tienen que equilibrar masa, construcción e impacto ambiental (Küpfer et al., 2025).\n\nEntre 1989 y 2001, Martin Bendsøe y Ole Sigmund formularon el método SIMP de optimización topológica y su código de 99 líneas. La reología del concreto imprimible (Roussel, 2018) y las herramientas de elementos finitos FEniCS/dolfinx (Scroggs et al., 2022) dan el contexto bibliográfico del modelo simplificado de dos ecuaciones de este folio.',
  'history_milestones': [{'year': '1904',
                          'who_en': 'A. G. M. Michell',
                          'who_es': 'A. G. M. Michell',
@@ -346,15 +313,7 @@ FOLIO = {'slug': 'b03',
                  'educativos, no para estructuras reales). Paso 1: Con 35% de volumen (V/V₀ = 0.35), '
                  '148.0 × 0.35 = 51.80 kg CO₂e/m² y c/c₀ = 1.224 (< 1.35). Paso 2: Restar 12.40 kg '
                  'CO₂e/m² supuestos da 39.40 kg CO₂e/m² (< 45.0 APROBADO).',
- 'act1_dropcap_es': 'En 1904, el ingeniero australiano Anthony George Maldon Michell estudió cómo una '
-                    'armadura esbelta sostiene un peso entre apoyos con poco material. En vez de vigas '
-                    'macizas, trazó nervaduras curvas sobre las trayectorias principales de carga, '
-                    'semejantes al hueso poroso. Una losa plana resiste flexión cerca de sus caras '
-                    'superior e inferior, mientras el plano neutro central añade peso con poca rigidez '
-                    'a flexión, cargando columnas y cimentaciones. Las cimbras planas hicieron práctico '
-                    'colar losas macizas; retirar material central en un modelo reduce el volumen '
-                    'manteniendo acotada la deformación modelada, aunque toda obra real exige ingeniería '
-                    'colegiada y ensayos físicos.',
+ 'act1_dropcap_es': 'En 1904, el ingeniero australiano Anthony George Maldon Michell calculó cómo una armadura puede sostener un peso entre apoyos con el mínimo de material. Su respuesta fue un conjunto de nervaduras curvas y esbeltas sobre las trayectorias principales de carga, no un bloque macizo. Una losa plana de concreto se construye al revés. Resiste la flexión sobre todo cerca de sus caras superior e inferior, mientras el concreto cercano a su plano medio añade peso muerto sin aportar rigidez en proporción, y ese peso carga las columnas, los muros y la cimentación. Las cimbras planas de madera hicieron práctico colar losas macizas en obra, así que ese concreto de bajo esfuerzo se quedó en su lugar. ¿Cuánto podría retirar un modelo antes de que el piso se flexione demasiado? Toda losa real exige ingeniería estructural profesional y ensayos físicos.',
  'act1_body_es': 'Este folio es una explicación de un modelo simplificado de dos ecuaciones, no un método '
                  'de diseño estructural, y ninguno de sus números puede usarse en una estructura real. '
                  'Bendsøe (1989, DOI 10.1007/bf01650949), Bendsøe y Sigmund (1999, DOI '
@@ -371,8 +330,8 @@ FOLIO = {'slug': 'b03',
                    '2025) evaluó proyectos de remoción y los premios IStructE reconocen obras construidas; '
                    'ninguno fija la meta educativa de 45.0 kg CO₂e/m² usada aquí, cuyos números no deben '
                    'aplicarse a estructuras reales.',
- 'pullquote_es': 'El hueso concentra material sobre las trayectorias de carga; este modelo educativo une '
-                 'una curva sustituta SIMP con un balance de carbono para estudiar losas nervadas.',
+ 'pullquote_es': 'En este modelo, quitar 65 por ciento del concreto de una losa lleva su flexibilidad a 1.224 veces la original, bajo el límite de 1.35.',
+ 'act1_title_es': 'Acto I — El concreto de bajo esfuerzo en el centro de la losa',
  'act2_intuition_es': 'Bajo e₀ = 148.0 kg CO₂e/m² supuesto, V/V₀ da e_net = 148.0(V/V₀) − m_CO₂ mientras '
                       'c/c₀ = 1.0 + 0.40(1 − V/V₀)^1.35 sube suavemente. En V/V₀ = 0.35 (65.0% menos '
                       'volumen modelado) y m_CO₂ = 12.4 kg/m² supuesto, c/c₀ = 1.224 (< 1.35) y '

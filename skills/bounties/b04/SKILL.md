@@ -10,7 +10,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - **Bounty Folio**: `B.04` (`BOUNTY-A1` · `REV 1.3`, Redated `2026-11-15`)
 - **Canonical URL**: https://informatico.ai/bounties/b04/ (Spanish: https://informatico.ai/es-mx/bounties/b04/)
 - **Prize / Challenge**: GRAND CHALLENGE B.04 (A-1) · 8TH HOLCIM (CLOSED 2025) + COOLING PRIZE (2021)
-- **Official Registry**: [Holcim Foundation Awards (Eighth and Final Cycle, Concluded Nov 2025, Commissioned Projects)](https://www.holcimfoundation.org/)
+- **Official Registry**: [Holcim Foundation Awards (Eighth Cycle, Concluded Nov 2025, Projects in Development)](https://www.holcimfoundation.org/)
 - **Governing Equation**: `∑ A_f n_f = 0 (3D context; model H = qL²/8f = 100 kN, 0 kg rebar fixed) · q_net = 158.0 ε_IR − q_atm − (1 − R_sol) I_sol = 98.4 W/m² (ΔT = −5.2 °C)`
 - **Proof harness (computes the reference results; supports --planted-defect)**: `python bounties/bounty_a1_graphic_statics_sky_cooling.py`
 - **Primary Scite Anchor DOI**: https://doi.org/10.1016/j.cad.2015.01.006 (Scite Report: https://scite.ai/reports/10.1016/j.cad.2015.01.006)
@@ -39,4 +39,4 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - Raman et al. (2014, DOI 10.1038/nature13883, 3,848 citing publications; statement tallies: 16 supporting, 2,657 mentioning, 1 contrasting; cache fetched 2026-12-01) and Heyman (1995, DOI 10.1017/cbo9781107050310, 501 citing publications; statement tallies: 7 supporting, 284 mentioning, 0 contrasting; cache fetched 2026-11-30) show zero retraction notices in cache.
 
 ### Open Global Prize Horizon (T2/T3)
-- Holcim Foundation Awards (eighth and final cycle closed February 2025, winners named Venice November 2025, commissioned buildings only) & Global Cooling Prize ($3M, closed 2021): any real engineering validation would require a commissioned building or instrumented outdoor prototype testing multi-year soiling, wind, buckling, and humidity condensation.
+- Holcim Foundation Awards (eighth cycle closed February 2025, winners named Venice November 2025, projects in development only) & Global Cooling Prize ($3M, closed 2021): any real engineering validation would require a commissioned building or instrumented outdoor prototype testing multi-year soiling, wind, buckling, and humidity condensation.

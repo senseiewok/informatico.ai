@@ -1707,7 +1707,8 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a10") {
-        // Folio A.10 model: cos φ = sin α cos(θ/2), ν_xy = −tan² φ, tan(γ_2/2) = cos α tan(γ_1/2) with γ_1 = θ,
+        // Folio A.10 model: tan(γ_2/2) = cos α tan(γ_1/2) with γ_1 = θ (the slider), cos φ = sin α cos(γ_2/2), ν_xy = −tan² φ,
+        // (the unit-cell width is 2b sin α cos(γ_2/2), so the smaller fold γ_2 belongs in cos φ, not θ),
         // and illustrative SHGC = 0.60 * (1 − 0.845 cos θ) (assumed SHGC_glass = 0.60, η_shade = 0.845).
         const rawTheta = parseFloat(archSpanInput.value);
         const rawAlpha = parseFloat(archLoadInput.value);
@@ -1718,10 +1719,11 @@ export function initPlateSolvers(scope = document) {
         if (inlineRise) inlineRise.textContent = `Origami Deployment Fold Angle = ${thetaDeg.toFixed(1)}°`;
         const alphaRad = (alphaDeg * Math.PI) / 180.0;
         const thetaRad = (thetaDeg * Math.PI) / 180.0;
-        const cosPhi = Math.min(0.9999, Math.sin(alphaRad) * Math.cos(thetaRad / 2.0));
+        const gamma2Rad = 2.0 * Math.atan(Math.cos(alphaRad) * Math.tan(thetaRad / 2.0));
+        const gamma2 = (gamma2Rad * 180.0) / Math.PI;
+        const cosPhi = Math.min(0.9999, Math.sin(alphaRad) * Math.cos(gamma2Rad / 2.0));
         const tanPhi = Math.sqrt(Math.max(0.0, 1.0 - cosPhi * cosPhi)) / cosPhi;
         const nuXy = -(tanPhi * tanPhi);
-        const gamma2 = (2.0 * Math.atan(Math.cos(alphaRad) * Math.tan(thetaRad / 2.0)) * 180.0) / Math.PI;
         const shgc = 0.60 * (1.0 - 0.845 * Math.cos(thetaRad));
         const redPct = 84.5 * Math.cos(thetaRad);
         const nuStr = nuXy.toFixed(2).replace("-", "−");
@@ -1741,7 +1743,8 @@ export function initPlateSolvers(scope = document) {
         if (curveEl) {
           const knots = [];
           for (let thKnot = 10; thKnot <= 80; thKnot += 10) {
-            const cpK = Math.min(0.9999, Math.sin(alphaRad) * Math.cos((thKnot * Math.PI) / 360.0));
+            const g2K = 2.0 * Math.atan(Math.cos(alphaRad) * Math.tan((thKnot * Math.PI) / 360.0));
+            const cpK = Math.min(0.9999, Math.sin(alphaRad) * Math.cos(g2K / 2.0));
             const tpK = Math.sqrt(Math.max(0.0, 1.0 - cpK * cpK)) / cpK;
             const nuK = tpK * tpK;
             const kx = 380.0 + ((thKnot - 10.0) / 70.0) * 245.0;
@@ -3389,7 +3392,7 @@ export function initPlateSolvers(scope = document) {
           const c7Rates = { 1: 3.0, 2: Math.sqrt(10.0), 3: Math.pow(33.0, 1.0 / 3.0), 4: Math.pow(108.0, 1.0 / 4.0), 5: Math.pow(367.0, 1.0 / 5.0) };
           rate = c7Rates[k] || 3.0;
         } else {
-          const c2Sizes = { 9: 18.0, 11: 26.0, 13: 38.0 };
+          const c2Sizes = { 9: 18.0, 11: 27.0, 13: 39.0 };
           const c2 = c2Sizes[n] || (alpha * alpha);
           rate = k === 1 ? alpha : Math.pow(Math.pow(c2, Math.floor(k / 2)) * Math.pow(alpha, k % 2), 1.0 / k);
         }

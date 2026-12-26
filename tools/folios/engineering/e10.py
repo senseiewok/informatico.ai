@@ -143,18 +143,17 @@ FOLIO = {'folio_id': 'E.10',
                         'formula.'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '20 MIN READ',
- 'word_count': '4,350 WORDS',
+ 'reading_time': '11 MIN READ',
+ 'word_count': '2,840 WORDS',
  'scite': dict(_SCITE)}
 
-LONGFORM_DATA = {'reading_time': '20 MIN READ',
- 'word_count': '4,350 WORDS',
+LONGFORM_DATA = {'reading_time': '11 MIN READ',
+ 'word_count': '2,840 WORDS',
  'parent_folios': ['E.02', 'A.01'],
  'lineage_mode': 'CONTINUATION · Continues E.02 Herschel–Bulkley Pumping & A.01 Funicular Shell '
                  'Geometry',
  'scite': dict(_SCITE),
- 'act1_title': 'Act I — Continuing Folio E.02 & A.01: When Pumped Concrete Leaves the Pipe Without '
-               'Formwork',
+ 'act1_title': 'Act I — A wall printed without a mold',
  'act1_dropcap': 'At the University of Southern California in 2004, engineer Behrokh Khoshnevis '
                  'described a gantry nozzle called Contour Crafting that extrudes wet cement paste '
                  'into layered wall beads without timber forms. Builders had pumped fresh mortar '
@@ -385,7 +384,8 @@ DISPATCH = {'kicker': 'FRONTIER ADDITIVE CONSTRUCTION DISPATCH · CONTINUING E.0
 META_3D = ('Roussel 3DCP Thixotropic Buildability & Base Shear Surface',
  'X: Vertical Print Rate v_build · Z: Structuration A_thix · Y: Model Plastic Collapse Height H_plast')
 
-ES_TRANSLATION = {'title_es': 'Reología de Extrusión e Imprimibilidad en Impresión 3D de Concreto (3DCP): '
+ES_TRANSLATION = {'act1_title_es': 'Acto I — Un muro impreso sin cimbra',
+                  'title_es': 'Reología de Extrusión e Imprimibilidad en Impresión 3D de Concreto (3DCP): '
              'Estructuración Tixotrópica de Roussel, Pandeo Elástico vs. Colapso Plástico y '
              'Control Robótico',
  'subtitle_es': 'Continuando los Folios E.02 y A.01: cómo la tasa de estructuración tixotrópica '

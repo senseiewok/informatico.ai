@@ -194,7 +194,7 @@ class M15ImproveParityTests(unittest.TestCase):
         self.assertLessEqual(abs(len(en_sents) - len(es_sents)), 2)
         self.assertIn(HEADLINES["m15"]["support_en"], en_bridge)
         self.assertIn(HEADLINES["m15"]["support_es"], es_bridge)
-        self.assertIn("reúne a seis desconocidos", es_bridge)
+        self.assertIn("reúne a seis personas cualesquiera", es_bridge)
         self.assertIn("si pintas de rojo o azul", es_bridge)
         self.assertNotIn("reúnan", es_bridge)
         self.assertNotIn("si pintan", es_bridge)
@@ -202,7 +202,7 @@ class M15ImproveParityTests(unittest.TestCase):
         self.assertFalse(m15.ES_TRANSLATION["act2_analogy_es"].lstrip().startswith("Imagina"))
         self.assertIn("sin usar cuasialeatoriedad", m15.ES_TRANSLATION["act2_deepening_es"])
         self.assertNotIn("cuasialgebraicidad", m15.ES_TRANSLATION["act2_deepening_es"])
-        self.assertIn("fijan los cliques de cuatro", m15.ES_TRANSLATION["pullquote_es"])
+        self.assertIn("evitar un grupo de cuatro de un solo color", m15.ES_TRANSLATION["pullquote_es"])
         self.assertNotIn("definen los cliques de cuatro", m15.ES_TRANSLATION["pullquote_es"])
         es_source_blob = "\n".join(
             str(x)

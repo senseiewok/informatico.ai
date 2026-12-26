@@ -155,14 +155,14 @@ FOLIO = {
     'governing_law_latex': r"T_{60} = \frac{0.161\,V}{-S\ln(1 - \alpha)}, \\ \mathrm{STI} = 0.74",
     'volume': 3,
     'volume_code': 'VOL. 03',
-    'reading_time': '19 MIN READ',
-    'word_count': '3,850 WORDS',
+    'reading_time': '8 MIN READ',
+    'word_count': '2,100 WORDS',
     'scite': dict(_SCITE_RECORD),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '19 MIN READ',
-    'word_count': '3,850 WORDS',
+    'reading_time': '8 MIN READ',
+    'word_count': '2,100 WORDS',
     'scite': dict(_SCITE_RECORD),
     'why_it_matters': (
         'Listening in an echoey room feels like reading through fogged glasses: early reflections may '
@@ -255,7 +255,7 @@ LONGFORM_DATA = {
         'force_a_title': 'Mean Absorption (α_bar)',
         'force_a_sub': 'Sweeps 0.12 to 0.72; lowers Eyring T_60 and shifts linear surrogates',
         'force_b_title': 'Odd Modulus Slider (p)',
-        'force_b_sub': 'Steps 5 to 23; scales schematic 3D wave/lens amplitude only (T_60 unchanged)',
+        'force_b_sub': 'Steps 5 to 23; scales schematic 3D wave amplitude only (T_60 unchanged)',
         'threshold_title': 'Illustrative Model Surrogate (Not for Design)',
         'threshold_pass': 'Model surrogate ≥ 0.68 from α_bar = 0.34 upward (0.69 vs 0.67 at 0.32)',
         'threshold_fail': 'Model surrogate < 0.68 for α_bar ≤ 0.32; noise unmodeled',
@@ -375,6 +375,7 @@ ES_TRANSLATION = {
         'Explicación de acústica arquitectónica, no un método de diseño: cómo la ley de Sabine, la '
         'absorción logarítmica de Eyring y los casetones primos de Schroeder modelan la reverberación.'
     ),
+    'act1_title_es': 'Acto I — Los cojines de Wallace Sabine en Harvard y el habla reverberante',
     'why_es': (
         'Escuchar en una sala con eco es como leer con lentes empañados: los reflejos tempranos apoyan cada '
         'sílaba y los tardíos la vuelven borrosa, aunque el ruido de fondo también limita el habla.'
@@ -398,7 +399,8 @@ ES_TRANSLATION = {
         'Acoustics de 1922, Sabine hizo sonar un tubo de órgano, cortó el aire y cronometró cuánto tardaba '
         'en apagarse el tono. Repitió esa medición de noche mientras traían cojines de un auditorio vecino. '
         'Añadir cojines acortó el decaimiento paso a paso, vinculando volumen y absorción con la caída del '
-        'sonido. Más tarde se estudió cómo dispersar reflejos en techos curvos. Este folio es una '
+        'sonido. Más tarde, los especialistas en acústica se preguntaron cómo un techo escalonado podría '
+        'dispersar el sonido en lugar de concentrar ecos marcados. Este folio es una '
         'explicación acústica, no un método de diseño arquitectónico ni acústico, y ninguna de sus cifras '
         'puede usarse en una sala ni estructura real.'
     ),
@@ -496,7 +498,7 @@ ES_TRANSLATION = {
         'force_a_title': 'Absorción media (α_bar)',
         'force_a_sub': 'Rango 0.12 a 0.72; reduce T_60 de Eyring y mueve sustitutos lineales',
         'force_b_title': 'Deslizador impar (p)',
-        'force_b_sub': 'Pasos 5 a 23; escala amplitud esquemática 3D/lentes sin cambiar T_60',
+        'force_b_sub': 'Pasos 5 a 23; escala amplitud esquemática 3D sin cambiar T_60',
         'threshold_title': 'Sustituto del modelo (No para diseño)',
         'threshold_pass': 'Sustituto ≥ 0.68 desde α_bar = 0.34 (0.69 frente a 0.67 en 0.32)',
         'threshold_fail': 'Sustituto < 0.68 para α_bar ≤ 0.32; ruido no modelado',

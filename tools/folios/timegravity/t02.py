@@ -35,11 +35,20 @@ PAGE: dict = {
     "title_en": "Everyone Moves at One Rate",
     "title_es": "Todos Avanzamos a un Mismo Ritmo",
     "standfirst_en": (
+        "The clocks on GPS satellites are set before launch to run slow. In orbit, height makes each one run fast by about "
+        "45.7 microseconds a day and speed makes it run slow by about 7.2. Why does moving slow a clock, and what would one "
+        "day without the correction cost?"
+    ),
+    "standfirst_es": (
+        "Los relojes de los satélites GPS se ajustan antes del lanzamiento para que se atrasen. En órbita, la altura hace que cada uno se adelante unos 45.7 microsegundos por día y la rapidez hace que se atrase unos 7.2. ¿Por qué moverse frena un reloj, "
+        "y cuánto costaría un día sin la corrección?"
+    ),
+    "lab_standfirst_en": (
         "A clock that moves ticks slower, by exactly the Lorentz factor, and no clock can opt out: the four-velocity of "
         "every body has the same norm, c. The GPS constellation is that identity run as infrastructure. This page recomputes "
         "the satellite clock correction from three constants, two different ways, and shows what one uncorrected day would cost."
     ),
-    "standfirst_es": (
+    "lab_standfirst_es": (
         "Un reloj que se mueve avanza más lento, exactamente por el factor de Lorentz, y ningún reloj puede quedarse fuera: la "
         "cuatrivelocidad de todo cuerpo tiene la misma norma, c. La constelación GPS es esa identidad convertida en "
         "infraestructura. Esta página recalcula la corrección del reloj satelital a partir de tres constantes, de dos maneras "
@@ -94,14 +103,6 @@ PAGE: dict = {
             "de pseudodistancia tras un día; el cambio de signo lo corrige al revés. Teclado: Tab hasta un control y flechas para "
             "cambiarlo. Con movimiento reducido, el fotón se dibuja como trayectoria en lugar de animarse."
         ),
-    },
-    "predict": {
-        "q_en": "Before you press the knockout: if the satellite clock is left uncorrected for one day, how far off will the measured distance to it drift?",
-        "q_es": "Antes de pulsar el apagado: si el reloj satelital se deja sin corregir un día, ¿cuánto se desviará la distancia medida hasta él?",
-        "options": [("About 11 metres", "Unos 11 metros"), ("About 11 kilometres", "Unos 11 kilómetros"), ("Nothing: the receiver cancels it", "Nada: el receptor lo cancela")],
-        "answer": 1,
-        "reveal_en": "The instrument shows about 11.5 km per day: 38.4 µs of clock offset multiplied by c.",
-        "reveal_es": "El instrumento muestra unos 11.5 km por día: 38.4 µs de desfase de reloj multiplicados por c.",
     },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · Moving clocks tick slower, and it has been measured for ninety years", "es": "I · Los relojes en movimiento avanzan más lento, y se ha medido durante noventa años", "short_en": "I · Measured", "short_es": "I · Medido"},

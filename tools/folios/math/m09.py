@@ -129,8 +129,8 @@ FOLIO = {'folio_id': 'M.09',
                         'wording is withdrawn; no independent check was run.)'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '19 MIN READ',
- 'word_count': '4,550 WORDS',
+ 'reading_time': '10 MIN READ',
+ 'word_count': '2,610 WORDS',
  'scite': {'doi': '10.1007/s002110050002',
            'fetched_on': '2026-11-22',
            'citing_publications': 2137,
@@ -143,8 +143,8 @@ FOLIO = {'folio_id': 'M.09',
                       'mentioning, 0 contrasting citation statements) for Benamou & Brenier 2000 '
                       '(DOI 10.1007/s002110050002). Counts describe that paper, not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,550 WORDS',
+LONGFORM_DATA = {'reading_time': '10 MIN READ',
+ 'word_count': '2,610 WORDS',
  'parent_folios': ['M.04', 'M.07', 'M.08'],
  'lineage_mode': 'TRIAD_SYNTHESIS · Synthesizes M.04 PFR Entropic Distance, M.07 Pontryagin '
                  'Control & M.08 Riemannian Geodesics',
@@ -159,8 +159,9 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                       '2026-11-22]: 0 retractions; 2,137 citing publications (19 supporting, 2,121 '
                       'mentioning, 0 contrasting citation statements) for Benamou & Brenier 2000 '
                       '(DOI 10.1007/s002110050002). Counts describe that paper, not this folio.'},
- 'act1_title': 'Act I — Uniting M.04 Entropy, M.07 Optimal Control & M.08 Riemannian Geodesics: '
-               "From Gaspard Monge's Earthworks to Wasserstein-2 Fluid Dynamics",
+ 'act1_title': (
+     'Act I — Moving soil with the least labor'
+ ),
  'act1_dropcap': 'In 1781 the French mathematician Gaspard Monge presented a famous memoir in '
                  'Paris on cuts and fills for moving excavated soil into distant trenches. Workers '
                  'had to haul every single shovelful with minimal total labor. Crossing cart paths '
@@ -215,8 +216,7 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                  'Gaspard Monge formulates the cut-and-fill earthwork transport problem (déblais '
                  'et remblais).'),
                 ('1942–1991',
-                 'Kantorovich relaxes transport to linear programming over couplings; Brenier '
-                 'characterizes quadratic maps via convex gradients (DOI 10.1002/cpa.3160440402).'),
+                 'Kantorovich relaxes transport to linear programming over couplings; Brenier characterizes optimal maps for quadratic cost as gradients of convex functions (DOI 10.1002/cpa.3160440402).'),
                 ('1997–2001',
                  'McCann introduces displacement interpolation (DOI 10.1006/aima.1997.1634); '
                  'Benamou & Brenier publish the fluid formulation (DOI 10.1007/s002110050002); '
@@ -426,6 +426,9 @@ ES_TRANSLATION = {'title_es': 'Transporte Óptimo de Monge–Kantorovich, Dinám
               'Waddington-OT (DOI 10.1016/j.cell.2019.01.006) podrían explorarse en series '
               'temporales aéreas. Este folio no analizó datos biológicos ni ofrece orientación '
               'clínica.',
+ 'act1_title_es': (
+     'Acto I — Mover tierra con el menor esfuerzo'
+ ),
  'act1_dropcap_es': 'En 1781, el matemático francés Gaspard Monge presentó en París una famosa memoria sobre cortes y rellenos para trasladar tierra excavada hacia trincheras distantes. Los trabajadores debían cargar cada palada con el mínimo esfuerzo total. Cruzar los caminos de las carretas desperdiciaba energía, mientras que dividir una carga entre fosas distintas rompía el supuesto de una asignación estrictamente uno a uno. Durante dos siglos, las rejillas grandes estancaron las búsquedas combinatorias y los primeros programas lineales. En 1942, Leonid Kantorovich flexibilizó los mapas rígidos mediante acoplamientos conjuntos que minimizan el costo de transporte esperado, y en 1991, Yann Brenier vinculó los mapas cuadráticos con potenciales convexos. En el año 2000, Jean-David Benamou y Yann Brenier reformularon el transporte óptimo cuadrático como el flujo suave de un fluido sin presión que transporta masa con la mínima energía cinética. Esa imagen del fluido convirtió un viejo problema de movimiento de tierras en una geometría clara de densidades en movimiento.',
  'act1_body_es': 'Es posible que el mapa uno a uno de Monge no exista cuando un átomo de fuente discreto se divide entre dos objetivos, lo que llevó a Leonid Kantorovich en 1942 a flexibilizar el transporte hacia un programa lineal sobre acoplamientos conjuntos (Peyré & Cuturi 2019, DOI 10.1561/2200000073). En 1991, Yann Brenier propuso una factorización polar para campos vectoriales no degenerados en espacios de probabilidad, vinculando el transporte cuadrático con gradientes convexos y la ecuación de Monge–Ampère (DOI 10.1002/cpa.3160440402). Robert J. McCann (1997, DOI 10.1006/aima.1997.1634) introdujo la interpolación de desplazamiento en medidas de probabilidad euclidianas, demostrando la convexidad de desplazamiento para energías de gases interactuantes. En el año 2000, Jean-David Benamou y Yann Brenier redefinieron la transferencia de masa cuadrática en la mecánica de fluidos y la resolvieron numéricamente mediante un método lagrangiano aumentado (DOI 10.1007/s002110050002).',
  'act1_stakes_es': 'Los solucionadores de programación lineal se vuelven costosos una vez que los histogramas discretos superan unos pocos cientos de bins. Marco Cuturi (2013, arXiv:1306.0895) suavizó el transporte clásico con una penalización entrópica resuelta mediante el escalado de matrices de Sinkhorn–Knopp, que es órdenes de magnitud más rápido que los solucionadores generales, aunque con la salvedad del sesgo entrópico. Lipman et al. (2023, arXiv:2210.02747) introdujeron el Flow Matching sin simulación para flujos normalizadores continuos, reportando un entrenamiento y muestreo más rápidos a lo largo de trayectorias de desplazamiento de transporte óptimo que las trayectorias de difusión en ImageNet. Por otro lado, Schiebinger et al. (2019, DOI 10.1016/j.cell.2019.01.006) utilizaron el transporte óptimo en 315,000 perfiles de célula única a lo largo de 18 días para estimar trayectorias de reprogramación; no se ha probado ni verificado aquí hasta qué punto estos modelos ayudan en otros tejidos.',

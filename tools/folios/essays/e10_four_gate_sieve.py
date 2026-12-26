@@ -881,48 +881,6 @@ ESSAY: dict = {
     ),
     "instrument_kind": "four_gate_sieve",
     "instrument": {"kind": "four_gate_sieve"},
-    "predict": {
-        "question_en": (
-            "Suppose a 3-D spatial brane resists curvature with fourth-order bending healing length ℓ_b = √(κ / τ) governed "
-            "by (−τ∇² + τℓ_b²∇⁴)w = p_⊥ at zero contact smearing (σ = 0). What fractional shift ΔV / V_N does it predict at "
-            "r = 52 µm for ℓ_b = 30 µm, and how does Lee et al. (2020) Table 11.4 constrain ℓ_b at 95% confidence?"
-        ),
-        "question_es": (
-            "Supón que una brana espacial 3-D resiste la curvatura con longitud de flexión de cuarto orden ℓ_b = √(κ / τ) "
-            "según (−τ∇² + τℓ_b²∇⁴)w = p_⊥ sin suavizado de contacto (σ = 0). ¿Qué cambio fraccionario ΔV / V_N predice en "
-            "r = 52 µm para ℓ_b = 30 µm y cómo acota la Tabla 11.4 de Lee et al. (2020) a ℓ_b al 95%?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Like 5-D Randall–Sundrum Kaluza–Klein modes, bending stiffness strengthens short-range gravity (+22.19% at 52 µm for 30 µm) and relaxes the 95% bound above 44.07 µm.",
-                "es": "Como los modos de Kaluza–Klein 5-D de Randall–Sundrum, la rigidez de flexión refuerza la gravedad corta (+22.19% en 52 µm para 30 µm) y relaja la cota al 95% sobre 44.07 µm.",
-            },
-            {
-                "id": "b",
-                "en": "Partial-fraction UV splitting 1/[k²(1 + ℓ_b²k²)] = 1/k² − 1/(k² + ℓ_b⁻²) weakens pull (−17.67% at 52 µm for 30 µm, α = −1), and Table 11.4's signed α_95⁻ column tightens ℓ_{b,95}(0) from 38.47 µm to 27.22 µm.",
-                "es": "La descomposición UV 1/[k²(1 + ℓ_b²k²)] = 1/k² − 1/(k² + ℓ_b⁻²) debilita la atracción (−17.67% en 52 µm para 30 µm, α = −1), y la columna con signo α_95⁻ de la Tabla 11.4 ajusta ℓ_{b,95}(0) de 38.47 µm a 27.22 µm.",
-            },
-            {
-                "id": "c",
-                "en": "A scalar indentation field w reproduces General Relativity's light bending (γ_PPN = 1) while cancelling out of every 120-fold wedge torque at 0% residual.",
-                "es": "Un campo escalar de indentación w reproduce la deflexión luminosa de la Relatividad General (γ_PPN = 1) mientras se cancela en todo par de 120 cuñas con 0% de residuo.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "In 3-D Fourier space, 1/[k²(1 + ℓ_b²k²)] = 1/k² − 1/(k² + ℓ_b⁻²) subtracts a Yukawa screening pole of exact "
-            "strength α = −1, softening the potential by −exp(−52 / 30) = −17.67% (opposite in sign to Randall–Sundrum II's "
-            "+22.19% enhancement). Because Lee's Table 11.4 best fit leans slightly positive (α* > 0) below 55 µm, projecting "
-            "against the signed α_95⁻ limit tightens ℓ_{b,95}(0) from the unsigned 38.47 µm crossing down to 27.22 µm."
-        ),
-        "explain_es": (
-            "En el espacio de Fourier 3-D, 1/[k²(1 + ℓ_b²k²)] = 1/k² − 1/(k² + ℓ_b⁻²) resta un polo de apantallamiento de "
-            "Yukawa con α = −1 exacto, debilitando el potencial en −exp(−52 / 30) = −17.67% (signo opuesto al +22.19% de "
-            "Randall–Sundrum II). Como el ajuste óptimo de la Tabla 11.4 es positivo (α* > 0) bajo 55 µm, proyectar contra "
-            "α_95⁻ ajusta ℓ_{b,95}(0) desde 38.47 µm sin signo hasta 27.22 µm."
-        ),
-    },
     "sections": [
         {
             "id": "shared-fourth-order-operator",

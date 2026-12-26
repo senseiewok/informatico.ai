@@ -67,7 +67,7 @@ def day_above_horizon() -> list[tuple[list[bool], list[bool]]]:
 ESSAY: dict = {
     "code": CODE,
     "slug": SLUG,
-    "search_words": "space espacio satellites satélites gps nasa",
+    "search_words": "orbit órbita space espacio satellites satélites gps nasa",
     "skill_dir": SLUG,
     "verifier": "verify_essay_satellite.py",
     "plate": PLATE_SLUG,
@@ -106,18 +106,8 @@ ESSAY: dict = {
     "plate_credit_es": "Imagen: dibujada por nosotros con datos de la red NOAA CORS del 10 de diciembre de 2026. Puedes reutilizarla si das crédito, CC BY 4.0.",
     "plate_caption_en": "The same moment over Maryland. Left, the GPS satellites above the horizon. Right, the sky the package's formula draws.",
     "plate_caption_es": "El mismo momento sobre Maryland. A la izquierda, los satélites GPS sobre el horizonte. A la derecha, el cielo que dibuja la fórmula del paquete.",
-    "predict": {
-        "question_en": "The International Space Station circles the Earth about every hour and a half. In a whole day, how long is it above the horizon in Madrid?",
-        "question_es": "La Estación Espacial Internacional le da la vuelta a la Tierra más o menos cada hora y media. En un día entero, ¿cuánto tiempo pasa sobre el horizonte de Madrid?",
-        "answer": "a",
-        "choices": [
-            {"id": "a", "en": "About one hour in total.", "es": "Cerca de una hora en total."},
-            {"id": "b", "en": "About half the day.", "es": "Cerca de medio día."},
-            {"id": "c", "en": "All day.", "es": "Todo el día."},
-        ],
-        "explain_en": "It flies so low that only a small patch of the Earth can see it at any moment. On the day we checked, it was up for 65 of 1441 readings, one per minute. The formula in this story gives the third answer.",
-        "explain_es": "Vuela tan bajo que en cada momento solo un pedazo pequeño de la Tierra puede verla. El día que revisamos estuvo arriba en 65 de 1441 lecturas, una por minuto. La fórmula de esta historia da la tercera respuesta.",
-    },
+    "pause_en": "The Space Station circles the Earth about every hour and a half. Seen from Madrid, on the day we checked, it was up for 65 of 1441 readings, one per minute.",
+    "pause_es": "La Estación Espacial le da la vuelta a la Tierra más o menos cada hora y media. Vista desde Madrid, el día que revisamos, estuvo arriba en 65 de 1441 lecturas, una por minuto.",
     "sections": [
         {
             "id": "sec-question",
@@ -408,17 +398,17 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "We do not know of any link or mission this has harmed. On December 25, 2026, we offered a correction with a test as a draft pull request, a public way to propose a change. The people who maintain itur decide whether and how to use it. As of that day, nobody on the project had reviewed it."
+                        "We do not know of any link or mission this has harmed. On December 25, 2026, we offered a correction with a test as a pull request, a public way to propose a change. The people who maintain itur decide whether and how to use it. As of that day, nobody on the project had reviewed it."
                     ),
                     "es": (
-                        "No sabemos de ningún enlace o misión que esto haya dañado. El 25 de diciembre de 2026 ofrecimos una corrección con una prueba como borrador de pull request, una forma pública de proponer un cambio. Quienes mantienen itur deciden si la usan y cómo. Hasta ese día, nadie del proyecto la había revisado."
+                        "No sabemos de ningún enlace o misión que esto haya dañado. El 25 de diciembre de 2026 ofrecimos una corrección con una prueba como pull request, una forma pública de proponer un cambio. Quienes mantienen itur deciden si la usan y cómo. Hasta ese día, nadie del proyecto la había revisado."
                     ),
                 },
                 {
                     "type": "link",
                     "url": "https://github.com/inigodelportillo/ITU-Rpy/pull/229",
-                    "en": "See the draft correction for itur",
-                    "es": "Consulta el borrador de la corrección para itur",
+                    "en": "See the proposed correction for itur",
+                    "es": "Consulta la corrección propuesta para itur",
                 },
                 {
                     "type": "link",

@@ -32,7 +32,7 @@ When referencing open-source benchmark companions, formalization links, or techn
 
 ## 2. Benchmark Proof Summary Table
 
-`PASS` below means a harness reproduces its own worked example. It is not a prize result, and none of these prizes has been won or awarded to this project. Status audited `2026-11-15`: AIMO closed `2026-09-16` (XTX shifted to Lean FRO, Mathlib & SAIR), XPRIZE Quantum closed to new entrants May 2026 and `unitaryHACK 2026` concluded June 2026, XPRIZE Carbon concluded April 2025, 8th Holcim Awards closed February/November 2025, and the Global Cooling Prize closed in 2021; the 45 kg CO₂e/m² slab line and the vault and sky-cooling thresholds are the folios' own design targets.
+`PASS` below means a harness reproduces its own worked example. It is not a prize result, and none of these prizes has been won or awarded to this project. Status audited `2026-11-15`: AIMO closed `2026-09-16` (XTX shifted to Lean FRO, Mathlib & SAIR), XPRIZE Quantum closed wildcard registration March 2026 and `unitaryHACK 2026` concluded June 2026, XPRIZE Carbon concluded April 2025, 8th Holcim Awards closed February/November 2025, and the Global Cooling Prize closed in 2021; the 45 kg CO₂e/m² slab line and the vault and sky-cooling thresholds are the folios' own design targets.
 
 | Bounty ID | Related Grand Challenge / Registry (`2026-11-15` Status) | Verifier Script | Deterministic Output | Folio Companions |
 | :--- | :--- | :--- | :--- | :--- |

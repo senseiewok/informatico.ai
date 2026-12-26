@@ -99,24 +99,12 @@ PAGE: dict = {
             "Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you move the slider: for a black hole made of N qubits that evaporates as ordinary quantum mechanics, when does the radiation's entropy peak?",
-        "q_es": "Antes de mover el deslizador: para un agujero negro hecho de N qubits que se evapora como mecánica cuántica ordinaria, ¿cuándo alcanza su máximo la entropía de la radiación?",
-        "options": [("After a quarter of the qubits", "Tras un cuarto de los qubits"), ("Halfway, at N/2", "A la mitad, en N/2"), ("Only at the very end", "Solo al final")],
-        "answer": 1,
-        "reveal_en": "Halfway. Page's counting says the smaller half of a random pure state is almost maximally entangled with the larger, so the entropy tracks the smaller side and peaks when the two halves are equal.",
-        "reveal_es": "A la mitad. El conteo de Page dice que la mitad más pequeña de un estado puro aleatorio está casi máximamente entrelazada con la mayor, así que la entropía sigue al lado pequeño y alcanza su máximo cuando las dos mitades son iguales.",
-    },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · What has been observed", "es": "I · Lo que se ha observado", "short_en": "I · Observed", "short_es": "I · Observado"},
         P(
             C("MEASURED", [ABBOTT, ISI],
-              "Pairs of black holes merge, and the signals, including the remnant's ringdown, are consistent with general relativity: the first gravitational-wave "
-              "signal, GW150914, was observed in 2015 by the LIGO and Virgo collaborations, and the same public data were reanalysed "
-              "independently in 2021 to test the area theorem.",
-              "Pares de agujeros negros se fusionan, y las señales, incluida la resonancia del remanente, son consistentes con la relatividad general: la primera señal de "
-              "ondas gravitacionales, GW150914, fue observada en 2015 por las colaboraciones LIGO y Virgo, y los mismos datos públicos fueron "
-              "reanalizados de forma independiente en 2021 para poner a prueba el teorema del área."),
+              "Pairs of black holes merge, and the signals, including the remnant\'s ringdown, are consistent with general relativity: the first direct gravitational-wave detection, GW150914, was observed in 2015 by the twin LIGO detectors and reported by the LIGO and Virgo collaborations, and the same public data were reanalysed independently in 2021 to test the area theorem.",
+              "Pares de agujeros negros se fusionan, y las señales, incluida la resonancia del remanente, son consistentes con la relatividad general: la primera detección directa de ondas gravitacionales, GW150914, fue observada en 2015 por los detectores gemelos de LIGO y reportada por las colaboraciones LIGO y Virgo, y los mismos datos públicos fueron reanalizados de forma independiente en 2021 para poner a prueba el teorema del área."),
             T(" Those two rows are what every DERIVED statement on this page is about: the black holes we have actually seen.",
               " Esas dos filas son de lo que trata cada afirmación DERIVADA de esta página: los agujeros negros que realmente hemos visto."),
         ),

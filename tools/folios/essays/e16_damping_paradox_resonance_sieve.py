@@ -596,48 +596,6 @@ ESSAY: dict = {
         "y caída a 0.36 en desajuste 9:1. Derecha abajo: curvas del absorbedor de Den Hartog (μ = 0.1) pasando por ambos "
         "puntos fijos invariantes en H₁ = √21 mientras ζ₂ = 0 y el bloqueo ζ₂ → ∞ divergen."
     ),
-    "predict": {
-        "question_en": (
-            "Before scrolling: a mass sits on a spring and dashpot tied to a shaking floor at frequency ratio r = 3 "
-            "(three times its natural frequency). If you raise the damping ratio tenfold from ζ = 0.1 to critical "
-            "damping ζ = 1.0, what happens to the amplitude transmitted to the mass?"
-        ),
-        "question_es": (
-            "Antes de bajar: una masa descansa sobre un resorte y un amortiguador unidos a un piso que vibra a razón "
-            "de frecuencia r = 3 (el triple de su frecuencia natural). Si subes diez veces la razón de amortiguamiento "
-            "de ζ = 0.1 al amortiguamiento crítico ζ = 1.0, ¿qué le pasa a la amplitud transmitida a la masa?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "It drops sharply because critical damping absorbs vibration energy faster.",
-                "es": "Baja con fuerza porque el amortiguamiento crítico absorbe energía más rápido.",
-            },
-            {
-                "id": "b",
-                "en": "It rises more than fourfold in amplitude because the base-coupled dashpot transmits high-frequency velocity.",
-                "es": "Sube más de cuatro veces en amplitud porque el amortiguador acoplado a la base transmite velocidad rápida.",
-            },
-            {
-                "id": "c",
-                "en": "It stays unchanged at r = 3 because damping matters only at r = 1.",
-                "es": "Sigue igual en r = 3 porque el amortiguamiento importa solo en r = 1.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "Because T² − 1 = r²(2 − r²) / [(1 − r²)² + (2 ζ r)²], every damping curve crosses T = 1 at "
-            "r = √2 ≈ 1.4142 and flips ordering above it. At r = 3, light damping ζ = 0.1 gives T² = 34/1609 ≈ 0.0211 "
-            "(T ≈ 0.1454), whereas critical damping ζ = 1.0 raises T² to 37/100 = 0.3700 (T ≈ 0.6083)—4.18× higher "
-            "amplitude and 17.51× higher transmitted power."
-        ),
-        "explain_es": (
-            "Como T² − 1 = r²(2 − r²) / [(1 − r²)² + (2 ζ r)²], toda curva de amortiguamiento cruza T = 1 en "
-            "r = √2 ≈ 1.4142 e invierte el orden arriba. En r = 3, ζ = 0.1 da T² = 34/1609 ≈ 0.0211 "
-            "(T ≈ 0.1454), mientras el amortiguamiento crítico ζ = 1.0 eleva T² a 37/100 = 0.3700 (T ≈ 0.6083): "
-            "4.18× más amplitud y 17.51× más potencia transmitida."
-        ),
-    },
     "sections": [
         {
             "id": "sec-question",

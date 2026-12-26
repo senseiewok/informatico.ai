@@ -33,7 +33,6 @@ Verifies:
 """
 from __future__ import annotations
 
-import importlib.util
 import json
 import math
 from pathlib import Path
@@ -45,8 +44,13 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parents[3]
-MODULE_PATH = ROOT / "tools" / "folios" / "essays" / "e05_islands_conditional_survival.py"
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
+sys.path.insert(0, str(ROOT / "tools" / "folios" / "essays"))
+
+import e05_islands_conditional_survival as mod  # noqa: E402
+
 CACHE_PATH = ROOT / "data" / "folio-citations.cache.json"
 
 FORMULA_RE = re.compile(r"[=√∂²³∑∫δ_^]|\bexp\(")
@@ -75,15 +79,6 @@ BANNED_PHRASES = (
 )
 
 
-def _load_essay_module():
-    assert MODULE_PATH.is_file(), f"Missing essay module: {MODULE_PATH}"
-    spec = importlib.util.spec_from_file_location("e05_islands_conditional_survival", MODULE_PATH)
-    assert spec is not None and spec.loader is not None, "Unable to create module spec"
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
 def _parse_frontmatter(md_text: str) -> dict[str, str]:
     lines = md_text.splitlines()
     assert lines and lines[0].strip() == "---", "SKILL.md must begin with YAML --- frontmatter"
@@ -105,7 +100,7 @@ def _word_count(text: str) -> int:
     return len(re.findall(r"\S+", text.strip()))
 
 
-def verify_physics_and_regimes(mod, planted_defect: bool = False) -> dict:
+def verify_physics_and_regimes(planted_defect: bool = False) -> dict:
     res = mod.evaluate_three_regimes(
         n_steps=6,
         gamma=0.25,
@@ -227,7 +222,7 @@ def verify_metadata_seo_and_parity(mod) -> dict:
         "code", "slug", "plate_slug", "date", "seo",
         "kicker_en", "kicker_es", "reading_time_en", "reading_time_es",
         "title_en", "title_es", "standfirst_en", "standfirst_es",
-        "card_dek_en", "card_dek_es", "instrument_kind", "predict",
+        "card_dek_en", "card_dek_es", "instrument_kind",
         "sections", "sidenotes", "sources", "skill_path", "verifier_path",
         "ai_line_en", "ai_line_es",
     }
@@ -266,13 +261,7 @@ def verify_metadata_seo_and_parity(mod) -> dict:
         ("standfirst", essay["standfirst_en"], essay["standfirst_es"]),
         ("card_dek", essay["card_dek_en"], essay["card_dek_es"]),
         ("ai_line", essay["ai_line_en"], essay["ai_line_es"]),
-        ("predict.question", essay["predict"]["question_en"], essay["predict"]["question_es"]),
-        ("predict.explain", essay["predict"]["explain_en"], essay["predict"]["explain_es"]),
     ]
-    assert essay["predict"]["answer"] in ("a", "b")
-    assert len(essay["predict"]["choices"]) == 2
-    for ch in essay["predict"]["choices"]:
-        pairs.append((f"predict.choice.{ch['id']}", ch["en"], ch["es"]))
 
     sections = essay["sections"]
     assert len(sections) == 5, f"Expected 5 sections, got {len(sections)}"
@@ -439,18 +428,21 @@ def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     planted = "--planted-defect" in args
     try:
-        mod = _load_essay_module()
-        phys = verify_physics_and_regimes(mod, planted_defect=planted)
-        meta = verify_metadata_seo_and_parity(mod)
+        phys = verify_physics_and_regimes(planted_defect=planted)
+        if IN_REPO:
+            meta = verify_metadata_seo_and_parity(mod)
         payload = {
             "status": "PASS",
             "folio_id": "ES.05",
             "essay": "ES.05",
             "slug": "islands-blinders-conditional-survival",
             "verified_benchmarks": phys,
-            "metadata_checks": meta,
             "planted_defect_guard": "REJECTED_AS_EXPECTED",
         }
+        if IN_REPO:
+            payload.update({
+                "metadata_checks": meta,
+            })
         print(json.dumps(payload, indent=2, ensure_ascii=False))
         return 0
     except AssertionError as exc:

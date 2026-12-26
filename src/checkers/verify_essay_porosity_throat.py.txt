@@ -1,0 +1,1084 @@
+#!/usr/bin/env python3
+"""Average Porosity Is Not Flow: Bottleneck Throats, Series–Parallel Bounds, and Kirchhoff Resistance Sieves
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_porosity_throat.py                    compare the article's numbers with numbers computed here
+    python verify_essay_porosity_throat.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_porosity_throat.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/porosity-throat-conductance-sieve/verify_essay_porosity_throat.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Deterministic standalone Python verifier for Cross-Scale Essay ES.14 · Porosity & Throats.
+
+Supports `--planted-defect`, which substitutes naive void/arithmetic-mean proxies for series
+conductance, skips s-t connectivity on the isolated-sink bridge, uses the harmonic proxy on
+the 1D parallel thermal bridge, and injects a `sorry` theorem into the temporary Lean 4 audit
+copy, failing closed (exit 1).
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unicodedata
+from collections import deque
+from fractions import Fraction
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e14_porosity_throat_sieve.py ----
+
+CODE = "ES.14"
+
+SLUG = "porosity-throat-conductance-sieve"
+
+_LEAN_SECONDS = [0.0]
+
+
+
+def wiener_two_segment_bounds(
+    w1: Fraction | int,
+    w2: Fraction | int,
+    g1: Fraction | int,
+    g2: Fraction | int,
+) -> dict[str, Fraction]:
+    """Compute rational arithmetic (parallel) and harmonic (series) bounds for two positive-weight segments.
+
+    For 1D parallel and series layers these are the layer conductances; for 2D/3D heterogeneous
+    networks they form rigorous upper and lower Wiener bounds (G_ser <= G_eff <= G_par).
+    """
+    fw1, fw2 = Fraction(w1), Fraction(w2)
+    fg1, fg2 = Fraction(g1), Fraction(g2)
+    if fw1 <= 0 or fw2 <= 0:
+        raise ValueError("Segment weights w1 and w2 must be strictly positive")
+    if fg1 < 0 or fg2 < 0:
+        raise ValueError("Segment conductances g1 and g2 must be non-negative")
+
+    wtot = fw1 + fw2
+    g_par = (fw1 * fg1 + fw2 * fg2) / wtot
+    den = fw1 * fg2 + fw2 * fg1
+    if den == 0:
+        # Both conductances are zero
+        g_ser = Fraction(0)
+        gap = Fraction(0)
+    else:
+        g_ser = (wtot * fg1 * fg2) / den
+        gap = (fw1 * fw2 * (fg1 - fg2) * (fg1 - fg2)) / (wtot * den)
+
+    if g_par - g_ser != gap:
+        raise RuntimeError("Internal Wiener algebraic gap mismatch")
+
+    return {
+        "g_par": g_par,
+        "g_ser": g_ser,
+        "gap": gap,
+        "ratio": (g_par / g_ser) if g_ser > 0 else Fraction(-1),
+    }
+
+
+
+def evaluate_poiseuille_series_neck(
+    r1: Fraction | int = 2,
+    r2: Fraction | int = 1,
+    w1: int = 9,
+    w2: int = 1,
+    g_req: Fraction | int = 8,
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Evaluate idealized steady laminar circular-tube series constriction (normalized g = r^4, area = r^2).
+
+    Assumes fully-developed laminar Newtonian flow in long straight circular segments, neglecting
+    entrance, contraction, roughness, turbulence, and slip losses.
+    """
+    fr1, fr2 = Fraction(r1), Fraction(r2)
+    fg_req = Fraction(g_req)
+    if fr1 <= 0 or fr2 < 0 or fr2 > fr1:
+        raise ValueError("Tube radii must satisfy r1 > 0 and 0 <= r2 <= r1")
+    if w1 <= 0 or w2 <= 0:
+        raise ValueError("Segment length weights w1 and w2 must be strictly positive")
+    if fg_req <= 0:
+        raise ValueError("Required conductance floor g_req must be strictly positive")
+
+    g1 = fr1 ** 4
+    g2 = fr2 ** 4
+    wb = wiener_two_segment_bounds(w1, w2, g1, g2)
+    wtot = Fraction(w1 + w2)
+    void_frac = (Fraction(w1) * (fr1 ** 2) + Fraction(w2) * (fr2 ** 2)) / (wtot * (fr1 ** 2))
+    st_connected = g2 > 0
+    if planted_defect:
+        # Defective proxy trusts positive void volume and arithmetic conductance G_par
+        flow_pass = bool(void_frac > Fraction(1, 2) and wb["g_par"] >= fg_req)
+    else:
+        flow_pass = bool(st_connected and wb["g_ser"] >= fg_req)
+
+    return {
+        "r1": float(fr1),
+        "r2": float(fr2),
+        "r_ratio": float(fr2 / fr1),
+        "void_frac_exact": f"{void_frac.numerator}/{void_frac.denominator}",
+        "void_frac": float(void_frac),
+        "g_uniform": float(g1),
+        "g_par_exact": f"{wb['g_par'].numerator}/{wb['g_par'].denominator}",
+        "g_par": float(wb["g_par"]),
+        "g_ser_exact": f"{wb['g_ser'].numerator}/{wb['g_ser'].denominator}",
+        "g_ser": float(wb["g_ser"]),
+        "g_ser_fraction_of_uniform": float(wb["g_ser"] / g1),
+        "overprediction_ratio": float(wb["ratio"]) if wb["g_ser"] > 0 else None,
+        "st_connected": st_connected,
+        "flow_pass": flow_pass,
+    }
+
+
+
+def evaluate_parallel_thermal_bridge(
+    w1: int = 9,
+    w2: int = 1,
+    g1: Fraction | int = 1,
+    g2: Fraction | int = 16,
+    max_flux_budget: Fraction | int = Fraction(3, 2),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Evaluate 1D pure-conduction parallel thermal-bridge shunt vs. harmonic series proxy.
+
+    Neglects lateral 2D/3D heat spreading and surface convection; isolates the algebraic
+    duality where a small high-conductance parallel path drives actual flux above the
+    harmonic average.
+    """
+    wb = wiener_two_segment_bounds(w1, w2, g1, g2)
+    budget = Fraction(max_flux_budget)
+    if budget <= 0:
+        raise ValueError("Thermal flux budget must be strictly positive")
+
+    if planted_defect:
+        # Defective check evaluates harmonic series proxy instead of parallel sum
+        within_budget = bool(wb["g_ser"] <= budget)
+    else:
+        within_budget = bool(wb["g_par"] <= budget)
+
+    return {
+        "g_par_exact": f"{wb['g_par'].numerator}/{wb['g_par'].denominator}",
+        "g_par": float(wb["g_par"]),
+        "g_ser_exact": f"{wb['g_ser'].numerator}/{wb['g_ser'].denominator}",
+        "g_ser": float(wb["g_ser"]),
+        "leakage_multiplier": float(wb["ratio"]) if wb["g_ser"] > 0 else None,
+        "within_budget": within_budget,
+    }
+
+
+
+def _is_st_connected(n_nodes: int, edges: list[tuple[int, int, Fraction]], source: int, sink: int) -> bool:
+    adj: list[list[int]] = [[] for _ in range(n_nodes)]
+    for u, v, g in edges:
+        if g > 0:
+            adj[u].append(v)
+            adj[v].append(u)
+    seen = {source}
+    q = deque([source])
+    while q:
+        cur = q.popleft()
+        if cur == sink:
+            return True
+        for nxt in adj[cur]:
+            if nxt not in seen:
+                seen.add(nxt)
+                q.append(nxt)
+    return False
+
+
+
+def _solve_rational_linear(mat: list[list[Fraction]], rhs: list[Fraction]) -> list[Fraction]:
+    """Gaussian elimination with partial pivoting over exact fractions.Fraction."""
+    n = len(rhs)
+    aug = [row[:] + [rhs[i]] for i, row in enumerate(mat)]
+    for col in range(n):
+        piv = None
+        for r in range(col, n):
+            if aug[r][col] != 0:
+                piv = r
+                break
+        if piv is None:
+            raise ValueError("Singular linear system in Kirchhoff nodal elimination")
+        if piv != col:
+            aug[col], aug[piv] = aug[piv], aug[col]
+        pval = aug[col][col]
+        for j in range(col, n + 1):
+            aug[col][j] /= pval
+        for r in range(n):
+            if r != col and aug[r][col] != 0:
+                fac = aug[r][col]
+                for j in range(col, n + 1):
+                    aug[r][j] -= fac * aug[col][j]
+    return [aug[i][n] for i in range(n)]
+
+
+
+def _symmetric_eigenvalues_jacobi(mat_in: list[list[float]], max_iter: int = 80) -> list[float]:
+    """Pure-stdlib scale-normalized Jacobi eigenvalue solver for small real symmetric matrices."""
+    n = len(mat_in)
+    if n == 0:
+        return []
+    scale = max((abs(float(v)) for row in mat_in for v in row), default=0.0)
+    if scale == 0.0:
+        return [0.0] * n
+    a = [[float(v) / scale for v in row] for row in mat_in]
+    for _ in range(max_iter):
+        p, q, best = 0, 1, 0.0
+        for i in range(n):
+            for j in range(i + 1, n):
+                val = abs(a[i][j])
+                if val > best:
+                    best = val
+                    p, q = i, j
+        if best < 1e-14:
+            break
+        diff = a[q][q] - a[p][p]
+        if abs(diff) < 1e-15:
+            theta = math.pi / 4.0
+        else:
+            theta = 0.5 * math.atan2(2.0 * a[p][q], diff)
+        c = math.cos(theta)
+        s = math.sin(theta)
+        app, aqq, apq = a[p][p], a[q][q], a[p][q]
+        a[p][p] = c * c * app - 2.0 * s * c * apq + s * s * aqq
+        a[q][q] = s * s * app + 2.0 * s * c * apq + c * c * aqq
+        a[p][q] = 0.0
+        a[q][p] = 0.0
+        for k in range(n):
+            if k != p and k != q:
+                akp, akq = a[k][p], a[k][q]
+                a[k][p] = c * akp - s * akq
+                a[p][k] = a[k][p]
+                a[k][q] = s * akp + c * akq
+                a[q][k] = a[k][q]
+    return sorted(a[i][i] * scale for i in range(n))
+
+
+
+def solve_wheatstone_bridge_exact(
+    g01: Fraction | int,
+    g02: Fraction | int,
+    g13: Fraction | int,
+    g23: Fraction | int,
+    g12: Fraction | int,
+    g_req: Fraction | int = Fraction(3, 2),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Solve the 4-node Kirchhoff pore-network bridge (source=0, sink=3, interior=1,2).
+
+    Cross-checks rational Laplacian Gaussian elimination on the active s-t connected
+    component against the closed-form Wheatstone rational quotient and computes the
+    full 4x4 Laplacian Fiedler algebraic connectivity lambda_2(L).
+    """
+    a, b, c, d, e = Fraction(g01), Fraction(g02), Fraction(g13), Fraction(g23), Fraction(g12)
+    fg_req = Fraction(g_req)
+    if min(a, b, c, d, e) < 0:
+        raise ValueError("All bridge edge conductances must be non-negative")
+    if fg_req <= 0:
+        raise ValueError("Required conductance floor g_req must be strictly positive")
+
+    edges = [(0, 1, a), (0, 2, b), (1, 3, c), (2, 3, d), (1, 2, e)]
+    mean_edge_g = (a + b + c + d + e) / Fraction(5)
+
+    # Full 4x4 graph Laplacian L
+    lap = [[Fraction(0) for _ in range(4)] for _ in range(4)]
+    for u, v, g in edges:
+        if g > 0:
+            lap[u][u] += g
+            lap[v][v] += g
+            lap[u][v] -= g
+            lap[v][u] -= g
+
+    eigvals = _symmetric_eigenvalues_jacobi([[float(x) for x in row] for row in lap])
+    max_diag = max((float(lap[i][i]) for i in range(4)), default=0.0)
+    eig_tol = 1e-12 * max(max_diag, 1e-30)
+    lambda2 = 0.0 if abs(eigvals[1]) <= eig_tol else eigvals[1]
+
+    st_conn = _is_st_connected(4, edges, 0, 3)
+
+    # Spanning s-t connected component nodes and Fiedler eigenvalue lambda_2 on that component
+    spanning_lambda2 = 0.0
+    if st_conn:
+        comp_nodes = [u for u in range(4) if _is_st_connected(4, edges, u, 0)]
+        idx_map = {u: idx for idx, u in enumerate(comp_nodes)}
+        k = len(comp_nodes)
+        comp_lap = [[0.0 for _ in range(k)] for _ in range(k)]
+        for u, v, g in edges:
+            if g > 0 and u in idx_map and v in idx_map:
+                iu, iv = idx_map[u], idx_map[v]
+                gf = float(g)
+                comp_lap[iu][iu] += gf
+                comp_lap[iv][iv] += gf
+                comp_lap[iu][iv] -= gf
+                comp_lap[iv][iu] -= gf
+        comp_eigs = _symmetric_eigenvalues_jacobi(comp_lap)
+        comp_max = max((comp_lap[i][i] for i in range(k)), default=0.0)
+        comp_tol = 1e-12 * max(comp_max, 1e-30)
+        spanning_lambda2 = 0.0 if len(comp_eigs) < 2 or abs(comp_eigs[1]) <= comp_tol else comp_eigs[1]
+
+    # Closed-form Wheatstone numerator/denominator (handling single-branch 0/0 degeneracy cleanly)
+    w_num = e * (a + b) * (c + d) + a * c * (b + d) + b * d * (a + c)
+    w_den = e * (a + b + c + d) + (a + c) * (b + d)
+    if not st_conn:
+        g_formula = Fraction(0)
+    elif w_den != 0:
+        g_formula = w_num / w_den
+    elif a > 0 and c > 0 and b == 0 and d == 0 and e == 0:
+        g_formula = (a * c) / (a + c)
+    elif b > 0 and d > 0 and a == 0 and c == 0 and e == 0:
+        g_formula = (b * d) / (b + d)
+    else:
+        g_formula = Fraction(0)
+
+    # Rational Kirchhoff nodal solve on interior nodes reachable from {0, 3}
+    if not st_conn:
+        g_lap = Fraction(0)
+        v1, v2 = Fraction(0), Fraction(0)
+    else:
+        # Determine which interior nodes (1, 2) connect to source/sink boundary
+        active_interior: list[int] = []
+        for node in (1, 2):
+            if _is_st_connected(4, edges, node, 0) or _is_st_connected(4, edges, node, 3):
+                active_interior.append(node)
+        potentials = {0: Fraction(1), 3: Fraction(0), 1: Fraction(0), 2: Fraction(0)}
+        if active_interior:
+            mat = [[lap[r][col] for col in active_interior] for r in active_interior]
+            rhs = [-lap[r][0] * Fraction(1) for r in active_interior]
+            sol = _solve_rational_linear(mat, rhs)
+            for idx, node in enumerate(active_interior):
+                potentials[node] = sol[idx]
+        v1, v2 = potentials[1], potentials[2]
+        # Total current leaving source node 0 at potential V_0 = 1, V_3 = 0
+        g_lap = a * (Fraction(1) - v1) + b * (Fraction(1) - v2)
+
+    if g_lap != g_formula:
+        raise RuntimeError(f"Kirchhoff Laplacian ({g_lap}) != Wheatstone formula ({g_formula})")
+
+    if planted_defect:
+        # Defective proxy checks mean edge conductance and skips s-t connectivity
+        bridge_pass = bool(mean_edge_g >= fg_req)
+    else:
+        bridge_pass = bool(st_conn and spanning_lambda2 > 0.0 and g_lap >= fg_req)
+
+    return {
+        "edges": [float(a), float(b), float(c), float(d), float(e)],
+        "mean_edge_g": float(mean_edge_g),
+        "st_connected": st_conn,
+        "g_eff_exact": f"{g_lap.numerator}/{g_lap.denominator}",
+        "g_eff": float(g_lap),
+        "v1": float(v1),
+        "v2": float(v2),
+        "lambda2": lambda2,
+        "spanning_lambda2": spanning_lambda2,
+        "bridge_pass": bridge_pass,
+    }
+
+
+
+def _strip_lean_comments(src: str) -> str:
+    """Single-pass Lean 4 comment stripper handling nested /- ... -/ blocks and -- line comments."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    depth = 0
+    while i < n:
+        if depth == 0:
+            if src[i : i + 2] == "--":
+                while i < n and src[i] != "\n":
+                    i += 1
+                continue
+            if src[i : i + 2] == "/-":
+                depth = 1
+                i += 2
+                continue
+            out.append(src[i])
+            i += 1
+        else:
+            if src[i : i + 2] == "/-":
+                depth += 1
+                i += 2
+            elif src[i : i + 2] == "-/":
+                depth -= 1
+                i += 2
+            else:
+                if src[i] == "\n":
+                    out.append("\n")
+                i += 1
+    return "".join(out)
+
+
+
+def verify_lean4_companion(planted_defect: bool = False) -> dict[str, object]:
+    """Audit PorosityThroatSieve.lean for zero imports/sorry/axioms and compile with Lean 4 if installed."""
+    root = Path((_HOME / "tools/folios/essays/e14_porosity_throat_sieve.py")).resolve().parents[3]
+    lean_path = root / "skills" / "essays" / SLUG / "PorosityThroatSieve.lean"
+    src = lean_path.read_text(encoding="utf-8")
+    if planted_defect:
+        src = src + "\ntheorem planted_defect_sorry : True := by sorry\n"
+
+    code = _strip_lean_comments(src)
+    imports = len(re.findall(r"^\s*import\s+", code, flags=re.M))
+    forbidden = re.findall(r"\b(sorry|sorryAx|admit|axiom)\b", code)
+    theorems = re.findall(r"^\s*theorem\s+([A-Za-z0-9_']+)", code, flags=re.M)
+
+    # Independent rational check of the Wiener gap identity across representative tuples
+    wiener_fraction_ok = True
+    for (w1, w2, g1, g2) in ((9, 1, 16, 1), (9, 1, 256, 1), (9, 1, 16, 0), (9, 1, 1, 16), (3, 7, 5, 5)):
+        res = wiener_two_segment_bounds(w1, w2, g1, g2)
+        if res["g_ser"] > res["g_par"]:
+            wiener_fraction_ok = False
+
+    lean_bin = shutil.which("lean")
+    compiled = False
+    if lean_bin:
+        t0 = time.perf_counter()
+        with tempfile.TemporaryDirectory() as td:
+            tmp_file = Path(td) / "PorosityThroatSieve.lean"
+            tmp_file.write_text(src, encoding="utf-8")
+            proc = subprocess.run(
+                [lean_bin, str(tmp_file)],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=30,
+            )
+            compiled = proc.returncode == 0
+        _LEAN_SECONDS[0] += time.perf_counter() - t0
+
+    return {
+        "path": str(lean_path.relative_to(root)).replace("\\", "/"),
+        "imports": imports,
+        "forbidden_tokens": forbidden,
+        "theorem_count": len(theorems),
+        "theorem_names": theorems,
+        "wiener_fraction_identity": wiener_fraction_ok,
+        "lean_available": bool(lean_bin),
+        "compiled": compiled,
+    }
+
+
+
+def evaluate_porosity_throat_sieve(planted_defect: bool = False) -> dict[str, object]:
+    """Run the full ES.14 deterministic synthesis across series necks, Kirchhoff bridges, and thermal dual."""
+    tube_uniform = evaluate_poiseuille_series_neck(r1=2, r2=2, w1=9, w2=1, g_req=8, planted_defect=planted_defect)
+    tube_half = evaluate_poiseuille_series_neck(r1=2, r2=1, w1=9, w2=1, g_req=8, planted_defect=planted_defect)
+    tube_quarter = evaluate_poiseuille_series_neck(
+        r1=2, r2=Fraction(1, 2), w1=9, w2=1, g_req=8, planted_defect=planted_defect
+    )
+    tube_pinched = evaluate_poiseuille_series_neck(r1=2, r2=0, w1=9, w2=1, g_req=8, planted_defect=planted_defect)
+
+    bridge_bal_0 = solve_wheatstone_bridge_exact(16, 16, 16, 16, 0, g_req=Fraction(3, 2), planted_defect=planted_defect)
+    bridge_bal_16 = solve_wheatstone_bridge_exact(16, 16, 16, 16, 16, g_req=Fraction(3, 2), planted_defect=planted_defect)
+    bridge_asym_0 = solve_wheatstone_bridge_exact(16, 1, 1, 16, 0, g_req=Fraction(3, 2), planted_defect=planted_defect)
+    bridge_asym_16 = solve_wheatstone_bridge_exact(16, 1, 1, 16, 16, g_req=Fraction(3, 2), planted_defect=planted_defect)
+    bridge_isolated = solve_wheatstone_bridge_exact(16, 16, 0, 0, 16, g_req=Fraction(3, 2), planted_defect=planted_defect)
+
+    thermal_shunt = evaluate_parallel_thermal_bridge(
+        w1=9, w2=1, g1=1, g2=16, max_flux_budget=Fraction(3, 2), planted_defect=planted_defect
+    )
+
+    lean_info = verify_lean4_companion(planted_defect=planted_defect)
+
+    return {
+        "tube_uniform": tube_uniform,
+        "tube_half": tube_half,
+        "tube_quarter": tube_quarter,
+        "tube_pinched": tube_pinched,
+        "bridge_bal_0": bridge_bal_0,
+        "bridge_bal_16": bridge_bal_16,
+        "bridge_asym_0": bridge_asym_0,
+        "bridge_asym_16": bridge_asym_16,
+        "bridge_isolated": bridge_isolated,
+        "thermal_shunt": thermal_shunt,
+        "lean": lean_info,
+    }
+
+# ---- from skills/essays/porosity-throat-conductance-sieve/verify_essay_porosity_throat.py ----
+
+EXPECTED_THEOREMS = (
+    "si_conductance_porosity_homogeneity",
+    "wiener_cleared_gap_identity",
+    "wiener_series_le_parallel",
+    "wiener_equality_iff_uniform",
+    "poiseuille_half_radius_bottleneck_witness",
+    "poiseuille_quarter_radius_throat_witness",
+    "pinched_throat_positive_volume_witness",
+    "wheatstone_cross_throat_identity",
+    "wheatstone_balanced_and_rayleigh_monotonicity",
+    "asymmetric_bridge_and_isolated_sink_witness",
+    "parallel_thermal_bridge_and_five_regime_separation",
+)
+
+
+
+def run_verification(planted_defect: bool = False) -> dict:
+    _LEAN_SECONDS[0] = 0.0
+    t0 = time.perf_counter()
+    syn = evaluate_porosity_throat_sieve(planted_defect=planted_defect)
+    kernel_s = time.perf_counter() - t0 - _LEAN_SECONDS[0]
+
+    t_uni = syn["tube_uniform"]
+    t_half = syn["tube_half"]
+    t_qtr = syn["tube_quarter"]
+    t_pinch = syn["tube_pinched"]
+    b_bal0 = syn["bridge_bal_0"]
+    b_bal16 = syn["bridge_bal_16"]
+    b_asy0 = syn["bridge_asym_0"]
+    b_asy16 = syn["bridge_asym_16"]
+    b_iso = syn["bridge_isolated"]
+    th_shunt = syn["thermal_shunt"]
+    lean = syn["lean"]
+
+    failures: list[str] = []
+
+    def _chk(cond: bool, msg: str) -> None:
+        if not cond:
+            failures.append(msg)
+
+    # 1. Series Poiseuille r^4 constriction regimes
+    _chk(t_uni["void_frac_exact"] == "1/1" and t_uni["g_ser_exact"] == "16/1" and bool(t_uni["flow_pass"]), "tube_uniform mismatch")
+    _chk(t_half["void_frac_exact"] == "37/40" and abs(float(t_half["void_frac"]) - 0.925) < 1e-12, "tube_half void != 37/40")
+    _chk(t_half["g_par_exact"] == "29/2" and t_half["g_ser_exact"] == "32/5", "tube_half G_par/G_ser rational mismatch")
+    _chk(abs(float(t_half["g_ser_fraction_of_uniform"]) - 0.4) < 1e-12, "tube_half drop from uniform != 60%")
+    _chk(not bool(t_half["flow_pass"]), "tube_half false-passed conductance floor 8.0")
+
+    _chk(t_qtr["void_frac_exact"] == "29/32" and t_qtr["g_ser_exact"] == "32/53", "tube_quarter rational mismatch")
+    _chk(abs(float(t_qtr["overprediction_ratio"]) - (122165.0 / 5120.0)) < 1e-9, "tube_quarter overprediction ratio mismatch")
+    _chk(not bool(t_qtr["flow_pass"]), "tube_quarter false-passed conductance floor 8.0")
+
+    _chk(t_pinch["void_frac_exact"] == "9/10" and t_pinch["g_par_exact"] == "72/5", "tube_pinched void/G_par mismatch")
+    _chk(t_pinch["g_ser_exact"] == "0/1" and not bool(t_pinch["st_connected"]), "tube_pinched must have G_ser = 0")
+    _chk(not bool(t_pinch["flow_pass"]), "tube_pinched false-passed conductance floor")
+
+    # 2. 4-node Kirchhoff Wheatstone bridge regimes
+    _chk(b_bal0["g_eff_exact"] == "16/1" and b_bal16["g_eff_exact"] == "16/1", "balanced bridge invariance failed")
+    _chk(abs(float(b_bal0["v1"]) - 0.5) < 1e-12 and abs(float(b_bal0["v2"]) - 0.5) < 1e-12, "balanced bridge potentials != 0.5")
+    _chk(b_asy0["g_eff_exact"] == "32/17" and b_asy16["g_eff_exact"] == "304/49", "asymmetric bridge jump mismatch")
+    _chk(float(b_asy16["g_eff"]) > float(b_asy0["g_eff"]) and bool(b_asy16["bridge_pass"]), "Rayleigh monotonicity check failed")
+    _chk(abs(float(b_iso["mean_edge_g"]) - 9.6) < 1e-12 and b_iso["g_eff_exact"] == "0/1", "isolated sink G_eff mismatch")
+    _chk(not bool(b_iso["st_connected"]) and float(b_iso["lambda2"]) == 0.0, "isolated sink must have lambda2 = 0")
+    _chk(not bool(b_iso["bridge_pass"]), "isolated_sink false-passed bridge conductance gate")
+
+    # 3. 1D parallel thermal-bridge dual
+    _chk(th_shunt["g_par_exact"] == "5/2" and th_shunt["g_ser_exact"] == "32/29", "thermal shunt rational mismatch")
+    _chk(abs(float(th_shunt["leakage_multiplier"]) - (145.0 / 64.0)) < 1e-9, "thermal shunt multiplier != 145/64")
+    _chk(not bool(th_shunt["within_budget"]), "thermal_shunt false-passed 1.50 flux budget")
+
+    # 4. Lean 4 Prelude formal checks
+    _chk(lean["imports"] == 0, f"Unexpected Lean imports: {lean['imports']}")
+    _chk(not lean["forbidden_tokens"], f"Forbidden Lean tokens: {lean['forbidden_tokens']}")
+    _chk(lean["theorem_count"] == 11, f"Expected 11 Lean theorems, got {lean['theorem_count']}")
+    _chk(tuple(lean["theorem_names"]) == EXPECTED_THEOREMS, f"Unexpected theorem names: {lean['theorem_names']}")
+    _chk(bool(lean["wiener_fraction_identity"]), "Fraction Wiener identity check failed")
+    if lean["lean_available"]:
+        _chk(bool(lean["compiled"]), "PorosityThroatSieve.lean failed Lean 4 compilation")
+
+
+    def _fold(s: str) -> str:
+        return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
+
+
+    en_prose_words = 0
+
+    cf_en_count = 0
+    cf_es_count = 0
+
+    if failures:
+        raise AssertionError("; ".join(failures))
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "tube_half_void_frac": t_half["void_frac"],
+        "tube_half_g_ser": t_half["g_ser"],
+        "tube_quarter_overpred": round(float(t_qtr["overprediction_ratio"]), 4),
+        "bridge_asym_jump": [round(float(b_asy0["g_eff"]), 4), round(float(b_asy16["g_eff"]), 4)],
+        "isolated_sink_lambda2": b_iso["lambda2"],
+        "thermal_shunt_ratio": round(float(th_shunt["leakage_multiplier"]), 4),
+        "lean_theorems": lean["theorem_count"],
+        "lean_compiled": lean["compiled"],
+        "kernel_seconds": round(kernel_s, 4),
+    }
+    return out
+
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify Cross-Scale Essay ES.14")
+    parser.add_argument("--planted-defect", action="store_true", help="Inject defect and fail closed")
+    args = parser.parse_args()
+    try:
+        out = run_verification(planted_defect=args.planted_defect)
+        print(json.dumps(out, ensure_ascii=False))
+        return 0
+    except Exception as exc:
+        print(json.dumps({"status": "FAIL", "error": str(exc)}, ensure_ascii=False))
+        return 1
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Average Porosity Is Not Flow: Bottleneck Throats, Series–Parallel Bounds, and Kirchhoff Resistance Sieves'
+PAGE = 'https://informatico.ai/essays/porosity-throat-conductance-sieve/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('open space left', '0.925', 'tube_half_void_frac', '{:.3f}'),
+    ('flow the porosity rule overstates, narrow throat', '23.86', 'tube_quarter_overpred', '{:.2f}'),
+    ('bridge flow, cross-link closed', '1.8824', 'bridge_asym_jump.0', '{:.4f}'),
+    ('bridge flow, cross-link open', '6.2041', 'bridge_asym_jump.1', '{:.4f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+# Errors that mean the program itself broke, not that a check said no.
+CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError, ArithmeticError)
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}", "crashed": isinstance(exc, CRASHES)}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted and result.get("crashed"):
+        print("BROKEN: the checker stopped before it could judge the planted formula.")
+    elif planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/porosity-throat-conductance-sieve/PorosityThroatSieve.lean': """\
+/-
+Copyright (c) 2026 Informatico.ai Cross-Scale Essays (ES.14).
+License: MIT
+Companion Formal Specification: Cross-Scale Essay ES.14 (`porosity-throat-conductance-sieve`)
+Core Lean 4 (zero external imports; compiles in pure Lean 4 Prelude).
+
+Epistemic Boundary & Scope (`does_not_cover` — Mandatory, Read Alongside Essay ES.14):
+  PorosityThroatSieve.lean checks ONLY the discrete integer algebraic, cleared-denominator
+  series-parallel (Wiener), Hagen-Poiseuille r^4 neck, 4-node Kirchhoff Wheatstone bridge,
+  Rayleigh monotonicity, and 5-regime sieve inequalities (`DERIVED (NOT MEASURED)` over `Int`):
+    (1) SI base-dimension exponent homogeneity for length `L`, area `L^2`, volume `L^3`,
+        dimensionless porosity fraction `V_void / V_tot`, and `r^4` geometric factor `L^4`;
+    (2) Cleared-denominator Wiener gap identity for all integers `w1, w2, g1, g2`:
+        `(w1*g1 + w2*g2)*(w1*g2 + w2*g1) - (w1 + w2)^2 * g1 * g2 = w1 * w2 * (g1 - g2)^2`;
+    (3) Series-parallel inequality `G_ser <= G_par` (cleared denominator) for `w1 > 0, w2 > 0,
+        g1 >= 0, g2 >= 0, w1*g2 + w2*g1 > 0`, strict when `g1 != g2`;
+    (4) Equality characterization `G_ser = G_par <-> g1 = g2` for `w1 > 0, w2 > 0`;
+    (5) Half-radius series neck witness `(w1=9, w2=1, r1=2, r2=1)`: void fraction `37/40`,
+        arithmetic conductance `145/10`, series conductance `32/5` (60% drop from uniform `16`);
+    (6) Quarter-radius throat witness `(w1=9, w2=1, r1=4, r2=1)`: void fraction `145/160`,
+        arithmetic-to-series overprediction ratio `122165 / 5120 > 23`;
+    (7) Pinched-throat witness `(w1=9, w2=1, r1=2, r2=0)`: void fraction `36/40 = 9/10` and
+        arithmetic conductance `144/10 > 0` coexist with zero series numerator (`G_ser = 0`);
+    (8) Exact Wheatstone bridge numerator/denominator monotonicity identity:
+        `N(e2)*D(e1) - N(e1)*D(e2) = (e2 - e1) * (a*d - b*c)^2` for all integers;
+    (9) Balanced-bridge invariance (`a*d = b*c -> G_eff(e) = G_eff(0)`) and Rayleigh
+        monotonicity (`e1 <= e2 -> G_eff(e1) <= G_eff(e2)`) as corollaries;
+   (10) Asymmetric bridge jump `(16,1,1,16)` (`32/17` at `e=0` to `304/49` at `e=16`) and
+        isolated-sink defect `(16,16,0,0,16)` (edge sum `48 > 0`, sink degree `0`, `N = 0`);
+   (11) 1D parallel thermal-bridge dual `(w1=9, g1=1; w2=1, g2=16)` (`G_par/G_ser = 145/64 > 2`)
+        and 5-regime diagnostic sieve separation.
+  What this file does NOT cover: floating-point Laplacian eigenvalues (`lambda_2`), Python
+  `fractions.Fraction` Gaussian elimination, entrance/contraction/Sampson hydraulic losses,
+  2D/3D thermal spreading, browser SVG/DOM rendering, or empirical permeability measurements.
+-/
+
+namespace Informatico.Essays.ES14
+
+/-- 1. SI Base Dimension Exponent Vector `[M, L, T, I, Θ, N, J]` over core `Int`. -/
+structure SIDim where
+  m : Int := 0
+  l : Int := 0
+  t : Int := 0
+  i : Int := 0
+  theta : Int := 0
+  n : Int := 0
+  j : Int := 0
+  deriving DecidableEq, Repr
+
+namespace SIDim
+
+def zero   : SIDim := {}
+def add (a b : SIDim) : SIDim :=
+  { m := a.m + b.m, l := a.l + b.l, t := a.t + b.t,
+    i := a.i + b.i, theta := a.theta + b.theta, n := a.n + b.n, j := a.j + b.j }
+def sub (a b : SIDim) : SIDim :=
+  { m := a.m - b.m, l := a.l - b.l, t := a.t - b.t,
+    i := a.i - b.i, theta := a.theta - b.theta, n := a.n - b.n, j := a.j - b.j }
+def smul (k : Int) (a : SIDim) : SIDim :=
+  { m := k * a.m, l := k * a.l, t := k * a.t,
+    i := k * a.i, theta := k * a.theta, n := k * a.n, j := k * a.j }
+
+def Length : SIDim := { l := 1 }
+def Area   : SIDim := smul 2 Length
+def Volume : SIDim := smul 3 Length
+def GeomR4 : SIDim := smul 4 Length
+
+/-- Theorem 1 (`si_conductance_porosity_homogeneity`):
+    Cross-sectional area scales as `L^2`, channel void volume as `L^3`,
+    porosity ratio `V_void / V_tot` is dimensionless (`zero`), and the
+    Hagen-Poiseuille geometric factor `r^4` scales as `Area * Area = L^4`. -/
+theorem si_conductance_porosity_homogeneity :
+    add Length Length = Area ∧
+    add Area Length = Volume ∧
+    sub Volume Volume = zero ∧
+    add Area Area = GeomR4 := by
+  refine ⟨rfl, rfl, rfl, rfl⟩
+
+end SIDim
+
+/-- Cleared-denominator arithmetic (parallel) numerator `(w1*g1 + w2*g2)` over `(w1 + w2)`. -/
+def parNum (w1 w2 g1 g2 : Int) : Int := w1 * g1 + w2 * g2
+
+/-- Cleared-denominator harmonic (series) denominator `(w1*g2 + w2*g1)`. -/
+def serDen (w1 w2 g1 g2 : Int) : Int := w1 * g2 + w2 * g1
+
+/-- Cleared-denominator harmonic (series) numerator `(w1 + w2) * g1 * g2`. -/
+def serNum (w1 w2 g1 g2 : Int) : Int := (w1 + w2) * g1 * g2
+
+/-- Cleared-denominator Wiener difference:
+    `parNum * serDen - (w1 + w2) * serNum = (w1*g1 + w2*g2)*(w1*g2 + w2*g1) - (w1 + w2)^2 * g1 * g2`. -/
+def wienerGapCleared (w1 w2 g1 g2 : Int) : Int :=
+  parNum w1 w2 g1 g2 * serDen w1 w2 g1 g2 - (w1 + w2) * serNum w1 w2 g1 g2
+
+/-- Theorem 2 (`wiener_cleared_gap_identity`):
+    For all integers `w1, w2, g1, g2`, the cleared-denominator arithmetic-minus-harmonic
+    difference equals `w1 * w2 * (g1 - g2)^2`. -/
+theorem wiener_cleared_gap_identity (w1 w2 g1 g2 : Int) :
+    wienerGapCleared w1 w2 g1 g2 = w1 * w2 * ((g1 - g2) * (g1 - g2)) := by
+  unfold wienerGapCleared parNum serDen serNum
+  grind
+
+/-- Theorem 3 (`wiener_series_le_parallel`):
+    For positive weights `w1 > 0, w2 > 0` and non-negative conductances with
+    positive harmonic denominator `w1*g2 + w2*g1 > 0`, the cleared-denominator
+    series conductance never exceeds the arithmetic conductance, and is strictly
+    smaller whenever `g1 != g2`. -/
+theorem wiener_series_le_parallel
+    (w1 w2 g1 g2 : Int)
+    (hw1 : 0 < w1) (hw2 : 0 < w2) (_hden : 0 < serDen w1 w2 g1 g2) :
+    (w1 + w2) * serNum w1 w2 g1 g2 ≤ parNum w1 w2 g1 g2 * serDen w1 w2 g1 g2 ∧
+    (g1 ≠ g2 → (w1 + w2) * serNum w1 w2 g1 g2 < parNum w1 w2 g1 g2 * serDen w1 w2 g1 g2) := by
+  have hgap := wiener_cleared_gap_identity w1 w2 g1 g2
+  unfold wienerGapCleared at hgap
+  have hwpos : 0 < w1 * w2 := Int.mul_pos hw1 hw2
+  have hsq : 0 ≤ (g1 - g2) * (g1 - g2) := by
+    by_cases h : 0 ≤ g1 - g2
+    · exact Int.mul_nonneg h h
+    · have hneg : 0 ≤ -(g1 - g2) := by omega
+      have hprod := Int.mul_nonneg hneg hneg
+      have heq : (-(g1 - g2)) * (-(g1 - g2)) = (g1 - g2) * (g1 - g2) := Int.neg_mul_neg (g1 - g2) (g1 - g2)
+      omega
+  have hnonneg : 0 ≤ w1 * w2 * ((g1 - g2) * (g1 - g2)) :=
+    Int.mul_nonneg (Int.le_of_lt hwpos) hsq
+  refine ⟨by omega, ?_⟩
+  intro hne
+  have hsqpos : 0 < (g1 - g2) * (g1 - g2) := by
+    by_cases h : 0 < g1 - g2
+    · exact Int.mul_pos h h
+    · have hneg : 0 < -(g1 - g2) := by omega
+      have hprod := Int.mul_pos hneg hneg
+      have heq : (-(g1 - g2)) * (-(g1 - g2)) = (g1 - g2) * (g1 - g2) := Int.neg_mul_neg (g1 - g2) (g1 - g2)
+      omega
+  have hpos : 0 < w1 * w2 * ((g1 - g2) * (g1 - g2)) := Int.mul_pos hwpos hsqpos
+  omega
+
+/-- Theorem 4 (`wiener_equality_iff_uniform`):
+    For positive weights `w1 > 0, w2 > 0`, cleared-denominator arithmetic and
+    harmonic conductances coincide if and only if `g1 = g2`. -/
+theorem wiener_equality_iff_uniform
+    (w1 w2 g1 g2 : Int) (hw1 : 0 < w1) (hw2 : 0 < w2) :
+    parNum w1 w2 g1 g2 * serDen w1 w2 g1 g2 = (w1 + w2) * serNum w1 w2 g1 g2 ↔ g1 = g2 := by
+  have hgap := wiener_cleared_gap_identity w1 w2 g1 g2
+  unfold wienerGapCleared at hgap
+  constructor
+  · intro heq
+    have hz : w1 * w2 * ((g1 - g2) * (g1 - g2)) = 0 := by omega
+    have hwne : w1 * w2 ≠ 0 := Int.ne_of_gt (Int.mul_pos hw1 hw2)
+    have hsq0 : (g1 - g2) * (g1 - g2) = 0 := by
+      rcases Int.mul_eq_zero.mp hz with h | h
+      · exact absurd h hwne
+      · exact h
+    have hd0 : g1 - g2 = 0 := by
+      rcases Int.mul_eq_zero.mp hsq0 with h | h <;> exact h
+    omega
+  · intro heq
+    subst heq
+    have hz : w1 * w2 * ((g1 - g1) * (g1 - g1)) = 0 := by simp
+    omega
+
+/-- Theorem 5 (`poiseuille_half_radius_bottleneck_witness`):
+    For a two-segment circular tube `(w1=9, w2=1)` with baseline radius `r1=2` (`g1=16`)
+    and a 10% half-radius throat `r2=1` (`g2=1`), void volume stays `37/40` (92.5%) and
+    arithmetic mean stays `145/10` (14.5), yet series conductance drops to `32/5` (6.4),
+    a 60% reduction from the uniform `16` pipe (`32/5 = (2/5) * 16`) and a `145/64`
+    overprediction by the arithmetic mean. -/
+theorem poiseuille_half_radius_bottleneck_witness :
+    let vVoid : Int := 9 * (2 * 2) + 1 * (1 * 1)
+    let vFull : Int := 10 * (2 * 2)
+    vVoid = 37 ∧
+    vFull = 40 ∧
+    parNum 9 1 16 1 = 145 ∧
+    serNum 9 1 16 1 = 160 ∧
+    serDen 9 1 16 1 = 25 ∧
+    serNum 9 1 16 1 * 5 = 32 * serDen 9 1 16 1 ∧
+    32 * 5 = 2 * (16 * 5) ∧
+    parNum 9 1 16 1 * serDen 9 1 16 1 * 64 = 145 * ((9 + 1) * serNum 9 1 16 1) := by
+  unfold parNum serNum serDen
+  omega
+
+/-- Theorem 6 (`poiseuille_quarter_radius_throat_witness`):
+    At quarter throat radius (`r1=4, r2=1 -> g1=256, g2=1`, equivalent to `r2/r1 = 1/4`)
+    over `w2=1` of `10` units, void fraction remains `145/160` (90.625%), yet the ratio
+    `G_par / G_ser = 122165 / 5120` exceeds `23` (`23.86x` overprediction). -/
+theorem poiseuille_quarter_radius_throat_witness :
+    let vVoid : Int := 9 * (4 * 4) + 1 * (1 * 1)
+    let vFull : Int := 10 * (4 * 4)
+    vVoid = 145 ∧
+    vFull = 160 ∧
+    parNum 9 1 256 1 = 2305 ∧
+    serNum 9 1 256 1 = 2560 ∧
+    serDen 9 1 256 1 = 265 ∧
+    parNum 9 1 256 1 * serDen 9 1 256 1 = 610825 ∧
+    (9 + 1) * serNum 9 1 256 1 = 25600 ∧
+    23 * ((9 + 1) * serNum 9 1 256 1) < parNum 9 1 256 1 * serDen 9 1 256 1 := by
+  unfold parNum serNum serDen
+  omega
+
+/-- Theorem 7 (`pinched_throat_positive_volume_witness`):
+    When the 10% throat closes completely (`r2=0, g2=0`), void volume remains `36/40`
+    (90.0%) and arithmetic conductance remains `144/10` (14.4 > 0), while the series
+    conductance numerator vanishes (`serNum = 0`) with positive denominator (`serDen = 16`). -/
+theorem pinched_throat_positive_volume_witness :
+    let vVoid : Int := 9 * (2 * 2) + 1 * (0 * 0)
+    let vFull : Int := 10 * (2 * 2)
+    vVoid = 36 ∧
+    vFull = 40 ∧
+    parNum 9 1 16 0 = 144 ∧
+    0 < parNum 9 1 16 0 ∧
+    serNum 9 1 16 0 = 0 ∧
+    serDen 9 1 16 0 = 16 ∧
+    0 < serDen 9 1 16 0 := by
+  unfold parNum serNum serDen
+  omega
+
+/-- Exact 4-node Wheatstone bridge effective conductance numerator
+    for edges `a = g01, b = g02, c = g13, d = g23, e = g12`. -/
+def wheatstoneNum (a b c d e : Int) : Int :=
+  e * (a + b) * (c + d) + a * c * (b + d) + b * d * (a + c)
+
+/-- Exact 4-node Wheatstone bridge effective conductance denominator. -/
+def wheatstoneDen (a b c d e : Int) : Int :=
+  e * (a + b + c + d) + (a + c) * (b + d)
+
+/-- Theorem 8 (`wheatstone_cross_throat_identity`):
+    For all integers `a, b, c, d, e1, e2`, the cross-multiplied difference of
+    4-node Wheatstone effective conductance between cross-throat values `e2` and `e1`
+    factors unconditionally as `(e2 - e1) * (a*d - b*c)^2`. -/
+theorem wheatstone_cross_throat_identity (a b c d e1 e2 : Int) :
+    wheatstoneNum a b c d e2 * wheatstoneDen a b c d e1 -
+      wheatstoneNum a b c d e1 * wheatstoneDen a b c d e2 =
+    (e2 - e1) * ((a * d - b * c) * (a * d - b * c)) := by
+  unfold wheatstoneNum wheatstoneDen
+  grind
+
+/-- Theorem 9 (`wheatstone_balanced_and_rayleigh_monotonicity`):
+    Under non-negative conductances and positive denominators (`0 < wheatstoneDen`),
+    (i) Balanced-bridge invariance: when `a*d = b*c`, `G_eff(e2) = G_eff(0)`.
+    (ii) Cross-throat Rayleigh monotonicity: when `e1 <= e2`, cleared-denominator
+         `G_eff(e1) <= G_eff(e2)` (with positive denominators preserving quotient order). -/
+theorem wheatstone_balanced_and_rayleigh_monotonicity
+    (a b c d e1 e2 : Int)
+    (_hden0 : 0 < wheatstoneDen a b c d 0)
+    (_hden1 : 0 < wheatstoneDen a b c d e1)
+    (_hden2 : 0 < wheatstoneDen a b c d e2) :
+    (a * d = b * c →
+      wheatstoneNum a b c d e2 * wheatstoneDen a b c d 0 =
+        wheatstoneNum a b c d 0 * wheatstoneDen a b c d e2) ∧
+    (e1 ≤ e2 →
+      wheatstoneNum a b c d e1 * wheatstoneDen a b c d e2 ≤
+        wheatstoneNum a b c d e2 * wheatstoneDen a b c d e1) := by
+  constructor
+  · intro hbal
+    have hid := wheatstone_cross_throat_identity a b c d 0 e2
+    have hz : a * d - b * c = 0 := by omega
+    rw [hz] at hid
+    simp only [Int.mul_zero] at hid
+    omega
+  · intro hle
+    have hid := wheatstone_cross_throat_identity a b c d e1 e2
+    have hde : 0 ≤ e2 - e1 := by omega
+    have hsq : 0 ≤ (a * d - b * c) * (a * d - b * c) := by
+      by_cases h : 0 ≤ a * d - b * c
+      · exact Int.mul_nonneg h h
+      · have hneg : 0 ≤ -(a * d - b * c) := by omega
+        have hprod := Int.mul_nonneg hneg hneg
+        have heq : (-(a * d - b * c)) * (-(a * d - b * c)) =
+            (a * d - b * c) * (a * d - b * c) := Int.neg_mul_neg _ _
+        omega
+    have hprod : 0 ≤ (e2 - e1) * ((a * d - b * c) * (a * d - b * c)) :=
+      Int.mul_nonneg hde hsq
+    omega
+
+/-- Theorem 10 (`asymmetric_bridge_and_isolated_sink_witness`):
+    (i) On the asymmetric pore bridge `(16, 1, 1, 16)`, opening cross-throat `e` from `0` to `16`
+        lifts `G_eff` from `32/17` (`544/289`) to `304/49` (`5168/833`), a `323/98 > 3` gain.
+    (ii) On the isolated-sink graph `(16, 16, 0, 0, 16)`, edge conductances sum to `48 > 0`
+         (mean `9.6`), yet sink degree `c + d = 0` and `wheatstoneNum = 0`. -/
+theorem asymmetric_bridge_and_isolated_sink_witness :
+    wheatstoneNum 16 1 1 16 0 = 544 ∧
+    wheatstoneDen 16 1 1 16 0 = 289 ∧
+    544 * 17 = 32 * 289 ∧
+    wheatstoneNum 16 1 1 16 16 = 5168 ∧
+    wheatstoneDen 16 1 1 16 16 = 833 ∧
+    5168 * 49 = 304 * 833 ∧
+    304 * 17 * 98 = 323 * (32 * 49) ∧
+    (16 + 16 + 0 + 0 + 16 : Int) = 48 ∧
+    wheatstoneNum 16 16 0 0 16 = 0 := by
+  unfold wheatstoneNum wheatstoneDen
+  omega
+
+/-- Five distinct transport regime classes for ES.14's diagnostic table. -/
+inductive RegimeClass where
+  | passUniform
+  | failThinNeck
+  | rejectPinchedTube
+  | rejectIsolatedSink
+  | failThermalShunt
+  deriving DecidableEq, Repr
+
+/-- Deterministic arithmetic classifier mapping `(isParallel, isBridge, stConnected, gNum, gDen, thrNum, thrDen)`
+    to one of the five distinct regime classes. -/
+def classifyRegime
+    (isParallel isBridge stConnected : Bool)
+    (gNum gDen thrNum thrDen : Int) : RegimeClass :=
+  if isParallel then
+    if gNum * thrDen ≤ thrNum * gDen then .passUniform else .failThermalShunt
+  else if !stConnected then
+    if isBridge then .rejectIsolatedSink else .rejectPinchedTube
+  else if thrNum * gDen ≤ gNum * thrDen then
+    .passUniform
+  else
+    .failThinNeck
+
+/-- Theorem 11 (`parallel_thermal_bridge_and_five_regime_separation`):
+    (i) 1D parallel thermal-bridge dual `(w1=9, g1=1; w2=1, g2=16)`: parallel conductance
+        `5/2 = 2.50` exceeds harmonic proxy `32/29` by the exact ratio `145/64 > 2`.
+    (ii) Evaluating `classifyRegime` directly on the five regimes' arithmetic parameters
+         assigns five pairwise distinct regime classes. -/
+theorem parallel_thermal_bridge_and_five_regime_separation :
+    let r1 := classifyRegime false false true (serNum 9 1 16 16) (serDen 9 1 16 16) 8 1
+    let r2 := classifyRegime false false true (serNum 9 1 16 1) (serDen 9 1 16 1) 8 1
+    let r3 := classifyRegime false false false (serNum 9 1 16 0) (serDen 9 1 16 0) 8 1
+    let r4 := classifyRegime false true false (wheatstoneNum 16 16 0 0 16) (wheatstoneDen 16 16 0 0 16) 3 2
+    let r5 := classifyRegime true false true (parNum 9 1 1 16) (9 + 1) 3 2
+    parNum 9 1 1 16 = 25 ∧
+    serNum 9 1 1 16 = 160 ∧
+    serDen 9 1 1 16 = 145 ∧
+    parNum 9 1 1 16 * 2 = 5 * (9 + 1) ∧
+    serNum 9 1 1 16 * 29 = 32 * serDen 9 1 1 16 ∧
+    parNum 9 1 1 16 * serDen 9 1 1 16 * 64 = 145 * ((9 + 1) * serNum 9 1 1 16) ∧
+    r1 = .passUniform ∧
+    r2 = .failThinNeck ∧
+    r3 = .rejectPinchedTube ∧
+    r4 = .rejectIsolatedSink ∧
+    r5 = .failThermalShunt := by
+  unfold classifyRegime parNum serNum serDen wheatstoneNum wheatstoneDen
+  decide
+
+end Informatico.Essays.ES14
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

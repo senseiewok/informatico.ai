@@ -164,8 +164,8 @@ FOLIO = {
     'volume': 7,
     'volume_code': 'VOL. 07',
     # Counted from the built page on 2026-11-29: 5,635 words in 71 <p> paragraphs; 24 minutes at about 230 words a minute.
-    'reading_time': '24 MIN READ',
-    'word_count': '5,600 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,590 WORDS',
     'scite': {
         'doi': '10.1260/0266351991494722',
         'fetched_on': '2026-11-29',
@@ -184,8 +184,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '24 MIN READ',
-    'word_count': '5,600 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,590 WORDS',
     'parent_folios': ['A.15', 'A.01'],
     'lineage_mode': 'CONTINUATION · Continues A.15 Cable Nets & the Force Density Method and A.01 Funicular Thrust Surfaces',
     'scite': FOLIO['scite'],
@@ -385,6 +385,7 @@ ES_TRANSLATION = {
         'dejando que la red oscile y quitándole energía hasta que se detiene. El resultado coincide con la solución directa '
         '(flecha central de 1.974 m), y un límite en forma cerrada, 0.2264 s con q = 10 kN/m y m = 1 t, dice qué tan grande puede ser el paso de tiempo.'
     ),
+    'act1_title_es': 'Acto I — Una red que se suelta encuentra su propia forma',
     'why_es': (
         'Relajar la red se parece a dejar rodar una bola hacia el fondo de un tazón: la bola se pasa, se mece de un lado a otro hasta '
         'que la fricción gana. Aquí el tazón es la energía almacenada de la red, y como la fricción real tardaría demasiados pasos, '

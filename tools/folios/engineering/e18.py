@@ -221,7 +221,7 @@ LONGFORM_DATA = {
     'act1_body': (
         'What do real homes show? Manuel Lämmle and colleagues (2023, DOI 10.1002/ente.202300379) measured heat pumps in existing homes, and we read much of '
         'that paper. Among the 58 systems they re-examined, the median air-source machine delivered 3.3 units of '
-        'room heat per unit of electricity over a year. Homes with radiators had a median of 3.2 and homes with '
+        'room heat per unit of electricity over a year. The paper also sorts the same systems by how heat reaches the room: homes with radiators had a median of 3.2 and homes with '
         'floor heating 4.2, which the authors put down mainly to water temperature: 38.9 °C on average for radiators and 33.2 °C for floors. For a wider view, Iain Staffell, Dan Brett, Nigel Brandon, and Adam Hawkes (2012, DOI 10.1039/c2ee22653g) reviewed domestic heat pumps; we read the abstract only.'
         '\n\n'
         'Simon Jurkschat and colleagues (2023, DOI 10.3390/en16217352) studied measurements from 100 apartment '
@@ -569,7 +569,7 @@ ES_TRANSLATION = {
     'act1_body_es': (
         '¿Qué muestran las casas reales? Manuel Lämmle y colegas (2023, DOI 10.1002/ente.202300379) midieron bombas de calor en viviendas existentes, '
         'y leímos buena parte de ese artículo. Entre los 58 sistemas que volvieron a examinar, la mediana de los '
-        'equipos de aire fue de 3.3 unidades de calor por unidad de electricidad a lo largo de un año. Las casas con '
+        'equipos de aire fue de 3.3 unidades de calor por unidad de electricidad a lo largo de un año. El artículo también agrupa los mismos sistemas según cómo llega el calor al cuarto: las casas con '
         'radiadores tuvieron una mediana de 3.2 y las de piso radiante, 4.2; el grupo lo atribuye sobre todo a la '
         'temperatura del agua: 38.9 °C en promedio con radiadores y 33.2 °C con piso radiante. Para una mirada más amplia, Iain Staffell, Dan Brett, Nigel Brandon y Adam Hawkes (2012, DOI 10.1039/c2ee22653g) revisaron las bombas de calor domésticas; solo leímos el resumen.'
         '\n\n'
@@ -919,11 +919,12 @@ PLAIN_SPINE['page'] = [('Frontier discovery', 'What this page shows'),
  ('under governing law', 'It feeds this rule:'),
  ('bajo la ley gobernante', 'Alimenta esta regla:'),
  ('Mecanismo T&eacute;cnico, Fuerzas en Competencia y Umbral Cr&iacute;tico:', 'Los números:'),
- ('no asesoría médica', 'no es asesoría profesional'),
- ('<strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de '
-  'conservación y radar polar) permiten explorar los umbrales críticos directamente en el navegador.',
-  '<strong>Acto III — Laboratorio:</strong> dos deslizadores, el del agua y el del aire exterior, muestran la electricidad, el piso y cuál pérdida queda primero en cada '
-  'orden.')]
+ ('no asesoría médica', 'no es asesoría profesional')]
+# The folio's own Act III line in the Spanish summary.
+PLAIN_SPINE['act3_es'] = (
+    '<strong>Acto III — Laboratorio:</strong> dos deslizadores, el del agua y el del aire exterior, muestran la electricidad, el piso y cuál '
+    'pérdida queda primero en cada orden.'
+)
 PLAIN_SPINE['headline_es'] = 'La misma bomba de calor tiene dos pérdidas mayores, según cuál arregles primero'
 
 LONGFORM_DATA['plain_spine'] = PLAIN_SPINE

@@ -36,4 +36,4 @@ The reference values above are stated in the essay. No script in this repository
 - What the essay compares against: Challenge.lean 868 bytes · 60,475 modules · 29,511 theorems · 1,052,234 declarations (repository README; not rebuilt by this site)
 
 ## Recent research context
-- **From One 868-Byte Statement to Four Independent Lean Kernels**: Between August and November 2026, Lean 4 formalizations across Fermat’s Last Theorem, zeta zeros (arXiv:2608.13637), 3SUM–APSP (arXiv:2610.06783), and the Riemann Hypothesis motivated Lean 4.35.0’s multi-kernel checker (lake check --paranoid) combining nanoda, lean4lean, con-leche, and con-ron alongside sealed Challenge.lean comparisons.
+- **From One 868-Byte Statement to Four Independent Lean Kernels**: Between August and November 2026, Lean 4 formalizations of Fermat’s Last Theorem, zeta zeros (arXiv:2608.13637), 3SUM and APSP (arXiv:2610.06783), and the Riemann Hypothesis appeared; in the same months Lean 4.35.0 added a multi-kernel checker (lake check --paranoid) combining nanoda, lean4lean, con-leche, and con-ron alongside sealed Challenge.lean comparisons.

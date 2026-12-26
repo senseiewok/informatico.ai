@@ -119,8 +119,8 @@ FOLIO = {'folio_id': 'E.09',
                         'withdrawn in REV 1.1: these are model values, not measurements.'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+ 'reading_time': '10 MIN READ',
+ 'word_count': '2,540 WORDS',
  'scite': {'doi': '10.1016/j.ecoleng.2008.12.036',
            'fetched_on': '2026-11-08',
            'citing_publications': 1593,
@@ -133,8 +133,8 @@ FOLIO = {'folio_id': 'E.09',
                       'publications (17 supporting, 817 mentioning, 4 contrasting) and no '
                       'retraction notice. These counts describe that one paper, not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+LONGFORM_DATA = {'reading_time': '10 MIN READ',
+ 'word_count': '2,540 WORDS',
  'parent_folios': ['E.01', 'E.07'],
  'lineage_mode': 'CONTINUATION · Continues E.01 Capillary Percolation & E.07 Bridge Fatigue SHM',
  'scite': {'doi': '10.1016/j.ecoleng.2008.12.036',
@@ -148,8 +148,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                       '10.1016/j.ecoleng.2008.12.036), fetched 2026-11-08: 1,593 citing '
                       'publications (17 supporting, 817 mentioning, 4 contrasting) and no '
                       'retraction notice. These counts describe that one paper, not this folio.'},
- 'act1_title': 'Act I — Picking Up the Thread from E.01 & E.07: From Roman Pozzolanic Seawalls to '
-               'Living Self-Healing Concrete',
+ 'act1_title': 'Act I — From Roman volcanic ash to bacteria in concrete',
  'act1_dropcap': 'Concrete is strong in compression and weak in tension, so it cracks and lets '
                  'water and salts reach embedded steel (Van Tittelboom & De Belie 2013, DOI '
                  '10.3390/ma6062182). In the first century BCE, Vitruvius described how volcanic '
@@ -393,7 +392,8 @@ DISPATCH = {'kicker': 'FRONTIER CIVIL MATERIALS DISPATCH · CONTINUING E.01 & E.
 META_3D = ('Lucas–Washburn Capillary & Calcite Self-Healing Fissure',
  'X: Crack Width Coordinate w · Z: Capillary Depth z(t) · Y: CaCO₃ Mineralization & CWI Recovery')
 
-ES_TRANSLATION = {'title_es': 'Concreto Autocurativo Bacteriano y Cristalino: Imbibición Capilar de Lucas–Washburn, '
+ES_TRANSLATION = {'act1_title_es': 'Acto I — De la ceniza volcánica romana a las bacterias en el concreto',
+                  'title_es': 'Concreto Autocurativo Bacteriano y Cristalino: Imbibición Capilar de Lucas–Washburn, '
              'Precipitación de Calcita de Fick–Michaelis–Menten y Gemelos Digitales de Ondas Coda',
  'subtitle_es': 'Continuando los Folios E.01 y E.07: cómo esporas de Bacillus (Jonkers et al. 2010) '
                 'y aditivos cristalinos (Van Tittelboom & De Belie 2013) pueden sellar '

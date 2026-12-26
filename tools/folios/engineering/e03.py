@@ -238,23 +238,20 @@ FOLIO = {
     ],
     'volume': 2,
     'volume_code': 'VOL. 02',
-    'reading_time': '20 MIN READ',
-    'word_count': '4,220 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,460 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '4,220 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,460 WORDS',
     'scite': _SCITE_RECORD,
     'why_it_matters': (
         'Low-frequency hum from fans and ducts passes through thin walls unless narrow internal '
         'passages turn that oscillating air motion into trace heat.'
     ),
-    'act1_title': (
-        "Act I — Helmholtz Resonators, Rayleigh's Viscothermal Layers, and Deep-Subwavelength "
-        'Metamaterials'
-    ),
+    'act1_title': "Act I — Helmholtz's hollow vessels with narrow necks",
     'act1_dropcap': _DROPCAP,
     'act1_plain_bridge': _PLAIN_BRIDGE,
     'act1_body': (
@@ -476,6 +473,7 @@ META_3D = (
 )
 
 ES_TRANSLATION = {
+    'act1_title_es': 'Acto I — Los recipientes huecos de cuello estrecho de Helmholtz',
     'title_es': (
         'Arreglos de Metamateriales Acústicos Sub-Longitud de Onda de Helmholtz y '
         'Amortiguamiento Viscotérmico'

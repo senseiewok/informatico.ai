@@ -6,9 +6,9 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ---
 # One Stone Forest, Eight Moves · Stereotomy & Mechanics Lab (CC.02)
 
-> **Boundary (`EN`):** Independent educational monograph. Values labeled MODEL illustrate geometric and structural mechanisms only and are not engineering calculations for construction. Basilica dimensions are attributed to Basílica de la Sagrada Família; post-tensioned panel systems are attributed to Ingenia / Arup; peer-reviewed papers were checked in Crossref and Scite on 2026-11-15 with zero retractions.
+> **Boundary (`EN`):** Independent educational monograph. Values labeled MODEL illustrate geometric and structural mechanisms only and are not engineering calculations for construction. Basilica dimensions are attributed to Basílica de la Sagrada Família; post-tensioned panel systems are attributed to Ingenia / Arup; the 24 cited works (22 journal articles, one book chapter and one conference abstract) were looked up in Crossref and Scite on 2026-12-26, and no retraction notice was found for any of them.
 >
-> **Límite (`ES-MX`):** Monografía educativa independiente. Los valores marcados MODELO ilustran mecanismos geométricos y estructurales únicamente y no constituyen dictámenes ni cálculos de obra. Las dimensiones de la Basílica se atribuyen a Basílica de la Sagrada Família; los paneles pretensados a Ingenia / Arup; los artículos arbitrados se verificaron en Crossref y Scite el 2026-11-15 sin retractaciones.
+> **Límite (`ES-MX`):** Monografía educativa independiente. Los valores marcados MODELO ilustran mecanismos geométricos y estructurales únicamente y no constituyen dictámenes ni cálculos de obra. Las dimensiones de la Basílica se atribuyen a Basílica de la Sagrada Família; los paneles pretensados a Ingenia / Arup; las 24 obras citadas (22 artículos de revista, un capítulo de libro y un resumen de congreso) se consultaron en Crossref y Scite el 2026-12-26, sin que se encontrara ningún aviso de retractación.
 
 ## 1. Page and files
 - **Page**: https://informatico.ai/architecture/sagrada-familia/#part-6 (Spanish: https://informatico.ai/es-mx/architecture/sagrada-familia/#part-6)

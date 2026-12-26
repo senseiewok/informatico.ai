@@ -31,8 +31,9 @@ Model scope & caveats:
   - Illustrative closed-form hydraulic model for a single unskewed circular pier in uniform
     cohesionless sand/gravel under clear-water flow (0.45 <= V_1 / V_c <= 1.00); not a bridge foundation
     design calculation.
-  - Does not cover live-bed sediment transport (V_1 / V_c > 1.0), graded armor-layer breach ("armor-break"
-    scour, Kabiri-Samani et al. 2026), multi-peak flood deposition/erosion memory (Link et al. 2020),
+  - Does not cover live-bed sediment transport (V_1 / V_c > 1.0), beds with a coarse armor layer over finer
+    sediment (Kabiri-Samani et al. 2026 tested piers with an armor layer), multi-peak flood
+    deposition/erosion memory (Link et al. 2020),
     cohesive clays, debris rafts, or complex pier/pile-cap geometries.
 
 Planted-defect mode (`--planted-defect`):

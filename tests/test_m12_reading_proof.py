@@ -882,7 +882,7 @@ class PolishAndAccuracy(unittest.TestCase):
                 self.assertIn(section.esc(section.WHY_EN), hero)
                 self.assertNotIn("data-m12-second-topic", page)
                 bar = re.search(r'<nav class="tp-act-jump-bar".*?</nav>', page, re.S).group(0)
-                self.assertEqual(len(re.findall(r'class="tp-act-pill', bar)), 8, "the jump bar keeps its eight pills")
+                self.assertEqual(len(re.findall(r'class="tp-act-pill', bar)), 9, "the jump bar keeps its eight section pills and Play")
         from folio_puzzles_data import FOLIO_PUZZLES  # noqa: PLC0415
         self.assertIn("Reading a Machine-Checked Proof", FOLIO_PUZZLES["m12"]["title_en"])
         self.assertIn("ML-KEM", FOLIO_PUZZLES["m19"]["title_en"])
@@ -1520,7 +1520,7 @@ class BrowserLogicUnderNode(unittest.TestCase):
         self.assertEqual([x[1:] for x in mo["tourDeepLink"]], [[False, None], [False, None], [False, None], [True, "location"]])
         # Round-2 self-description, Spanish completeness, and accuracy regressions
         for lang, page in (("en", PAGES["en"].read_text(encoding="utf-8")), ("es", PAGES["es"].read_text(encoding="utf-8"))):
-            self.assertIn("28 min", page.lower(), lang)
+            self.assertIn("26 min", page.lower(), lang)
             self.assertIn('data-m12-tour-nav', page, lang)
             self.assertNotIn('class="tp-audio-scope', page, lang)
             self.assertNotIn("II.4 · ML-KEM Counterfactual", page, lang)

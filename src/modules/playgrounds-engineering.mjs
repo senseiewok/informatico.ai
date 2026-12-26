@@ -353,11 +353,13 @@ function e01(pg) {
     pg.text(pg.L("pc threshold", "umbral pc"), gx + 46, threshY + 17, { size: 10, color: pal.slate });
 
     pg.text(pg.L(`Wet pores: ${wetCount}`, `Poros mojados: ${wetCount}`), px + 14, py + 264, {
+      readout: true,
       size: 12,
       font: "mono",
       color: pal.prussian,
     });
     pg.text(pg.L(`Reach: row ${maxDepth}/10`, `Alcance: fila ${maxDepth}/10`), px + 14, py + 284, {
+      readout: true,
       size: 12,
       font: "mono",
       color: pal.graphite,
@@ -600,10 +602,11 @@ function e02(pg) {
     pg.text(pg.L(m.f.en, m.f.es), px + 14, py + 70, { size: 15, weight: "700", color: pal.ink });
 
     pg.text(pg.L("Wall Shear τw", "Corte en pared τw"), px + 14, py + 104, { size: 10, color: pal.slate });
-    pg.text(`${m.tauWall.toFixed(1)} Pa`, px + 14, py + 122, { size: 15, font: "mono", color: pal.prussian });
+    pg.text(`${m.tauWall.toFixed(1)} Pa`, px + 14, py + 122, { readout: ["Wall shear τw", "Corte en pared τw"], size: 15, font: "mono", color: pal.prussian });
 
     pg.text(pg.L("Yield Stress τ0", "Fluencia límite τ0"), px + 14, py + 156, { size: 10, color: pal.slate });
     pg.text(`${m.f.tau0.toFixed(0)} Pa`, px + 14, py + 174, {
+      readout: ["Yield stress τ0", "Fluencia límite τ0"],
       size: 15,
       font: "mono",
       color: m.f.tau0 > 0 ? pal.minium : pal.verdigris,
@@ -846,6 +849,7 @@ function e03(pg) {
     drawPanel(pg, px, py, pw, ph, pg.L("TRANSMISSION", "TRANSMISIÓN"));
 
     pg.text(`${Math.round(st.trans * 100)}%`, px + pw / 2, py + 70, {
+      readout: ["Passes through", "Atraviesa el muro"],
       align: "center",
       size: 26,
       weight: "700",
@@ -859,6 +863,7 @@ function e03(pg) {
     });
 
     pg.text(`${Math.round(st.abs * 100)}%`, px + pw / 2, py + 150, {
+      readout: ["Trapped", "Atrapada"],
       align: "center",
       size: 22,
       weight: "700",
@@ -873,6 +878,7 @@ function e03(pg) {
 
     const dbDrop = -10 * Math.log10(Math.max(0.01, st.trans));
     pg.text(`-${dbDrop.toFixed(1)} dB`, px + pw / 2, py + 216, {
+      readout: ["Level change", "Cambio de nivel"],
       align: "center",
       size: 15,
       weight: "700",
@@ -1086,7 +1092,7 @@ function e04(pg) {
       pg.roundRect(bx, by, 24, bh, 6, pal.deep, pal.ruleStrong, 1);
       const fh = Math.max(6, ((b.val - 5) / 85) * bh);
       pg.roundRect(bx, by + bh - fh, 24, fh, 6, b.col);
-      pg.text(`${b.val.toFixed(0)}°`, bx + 12, by - 8, { align: "center", size: 11, font: "mono", color: b.col });
+      pg.text(`${b.val.toFixed(0)}°`, bx + 12, by - 8, { readout: [null, ["Hot side out", "Salida caliente"], null, ["Cold side out", "Salida fría"]][idx], align: "center", size: 11, font: "mono", color: b.col });
       pg.text(pg.L(b.lblEn, b.lblEs), bx + 12, by + bh + 15, { align: "center", size: 9, color: pal.slate });
     });
 
@@ -1311,10 +1317,11 @@ function e05(pg) {
     );
 
     pg.text(pg.L("Pore Pressure u", "Presión de poro u"), px + 14, py + 158, { size: 10, color: pal.slate });
-    pg.text(`${st.poreKpa.toFixed(0)} kPa`, px + 14, py + 176, { size: 14, font: "mono", color: pal.sienna });
+    pg.text(`${st.poreKpa.toFixed(0)} kPa`, px + 14, py + 176, { readout: ["Pore pressure u", "Presión de poro u"], size: 14, font: "mono", color: pal.sienna });
 
     pg.text(pg.L("Settlement", "Asentamiento"), px + 14, py + 210, { size: 10, color: pal.slate });
     pg.text(`${st.settleMm.toFixed(1)} mm`, px + 14, py + 230, {
+      readout: ["Settlement", "Asentamiento"],
       size: 18,
       weight: "700",
       font: "mono",
@@ -1374,7 +1381,7 @@ function e06(pg) {
     const isoDriftMm = Math.round(g * 22);
     pg.setInsight(
       `At ${g.toFixed(2)}g: Fixed-base hospital whips (~${fixDriftMm} mm peak roof drift, ~2.1× floor acceleration) while Base-Isolated hospital glides softly on lead-rubber bearings (~${isoDriftMm} mm peak drift).`,
-      `A ${g.toFixed(2)}g: El hospital de base fija se azota (~${fixDriftMm} mm de deriva pico), mientras el hospital con aislamiento sísmico se desliza con calma (~${isoDriftMm} mm pico).`
+      `A ${g.toFixed(2)}g: El hospital de base fija se sacude (~${fixDriftMm} mm de deriva pico), mientras el hospital con aislamiento sísmico se desliza con calma (~${isoDriftMm} mm pico).`
     );
   }
 
@@ -1551,6 +1558,7 @@ function e06(pg) {
         cx,
         78,
         {
+          readout: [isolated ? "Drift, isolated" : "Drift, fixed base", isolated ? "Deriva, aislado" : "Deriva, base fija"],
           align: "center",
           fill: accentCol,
           stroke: accentCol,
@@ -1781,6 +1789,7 @@ function e07(pg) {
 
     pg.text(pg.L("Deck Twist", "Giro Torsional"), px + 14, py + 164, { size: 10, color: pal.slate });
     pg.text(`${Math.abs((twist * 180) / Math.PI).toFixed(1)}°`, px + 14, py + 184, {
+      readout: ["Deck twist", "Giro del tablero"],
       size: 16,
       font: "mono",
       color: st.flutter ? pal.minium : pal.verdigris,
@@ -2007,6 +2016,7 @@ function e08(pg) {
       220,
       374,
       {
+        readout: ["Peak dip", "Hundimiento máximo"],
         align: "center",
         fill: faceMode === "balanced" ? pal.verdigris : pal.minium,
         stroke: faceMode === "balanced" ? pal.verdigris : pal.minium,
@@ -2691,6 +2701,7 @@ function e11(pg) {
     drawPanel(pg, px, py, pw, ph, pg.L("BONE EFFICIENCY", "EFICIENCIA ÓSEA"));
 
     pg.text(`${st.vol}%`, px + pw / 2, py + 76, {
+      readout: ["Concrete remaining", "Material restante"],
       align: "center",
       size: 28,
       weight: "700",
@@ -2700,6 +2711,7 @@ function e11(pg) {
     pg.text(pg.L("CONCRETE REMAINING", "MATERIAL RESTANTE"), px + pw / 2, py + 98, { align: "center", size: 10, color: pal.slate });
 
     pg.text(`-${100 - st.vol}%`, px + pw / 2, py + 154, {
+      readout: ["Mass and carbon", "Masa y CO2"],
       align: "center",
       size: 22,
       weight: "700",
@@ -3292,6 +3304,7 @@ function e14(pg) {
     // Right bottom: Stability FS panel (y: 226..370)
     drawPanel(pg, 512, 226, 214, 144, pg.L("SLOPE STABILITY (MODEL)", "ESTABILIDAD (MODELO)"));
     pg.text(`FS = ${st.fs.toFixed(3)}`, 619, 286, {
+      readout: true,
       align: "center",
       size: 24,
       weight: "700",
@@ -3299,6 +3312,7 @@ function e14(pg) {
       color: st.fs >= 1 ? pal.verdigris : pal.minium,
     });
     pg.text(pg.L(`ψ = ${st.psi.toFixed(0)} kPa · σ^s = ${st.sigmaText} kPa`, `ψ = ${st.psi.toFixed(0)} kPa · σ^s = ${st.sigmaText} kPa`), 619, 308, {
+      readout: true,
       align: "center",
       size: 10.5,
       font: "mono",
@@ -3457,6 +3471,7 @@ function e15(pg) {
         b.cx,
         baseLineY + 62,
         {
+          readout: [b.en, b.es],
           align: "center",
           fill: broken ? pal.minium : pal.verdigris,
           stroke: broken ? pal.minium : pal.verdigris,
@@ -3667,6 +3682,7 @@ function e16(pg) {
     pg.text(pg.L("PIT DEPTH", "PROFUNDIDAD"), px + pw / 2, py + 98, { align: "center", size: 10, color: pal.slate });
 
     pg.text(pg.L(`Shape factor: ${st.shapeMult.toFixed(2)}×`, `Factor forma: ${st.shapeMult.toFixed(2)}×`), px + 14, py + 150, {
+      readout: true,
       size: 11,
       font: "mono",
       color: pal.graphite,

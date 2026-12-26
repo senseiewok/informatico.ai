@@ -26,7 +26,9 @@ import re
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e15_diffusive_lag_sieve import (  # noqa: E402
@@ -177,16 +179,17 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
     _require(abs(fd4["f_wall_fd"] - float(th4["f_wall"])) < 1e-5, f"Thomas FD phi=4 f_wall drift: {fd4['f_wall_fd']}")
     _require(abs(fd4["eta_fd"] - float(th4["eta"])) < 5e-5, f"Thomas FD phi=4 eta drift: {fd4['eta_fd']}")
 
-    # 5. Bilingual parity & offline DOI cache
-    bilingual = _check_bilingual_parity()
-    doi_count = _check_cached_dois()
+    if IN_REPO:
+        # 5. Bilingual parity & offline DOI cache
+        bilingual = _check_bilingual_parity()
+        doi_count = _check_cached_dois()
 
     # 6. Lean 4 Prelude companion audit
     lean_path = Path(__file__).resolve().parent / "DiffusiveLagSieve.lean"
     lean_audit = audit_lean_companion(lean_path)
 
     elapsed = round(time.perf_counter() - t0, 4)
-    return {
+    out = {
         "status": "PASS",
         "essay": CODE,
         "slug": SLUG,
@@ -200,12 +203,16 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
         "pde_m_eq_bs": round(pde_bs["m_eq_pde"], 5),
         "thiele_phi4_f_wall": round(float(th4["f_wall"]), 6),
         "thiele_phi4_fd": round(fd4["f_wall_fd"], 6),
-        "bilingual_blocks_checked": bilingual["checked_blocks"],
-        "cached_dois": doi_count,
         "lean_theorems": lean_audit["theorem_count"],
         "lean_compiled": lean_audit["compiled"],
         "lean_version": lean_audit["lean_version"],
     }
+    if IN_REPO:
+        out.update({
+            "bilingual_blocks_checked": bilingual["checked_blocks"],
+            "cached_dois": doi_count,
+        })
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -688,45 +688,6 @@ ESSAY: dict = {
         "9 modos no locales en su(4) para fijar la negatividad BMV en 0.078162."
     ),
     "instrument_kind": "kinematic",
-    "predict": {
-        "question_en": (
-            "An 8-vertex cubic truss has 18 internal degrees of freedom and 12 edge bars (6 floppy modes). "
-            "Suppose you add 6 diagonal braces so E = 18, placing 2 braces across the same flat face while "
-            "leaving the opposite face unbraced—and compare this with imposing all 54 microcausality commutator "
-            "rows on the 15 generators of su(4). What does Gaussian elimination reveal in each space?"
-        ),
-        "question_es": (
-            "Una armadura cúbica de 8 vértices tiene 18 grados internos de libertad y 12 barras de arista (6 modos blandos). "
-            "Supón que añades 6 diagonales hasta E = 18, colocando 2 en una misma cara plana y dejando la cara opuesta "
-            "sin diagonal, y compáralo con imponer las 54 filas conmutadoras de microcausalidad sobre los 15 generadores "
-            "de su(4). ¿Qué revela la eliminación gaussiana en cada espacio?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Scalar counting 18 − 18 = 0 ensures 0 floppy modes in the 18-bar cube, while 54 rows overconstrain su(4) to 0 generators.",
-                "es": "El conteo escalar 18 − 18 = 0 asegura 0 modos blandos en el cubo de 18 barras, mientras 54 filas reducen su(4) a 0 generadores.",
-            },
-            {
-                "id": "b",
-                "en": "Coplanar double-bracing drops rank(R) to 17 (1 floppy mode + 1 self-stress), while the 54 × 15 map on su(4) has rank 9 and nullity 6.",
-                "es": "El doble arriostramiento coplanar baja rank(R) a 17 (1 modo blando + 1 autotensión), mientras el mapa 54 × 15 en su(4) tiene rango 9 y nulidad 6.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "Scalar subtraction D − E = 0 only fixes the difference dim ker C − dim coker C, never the rank itself. "
-            "Putting 2 braces on 1 planar square creates 1 redundant self-stress and leaves 1 unbraced shear mode "
-            "(rank 17, 1 − 1 = 0). On su(4), 45 Jacobi redundancies among the 54 commutator rows leave exact rank 9, "
-            "eliminating all 9 non-local modes and preserving the 6 local su(2)_A ⊕ su(2)_B gauge generators (nullity 6)."
-        ),
-        "explain_es": (
-            "La resta escalar D − E = 0 solo fija la diferencia dim ker C − dim coker C, nunca el rango. "
-            "Poner 2 diagonales en 1 cuadrado plano crea 1 autotensión redundante y deja 1 modo de corte libre "
-            "(rango 17, 1 − 1 = 0). En su(4), 45 redundancias de Jacobi entre las 54 filas dejan rango exacto 9, "
-            "eliminando los 9 modos no locales y conservando los 6 generadores locales su(2)_A ⊕ su(2)_B (nulidad 6)."
-        ),
-    },
     "sections": [
         {
             "id": "rank-nullity-spine",

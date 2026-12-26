@@ -52,7 +52,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - Left panel: Differential gravitational redshift `Δν(t)/ν` and accumulated proper-time step `Δτ(t)` across a two-clock network (`b_1`, baseline `d_c`) during the flyby of an electromagnetically transparent mass `M_DM` (`Λ_EM = 0`). Right panel: Co-located optical-clock portal bound `|d_e|` vs scalar mass `m_φ c²` (`Kennedy 2020`, `Filzinger 2023`) alongside the `d_c = 0` equivalence-principle null for pure gravity (`d_e = 0`).
 - Knockout: turn off universal gravitational coupling (`G_dark = 0`) or set clock baseline `d_c = 0`; the differential proper-time step collapses to `0`.
-- Predict before you reveal: whether two co-located clocks at the same point (`d_c = 0`) can detect a passing mass that couples only through Einstein's metric `g_{μν}` (`d_e = 0`).
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)

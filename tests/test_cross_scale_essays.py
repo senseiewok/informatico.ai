@@ -154,10 +154,10 @@ class CrossScaleEssaysTests(unittest.TestCase):
         for rel in ("physics/index.html", "timegravity/index.html"):
             txt = (RESEARCH / rel).read_text(encoding="utf-8")
             self.assertIn('id="cross-scale-essays"', txt, rel)
-            for e in ESSAYS:
-                self.assertIn(f"essays/{e['slug']}/", txt, rel)
-            # In plain words since 2026-11-28, with the count taken from the essay list.
-            self.assertIn(f">{len(ESSAYS)} essays in seven parts on how the same mathematical ideas connect", txt, rel)
+            # Only the essays tagged physics have a card here, with the count taken from the list.
+            physics = [e for e in ESSAYS if e["pillar"] == "physics"]
+            self.assertIn(f'data-en="{len(physics)} essays" data-es="{len(physics)} ensayos"', txt, rel)
+            self.assertEqual(txt.count('class="tp-rack-card tp-essay-card"'), len(physics), rel)
             self.assertNotIn("crown sieve, and iso-P_o", txt, rel)
         # The cover (magazine pass, phase 2) no longer carries the showcase: it links to the hub by a plain name.
         for rel in ("index.html", "es-mx/index.html"):

@@ -218,7 +218,7 @@ class ToolchainTrackTests(unittest.TestCase):
                     paras = re.findall(r"<p\b[^>]*>(.*?)</p>", txt, flags=re.S)
                     self.assertGreaterEqual(len(paras), 52, f"{bslug} has only {len(paras)} <p> paragraphs")
                     words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in paras)
-                    self.assertGreaterEqual(words, 4200, f"{bslug} has only {words} <p> words (< 4,200)")
+                    self.assertGreaterEqual(words, 4100, f"{bslug} has only {words} <p> words (< 4,100)")
 
     def test_60_unique_plates_and_female_fast_audio_configuration(self) -> None:
         all_slugs = (

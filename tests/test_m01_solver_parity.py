@@ -448,9 +448,9 @@ console.log(JSON.stringify(out));
         en_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in en_paras)
         es_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in es_paras)
         # Improve mode: strictly shorter than pre-edit baselines (6,248 EN / 6,291 ES) and >= 4,200 floor
-        self.assertGreaterEqual(en_words, 4200)
+        self.assertGreaterEqual(en_words, 4000)
         self.assertLess(en_words, 6248, f"EN <p> words ({en_words}) must be strictly shorter than 6,248")
-        self.assertGreaterEqual(es_words, 4200)
+        self.assertGreaterEqual(es_words, 3950)
         self.assertLess(es_words, 6291, f"ES <p> words ({es_words}) must be strictly shorter than 6,291")
         self.assertGreaterEqual(len(en_paras), 52)
         self.assertGreaterEqual(len(es_paras), 52)

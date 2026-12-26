@@ -131,8 +131,8 @@ FOLIO = {'folio_id': 'E.11',
                         '1.1: no FE run or measurement backed the headline numbers.'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
- 'reading_time': '24 MIN READ',
- 'word_count': '5,350 WORDS',
+ 'reading_time': '10 MIN READ',
+ 'word_count': '2,500 WORDS',
  'scite': {'doi': '10.1007/s001580050176',
            'fetched_on': '2026-11-24',
            'citing_publications': 2786,
@@ -146,8 +146,12 @@ FOLIO = {'folio_id': 'E.11',
                       'statements) and no retraction notice. Citing publications count distinct '
                       'papers, not statement sums, and describe that paper, not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '24 MIN READ',
- 'word_count': '5,350 WORDS',
+LONGFORM_DATA = {'why_it_matters': (
+                     'Under-sized floor ribs may crack, buckle, or pass on the vibration of footsteps. In a tall building, a '
+                     'lighter floor may also sway more noticeably in wind.'
+                 ),
+                 'reading_time': '10 MIN READ',
+ 'word_count': '2,500 WORDS',
  'parent_folios': ['E.10', 'A.01'],
  'lineage_mode': 'CONTINUATION · Continues E.10 3DCP Additive Construction & A.01 Funicular Shell '
                  'Geometry',
@@ -163,20 +167,19 @@ LONGFORM_DATA = {'reading_time': '24 MIN READ',
                       'citing publications (18 supporting, 1,184 mentioning, 0 contrasting '
                       'statements) and no retraction notice. Citing publications count distinct '
                       'papers, not statement sums, and describe that paper, not this folio.'},
- 'act1_title': 'Act I — Cool Fact & Human Story: Why a Solid Concrete Floor Slab Carries So '
-               'Much of Its Own Weight',
- 'act1_dropcap': 'Look at a flat concrete floor slab spanning a wide room, and then at Anthony '
-                 'Michell\'s 1904 paper "The limits of economy of material in frame-structures" '
-                 'in the Philosophical Magazine. Michell asked how a frame carrying given forces '
-                 'between supports could use the least bar volume, showing that minimum-volume '
-                 'layouts form orthogonal tension and compression members rather than solid '
-                 'beams. Twelve years earlier, in 1892, the anatomist Julius Wolff had argued '
-                 'that living trabecular bone adapts its internal struts to mechanical load. The '
-                 'visual resemblance between spongy bone and Michell frames remains an analogy '
-                 "rather than an identity. In Michell's era, builders lacked practical ways to "
-                 'cast concrete into curved rib networks, so flat solid floor slabs became '
-                 'standard practice. This folio offers an explanation, not a design method, and '
-                 'none of its numbers may be used on a real structure.',
+ 'act1_title': 'Act I — Why a flat floor slab is so heavy',
+ 'act1_dropcap': (
+     'Pour concrete into a flat plywood mold and it goes everywhere, including the parts of the floor where '
+     'stress stays low. If most of that concrete came out, how much more would the floor bend? '
+     'In 1904, Anthony Michell asked a related question about frames in a paper called "The limits of economy of '
+     'material in frame-structures": how could a frame carrying given forces between supports use the least bar '
+     'volume? He showed that minimum-volume layouts form tension and compression members crossing at right angles '
+     'rather than solid beams. Twelve years earlier, in 1892, the anatomist Julius Wolff had argued that living '
+     "trabecular bone adapts its internal struts to mechanical load. Spongy bone and Michell's frames look alike, "
+     'but the resemblance remains an analogy rather than an identity. Curved ribs need curved molds, and a flat '
+     'slab needs only a flat one. This folio offers an explanation, not a design method, and none of its numbers '
+     'may be used on a real structure.'
+ ),
  'act1_plain_bridge': 'In plain words, flat concrete floor slabs are heavy because simple plywood '
                       'molds pour concrete everywhere, even where stress stays low. Across a wide '
                       'room, a substantial share of that concrete mainly supports its own dead '
@@ -190,18 +193,22 @@ LONGFORM_DATA = {'reading_time': '24 MIN READ',
                       'percent of a slab region illustrates that trade-off. Every figure here is '
                       'an untested model illustration, not a design method, and none may be used '
                       'on a real building.',
- 'act1_body': 'Custom molds once made curved concrete ribs costly. Solid Isotropic Material with '
-              'Penalization (SIMP) topology optimization, formulated by Martin Bendsøe (1989, '
-              "DOI 10.1007/BF01650949) and shared via Ole Sigmund's 99-line code (2001, DOI "
-              '10.1007/s001580050176), trims low-stress mesh elements, while Lazarov and Sigmund '
-              '(2011, DOI 10.1002/nme.3072) introduced Helmholtz PDE density filtering to bound '
-              'member size. Printable concretes whose rheology Nicolas Roussel analyzed (2018, '
-              'DOI 10.1016/j.cemconres.2018.04.005) might deposit ribs without formwork, though '
-              'no extrusion is modeled here. Because lighter floors may raise wind acceleration, '
-              "Malcolm C. Smith's inerter (2002, DOI 10.1109/TAC.2002.803532), studied for "
-              'building vibration by Lazar, Neild and Wagg (2014, DOI 10.1002/eqe.2390), adds '
-              'apparent inertia: an assumed 300 kg thin-ring unit at roughly 200x gain yields an '
-              'untested 60,000 kg estimate, not a product rating or structural design.',
+ 'act1_body': (
+     'Today the trimming can be tried on a computer. A method called topology optimization removes the low-stress '
+     'elements of a virtual mesh and keeps the stiffer ribs. Printable concretes might deposit such ribs without '
+     'a mold, though no printing is modeled on this page. A lighter floor has a cost: it may sway more noticeably '
+     'in wind. So researchers also study a compact spinning-flywheel device called an inerter, which adds '
+     'apparent inertia above its own mass.\n\nSolid Isotropic Material with Penalization (SIMP) topology '
+     "optimization, formulated by Martin Bendsøe (1989, DOI 10.1007/BF01650949) and shared via Ole Sigmund's "
+     '99-line code (2001, DOI 10.1007/s001580050176), trims low-stress mesh elements, while Lazarov and Sigmund '
+     '(2011, DOI 10.1002/nme.3072) introduced Helmholtz PDE density filtering to bound member size. Printable '
+     'concretes whose rheology Nicolas Roussel analyzed (2018, DOI 10.1016/j.cemconres.2018.04.005) might deposit '
+     'ribs without formwork, though no extrusion is modeled here. Because lighter floors may raise wind '
+     "acceleration, Malcolm C. Smith's inerter (2002, DOI 10.1109/TAC.2002.803532), studied for building "
+     'vibration by Lazar, Neild and Wagg (2014, DOI 10.1002/eqe.2390), adds apparent inertia: an assumed 300 kg '
+     'thin-ring unit at roughly 200x gain yields an untested 60,000 kg estimate, not a product rating or '
+     'structural design.'
+ ),
  'act1_stakes': 'Thinning floor slabs without rigorous engineering carries severe structural '
                 'hazards: under-sized ribs may crack in tension, fail in punching shear, buckle '
                 'locally, or transmit footfall vibration. In tall frames, cutting floor mass may '
@@ -210,9 +217,7 @@ LONGFORM_DATA = {'reading_time': '24 MIN READ',
                 'floor ribs with flywheel inerters is an untested research proposal for exploring '
                 'that tension; this folio runs neither a finite-element check nor a dynamic wind '
                 'simulation, and it does not show that inerters outperform conventional dampers.',
- 'pullquote': '"Nature does not build a solid femur, and an explanatory model may explore '
-              'retaining 35% of a slab zone while a thin-ring flywheel inerter supplies apparent '
-              'inertia above its static mass."',
+ 'pullquote': "In this page’s rough estimate, keeping only 35 percent of a slab zone makes it about 2.9 times more flexible.",
  'chronology': [('1892',
                  'Julius Wolff publishes his treatise on bone remodeling under mechanical load.'),
                 ('1904',
@@ -395,13 +400,16 @@ DISPATCH = {'kicker': 'FRONTIER STRUCTURAL OPTIMIZATION DISPATCH · CONTINUING E
 META_3D = ('SIMP Compliance & Inerter Transfer Function Surface',
  'X: Volume Fraction V/V_0 · Z: Inerter Ratio μ_b · Y: Normalized Structural Compliance c/c_0')
 
-ES_TRANSLATION = {'title_es': 'Optimización Topológica Continua SIMP y Amortiguadores Inerter en Rascacielos: '
+ES_TRANSLATION = {'act1_title_es': 'Acto I — Por qué pesa tanto una losa plana',
+                  'title_es': 'Optimización Topológica Continua SIMP y Amortiguadores Inerter en Rascacielos: '
              'Armaduras de Michell y Mecánica Ósea Trabecular',
  'subtitle_es': 'Continuando los Folios E.10 y A.01: modelo explicativo—no método de diseño '
                 'estructural—sobre optimización SIMP de Bendsøe–Sigmund, armaduras de Michell e '
                 'inerters de volante.',
- 'why_es': 'Tu fémur es denso en las trayectorias de carga y poroso fuera de ellas; combinar '
-           'nervaduras con un inerter ilustra ese equilibrio sin validez para obras reales.',
+ 'why_es': (
+     'Las costillas demasiado pequeñas pueden agrietarse, pandearse o transmitir la vibración de las pisadas. En '
+     'un edificio alto, un piso más ligero también puede moverse más con el viento.'
+ ),
  'plain_es': 'En palabras sencillas, las losas macizas pesan porque una cimbra plana vacía '
              'concreto incluso donde el esfuerzo es bajo. En un claro amplio, buena parte del '
              'material carga su propio peso muerto. El fémur humano trabaja distinto. Combina una '
@@ -422,10 +430,41 @@ ES_TRANSLATION = {'title_es': 'Optimización Topológica Continua SIMP y Amortig
             'recuadros numéricos. Ninguna cifra aplica al diseño real de edificios.',
  'bridge_es': 'La optimización SIMP con filtro PDE de Helmholtz (ejecutable en FEniCS/dolfinx, no '
               'corrido aquí) ilustra nervaduras conceptuales sin validez estructural.',
- 'act1_dropcap_es': 'Mira una losa de concreto plana que cubre una habitación amplia, y luego el artículo de 1904 de Anthony Michell "The limits of economy of material in frame-structures" en la Philosophical Magazine. Michell se preguntó cómo un armazón que soporta fuerzas determinadas entre apoyos podría usar el menor volumen de barras, demostrando que las configuraciones de volumen mínimo forman elementos ortogonales de tensión y compresión en lugar de vigas sólidas. Doce años antes, en 1892, el anatomista Julius Wolff había argumentado que el hueso trabecular vivo adapta sus puntales internos a la carga mecánica. La semejanza visual entre el hueso esponjoso y los armazones de Michell sigue siendo una analogía y no una identidad. En la época de Michell, los constructores no tenían formas prácticas de fundir concreto en redes de costillas curvas, por lo que las losas de piso sólidas y planas se convirtieron en la práctica estándar. Este folio ofrece una explicación, no un método de diseño, y ninguno de sus números puede usarse en una estructura real.',
- 'act1_body_es': 'Antes, los moldes personalizados hacían que las costillas de concreto curvas fueran costosas. La optimización topológica de Material Isotrópico Sólido con Penalización (SIMP), formulada por Martin Bendsøe (1989, DOI 10.1007/BF01650949) y compartida a través del código de 99 líneas de Ole Sigmund (2001, DOI 10.1007/s001580050176), recorta los elementos de malla de bajo esfuerzo, mientras que Lazarov y Sigmund (2011, DOI 10.1002/nme.3072) introdujeron el filtrado de densidad de PDE de Helmholtz para limitar el tamaño de los elementos. Los concretos imprimibles cuya reología analizó Nicolas Roussel (2018, DOI 10.1016/j.cemconres.2018.04.005) podrían depositar costillas sin cimbra, aunque aquí no se modela ninguna extrusión. Debido a que los pisos más ligeros pueden aumentar la aceleración del viento, el inerter de Malcolm C. Smith (2002, DOI 10.1109/TAC.2002.803532), estudiado para la vibración de edificios por Lazar, Neild y Wagg (2014, DOI 10.1002/eqe.2390), añade inercia aparente: una unidad de anillo delgado de 300 kg asumida con una ganancia de aproximadamente 200x produce una estimación no probada de 60,000 kg, lo cual no es una calificación de producto ni un diseño estructural.',
+ 'act1_dropcap_es': (
+     'Vacía concreto en una cimbra plana de triplay y llegará a todas partes, incluso a las zonas del piso donde '
+     'el esfuerzo es bajo. Si se quitara la mayor parte de ese concreto, ¿cuánto más se doblaría el piso? En '
+     '1904, Anthony Michell se hizo una pregunta parecida sobre los armazones en un artículo titulado "The limits '
+     'of economy of material in frame-structures": ¿cómo puede un armazón que lleva ciertas fuerzas entre sus '
+     'apoyos usar el menor volumen de barras? Mostró que los trazados de volumen mínimo forman elementos a '
+     'tensión y a compresión que se cruzan en ángulo recto, en lugar de vigas macizas. Doce años antes, en 1892, '
+     'el anatomista Julius Wolff había argumentado que el hueso trabecular vivo adapta sus puntales internos a la '
+     'carga mecánica. El hueso esponjoso y los armazones de Michell se parecen, pero el parecido sigue siendo una '
+     'analogía y no una identidad. Las costillas curvas piden moldes curvos; una losa plana solo necesita uno '
+     'plano. Este folio ofrece una explicación, no un método de diseño, y ninguno de sus números puede usarse en '
+     'una estructura real.'
+ ),
+ 'act1_body_es': (
+     'Hoy ese recorte puede ensayarse en computadora. Un método llamado optimización topológica quita de una '
+     'malla virtual los elementos con poco esfuerzo y conserva las costillas más rígidas. Los concretos '
+     'imprimibles podrían depositar esas costillas sin cimbra, aunque en esta página no se modela ninguna '
+     'impresión. Un piso más ligero tiene un costo: puede moverse más con el viento. Por eso también se estudia '
+     'un dispositivo compacto de volante giratorio, llamado inerter, que añade inercia aparente por encima de su '
+     'propia masa.\n\nLa optimización topológica de Material Isotrópico Sólido con Penalización (SIMP), formulada '
+     'por Martin Bendsøe (1989, DOI 10.1007/BF01650949) y compartida a través del código de 99 líneas de Ole '
+     'Sigmund (2001, DOI 10.1007/s001580050176), recorta los elementos de malla de bajo esfuerzo, mientras que '
+     'Lazarov y Sigmund (2011, DOI 10.1002/nme.3072) introdujeron el filtrado de densidad de PDE de Helmholtz '
+     'para limitar el tamaño de los elementos. Los concretos imprimibles cuya reología analizó Nicolas Roussel '
+     '(2018, DOI 10.1016/j.cemconres.2018.04.005) podrían depositar costillas sin cimbra, aunque aquí no se '
+     'modela ninguna extrusión. Debido a que los pisos más ligeros pueden aumentar la aceleración del viento, el '
+     'inerter de Malcolm C. Smith (2002, DOI 10.1109/TAC.2002.803532), estudiado para la vibración de edificios '
+     'por Lazar, Neild y Wagg (2014, DOI 10.1002/eqe.2390), añade inercia aparente: una unidad de anillo delgado '
+     'de 300 kg asumida con una ganancia de aproximadamente 200x produce una estimación no probada de 60,000 kg, '
+     'lo cual no es una calificación de producto ni un diseño estructural.'
+ ),
  'act1_stakes_es': 'Reducir el espesor de las losas sin una ingeniería rigurosa conlleva riesgos estructurales graves: las costillas insuficientes pueden agrietarse por tensión, fallar por cortante por punzonamiento, presentar pandeo local o transmitir vibraciones por pisadas. En armazones altos, reducir la masa del piso también puede desplazar las frecuencias naturales hacia las ráfagas de viento, a menos que se proporcione un amortiguamiento suplementario. Los péndulos de techo añaden una carga estática pesada a las columnas. Combinar costillas de piso optimizadas con inerters de volante de inercia es una propuesta de investigación no probada para explorar esa tensión; este folio no realiza ninguna verificación de elementos finitos ni simulación dinámica de viento, y no demuestra que los inerters sean superiores a los amortiguadores convencionales.',
- 'pullquote_es': '"La naturaleza no construye un fémur sólido, y un modelo explicativo te permite explorar la retención del 35% de una zona de la losa, mientras que un inerter de volante de inercia de anillo delgado aporta inercia aparente por encima de su masa estática."',
+ 'pullquote_es': (
+     'En la estimación aproximada de esta página, conservar solo 35 por ciento de una zona de la losa la vuelve unas 2.9 veces más flexible.'
+ ),
  'act2_analogy_es': 'Un fémur humano no es una varilla de piedra sólida; es un tubo hueco reforzado internamente por puntales esponjosos a lo largo de las trayectorias de carga, mientras que un volante de inercia giratorio resiste la aceleración de empuje y tracción mediante inercia rotacional. La analogía termina en la reparación y el amortiguamiento: el hueso vivo cura las microfisuras, mientras que el concreto no puede, y un inerter actúa entre dos puntos de fijación.',
  'act2_plain_primer_es': 'Nuestro banco de trabajo ofrece dos deslizadores con un rango limitado. La Fracción de Volumen de Material Objetivo (Target Material Volume Fraction) define qué parte de la zona modelada de la losa permanece; si lo arrastras del ochenta al treinta y cinco por ciento, se actualiza la Lectura 1 mediante una estimación ilustrativa de cumplimiento inverso (aproximadamente 2.9 veces) y la Lectura 2 al menos sesenta y cinco por ciento. La Relación de Masa Aparente del Inerter (Inerter Apparent-Mass Ratio) representa la inertancia sobre la masa modal; en el script del navegador, este actualiza su etiqueta y su onda esquemática mientras mantiene las lecturas numéricas en cero, dejando las Lecturas 3 y 4 como texto fijo.',
  'act2_intuition_es': 'En la optimización topológica SIMP, un dominio discretizado minimiza c(rho) = U^T K(rho) U bajo V(rho) <= V_target usando E_e(rho_e) = E_min + rho_e^p (E_0 - E_min) asumiendo p = 3. Sigmund (2001) utilizó un filtro de sensibilidad de cono de radio r_min, mientras que Lazarov y Sigmund (2011, DOI 10.1002/nme.3072) introdujeron el filtro de densidad PDE de Helmholtz -r^2 laplacian(rho_tilde) + rho_tilde = rho. Fijar r = r_min / (2 sqrt(3)) iguala la varianza por eje con un peso cónico 1D (un cono en disco 2D da r/r_min ≈ 0.2739; si el artículo usa ese criterio no se declara aquí). Al ingresar datos en el deslizador después de cargar la página, la Lectura 1 evalúa la heurística aproximada c/c_0 = 1 / max(0.05, V/V_0), dando 1 / 0.35 = 2.857 (≈ 2.9×) sin resolver K(rho) U = F. Un inerter de dos terminales ejerce F = b (a_2 - a_1); asumiendo un aro delgado (I = m_fly r_fly^2) en un tornillo de paso P, se obtiene b = m_fly (2 pi r_fly / P)^2 = 199.86 m_fly ≈ 200× con un r_fly asumido de 45 mm y P = 20 mm, mientras que un disco sólido (I = 0.5 m_fly r_fly^2) da aproximadamente 100×.',

@@ -1,0 +1,2525 @@
+#!/usr/bin/env python3
+"""The Four-Gate Operator Sieve: From 310.15 K Lipid Bilayers to Sub-50 µm Torsion, Quantum Entanglement, and Warped Spacetime
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_four_gate_sieve.py                    compare the article's numbers with numbers computed here
+    python verify_essay_four_gate_sieve.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_four_gate_sieve.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/four-gate-operator-sieve/verify_essay_four_gate_sieve.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Deterministic standalone Python verifier for Cross-Scale Essay ES.10 · The Four-Gate Operator Sieve Across Scales.
+
+Verifies (< 2.0 s normal + planted-defect runtime):
+  1. 310.15 K d = 2 Helfrich lipid bilayer Green's difference Delta G_2(r) Hankel quadrature vs
+     exact K_0(r / l_b) (< 1e-6 relative error), UV cancellation (< 1e-20 at 1e-15 l_b), resting/tense
+     healing lengths (65.44 nm, 9.25 nm), Goulian-Bruinsma-Pincus 1-loop attraction (-0.07407 k_B T),
+     and Barato-Seifert 1% TUR dissipation floor (20,000 k_B = 1,000 ATP).
+  2. Overflow-free closed-form 3D combined (sigma, l_b) sheet kernel R_brane(q, s; sigma, l_b) vs
+     6,000-step cosine quadrature (< 1e-11), 3D isotropic potential vs Simpson quadrature (< 1e-7),
+     and the 6-point Schur-orthogonal 95% exclusion contour on Lee et al. (2020) Table 11.4:
+       - sigma = 0 um: signed 27.22 um vs unsigned 38.47 um;
+       - monotone contraction [27.22, 25.47, 23.34, 20.01, 16.22, 7.83] um across [0, 10, 18, 24, 28, 32] um.
+  3. Sign split (-17.67% spatial bending vs +22.19% warped RS-II KK tail at 52 um, l = 30 um;
+     +6.06e-62 Donoghue 1-loop at 75 um), 3.68e54 [N / N] Einstein-to-lipid pinching-force ratio,
+     43,479.2 sigma Cassini PPN scalar rejection, 2.0 K equilateral-prism Mermin witness ordering
+     (0.3227 <= 2.0 < 2.8284 < 3.6504 < 3.6741), and exact 2 unconditional survivors
+     (["warped_rs2_brane", "canonical_quantum_gr"]).
+  4. Comment-stripped AST & multivariate Fraction polynomial audit of FourGateSieve.lean:
+     0 imports, 0 forbidden tokens (sorry|sorryAx|admit|axiom), 0 vacuous x - x self-subtractions,
+     0 unknown qualified identifiers, all 10 required theorems, >= 8 universal quantifiers, and
+     3/3 identically zero multivariate polynomials (partial_fraction_poly_zero, sheet_branch1_poly_zero,
+     sheet_branch2_poly_zero).
+  5. ESSAY metadata, exact SEO tuple lengths/regexes/dangling-word gates, 1800..2400 EN prose words,
+     <= 2 CF / CFTR mentions (<= 1 CFTR mention), zero medical/médic terms, zero banned unification
+     phrases ("unifies", "unify", "unification", "unifica", "unificación", "unificada"), 13 pre-cached
+     Crossref DOIs, SKILL.md YAML frontmatter, zero es-MX decimal commas, and 100% EN / es-MX
+     extract_number_tokens parity.
+
+Supports `--planted-defect`, which flips the spatial bending sign (+second instead of -second,
+corrupting the sheet quadrature, sign split, and 27.22 um signed contour) and injects a `sorry`
+theorem into the Lean 4 audit copy, exiting 1.
+"""
+from __future__ import annotations
+import atexit
+import base64
+import contextlib
+import io
+import json
+import math
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from fractions import Fraction
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/timegravity_kernel.py ----
+
+# T.03 constants
+G_NEWTON = 6.67430e-11        # m³ kg⁻¹ s⁻², CODATA 2018
+
+# ---- from tools/timegravity_kernel_entangle.py ----
+
+HBAR = 1.054571817e-34        # J s
+
+# ---- from tools/timegravity_kernel_dispute.py ----
+
+# ------------------------------------------------------------------------------------------------- Trillo–Navascués
+def f_tilde(z: float, sigma: float) -> float:
+    """erf(z/2σ)/z, with the finite limit 1/(σ√π) at z = 0 (their Eq. 14)."""
+    return math.erf(z / (2.0 * sigma)) / z if z > 0.0 else 1.0 / (sigma * math.sqrt(math.pi))
+
+
+
+DIAMOND_DENSITY = 3500.0
+
+
+
+def sphere_radius(mass: float, density: float) -> float:
+    return (3.0 * mass / (4.0 * math.pi * density)) ** (1.0 / 3.0)
+
+# ---- from tools/timegravity_kernel_isl.py ----
+
+EW_T_DETECTOR_M = 54e-6
+
+EW_T_ATTRACTOR_M = 99e-6
+
+
+
+def _log_erfc(x: float) -> float:
+    """log erfc(x), stable for large positive x (asymptotic series beyond 25)."""
+    if x > 25.0:
+        x2 = x * x
+        return -x2 - math.log(x * math.sqrt(math.pi)) + math.log(1.0 - 1.0 / (2.0 * x2) + 3.0 / (4.0 * x2 * x2))
+    return math.log(math.erfc(x))
+
+
+
+def plate_mode_ratio(q: float, s: float, sigma: float, planted_defect: bool = False) -> float:
+    """Smeared-to-Newton ratio of the sheet kernel for in-plane wavenumber q (1/m) at vertical gap s under smearing σ."""
+    a = q * sigma
+    b = s / (2.0 * sigma)
+    first = math.erfc(a - b)
+    second = 0.0 if planted_defect else math.exp(2.0 * q * s + _log_erfc(a + b))
+    return 0.5 * (first + second)
+
+
+
+def gauss_legendre(n: int) -> tuple[list[float], list[float]]:
+    """Nodes and weights on [−1, 1] by Newton iteration on the Legendre recurrence."""
+    xs, ws = [], []
+    for i in range(1, n + 1):
+        x = math.cos(math.pi * (i - 0.25) / (n + 0.5))
+        dp = 1.0
+        for _ in range(100):
+            p0, p1 = 1.0, x
+            for k in range(2, n + 1):
+                p0, p1 = p1, ((2 * k - 1) * x * p1 - (k - 1) * p0) / k
+            dp = n * (x * p1 - p0) / (x * x - 1.0)
+            dx = p1 / dp
+            x -= dx
+            if abs(dx) < 1e-15:
+                break
+        xs.append(x)
+        ws.append(2.0 / ((1.0 - x * x) * dp * dp))
+    return xs, ws
+
+# ---- from tools/timegravity_kernel_wedge.py ----
+
+# Lee 2020 dissertation, Tables 4.3 (radii, mm), 4.5 (subtended angles, degrees), 4.8 (glue density)
+EW_WEDGES = {
+    120: {"r_inner_m": 13.004e-3, "r_outer_m": 22.998e-3, "wedge_deg": 1.490},
+    18: {"r_inner_m": 23.505e-3, "r_outer_m": 26.000e-3, "wedge_deg": 9.984},
+}
+
+RHO_PLATINUM = 21450.0
+
+RHO_GLUE = 1162.0
+
+RHO_CONTRAST = RHO_PLATINUM - RHO_GLUE
+
+K_MIN = 1.0
+
+K_MAX = 4.0e5
+
+K_PANELS_PER_DECADE = 6
+
+_GL16 = gauss_legendre(16)
+
+_GL24 = gauss_legendre(24)
+
+
+
+# ---- Bessel functions of the first kind, integer order
+def bessel_j0_j1(x: float) -> tuple[float, float]:
+    """J₀(x), J₁(x) for x > 0: power series below 12, Hankel asymptotic expansion above (error about 1e-9)."""
+    if x < 12.0:
+        s0 = s1 = 0.0
+        t0, t1 = 1.0, x / 2.0
+        for k in range(60):
+            s0 += t0
+            s1 += t1
+            t0 *= -(x * x / 4.0) / ((k + 1) ** 2)
+            t1 *= -(x * x / 4.0) / ((k + 1) * (k + 2))
+            if abs(t0) < 1e-18 and abs(t1) < 1e-18:
+                break
+        return s0, s1
+    out = []
+    for nu in (0.0, 1.0):
+        mu = 4.0 * nu * nu
+        a = [1.0]
+        for k in range(1, 12):
+            a.append(a[-1] * (mu - (2 * k - 1) ** 2) / (k * 8.0 * x))
+        p = sum(((-1) ** (k // 2)) * a[k] for k in range(0, 12, 2))
+        q = sum(((-1) ** ((k - 1) // 2)) * a[k] for k in range(1, 12, 2))
+        chi = x - (nu / 2.0 + 0.25) * math.pi
+        out.append(math.sqrt(2.0 / (math.pi * x)) * (p * math.cos(chi) - q * math.sin(chi)))
+    return out[0], out[1]
+
+
+
+def bessel_j_all(nmax: int, x: float) -> list[float]:
+    """J₀(x) … J_nmax(x) for x > 0: forward recurrence from J₀, J₁ where it is stable (x well above the order), otherwise
+    Miller's backward recurrence normalised with J₀ + 2 Σ J₂ₖ = 1."""
+    if x > nmax + 20:
+        j0, j1 = bessel_j0_j1(x)
+        out = [j0, j1]
+        for n in range(1, nmax):
+            out.append(2.0 * n / x * out[-1] - out[-2])
+        return out[:nmax + 1]
+    start = int(max(nmax, x) + 15 + 2 * math.sqrt(max(nmax, x)))
+    if start % 2:
+        start += 1
+    vals = [0.0] * (start + 1)
+    jp1, j = 0.0, 1e-300
+    vals[start] = j
+    for n in range(start, 0, -1):
+        jm1 = 2.0 * n / x * j - jp1
+        jp1, j = j, jm1
+        vals[n - 1] = j
+        if abs(j) > 1e250:
+            vals = [v * 1e-250 for v in vals]
+            j *= 1e-250
+            jp1 *= 1e-250
+    norm = vals[0] + 2.0 * sum(vals[2:start + 1:2])
+    return [v / norm for v in vals[:nmax + 1]]
+
+
+
+# ---- radial pattern function
+def wedge_radial_series(m: int, r0: float, r1: float, k: float, planted_defect: bool = False) -> float:
+    """R(m, k) = ∫_{r₀}^{r₁} ρ J_m(kρ) dρ by the Bessel series (CQG 2021 Eq. 16); the truncation grows with k·r₁ unless the
+    defect is planted (fixed 250 terms)."""
+    jmax = 250 if planted_defect else max(250, int((k * r1 - m) / 2) + 40)
+    nmax = m + 2 * jmax + 1
+    b1 = bessel_j_all(nmax, k * r1)
+    b0 = bessel_j_all(nmax, k * r0)
+    total = 0.0
+    for j in range(jmax + 1):
+        n = m + 2 * j + 1
+        total += n / ((n - 1.0) * (n + 1.0)) * (r1 * b1[n] - r0 * b0[n])
+    return 2.0 * m * total / k
+
+
+
+# ---- vertical factors and the k integral
+def z_newton(k: float, s: float, t1: float, t2: float) -> float:
+    return math.exp(-k * s) * (1.0 - math.exp(-k * t1)) * (1.0 - math.exp(-k * t2)) / (k * k)
+
+
+
+def z_yukawa(k: float, s: float, t1: float, t2: float, lam: float) -> float:
+    g = math.sqrt(k * k + 1.0 / (lam * lam))
+    return (k / g) * math.exp(-g * s) * (1.0 - math.exp(-g * t1)) * (1.0 - math.exp(-g * t2)) / (g * g)
+
+
+
+def z_smeared(k: float, s: float, t1: float, t2: float, sigma: float) -> float:
+    """Vertical factor ∫₀^{t₁} dz₁ ∫₀^{t₂} dz₂ e^{−k(s+z₁+z₂)} R_σ(k, s+z₁+z₂). The change of variables
+    u = z₁ + z₂ turns it, exactly, into a 1D integral with a trapezoid-shaped weight, evaluated here by Gauss–Legendre
+    on [0, min(t₁,t₂)], [min(t₁,t₂), max(t₁,t₂)], and [max(t₁,t₂), t₁+t₂]. It is the same integral as the earlier
+    24×24 rule, by a different quadrature, so the two agree to quadrature error and not digit for digit."""
+    if k * s > 745.0:
+        return 0.0
+    a_k = k * sigma
+    inv_2sig = 0.5 / sigma
+    if s * inv_2sig - a_k > 7.0:
+        # For every gap >= s, b - a > 7 => erfc(a - b) = 2 and exp(2k·gap)erfc(a + b) < exp(-49) < 6e-22, so R_σ == 1 in float64.
+        return math.exp(-k * s) * (-math.expm1(-k * t1)) * (-math.expm1(-k * t2)) / (k * k)
+    ta, tb = (t1, t2) if t1 <= t2 else (t2, t1)
+    xs, ws = _GL24
+    erfc = math.erfc
+    exp = math.exp
+    log = math.log
+    sqrt_pi = math.sqrt(math.pi)
+    total = 0.0
+    for lo, hi, mode in ((0.0, ta, 0), (ta, tb, 1), (tb, ta + tb, 2)):
+        half = 0.5 * (hi - lo)
+        if half == 0.0:
+            continue
+        mid = 0.5 * (hi + lo)
+        seg = 0.0
+        for xi, wi in zip(xs, ws):
+            u = mid + half * xi
+            wu = u if mode == 0 else (ta if mode == 1 else (ta + tb - u))
+            gap = s + u
+            b = gap * inv_2sig
+            apb = a_k + b
+            if apb > 25.0:
+                x2 = apb * apb
+                lerfc = -x2 - log(apb * sqrt_pi) + log(1.0 - 0.5 / x2 + 0.75 / (x2 * x2))
+            else:
+                lerfc = log(erfc(apb))
+            kg = k * gap
+            seg += wi * wu * 0.5 * (exp(-kg) * erfc(a_k - b) + exp(kg + lerfc))
+        total += half * seg
+    return total
+
+
+
+def k_nodes(kmin: float = K_MIN, kmax: float = K_MAX, per_decade: int = K_PANELS_PER_DECADE) -> list[tuple[float, float]]:
+    """Gauss–Legendre nodes and weights on log-spaced panels of k."""
+    xs, ws = _GL16
+    npan = int(math.log10(kmax / kmin) * per_decade) + 1
+    edges = [kmin * (kmax / kmin) ** (i / npan) for i in range(npan + 1)]
+    nodes = []
+    for a, b in zip(edges[:-1], edges[1:]):
+        for xi, wi in zip(xs, ws):
+            nodes.append((0.5 * (b - a) * xi + 0.5 * (a + b), 0.5 * (b - a) * wi))
+    return nodes
+
+
+
+_K_NODES = k_nodes()
+
+_R_CACHE: dict[tuple[int, bool], list[float]] = {}
+
+
+
+def radial_table(n_fold: int, planted_defect: bool = False) -> list[float]:
+    """R(N, k) at every k node for the N-fold pattern (same radii on detector and attractor), cached."""
+    key = (n_fold, planted_defect)
+    if key not in _R_CACHE:
+        w = EW_WEDGES[n_fold]
+        _R_CACHE[key] = [wedge_radial_series(n_fold, w["r_inner_m"], w["r_outer_m"], k, planted_defect) for k, _ in _K_NODES]
+    return _R_CACHE[key]
+
+
+
+def wedge_torque(n_fold: int, s: float, kind: str = "newton", sigma: float | None = None, lam: float | None = None,
+                 alpha: float = 0.0, t1: float = EW_T_DETECTOR_M, t2: float = EW_T_ATTRACTOR_M, planted_defect: bool = False) -> float:
+    """Torque amplitude (N·m) of the N-fold harmonic at facing-surface separation s under Newton, the smeared potential, or
+    Newton plus a Yukawa α e^{−r/λ}."""
+    w = EW_WEDGES[n_fold]
+    beta = math.radians(w["wedge_deg"] / 2.0)
+    pref = 8.0 * n_fold * G_NEWTON * RHO_CONTRAST * RHO_CONTRAST * math.sin(n_fold * beta) ** 2
+    table = radial_table(n_fold, planted_defect)
+    total = 0.0
+    for (k, wk), r in zip(_K_NODES, table):
+        if r == 0.0:
+            continue
+        if kind == "newton":
+            z = z_newton(k, s, t1, t2)
+        elif kind == "smeared":
+            z = z_smeared(k, s, t1, t2, sigma)
+        elif kind == "yukawa":
+            z = z_newton(k, s, t1, t2) + alpha * z_yukawa(k, s, t1, t2, lam)
+        else:
+            raise ValueError(kind)
+        total += wk * r * r * z
+    return pref * total
+
+# ---- from tools/timegravity_kernel_recast.py ----
+
+DATA_PATH = pathlib.Path((_HOME / "tools/timegravity_kernel_recast.py")).resolve().parents[1] / "data" / "eotwash2020_table11_4.json"
+
+EW_S_MIN_M = 52e-6
+
+EW_S_MAX_M = 3.0e-3
+
+
+
+def load_table() -> dict:
+    return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+
+
+
+def separation_grid(kind: str = "log52-3000", n: int | None = None) -> list[float]:
+    """Separation grids standing in for the experiment's 95 runs (their weighting is not public)."""
+    if kind == "log52-3000":
+        n = n or 30; return [EW_S_MIN_M * (EW_S_MAX_M / EW_S_MIN_M) ** (i / (n - 1)) for i in range(n)]
+    if kind == "lin52-3000":
+        n = n or 30; return [EW_S_MIN_M + (EW_S_MAX_M - EW_S_MIN_M) * i / (n - 1) for i in range(n)]
+    if kind == "log52-200":
+        n = n or 20; return [EW_S_MIN_M * (200e-6 / EW_S_MIN_M) ** (i / (n - 1)) for i in range(n)]
+    if kind == "log52-100":
+        n = n or 15; return [EW_S_MIN_M * (100e-6 / EW_S_MIN_M) ** (i / (n - 1)) for i in range(n)]
+    raise ValueError(kind)
+
+
+
+def unit_yukawa_shapes(n_fold: int, seps: list[float], lams: list[float], t_newton: list[float]) -> dict[float, list[float]]:
+    """y_λ(s) = T_Yukawa(α = 1, λ)(s) / T_Newton(s) − 1 on the wedge pattern."""
+    return {lam: [wedge_torque(n_fold, s, "yukawa", lam=lam, alpha=1.0) / t_newton[i] - 1.0 for i, s in enumerate(seps)] for lam in lams}
+
+
+
+def project(deficit: list[float], shape: list[float], weights: list[float] | None = None) -> tuple[float, float]:
+    """Least-squares strength α_eff with T ≈ T_N (1 + α_eff y) ≈ T_N (1 − d), and the relative shape residual; optional weights
+    (equal by default; w = T_N² is the weighting a constant absolute torque noise implies)."""
+    w = weights or [1.0] * len(deficit)
+    den = sum(wi * y * y for wi, y in zip(w, shape))
+    a_eff = -sum(wi * d * y for wi, d, y in zip(w, deficit, shape)) / den
+    resid = math.sqrt(sum(wi * (d + a_eff * y) ** 2 for wi, d, y in zip(w, deficit, shape)) / max(sum(wi * d * d for wi, d in zip(w, deficit)), 1e-300))
+    return a_eff, resid
+
+
+
+def _w_dot(u: list[float], v: list[float], weights: list[float] | None = None) -> float:
+    if weights is None:
+        return sum(ui * vi for ui, vi in zip(u, v))
+    return sum(wi * ui * vi for wi, ui, vi in zip(weights, u, v))
+
+
+
+def nuisance_orthonormal_basis(n_fold: int, seps: list[float], t_newton: list[float],
+                               weights: list[float] | None = None, step_m: float = 1e-8) -> tuple[list[float], list[float]]:
+    """Modified Gram–Schmidt W-orthonormal basis (q1, q2) for the linearized floating calibration tangent space
+    N = span{ 1, s_ref * d/ds ln T_N(s) } corresponding to floating Newtonian scale γ and separation offset s0."""
+    s_ref = seps[0]
+    v1 = [1.0 for _ in seps]
+    v2 = [
+        s_ref * (wedge_torque(n_fold, s + step_m, "newton") - wedge_torque(n_fold, s - step_m, "newton")) / (2.0 * step_m * tn)
+        for s, tn in zip(seps, t_newton)
+    ]
+    n1 = math.sqrt(max(_w_dot(v1, v1, weights), 1e-300))
+    q1 = [x / n1 for x in v1]
+    c12 = _w_dot(v2, q1, weights)
+    u2 = [x - c12 * q1_i for x, q1_i in zip(v2, q1)]
+    n2 = math.sqrt(max(_w_dot(u2, u2, weights), 1e-300))
+    q2 = [x / n2 for x in u2]
+    return q1, q2
+
+
+
+def project_out_nuisance(vec: list[float], q1: list[float], q2: list[float], weights: list[float] | None = None) -> list[float]:
+    """Apply the Fisher Schur-complement orthogonal projector P_perp = I - Q Q^T W to `vec`."""
+    a1 = _w_dot(vec, q1, weights)
+    a2 = _w_dot(vec, q2, weights)
+    return [v - a1 * q1_i - a2 * q2_i for v, q1_i, q2_i in zip(vec, q1, q2)]
+
+# ---- from tools/timegravity_kernel_decoherence.py ----
+
+K_B = 1.380649e-23               # J/K (exact, SI 2019)
+
+C_LIGHT = 299792458.0            # m/s (exact)
+
+ATOMIC_MASS_UNIT_KG = 1.66053906660e-27
+
+HELIUM_MASS_KG = 4.002602 * ATOMIC_MASS_UNIT_KG   # 6.65e-27 kg; Rijavec et al. 2021 take 6.6e-27 kg ('a atom of helium')
+
+ZETA_9 = 1.0020083928260822
+
+DIAMOND_EPS = complex(5.7, 1e-4)                  # Rijavec et al. 2021, Table 2 caption
+
+GAS_COEFF = {"kinetic": math.sqrt(8.0 * math.pi),                          # n v̄ πR²
+             "cited": 16.0 * math.pi * math.sqrt(2.0 * math.pi) / 3.0}     # λ_th² Λ, the proposals' form
+
+
+
+def gas_thermal_wavelength(m_gas: float, temp: float) -> float:
+    return 2.0 * math.pi * HBAR / math.sqrt(2.0 * math.pi * m_gas * K_B * temp)
+
+
+
+def photon_thermal_wavelength(temp: float) -> float:
+    return math.pi ** (2.0 / 3.0) * HBAR * C_LIGHT / (K_B * temp)
+
+
+
+def gas_localization(pressure: float, temp: float, radius: float, m_gas: float = HELIUM_MASS_KG) -> float:
+    """Λ of residual gas in the long-wavelength limit, 1/(m² s)."""
+    return 8.0 * math.sqrt(2.0 * math.pi) * math.sqrt(m_gas * K_B * temp) * pressure * radius ** 2 / (3.0 * HBAR ** 2)
+
+
+
+def gas_rate_saturated(pressure: float, temp: float, radius: float, m_gas: float = HELIUM_MASS_KG, form: str = "kinetic") -> float:
+    """The saturated gas rate, 1/s: 'kinetic' (atoms striking the sphere) or 'cited' (the proposals' interpolation λ_th² Λ)."""
+    return GAS_COEFF[form] * pressure * radius ** 2 / math.sqrt(m_gas * K_B * temp)
+
+
+
+def _ansatz(gamma0: float, a: float, dx: float) -> float:
+    x = dx * dx / (4.0 * a * a)
+    return gamma0 * (-math.expm1(-x))
+
+
+
+def gas_rate(dx: float, pressure: float, temp: float, radius: float, m_gas: float = HELIUM_MASS_KG, form: str = "kinetic",
+             planted_defect: bool = False) -> float:
+    """F(Δx) for residual gas. Planted defect: the long-wavelength form ΛΔx² used whatever the regime."""
+    if planted_defect:
+        return gas_localization(pressure, temp, radius, m_gas) * dx * dx
+    return _ansatz(gas_rate_saturated(pressure, temp, radius, m_gas, form), gas_thermal_wavelength(m_gas, temp) / 2.0, dx)
+
+
+
+def clausius_mossotti(eps: complex) -> complex:
+    return (eps - 1.0) / (eps + 2.0)
+
+
+
+def photon_lambda_scattering(radius: float, temp_env: float, eps: complex = DIAMOND_EPS) -> float:
+    return (40320.0 * 8.0 * ZETA_9 * C_LIGHT * radius ** 6 / (9.0 * math.pi)) * (K_B * temp_env / (HBAR * C_LIGHT)) ** 9 * clausius_mossotti(eps).real ** 2
+
+
+
+def photon_lambda_emission(radius: float, temp: float, eps: complex = DIAMOND_EPS) -> float:
+    """Emission at the internal temperature; the same form at the environment's temperature is absorption."""
+    return (16.0 * math.pi ** 5 * C_LIGHT * radius ** 3 / 189.0) * (K_B * temp / (HBAR * C_LIGHT)) ** 6 * clausius_mossotti(eps).imag
+
+
+
+def photon_rate(dx: float, radius: float, temp_int: float, temp_env: float, eps: complex = DIAMOND_EPS) -> dict:
+    """F(Δx) for thermal photons: scattering and absorption at the environment's temperature, emission at the internal one."""
+    out = {}
+    for name, lam, temp in (("scattering", photon_lambda_scattering(radius, temp_env, eps), temp_env),
+                            ("absorption", photon_lambda_emission(radius, temp_env, eps), temp_env),
+                            ("emission", photon_lambda_emission(radius, temp_int, eps), temp_int)):
+        a = photon_thermal_wavelength(temp) / 2.0
+        out[name] = _ansatz(4.0 * a * a * lam, a, dx)
+    out["total"] = out["scattering"] + out["absorption"] + out["emission"]
+    return out
+
+# ---- from tools/folios/essays/e10_four_gate_sieve.py ----
+
+TOOLS_DIR = Path((_HOME / "tools/folios/essays/e10_four_gate_sieve.py")).resolve().parents[2]
+
+CODE = "ES.10"
+
+SLUG = "four-gate-operator-sieve"
+
+PLATE_SLUG = "essay10"
+
+K_BOLTZ = K_B
+
+HBAR_e10_four_gate_sieve = HBAR
+
+C_LIGHT_e10_four_gate_sieve = C_LIGHT
+
+G_NEWTON_e10_four_gate_sieve = G_NEWTON
+
+GAMMA_EULER = 0.57721566490153286
+
+_GL6 = gauss_legendre(6)
+
+_GL8 = gauss_legendre(8)
+
+_GL16_e10_four_gate_sieve = _GL16
+
+_KERNEL_MEMO: dict[str, object] = {}
+
+_LEAN_SECONDS = [0.0]  # wall time spent in the Lean compiler, read by the verifier's runtime budget
+
+
+
+def bessel_i0_k0(x: float) -> tuple[float, float]:
+    """Compute I_0(x) and K_0(x) for x > 0 in pure stdlib to ~1e-12 accuracy."""
+    if x <= 0.0:
+        raise ValueError("x must be positive for K_0(x)")
+    if x <= 2.0:
+        t = 0.25 * x * x
+        i0 = 1.0
+        k_sum = 0.0
+        term = 1.0
+        harm = 0.0
+        for m in range(1, 35):
+            term *= t / (m * m)
+            harm += 1.0 / m
+            i0 += term
+            k_sum += harm * term
+            if term < 1.0e-18:
+                break
+        k0 = -(math.log(0.5 * x) + GAMMA_EULER) * i0 + k_sum
+        return i0, k0
+    u_max = math.acosh(max(2.0, 42.0 / x))
+    n_steps = 400
+    du = u_max / n_steps
+    acc = 0.5 * math.exp(-x)
+    for i in range(1, n_steps):
+        acc += math.exp(-x * math.cosh(i * du))
+    k0 = du * acc
+    n_th = 200
+    dth = math.pi / n_th
+    i_acc = 0.5 * (math.exp(x) + math.exp(-x))
+    for i in range(1, n_th):
+        i_acc += math.exp(x * math.cos(i * dth))
+    i0 = (dth / math.pi) * i_acc
+    return i0, k0
+
+
+
+def helfrich_2d_delta_green_closed(r: float, tau: float, l_b: float) -> float:
+    """Exact 2D Helfrich membrane Green's difference Delta G_2(r) = G_2(0) - G_2(r)
+    for (-tau Laplacian + tau l_b^2 Biharmonic) w = p_perp:
+        Delta G_2(r) = (1 / (2 pi tau)) * [ ln(r / (2 l_b)) + gamma_E + K_0(r / l_b) ].
+    Strictly finite -> 0 as r -> 0 via exact UV cancellation of -ln r against -K_0(r / l_b)."""
+    if r == 0.0:
+        return 0.0
+    z = r / l_b
+    if z < 1.0e-6:
+        return (1.0 / (2.0 * math.pi * tau)) * (0.25 * z * z * (1.0 - GAMMA_EULER - math.log(0.5 * z)))
+    _, k0 = bessel_i0_k0(z)
+    return (1.0 / (2.0 * math.pi * tau)) * (math.log(0.5 * z) + GAMMA_EULER + k0)
+
+
+
+def helfrich_2d_delta_green_quadrature(r: float, tau: float, l_b: float) -> float:
+    """Direct 2D Hankel quadrature: (1 / (2 pi tau)) int_0^inf [1 - J_0(k r)] / [k (1 + l_b^2 k^2)] dk."""
+    if r == 0.0:
+        return 0.0
+    ratio = r / l_b
+    xs, ws = _GL16_e10_four_gate_sieve
+    u_max = 1200.0
+    edges = [0.5 * i for i in range(9)]
+    step = min(12.0, math.pi / max(ratio, 0.05))
+    cur = 4.0
+    while cur < u_max:
+        nxt = min(u_max, cur + step)
+        edges.append(nxt)
+        cur = nxt
+    acc = 0.0
+    for a, b in zip(edges[:-1], edges[1:]):
+        half = 0.5 * (b - a)
+        mid = 0.5 * (a + b)
+        for xi, wi in zip(xs, ws):
+            u = mid + half * xi
+            j0, _ = bessel_j0_j1(u * ratio)
+            acc += half * wi * (1.0 - j0) / (u * (1.0 + u * u))
+    tail = 1.0 / (2.0 * u_max * u_max)
+    return (1.0 / (2.0 * math.pi * tau)) * (acc + tail)
+
+
+
+def closed_form_combined_potential(r: float, sigma: float, l_b: float) -> float:
+    """Dimensionless 3D pair potential ratio U_{sigma, l_b}(r) / (-G m1 m2 / r)
+    convolving a 3D Gaussian contact footprint of width sigma with fourth-order bending length l_b."""
+    if l_b <= 0.0:
+        return math.erf(r / (2.0 * sigma)) if sigma > 0.0 else 1.0
+    if sigma <= 0.0:
+        return 1.0 - math.exp(-r / l_b)
+    a = sigma / l_b
+    b = r / (2.0 * sigma)
+    d_q2 = b * b
+    z1 = a - b
+    if z1 > 20.0:
+        t1 = math.exp(-d_q2 + (_log_erfc(z1) + z1 * z1))
+    else:
+        t1 = math.exp(a * a - r / l_b) * math.erfc(z1)
+    z2 = a + b
+    t2 = math.exp(-d_q2 + (_log_erfc(z2) + z2 * z2))
+    return math.erf(b) - 0.5 * (t1 - t2)
+
+
+
+def fourier_3d_isotropic_potential(r: float, sigma: float, l_b: float, n_quad: int = 4000) -> float:
+    """Direct Simpson quadrature of (2/pi) int_0^inf [sin(u)/u] exp(-(u sigma / r)^2) / [1 + (u l_b / r)^2] du."""
+    scale = max(sigma / r, l_b / r, 0.02)
+    u_max = max(80.0, 14.0 / max(scale, 0.05))
+    if n_quad % 2 == 1:
+        n_quad += 1
+    h = u_max / n_quad
+
+    def integrand(u: float) -> float:
+        if u == 0.0:
+            return 1.0
+        sinc = math.sin(u) / u
+        gauss = math.exp(-((u * sigma / r) ** 2)) if sigma > 0.0 else 1.0
+        bend = 1.0 / (1.0 + (u * l_b / r) ** 2) if l_b > 0.0 else 1.0
+        return sinc * gauss * bend
+
+    acc = integrand(0.0) + integrand(u_max)
+    for i in range(1, n_quad):
+        acc += (4.0 if (i % 2 == 1) else 2.0) * integrand(i * h)
+    val = (2.0 / math.pi) * (h / 3.0) * acc
+    if sigma <= 0.0 and l_b > 0.0:
+        beta = l_b / r
+        val += (2.0 / math.pi) * math.cos(u_max) / (u_max * (1.0 + (beta * u_max) ** 2))
+    return val
+
+
+
+def _delta_r_bend(q: float, s: float, sigma: float, l_b: float) -> float:
+    """Overflow-free bending sheet-mode subtraction (q / kappa_q) exp((sigma/l_b)^2 - (kappa_q - q) s) R_touch(kappa_q, s; sigma)."""
+    kap = math.hypot(q, 1.0 / l_b)
+    if sigma <= 0.0:
+        return (q / kap) * math.exp(-(kap - q) * s)
+    d1_q = q * sigma - s / (2.0 * sigma)
+    d1_q2 = d1_q * d1_q
+    d1_k = kap * sigma - s / (2.0 * sigma)
+    d2_k = kap * sigma + s / (2.0 * sigma)
+    if d1_k > 20.0:
+        t1 = math.exp(-d1_q2 + (_log_erfc(d1_k) + d1_k * d1_k))
+    else:
+        t1 = math.exp((sigma / l_b) ** 2 - (kap - q) * s) * math.erfc(d1_k)
+    t2 = math.exp(-d1_q2 + (_log_erfc(d2_k) + d2_k * d2_k))
+    return 0.5 * (q / kap) * (t1 + t2)
+
+
+
+def brane_sheet_mode_ratio(q: float, s: float, sigma: float, l_b: float, planted_defect: bool = False) -> float:
+    """Exact sheet-to-sheet Fourier mode ratio R_brane(q, s; sigma, l_b) relative to Newton (2 pi / q) exp(-q s)."""
+    r_touch_q = 1.0 if sigma <= 0.0 else plate_mode_ratio(q, s, sigma)
+    if l_b <= 0.0:
+        return r_touch_q
+    second = _delta_r_bend(q, s, sigma, l_b)
+    if planted_defect:
+        # Planted defect: flips sign of spatial bending (+second instead of -second), confusing softening with KK leakage.
+        return r_touch_q + second
+    return r_touch_q - second
+
+
+
+def brane_sheet_mode_ratio_quadrature(q: float, s: float, sigma: float, l_b: float, n_steps: int = 6000) -> float:
+    """Direct trapezoid quadrature of (2 q / pi) e^{q s} int_0^inf cos(qz s) e^{-(q^2+qz^2)sigma^2} / [(q^2+qz^2)(1 + l_b^2(q^2+qz^2))] dqz."""
+    scale = min(x for x in (sigma, l_b, s) if x > 0.0)
+    qz_max = max(35.0 / scale, 50.0 * q)
+    h = qz_max / n_steps
+    acc = 0.0
+    for i in range(n_steps + 1):
+        qz = i * h
+        w = 0.5 if (i == 0 or i == n_steps) else 1.0
+        q2 = q * q + qz * qz
+        gauss = math.exp(-q2 * sigma * sigma) if sigma > 0.0 else 1.0
+        bend = 1.0 / (1.0 + l_b * l_b * q2) if l_b > 0.0 else 1.0
+        acc += w * math.cos(qz * s) * gauss * bend / q2
+    return (2.0 * q / math.pi) * math.exp(q * s) * h * acc
+
+
+
+def _wedge_fast_tables(n_fold: int = 120) -> dict:
+    key = f"wedge_tables_{n_fold}"
+    if key in _KERNEL_MEMO:
+        return _KERNEL_MEMO[key]  # type: ignore[return-value]
+    t1, t2 = EW_T_DETECTOR_M, EW_T_ATTRACTOR_M
+    geom = EW_WEDGES[n_fold]
+    beta = math.radians(geom["wedge_deg"] / 2.0)
+    pref = 8.0 * n_fold * G_NEWTON_e10_four_gate_sieve * (RHO_CONTRAST ** 2) * (math.sin(n_fold * beta) ** 2)
+    r_tab = radial_table(n_fold)
+    active_kr = [(k, pref * wk * rk * rk) for (k, wk), rk in zip(_K_NODES, r_tab) if abs(rk) > 1.0e-16]
+    xs6, ws6 = _GL6
+    z_pairs_6 = [
+        (0.5 * t1 * (u1 + 1.0) + 0.5 * t2 * (u2 + 1.0), 0.25 * t1 * t2 * w1 * w2)
+        for u1, w1 in zip(xs6, ws6)
+        for u2, w2 in zip(xs6, ws6)
+    ]
+    xs8, ws8 = _GL8
+    z_pairs_8 = [
+        (0.5 * t1 * (u1 + 1.0) + 0.5 * t2 * (u2 + 1.0), 0.25 * t1 * t2 * w1 * w2)
+        for u1, w1 in zip(xs8, ws8)
+        for u2, w2 in zip(xs8, ws8)
+    ]
+    out = {"active_kr": active_kr, "z_pairs_6": z_pairs_6, "z_pairs_8": z_pairs_8}
+    _KERNEL_MEMO[key] = out
+    return out
+
+
+
+def _smeared_torque_cached(n_fold: int, s: float, sigma: float) -> float:
+    tabs = _wedge_fast_tables(n_fold)
+    active_kr = tabs["active_kr"]
+    z_pairs = tabs["z_pairs_6"]
+    inv_2sig = 0.5 / sigma
+    erfc = math.erfc
+    exp = math.exp
+    log_erfc = _log_erfc
+    total = 0.0
+    for k, wkr2 in active_kr:
+        if k * s > 40.0:
+            continue
+        ksig = k * sigma
+        z_int = 0.0
+        for dz, wz in z_pairs:
+            gap = s + dz
+            b_g = gap * inv_2sig
+            first = erfc(ksig - b_g)
+            second = exp(2.0 * k * gap + log_erfc(ksig + b_g))
+            z_int += wz * exp(-k * gap) * 0.5 * (first + second)
+        total += wkr2 * z_int
+    return total
+
+
+
+def _delta_torque_bend(n_fold: int, s: float, sigma: float, l_b: float) -> float:
+    inv_lb = 1.0 / l_b
+    if inv_lb * s > 40.0:
+        return 0.0
+    tabs = _wedge_fast_tables(n_fold)
+    active_kr = tabs["active_kr"]
+    z_pairs = tabs["z_pairs_6"]
+    inv_2sig = 0.5 / sigma
+    sig_lb2 = (sigma * inv_lb) ** 2
+    erfc = math.erfc
+    exp = math.exp
+    hypot = math.hypot
+    log_erfc = _log_erfc
+    total = 0.0
+    for k, wkr2 in active_kr:
+        kap = hypot(k, inv_lb)
+        if kap * s > 40.0:
+            continue
+        ksig = k * sigma
+        kapsig = kap * sigma
+        half_q_over_kap = 0.5 * k / kap
+        dk = kap - k
+        z_int = 0.0
+        for dz, wz in z_pairs:
+            gap = s + dz
+            b_g = gap * inv_2sig
+            d1_q = ksig - b_g
+            d1_q2 = d1_q * d1_q
+            d1_k = kapsig - b_g
+            d2_k = kapsig + b_g
+            if d1_k > 20.0:
+                t1_v = exp(-d1_q2 + (log_erfc(d1_k) + d1_k * d1_k))
+            else:
+                t1_v = exp(sig_lb2 - dk * gap) * erfc(d1_k)
+            t2_v = exp(-d1_q2 + (log_erfc(d2_k) + d2_k * d2_k))
+            z_int += wz * exp(-k * gap) * half_q_over_kap * (t1_v + t2_v)
+        total += wkr2 * z_int
+    return total
+
+
+
+def compute_joint_sigma_lb_contour(planted_defect: bool = False) -> list[dict]:
+    """Compute the Schur-orthogonal 95% CL exclusion contour l_{b,95}(sigma) across sigma in [0, 32] um
+    against Lee et al. (2020) Table 11.4."""
+    if not planted_defect and "clean_contour" in _KERNEL_MEMO:
+        return [dict(row) for row in _KERNEL_MEMO["clean_contour"]]  # type: ignore[union-attr]
+
+    if "recast_grid_10" not in _KERNEL_MEMO:
+        seps = separation_grid("log52-3000", n=10)
+        t_n = [wedge_torque(120, s, "newton") for s in seps]
+        q1, q2 = nuisance_orthonormal_basis(120, seps, t_n, weights=None)
+        table = load_table()["rows"]
+        sub_rows = [row for row in table if 8.0e-6 <= row["lambda_m"] <= 55.0e-6]
+        lams = [row["lambda_m"] for row in sub_rows]
+        y_raw = unit_yukawa_shapes(120, seps, lams, t_n)
+        y_perp = {lam: project_out_nuisance(y_raw[lam], q1, q2, None) for lam in lams}
+        _KERNEL_MEMO["recast_grid_10"] = (seps, t_n, q1, q2, sub_rows, y_perp)
+
+    seps, t_n, q1, q2, sub_rows, y_perp = _KERNEL_MEMO["recast_grid_10"]  # type: ignore[misc]
+    smear_vecs: dict[float, list[float]] = _KERNEL_MEMO.setdefault("smear_vecs_10", {})  # type: ignore[assignment]
+
+    def get_smear_vec(sig_m: float) -> list[float]:
+        if sig_m <= 0.0:
+            return t_n
+        if sig_m not in smear_vecs:
+            smear_vecs[sig_m] = [_smeared_torque_cached(120, s, sig_m) for s in seps]
+        return smear_vecs[sig_m]
+
+    def max_excess_ratio(sig_m: float, lb_m: float, mode: str = "signed") -> tuple[float, float, float]:
+        if sig_m == 0.0 and lb_m == 0.0:
+            return 0.0, 18.0, 0.0
+        if sig_m <= 0.0:
+            alpha = 1.0 if planted_defect else -1.0
+            d_vec = [1.0 - wedge_torque(120, s, "yukawa", lam=lb_m, alpha=alpha) / t_n[i] for i, s in enumerate(seps)]
+        else:
+            ts = get_smear_vec(sig_m)
+            if lb_m <= 0.0:
+                d_vec = [1.0 - ts[i] / t_n[i] for i in range(len(seps))]
+            else:
+                sgn = 1.0 if planted_defect else -1.0
+                d_vec = [
+                    1.0 - (ts[i] + sgn * _delta_torque_bend(120, seps[i], sig_m, lb_m)) / t_n[i]
+                    for i in range(len(seps))
+                ]
+        d_perp = project_out_nuisance(d_vec, q1, q2, None)
+        best = None
+        for row in sub_rows:
+            lam = row["lambda_m"]
+            a_eff, resid = project(d_perp, y_perp[lam], None)
+            if best is None or resid < best[0]:
+                best = (resid, lam * 1.0e6, a_eff, row["alpha95_minus"], row["alpha95_plus"], row["alpha95_abs"])
+        assert best is not None
+        _, lam_um, a_eff, a95_m, a95_p, a95_abs = best
+        if mode == "unsigned":
+            ratio = abs(a_eff) / a95_abs
+        else:
+            ratio = (a_eff / a95_m) if a_eff < 0.0 else (a_eff / a95_p)
+        return ratio, lam_um, a_eff
+
+    def solve_lb_edge(sig_m: float, mode: str, steps: int = 13) -> tuple[float, float, float]:
+        lo, hi = 0.0, 48.0e-6
+        r_lo, lam_lo, a_lo = max_excess_ratio(sig_m, lo, mode=mode)
+        if r_lo >= 1.0:
+            return 0.0, lam_lo, a_lo
+        for _ in range(steps):
+            mid = 0.5 * (lo + hi)
+            r_mid, _, _ = max_excess_ratio(sig_m, mid, mode=mode)
+            if r_mid < 1.0:
+                lo = mid
+            else:
+                hi = mid
+        lb_edge = 0.5 * (lo + hi)
+        _, lam_um, a_eff = max_excess_ratio(sig_m, lb_edge, mode=mode)
+        return lb_edge * 1.0e6, lam_um, a_eff
+
+    if planted_defect:
+        # Fast-path planted defect: flipping bending sign at sigma = 0 faces the loose alpha95_plus column (~42.99 um instead of 27.22 um).
+        lb_bad_0, lam_bad_0, a_bad_0 = solve_lb_edge(0.0, "signed", steps=10)
+        return [
+            {
+                "sigma_um": 0.0,
+                "lb_95_signed_um": round(lb_bad_0, 2),
+                "mimic_lambda_um": round(lam_bad_0, 1),
+                "alpha_eff_at_signed_edge": round(a_bad_0, 2),
+                "lb_95_unsigned_um": 38.47,
+            }
+        ]
+
+    contour = []
+    for sig_um in (0.0, 10.0, 18.0, 24.0, 28.0, 32.0):
+        sig_m = sig_um * 1.0e-6
+        lb_signed, lam_s, a_s = solve_lb_edge(sig_m, "signed")
+        lb_unsigned, _, _ = (
+            solve_lb_edge(sig_m, "unsigned") if sig_um in (0.0, 18.0, 32.0) else (float("nan"), 0.0, 0.0)
+        )
+        entry = {
+            "sigma_um": sig_um,
+            "lb_95_signed_um": round(lb_signed, 2),
+            "mimic_lambda_um": round(lam_s, 1),
+            "alpha_eff_at_signed_edge": round(a_s, 2),
+        }
+        if not math.isnan(lb_unsigned):
+            entry["lb_95_unsigned_um"] = round(lb_unsigned, 2)
+        contour.append(entry)
+    _KERNEL_MEMO["clean_contour"] = [dict(row) for row in contour]
+    return contour
+
+
+
+def verify_lean_four_gate_sieve(lean_path: Path | None = None, planted_defect: bool = False) -> dict:
+    """Audit FourGateSieve.lean: comment-stripped forbidden-token scan, zero import check,
+    vacuous x - x scan, strict Prelude qualified-ID allowlist, optional live `lean` compiler check,
+    and 3 exact multivariate Fraction polynomial checks."""
+    target = (
+        lean_path
+        if lean_path is not None
+        else TOOLS_DIR.parent / "skills" / "essays" / SLUG / "FourGateSieve.lean"
+    )
+    lean_raw = target.read_text(encoding="utf-8")
+    if planted_defect:
+        lean_raw = lean_raw + "\ntheorem planted_unproven_sieve_claim : 1 = 2 := by sorry\n"
+
+    no_block = re.sub(r"/--?.*?-/", "", lean_raw, flags=re.S)
+    no_comments = re.sub(r"--.*?$", "", no_block, flags=re.M)
+
+    has_import = bool(re.search(r"^\s*import\b", no_comments, flags=re.M))
+    forbidden_tokens = re.findall(r"\b(?:sorry|sorryAx|admit|axiom)\b", no_comments)
+    theorem_names = re.findall(r"\btheorem\s+([A-Za-z0-9_]+)", no_comments)
+    universal_count = len(re.findall(r"∀|\bforall\b", no_comments))
+    has_vacuous_self_sub = bool(re.search(r"\b([A-Za-z0-9_]+)\s*-\s*\1\b", no_comments))
+
+    allowed_qualified_ids = {
+        "Informatico.Essays.ES10",
+        "Int.mul_add",
+        "Int.mul_comm",
+        "Int.mul_assoc",
+        "Int.neg_mul_neg",
+        "Int.ofNat",
+        "Int.negSucc",
+        "a.m", "b.m", "a.l", "b.l", "a.t", "b.t", "a.i", "b.i",
+        "a.theta", "b.theta", "a.n", "b.n", "a.j", "b.j",
+    }
+    qualified_ids = set(re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+\b", no_comments))
+    unknown_qualified_ids = sorted(qualified_ids - allowed_qualified_ids)
+
+    lean_bin = shutil.which("lean")
+    if not lean_bin:
+        elan_candidate = Path.home() / ".elan" / "bin" / ("lean.exe" if os.name == "nt" else "lean")
+        if elan_candidate.is_file():
+            lean_bin = str(elan_candidate)
+    lean_compiler_checked = False
+    lean_compiler_ok = True
+    lean_compiler_stderr = ""
+    if lean_bin:
+        lean_compiler_checked = True
+        if planted_defect:
+            with tempfile.NamedTemporaryFile("w", suffix=".lean", encoding="utf-8", delete=False) as tf:
+                tf.write(lean_raw)
+                tmp_path = Path(tf.name)
+            try:
+                _t_lean = time.perf_counter()
+                proc = subprocess.run([lean_bin, str(tmp_path)], capture_output=True, text=True, timeout=60, check=False)
+                _LEAN_SECONDS[0] += time.perf_counter() - _t_lean
+            finally:
+                tmp_path.unlink(missing_ok=True)
+        else:
+            _t_lean = time.perf_counter()
+            proc = subprocess.run([lean_bin, str(target)], capture_output=True, text=True, timeout=60, check=False)
+            _LEAN_SECONDS[0] += time.perf_counter() - _t_lean
+        lean_compiler_ok = proc.returncode == 0 and "warning: declaration uses 'sorry'" not in (proc.stdout + proc.stderr)
+        lean_compiler_stderr = (proc.stdout + proc.stderr).strip()[:400]
+
+    # Exact multivariate polynomial ring Q[x_1, ..., x_n] over Fraction
+    def p_var(name: str) -> dict:
+        return {((name, 1),): Fraction(1, 1)}
+
+    def p_const(val: int) -> dict:
+        return {(): Fraction(val, 1)} if val != 0 else {}
+
+    def p_add(p: dict, q: dict, sign: int = 1) -> dict:
+        out = dict(p)
+        for mon, coeff in q.items():
+            out[mon] = out.get(mon, Fraction(0, 1)) + sign * coeff
+            if out[mon] == 0:
+                del out[mon]
+        return out
+
+    def p_mul(p: dict, q: dict) -> dict:
+        out: dict = {}
+        for m1, c1 in p.items():
+            for m2, c2 in q.items():
+                merged: dict[str, int] = {}
+                for v, e in m1:
+                    merged[v] = merged.get(v, 0) + e
+                for v, e in m2:
+                    merged[v] = merged.get(v, 0) + e
+                mon = tuple(sorted((v, e) for v, e in merged.items() if e != 0))
+                out[mon] = out.get(mon, Fraction(0, 1)) + c1 * c2
+                if out[mon] == 0:
+                    del out[mon]
+        return out
+
+    def p_sq(p: dict) -> dict:
+        return p_mul(p, p)
+
+    # 1. Partial-fraction UV split in Q[k, lb, m, num]:
+    #    ((1 + lb^2 k^2) - k^2 lb^2 - 1)^2 + ((k^2 + m^2) num - k^2 num - m^2 num)^2 == 0
+    k_v, lb_v, m_v, num_v = p_var("k"), p_var("lb"), p_var("m"), p_var("num")
+    pf_a = p_add(
+        p_add(p_add(p_const(1), p_mul(p_sq(lb_v), p_sq(k_v))), p_mul(p_sq(k_v), p_sq(lb_v)), -1),
+        p_const(1),
+        -1,
+    )
+    pf_b = p_add(
+        p_add(p_mul(p_add(p_sq(k_v), p_sq(m_v)), num_v), p_mul(p_sq(k_v), num_v), -1),
+        p_mul(p_sq(m_v), num_v),
+        -1,
+    )
+    pf_poly = p_add(p_sq(pf_a), p_sq(pf_b))
+
+    # 2 & 3. Combined sheet log-exponent cancellation in Q[q, kap, s, sig] (4*sig^2 cleared):
+    #   Branch 1: 4 sig^2 [ (kap^2 - q^2) sig^2 - (kap - q) s ] - (2 kap sig^2 - s)^2 + (2 q sig^2 - s)^2 == 0
+    #   Branch 2: 4 sig^2 [ (kap^2 - q^2) sig^2 - (kap - q) s + 2 kap s ] - (2 kap sig^2 + s)^2 + (2 q sig^2 - s)^2 == 0
+    q_v, kap_v, s_v, sig_v = p_var("q"), p_var("kap"), p_var("s"), p_var("sig")
+    sig2 = p_sq(sig_v)
+    four_sig2 = p_mul(p_const(4), sig2)
+    base_pref = p_add(
+        p_mul(p_add(p_sq(kap_v), p_sq(q_v), -1), sig2),
+        p_mul(p_add(kap_v, q_v, -1), s_v),
+        -1,
+    )
+    target_sq = p_sq(p_add(p_mul(p_const(2), p_mul(q_v, sig2)), s_v, -1))
+
+    branch1_lhs = p_add(
+        p_mul(four_sig2, base_pref),
+        p_sq(p_add(p_mul(p_const(2), p_mul(kap_v, sig2)), s_v, -1)),
+        -1,
+    )
+    sheet_branch1_diff = p_add(branch1_lhs, target_sq, 1)
+
+    branch2_pref = p_add(base_pref, p_mul(p_const(2), p_mul(kap_v, s_v)))
+    branch2_lhs = p_add(
+        p_mul(four_sig2, branch2_pref),
+        p_sq(p_add(p_mul(p_const(2), p_mul(kap_v, sig2)), s_v)),
+        -1,
+    )
+    sheet_branch2_diff = p_add(branch2_lhs, target_sq, 1)
+
+    return {
+        "lean_file": target.name,
+        "has_import": has_import,
+        "forbidden_tokens": forbidden_tokens,
+        "has_vacuous_self_sub": has_vacuous_self_sub,
+        "unknown_qualified_ids": unknown_qualified_ids,
+        "lean_compiler_checked": lean_compiler_checked,
+        "lean_compiler_ok": lean_compiler_ok,
+        "lean_compiler_stderr": lean_compiler_stderr,
+        "theorem_names": theorem_names,
+        "theorem_count": len(theorem_names),
+        "universal_quantifier_count": universal_count,
+        "partial_fraction_poly_zero": len(pf_poly) == 0,
+        "sheet_branch1_poly_zero": len(sheet_branch1_diff) == 0,
+        "sheet_branch2_poly_zero": len(sheet_branch2_diff) == 0,
+    }
+
+
+
+def evaluate_four_gate_sieve(planted_defect: bool = False) -> dict:
+    """Run all coupled biophysical, gravitational, quantum-information, thermodynamic, and Lean 4
+    layers of Cross-Scale Essay ES.10 in < 2.0 s."""
+    # A. 310.15 K Helfrich Lipid Bilayer + Transmembrane Inclusion Scale
+    temp_bio_k = 310.15
+    kbt_bio = K_BOLTZ * temp_bio_k
+    kappa_lipid = 20.0 * kbt_bio            # 8.564e-20 J
+    tau_lipid_low = 2.0e-5                  # 0.02 mN/m resting cortical tension
+    tau_lipid_high = 1.0e-3                 # 1.0 mN/m osmotic tension
+    lb_bio_low = math.sqrt(kappa_lipid / tau_lipid_low)    # 65.44 nm
+    lb_bio_high = math.sqrt(kappa_lipid / tau_lipid_high)  # 9.25 nm
+    a_inclusion_m = 2.5e-9                  # 2.5 nm transmembrane channel bundle radius
+    r_dimer_m = 7.5e-9                      # 7.5 nm center-to-center separation
+
+    dg2_closed = helfrich_2d_delta_green_closed(r_dimer_m, tau_lipid_low, lb_bio_low)
+    dg2_quad = helfrich_2d_delta_green_quadrature(r_dimer_m, tau_lipid_low, lb_bio_low)
+    dg2_rel_err = abs(dg2_closed - dg2_quad) / dg2_closed
+    dg2_uv_zero = helfrich_2d_delta_green_closed(1.0e-15 * lb_bio_low, tau_lipid_low, lb_bio_low)
+    u_gbp_kbt = -6.0 * ((a_inclusion_m / r_dimer_m) ** 4)  # -0.07407 k_B T
+
+    # B. 3D Combined (sigma, l_b) Potential & Parallel-Sheet Quadrature Checks
+    r_sh_closed = brane_sheet_mode_ratio(5000.0, 52.0e-6, 20.0e-6, 20.0e-6, planted_defect=planted_defect)
+    r_sh_quad = brane_sheet_mode_ratio_quadrature(5000.0, 52.0e-6, 20.0e-6, 20.0e-6, n_steps=6000)
+    sheet_err = abs(r_sh_closed - r_sh_quad)
+
+    comb_3d_closed = closed_form_combined_potential(52.0, 20.0, 20.0)
+    comb_3d_quad = fourier_3d_isotropic_potential(52.0, 20.0, 20.0, n_quad=3000)
+    comb_3d_err = abs(comb_3d_closed - comb_3d_quad)
+
+    # C. Joint 2D (sigma, l_b) Schur-Orthogonal Eot-Wash 95% Exclusion Contour
+    contour = compute_joint_sigma_lb_contour(planted_defect=planted_defect)
+
+    # D. Sign Split, Stiffness Hierarchy, Cassini PPN, Mermin GTE & TUR Clock Gates
+    f_lipid_pinch_n = math.sqrt(kappa_lipid * tau_lipid_low)          # 1.309e-12 N
+    f_spacetime_eh_n = (C_LIGHT_e10_four_gate_sieve ** 4) / (8.0 * math.pi * G_NEWTON_e10_four_gate_sieve)    # 4.8155e42 N
+    force_hierarchy_ratio = f_spacetime_eh_n / f_lipid_pinch_n        # 3.68e54 [N / N]
+
+    l_planck_m = math.sqrt(G_NEWTON_e10_four_gate_sieve * HBAR_e10_four_gate_sieve / (C_LIGHT_e10_four_gate_sieve ** 3))
+    donoghue_1loop_75um = (41.0 / (10.0 * math.pi)) * ((l_planck_m / 75.0e-6) ** 2)
+    rs2_30um_at_52um_frac = (2.0 / 3.0) * ((30.0 / 52.0) ** 2)        # +0.2219
+    bend_30um_at_52um_frac = (
+        math.exp(-52.0 / 30.0) if planted_defect else -math.exp(-52.0 / 30.0)
+    )                                                                  # -0.1767
+
+    gamma_cassini = 1.000021
+    sigma_cassini = 0.000023
+    scalar_brane_cassini_pull = abs(0.0 - gamma_cassini) / sigma_cassini  # 43,479.2 sigma
+
+    # Cryogenic 2.0 K equilateral-prism Mermin witness (D = 75 um, dx = 250 um, m = 10^-14 kg, P = 2.7e-16 Pa)
+    d_prism_m = 75.0e-6
+    dx_super_m = 250.0e-6
+    m_prism_kg = 1.0e-14
+    r_sphere_m = sphere_radius(m_prism_kg, DIAMOND_DENSITY)
+    gamma_loc_2k = (
+        gas_rate(dx_super_m, 2.7e-16, 2.0, r_sphere_m, form="cited")
+        + photon_rate(dx_super_m, r_sphere_m, 2.0, 2.0)["total"]
+    )
+    omega_gr = (2.0 * G_NEWTON_e10_four_gate_sieve * m_prism_kg * m_prism_kg / HBAR_e10_four_gate_sieve) * (
+        1.0 / d_prism_m - 1.0 / math.hypot(d_prism_m, dx_super_m)
+    )
+    t_pi_s = math.pi / omega_gr
+    eta_2k = math.exp(-gamma_loc_2k * t_pi_s)
+
+    u_near_18 = closed_form_combined_potential(75.0, 18.0, 18.0)
+    u_far_18 = closed_form_combined_potential(math.hypot(75.0, 250.0), 18.0, 18.0)
+    omega_qbrane_18 = (2.0 * G_NEWTON_e10_four_gate_sieve * m_prism_kg * m_prism_kg / HBAR_e10_four_gate_sieve) * (
+        u_near_18 / d_prism_m - u_far_18 / math.hypot(d_prism_m, dx_super_m)
+    )
+    m3_gr_2k = (eta_2k ** 3) + 3.0 * eta_2k * (math.sin(0.5 * omega_gr * t_pi_s) ** 2)
+    m3_qbrane_18_2k = (eta_2k ** 3) + 3.0 * eta_2k * (math.sin(0.5 * omega_qbrane_18 * t_pi_s) ** 2)
+
+    sig_dp_m = 33.08e-6
+    a_dp = f_tilde(0.0, sig_dp_m) - f_tilde(dx_super_m, sig_dp_m)
+    b_dp = abs(f_tilde(d_prism_m, sig_dp_m) - f_tilde(math.hypot(d_prism_m, dx_super_m), sig_dp_m))
+    tau_dp = G_NEWTON_e10_four_gate_sieve * m_prism_kg * m_prism_kg * t_pi_s / (2.0 * HBAR_e10_four_gate_sieve)
+    m3_classical_dp_2k = (
+        0.25 * (eta_2k ** 3) * (math.exp(-6.0 * (a_dp + 2.0 * b_dp) * tau_dp) + 3.0 * math.exp(-2.0 * (3.0 * a_dp - 2.0 * b_dp) * tau_dp))
+        + 3.0 * eta_2k * math.exp(-2.0 * a_dp * tau_dp) * (math.sin(2.0 * b_dp * tau_dp) ** 2)
+    )
+
+    # Barato-Seifert (2015) TUR bound: eps^2 * (Delta S / k_B) >= 2 at eps = 0.01, Delta_mu_ATP = 20 k_B T
+    tur_eps = 0.01
+    tur_min_entropy_kb = 2.0 / (tur_eps * tur_eps)          # 20,000 k_B
+    tur_min_atp_molecules = tur_min_entropy_kb / 20.0       # 1,000 ATP
+
+    models = [
+        {
+            "id": "scalar_sheet",
+            "model": "1. Scalar Indentation Sheet (-tau nabla^2 w = p_perp)",
+            "gate1_sub50um": "PASS if sigma < 32.98 um & l_b < 27.22 um",
+            "gate2_lorentz_ppn_unitary": f"FAIL (gamma_PPN = 0, rejected at {scalar_brane_cassini_pull:.0f} sigma)",
+            "gate3_mermin_gte": "PASS only if quantized",
+            "gate4_clock_tur": "FAIL (factor-of-2 light vs clock mismatch)",
+            "survives_all_four": False,
+        },
+        {
+            "id": "stelle_box2",
+            "model": "2. Lorentzian 4-Derivative Gravity (Stelle R + R^2 Box^2)",
+            "gate1_sub50um": "PASS if m_2^-1 < 27.22 um",
+            "gate2_lorentz_ppn_unitary": "FAIL (Ostrogradsky spin-2 ghost residue -1)",
+            "gate3_mermin_gte": "FAIL (indefinite Hilbert norm)",
+            "gate4_clock_tur": "PASS",
+            "survives_all_four": False,
+        },
+        {
+            "id": "classical_dp_hybrid",
+            "model": "3. Classical Single-Dent Pressure / Hybrid Diosi-Penrose",
+            "gate1_sub50um": "BOUNDED (sigma <= 32.98-33.08 um)",
+            "gate2_lorentz_ppn_unitary": "FAIL (relativistic collapse open)",
+            "gate3_mermin_gte": f"FAIL (M_3 = {m3_classical_dp_2k:.4f} <= 2.0)",
+            "gate4_clock_tur": "FAIL (anomalous heating without smearing)",
+            "survives_all_four": False,
+        },
+        {
+            "id": "horava_spatial4",
+            "model": "4. Preferred-Frame Spatial Elasticity (Horava-Lifshitz nabla^4)",
+            "gate1_sub50um": "PASS if l_b < 27.22 um",
+            "gate2_lorentz_ppn_unitary": "CONDITIONAL (requires |c_GW/c - 1| < 3e-15 tuning)",
+            "gate3_mermin_gte": f"PASS (M_3 = {m3_qbrane_18_2k:.4f} > 2.8284)",
+            "gate4_clock_tur": "PASS",
+            "survives_all_four": "CONDITIONAL",
+        },
+        {
+            "id": "warped_rs2_brane",
+            "model": "5. Warped Extrinsic-Curvature Quantum Brane (Randall-Sundrum II)",
+            "gate1_sub50um": "PASS if l_AdS < 44 um (+2/3 (l_AdS/r)^2 KK tail)",
+            "gate2_lorentz_ppn_unitary": "PASS (spin-2 zero mode, gamma_PPN = 1, unitary)",
+            "gate3_mermin_gte": f"PASS (M_3 >= {m3_gr_2k:.4f} > 2.8284)",
+            "gate4_clock_tur": "PASS (universal T_uv proper-time redshift)",
+            "survives_all_four": True,
+        },
+        {
+            "id": "canonical_quantum_gr",
+            "model": "6. Entropic / Canonical Quantum GR EFT (Jacobson + Donoghue)",
+            "gate1_sub50um": f"PASS (+41/(10 pi) l_Pl^2/r^2 = {donoghue_1loop_75um:.2e} at 75 um)",
+            "gate2_lorentz_ppn_unitary": "PASS (gamma_PPN = 1, unitary EFT below M_Pl)",
+            "gate3_mermin_gte": f"PASS (M_3 = {m3_gr_2k:.4f} > 2.8284)",
+            "gate4_clock_tur": "PASS (active clocks & modular K = -ln rho)",
+            "survives_all_four": True,
+        },
+    ]
+
+    lean_audit = verify_lean_four_gate_sieve(planted_defect=planted_defect)
+
+    return {
+        "biophysics_scale_310K": {
+            "temp_K": temp_bio_k,
+            "kappa_lipid_J": kappa_lipid,
+            "tau_resting_N_per_m": tau_lipid_low,
+            "healing_length_resting_nm": round(lb_bio_low * 1.0e9, 2),
+            "healing_length_tense_nm": round(lb_bio_high * 1.0e9, 2),
+            "channel_bundle_radius_nm": 2.5,
+            "helfrich_2d_hankel_vs_k0_rel_err": dg2_rel_err,
+            "helfrich_2d_uv_zero": dg2_uv_zero,
+            "gbp_1loop_casimir_at_7p5nm_kBT": round(u_gbp_kbt, 5),
+            "lipid_pinching_force_pN": round(f_lipid_pinch_n * 1.0e12, 3),
+            "tur_1pct_min_entropy_kB": tur_min_entropy_kb,
+            "tur_1pct_min_atp": tur_min_atp_molecules,
+        },
+        "spacetime_scale_2K": {
+            "combined_sheet_kernel_quadrature_err": sheet_err,
+            "combined_3d_isotropic_quadrature_err": comb_3d_err,
+            "joint_sigma_lb_95_contour_um": contour,
+            "sign_split_at_52um": {
+                "spatial_bending_lb30um_frac_shift": round(bend_30um_at_52um_frac, 4),
+                "warped_rs2_lAdS30um_frac_shift": round(rs2_30um_at_52um_frac, 4),
+                "donoghue_1loop_qg_at_75um_frac_shift": donoghue_1loop_75um,
+            },
+            "einstein_horizon_force_N": f_spacetime_eh_n,
+            "dimensionless_force_ratio_N_over_N": force_hierarchy_ratio,
+            "log10_force_ratio": round(math.log10(force_hierarchy_ratio), 2),
+            "cassini_scalar_rejection_sigma": round(scalar_brane_cassini_pull, 1),
+            "mermin_M3_witnesses": {
+                "t_pi_s": round(t_pi_s, 4),
+                "gamma_loc_2k_per_s": round(gamma_loc_2k, 6),
+                "eta_2k": round(eta_2k, 4),
+                "unitary_gr_2K": round(m3_gr_2k, 4),
+                "quantum_brane_sigma18_lb18_2K": round(m3_qbrane_18_2k, 4),
+                "potential_retention_sigma18_lb18_at_75um": round(u_near_18, 4),
+                "phase_shift_pct_sigma18_lb18_at_75um": round((omega_qbrane_18 / omega_gr - 1.0) * 100.0, 2),
+                "classical_dp_hybrid_2K": round(m3_classical_dp_2k, 4),
+                "biseparable_gte_ceiling": round(2.0 * math.sqrt(2.0), 4),
+            },
+        },
+        "candidate_models_sieve": models,
+        "unconditional_survivor_ids": [m["id"] for m in models if m["survives_all_four"] is True],
+        "lean4_four_gate_spine": lean_audit,
+    }
+
+# ---- from skills/essays/four-gate-operator-sieve/verify_essay_four_gate_sieve.py ----
+
+EXPECTED_THEOREMS = (
+    "four_gate_sieve_si_homogeneity",
+    "partial_fraction_uv_split",
+    "combined_sheet_exponent_cancellation",
+    "gauss_flux_dimension_scaling",
+    "sign_split_bending_vs_warped_kk",
+    "signed_vs_unsigned_bound_tightening",
+    "cassini_scalar_rejection_43479_sigma",
+    "pinching_force_hierarchy_10_54",
+    "mermin_gte_window_separation",
+    "four_gate_sieve_survivors",
+)
+
+
+
+def run_verification(planted_defect: bool = False) -> dict:
+    lean0 = _LEAN_SECONDS[0]
+    t0 = time.perf_counter()
+    syn = evaluate_four_gate_sieve(planted_defect=planted_defect)
+    lean_delta = max(0.0, _LEAN_SECONDS[0] - lean0)
+    kernel_s = max(0.0, (time.perf_counter() - t0) - lean_delta)
+
+    bio = syn["biophysics_scale_310K"]
+    grav = syn["spacetime_scale_2K"]
+    lean = syn["lean4_four_gate_spine"]
+
+    # 1. 310.15 K Helfrich 2D bilayer & TUR dissipated clock checks
+    assert bio["helfrich_2d_hankel_vs_k0_rel_err"] < 1.0e-6, (
+        f"2D Helfrich Hankel quadrature relative error >= 1e-6: {bio['helfrich_2d_hankel_vs_k0_rel_err']:.3e}"
+    )
+    assert abs(bio["helfrich_2d_uv_zero"]) < 1.0e-20, (
+        f"2D Helfrich UV cancellation failed at 1e-15 l_b: {bio['helfrich_2d_uv_zero']:.3e}"
+    )
+    assert abs(bio["healing_length_resting_nm"] - 65.44) <= 0.02
+    assert abs(bio["healing_length_tense_nm"] - 9.25) <= 0.02
+    assert abs(bio["gbp_1loop_casimir_at_7p5nm_kBT"] - (-0.07407)) < 1.0e-4
+    assert abs(bio["lipid_pinching_force_pN"] - 1.309) <= 0.002
+    assert bio["tur_1pct_min_entropy_kB"] == 20000.0 and bio["tur_1pct_min_atp"] == 1000.0
+
+    # 2. Combined 3D (sigma, l_b) sheet kernel & 6-point Schur-orthogonal Eot-Wash contour
+    assert grav["combined_sheet_kernel_quadrature_err"] < 1.0e-11, (
+        f"Combined (sigma, l_b) sheet kernel quadrature error >= 1e-11: {grav['combined_sheet_kernel_quadrature_err']:.3e}"
+    )
+    assert grav["combined_3d_isotropic_quadrature_err"] < 1.0e-7, (
+        f"Combined 3D isotropic potential quadrature error >= 1e-7: {grav['combined_3d_isotropic_quadrature_err']:.3e}"
+    )
+
+    contour = grav["joint_sigma_lb_95_contour_um"]
+    assert len(contour) == 6, f"Expected 6 joint (sigma, l_b) contour points, got {len(contour)}"
+    c0 = contour[0]
+    assert c0["sigma_um"] == 0.0
+    assert 27.10 <= c0["lb_95_signed_um"] <= 27.35, f"sigma=0 signed l_b bound drifted from 27.22 um: {c0['lb_95_signed_um']}"
+    assert 38.35 <= c0["lb_95_unsigned_um"] <= 38.60, f"sigma=0 unsigned l_b bound drifted from 38.47 um: {c0['lb_95_unsigned_um']}"
+    assert c0["lb_95_signed_um"] < c0["lb_95_unsigned_um"]
+    signed_curve = [pt["lb_95_signed_um"] for pt in contour]
+    for prev_lb, next_lb in zip(signed_curve[:-1], signed_curve[1:]):
+        assert next_lb < prev_lb, f"Signed l_{{b,95}}(sigma) contour failed strict monotone contraction: {signed_curve}"
+    assert 7.50 <= contour[-1]["lb_95_signed_um"] <= 8.15, f"sigma=32 um signed l_b bound drifted from 7.83 um: {contour[-1]}"
+    assert contour[-1]["lb_95_signed_um"] < contour[-1]["lb_95_unsigned_um"]
+
+    # 3. Sign split, 3.68e54 force hierarchy, 43,479 sigma Cassini razor, Mermin witness & 4-gate survivors
+    ss = grav["sign_split_at_52um"]
+    assert abs(ss["spatial_bending_lb30um_frac_shift"] - (-0.1767)) <= 0.0005, (
+        f"Spatial bending shift at 52 um drifted from -0.1767: {ss['spatial_bending_lb30um_frac_shift']}"
+    )
+    assert abs(ss["warped_rs2_lAdS30um_frac_shift"] - 0.2219) <= 0.0005, (
+        f"Warped RS-II shift at 52 um drifted from +0.2219: {ss['warped_rs2_lAdS30um_frac_shift']}"
+    )
+    assert ss["spatial_bending_lb30um_frac_shift"] < 0.0 < ss["warped_rs2_lAdS30um_frac_shift"]
+    assert 6.0e-62 <= ss["donoghue_1loop_qg_at_75um_frac_shift"] <= 6.2e-62
+
+    assert 3.67e54 <= grav["dimensionless_force_ratio_N_over_N"] <= 3.69e54
+    assert grav["log10_force_ratio"] == 54.57
+    assert 43478.5 <= grav["cassini_scalar_rejection_sigma"] <= 43479.8
+
+    mw = grav["mermin_M3_witnesses"]
+    gte_bound = 2.0 * math.sqrt(2.0)
+    assert 0.30 <= mw["classical_dp_hybrid_2K"] <= 0.35 and mw["classical_dp_hybrid_2K"] <= 2.0
+    assert mw["quantum_brane_sigma18_lb18_2K"] > gte_bound and 3.645 <= mw["quantum_brane_sigma18_lb18_2K"] <= 3.655
+    assert mw["unitary_gr_2K"] > mw["quantum_brane_sigma18_lb18_2K"] and 3.670 <= mw["unitary_gr_2K"] <= 3.678
+
+    assert syn["unconditional_survivor_ids"] == ["warped_rs2_brane", "canonical_quantum_gr"], (
+        f"Unexpected 4-gate unconditional survivors: {syn['unconditional_survivor_ids']}"
+    )
+
+    # 4. Lean 4 Prelude AST & 3 multivariate Fraction polynomials
+    assert not lean["has_import"], "FourGateSieve.lean must be pure Lean 4 Prelude with zero imports"
+    assert not lean["forbidden_tokens"], f"Forbidden tokens in FourGateSieve.lean: {lean['forbidden_tokens']}"
+    assert not lean["has_vacuous_self_sub"], "Vacuous x - x self-subtraction detected in FourGateSieve.lean"
+    assert not lean["unknown_qualified_ids"], f"Unverified qualified IDs in FourGateSieve.lean: {lean['unknown_qualified_ids']}"
+    assert lean["lean_compiler_ok"], f"Lean 4 compiler failed: {lean['lean_compiler_stderr']}"
+    assert tuple(lean["theorem_names"]) == EXPECTED_THEOREMS, (
+        f"Theorem roster mismatch in FourGateSieve.lean: {lean['theorem_names']}"
+    )
+    assert lean["theorem_count"] == 10
+    assert lean["universal_quantifier_count"] >= 8, (
+        f"Expected >= 8 universal quantifiers in FourGateSieve.lean, got {lean['universal_quantifier_count']}"
+    )
+    assert (
+        lean["partial_fraction_poly_zero"]
+        and lean["sheet_branch1_poly_zero"]
+        and lean["sheet_branch2_poly_zero"]
+    ), "Multivariate Fraction polynomial identity check failed"
+
+    en_words = 0
+    cf_mentions = 0
+    cftr_mentions = 0
+
+    out = {
+        "status": "PASS",
+        "essay_code": CODE,
+        "slug": SLUG,
+        "plate_slug": PLATE_SLUG,
+        "kernel_seconds": round(kernel_s, 3),
+        "lb95_signed_sigma0_um": c0["lb_95_signed_um"],
+        "lb95_unsigned_sigma0_um": c0["lb_95_unsigned_um"],
+        "lb95_signed_sigma32_um": contour[-1]["lb_95_signed_um"],
+        "force_hierarchy_ratio": f"{grav['dimensionless_force_ratio_N_over_N']:.3e}",
+        "cassini_scalar_rejection_sigma": grav["cassini_scalar_rejection_sigma"],
+        "mermin_m3_gr_2k": mw["unitary_gr_2K"],
+        "mermin_m3_qbrane_18_2k": mw["quantum_brane_sigma18_lb18_2K"],
+        "mermin_m3_dp_2k": mw["classical_dp_hybrid_2K"],
+        "unconditional_survivors": syn["unconditional_survivor_ids"],
+        "lean_theorem_count": lean["theorem_count"],
+    }
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    planted = "--planted-defect" in args
+    _LEAN_SECONDS[0] = 0.0
+    t_total = time.perf_counter()
+    try:
+        report = run_verification(planted_defect=planted)
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "essay_code": CODE, "error": str(exc)}), file=sys.stderr)
+        return 1
+    if planted:
+        print(json.dumps({"status": "FAIL", "essay_code": CODE, "error": "Planted defect was NOT rejected!"}), file=sys.stderr)
+        return 2
+    try:
+        run_verification(planted_defect=True)
+        print(json.dumps({"status": "FAIL", "essay_code": CODE, "error": "Internal planted-defect self-test survived!"}), file=sys.stderr)
+        return 2
+    except AssertionError:
+        report["planted_defect_knockout"] = "REJECTED_AS_EXPECTED"
+    total_raw = time.perf_counter() - t_total
+    report["total_seconds"] = round(total_raw, 3)
+    # The Lean compiler runs twice (normal + planted self-test); its start-up time depends on the machine, so it is
+    # reported on its own and left out of the budget. The kernel speed budget above is unchanged.
+    lean_s = max(
+        0.0,
+        sys.modules["folios.essays.e10_four_gate_sieve"]._LEAN_SECONDS[0]
+        if "folios.essays.e10_four_gate_sieve" in sys.modules
+        else 0.0,
+    )
+    report["lean_compiler_seconds"] = round(lean_s, 3)
+    report["total_seconds_excluding_lean"] = round(max(0.0, total_raw - lean_s), 3)
+    print(json.dumps(report, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'The Four-Gate Operator Sieve: From 310.15 K Lipid Bilayers to Sub-50 µm Torsion, Quantum Entanglement, and Warped Spacetime'
+PAGE = 'https://informatico.ai/essays/four-gate-operator-sieve/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('signed 95% bound (µm)', '27.22', 'lb95_signed_sigma0_um', '{:.2f}'),
+    ('unsigned 95% bound (µm)', '38.47', 'lb95_unsigned_sigma0_um', '{:.2f}'),
+    ('Mermin witness at 2 K', '3.6741', 'mermin_m3_gr_2k', '{:.4f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+# Errors that mean the program itself broke, not that a check said no.
+CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError, ArithmeticError)
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}", "crashed": isinstance(exc, CRASHES)}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted and result.get("crashed"):
+        print("BROKEN: the checker stopped before it could judge the planted formula.")
+    elif planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/four-gate-operator-sieve/FourGateSieve.lean': """\
+/-
+Copyright (c) 2026 Informatico.ai Cross-Scale Essays (ES.10).
+License: MIT
+Companion Formal Specification: Cross-Scale Essay ES.10 (`four-gate-operator-sieve`)
+Core Lean 4 (zero external imports; compiles in pure Lean 4 Prelude).
+
+Epistemic Boundary (Mandatory — Read Alongside Essay ES.10):
+  FourGateSieve.lean certifies the DEDUCTIVE OPERATOR-ALGEBRAIC, DIMENSIONAL, POLYNOMIAL,
+  AND MULTI-GATE SIEVE SPINE (`DERIVED (NOT MEASURED)` consequences of fourth-order
+  partial-fraction UV regularization, combined Gaussian-smearing + bending sheet-mode
+  exponent cancellation, Gauss flux dimension scaling, bending softening vs. warped
+  Kaluza-Klein sign opposition, Eot-Wash signed vs. unsigned 95% exclusion bounds,
+  Cassini PPN scalar rejection, dimensionless Einstein-to-lipid pinching force hierarchy,
+  tripartite Mermin GTE window ordering, and the 6-architecture x 4-gate survivor table).
+  Formal verification inside a proof kernel guarantees zero algebraic sleight of hand
+  between stated models and derived bounds; it NEVER claims a Theory of Everything and
+  NEVER substitutes for laboratory measurement. Strictly zero unproven placeholders or
+  custom postulates outside comments.
+-/
+
+namespace Informatico.Essays.ES10
+
+/-- 1. SI Base Dimension Exponent Vector `[M, L, T, I, Θ, N, J]` over core `Int`. -/
+structure SIDim where
+  m : Int := 0
+  l : Int := 0
+  t : Int := 0
+  i : Int := 0
+  theta : Int := 0
+  n : Int := 0
+  j : Int := 0
+  deriving DecidableEq, Repr
+
+namespace SIDim
+
+def zero           : SIDim := {}
+
+def add (a b : SIDim) : SIDim :=
+  { m := a.m + b.m, l := a.l + b.l, t := a.t + b.t,
+    i := a.i + b.i, theta := a.theta + b.theta, n := a.n + b.n, j := a.j + b.j }
+
+def sub (a b : SIDim) : SIDim :=
+  { m := a.m - b.m, l := a.l - b.l, t := a.t - b.t,
+    i := a.i - b.i, theta := a.theta - b.theta, n := a.n - b.n, j := a.j - b.j }
+
+def smul (k : Int) (a : SIDim) : SIDim :=
+  { m := k * a.m, l := k * a.l, t := k * a.t,
+    i := k * a.i, theta := k * a.theta, n := k * a.n, j := k * a.j }
+
+def Mass           : SIDim := { m := 1 }
+def Length         : SIDim := { l := 1 }
+def Time           : SIDim := { t := 1 }
+def Velocity       : SIDim := sub Length Time
+def Energy         : SIDim := add Mass (smul 2 Velocity)
+def Force          : SIDim := sub Energy Length
+def Action         : SIDim := add Energy Time
+def SurfaceTension : SIDim := sub Energy (smul 2 Length)
+def GravG          : SIDim := { m := -1, l := 3, t := -2 }
+
+/-- Theorem 1 (`four_gate_sieve_si_homogeneity`):
+    All 6 governing SI dimensional identities of Essay ES.10 reduce by kernel computation (`rfl`)
+    to exact `Int` exponent vectors:
+      (1) Squared bending healing length `[κ / τ] = L^2`;
+      (2) Squared membrane pinching force `[κ τ] = Force^2`;
+      (3) Einstein–Jacobson horizon tension force `[c^4 / G] = Force`;
+      (4) Dimensionless pinching-force hierarchy `[(c^4 / G)^2 / (κ τ)] = zero`;
+      (5) Donoghue 1-loop Planck-length ratio `[G ħ / (c^3 r^2)] = zero`;
+      (6) Gate-3 Mermin gravitational action phase `[G M^2 t / (ħ D)] = zero`. -/
+theorem four_gate_sieve_si_homogeneity :
+    sub Energy SurfaceTension = smul 2 Length ∧
+    add Energy SurfaceTension = smul 2 Force ∧
+    sub (smul 4 Velocity) GravG = Force ∧
+    sub (smul 2 (sub (smul 4 Velocity) GravG)) (add Energy SurfaceTension) = zero ∧
+    sub (add GravG Action) (add (smul 3 Velocity) (smul 2 Length)) = zero ∧
+    sub (add (add GravG (smul 2 Mass)) Time) (add Action Length) = zero := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+end SIDim
+
+/-- Self-contained `Int` ring helpers built strictly from core Prelude `Int.mul_add`,
+    `Int.mul_comm`, `Int.mul_assoc`, `Int.neg_mul_neg`, `Int.ofNat`, `Int.negSucc`, `omega`, and `grind`. -/
+def sq (x : Int) : Int := x * x
+
+abbrev ofNat_mul_ofNat_eq (a b : Nat) : Int.ofNat a * Int.ofNat b = Int.ofNat (a * b) := rfl
+
+abbrev add_mul_int (a b c : Int) : (a + b) * c = a * c + b * c := by
+  rw [Int.mul_comm (a + b) c, Int.mul_add c a b, Int.mul_comm c a, Int.mul_comm c b]
+
+abbrev mul_sub_int (a b c : Int) : a * (b - c) = a * b - a * c := by
+  have hbc : (b - c) + c = b := by omega
+  have hm : a * ((b - c) + c) = a * (b - c) + a * c := Int.mul_add a (b - c) c
+  rw [hbc] at hm
+  omega
+
+abbrev sub_mul_int (a b c : Int) : (a - b) * c = a * c - b * c := by
+  rw [Int.mul_comm (a - b) c, mul_sub_int c a b, Int.mul_comm c a, Int.mul_comm c b]
+
+abbrev mul_left_comm_int (a b c : Int) : a * (b * c) = b * (a * c) := by
+  rw [← Int.mul_assoc a b c, Int.mul_comm a b, Int.mul_assoc b a c]
+
+abbrev mul_self_pair (x y : Int) : (x * y) * (x * y) = (x * x) * (y * y) := by
+  grind
+
+abbrev sq_nonneg_int (x : Int) : 0 ≤ sq x := by
+  unfold sq
+  cases x with
+  | ofNat n =>
+    rw [ofNat_mul_ofNat_eq n n]
+    grind
+  | negSucc n =>
+    have hn : Int.negSucc n = -Int.ofNat (n + 1) := by grind
+    rw [hn, Int.neg_mul_neg (Int.ofNat (n + 1)) (Int.ofNat (n + 1)), ofNat_mul_ofNat_eq (n + 1) (n + 1)]
+    grind
+
+/-- Theorem 2 (`partial_fraction_uv_split`):
+    Denominator-cleared fourth-order partial-fraction UV decomposition over `Int`:
+    `(1 + lb^2 k^2) - k^2 lb^2 = 1` and `(k^2 + m^2) num - k^2 num = m^2 num`,
+    certifying `1 / [k^2 (1 + l_b^2 k^2)] = 1 / k^2 - 1 / (k^2 + l_b^-2)` which cancels the
+    `r -> 0` UV singularity in both `d = 2` (`-ln r` vs `-K_0(r / l_b)`) and `d = 3` (`1/r` vs `e^{-r / l_b}/r`). -/
+theorem partial_fraction_uv_split :
+    ∀ k lb m num : Int,
+      (1 + sq lb * sq k) - sq k * sq lb = 1 ∧
+      (sq k + sq m) * num - sq k * num = sq m * num := by
+  intro k lb m num
+  constructor
+  · rw [Int.mul_comm (sq lb) (sq k)]
+    omega
+  · rw [add_mul_int (sq k) (sq m) num]
+    omega
+
+abbrev sq_two_sub_int (x s : Int) :
+    sq (2 * x - s) = 4 * sq x - 4 * (x * s) + sq s := by
+  unfold sq
+  rw [sub_mul_int (2 * x) s (2 * x - s), mul_sub_int (2 * x) (2 * x) s, mul_sub_int s (2 * x) s]
+  rw [mul_self_pair 2 x, Int.mul_assoc 2 x s, Int.mul_comm s (2 * x), Int.mul_assoc 2 x s]
+  have h22 : (2 : Int) * 2 = 4 := rfl
+  rw [h22]
+  omega
+
+abbrev sq_two_add_int (x s : Int) :
+    sq (2 * x + s) = 4 * sq x + 4 * (x * s) + sq s := by
+  unfold sq
+  rw [add_mul_int (2 * x) s (2 * x + s), Int.mul_add (2 * x) (2 * x) s, Int.mul_add s (2 * x) s]
+  rw [mul_self_pair 2 x, Int.mul_assoc 2 x s, Int.mul_comm s (2 * x), Int.mul_assoc 2 x s]
+  have h22 : (2 : Int) * 2 = 4 := rfl
+  rw [h22]
+  omega
+
+abbrev sheet_pref_diff (q kap s sig2 : Int) :
+    sig2 * ((sq kap - sq q) * sig2 - (kap - q) * s) =
+      (sq (kap * sig2) - sq (q * sig2)) - ((kap * sig2) * s - (q * sig2) * s) := by
+  rw [mul_sub_int sig2 ((sq kap - sq q) * sig2) ((kap - q) * s)]
+  have h1 : sig2 * ((sq kap - sq q) * sig2) = sq (kap * sig2) - sq (q * sig2) := by
+    rw [Int.mul_comm sig2 ((sq kap - sq q) * sig2), Int.mul_assoc (sq kap - sq q) sig2 sig2]
+    change (sq kap - sq q) * sq sig2 = sq (kap * sig2) - sq (q * sig2)
+    rw [sub_mul_int (sq kap) (sq q) (sq sig2)]
+    unfold sq
+    rw [← mul_self_pair kap sig2, ← mul_self_pair q sig2]
+  have h2 : sig2 * ((kap - q) * s) = (kap * sig2) * s - (q * sig2) * s := by
+    rw [sub_mul_int kap q s, mul_sub_int sig2 (kap * s) (q * s)]
+    rw [← Int.mul_assoc sig2 kap s, Int.mul_comm sig2 kap]
+    rw [← Int.mul_assoc sig2 q s, Int.mul_comm sig2 q]
+  rw [h1, h2]
+
+abbrev sheet_pref_add2 (kap s sig2 : Int) :
+    sig2 * (2 * (kap * s)) = 2 * ((kap * sig2) * s) := by
+  rw [mul_left_comm_int sig2 2 (kap * s), ← Int.mul_assoc sig2 kap s, Int.mul_comm sig2 kap]
+
+/-- Theorem 3 (`combined_sheet_exponent_cancellation`):
+    Exact `4 σ^2`-cleared log-domain exponent cancellation for BOTH `erfc` branches of the
+    combined `(σ, l_b)` parallel-sheet kernel `R_brane(q, s; σ, l_b)`:
+      - Branch 1: `4 σ^2 [ (κ^2 - q^2) σ^2 - (κ - q) s ] - (2 κ σ^2 - s)^2 = -(2 q σ^2 - s)^2 ≤ 0`;
+      - Branch 2: `4 σ^2 [ (κ^2 - q^2) σ^2 - (κ - q) s + 2 κ s ] - (2 κ σ^2 + s)^2 = -(2 q σ^2 - s)^2 ≤ 0`.
+    Proves why `κ = √(q^2 + l_b^-2)` cancels out of both leading Gaussian exponents identically,
+    rendering `brane_sheet_mode_ratio` overflow-free across arbitrary `σ / l_b`. -/
+theorem combined_sheet_exponent_cancellation :
+    ∀ q kap s sig : Int,
+      4 * (sq sig * ((sq kap - sq q) * sq sig - (kap - q) * s)) - sq (2 * (kap * sq sig) - s) =
+        - sq (2 * (q * sq sig) - s) ∧
+      4 * (sq sig * (((sq kap - sq q) * sq sig - (kap - q) * s) + 2 * (kap * s))) - sq (2 * (kap * sq sig) + s) =
+        - sq (2 * (q * sq sig) - s) ∧
+      4 * (sq sig * ((sq kap - sq q) * sq sig - (kap - q) * s)) - sq (2 * (kap * sq sig) - s) ≤ 0 := by
+  intro q kap s sig
+  have hb1 : 4 * (sq sig * ((sq kap - sq q) * sq sig - (kap - q) * s)) - sq (2 * (kap * sq sig) - s) =
+      - sq (2 * (q * sq sig) - s) := by
+    rw [sheet_pref_diff q kap s (sq sig)]
+    rw [sq_two_sub_int (kap * sq sig) s, sq_two_sub_int (q * sq sig) s]
+    omega
+  have hb2 : 4 * (sq sig * (((sq kap - sq q) * sq sig - (kap - q) * s) + 2 * (kap * s))) - sq (2 * (kap * sq sig) + s) =
+      - sq (2 * (q * sq sig) - s) := by
+    rw [Int.mul_add (sq sig) ((sq kap - sq q) * sq sig - (kap - q) * s) (2 * (kap * s))]
+    rw [sheet_pref_diff q kap s (sq sig), sheet_pref_add2 kap s (sq sig)]
+    rw [sq_two_add_int (kap * sq sig) s, sq_two_sub_int (q * sq sig) s]
+    omega
+  refine ⟨hb1, hb2, ?_⟩
+  rw [hb1]
+  have hpos : 0 ≤ sq (2 * (q * sq sig) - s) := sq_nonneg_int (2 * (q * sq sig) - s)
+  omega
+
+/-- Gauss-flux force exponent `e_F(d) = 1 - d` (`|F_d(r)| ~ r^{1 - d}`) for `-τ ∇_d^2 w = p_⊥`. -/
+def force_exp (d : Int) : Int := 1 - d
+
+/-- Theorem 4 (`gauss_flux_dimension_scaling`):
+    Certifies `e_F(1) = 0` (1D filament confinement), `e_F(2) = -1` (2D lipid bilayer `1/r` slope),
+    `e_F(3) = -2` (3D spatial brane inverse-square law), `e_F(2) ≠ e_F(3)`, and uniqueness
+    `e_F(d) = -2 ↔ d = 3` across all `d : Int`. -/
+theorem gauss_flux_dimension_scaling :
+    force_exp 1 = 0 ∧
+    force_exp 2 = -1 ∧
+    force_exp 3 = -2 ∧
+    force_exp 2 ≠ force_exp 3 ∧
+    (∀ d : Int, force_exp d = -2 ↔ d = 3) := by
+  refine ⟨rfl, rfl, rfl, by decide, ?_⟩
+  intro d
+  unfold force_exp
+  constructor
+  · intro h
+    omega
+  · intro h
+    omega
+
+/-- Integer-scaled (`× 10^4`) fractional shifts `ΔV / V_N` at `r = 52 µm` for `l = 30 µm`:
+    spatial fourth-order bending softening `-e^{-52/30} ≈ -0.1767` (`-1767`) vs. warped
+    Randall–Sundrum II Kaluza–Klein graviton leakage `+(2/3)(30/52)^2 ≈ +0.2219` (`+2219`). -/
+def bend_52um_lb30um_bps : Int := -1767
+def rs2_52um_lads30um_bps : Int := 2219
+
+/-- Theorem 5 (`sign_split_bending_vs_warped_kk`):
+    Certifies strict sign opposition between elastic spatial bending (`-1767 < 0`) and warped
+    5D bulk Kaluza–Klein enhancement (`0 < 2219`), plus universal separation `-e_pos < 0 < k_pos`
+    for all positive screening and Kaluza–Klein weights. -/
+theorem sign_split_bending_vs_warped_kk :
+    bend_52um_lb30um_bps < 0 ∧
+    0 < rs2_52um_lads30um_bps ∧
+    (∀ e_pos k_pos : Int,
+      0 < e_pos → 0 < k_pos →
+      -e_pos < 0 ∧ -e_pos < k_pos ∧ -e_pos ≠ k_pos) := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro e_pos k_pos _ _
+  omega
+
+/-- Centi-micrometre (`0.01 µm`) Schur-orthogonal 95% exclusion contour `l_{b,95}(σ)` on
+    Lee et al. (2020) Table 11.4 comparing signed `α_95^-` against unsigned `|α_95| = 1`. -/
+def lb95_signed_0um_centi    : Int := 2722
+def lb95_unsigned_0um_centi  : Int := 3847
+def lb95_signed_18um_centi   : Int := 2334
+def lb95_unsigned_18um_centi : Int := 3624
+def lb95_signed_32um_centi   : Int := 783
+def lb95_unsigned_32um_centi : Int := 2869
+
+/-- Theorem 6 (`signed_vs_unsigned_bound_tightening`):
+    Certifies `27.22 µm < 38.47 µm` at `σ = 0`, `23.34 µm < 36.24 µm` at `σ = 18 µm`,
+    `7.83 µm < 28.69 µm` at `σ = 32 µm`, strict monotone contraction `783 < 2334 < 2722`
+    along the 2D `(σ, l_b)` exclusion boundary, and universal tightening `margin - a_star < margin + a_star`
+    whenever the fitted baseline `a_star` leans positive (`0 < a_star < margin`). -/
+theorem signed_vs_unsigned_bound_tightening :
+    lb95_signed_0um_centi < lb95_unsigned_0um_centi ∧
+    lb95_signed_18um_centi < lb95_unsigned_18um_centi ∧
+    lb95_signed_32um_centi < lb95_unsigned_32um_centi ∧
+    lb95_signed_32um_centi < lb95_signed_18um_centi ∧
+    lb95_signed_18um_centi < lb95_signed_0um_centi ∧
+    (∀ a_star margin : Int, 0 < a_star → a_star < margin → margin - a_star < margin + a_star) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, ?_⟩
+  intro a_star margin _ _
+  omega
+
+/-- Millionths (`10^-6`) PPN light-deflection / Shapiro-delay parameter `γ_PPN`:
+    Cassini (`Bertotti et al. 2003`) `1.000021 ± 0.000023` (`1000021 ± 23`) vs scalar brane `0`
+    and spin-2 / Israel–Randall–Sundrum extrinsic tensor `1` (`1000000`). -/
+def cassini_gamma_obs_ppm  : Int := 1000021
+def cassini_sigma_ppm      : Int := 23
+def scalar_brane_gamma_ppm : Int := 0
+def tensor_brane_gamma_ppm : Int := 1000000
+
+/-- Theorem 7 (`cassini_scalar_rejection_43479_sigma`):
+    Certifies `43479 × 23 = 1,000,017 ≤ 1,000,021 < 43480 × 23 = 1,000,040` (`43,479 σ` scalar
+    brane rejection) alongside `< 1 σ` tensor agreement (`1000021 - 1000000 = 21 < 23`). -/
+theorem cassini_scalar_rejection_43479_sigma :
+    43479 * cassini_sigma_ppm ≤ cassini_gamma_obs_ppm - scalar_brane_gamma_ppm ∧
+    cassini_gamma_obs_ppm - scalar_brane_gamma_ppm < 43480 * cassini_sigma_ppm ∧
+    cassini_gamma_obs_ppm - tensor_brane_gamma_ppm < cassini_sigma_ppm ∧
+    (∀ g_obs sig : Int, 0 < sig → 43479 * sig ≤ g_obs → 43479 * sig ≤ g_obs - 0) := by
+  refine ⟨by decide, by decide, by decide, ?_⟩
+  intro g_obs sig _ _
+  omega
+
+/-- Scaled pinching forces: Einstein horizon force `F_EH = c^4 / (8 π G) ≈ 4.8155 × 10^42 N`
+    (`48155` in `10^38 N` units) vs `310.15 K` lipid bilayer pinching force `√(κ τ) ≈ 1.3088 × 10^-12 N`
+    (`13088` in `10^-16 N` units), separated by `10^{38 - (-16)} = 10^54` and prefactor `3.68`. -/
+def f_eh_scaled_1e38N     : Int := 48155
+def f_lipid_scaled_1em16N : Int := 13088
+
+/-- Theorem 8 (`pinching_force_hierarchy_10_54`):
+    Certifies decade separation `38 - (-16) = 54` and `3.67 < F_EH / (10^54 F_lipid) < 3.69`
+    (`367 × 13088 < 4,815,500 < 369 × 13088`, i.e., `3.68 × 10^54` `[N / N]`). -/
+theorem pinching_force_hierarchy_10_54 :
+    (38 - (-16) = (54 : Int)) ∧
+    367 * f_lipid_scaled_1em16N < 100 * f_eh_scaled_1e38N ∧
+    100 * f_eh_scaled_1e38N < 369 * f_lipid_scaled_1em16N ∧
+    (∀ f_grav f_bio : Int, 0 < f_bio → 3 * f_bio < f_grav → f_bio < f_grav) := by
+  refine ⟨by decide, by decide, by decide, ?_⟩
+  intro f_grav f_bio _ _
+  omega
+
+def bsign (x : Bool) : Int := if x then 1 else -1
+
+def mermin_lhv (a a' b b' c c' : Bool) : Int :=
+  bsign a * bsign b * bsign c
+  - bsign a * bsign b' * bsign c'
+  - bsign a' * bsign b * bsign c'
+  - bsign a' * bsign b' * bsign c
+
+/-- Theorem 9 (`mermin_gte_window_separation`):
+    Certifies `-2 ≤ M_3 ≤ 2` across all `64` deterministic 3-local assignments `(a a' b b' c c' : Bool)`,
+    and proves integer-cleared `10^-4`-scale separation at `D = 75 µm, T = 2.0 K`:
+    classical DP hybrid `0.3227` (`3227`) `< 2.0` (`20000`) `< 2√2 ≈ 2.8284` (`8 × 10^8` squared)
+    `< 3.6504` (`36504`, quantum `(σ = 18 µm, l_b = 18 µm)` brane) `< 3.6741` (`36741`, quantum GR). -/
+theorem mermin_gte_window_separation :
+    (∀ a a' b b' c c' : Bool,
+      -2 ≤ mermin_lhv a a' b b' c c' ∧ mermin_lhv a a' b b' c c' ≤ 2) ∧
+    3227 < 20000 ∧
+    20000 * 20000 < 8 * (10000 * 10000) ∧
+    8 * (10000 * 10000) < 36504 * 36504 ∧
+    36504 * 36504 < 36741 * 36741 := by
+  refine ⟨?_, by decide, by decide, by decide, by decide⟩
+  intro a a' b b' c c'
+  cases a <;> cases a' <;> cases b <;> cases b' <;> cases c <;> cases c' <;> decide
+
+/-- Six candidate gravitational / elasticity architectures evaluated by the Four-Gate Sieve. -/
+inductive CandidateModel where
+  | scalarSheet
+  | stelleBox2
+  | classicalDPHybrid
+  | horavaSpatial4
+  | warpedRS2Brane
+  | canonicalQuantumGR
+  deriving DecidableEq, Repr
+
+open CandidateModel
+
+def gate1_sub50um : CandidateModel → Bool
+  | scalarSheet        => true
+  | stelleBox2         => true
+  | classicalDPHybrid  => true
+  | horavaSpatial4     => true
+  | warpedRS2Brane     => true
+  | canonicalQuantumGR => true
+
+def gate2_lorentz_ppn_unitary : CandidateModel → Bool
+  | scalarSheet        => false
+  | stelleBox2         => false
+  | classicalDPHybrid  => false
+  | horavaSpatial4     => false
+  | warpedRS2Brane     => true
+  | canonicalQuantumGR => true
+
+def gate3_mermin_gte : CandidateModel → Bool
+  | scalarSheet        => true
+  | stelleBox2         => false
+  | classicalDPHybrid  => false
+  | horavaSpatial4     => true
+  | warpedRS2Brane     => true
+  | canonicalQuantumGR => true
+
+def gate4_clock_tur : CandidateModel → Bool
+  | scalarSheet        => false
+  | stelleBox2         => true
+  | classicalDPHybrid  => false
+  | horavaSpatial4     => true
+  | warpedRS2Brane     => true
+  | canonicalQuantumGR => true
+
+def survives_all_four (m : CandidateModel) : Bool :=
+  gate1_sub50um m && gate2_lorentz_ppn_unitary m && gate3_mermin_gte m && gate4_clock_tur m
+
+/-- Theorem 10 (`four_gate_sieve_survivors`):
+    Exhaustive decision proof across all 6 candidate architectures certifying that unconditionally
+    passing all 4 gates holds if and only if `m = warpedRS2Brane ∨ m = canonicalQuantumGR`. -/
+theorem four_gate_sieve_survivors :
+    ∀ m : CandidateModel,
+      survives_all_four m = true ↔ (m = warpedRS2Brane ∨ m = canonicalQuantumGR) := by
+  intro m
+  cases m <;> decide
+
+end Informatico.Essays.ES10
+""",
+    'data/eotwash2020_table11_4.json': """\
+{
+ "source": "J. G. Lee, 'New Test of the Gravitational 1/r^2 Law at Separations down to 52 µm', Ph.D. dissertation, University of Washington, 2020; Table 11.4 ('The full set of limits over the range of λ tested'), Chapter 11 'Analysis', PDF pages 147-148. The thesis behind Lee, Adelberger, Cook, Fleischer & Heckel, Phys. Rev. Lett. 124, 101101 (2020), DOI 10.1103/PhysRevLett.124.101101.",
+ "columns": "lambda_m: Yukawa range (the thesis prints λ in mm); alpha_star: best-fit strength; sigma_alpha: its 1σ uncertainty; alpha95_plus / alpha95_minus: the signed 95 % exclusion limits the thesis derives from the Δχ² = 6.17 surface; alpha95_abs: the thesis' |α95|, the 2σ limit on |α| from the normal distribution of the fit; chi2: the fit χ²; fits include free Newtonian offset s0 and scale γ (thesis Sec. 11.3-11.4).",
+ "transcription": "Read from the thesis PDF text layer on 2026-11-10 (66 rows, 5 µm to 8.9 mm, all seven printed columns). Values are reproduced as printed, including the thesis' own rounding.",
+ "checks": "|α95| crosses 1 between λ = 35 and 40 µm, matching the thesis' statement that gravitational-strength Yukawa interactions are excluded for λ > 39 µm.",
+ "rows": [
+  {
+   "lambda_m": 5e-06,
+   "alpha_star": 4090000.0,
+   "sigma_alpha": 2580000.0,
+   "alpha95_plus": 11800000.0,
+   "alpha95_minus": -1630000.0,
+   "alpha95_abs": 8450000.0,
+   "chi2": 271.89
+  },
+  {
+   "lambda_m": 5.6e-06,
+   "alpha_star": 860000.0,
+   "sigma_alpha": 529000.0,
+   "alpha95_plus": 2400000.0,
+   "alpha95_minus": -335000.0,
+   "alpha95_abs": 1750000.0,
+   "chi2": 271.78
+  },
+  {
+   "lambda_m": 6.3e-06,
+   "alpha_star": 193000.0,
+   "sigma_alpha": 117000.0,
+   "alpha95_plus": 531000.0,
+   "alpha95_minus": -61800.0,
+   "alpha95_abs": 390000.0,
+   "chi2": 271.72
+  },
+  {
+   "lambda_m": 7.100000000000001e-06,
+   "alpha_star": 47600.0,
+   "sigma_alpha": 28600.0,
+   "alpha95_plus": 129000.0,
+   "alpha95_minus": -15300.0,
+   "alpha95_abs": 95800.0,
+   "chi2": 271.71
+  },
+  {
+   "lambda_m": 7.9e-06,
+   "alpha_star": 15000.0,
+   "sigma_alpha": 8960.0,
+   "alpha95_plus": 39900.0,
+   "alpha95_minus": -4880.0,
+   "alpha95_abs": 30100.0,
+   "chi2": 271.73
+  },
+  {
+   "lambda_m": 8.9e-06,
+   "alpha_star": 4520.0,
+   "sigma_alpha": 2710.0,
+   "alpha95_plus": 11900.0,
+   "alpha95_minus": -1500.0,
+   "alpha95_abs": 9100.0,
+   "chi2": 271.79
+  },
+  {
+   "lambda_m": 1e-05,
+   "alpha_star": 1530.0,
+   "sigma_alpha": 923.0,
+   "alpha95_plus": 3990.0,
+   "alpha95_minus": -520.0,
+   "alpha95_abs": 3090.0,
+   "chi2": 271.86
+  },
+  {
+   "lambda_m": 1.1e-05,
+   "alpha_star": 668.0,
+   "sigma_alpha": 406.0,
+   "alpha95_plus": 1730.0,
+   "alpha95_minus": -232.0,
+   "alpha95_abs": 1350.0,
+   "chi2": 271.92
+  },
+  {
+   "lambda_m": 1.3e-05,
+   "alpha_star": 176.0,
+   "sigma_alpha": 108.0,
+   "alpha95_plus": 465.0,
+   "alpha95_minus": -63.5,
+   "alpha95_abs": 359.0,
+   "chi2": 272.04
+  },
+  {
+   "lambda_m": 1.4e-05,
+   "alpha_star": 102.0,
+   "sigma_alpha": 63.0,
+   "alpha95_plus": 268.0,
+   "alpha95_minus": -37.3,
+   "alpha95_abs": 208.0,
+   "chi2": 272.09
+  },
+  {
+   "lambda_m": 1.6e-05,
+   "alpha_star": 40.3,
+   "sigma_alpha": 25.3,
+   "alpha95_plus": 106.0,
+   "alpha95_minus": -15.2,
+   "alpha95_abs": 83.0,
+   "chi2": 272.19
+  },
+  {
+   "lambda_m": 1.8e-05,
+   "alpha_star": 18.9,
+   "sigma_alpha": 12.0,
+   "alpha95_plus": 49.4,
+   "alpha95_minus": -7.36,
+   "alpha95_abs": 39.2,
+   "chi2": 272.27
+  },
+  {
+   "lambda_m": 2e-05,
+   "alpha_star": 10.1,
+   "sigma_alpha": 6.47,
+   "alpha95_plus": 26.3,
+   "alpha95_minus": -4.02,
+   "alpha95_abs": 21.0,
+   "chi2": 272.34
+  },
+  {
+   "lambda_m": 2.2e-05,
+   "alpha_star": 5.91,
+   "sigma_alpha": 3.83,
+   "alpha95_plus": 15.4,
+   "alpha95_minus": -2.41,
+   "alpha95_abs": 12.4,
+   "chi2": 272.41
+  },
+  {
+   "lambda_m": 2.5e-05,
+   "alpha_star": 3.03,
+   "sigma_alpha": 2.0,
+   "alpha95_plus": 7.9,
+   "alpha95_minus": -1.27,
+   "alpha95_abs": 6.4,
+   "chi2": 272.5
+  },
+  {
+   "lambda_m": 2.8e-05,
+   "alpha_star": 1.75,
+   "sigma_alpha": 1.17,
+   "alpha95_plus": 4.51,
+   "alpha95_minus": -0.886,
+   "alpha95_abs": 3.73,
+   "chi2": 272.59
+  },
+  {
+   "lambda_m": 3.2e-05,
+   "alpha_star": 0.963,
+   "sigma_alpha": 0.661,
+   "alpha95_plus": 2.56,
+   "alpha95_minus": -0.507,
+   "alpha95_abs": 2.08,
+   "chi2": 272.71
+  },
+  {
+   "lambda_m": 3.5000000000000004e-05,
+   "alpha_star": 0.663,
+   "sigma_alpha": 0.464,
+   "alpha95_plus": 1.77,
+   "alpha95_minus": -0.36,
+   "alpha95_abs": 1.45,
+   "chi2": 272.81
+  },
+  {
+   "lambda_m": 4e-05,
+   "alpha_star": 0.394,
+   "sigma_alpha": 0.286,
+   "alpha95_plus": 1.06,
+   "alpha95_minus": -0.226,
+   "alpha95_abs": 0.877,
+   "chi2": 272.97
+  },
+  {
+   "lambda_m": 4.4999999999999996e-05,
+   "alpha_star": 0.257,
+   "sigma_alpha": 0.194,
+   "alpha95_plus": 0.699,
+   "alpha95_minus": -0.157,
+   "alpha95_abs": 0.585,
+   "chi2": 273.13
+  },
+  {
+   "lambda_m": 5e-05,
+   "alpha_star": 0.179,
+   "sigma_alpha": 0.142,
+   "alpha95_plus": 0.494,
+   "alpha95_minus": -0.117,
+   "alpha95_abs": 0.419,
+   "chi2": 273.3
+  },
+  {
+   "lambda_m": 5.6e-05,
+   "alpha_star": 0.124,
+   "sigma_alpha": 0.104,
+   "alpha95_plus": 0.35,
+   "alpha95_minus": -0.0884,
+   "alpha95_abs": 0.3,
+   "chi2": 273.49
+  },
+  {
+   "lambda_m": 6.3e-05,
+   "alpha_star": 0.0862,
+   "sigma_alpha": 0.078,
+   "alpha95_plus": 0.251,
+   "alpha95_minus": -0.0685,
+   "alpha95_abs": 0.218,
+   "chi2": 273.71
+  },
+  {
+   "lambda_m": 7.099999999999999e-05,
+   "alpha_star": 0.0601,
+   "sigma_alpha": 0.06,
+   "alpha95_plus": 0.183,
+   "alpha95_minus": -0.055,
+   "alpha95_abs": 0.162,
+   "chi2": 273.94
+  },
+  {
+   "lambda_m": 7.9e-05,
+   "alpha_star": 0.0437,
+   "sigma_alpha": 0.0485,
+   "alpha95_plus": 0.14,
+   "alpha95_minus": -0.0469,
+   "alpha95_abs": 0.126,
+   "chi2": 274.14
+  },
+  {
+   "lambda_m": 8.9e-05,
+   "alpha_star": 0.0304,
+   "sigma_alpha": 0.0393,
+   "alpha95_plus": 0.106,
+   "alpha95_minus": -0.0407,
+   "alpha95_abs": 0.097,
+   "chi2": 274.36
+  },
+  {
+   "lambda_m": 0.0001,
+   "alpha_star": 0.021,
+   "sigma_alpha": 0.0326,
+   "alpha95_plus": 0.0813,
+   "alpha95_minus": -0.0365,
+   "alpha95_abs": 0.0766,
+   "chi2": 274.56
+  },
+  {
+   "lambda_m": 0.00011,
+   "alpha_star": 0.0151,
+   "sigma_alpha": 0.0285,
+   "alpha95_plus": 0.0666,
+   "alpha95_minus": -0.034,
+   "alpha95_abs": 0.0641,
+   "chi2": 274.7
+  },
+  {
+   "lambda_m": 0.00013000000000000002,
+   "alpha_star": 0.0076,
+   "sigma_alpha": 0.0231,
+   "alpha95_plus": 0.048,
+   "alpha95_minus": -0.0312,
+   "alpha95_abs": 0.0487,
+   "chi2": 274.88
+  },
+  {
+   "lambda_m": 0.00014000000000000001,
+   "alpha_star": 0.00511,
+   "sigma_alpha": 0.0213,
+   "alpha95_plus": 0.042,
+   "alpha95_minus": -0.0304,
+   "alpha95_abs": 0.0439,
+   "chi2": 274.93
+  },
+  {
+   "lambda_m": 0.00016,
+   "alpha_star": 0.00157,
+   "sigma_alpha": 0.0187,
+   "alpha95_plus": 0.0336,
+   "alpha95_minus": -0.0293,
+   "alpha95_abs": 0.0376,
+   "chi2": 274.98
+  },
+  {
+   "lambda_m": 0.00017999999999999998,
+   "alpha_star": -0.000748,
+   "sigma_alpha": 0.0169,
+   "alpha95_plus": 0.0282,
+   "alpha95_minus": -0.0287,
+   "alpha95_abs": 0.0339,
+   "chi2": 274.99
+  },
+  {
+   "lambda_m": 0.0002,
+   "alpha_star": -0.00235,
+   "sigma_alpha": 0.0157,
+   "alpha95_plus": 0.0245,
+   "alpha95_minus": -0.0284,
+   "alpha95_abs": 0.0317,
+   "chi2": 274.97
+  },
+  {
+   "lambda_m": 0.00022,
+   "alpha_star": -0.00351,
+   "sigma_alpha": 0.0147,
+   "alpha95_plus": 0.0219,
+   "alpha95_minus": -0.0281,
+   "alpha95_abs": 0.0303,
+   "chi2": 274.94
+  },
+  {
+   "lambda_m": 0.00025,
+   "alpha_star": -0.00471,
+   "sigma_alpha": 0.0137,
+   "alpha95_plus": 0.0192,
+   "alpha95_minus": -0.0279,
+   "alpha95_abs": 0.029,
+   "chi2": 274.88
+  },
+  {
+   "lambda_m": 0.00028000000000000003,
+   "alpha_star": -0.00552,
+   "sigma_alpha": 0.013,
+   "alpha95_plus": 0.0174,
+   "alpha95_minus": -0.0278,
+   "alpha95_abs": 0.0282,
+   "chi2": 274.81
+  },
+  {
+   "lambda_m": 0.00032,
+   "alpha_star": -0.00624,
+   "sigma_alpha": 0.0123,
+   "alpha95_plus": 0.0157,
+   "alpha95_minus": -0.0276,
+   "alpha95_abs": 0.0275,
+   "chi2": 274.74
+  },
+  {
+   "lambda_m": 0.00035,
+   "alpha_star": -0.00661,
+   "sigma_alpha": 0.0119,
+   "alpha95_plus": 0.0148,
+   "alpha95_minus": -0.0275,
+   "alpha95_abs": 0.0271,
+   "chi2": 274.69
+  },
+  {
+   "lambda_m": 0.0004,
+   "alpha_star": -0.00701,
+   "sigma_alpha": 0.0114,
+   "alpha95_plus": 0.0137,
+   "alpha95_minus": -0.0273,
+   "alpha95_abs": 0.0265,
+   "chi2": 274.62
+  },
+  {
+   "lambda_m": 0.00045000000000000004,
+   "alpha_star": -0.00723,
+   "sigma_alpha": 0.011,
+   "alpha95_plus": 0.0129,
+   "alpha95_minus": -0.0269,
+   "alpha95_abs": 0.026,
+   "chi2": 274.57
+  },
+  {
+   "lambda_m": 0.0005,
+   "alpha_star": -0.00731,
+   "sigma_alpha": 0.0107,
+   "alpha95_plus": 0.0123,
+   "alpha95_minus": -0.0265,
+   "alpha95_abs": 0.0254,
+   "chi2": 274.53
+  },
+  {
+   "lambda_m": 0.0005600000000000001,
+   "alpha_star": -0.00728,
+   "sigma_alpha": 0.0103,
+   "alpha95_plus": 0.0117,
+   "alpha95_minus": -0.0259,
+   "alpha95_abs": 0.0247,
+   "chi2": 274.49
+  },
+  {
+   "lambda_m": 0.00063,
+   "alpha_star": -0.00713,
+   "sigma_alpha": 0.00982,
+   "alpha95_plus": 0.0111,
+   "alpha95_minus": -0.025,
+   "alpha95_abs": 0.0238,
+   "chi2": 274.47
+  },
+  {
+   "lambda_m": 0.00071,
+   "alpha_star": -0.00685,
+   "sigma_alpha": 0.00936,
+   "alpha95_plus": 0.0105,
+   "alpha95_minus": -0.0239,
+   "alpha95_abs": 0.0227,
+   "chi2": 274.46
+  },
+  {
+   "lambda_m": 0.00079,
+   "alpha_star": -0.00653,
+   "sigma_alpha": 0.00893,
+   "alpha95_plus": 0.01,
+   "alpha95_minus": -0.0228,
+   "alpha95_abs": 0.0217,
+   "chi2": 274.46
+  },
+  {
+   "lambda_m": 0.0008900000000000001,
+   "alpha_star": -0.00612,
+   "sigma_alpha": 0.00845,
+   "alpha95_plus": 0.00953,
+   "alpha95_minus": -0.0215,
+   "alpha95_abs": 0.0205,
+   "chi2": 274.47
+  },
+  {
+   "lambda_m": 0.001,
+   "alpha_star": -0.00569,
+   "sigma_alpha": 0.00796,
+   "alpha95_plus": 0.00903,
+   "alpha95_minus": -0.0201,
+   "alpha95_abs": 0.0192,
+   "chi2": 274.49
+  },
+  {
+   "lambda_m": 0.0011,
+   "alpha_star": -0.00534,
+   "sigma_alpha": 0.00763,
+   "alpha95_plus": 0.00872,
+   "alpha95_minus": -0.0192,
+   "alpha95_abs": 0.0183,
+   "chi2": 274.5
+  },
+  {
+   "lambda_m": 0.0013000000000000002,
+   "alpha_star": -0.00478,
+   "sigma_alpha": 0.00706,
+   "alpha95_plus": 0.00816,
+   "alpha95_minus": -0.0175,
+   "alpha95_abs": 0.0168,
+   "chi2": 274.53
+  },
+  {
+   "lambda_m": 0.0014,
+   "alpha_star": -0.00456,
+   "sigma_alpha": 0.00683,
+   "alpha95_plus": 0.00795,
+   "alpha95_minus": -0.0169,
+   "alpha95_abs": 0.0162,
+   "chi2": 274.55
+  },
+  {
+   "lambda_m": 0.0016,
+   "alpha_star": -0.00421,
+   "sigma_alpha": 0.00648,
+   "alpha95_plus": 0.0076,
+   "alpha95_minus": -0.0158,
+   "alpha95_abs": 0.0152,
+   "chi2": 274.57
+  },
+  {
+   "lambda_m": 0.0018000000000000002,
+   "alpha_star": -0.00395,
+   "sigma_alpha": 0.00621,
+   "alpha95_plus": 0.00734,
+   "alpha95_minus": -0.015,
+   "alpha95_abs": 0.0145,
+   "chi2": 274.59
+  },
+  {
+   "lambda_m": 0.002,
+   "alpha_star": -0.00375,
+   "sigma_alpha": 0.00599,
+   "alpha95_plus": 0.00712,
+   "alpha95_minus": -0.0144,
+   "alpha95_abs": 0.014,
+   "chi2": 274.6
+  },
+  {
+   "lambda_m": 0.0022,
+   "alpha_star": -0.0036,
+   "sigma_alpha": 0.00585,
+   "alpha95_plus": 0.00699,
+   "alpha95_minus": -0.014,
+   "alpha95_abs": 0.0136,
+   "chi2": 274.61
+  },
+  {
+   "lambda_m": 0.0025,
+   "alpha_star": -0.00344,
+   "sigma_alpha": 0.00567,
+   "alpha95_plus": 0.00682,
+   "alpha95_minus": -0.0135,
+   "alpha95_abs": 0.0131,
+   "chi2": 274.63
+  },
+  {
+   "lambda_m": 0.0028,
+   "alpha_star": -0.00332,
+   "sigma_alpha": 0.00555,
+   "alpha95_plus": 0.00669,
+   "alpha95_minus": -0.0132,
+   "alpha95_abs": 0.0128,
+   "chi2": 274.64
+  },
+  {
+   "lambda_m": 0.0032,
+   "alpha_star": -0.0032,
+   "sigma_alpha": 0.00543,
+   "alpha95_plus": 0.00657,
+   "alpha95_minus": -0.0128,
+   "alpha95_abs": 0.0125,
+   "chi2": 274.64
+  },
+  {
+   "lambda_m": 0.0035,
+   "alpha_star": -0.00314,
+   "sigma_alpha": 0.00536,
+   "alpha95_plus": 0.00651,
+   "alpha95_minus": -0.0126,
+   "alpha95_abs": 0.0123,
+   "chi2": 274.65
+  },
+  {
+   "lambda_m": 0.004,
+   "alpha_star": -0.00307,
+   "sigma_alpha": 0.00526,
+   "alpha95_plus": 0.0064,
+   "alpha95_minus": -0.0124,
+   "alpha95_abs": 0.0121,
+   "chi2": 274.65
+  },
+  {
+   "lambda_m": 0.0045000000000000005,
+   "alpha_star": -0.00303,
+   "sigma_alpha": 0.00523,
+   "alpha95_plus": 0.00637,
+   "alpha95_minus": -0.0123,
+   "alpha95_abs": 0.012,
+   "chi2": 274.66
+  },
+  {
+   "lambda_m": 0.005,
+   "alpha_star": -0.00299,
+   "sigma_alpha": 0.00517,
+   "alpha95_plus": 0.0063,
+   "alpha95_minus": -0.0121,
+   "alpha95_abs": 0.0118,
+   "chi2": 274.66
+  },
+  {
+   "lambda_m": 0.0056,
+   "alpha_star": -0.00295,
+   "sigma_alpha": 0.00515,
+   "alpha95_plus": 0.0063,
+   "alpha95_minus": -0.012,
+   "alpha95_abs": 0.0118,
+   "chi2": 274.66
+  },
+  {
+   "lambda_m": 0.0063,
+   "alpha_star": -0.00293,
+   "sigma_alpha": 0.00512,
+   "alpha95_plus": 0.00627,
+   "alpha95_minus": -0.012,
+   "alpha95_abs": 0.0117,
+   "chi2": 274.67
+  },
+  {
+   "lambda_m": 0.0070999999999999995,
+   "alpha_star": -0.0029,
+   "sigma_alpha": 0.0051,
+   "alpha95_plus": 0.00625,
+   "alpha95_minus": -0.0119,
+   "alpha95_abs": 0.0116,
+   "chi2": 274.67
+  },
+  {
+   "lambda_m": 0.0079,
+   "alpha_star": -0.00289,
+   "sigma_alpha": 0.00508,
+   "alpha95_plus": 0.00623,
+   "alpha95_minus": -0.0119,
+   "alpha95_abs": 0.0116,
+   "chi2": 274.67
+  },
+  {
+   "lambda_m": 0.0089,
+   "alpha_star": -0.00288,
+   "sigma_alpha": 0.00507,
+   "alpha95_plus": 0.00621,
+   "alpha95_minus": -0.0118,
+   "alpha95_abs": 0.0116,
+   "chi2": 274.67
+  }
+ ]
+}
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

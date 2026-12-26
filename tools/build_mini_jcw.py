@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import html
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -306,6 +307,41 @@ def cite(keys: list[str]) -> str:
     return f'<p class="cc-cite">{" ".join(stamp(k) for k in keys)}</p>'
 
 
+def cite_fig(keys: list[str]) -> str:
+    """Source chips that stay with a figure (photo and plate credits are never folded away from their image)."""
+    if not keys:
+        return ""
+    return f'<p class="cc-cite cc-cite-fig">{" ".join(stamp(k) for k in keys)}</p>'
+
+
+_CITE_ROW = re.compile(r'[ \t]*<p class="cc-cite">(.*?)</p>\n?', re.S)
+_CITE_CHIP = re.compile(r'<a class="cc-stamp[^>]*>.*?</a>', re.S)
+
+
+def fold_cites(block: str) -> str:
+    """Replace the chip rows scattered through one section with a single "Sources for this part" line at its end.
+
+    Every chip keeps its href="#src-..." link, so each source stays cited; a chip named twice in a section is listed once.
+    """
+    chips: list[str] = []
+
+    def take(m: re.Match) -> str:
+        for chip in _CITE_CHIP.findall(m.group(1)):
+            if chip not in chips:
+                chips.append(chip)
+        return ""
+
+    body = _CITE_ROW.sub(take, block)
+    if not chips:
+        return block
+    label = bi("span", "Sources for this part:", "Fuentes de esta parte:", "cc-cite-label")
+    line = f'        <p class="cc-cite cc-cite-part">{label} {" ".join(chips)}</p>\n'
+    head, sep, tail = body.rpartition("</section>")
+    if not sep:
+        return body.rstrip("\n") + "\n" + line.rstrip("\n")
+    return f"{head}{line}      {sep}{tail}"
+
+
 def stamp(key: str) -> str:
     s = C.SOURCES[key]
     return bi("a", s["short"], s.get("short_es", s["short"]), f"cc-stamp cc-stamp-{s['kind']}", f'href="#src-{a(key)}"')
@@ -371,7 +407,7 @@ def render_media_figure(item: dict, is_es: bool, extra_cls: str = "", in_gallery
     )
     media_tag = f' data-cc-media-id="{a(item["id"])}"' if in_gallery else ""
     cls_str = f"cc-media-card{' ' + extra_cls if extra_cls else ''}"
-    src_line = cite(item["src"]) if item.get("src") else ""
+    src_line = cite_fig(item["src"]) if item.get("src") else ""
     return f"""        <figure class="{cls_str}"{media_tag}{fig_id}>
           <div class="cc-media-head">
             <span class="{badge_cls}" data-en="{a(badge_en)}" data-es="{a(badge_es)}">{t(badge_es if is_es else badge_en)}</span>
@@ -730,8 +766,8 @@ def render_page(catalog: dict, lang: str = "en") -> str:
     ht = C.HERO_TRIBUTE
     frontispiece = _media_map()["plate-frontispiece"]
     pause_label = ("Pausar movimiento", "Reanudar movimiento") if is_es else ("Pause motion", "Resume motion")
-    parts = "\n".join(render_part(p, is_es) for p in C.PARTS)
-    opening = "\n".join(f'        {bi("p", p["en"], p["es"])}\n        {cite(p["src"])}' for p in C.OPENING)
+    parts = "\n".join(fold_cites(render_part(p, is_es)) for p in C.PARTS)
+    opening = fold_cites("\n".join(f'        {bi("p", p["en"], p["es"])}\n        {cite(p["src"])}' for p in C.OPENING))
     closing = "\n".join(f'        {bi("p", p["en"], p["es"])}' for p in C.CLOSING)
     jumps = [(f"#{p['id']}", f"{p['numeral']} · {p['title_en']}", f"{p['numeral']} · {p['title_es']}") for p in C.PARTS]
     jumps += [
@@ -778,7 +814,6 @@ def render_page(catalog: dict, lang: str = "en") -> str:
           </div>
           {render_media_figure(frontispiece, is_es, "cc-hero-sketch")}
         </div>
-{honor_roll}
       </header>
       <nav class="tp-essay-jump-bar" aria-label="{aria_jump}">{jump_html}</nav>
 {render_gen_rail(is_es)}
@@ -786,13 +821,14 @@ def render_page(catalog: dict, lang: str = "en") -> str:
 {opening}
       </section>
 {parts}
-{render_laps_section(is_es)}
-{render_lab_section(is_es)}
+{fold_cites(render_laps_section(is_es))}
+{fold_cites(render_lab_section(is_es))}
 {render_silent(is_es)}
       <section class="cc-closing" aria-label="{a('Cierre' if is_es else 'Closing')}">
 {closing}
       </section>
 {render_visuals_section(is_es)}
+{honor_roll}
 {render_sources(is_es)}
       {bi("p", C.FOOTER_NOTE["en"], C.FOOTER_NOTE["es"], "cc-footnote")}
     </article>

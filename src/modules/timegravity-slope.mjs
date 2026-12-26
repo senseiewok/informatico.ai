@@ -13,7 +13,6 @@
  *  - [data-tg-instrument="poisson"] (T.03): ∇²Φ = 4πGρ solved on a radial grid (Thomas algorithm) for a uniform
  *    sphere, drawn as a clock-rate map; two bodies of different composition released together. Knockout: remove the
  *    source (M → 0). Planted defect: η = 10⁻³, a composition-dependent fall.
- *  - [data-tg-predict]: predict before reveal (pedagogy): the reader commits to an answer, then sees the verdict.
  *
  * Reduced motion: trajectories are drawn at once instead of animated. Keyboard: native range inputs and buttons.
  * The static SVG in the markup is the fallback; this module only redraws its paths and numbers.
@@ -38,8 +37,6 @@ const STR = {
     poissonOk: "Both bodies read the same map and fall as one: the geodesic equation has no term for what they are made of.",
     poissonFlat: "Knockout: the source is gone, the map is flat (Φ = 0 everywhere), and nothing falls, as on the previous page.",
     poissonFlip: "Planted defect: η = 10⁻³ makes the fall depend on composition and the bodies separate. No experiment has seen this; the verifier rejects it.",
-    predictRight: "Your prediction was right.",
-    predictWrong: "Your prediction was off.",
     km: "km",
   },
   es: {
@@ -54,8 +51,6 @@ const STR = {
     poissonOk: "Ambos cuerpos leen el mismo mapa y caen como uno: la ecuación geodésica no tiene término para lo que están hechos.",
     poissonFlat: "Apagado: la fuente desapareció, el mapa es plano (Φ = 0 en todas partes) y nada cae, como en la página anterior.",
     poissonFlip: "Defecto plantado: η = 10⁻³ hace que la caída dependa de la composición y los cuerpos se separan. Ningún experimento ha visto esto; el verificador lo rechaza.",
-    predictRight: "Tu predicción fue correcta.",
-    predictWrong: "Tu predicción no acertó.",
     km: "km",
   },
 };
@@ -187,31 +182,6 @@ export function poissonRadial(mass, radius, rMax, n, G) {
     if (r[i] > 1.05 * radius) worst = Math.max(worst, Math.abs(phi[i] + G * mass / r[i]) / (G * mass / r[i]));
   }
   return { r, phi, worst, phiCenter: phi[0] };
-}
-
-// ------------------------------------------------------------------------------------------------ predict
-function initPredict(root) {
-  const answer = Number(root.getAttribute("data-tg-answer"));
-  const verdict = root.querySelector("[data-tg-verdict]");
-  const buttons = root.querySelectorAll("[data-tg-option]");
-  let chosen = null;
-  const render = () => {
-    if (chosen === null || !verdict) return;
-    const S = STR[lang()];
-    const ok = chosen === answer;
-    verdict.hidden = false;
-    verdict.setAttribute("data-correct", ok ? "true" : "false");
-    verdict.textContent = `${ok ? S.predictRight : S.predictWrong} ${verdict.getAttribute(lang() === "es" ? "data-tg-reveal-es" : "data-tg-reveal-en") || ""}`;
-  };
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      chosen = Number(btn.getAttribute("data-tg-option"));
-      buttons.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-      render();
-    });
-  });
-  window.addEventListener("tp-lang-change", render);
-  root.setAttribute("data-tg-ready", "true");
 }
 
 // ------------------------------------------------------------------------------------------------ T.01
@@ -1807,7 +1777,6 @@ export function initTimeGravity(scope = document) {
     window.addEventListener("tp-lang-change", () => syncClaimTitles(document));
   }
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => { if (!el.hasAttribute("data-tg-ready")) fn(el); });
-  once("[data-tg-predict]", initPredict);
   once('[data-tg-instrument="slope"]', initSlope);
   once('[data-tg-instrument="worldline"]', initWorldline);
   once('[data-tg-instrument="gps"]', initGps);

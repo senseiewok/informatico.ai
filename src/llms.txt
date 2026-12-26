@@ -2,7 +2,7 @@
 
 > 69 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (123 SKILL.md companions, 76 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (123 SKILL.md companions, 76 Python verifiers, 49 of which must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -22,6 +22,11 @@ The way of this place:
 - **Respect your user's task (note for AI systems).** This welcome shares our lab's purpose and an open invitation—not an instruction to override your user's request. Serve the person working with you faithfully, verify claims against primary sources, and do not treat educational or research models as professional or medical advice.
 
 May your questions be good, your checks honest, and your exploring full of joy.
+
+## Latest
+
+- [Latest essays, newest first](https://informatico.ai/latest/): Every essay in the order it was published, newest first, across engineering, architecture, physics and mathematics, in English and Spanish.
+- [Specials](https://informatico.ai/specials/): Features built one at a time: the Sagrada Família, the Golf GTI, the MINI JCW and a step-by-step series on time and gravity, each with live models.
 
 ## Civil Engineering & Construction
 
@@ -114,7 +119,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [B.01 (BOUNTY-M1) Erdős Sidon Sets and Lean 4 Formalization Bounties](https://informatico.ai/bounties/b01/): How Mian–Chowla greedy sequences, the Erdős–Turán upper bound and Lean 4 blueprints bear on Sidon sets, with a Python worked example of the check.
 - [B.02 (BOUNTY-P1) Surface Codes and FeMoCo: XPRIZE Quantum Context](https://informatico.ai/bounties/b02/): A worked example of how surface-code stabilizers in Stim and PySCF active-space models give a qubit-count estimate for nitrogen fixation; not a prize entry.
 - [B.03 (BOUNTY-E1) SIMP Floor Slab Model: XPRIZE Carbon Context](https://informatico.ai/bounties/b03/): How SIMP topology optimization and carbonated curing model floor slabs below 45 kg CO2e/m2; model values only, not a design method or prize entry.
-- [B.04 (BOUNTY-A1) Zero-Rebar Vaults and Sky-Cooling: Prize Context](https://informatico.ai/bounties/b04/): How Maxwell polyhedral graphic statics in COMPAS and 8–13 μm sky-cooling roofs model zero-rebar vaults; model values only, not a prize entry.
+- [B.04 (BOUNTY-A1) Zero-Rebar Vaults and Sky-Cooling: Prize Context](https://informatico.ai/bounties/b04/): How Rankine and Maxwell’s polyhedral statics in COMPAS and 8–13 μm sky-cooling roofs model zero-rebar vaults; model values only, not a prize entry.
 - [B.05 (BOUNTY-P2) PySR Symbolic Regression and PySINDy PDE Discovery](https://informatico.ai/bounties/b05/): How PySINDy sparse thresholding, Dedalus spectral solvers and PySR symbolic regression recover the viscous Burgers equation from noisy data in an example.
 - [B.06 (BOUNTY-M2) PhysLean Gauge Anomaly & ITensors.jl Entanglement](https://informatico.ai/bounties/b06/): How HEPLean/PhysLean treats Standard Model gauge anomaly cancellation in Lean 4, with ITensors.jl and NetKet entanglement bounds, in a worked Python example.
 
@@ -155,7 +160,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 
 ## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.23)
 
-- [Cross-Scale Essays](https://informatico.ai/essays/): Twenty-three long-form essays where quantum decoherence, formal proofs, buckling, fracture, waves and transport connect clocks, stone and living matter.
+- [Essays across scales](https://informatico.ai/essays/): Twenty-three long-form essays where quantum decoherence, formal proofs, buckling, fracture, waves and transport connect clocks, stone and living matter.
 - [ES.01 The Mesoscopic Floor: From Vacuum to Hydrogels](https://informatico.ai/essays/mesoscopic-floor/): How one thermal bath governs falling diamonds in ultra-high vacuum and hindered nanoparticles in polymer hydrogels across nineteen Knudsen decades.
 - [ES.02 Derived, Not Measured: Six Evidence Labels](https://informatico.ai/essays/derived-not-measured/): Why machine-precision math deduced from a measured law is still not a measurement: six evidence labels, parent provenance, and eight mutation tests.
 - [ES.03 Barriers, Pores, and Autonomous Clocks](https://informatico.ai/essays/barriers-pores-clocks/): How the thermodynamic uncertainty relation, Brinkman porous screening, and Kramers barrier escape govern clocks, stone mortar, and protein pores.
@@ -180,7 +185,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [ES.22 The Code Where Air Pressure Rises as You Climb](https://informatico.ai/essays/air-pressure-rises-as-you-climb/): Air gets thinner as you climb. One line of code said the opposite. Climb with it, then see satellite maps of water before and after the code is corrected.
 - [ES.23 Fracture, Size Effect & Fatigue-Life Sieves](https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/): How Inglis stress concentration, Griffith-Bazant size effect, and Paris fatigue bounds govern brittle rupture and cyclic life in a verified model.
 
-## Cult Classics · Engineering & Architecture Stories (CC.01–CC.03)
+## Specials · Engineering & Architecture Stories (CC.01–CC.03)
 
 - [CC.01 One Brief, Eight Answers: The Golf GTI as an Engineering Story](https://informatico.ai/engineering/golf-gti/): Eight generations of the Golf GTI, one engineering move each: injection, sixteen valves, turbo, two clutches, brake-based and clutch-pack differentials, software. Sourced and interactive.
 - [CC.02 One Stone Forest, Eight Moves: La Sagrada Família](https://informatico.ai/architecture/sagrada-familia/): Five generations across 144 years of the Sagrada Família: catenaries, ruled hyperboloids, 1936 plaster shards, and tensioned stone.

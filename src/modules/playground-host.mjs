@@ -151,6 +151,7 @@ function createPlaygroundContext(section) {
   let readoutEl = null;
   let readoutRows = null;
   let readoutShown = "";
+  let painted = [];
   const audio = createAudioHelper();
   const langListeners = [];
   const themeListeners = [];
@@ -175,12 +176,14 @@ function createPlaygroundContext(section) {
   function renderOnce(dt = 0) {
     syncBackingSize();
     c2d.save();
+    painted = [];
     try {
       if (loopFn) loopFn(dt, elapsed);
       else drawFn();
     } finally {
       c2d.restore();
     }
+    if (painted.length) setReadout(painted);
     dirty = false;
   }
 
@@ -272,6 +275,26 @@ function createPlaygroundContext(section) {
       cell.append(name, number);
       return cell;
     }));
+  }
+
+  /**
+   * Text painted in the drawing is about 5 pixels tall on a phone. A text() or pill() call marked `readout` is
+   * repeated in the page-text readout: `true` splits "Label: value" (or "=", and " · " between pairs), and
+   * [label EN, label ES] names the number when the painted words do not.
+   */
+  function noteReadout(str, mark, color) {
+    if (!mark) return;
+    const tone = color === pal.verdigris ? "good" : color === pal.minium ? "bad" : "";
+    const pair = /^([^:=≈]+?)\s*(?:[:=]|(?=≈))\s*(.+)$/;
+    if (Array.isArray(mark)) {
+      const m = str.match(pair);
+      painted.push([mark[0], mark[1], m ? m[2] : str, tone]);
+      return;
+    }
+    str.split(/ · |\s{3,}/).forEach((part) => {
+      const m = part.match(pair);
+      if (m) painted.push([m[1], m[1], m[2], tone]);
+    });
   }
 
   function refreshLanguage() {
@@ -396,42 +419,69 @@ function createPlaygroundContext(section) {
     };
   }
 
+  /**
+   * The canvas has `touch-action: pan-y`: an up-and-down finger scrolls the page, a sideways one plays the toy.
+   * So a finger does nothing until it has moved sideways or lifted in place (a tap); once the browser takes the
+   * finger to scroll it sends pointercancel, and a toy that never started is left as it was. After a sideways
+   * start the finger may go anywhere.
+   */
   function onPointer({ down, move, up, click }) {
+    const SLOP = 8; // screen pixels
     let activeId = null;
+    let waiting = false;
     let startPos = null;
+    let startX = 0;
+    let startY = 0;
     let moved = false;
+    const begin = (ev) => {
+      waiting = false;
+      if (down) down(startPos, ev);
+      requestDraw();
+    };
     canvas.addEventListener("pointerdown", (ev) => {
+      if (!ev.isPrimary) return;
       activeId = ev.pointerId;
       startPos = toCanvasXY(ev);
+      startX = ev.clientX;
+      startY = ev.clientY;
       moved = false;
       try {
         canvas.setPointerCapture(ev.pointerId);
       } catch (_e) { /* ignore */ }
-      if (down) down(startPos, ev);
-      requestDraw();
+      waiting = ev.pointerType === "touch";
+      if (!waiting) begin(ev);
     });
     canvas.addEventListener("pointermove", (ev) => {
       const pt = toCanvasXY(ev);
-      if (activeId === ev.pointerId && startPos) {
-        const dx = pt.x - startPos.x;
-        const dy = pt.y - startPos.y;
-        if (dx * dx + dy * dy > 36) moved = true;
+      const isActive = activeId === ev.pointerId;
+      if (isActive) {
+        const dx = Math.abs(ev.clientX - startX);
+        const dy = Math.abs(ev.clientY - startY);
+        if (Math.hypot(dx, dy) > (ev.pointerType === "touch" ? SLOP : 3)) moved = true;
+        if (waiting) {
+          if (dx < SLOP || dx < dy) return;
+          begin(ev);
+        }
       }
-      if (move) move(pt, activeId === ev.pointerId, ev);
-      if (activeId === ev.pointerId) requestDraw();
+      if (move) move(pt, isActive, ev);
+      if (isActive) requestDraw();
     });
     const finish = (ev) => {
-      const pt = toCanvasXY(ev);
-      const wasActive = activeId === ev.pointerId;
-      if (wasActive) {
-        activeId = null;
-        try {
-          canvas.releasePointerCapture(ev.pointerId);
-        } catch (_e) { /* ignore */ }
-        if (up) up(pt, ev);
-        if (click && !moved) click(pt, ev);
-        requestDraw();
+      if (activeId !== ev.pointerId) return;
+      activeId = null;
+      const cancelled = ev.type === "pointercancel";
+      try {
+        canvas.releasePointerCapture(ev.pointerId);
+      } catch (_e) { /* ignore */ }
+      if (waiting && (cancelled || moved)) {
+        waiting = false;
+        return;
       }
+      if (waiting) begin(ev);
+      const pt = toCanvasXY(ev);
+      if (up) up(pt, ev);
+      if (click && !moved && !cancelled) click(pt, ev);
+      requestDraw();
     };
     canvas.addEventListener("pointerup", finish);
     canvas.addEventListener("pointercancel", finish);
@@ -488,7 +538,7 @@ function createPlaygroundContext(section) {
   }
 
   function roundRect(x, y, w, h, r, fill, stroke, lw = 1.5) {
-    const rad = Math.min(r, w / 2, h / 2);
+    const rad = fill === pal.card ? 0 : Math.min(r, w / 2, h / 2); // panels are square; drawn objects keep their shape
     c2d.save();
     c2d.beginPath();
     c2d.moveTo(x + rad, y);
@@ -524,6 +574,7 @@ function createPlaygroundContext(section) {
   }
 
   function text(str, x, y, opts = {}) {
+    noteReadout(String(str), opts.readout, opts.color);
     c2d.save();
     const size = Math.max(11, opts.size || 13);
     const weight = opts.weight || "600";
@@ -537,7 +588,9 @@ function createPlaygroundContext(section) {
     c2d.restore();
   }
 
+  /** A read-only label on the drawing: colored words on the page's own color, so it never looks like a button. */
   function pill(str, x, y, opts = {}) {
+    noteReadout(String(str), opts.readout, opts.fill);
     const size = Math.max(12, opts.size || 12);
     c2d.save();
     c2d.font = `700 ${size}px ${pal.fontSans}`;
@@ -549,8 +602,13 @@ function createPlaygroundContext(section) {
     const rawRx = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
     const rx = Math.max(4, Math.min(W - w - 4, rawRx));
     const ry = y - h / 2;
-    roundRect(rx, ry, w, h, h / 2, opts.fill || pal.card, opts.stroke || pal.ruleStrong, 1.2);
-    c2d.fillStyle = opts.color || pal.ink;
+    c2d.globalAlpha = 0.88;
+    c2d.fillStyle = pal.card;
+    c2d.fillRect(rx, ry, w, h);
+    c2d.globalAlpha = 1;
+    const loud = [pal.minium, pal.verdigris, pal.prussian, pal.sienna].includes(opts.fill);
+    const legible = [pal.minium, pal.verdigris, pal.prussian, pal.sienna, pal.ink].includes(opts.color);
+    c2d.fillStyle = loud ? opts.fill : legible ? opts.color : pal.ink;
     c2d.textAlign = "center";
     c2d.textBaseline = "middle";
     c2d.fillText(String(str), rx + w / 2, y + 0.5, w - padX);

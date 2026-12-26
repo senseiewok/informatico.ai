@@ -68,6 +68,7 @@ def solve_rows(ntu: float, r: float, rows: int = 4, steps: int = 800) -> float:
 
 ESSAY: dict = {
     "code": CODE,
+    "search_words": "heat exchanger intercambiador de calor fan ventilador",
     "slug": SLUG,
     "skill_dir": SLUG,
     "verifier": "verify_essay_bigger_cooler.py",
@@ -111,26 +112,8 @@ ESSAY: dict = {
     ),
     "plate_caption_en": "A tube passing through four rows, and two curves that should have been one.",
     "plate_caption_es": "Un tubo que cruza cuatro filas y dos curvas que debieron ser una sola.",
-    "predict": {
-        "question_en": (
-            "Air blows across four rows of hot tubes that carry plenty of heat. You keep adding tube and change nothing else. How close does the air get to the temperature of the tubes?"
-        ),
-        "question_es": (
-            "El aire sopla sobre cuatro filas de tubos calientes que llevan mucho calor. Sigues agregando tubo y no cambias nada más. ¿Qué tanto se acerca el aire a la temperatura de los tubos?"
-        ),
-        "answer": "a",
-        "choices": [
-            {"id": "a", "en": "Closer and closer, then it levels off.", "es": "Cada vez más cerca, y luego se aplana."},
-            {"id": "b", "en": "Closer at first, then farther away again.", "es": "Más cerca al principio y luego otra vez más lejos."},
-            {"id": "c", "en": "Past it: the air ends up hotter than the tubes.", "es": "Se pasa: el aire acaba más caliente que los tubos."},
-        ],
-        "explain_en": (
-            "The closer the air gets to the temperature of the tubes, the less each extra bit of tube has to give. We solved this arrangement over a wide range of sizes, and the curve flattened without turning back. The package formula drew the second answer instead."
-        ),
-        "explain_es": (
-            "Mientras más se acerca el aire a la temperatura de los tubos, menos tiene que dar cada tramo extra. Resolvimos este arreglo en una amplia gama de tamaños y la curva se aplanó sin regresarse. La fórmula del paquete dibujaba la segunda respuesta."
-        ),
-    },
+    "pause_en": "The closer the air gets to the temperature of the tubes, the less each extra bit of tube has to give.",
+    "pause_es": "Mientras más se acerca el aire a la temperatura de los tubos, menos puede dar cada pedazo extra de tubo.",
     "sections": [
         {
             "id": "sec-question",
@@ -686,16 +669,16 @@ ESSAY: dict = {
                     "headers_en": ["Project", "What we found and offered"],
                     "headers_es": ["Proyecto", "Qué encontramos y ofrecimos"],
                     "rows": [
-                        [{"url": "https://github.com/CalebBell/ht/pull/30", "en": "ht: the draft correction", "es": "ht: el borrador de la corrección"},
+                        [{"url": "https://github.com/CalebBell/ht/pull/30", "en": "ht: the proposed correction", "es": "ht: la corrección propuesta"},
                          ("The wrong term in this essay. We offered the correction, a test that uses no formula, the proof, and a note on which stream the help text names.",
                           "El término equivocado de este ensayo. Ofrecimos la corrección, una prueba que no usa ninguna fórmula, la demostración y una nota sobre cuál flujo señala la ayuda.")],
                         [{"url": "https://github.com/NatLabRockies/EnergyPlus", "en": "EnergyPlus", "es": "EnergyPlus"},
                          ("Two wrong formulas in the exchanger between water loops, and two bad shortcuts when it is large for its flow. The corrections, a test and the proofs are written and not sent yet.",
                           "Dos fórmulas equivocadas en el intercambiador entre circuitos de agua y dos atajos erróneos cuando es grande para su flujo. Las correcciones, una prueba y las demostraciones están escritas y todavía no se envían.")],
-                        [{"url": "https://github.com/RocketPy-Team/RocketPy/pull/1337", "en": "RocketPy: the draft correction", "es": "RocketPy: el borrador de la corrección"},
+                        [{"url": "https://github.com/RocketPy-Team/RocketPy/pull/1337", "en": "RocketPy: the proposed correction", "es": "RocketPy: la corrección propuesta"},
                          ("The point where the air's force acts on elliptical fins. We offered the correction, a test and the proof.",
                           "El punto donde actúa la fuerza del aire en las aletas elípticas. Ofrecimos la corrección, una prueba y la demostración.")],
-                        [{"url": "https://github.com/inigodelportillo/ITU-Rpy/pull/229", "en": "itur: the draft correction", "es": "itur: el borrador de la corrección"},
+                        [{"url": "https://github.com/inigodelportillo/ITU-Rpy/pull/229", "en": "itur: the proposed correction", "es": "itur: la corrección propuesta"},
                          ("Satellites below the horizon that seem to be above it. We offered the correction, a test and the proof, checked against a day of real receiver data.",
                           "Satélites bajo el horizonte que parecen estar arriba. Ofrecimos la corrección, una prueba y la demostración, comprobadas con un día de datos reales de receptores.")],
                     ],
@@ -727,10 +710,10 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "As of December 25, 2026, three of these corrections are open as draft pull requests, a public way to propose a change. The people who maintain each project decide whether and how to use them. No fix has been reviewed yet. We also compared formulas of the same kind in TESPy and in the Modelica Buildings library, and found no error there. We could check all of this only because the people who build these tools let everyone read their work."
+                        "As of December 25, 2026, three of these corrections are open as pull requests, a public way to propose a change. The people who maintain each project decide whether and how to use them. No fix has been reviewed yet. We also compared formulas of the same kind in TESPy and in the Modelica Buildings library, and found no error there. We could check all of this only because the people who build these tools let everyone read their work."
                     ),
                     "es": (
-                        "Al 25 de diciembre de 2026, tres de estas correcciones están abiertas como borradores de pull request, una forma pública de proponer un cambio. Quienes mantienen cada proyecto deciden si las usan y cómo, y ninguna se ha revisado todavía. También comparamos fórmulas del mismo tipo en TESPy y en la biblioteca Buildings de Modelica, y ahí no encontramos ningún error. Pudimos revisar todo esto solo porque quienes crean estas herramientas dejan que todos lean su trabajo."
+                        "Al 25 de diciembre de 2026, tres de estas correcciones están abiertas como pull requests, una forma pública de proponer un cambio. Quienes mantienen cada proyecto deciden si las usan y cómo, y ninguna se ha revisado todavía. También comparamos fórmulas del mismo tipo en TESPy y en la biblioteca Buildings de Modelica, y ahí no encontramos ningún error. Pudimos revisar todo esto solo porque quienes crean estas herramientas dejan que todos lean su trabajo."
                     ),
                 },
                 {
@@ -811,7 +794,7 @@ ESSAY: dict = {
         },
     ],
     "boundary_en": "This page studies formulas. It is not design advice. Size real equipment with a qualified engineer and the maker's data.",
-    "boundary_es": "Esta página estudia fórmulas. No es una guía de diseño. Dimensiona equipo real con una persona ingeniera calificada y los datos del fabricante.",
+    "boundary_es": "Esta página estudia fórmulas. No es una guía de diseño. Dimensiona equipo real con un ingeniero o una ingeniera con experiencia y los datos del fabricante.",
     "sidenotes": [
         {
             "label_en": "Size, or NTU",
@@ -834,8 +817,8 @@ ESSAY: dict = {
         {
             "label_en": "The other EnergyPlus settings",
             "label_es": "Las otras opciones de EnergyPlus",
-            "en": "Three more go wrong in narrower cases. One, for streams that run in opposite directions, at size 1, gives 63.2% where the answer is 50.0%, and only when the two are exactly balanced. The other two jump straight to 100% when the exchanger is very large for its flow, where the answer can be 51.3%. Our Lean file works out the right share for three of the four settings from the heat balance. For the fourth, it shows that the manual's own equation never reaches 100%. The EnergyPlus table in the text comes from the exchanger's function alone, taken from version 26.2.0 and run by itself.",
-            "es": "Otras tres fallan en casos más limitados. Una, para flujos en direcciones opuestas, con tamaño 1, da 63.2% donde la respuesta es 50.0%, y solo cuando los dos están exactamente equilibrados. Las otras dos saltan directo a 100% cuando el intercambiador es muy grande para su flujo, donde la respuesta puede ser 51.3%. Nuestro archivo de Lean obtiene la parte correcta en tres de las cuatro opciones a partir del balance de calor. Para la cuarta, muestra que la ecuación del propio manual nunca llega a 100%. La tabla de EnergyPlus del texto sale de la función del intercambiador sola, tomada de la versión 26.2.0 y ejecutada aparte.",
+            "en": "Three more go wrong in narrower cases. One, for streams that run in opposite directions, at size 1, gives 63.2% where the answer is 50.0%, and only when the two are exactly balanced. The other two jump straight to 100% when the exchanger is very large for its flow, where the answer can be 51.3%. Our Lean file works out the right share for three of the four settings from the heat balance. For the fourth, it shows that the manual's own equation never reaches 100%. The EnergyPlus table in the text comes from the exchanger's function alone, taken from version 26.2.0 and run by itself. Both versions named on this page have the same lines: the one we ran whole and the one we took the function from.",
+            "es": "Otras tres fallan en casos más limitados. Una, para flujos en direcciones opuestas, con tamaño 1, da 63.2% donde la respuesta es 50.0%, y solo cuando los dos están exactamente equilibrados. Las otras dos saltan directo a 100% cuando el intercambiador es muy grande para su flujo, donde la respuesta puede ser 51.3%. Nuestro archivo de Lean obtiene la parte correcta en tres de las cuatro opciones a partir del balance de calor. Para la cuarta, muestra que la ecuación del propio manual nunca llega a 100%. La tabla de EnergyPlus del texto sale de la función del intercambiador sola, tomada de la versión 26.2.0 y ejecutada aparte. Las dos versiones que nombra esta página tienen las mismas líneas: la que corrimos completa y aquella de la que tomamos la función.",
         },
     ],
     "sources": [

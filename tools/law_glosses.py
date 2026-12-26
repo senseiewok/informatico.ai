@@ -177,8 +177,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "el flujo iónico combina difusión con arrastre eléctrico, mientras la altura del líquido periciliar cambia según la permeabilidad hidráulica por el balance osmótico e hidrostático",
     },
     "p05": {
-        "en": "quantum tunneling probability drops exponentially with barrier width and height, producing a measurable kinetic isotope ratio between hydrogen and deuterium transfer",
-        "es": "la probabilidad de tunelamiento cuántico cae exponencialmente con el ancho y la altura de la barrera, generando una relación isotópica medible entre hidrógeno y deuterio",
+        "en": "quantum tunneling transmission decays exponentially with barrier width and the square root of barrier height, while Bell\'s curvature factor weights lighter hydrogen over deuterium near the crest",
+        "es": "la transmisión por tunelamiento cuántico decae exponencialmente con el ancho y la raíz cuadrada de la altura de la barrera, mientras el factor de Bell pondera al hidrógeno ligero sobre el deuterio cerca de la cresta",
     },
     "p06": {
         "en": "long polymer chains escape their entangled tubes in a disengagement time growing with chain length cubed, so reptation diffusivity drops with length squared",
@@ -230,8 +230,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "el cálculo de entropía acota cuán cerca queda un conjunto de duplicación pequeña de un subgrupo, junto a deducción ecuacional automatizada sobre millones de pares de magmas",
     },
     "m05": {
-        "en": "deductive closure with algebraic rules searches geometric constructions while a vanishing Cayley–Menger determinant checks whether five distances embed in three-dimensional space",
-        "es": "el cierre deductivo con reglas algebraicas busca construcciones geométricas mientras el determinante de Cayley–Menger verifica si cinco distancias encajan en tres dimensiones",
+        "en": "deductive closure with algebraic rules searches geometric constructions while the Cayley–Menger determinant of five points must come out as zero if all their distances are to fit in three-dimensional space",
+        "es": "el cierre deductivo con reglas algebraicas busca construcciones geométricas mientras que el determinante de Cayley–Menger de cinco puntos debe dar cero para que todas sus distancias quepan en el espacio tridimensional",
     },
     "m06": {
         "en": "fine-grained reductions link sub-cubic shortest-path algorithms to 3SUM hardness, paired with step-level process reward models that score intermediate reasoning",

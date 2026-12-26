@@ -4,7 +4,7 @@
   "title": "Informatico.ai Special Feature — Grand Challenges & Open Problems Crucible",
   "date_convened": "2026-11-07",
   "date_redated": "2026-11-15",
-  "status_audit_note": "2026-11-15 audit: XTX Markets closed AIMO Prize (2026-09-16) and funded SAIR Challenges; XPRIZE Quantum closed to new entrants (May 2026); XPRIZE Carbon closed (Apr 2025); Holcim 8th cycle closed (Feb/Nov 2025); Global Cooling closed (2021); unitaryHACK 2026 concluded (June 2026). Active routes: Erdős #30, Unitary Microgrants/Metriq, SAIR, and PhysLean/SRBench PRs.",
+  "status_audit_note": "2026-11-15 audit: XTX Markets closed AIMO Prize (2026-09-16) and funded SAIR Challenges; XPRIZE Quantum wildcard registration closed (Mar 2026); XPRIZE Carbon closed (Apr 2025); Holcim 8th cycle closed (Feb/Nov 2025); Global Cooling closed (2021); unitaryHACK 2026 concluded (June 2026). Active routes: Erdős #30, Unitary Microgrants/Metriq, SAIR, and PhysLean/SRBench PRs.",
   "council_protocol": "4-Seat Multi-Family Nomination (16 Candidates) + Independent Selection Jury (Law 18 & ai-loop-council)",
   "council_seats": [
     {
@@ -60,7 +60,7 @@
     {
       "id": "P-cand-1",
       "pillar": "physics",
-      "name": "XPRIZE Quantum Applications (Closed May 2026 to New Entrants) + Unitary Foundation Rolling Microgrants (<= $4,000) & Metriq",
+      "name": "XPRIZE Quantum Applications (Wildcard Registration Closed March 2026) + Unitary Foundation Rolling Microgrants (<= $4,000) & Metriq",
       "prize": "$5,000,000 XPRIZE (12 Finalists Only) + <= $4,000 Unitary Microgrants (unitaryHACK 2026 Concluded June 2026)",
       "selected": true
     },
@@ -178,7 +178,7 @@
       "title_en": "$5M XPRIZE Quantum Applications (Finalists Only) & Unitary Foundation Microgrants",
       "title_es": "XPRIZE Quantum Applications ($5M, Finalistas) y Microbecas Unitary Foundation",
       "prize_badge": "XPRIZE (CLOSED MAY 2026) + UNITARY MICROGRANTS",
-      "cool_fact": "The $5M XPRIZE Quantum Applications closed to new entrants in May 2026 (7 Phase I + 5 Wildcard finalists), and unitaryHACK 2026 concluded 3–17 June 2026; active open participation continues via Unitary Foundation rolling microgrants (<= $4,000) and self-service Metriq.info benchmarks alongside quantumlib/Stim and PySCF.",
+      "cool_fact": "The $5M XPRIZE Quantum Applications closed wildcard registration in March 2026 and named its wildcard finalists in May 2026 (7 Phase I + 5 Wildcard finalists), and unitaryHACK 2026 concluded 3–17 June 2026; active open participation continues via Unitary Foundation rolling microgrants (<= $4,000) and self-service Metriq.info benchmarks alongside quantumlib/Stim and PySCF.",
       "cross_field_analogy": "Like untangling a knotted headphone cord using ZX-calculus 'spider fusion' rules: every non-Clifford T-gate you cancel in software saves 1,458 physical superconducting qubits in the dilution refrigerator!",
       "governing_law": "N_phys = 2 d² N_log + N_factory(T_count) · p_L ≈ 0.03 (p/p_th)^((d+1)/2) · ΔE ≤ 1.0 kcal/mol",
       "open_source_stack": [
@@ -242,7 +242,7 @@
       {
         "bounty_id": "BOUNTY-P1",
         "target": "Unitary Foundation — Rolling Microgrants (<= $4,000) & Metriq.info (unitaryHACK 2026 concluded June 2026)",
-        "action_on_publish": "Submit open QEC benchmark proposals via unitary.foundation/grants/ and log reproducible Stim + PySCF baselines directly on Metriq.info (XPRIZE Quantum closed to new entrants May 2026)."
+        "action_on_publish": "Submit open QEC benchmark proposals via unitary.foundation/grants/ and log reproducible Stim + PySCF baselines directly on Metriq.info (XPRIZE Quantum wildcard registration closed March 2026)."
       },
       {
         "bounty_id": "BOUNTY-M1",
@@ -261,6 +261,6 @@
       }
     ]
   },
-  "grounding_note": "Informatico.ai is an independent study and reproducible monograph site, not a prize entrant or organizer. No prize, bounty, or award named in Folios B.01–B.06 has been won or awarded to this project. Statuses audited 2026-11-15: Erdős #30 ($1,000) remains open; AIMO closed 2026-09-16 with XTX funding reallocated to Lean FRO, Mathlib, and SAIR challenges; XPRIZE Quantum closed to new entrants May 2026 and unitaryHACK 2026 concluded June 2026 (rolling Unitary microgrants <= $4,000 and Metriq.info remain open); XPRIZE Carbon concluded Apr 2025; Holcim 8th cycle closed Feb/Nov 2025; Global Cooling Prize closed 2021.",
+  "grounding_note": "Informatico.ai is an independent study and reproducible monograph site, not a prize entrant or organizer. No prize, bounty, or award named in Folios B.01–B.06 has been won or awarded to this project. Statuses audited 2026-11-15: Erdős #30 ($1,000) remains open; AIMO closed 2026-09-16 with XTX funding reallocated to Lean FRO, Mathlib, and SAIR challenges; XPRIZE Quantum wildcard registration closed March 2026 and unitaryHACK 2026 concluded June 2026 (rolling Unitary microgrants <= $4,000 and Metriq.info remain open); XPRIZE Carbon concluded Apr 2025; Holcim 8th cycle closed Feb/Nov 2025; Global Cooling Prize closed 2021.",
   "public_repository": "https://github.com/senseiewok/informatico.ai"
 }

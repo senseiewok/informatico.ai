@@ -660,6 +660,14 @@ ESSAY: dict = {
         "racional, matrices de transferencia, polinomios de Chebyshev, un solucionador 1D independiente y 13 teoremas "
         "en Lean 4 Prelude, este ensayo traza cómo la fase voltea fronteras de espejos a puertas abiertas y de vuelta."
     ),
+    "deck_en": (
+        "One extra layer in a wave's path can cancel a reflection completely. A few more clear layers can build a "
+        "mirror. The difference is when the echoes come back."
+    ),
+    "deck_es": (
+        "Una capa extra en el camino de una onda puede cancelar un reflejo por completo. Unas cuantas capas transparentes más "
+        "pueden formar un espejo. Todo depende de cuándo regresan los ecos."
+    ),
     "card_dek_en": (
         "Single-interface reciprocity, quarter-wave geometric-mean matching vs. the arithmetic-mean trap, and "
         "periodic Bragg stop bands verified by Chebyshev matrices, 1D BVP Gaussian elimination, and 13 Lean 4 theorems."
@@ -682,46 +690,6 @@ ESSAY: dict = {
         "de Floquet τ(δ) bajando de −1 en la banda cos²δ < R_single. Derecha abajo: espectros Bragg N = 1, 2, 4 cayendo "
         "a T₄ = 1024/66049 ≈ 0.0155 en δ = π/2 mientras el modelo incoherente de Stokes queda en 0.50."
     ),
-    "predict": {
-        "question_en": (
-            "Before scrolling: a wave travels from medium Z₁ = 1 into medium Z₂ = 9, where a bare boundary reflects "
-            "64% and transmits 36%. You add a lossless quarter-wave layer right between them. Which choice of layer "
-            "impedance Z_m pushes transmission all the way to 100%?"
-        ),
-        "question_es": (
-            "Antes de bajar: una onda viaja de un medio Z₁ = 1 a otro Z₂ = 9, donde la frontera desnuda refleja 64% y "
-            "transmite 36%. Agregas una capa sin pérdidas de cuarto de onda entre ambos. ¿Qué impedancia Z_m de esa "
-            "capa lleva la transmisión hasta 100%?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "The arithmetic midpoint Z_m = 5, halfway between 1 and 9.",
-                "es": "El punto medio aritmético Z_m = 5, justo a la mitad entre 1 y 9.",
-            },
-            {
-                "id": "b",
-                "en": "The geometric mean Z_m = 3, where Z_m² = Z₁ Z₂ = 9 makes both reflections equal in size and opposite in phase.",
-                "es": "La media geométrica Z_m = 3, donde Z_m² = Z₁ Z₂ = 9 iguala ambas reflexiones en tamaño con fase opuesta.",
-            },
-            {
-                "id": "c",
-                "en": "No single layer can raise transmission above 36% because every extra boundary adds another reflection.",
-                "es": "Ninguna capa puede subir la transmisión arriba de 36% porque cada frontera extra suma otro reflejo.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "At quarter-wave phase (δ = π/2), R_λ/4 = [(Z_m² − Z₁ Z₂) / (Z_m² + Z₁ Z₂)]². Setting Z_m = √(1 × 9) = 3 "
-            "gives equal impedance ratios 3/1 = 9/3 = 3 at both faces, so the two reflected waves cancel completely "
-            "(R = 0, T = 1). The arithmetic midpoint Z_m = 5 still reflects 64/289 ≈ 22.15% (T ≈ 77.85%)."
-        ),
-        "explain_es": (
-            "En fase de cuarto de onda (δ = π/2), R_λ/4 = [(Z_m² − Z₁ Z₂) / (Z_m² + Z₁ Z₂)]². Fijar Z_m = √(1 × 9) = 3 "
-            "iguala las razones 3/1 = 9/3 = 3 en ambas caras, de modo que las dos ondas reflejadas se cancelan "
-            "(R = 0, T = 1). La media aritmética Z_m = 5 todavía refleja 64/289 ≈ 22.15% (T ≈ 77.85%)."
-        ),
-    },
     "sections": [
         {
             "id": "sec-question",
@@ -733,26 +701,43 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "Adding a pane of material in the path of a wave sounds like adding one more obstacle. "
-                        "In ray-counting intuition, each boundary bounces away a slice of energy, so piling up more "
-                        "boundaries should only dim transmission smoothly. Linear wave physics breaks that intuition "
-                        "in both directions at once: one tuned quarter-wave coating can turn a 64% reflector into a "
-                        "100% open window, while four stacked bilayers whose individual face reflects only 11.11% "
-                        "lock together to reflect 98.45% of incoming power."
+                        "Imagine snapping a ripple down a light clothesline tied straight to a heavy mooring rope. "
+                        "At the knot, most of the ripple snaps back toward your hand, because the heavy rope barely "
+                        "budges. Now suppose you splice one more piece of rope into the line. Does a second knot mean "
+                        "a second bounce and a weaker ripple on the far side, or can it make the bounce go away?"
                     ),
                     "es": (
-                        "Poner una lámina de material en el camino de una onda suena a sumar otro obstáculo. En la "
-                        "intuición de conteo de rayos, cada frontera rebota una fracción de energía, así que apilar "
-                        "más fronteras solo debería atenuar el paso de forma gradual. La física lineal de ondas rompe "
-                        "esa intuición en ambos sentidos a la vez: un recubrimiento de cuarto de onda convierte un "
-                        "reflector de 64% en una ventana abierta al 100%, mientras cuatro bicapas cuya cara simple "
-                        "refleja apenas 11.11% se suman en fase para reflejar 98.45% de la potencia entrante."
+                        "Imagina que mandas un pulso por un tendedero ligero atado directo a un cabo grueso de amarre. "
+                        "En el nudo, casi todo el pulso rebota hacia tu mano, porque el cabo pesado apenas se mueve. "
+                        "Ahora supón que empalmas un tramo más de cuerda en la línea. ¿Un segundo nudo significa un "
+                        "segundo rebote y un pulso más débil del otro lado, o puede hacer que el rebote desaparezca?"
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
+                        "It can do either, and that is the surprise this essay works through. Adding a pane of "
+                        "material in the path of a wave sounds like adding one more obstacle. If you count rays, each "
+                        "boundary bounces away a slice of energy, so piling up boundaries should only dim what gets "
+                        "through, a little at a time. Waves do not behave that way. In the essay's model, one tuned "
+                        "layer, a quarter of a wavelength thick, turns a boundary that reflects 64% of the power into "
+                        "a 100% open window. Four pairs of clear layers, each face of which reflects only 11.11%, "
+                        "lock together and reflect 98.45%."
+                    ),
+                    "es": (
+                        "Puede pasar cualquiera de las dos cosas, y esa es la sorpresa que recorre este ensayo. Poner "
+                        "una lámina de material en el camino de una onda suena a sumar otro obstáculo. Si cuentas "
+                        "rayos, cada frontera rebota una fracción de la energía, así que apilar fronteras solo "
+                        "debería atenuar lo que pasa, poco a poco. Las ondas no se comportan así. En el modelo del "
+                        "ensayo, una capa ajustada, de un cuarto de longitud de onda de espesor, convierte una "
+                        "frontera que refleja 64% de la potencia en una ventana abierta al 100%. Cuatro pares de "
+                        "capas transparentes, en las que cada cara refleja apenas 11.11%, se suman y reflejan 98.45%."
                     ),
                 },
                 {
                     "type": "bridge",
-                    "kicker_en": "In Plain Words · Explanation, Not a Design Method",
-                    "kicker_es": "En Palabras Simples · Explicación, No Método de Diseño",
+                    "kicker_en": "In plain words",
+                    "kicker_es": "En palabras sencillas",
                     "paras": [
                         (
                             "Every medium resists wave motion with its own characteristic impedance Z, the ratio of "
@@ -791,19 +776,16 @@ ESSAY: dict = {
                     "title_es": "Por qué una cuerda intermedia cancela el rebote solo con largo y peso justos",
                     "paras": [
                         (
-                            "Imagine snapping a ripple down a light clothesline tied straight to a heavy mooring rope. "
-                            "At the knot, most of the ripple snaps back toward your hand because the heavy rope barely "
-                            "budges. Splice a medium-weight rope between them whose length holds exactly one quarter "
-                            "of the ripple's wavelength: the wave splits into two smaller echoes that arrive back half "
-                            "a cycle apart and cancel each other out. Double the ripple's frequency so the middle "
-                            "section holds a full half wavelength, and the two echoes line up in phase again—the "
-                            "middle rope disappears and the bounce returns in full.",
-                            "Imagina mandar un pulso por una cuerda ligera atada directo a un cabo grueso. En el nudo, "
-                            "casi todo el pulso rebota hacia tu mano porque el cabo pesado apenas se mueve. Empalma "
-                            "entre ambas una cuerda intermedia cuyo largo mide justo un cuarto de la longitud de onda "
-                            "del pulso: la onda produce dos ecos menores que regresan medio ciclo desfasados y se "
-                            "cancelan entre sí. Si duplicas la frecuencia para que ese tramo mida media onda entera, "
-                            "los ecos vuelven a alinearse, el tramo intermedio deja de ayudar y el rebote regresa completo.",
+                            "Back to the clothesline and the mooring rope. Splice a medium-weight rope between them "
+                            "whose length holds exactly one quarter of the ripple's wavelength: the wave splits into "
+                            "two smaller echoes that arrive back half a cycle apart and cancel each other out. Double "
+                            "the ripple's frequency so the middle section holds a full half wavelength, and the two "
+                            "echoes line up in phase again. The middle rope disappears and the bounce returns in full.",
+                            "Vuelve al tendedero y al cabo de amarre. Empalma entre ambos una cuerda intermedia cuyo "
+                            "largo mide justo un cuarto de la longitud de onda del pulso: la onda produce dos ecos "
+                            "menores que regresan medio ciclo desfasados y se cancelan entre sí. Si duplicas la "
+                            "frecuencia para que ese tramo mida media onda entera, los ecos vuelven a alinearse. El "
+                            "tramo intermedio deja de ayudar y el rebote regresa completo.",
                         ),
                         (
                             "Where the picture stops: real ropes sag, stretch nonlinearly, and lose heat to air drag, "

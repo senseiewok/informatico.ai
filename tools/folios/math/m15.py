@@ -218,47 +218,55 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '23 MIN READ',
-    'word_count': '4,900 WORDS',
+    'reading_time': '15 MIN READ',
+    'word_count': '3,770 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '23 MIN READ',
-    'word_count': '4,900 WORDS',
+    'reading_time': '15 MIN READ',
+    'word_count': '3,770 WORDS',
     'parent_folios': ['M.03', 'M.13'],
     'lineage_mode': 'CONTINUATION · Extends M.03 Extremal Combinatorics & M.13 Graph Packing Bounds',
     'scite': dict(_SCITE),
-    'act1_title': 'Act I — Cool Fact & Human Story: Seventeen Brass Pins, Coin Flips, and an Eighty-Eight-Year Ceiling',
+    'act1_title': (
+        'Act I — Six people in a room'
+    ),
     'act1_dropcap': (
-        'Seventeen brass pins stand in a circle on an ash pegboard, linked across every pair by taut crimson or indigo '
-        'silk threads. Inspect all two thousand three hundred eighty quartets of pins, and not one quartet shares a '
-        'single thread color. Add an eighteenth pin, however, and every possible lacing holds at least one solid '
-        'crimson quartet or one solid indigo quartet. Frank Plumpton Ramsey showed in nineteen thirty that '
-        'monochromatic order becomes unavoidable in large enough colored networks. Robert Greenwood and Andrew Gleason '
-        'settled this eighteen-pin quartet threshold in nineteen fifty-five. Yet the five-pin threshold still resists '
-        'exhaustive search, sitting today at forty-three, forty-four, forty-five, or forty-six. For any target group '
-        'size, Paul Erdős showed in nineteen forty-seven that fair coin flips yield an exponential lower base equal to '
-        'the square root of two. Randomness thus shows a valid coloring exists without exhibiting one.'
+        'Put six people in a room, any six, who may or may not know each other. Three of them will all have met '
+        'before, or three of them will be strangers to one another. How big must the room be before the same '
+        'thing is forced for a group of four, or of five? For a group of three, five people can still avoid it '
+        'and six cannot. For four, the answer is eighteen. For five, nobody knows: it is forty-three, forty-four, '
+        'forty-five, or forty-six, and exhaustive search has not settled which. Frank Plumpton Ramsey showed in '
+        '1930 that order of this kind becomes unavoidable in any large enough network. Robert Greenwood and '
+        'Andrew Gleason settled the group of four in 1955. Paul Erdős found in 1947 that, while the room is still small enough, fair coin flips show a pattern-free arrangement exists, without exhibiting one.'
     ),
     'act1_plain_bridge': (
-        'In plain words, gather six strangers in a room. Either three of them have all met before, or three of them '
-        'are mutual strangers. Chaos has a size limit: paint every link between enough dots in red or blue, and a '
-        'single-color cluster of your chosen size will appear. The puzzle is how big the room can grow before that '
-        'cluster becomes unavoidable. For clusters of three dots, six is the tipping point. For four dots, seventeen '
-        'dots can dodge every single-color group, while eighteen dots force one. For five dots, modern computers have '
-        'narrowed the tipping point to integers from forty-three to forty-six. At large cluster sizes, nobody knows '
-        'the asymptotic growth rate. Still, a book method posted in 2023—eighty-eight years after the 1935 bound—and '
-        'published in 2026 lowered the exponential ceiling.'
+        'In plain words, gather any six people in a room. Either three of them have all met before, or three of '
+        'them are strangers to one another. Chaos has a size limit: paint every link between enough dots in red '
+        'or blue, and a single-color cluster of your chosen size will appear. The puzzle is how big the room can '
+        'grow before that cluster becomes unavoidable. For clusters of three dots, six is the tipping point. For '
+        'four dots, seventeen dots can dodge every single-color group, while eighteen dots force one. For five '
+        'dots, modern computers have narrowed the tipping point to integers from forty-three to forty-six. At '
+        'large cluster sizes, nobody knows the asymptotic growth rate. Still, a book method posted in '
+        '2023—eighty-eight years after the 1935 bound—and published in 2026 lowered the exponential ceiling.'
     ),
     'act1_body': (
-        'Ramsey published his theorem in Proceedings of the London Mathematical Society while studying decision '
-        'procedures in formal logic (1930, DOI 10.1112/plms/s2-30.1.264). Five years later, Paul Erdős and George '
-        'Szekeres (1935) gave a finite graph version in a geometry paper. They picked one pivot vertex and split its '
-        'neighbors into red and blue sets, bounding each threshold by the sum of two smaller ones near powers of four. '
-        'In 1947, Erdős (DOI 10.1090/S0002-9904-1947-08785-1) inverted the search: he colored every edge by a fair '
-        'coin toss and summed expected monochromatic cliques. Whenever that average stays below one, a clique-free '
-        'coloring exists.'
+        'Picture seventeen brass pins in a circle on a pegboard, with a crimson or an indigo silk thread '
+        'stretched between every pair. The threads can be laced so that, among all 2,380 groups of four pins, not '
+        'one group is joined in a single color. Add an eighteenth pin and every possible lacing holds a group of '
+        'four that is all crimson or all indigo. That is where the eighteen comes from. For five, the same kind '
+        'of search runs out: a lacing on forty-two pins with no single-color group of five is known, and '
+        'forty-six pins always force one. For large groups, the coin flips of Erdős give a floor that grows like '
+        'powers of the square root of two. The ceiling grew like powers of four from 1935 until a book method, '
+        'posted in 2023 and published in 2026, pushed the base below four.\n\nRamsey published his theorem in '
+        'Proceedings of the London Mathematical Society while studying decision procedures in formal logic (1930, '
+        'DOI 10.1112/plms/s2-30.1.264). Five years later, Paul Erdős and George Szekeres (1935) gave a finite '
+        'graph version in a geometry paper. They picked one pivot vertex and split its neighbors into red and '
+        'blue sets, bounding each threshold by the sum of two smaller ones near powers of four. In 1947, Erdős '
+        '(DOI 10.1090/S0002-9904-1947-08785-1) inverted the search: he colored every edge by a fair coin toss and '
+        'summed expected monochromatic cliques. Whenever that average stays below one, a clique-free coloring '
+        'exists.'
     ),
     'act1_stakes': (
         'For small cliques, algebraic symmetry outran coin tosses. Greenwood and Gleason (1955, '
@@ -273,8 +281,8 @@ LONGFORM_DATA = {
         'Robert Morris, and Julian Sahasrabudhe (2026, DOI 10.4007/annals.2026.203.3.4) pushed the base below four.'
     ),
     'pullquote': (
-        '"Tossing a fair coin for every edge gives exponential lower base √2, showing that a clique-free coloring '
-        'exists without exhibiting one—while seventeen brass pins modulo seventeen settle four-cliques by quadratic symmetry."'
+        'Seventeen pins can avoid a single-color group of four and eighteen cannot; for five, the answer lies '
+        'somewhere from forty-three to forty-six.'
     ),
     'chronology': [
         (
@@ -528,14 +536,15 @@ ES_TRANSLATION = {
         'sin embargo, para grupos de cinco personas el umbral sigue abierto entre cuarenta y tres y cuarenta y seis.'
     ),
     'plain_es': (
-        'En palabras sencillas, reúne a seis desconocidos en una sala. O bien tres ya se habían tratado antes, o '
-        'bien tres no se conocen entre sí. El desorden tiene un tamaño máximo: si pintas de rojo o azul cada enlace '
-        'entre suficientes puntos, aparecerá un grupo de un solo color del tamaño elegido. La pregunta es cuánto '
-        'puede crecer la red antes de que ese grupo sea inevitable. Para grupos de tres puntos, seis es el umbral. '
-        'Para cuatro puntos, diecisiete puntos esquivan cada cuarteto monocromático, pero dieciocho puntos fuerzan '
-        'uno. Para cinco puntos, las computadoras actuales han acotado el umbral entre cuarenta y tres y cuarenta y '
-        'seis. En tamaños grandes nadie conoce la tasa de crecimiento. Aun así, el método del libro—difundido en '
-        '2023, ochenta y ocho años tras la cota de 1935, y publicado en 2026—bajó ese techo exponencialmente.'
+        'En palabras sencillas, reúne a seis personas cualesquiera en una sala; algunas quizá ya se conocen. O bien '
+        'tres ya se habían tratado antes, o bien tres no se conocen entre sí. El desorden tiene un tamaño máximo: '
+        'si pintas de rojo o azul cada enlace entre suficientes puntos, aparecerá un grupo de un solo color del '
+        'tamaño elegido. La pregunta es cuánto puede crecer la red antes de que ese grupo sea inevitable. Para '
+        'grupos de tres puntos, seis es el umbral. Para cuatro puntos, diecisiete puntos esquivan cada cuarteto '
+        'monocromático, pero dieciocho puntos fuerzan uno. Para cinco puntos, las computadoras actuales han '
+        'acotado el umbral entre cuarenta y tres y cuarenta y seis. En tamaños grandes nadie conoce la tasa de '
+        'crecimiento. Aun así, el método del libro—difundido en 2023, ochenta y ocho años tras la cota de 1935, y '
+        'publicado en 2026—bajó ese techo exponencialmente.'
     ),
     'deep_es': (
         'En el argumento probabilístico de Erdős (1947, DOI 10.1090/S0002-9904-1947-08785-1), que da una cota inferior para los números de Ramsey (1930, DOI 10.1112/plms/s2-30.1.264), colorear cada arista de K_n en rojo con probabilidad p produce un '
@@ -557,24 +566,35 @@ ES_TRANSLATION = {
         'R(3, 4) > 8 en Z_8 y R(4, 4) > 17 mediante P(17) (con las cotas superiores clásicas enunciadas, no comprobadas '
         'por máquina), evalúa pisos racionales de Erdős y expone las brechas abiertas en R(5, 5) y en [√2, 4 − ε].'
     ),
+    'act1_title_es': (
+        'Acto I — Seis personas en una sala'
+    ),
  'act1_dropcap_es': (
-     'Diecisiete pines de latón forman un círculo sobre un tablero de fresno, unidos entre cada par por hilos tensos '
-     'en carmesí o índigo. Si revisas los dos mil trescientos ochenta cuartetos de pines, verás que ningún cuarteto '
-     'comparte un solo color de hilo. Al añadir un decimoctavo pin, cualquier tejido contiene al menos un cuarteto '
-     'todo carmesí o uno todo índigo. Frank Plumpton Ramsey mostró en mil novecientos treinta que ese orden de un '
-     'solo color es inevitable en redes grandes. Robert Greenwood y Andrew Gleason fijaron este umbral de dieciocho '
-     'pines para cuartetos en mil novecientos cincuenta y cinco. En cambio, el umbral para cinco pines sigue abierto '
-     'en cuarenta y tres, cuarenta y cuatro, cuarenta y cinco o cuarenta y seis. Para cualquier tamaño de grupo, Paul '
-     'Erdős mostró en mil novecientos cuarenta y siete que monedas justas dan una base inferior igual a la raíz '
-     'cuadrada de dos. Así el azar muestra que existe un coloreo válido sin exhibirlo.'
+     'Mete a seis personas en una sala, seis cualesquiera, que pueden conocerse entre sí o no. Entre ellas '
+     'habrá tres que ya se conocían todas, o tres que no se conocen entre sí. ¿Qué tan grande debe ser la sala '
+     'para que pase lo mismo con un grupo de cuatro, o de cinco? Para un grupo de tres, cinco personas todavía '
+     'pueden evitarlo y seis ya no. Para cuatro, la respuesta es dieciocho. Para cinco, nadie lo sabe: es '
+     'cuarenta y tres, cuarenta y cuatro, cuarenta y cinco o cuarenta y seis, y la búsqueda exhaustiva no ha '
+     'decidido cuál. Frank Plumpton Ramsey mostró en 1930 que este tipo de orden es inevitable en cualquier '
+     'red lo bastante grande. Robert Greenwood y Andrew Gleason fijaron el grupo de cuatro en 1955. Paul Erdős '
+     'mostró en 1947 que, mientras la sala no sea demasiado grande, lanzar monedas justas prueba que existe un arreglo sin patrón, sin exhibirlo.'
  ),
  'act1_body_es': (
-     'Ramsey publicó su teorema en Proceedings of the London Mathematical Society al estudiar procedimientos de '
-     'decisión en lógica formal (1930, DOI 10.1112/plms/s2-30.1.264). Cinco años después, Paul Erdős y George Szekeres '
-     '(1935) dieron una versión finita en geometría. Al elegir un vértice pivote y dividir sus vecinos en rojos y '
-     'azules, acotaron cada umbral con dos umbrales menores cerca de potencias de cuatro. En 1947, Erdős '
-     '(DOI 10.1090/S0002-9904-1947-08785-1) invirtió la búsqueda: coloreó cada arista lanzando una moneda justa y sumó '
-     'el promedio de cliques monocromáticos. Cuando ese promedio queda bajo uno, existe un coloreo libre de cliques.'
+     'Imagina diecisiete pines de latón en círculo sobre un tablero, con un hilo de seda carmesí o índigo '
+     'tendido entre cada par. Los hilos se pueden tejer de modo que, entre los 2,380 grupos de cuatro pines, '
+     'ninguno quede unido por un solo color. Agrega un decimoctavo pin y cualquier tejido contiene un grupo de '
+     'cuatro todo carmesí o todo índigo. De ahí sale el dieciocho. Para cinco, esa misma búsqueda se queda '
+     'corta: se conoce un tejido de cuarenta y dos pines sin ningún grupo de cinco de un solo color, y '
+     'cuarenta y seis pines siempre fuerzan uno. Para grupos grandes, las monedas de Erdős dan un piso que '
+     'crece como potencias de la raíz cuadrada de dos. El techo creció como potencias de cuatro desde 1935 '
+     'hasta que el llamado método del libro, difundido en 2023 y publicado en 2026, bajó la base por debajo de '
+     'cuatro.\n\nRamsey publicó su teorema en Proceedings of the London Mathematical Society al estudiar '
+     'procedimientos de decisión en lógica formal (1930, DOI 10.1112/plms/s2-30.1.264). Cinco años después, '
+     'Paul Erdős y George Szekeres (1935) dieron una versión finita en geometría. Al elegir un vértice pivote '
+     'y dividir sus vecinos en rojos y azules, acotaron cada umbral con dos umbrales menores cerca de '
+     'potencias de cuatro. En 1947, Erdős (DOI 10.1090/S0002-9904-1947-08785-1) invirtió la búsqueda: coloreó '
+     'cada arista lanzando una moneda justa y sumó el promedio de cliques monocromáticos. Cuando ese promedio '
+     'queda bajo uno, existe un coloreo libre de cliques.'
  ),
  'act1_stakes_es': (
      'Para cliques pequeños, la simetría algebraica superó al azar. Greenwood y Gleason (1955, '
@@ -588,7 +608,9 @@ ES_TRANSLATION = {
      '(2023, DOI 10.1215/00127094-2022-0048) redujeron factores subexponenciales antes de que Marcelo Campos, Simon '
      'Griffiths, Robert Morris y Julian Sahasrabudhe (2026, DOI 10.4007/annals.2026.203.3.4) bajaran la base bajo cuatro.'
  ),
- 'pullquote_es': '"Lanzar una moneda justa para cada arista da una base inferior exponencial √2, mostrando que existe un coloreo libre de cliques sin necesidad de exhibirlo, mientras que diecisiete pines de latón módulo diecisiete fijan los cliques de cuatro mediante simetría cuadrática".',
+ 'pullquote_es': (
+     'Con diecisiete pines se puede evitar un grupo de cuatro de un solo color y con dieciocho ya no; para cinco, la respuesta está entre cuarenta y tres y cuarenta y seis.'
+ ),
  'act2_analogy_es': (
      'En una antigua central telefónica, cada par de conectores está unido por un cable carmesí o índigo. Quien busca '
      'cinco conectores mutuamente unidos toma un conector maestro y separa sus cables en haces carmesí e índigo; la '

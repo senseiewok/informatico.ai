@@ -149,8 +149,8 @@ FOLIO = {'folio_id': 'M.10',
                         'throat threshold is a synthetic model value.)'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '19 MIN READ',
- 'word_count': '4,400 WORDS',
+ 'reading_time': '11 MIN READ',
+ 'word_count': '2,670 WORDS',
  'scite': {'doi': '10.1007/s00454-002-2885-2',
            'fetched_on': '2026-11-24',
            'citing_publications': 2459,
@@ -164,8 +164,8 @@ FOLIO = {'folio_id': 'M.10',
                       'Edelsbrunner, Letscher & Zomorodian 2002 (DOI '
                       '10.1007/s00454-002-2885-2). Counts describe that paper, not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,400 WORDS',
+LONGFORM_DATA = {'reading_time': '11 MIN READ',
+ 'word_count': '2,670 WORDS',
  'parent_folios': ['E.01', 'P.03', 'M.05'],
  'lineage_mode': 'TRIAD_SYNTHESIS · Completes the Circle to E.01 Percolation, P.03 Mucin '
                  'Meshes & M.05 Simplicial Geometry',
@@ -181,21 +181,19 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                       'supporting, 2,256 mentioning, 1 contrasting citation statements) for '
                       'Edelsbrunner, Letscher & Zomorodian 2002 (DOI '
                       '10.1007/s00454-002-2885-2). Counts describe that paper, not this folio.'},
- 'act1_title': "Act I — Completing the Circle Back to Folio E.01: From Henri Poincaré's "
-               'Analysis Situs to Multi-Scale Persistence Barcodes',
- 'act1_dropcap': "Henri Poincaré's 1895 memoir Analysis Situs asked a plain question about "
-                 'geometry: what stays unchanged as a rubber sheet stretches or twists? '
-                 'Lengths and angles shift under deformation, yet connected pieces, hollow '
-                 'cavities, and open tunnels remain invariant unless the sheet tears or glues. '
-                 'For a century, noisy three-dimensional point clouds from physical scans '
-                 'resisted that clean theory. Choosing one fixed cutoff distance was fragile. '
-                 'A tiny ruler left isolated specks, whereas a wide ruler fused the sample '
-                 'into one solid block. In 2002, Herbert Edelsbrunner, David Letscher, and '
-                 "Afra Zomorodian swept across scales instead, pairing each cycle's birth with "
-                 'the scale that fills it. Brief flickers mark local clutter, while long-lived '
-                 'features trace enduring passages across rock and sand. This folio offers a '
-                 'mathematical explanation, not a structural, hydrological, or clinical design '
-                 'method, and none of its numbers apply to real structures.',
+ 'act1_title': (
+     'Act I — Why one fixed ruler fails'
+ ),
+ 'act1_dropcap': (
+     'Measure the pores in a scan of sandstone with one fixed ruler, and the answer depends on the ruler. A '
+     'tiny ruler leaves isolated specks, whereas a wide ruler fuses the sample into one solid block. So which '
+     'openings are real passages, and which are clutter? In 2002 Herbert Edelsbrunner, David Letscher, and '
+     'Afra Zomorodian stopped choosing a ruler. They swept across the scales and paired the scale where each '
+     'opening is born with the scale that fills it. Brief flickers mark local clutter, while long-lived '
+     'features trace enduring passages across rock and sand. In 2016 a team used micro-CT images of bead '
+     'packings, sand, sandstones, and a limestone to relate those summaries to pore sizes and to the radius of '
+     'the percolating sphere.'
+ ),
  'act1_plain_bridge': 'Hold a dry sponge toward light. Can water cross from side to side? '
                       'Under strong microscope magnification, tiny surface pockets, narrow '
                       'necks, and wider channels sit tangled together inside the porous block. '
@@ -209,17 +207,21 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                       'Surface charge and chemical binding could also block particles in wet '
                       'gels. On this page every numerical readout is fixed illustrative text, '
                       'and nothing serves as a structural design check or clinical guide.',
- 'act1_body': 'Edelsbrunner, Letscher, and Zomorodian (2002, DOI 10.1007/s00454-002-2885-2) '
-              'introduced topological persistence on three-dimensional alpha-complex '
-              'filtrations via modulo-two boundary reduction, pairing each cycle birth with '
-              'its filling simplex. Gunnar Carlsson (2009, DOI 10.1090/S0273-0979-09-01249-X) '
-              'surveyed Vietoris–Rips and Čech point-cloud persistence barcodes. '
-              'Cohen-Steiner, Edelsbrunner, and Harer (2007, DOI 10.1007/s00454-006-1276-5) '
-              'bounded persistence-diagram shifts under continuous tame perturbations by the '
-              'supremum norm. In porous media, Robins et al. (2016, DOI 10.1002/2015WR017937) '
-              'used micro-CT images of spherical bead packings, unconsolidated sand, '
-              'sandstones, and a limestone to relate persistence summaries to pore-size '
-              'distributions, connectivity numbers, and percolating sphere radius.',
+ 'act1_body': (
+     "The idea beneath the method is older. Henri Poincaré's 1895 memoir Analysis Situs asked what stays "
+     'unchanged as a rubber sheet stretches or twists. Lengths and angles shift under deformation, yet '
+     'connected pieces, hollow cavities, and open tunnels remain unless the sheet tears or glues. For a '
+     'century, noisy three-dimensional point clouds from physical scans resisted that clean theory, because '
+     'choosing one fixed cutoff distance was fragile.\n\nEdelsbrunner, Letscher, and Zomorodian (2002, DOI '
+     '10.1007/s00454-002-2885-2) introduced topological persistence on three-dimensional alpha-complex '
+     'filtrations via modulo-two boundary reduction, pairing each cycle birth with its filling simplex. Gunnar '
+     'Carlsson (2009, DOI 10.1090/S0273-0979-09-01249-X) surveyed Vietoris–Rips and Čech point-cloud '
+     'persistence barcodes. Cohen-Steiner, Edelsbrunner, and Harer (2007, DOI 10.1007/s00454-006-1276-5) '
+     'bounded persistence-diagram shifts under continuous tame perturbations by the supremum norm. In porous '
+     'media, Robins et al. (2016, DOI 10.1002/2015WR017937) used micro-CT images of spherical bead packings, '
+     'unconsolidated sand, sandstones, and a limestone to relate persistence summaries to pore-size '
+     'distributions, connectivity numbers, and percolating sphere radius.'
+ ),
  'act1_stakes': 'Explicit boundary matrices for dense Vietoris–Rips clique filtrations can '
                 'exhaust memory. Ulrich Bauer (2021, DOI 10.1007/s41468-021-00071-5) improved '
                 'time and memory in Ripser by using implicit coboundary representations and '
@@ -471,8 +473,37 @@ ES_TRANSLATION = {'title_es': 'Homología Persistente, Filtraciones Simpliciales
               'Explorar resúmenes similares en geles biológicos es una pregunta no probada y '
               'la carga o unión química podría frenar partículas; no se analizaron muestras de '
               'pacientes ni nada aquí es consejo médico o de diseño.',
- 'act1_dropcap_es': 'La memoria de 1895 de Henri Poincaré, Analysis Situs, planteó una pregunta sencilla sobre geometría: ¿qué permanece sin cambios mientras una lámina de goma se estira o se tuerce? Las longitudes y los ángulos cambian bajo la deformación, pero las piezas conectadas, las cavidades huecas y los túneles abiertos permanecen invariantes a menos que la lámina se rompa o se pegue. Durante un siglo, las nubes de puntos tridimensionales con ruido provenientes de escaneos físicos resistieron esa teoría tan limpia. Elegir una sola distancia de corte fija era arriesgado. Una regla pequeña dejaba motas aisladas, mientras que una regla ancha fusionaba la muestra en un solo bloque sólido. En 2002, Herbert Edelsbrunner, David Letscher y Afra Zomorodian optaron por recorrer diversas escalas, vinculando el nacimiento de cada ciclo con la escala que lo rellena. Los destellos breves marcan el desorden local, mientras que las características de larga duración trazan pasajes persistentes a través de la roca y la arena. Este folio ofrece una explicación matemática, no un método de diseño estructural, hidrológico o clínico, y ninguno de sus números se aplica a estructuras reales.',
- 'act1_body_es': 'Edelsbrunner, Letscher y Zomorodian (2002, DOI 10.1007/s00454-002-2885-2) introdujeron la persistencia topológica en filtraciones de complejos alfa tridimensionales mediante la reducción de frontera módulo dos, vinculando el nacimiento de cada ciclo con su símplex de relleno. Gunnar Carlsson (2009, DOI 10.1090/S0273-0979-09-01249-X) analizó los códigos de barras de persistencia de nubes de puntos de Vietoris–Rips y Čech. Cohen-Steiner, Edelsbrunner y Harer (2007, DOI 10.1007/s00454-006-1276-5) limitaron los desplazamientos de los diagramas de persistencia bajo perturbaciones continuas domesticadas mediante la norma del supremo. En medios porosos, Robins et al. (2016, DOI 10.1002/2015WR017937) utilizaron imágenes de micro-CT de empaques de esferas, arena no consolidada, areniscas y una caliza para relacionar los resúmenes de persistencia con las distribuciones de tamaño de poro, los números de conectividad y el radio de la esfera de percolación.',
+ 'act1_title_es': (
+     'Acto I — Por qué falla una sola regla fija'
+ ),
+ 'act1_dropcap_es': (
+     'Mide los poros en un escaneo de arenisca con una sola regla fija y la respuesta dependerá de la regla. '
+     'Una regla diminuta deja motas aisladas; una regla ancha funde la muestra en un solo bloque sólido. '
+     'Entonces, ¿cuáles aberturas son conductos reales y cuáles son puro ruido? En 2002, Herbert Edelsbrunner, '
+     'David Letscher y Afra Zomorodian dejaron de elegir regla. Recorrieron las escalas y emparejaron la '
+     'escala en que nace cada abertura con la escala que la rellena. Los destellos breves marcan el desorden '
+     'local; los rasgos que duran mucho trazan conductos persistentes a través de la roca y la arena. En 2016, '
+     'un equipo usó imágenes de micro-CT de empaques de esferas, arena, areniscas y una caliza para relacionar '
+     'esos resúmenes con los tamaños de poro y con el radio de la esfera de percolación.'
+ ),
+ 'act1_body_es': (
+     'La idea de fondo es más antigua. La memoria de 1895 de Henri Poincaré, Analysis Situs, preguntó qué '
+     'permanece sin cambios mientras una lámina de goma se estira o se tuerce. Las longitudes y los ángulos '
+     'cambian con la deformación, pero las piezas conectadas, las cavidades huecas y los túneles abiertos '
+     'permanecen, a menos que la lámina se rompa o se pegue. Durante un siglo, las nubes de puntos '
+     'tridimensionales con ruido que salen de los escaneos físicos se resistieron a esa teoría tan limpia, '
+     'porque elegir una sola distancia de corte fija era frágil.\n\nEdelsbrunner, Letscher y Zomorodian (2002, '
+     'DOI 10.1007/s00454-002-2885-2) introdujeron la persistencia topológica en filtraciones de complejos alfa '
+     'tridimensionales mediante la reducción de frontera módulo dos, vinculando el nacimiento de cada ciclo '
+     'con su símplex de relleno. Gunnar Carlsson (2009, DOI 10.1090/S0273-0979-09-01249-X) analizó los códigos '
+     'de barras de persistencia de nubes de puntos de Vietoris–Rips y Čech. Cohen-Steiner, Edelsbrunner y '
+     'Harer (2007, DOI 10.1007/s00454-006-1276-5) limitaron los desplazamientos de los diagramas de '
+     'persistencia bajo perturbaciones continuas domesticadas mediante la norma del supremo. En medios '
+     'porosos, Robins et al. (2016, DOI 10.1002/2015WR017937) utilizaron imágenes de micro-CT de empaques de '
+     'esferas, arena no consolidada, areniscas y una caliza para relacionar los resúmenes de persistencia con '
+     'las distribuciones de tamaño de poro, los números de conectividad y el radio de la esfera de '
+     'percolación.'
+ ),
  'act1_stakes_es': 'Las matrices de frontera explícitas para filtraciones de cliques densas de Vietoris–Rips pueden agotar la memoria. Ulrich Bauer (2021, DOI 10.1007/s41468-021-00071-5) mejoró el tiempo y la memoria en Ripser al utilizar representaciones de cobrontera implícitas y gradientes discretos de pares aparentes sin almacenar la matriz de cobrontera completa. Este folio explica esas construcciones matemáticas; no es un método de diseño para cimentaciones, ingeniería de rocas, hidrología o atención clínica, y ninguno de sus valores ilustrativos puede usarse en una estructura real o en una muestra de un paciente.',
  'pullquote_es': '"La homología persistente sustituye la elección de un único umbral frágil por una filtración simplicial anidada, vinculando la escala de nacimiento de cada ciclo topológico con la escala en la que una cadena delimitadora lo rellena".',
  'act2_analogy_es': 'El deshielo de primavera que sube lentamente por una cuenca montañosa separa las depresiones superficiales de los pasos profundos del valle. Los huecos pequeños se llenan con unos pocos centímetros de ascenso del agua. Los pasos profundos que conectan valles vecinos permanecen distintos a lo largo de muchos metros antes de que el agua ascendente los una. Hasta aquí llega la analogía: el agua que sube recorre una sola altura a través de una superficie bidimensional. Por el contrario, una filtración tridimensional construye símplices a partir de distancias entre puntos y puede encerrar cavidades que no tienen un equivalente en el terreno.',

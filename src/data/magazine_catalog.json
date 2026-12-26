@@ -126,8 +126,8 @@
         ],
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,300 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,540 WORDS",
         "scite": {
           "doi": "10.1007/BF02120313",
           "fetched_on": "2026-11-30",
@@ -257,8 +257,8 @@
         ],
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,350 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,500 WORDS",
         "scite": {
           "doi": "10.1016/j.cemconcomp.2015.11.002",
           "fetched_on": "2026-11-30",
@@ -382,8 +382,8 @@
         ],
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "20 MIN READ",
-        "word_count": "4,220 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,460 WORDS",
         "scite": {
           "doi": "10.1146/annurev-matsci-070616-124032",
           "fetched_on": "2026-12-01",
@@ -505,8 +505,8 @@
         ],
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "12 MIN READ",
+        "word_count": "2,920 WORDS",
         "scite": {
           "doi": "10.1115/1.3644004",
           "fetched_on": "2026-11-08",
@@ -630,8 +630,8 @@
         ],
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "20 MIN READ",
-        "word_count": "~4,450 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,660 WORDS",
         "scite": {
           "doi": "10.1061/(ASCE)GT.1943-5606.0000073",
           "fetched_on": "2026-11-08",
@@ -754,8 +754,8 @@
         ],
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,610 WORDS",
         "scite": {
           "doi": "10.1061/9780784415788",
           "fetched_on": "2026-11-08",
@@ -868,8 +868,8 @@
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,320 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,570 WORDS",
         "scite": {
           "doi": "10.1061/JMCEA3.0001526",
           "fetched_on": "2026-12-19",
@@ -985,8 +985,8 @@
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,680 WORDS",
         "scite": {
           "doi": "10.1680/geot.1993.43.2.315",
           "fetched_on": "2026-11-08",
@@ -1107,8 +1107,8 @@
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,540 WORDS",
         "scite": {
           "doi": "10.1016/j.ecoleng.2008.12.036",
           "fetched_on": "2026-11-08",
@@ -1232,8 +1232,8 @@
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "20 MIN READ",
-        "word_count": "4,350 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,840 WORDS",
         "scite": {
           "doi": "10.1016/j.cemconres.2018.04.005",
           "fetched_on": "2026-11-29",
@@ -1355,8 +1355,8 @@
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "24 MIN READ",
-        "word_count": "5,350 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,500 WORDS",
         "scite": {
           "doi": "10.1007/s001580050176",
           "fetched_on": "2026-11-24",
@@ -1474,8 +1474,8 @@
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "20 MIN READ",
-        "word_count": "4,560 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,780 WORDS",
         "scite": {
           "doi": "10.1109/TAC.2016.2638961",
           "fetched_on": "2026-12-01",
@@ -1536,7 +1536,7 @@
           "Stage 1 (Biot–Willis 3D Effective Stress, Continuing E.05): Whereas Terzaghi's 1D soil limit treats solid grains as incompressible (α → 1), stiff porous sandstone with drained bulk modulus K_d = 12.0 GPa and solid mineral grain modulus K_s = 36.0 GPa carries part of the hydrostatic stress in its grain skeleton, yielding α = 1 − K_d / K_s = 0.667 (Biot 1941, DOI 10.1063/1.1712886; Biot & Willis 1957, DOI 10.1115/1.4011606).",
           "Stage 2 (Skempton Undrained Pore-Pressure Response B): Under compression-positive geomechanics (Δp_u = +B Δσ_mean), Skempton (1954, DOI 10.1680/geot.1954.4.4.143) and Rice & Cleary (1976, DOI 10.1029/RG014i002p00227) write B = (1/K_d − 1/K_s) / [1/K_d − 1/K_s + φ(1/K_f − 1/K_s)]. For φ = 0.20 and brine bulk modulus K_f = 2.2 GPa, B = 0.394; replacing brine with compressible supercritical CO2 (K_f = 0.20 GPa) lowers B to 0.053 in the folio model.",
           "Stage 3 (Mohr–Coulomb Fault Slip Margin & Stress-Regime Contrast): On a cohesionless fault dipping 60° (fault-plane angle β = 30° from vertical σ_v, normal 30° from σ_h; σ_v = 50.0 MPa, hydrostatic p_0 = 20.0 MPa, μ_f = 0.60, α_fault = 1.0, and uncoupled total stress σ_h = k_0 σ_v), a sedimentary stress ratio k_0 = 0.72 gives σ_n = 39.50 MPa, τ = 6.062 MPa, and Δp_crit = 9.40 MPa; at Δp_inj = 4.5 MPa, slip tendency τ/σ'_n = 0.404 stays below 0.60. In a critically stressed crystalline basement (k_0 = 0.60), Δp_crit drops to 0.57 MPa and Δp_inj = 4.5 MPa raises τ/σ'_n to 0.825 (> 0.60).",
-          "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Condition): Hypothesis (Tier T1–T2): in stiff porous sedimentary storage reservoirs where stress ratio k_0 keeps Δp_inj < Δp_crit and compressible supercritical CO2 lowers undrained B while keeping overpressure moderate (Vilarrasa & Carrera 2015, DOI 10.1073/pnas.1413284112), fault slip tendency remains below μ_f; this hypothesis is falsified in any site where pore pressure reaches critically stressed basement faults (Zoback & Gorelick 2012, DOI 10.1073/pnas.1202473109; Ellsworth 2013, DOI 10.1126/science.1225942), drives σ'_n ≤ 0, or where coupled poroelastic stress transfer pushes |τ|/σ'_n ≥ μ_f."
+          "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Condition): Hypothesis (Tier T1–T2): in stiff porous sedimentary storage reservoirs where stress ratio k_0 keeps Δp_inj < Δp_crit and overpressure stays moderate, fault slip tendency remains below μ_f. Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112) argue that CO2 dissolution and brine flow across the caprock help reduce overpressure; the lower undrained B of supercritical CO2 is a result of this page's model, not of their abstract. This hypothesis is falsified in any site where pore pressure reaches critically stressed basement faults (Zoback & Gorelick 2012, DOI 10.1073/pnas.1202473109; Ellsworth 2013, DOI 10.1126/science.1225942), drives σ'_n ≤ 0, or where coupled poroelastic stress transfer pushes |τ|/σ'_n ≥ μ_f."
         ],
         "readouts": [
           {
@@ -1564,7 +1564,7 @@
         },
         "sidenote_1": {
           "kicker": "SIDENOTE E.13-A · OPEN SCIENTIFIC DEBATE · SEDIMENTARY RESERVOIRS VS. BASEMENT FAULTS",
-          "body": "Zoback & Gorelick (2012, DOI 10.1073/pnas.1202473109) warned that large-scale geologic carbon dioxide injection into brittle continental-interior rocks carries a substantial probability of triggering small-to-moderate earthquakes that could threaten caprock seal integrity. Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112; reply DOI 10.1073/pnas.1511302112) countered that soft sedimentary basins are less critically stressed than crystalline basement, while brine displacement and dissolution limit overpressure. Ellsworth (2013, DOI 10.1126/science.1225942) documented how deep wastewater injection near basement faults drove midcontinent seismicity, showing why basal fault proximity governs operational risk."
+          "body": "Zoback & Gorelick (2012, DOI 10.1073/pnas.1202473109) warned that large-scale geologic carbon dioxide injection into brittle continental-interior rocks carries a substantial probability of triggering small-to-moderate earthquakes that could threaten caprock seal integrity. Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112; reply DOI 10.1073/pnas.1511302112) countered that sedimentary formations, softer than the crystalline basement, are rarely critically stressed, while CO2 dissolution and brine flow across the caprock reduce overpressure. Ellsworth (2013, DOI 10.1126/science.1225942) documented how deep wastewater injection near basement faults drove midcontinent seismicity, showing why basal fault proximity governs operational risk."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE E.13-B · MATRIX α, FAULT α_fault & UNCOUPLED TOTAL-STRESS CAVEAT",
@@ -1591,8 +1591,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,700 WORDS",
+        "reading_time": "14 MIN READ",
+        "word_count": "3,500 WORDS",
         "scite": {
           "doi": "10.1063/1.1712886",
           "fetched_on": "2026-11-20",
@@ -1655,7 +1655,7 @@
           "Stage 1 (van Genuchten–Mualem Water Retention, Continuing E.05): Above the water table (ψ = u_a − u_w ≥ 0 kPa), van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x) sets S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) with m = 1 − 1/n (n > 1), and Mualem (1976, DOI 10.1029/WR012i003p00513) gives K_r(S_e) = S_e^(1/2) [1 − (1 − S_e^(1/m))^m]^2. In silty loam (α_vG = 0.02 kPa^−1, n = 1.60, m = 0.375) at ψ = 24.0 kPa, S_e = 0.904 and K_r = 0.1662.",
           "Stage 2 (Lu–Godt–Wu Suction Stress σ^s & Pore-Exponent Split): Lu, Godt & Wu (2010, DOI 10.1029/2009WR008646) write σ' = (σ − u_a) − σ^s with closed-form σ^s(ψ) = −S_e(ψ) ψ ≤ 0 (compression-positive). For silty loam (1 < n ≤ 2), |σ^s| grows monotonically (−21.69 kPa at ψ = 24.0 kPa; −65.34 kPa at ψ = 120.0 kPa). For clean sand (n = 2.68 > 2, α_vG = 0.145 kPa^−1), |σ^s| peaks at ψ_peak = 7.964 kPa (−4.52 kPa) and drops to −2.08 kPa at ψ = 40.0 kPa (fixed offline reference).",
           "Stage 3 (Infinite-Slope Wetting Collapse While Still Unsaturated): Under Lu & Godt (2008, DOI 10.1029/2008WR006976) with steady uniform suction at z = 2.0 m, γ = 19.0 kN/m^3, c' = 2.0 kPa, and φ' = 28.0°, a silty-loam slope at β = 34.0° (> φ') gives FS = 1.557 at ψ = 24.0 kPa, drops below 1.0 near ψ = 3.27 kPa, reaches FS = 0.962 at ψ = 2.0 kPa, and hits FS = 0.902 at ψ = 0 kPa (not for real slopes).",
-          "Stage 4 (Open Hypothesis, Tier T1–T2, & Falsification Condition): Hypothesis (Tier T1–T2): in shallow unsaturated hillslopes with β > φ', storm slip below FS = 1.0 tracks the loss of S_e ψ during wetting before u_w turns positive, whereas setting Bishop χ = 1.0 on dry clean sand (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c' = 0, φ' = 32°, β = 36°) inflates FS from 0.936 to 2.320. Falsified where 3D convergence, macropores (Iverson 2000, DOI 10.1029/2000WR900090), hysteresis, or root cohesion governs field failure."
+          "Stage 4 (Open Hypothesis, Tier T1–T2, & Falsification Condition): Hypothesis (Tier T1–T2): in shallow unsaturated hillslopes with β > φ', storm slip below FS = 1.0 tracks the loss of S_e ψ during wetting before u_w turns positive, whereas setting Bishop χ = 1.0 on dry clean sand (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c' = 0, φ' = 32°, β = 36°) inflates FS from 0.936 to 2.320. Falsified where 3D convergence, macropores, hysteresis, or root cohesion governs field failure; it also omits the transient rain infiltration treated by Iverson (2000, DOI 10.1029/2000WR900090)."
         ],
         "readouts": [
           {
@@ -1710,8 +1710,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,700 WORDS",
+        "reading_time": "13 MIN READ",
+        "word_count": "3,180 WORDS",
         "scite": {
           "doi": "10.2136/sssaj1980.03615995004400050002x",
           "fetched_on": "2026-12-24",
@@ -1772,7 +1772,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (From Griffith LEFM to Hillerborg's Fictitious Crack Zone): Griffith (1921, DOI 10.1098/rsta.1921.0006) showed that a sharp crack in a brittle solid grows when stored elastic energy release matches surface energy, scaling nominal strength as D^(−1/2). Concrete is not ideally brittle: ahead of a visible notch, microcracking and aggregate bridging form a finite Fracture Process Zone (FPZ). Hillerborg, Modéer, and Petersson (1976, DOI 10.1016/0008-8846(76)90007-7) modeled this softening zone via tensile strength f'_t, initial fracture energy G_f, and characteristic length l_ch = E' G_f / (f'_t)^2 (424.5 mm at E' = 34.0 GPa, f'_t = 3.20 MPa, G_f = 127.84 N/m).",
+          "Stage 1 (From Griffith LEFM to Hillerborg's Fictitious Crack Zone): Griffith (1921, DOI 10.1098/rsta.1921.0006) showed that a sharp crack in a brittle solid grows when stored elastic energy release matches surface energy, scaling nominal strength as D^(−1/2). Concrete is not ideally brittle: ahead of a visible notch, microcracking and aggregate bridging form a finite Fracture Process Zone (FPZ). Hillerborg, Modéer, and Petersson (1976, DOI 10.1016/0008-8846(76)90007-7) modeled this softening zone via tensile strength f'_t, the total fracture energy G_F, and a characteristic length E' G_F / (f'_t)^2. This page puts the smaller initial energy G_f into the same formula, l_ch = E' G_f / (f'_t)^2, which gives 424.5 mm at E' = 34.0 GPa, f'_t = 3.20 MPa, G_f = 127.84 N/m.",
           "Stage 2 (Bažant Type II Size Effect Law & Brittleness Number β_B): For geometrically similar notched members (notch ratio α_0 = a_0 / D > 0), Bažant (1984, DOI 10.1061/(ASCE)0733-9399(1984)110:4(518)) matched plastic yield at small D against LEFM at large D via σ_N(D) = B f'_t / √(1 + β_B), with brittleness number β_B = D / D_0. Using illustrative calibration B f'_t = 4.20 MPa and D_0 = 220.0 mm, a 100 mm laboratory beam reaches σ_N = 3.482 MPa (82.9% of B f'_t, β_B = 0.455), while a 400 mm beam drops to 2.502 MPa (59.6%, β_B = 1.818) and log–log slope s = −β_B / [2(1 + β_B)] steepens from −0.156 to −0.323.",
           "Stage 3 (Bažant–Kazemi Regression for G_f and Process-Zone Length c_f): Bažant and Kazemi (1990, DOI 10.1007/BF00047063) inverted the size-effect curve into a linear relation Y = 1 / σ_N^2 = C D + A, where G_f = (B f'_t)^2 D_0 g(α_0) / E' and effective FPZ length c_f = D_0 g(α_0) / g'(α_0). With LEFM geometry factors g(α_0) = 1.12 and g'(α_0) = 3.80 at D_0 = 220.0 mm, the model yields G_f = 127.84 N/m and c_f = 64.84 mm. Doubling D_0 to 440.0 mm (a tougher aggregate mix at fixed B f'_t) raises G_f to 255.68 N/m, c_f to 129.68 mm, and 400 mm beam nominal strength to 3.040 MPa.",
           "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Condition): Hypothesis (Tier T1–T2): in geometrically similar notched concrete beams without distributed shear reinforcement, nominal failure stress declines along σ_N = B f'_t (1 + D / D_0)^(−1/2) toward Griffith D^(−1/2) scaling as structural depth grows; at D = 2000 mm (D_0 = 220 mm, β_B = 9.091), modeled σ_N falls to 1.322 MPa (31.5%, slope −0.450), whereas ignoring (1 + D / D_0) overpredicts capacity by 3.177× at 4.20 MPa. This Type II hypothesis is falsified in unnotched Type I beams governed by Weibull boundary-layer strength (Bažant & Yu 2009, DOI 10.1061/(ASCE)0733-9399(2009)135:2(78)), in heavily stirrup-confined or steel-fiber members that arrest localization, or where aggregate size d_a is comparable to D."
@@ -1798,7 +1798,7 @@
         "spec_plate": {
           "division": "CONCRETE FRACTURE / CSI 03 30 00 (FILING LABEL · DESIGN STUDY)",
           "title": "Bažant Type II Notched Concrete Fracture & Brittleness Scaling Screening Envelope",
-          "body": "Illustrative closed-form fracture-scaling study, not a structural code check (ACI 318 / fib Model Code) or member design: tracks Type II geometrically similar notched specimens (notch ratio α_0 > 0, LEFM shape factors g(α_0) = 1.12 and g'(α_0) = 3.80, E' = 34.0 GPa, B f'_t = 4.20 MPa, f'_t = 3.20 MPa). Holding B f'_t, E', g(α_0), and g'(α_0) constant while sweeping transitional size D_0 scales initial fracture energy G_f, process-zone length c_f, and Hillerborg l_ch linearly with D_0, comparing tougher versus more brittle mixes at constant small-scale plastic strength. Unnotched Type I members, stirrup reinforcement, and full-scale testing fall outside this reduced 2-slider curve.",
+          "body": "Illustrative closed-form fracture-scaling study, not a structural code check (ACI 318 / fib Model Code) or member design: tracks Type II geometrically similar notched specimens (notch ratio α_0 > 0, LEFM shape factors g(α_0) = 1.12 and g'(α_0) = 3.80, E' = 34.0 GPa, B f'_t = 4.20 MPa, f'_t = 3.20 MPa). Holding B f'_t, E', g(α_0), and g'(α_0) constant while sweeping transitional size D_0 scales initial fracture energy G_f, process-zone length c_f, and the characteristic length l_ch linearly with D_0, comparing tougher versus more brittle mixes at constant small-scale plastic strength. Unnotched Type I members, stirrup reinforcement, and full-scale testing fall outside this reduced 2-slider curve.",
           "meta": "Primary anchors: Griffith 1921 (DOI 10.1098/rsta.1921.0006) · Hillerborg et al. 1976 (DOI 10.1016/0008-8846(76)90007-7) · Bažant 1984 (DOI 10.1061/(ASCE)0733-9399(1984)110:4(518)) · Bažant & Kazemi 1990 (DOI 10.1007/BF00047063) · Model values, not laboratory test data"
         },
         "sidenote_1": {
@@ -1816,7 +1816,7 @@
           "rules": [
             "Enforce strictly positive finite parameters D, D_0, B*f_t, E', f_t, g(alpha_0), and g'(alpha_0) inside geometrically similar notched Type II members (alpha_0 = a_0 / D > 0).",
             "Compute nominal strength via Bazant Type II Size Effect Law sigma_N = B*f_t / sqrt(1 + D/D_0) with brittleness number beta_B = D / D_0 and log-log slope s = -beta_B / (2*(1 + beta_B)), avoiding scale-invariant plastic extrapolation.",
-            "Check unit identity (MPa^2 * mm / GPa = N/m) when evaluating initial Mode I fracture energy G_f = (B*f_t)^2 * D_0 * g(alpha_0) / E', effective FPZ length c_f = D_0 * g(alpha_0) / g'(alpha_0), and Hillerborg characteristic length l_ch = E' * G_f / f_t^2 (mm).",
+            "Check unit identity (MPa^2 * mm / GPa = N/m) when evaluating initial Mode I fracture energy G_f = (B*f_t)^2 * D_0 * g(alpha_0) / E', effective FPZ length c_f = D_0 * g(alpha_0) / g'(alpha_0), and the characteristic length l_ch = E' * G_f / f_t^2 (mm), which is Hillerborg's formula evaluated with the initial energy G_f in place of his total fracture energy G_F.",
             "Frame Type II size-effect scaling as a Tier T1-T2 structural screening hypothesis that stops at unnotched Type I beams, stirrup-confined or fiber-reinforced shear members, and code design checks."
           ]
         },
@@ -1830,8 +1830,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,700 WORDS",
+        "reading_time": "14 MIN READ",
+        "word_count": "3,400 WORDS",
         "scite": {
           "doi": "10.1061/(ASCE)0733-9399(1984)110:4(518)",
           "fetched_on": "2026-11-21",
@@ -1893,7 +1893,7 @@
           "Stage 1 (Shields Incipient Motion & Logarithmic Critical Velocity V_c): Forensic analysis of 503 United States bridge failures from 1989 to 2000 by Wardhana and Hadipriono (2003, DOI 10.1061/(ASCE)0887-3828(2003)17:3(144)) attributed 266 failures (52.88%) to hydraulic flood, scour, and debris forces. Under Shields incipient-motion mechanics (documented by Buffington 1999, DOI 10.1061/(ASCE)0733-9429(1999)125:4(376)) and Melville (1997, DOI 10.1061/(ASCE)0733-9429(1997)123:2(125)), cohesionless quartz grains (specific gravity s = 2.65, d_50 = 2.00 mm, θ_c = 0.045) reach critical shear velocity u_*c = √(θ_c (s − 1) g d_50) = 0.03817 m/s and depth-averaged threshold velocity V_c = 5.75 u_*c log_10(5.53 y_1 / d_50) = 0.860 m/s at approach depth y_1 = 3.00 m.",
           "Stage 2 (Sheppard–Melville Equilibrium Scour vs. Froude-Only HEC-18 CSU): Sheppard, Melville, and Demir (2014, DOI 10.1061/(ASCE)HY.1943-7900.0000800) evaluated 23 pier-scour formulas across 569 laboratory and 928 field records (filtered to 441 laboratory and 791 field datasets), merging clear-water factors into y_s,SM = 2.5 a* f_1 f_2 f_3 with f_1 = tanh((y_1 / a*)^0.4), f_2 = max(0, 1 − 1.2 [ln(V_1 / V_c)]^2), and f_3 = (a* / d_50) / [0.4 (a* / d_50)^1.2 + 10.6 (a* / d_50)^(−0.13)]. For a* = 2.00 m (f_1 = 0.8262, f_3 = 0.6263), near-threshold flow V_1 / V_c = 0.45 gives y_s,SM,eq = 0.608 m versus Froude-based CSU y_s,CSU,eq = 1.629 m (2.682× higher because CSU omits V_c), whereas near the clear-water peak V_1 / V_c = 0.85 gives y_s,SM,eq = 2.505 m versus y_s,CSU,eq = 2.142 m.",
           "Stage 3 (Melville & Chiew Equilibrium Time Scale t_e and Transient Factor K_t): Melville and Chiew (1999, DOI 10.1061/(ASCE)0733-9429(1999)125:1(59)) showed that clear-water horseshoe-vortex scour approaches equilibrium over time scale t_e (days) = 30.89 (a* / V_1) (V_1 / V_c − 0.4) (y_1 / a*)^0.25 for y_1 / a* <= 6.0 (where empirical constant 30.89 = 2.669 × 10^6 / 86,400 days·s^(−1) converts dimensionless t* = V_1 t_e,sec / a* with a* in m and V_1 in m/s), with temporal fraction K_t(t_d) = exp(−0.03 |(V_c / V_1) ln((t_d / 24) / t_e)|^1.6) for t_d / 24 < t_e (clamped to 1.0 once t_d / 24 >= t_e). At V_1 / V_c = 0.85 (V_1 = 0.731 m/s), t_e = 42.09 days (1,010.1 h): a 2.0 h flash flood reaches K_t = 0.4841 (y_s = 1.213 m), and a 24.0 h storm reaches K_t = 0.7254 (y_s = 1.817 m). Applying a relation fitted to steady laboratory flows to a 2.00 m pier and to a flood duration is an extrapolation.",
-          "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Conditions): Hypothesis (Tier T1–T2): in uniform cohesionless sand or fine gravel around an unskewed circular pier under single-peak clear-water flow (0.45 <= V_1 / V_c <= 1.00), transient scour depth follows y_s(t_d) = K_t(t_d) y_s,SM,eq, excavating roughly half of equilibrium depth within two hours yet remaining below steady-state equilibrium across 24-hour floods (1.817 m vs. 2.505 m S/M and 2.142 m CSU). This hypothesis is falsified under live-bed sediment transport (V_1 / V_c > 1.0), in graded armored riverbeds where horseshoe vortices breach surface armor into finer sub-layers (\"armor-break\" scour, Kabiri-Samani, Fathi & Farooq 2026, DOI 10.2478/johh-2026-0004), across multi-flood deposition-erosion sequences (Link et al. 2020, DOI 10.1061/(ASCE)HY.1943-7900.0001696), or when woody debris rafts widen the effective pier obstruction."
+          "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Conditions): Hypothesis (Tier T1–T2): in uniform cohesionless sand or fine gravel around an unskewed circular pier under single-peak clear-water flow (0.45 <= V_1 / V_c <= 1.00), transient scour depth follows y_s(t_d) = K_t(t_d) y_s,SM,eq, excavating roughly half of equilibrium depth within two hours yet remaining below steady-state equilibrium across 24-hour floods (1.817 m vs. 2.505 m S/M and 2.142 m CSU). This hypothesis is falsified under live-bed sediment transport (V_1 / V_c > 1.0), in beds with a coarse armor layer over finer sediment, which this uniform-grain model does not describe (Kabiri-Samani, Fathi & Farooq 2026, DOI 10.2478/johh-2026-0004, tested clear-water scour at piers with an armor layer under steady and unsteady flow), across multi-flood deposition-erosion sequences (Link et al. 2020, DOI 10.1061/(ASCE)HY.1943-7900.0001696), or when woody debris rafts widen the effective pier obstruction."
         ],
         "readouts": [
           {
@@ -1949,8 +1949,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,750 WORDS",
+        "reading_time": "16 MIN READ",
+        "word_count": "3,970 WORDS",
         "scite": {
           "doi": "10.1061/(ASCE)0733-9429(1999)125:1(59)",
           "fetched_on": "2026-11-21",
@@ -1987,7 +1987,7 @@
         "governing_law_latex": "\\frac{\\partial C}{\\partial t} = D(t)\\frac{\\partial^2 C}{\\partial x^2}, \\quad D(s) = D_0\\left(\\frac{t_0}{s}\\right)^m, \\\\ \\tau_{\\mathrm{int}}(t) = \\frac{D_0 t_0^m}{1 - m}\\left(t^{1-m} - t_0^{1-m}\\right), \\\\ C(x, \\Delta t) = C_0 + (C_s - C_0)\\,\\mathrm{erfc}\\left(\\frac{x}{2\\sqrt{\\tau_{\\mathrm{int}}(t)}}\\right)",
         "colophon": {
           "identifier": "E.17 · Marine Concrete Chloride Diffusion & Aging Integral · REV 1.0",
-          "kernels": "Fickian Semi-Infinite Error Function · Kirchhoff Time-Integral τ_int · Rannacher–Crank–Nicolson PDE Check",
+          "kernels": "Fickian Semi-Infinite Error Function · Rescaled-Time Integral τ_int · Rannacher–Crank–Nicolson PDE Check",
           "benchmarks": "Model values (assumed x_c = 50.0 mm, t_0 = 28.0 d, D_0 = 10.0 × 10⁻¹² m²/s = 315.576 mm²/yr, C_0 = 0.05%, C_s = 0.80%, assumed marker C_ref = 0.40%, m = 0.30, Δt = 50.0 yr): C_int = 0.4487% (FD 0.4487%) vs. plug-in C_plug = 0.3926% · Δt_int* = 32.57 yr vs. plug-in 53.26 yr (1.635×) · 25-yr plateau C_plat = 0.4558%",
           "bridge": "Continues E.01/E.09/E.15/E.16 · An explanation of a simplified model, not a design method"
         },
@@ -2069,8 +2069,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "21 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "17 MIN READ",
+        "word_count": "4,200 WORDS",
         "scite": {
           "doi": "10.1016/j.cemconres.2007.01.006",
           "fetched_on": "2026-11-30",
@@ -2307,8 +2307,8 @@
             "opus": "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B); the earlier word \"verified\" is withdrawn in REV 1.4 because nothing was measured. Arithmetic reviewed: middle-third kern boundary |e| ≤ 100 mm."
           }
         ],
-        "reading_time": "22 MIN READ",
-        "word_count": "4,350 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,380 WORDS",
         "scite": {
           "doi": "10.1017/CBO9781107050310",
           "fetched_on": "2026-11-30",
@@ -2434,8 +2434,8 @@
             "opus": "Earlier verified wording withdrawn in REV 1.3."
           }
         ],
-        "reading_time": "22 MIN READ",
-        "word_count": "3,960 WORDS",
+        "reading_time": "9 MIN READ",
+        "word_count": "2,210 WORDS",
         "scite": {
           "doi": "10.1016/j.jobe.2019.100867",
           "fetched_on": "2026-11-30",
@@ -2564,8 +2564,8 @@
             "opus": "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording is withdrawn in REV 1.3."
           }
         ],
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,670 WORDS",
         "scite": {
           "doi": "10.1016/j.enbuild.2006.03.013",
           "fetched_on": "2026-11-08",
@@ -2703,8 +2703,8 @@
         ],
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "21 MIN READ",
-        "word_count": "~4,530 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,410 WORDS",
         "scite": {
           "doi": "10.1016/0020-7683(86)90014-4",
           "fetched_on": "2026-11-08",
@@ -2822,8 +2822,8 @@
         "governing_law_latex": "T_{60} = \\frac{0.161\\,V}{-S\\ln(1 - \\alpha)}, \\\\ \\mathrm{STI} = 0.74",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "19 MIN READ",
-        "word_count": "3,850 WORDS",
+        "reading_time": "8 MIN READ",
+        "word_count": "2,100 WORDS",
         "scite": {
           "doi": "10.1121/1.1915175",
           "fetched_on": "2026-12-23",
@@ -2942,8 +2942,8 @@
         ],
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "20 MIN READ",
-        "word_count": "4,400 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,480 WORDS",
         "scite": {
           "doi": "10.1201/9781420012514",
           "fetched_on": "2026-11-30",
@@ -2996,7 +2996,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (Corridor Spectral Filtering, λ ≈ 582 nm): In Casa Gilardi (1976; Coelho 2015, DOI 10.4000/ambiances.606), daylight passing yellow glazing loses short-wave blue light; about 582 nm is an illustrative dominant wavelength.",
+          "Stage 1 (Corridor Spectral Filtering, λ ≈ 582 nm): In Casa Gilardi (1975–1977; Zanco 2001), daylight passing yellow glazing loses short-wave blue light; about 582 nm is an illustrative dominant wavelength.",
           "Stage 2 (Kubelka–Munk Scattering): For K/S = 0.48, Kubelka's infinite-thickness equation (1948, DOI 10.1364/JOSA.38.000448) gives R_∞ = 1 + K/S − √((K/S)² + 2 K/S) = 0.389, assuming a matte Lambertian layer.",
           "Stage 3 (Enclosure Inter-Reflection): Following the diffuse radiosity balance (Goral et al. 1984, DOI 10.1145/800031.808601), a one-parameter enclosure series with effective return factor F_12 = 0.61 gives gain 1 / (1 − R_∞ F_12) − 1 ≈ +31.1% (multiplier 1.311) at R_∞ = 0.389—an illustrative model value, not a measured color shift.",
           "Stage 4 (Torres de Satélite Parallax & Albers Contrast): Built by Barragán and Mathias Goeritz (1957–58; Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x), the towers—the tallest about 52 m—shift silhouette from moving cars while juxtaposed planes illustrate relational contrast (Albers 1963)."
@@ -3059,8 +3059,8 @@
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "20 MIN READ",
-        "word_count": "4,330 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,490 WORDS",
         "scite": {
           "doi": "10.1364/JOSA.38.000448",
           "fetched_on": "2026-11-21",
@@ -3079,7 +3079,7 @@
         "slug": "a08",
         "pillar": "architecture",
         "category_code": "A",
-        "title": "AI-Designed Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan Phase-Change Envelopes",
+        "title": "Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan Phase-Change Envelopes",
         "subtitle": "An architectural and building-physics explanation, not a roof or cooling design method, of how selective sky-radiating roofs and phase-change ceilings could exchange daytime heat.",
         "date_published": "2026-11-02",
         "date_redated": "2026-11-14",
@@ -3172,8 +3172,8 @@
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "20 MIN READ",
-        "word_count": "4,525 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,540 WORDS",
         "scite": {
           "doi": "10.1038/nature13883",
           "fetched_on": "2026-12-01",
@@ -3295,8 +3295,8 @@
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,300 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,770 WORDS",
         "scite": {
           "doi": "10.1364/JOSA.11.000233",
           "fetched_on": "2026-11-24",
@@ -3335,7 +3335,7 @@
         "colophon": {
           "identifier": "A.10 · Kinetic Origami & Auxetic Mashrabiya Facades · Teaching Model",
           "kernels": "Miura-Ori Spherical Vertex Law · Simplified Auxetic ν_xy = −tan² φ",
-          "benchmarks": "Model values: α = 64.0° · θ = 36.0° ⇒ ν_xy = −0.37 · γ_2 = 16.2° · SHGC = 0.19 (assumed SHGC_glass = 0.60, η_shade = 0.845)",
+          "benchmarks": "Model values: α = 64.0° · θ = 36.0° ⇒ ν_xy = −0.26 · γ_2 = 16.2° · SHGC = 0.19 (assumed SHGC_glass = 0.60, η_shade = 0.845)",
           "bridge": "Completes A.04/A.03/M.05"
         },
         "sliders": [
@@ -3359,13 +3359,13 @@
         "steps": [
           "Stage 1 (Kawasaki & Maekawa Flat-Foldable Vertex, Continuing M.05): Four rigid zero-thickness facets meet at a degree-4 vertex obeying Kawasaki alternating-angle sums (π) and Maekawa parity (|M − V| = 2; Hull 2020, DOI 10.1017/9781108778633), leaving 1 DOF in the ideal sheet (Miura 1985).",
           "Stage 2 (Spherical Vertex Dihedral Coupling): Under stated assumptions (γ_1 = θ), tan(γ_2/2) = cos α · tan(θ/2) estimates γ_2 about 16.2° at θ = 36.0°, α = 64.0° (4.4° at 10.0°, 40.4° at 80.0°); thick panels require offset hinges (Tachi 2011, DOI 10.1201/b10971-24).",
-          "Stage 3 (Simplified Auxetic Poisson Ratio, cf. Schenk & Guest 2013, DOI 10.1073/pnas.1217998110): Schenk & Guest use a distinct fold-angle parametrization; this folio estimates cos φ = sin α · cos(θ/2) (φ about 31.3°) and ν_xy = −tan² φ about −0.37 at default settings.",
+          "Stage 3 (Simplified Auxetic Poisson Ratio, cf. Schenk & Guest 2013, DOI 10.1073/pnas.1217998110): Schenk & Guest use a different fold angle, the tilt of each facet, which is half the fold angle on this page's slider. This folio estimates cos φ = sin α · cos(γ_2/2) (φ about 27.2°) and ν_xy = −tan² φ, about −0.26 at default settings. That value is for stretching the sheet along one of its two in-plane directions; stretching it along the other gives the reciprocal, about −3.80.",
           "Stage 4 (Illustrative Solar Shading Rule, Continuing A.03/A.04): Assuming SHGC_glass = 0.60 and η_shade = 0.845, SHGC = 0.60 · (1 − 0.845 cos θ) estimates 0.19 (−68.4%) at 36.0° (0.10 at 10.0°, 0.51 at 80.0°); published simulations (Meloni et al. 2023, DOI 10.1016/j.scs.2023.104740; Kahramanoğlu & Çakıcı Alp 2023, DOI 10.1016/j.jobe.2023.106241) motivate this untested caveat, and cooling or daylight is not yet computed."
         ],
         "readouts": [
           {
             "label": "In-Plane Poisson Ratio (ν_xy)",
-            "value": "−0.37 (Model, −tan² φ)"
+            "value": "−0.26 (Model, −tan² φ)"
           },
           {
             "label": "Effective Facade SHGC (Model)",
@@ -3393,16 +3393,16 @@
           "name": "kinetic-origami-miura-facade",
           "description": "Explanatory companion for Miura-ori rigid origami kinematics, Kawasaki flat-foldability, Schenk-Guest negative Poisson ratio (nu_xy = -tan^2(phi)), and illustrative solar shading; explanation only, not a facade or structural design method.",
           "rules": [
-            "This folio is an explanation, not a facade or structural design method; none of its assumed model numbers (about alpha = 64 deg, theta = 36 deg, nu_xy = -0.37, SHGC = 0.19) may be used on a real building or structure.",
+            "This folio is an explanation, not a facade or structural design method; none of its assumed model numbers (about alpha = 64 deg, theta = 36 deg, nu_xy = -0.26, SHGC = 0.19) may be used on a real building or structure.",
             "Check Kawasaki's flat-foldability condition sum(alpha_even) = sum(alpha_odd) = pi and Maekawa's mountain-valley parity |M - V| = 2 at each interior degree-4 vertex in an ideal zero-thickness sheet (Hull 2020, DOI 10.1017/9781108778633).",
-            "Under stated assumptions, evaluate cos(phi) = sin(alpha) * cos(theta / 2), tan(gamma_2 / 2) = cos(alpha) * tan(theta / 2), nu_xy = -tan^2(phi), and estimated SHGC = 0.60 * (1 - 0.845 * cos(theta)) (0.19 or -68.4% at 36 deg), noting Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) use a distinct parametrization and this untested caveat leaves daylight and cooling not verified."
+            "Under stated assumptions, evaluate tan(gamma_2 / 2) = cos(alpha) * tan(theta / 2), cos(phi) = sin(alpha) * cos(gamma_2 / 2), nu_xy = -tan^2(phi), and estimated SHGC = 0.60 * (1 - 0.845 * cos(theta)) (0.19 or -68.4% at 36 deg), noting Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) use a distinct parametrization and this untested caveat leaves daylight and cooling not verified."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision replacing an unsourced desk scene and JAXA/1980 attribution with Miura's 1985 ISAS report, recomputing about ν_xy = −0.37, γ_2 = 16.2°, and estimated SHGC = 0.19 under stated assumptions, and withdrawing untested cooling, wind, and zero-jam claims.",
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision replacing an unsourced desk scene and JAXA/1980 attribution with Miura's 1985 ISAS report, recomputing about ν_xy = −0.37, γ_2 = 16.2°, and estimated SHGC = 0.19 under stated assumptions, and withdrawing untested cooling, wind, and zero-jam claims. Corrected 2026-12-25: that ν_xy used the slider fold θ inside cos φ where the smaller fold γ_2 belongs; with cos φ = sin α · cos(γ_2/2) the default is about ν_xy = −0.26.",
             "opus": "Review: references checked by DOI in Crossref and Scite; arithmetic recomputed from the stated formulas."
           },
           {
@@ -3414,8 +3414,8 @@
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "21 MIN READ",
-        "word_count": "4,600 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,600 WORDS",
         "scite": {
           "doi": "10.1073/pnas.1217998110",
           "fetched_on": "2026-12-01",
@@ -3473,7 +3473,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (2D Airy Stress Surface): In 2D membrane models (tension-positive), σ_xx = Φ_yy, σ_yy = Φ_xx, σ_xy = −Φ_xy. Maxwell (1864, DOI 10.1080/14786446408643663; 1870) linked plane frames to polyhedra and stress functions; Thrust Network Analysis (Block & Ochsendorf 2007) projects 3D vault forces onto a 2D Airy surface.",
+          "Stage 1 (2D Airy Stress Surface): In 2D membrane models (tension-positive), σ_xx = Φ_yy, σ_yy = Φ_xx, σ_xy = −Φ_xy. Maxwell (1864, DOI 10.1080/14786446408643663; 1870, DOI 10.1017/S0080456800026351) linked plane frames to polyhedra and stress functions; Thrust Network Analysis (Block & Ochsendorf 2007) projects 3D vault forces onto a 2D Airy surface.",
           "Stage 2 (3D Reciprocal Polyhedra Γ ↔ Γ^*): Separately, 3D polyhedral graphic statics (Akbarzadeh, Van Mele & Block 2015, DOI 10.1016/j.cad.2015.01.006) maps each bar perpendicular to a closed force-cell face, with axial force proportional to face area (N_i ∝ A_i^*); cell closure means nodal forces balance.",
           "Stage 3 (Concavity & Safety Boundary): Negative-definite Hessian (Φ_xx < 0, Φ_yy < 0, det(H_Φ) > 0) means the 2D model is compressive under one load case. This folio is an explanation, not a design method; none of its untested numbers (including t = 52 mm or det(H_Φ) = +1.84) may be used on a real structure.",
           "Stage 4 (Separate Exterior Sky-Cooling Pairing): For an exposed roof only (not a floor), assuming a P(VdF-HFP) coating (Mandal et al. 2018, DOI 10.1126/science.aat9513) with R_solar = 0.96 under 890 W/m² absorbs 35.6 W/m². With a lumped illustrative sky exchange of 134.0 W/m² at T_a = 303.15 K and assumed h_comb = 13.9 W/(m²·K), q_net(T_a) = 98.4 W/m² and ΔT_eq ≈ −7.08 °C. Toolbox X.03 (/toolchain/x03/) has a separate 7-voussoir arch STEP AP242 kit."
@@ -3504,7 +3504,7 @@
         },
         "sidenote_1": {
           "kicker": "SIDENOTE A.11-A · ANALOGY · SOAP FOAM & GUASTAVINO TILE VAULTS",
-          "body": "Rafael Guastavino and his son emigrated from Spain in 1881 and built hundreds of thin timbrel tile vaults in the United States (López López et al. 2023, DOI 10.3390/buildings13082052). 3D polyhedral graphic statics came a century later and played no part in their work. The soap-foam picture is an analogy for static force balance under one load case."
+          "body": "Rafael Guastavino and his son emigrated from Spain in 1881 and built hundreds of thin timbrel tile vaults in the United States (López López et al. 2023, DOI 10.3390/buildings13082052). Rankine described force diagrams in three dimensions in 1864; the 3D polyhedral method this page explains (Akbarzadeh et al. 2015) was published more than a century later. The soap-foam picture is an analogy for static force balance under one load case."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE A.11-B · DAYTIME SKY-COOLING & TOOLBOX X.03",
@@ -3549,8 +3549,8 @@
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,100 WORDS",
+        "reading_time": "12 MIN READ",
+        "word_count": "3,050 WORDS",
         "scite": {
           "doi": "10.1016/j.cad.2015.01.006",
           "fetched_on": "2026-11-08",
@@ -3672,8 +3672,8 @@
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,300 WORDS",
+        "reading_time": "12 MIN READ",
+        "word_count": "2,910 WORDS",
         "scite": {
           "doi": "10.1126/science.aat9513",
           "fetched_on": "2026-11-21",
@@ -3731,7 +3731,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (Inverted-Hanging Cloth & Pneumatic Form-Finding): In his 1959 Madrid lecture to the International Association for Shell Structures (published 1961; surveyed in Tang 2015, DOI 10.1260/0266-3511.30.1.1), Swiss engineer Heinz Isler grouped physical shell form-finding into molded earth hills, inflated membranes, and hanging cloth stiffened and inverted so gravity tension paths become compression paths.",
+          "Stage 1 (Inverted-Hanging Cloth & Pneumatic Form-Finding): In his 1959 Madrid lecture to the International Association for Shell Structures (published 1961; described in Chilton & Chuang 2017, DOI 10.1007/s00004-017-0357-5), Swiss engineer Heinz Isler grouped physical shell form-finding into molded earth hills, inflated membranes, and hanging cloth stiffened and inverted so gravity tension paths become compression paths.",
           "Stage 2 (Idealized Spherical-Cap Geometry & Uniform-Projection Membrane Stress): As an analytical explanation—distinct from Deitingen Süd's three-point free-edge wing shells—the model assumes a spherical cap of span L = 31.6 m and assumed rise f = 4.2 m (R = 31.82 m, rim half-angle φ_0 = 29.8°). At t = 90.0 mm, assumed density ρ = 2,400 kg/m³, standard gravity g = 9.80665 m/s², and assumed superimposed load 1.20 kN/m², uniform plan-projected load is q = 3.318 kN/m² (omitting rim slope sec φ_0 = 1.152 and edge bending), giving Laplace–Young crown compression σ_mem = q R / (2 t) = 0.587 MPa.",
           "Stage 3 (Zoelly Classical Elastic Buckling & Mixed-Model Disclosure): Because σ_mem = 0.587 MPa is under 2% of an assumed 35 MPa reference concrete strength, crushing does not govern this idealized model. Pairing plan-projected cap stress with R. Zoelly's 1915 closed-sphere linear-elastic radial-pressure formula at E_c = 30.0 GPa and assumed ν = 0.20 gives p_cr^cl = 282.9 kN/m²—an upper bound omitting creep, cracking (Ramm & Mehlhorn 1991, DOI 10.1016/0141-0296(91)90050-M), asymmetric snow, and edge bending.",
           "Stage 4 (Illustrative Knockdown Curve & Tier T2 Hypothesis): Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis et al. (2018, DOI 10.1115/1.4040455), and Abbasi, Derveni, and Reis (2023, DOI 10.1115/1.4056801) study why inward dimples reduce spherical shell buckling loads below Zoelly's classical value. Evaluating this folio's own assumed empirical-style function γ_kd = 0.14 + 0.32 exp(−0.1 √(R/t)) (not a code rule) at R/t = 353.5 gives γ_kd = 0.189, p_cr^act = 53.4 kN/m², and ratio λ_b = 16.1 against an assumed illustrative floor λ_b = 3.0. Hypothesis (Tier T2 model): inward-dimple elastic snap-through governs model reserve rather than crushing; falsified on a physical shell if creep, cracking, uneven snow, or deeper dimples push collapse below λ_b = 3.0. None of these numbers may be used on a real structure."
@@ -3757,12 +3757,12 @@
         "spec_plate": {
           "division": "MODEL PLATE · IDEALIZED SPHERICAL-CAP BUCKLING EXPLANATION (NOT A DESIGN SPEC)",
           "title": "Idealized Funicular Spherical-Cap Shell Model (90 mm Crown Reference)",
-          "body": "Explanatory model of an idealized spherical cap (L = 31.6 m, assumed f = 4.2 m, R = 31.82 m, t = 90.0 mm) comparing Zoelly classical elastic buckling against an assumed imperfection knockdown curve. Inspired by Heinz Isler's 90 mm Deitingen Süd shells, whose three-point free-edge wing geometry is not a spherical cap. This is an explanation, not a design method, and none of its numbers may be used on a real structure.",
+          "body": "Explanatory model of an idealized spherical cap (L = 31.6 m, assumed f = 4.2 m, R = 31.82 m, t = 90.0 mm) comparing Zoelly classical elastic buckling against an assumed imperfection knockdown curve. Inspired by Heinz Isler's Deitingen Süd shells (90 mm thick at the free edge), whose three-point free-edge wing geometry is not a spherical cap. This is an explanation, not a design method, and none of its numbers may be used on a real structure.",
           "meta": "References: Ramm & Mehlhorn 1991 (DOI 10.1016/0141-0296(91)90050-M) · Hutchinson 1967 (DOI 10.1115/1.3607667) · Abbasi et al. 2023 (DOI 10.1115/1.4056801) · Tang 2015 (DOI 10.1260/0266-3511.30.1.1) · Model values, not measurements"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE A.13-A · DEITINGEN SÜD (1968) VS. SPHERICAL-CAP IDEALIZATION",
-          "body": "Heinz Isler's Deitingen Süd motorway canopies in Switzerland (1968) span 31.6 m across triangular three-point concrete wings (Tang 2015, DOI 10.1260/0266-3511.30.1.1). This folio borrows only the 31.6 m span scale and 90.0 mm reference thickness for an idealized closed-form spherical cap; free-edge wing shells carry edge forces that a uniform spherical-cap formula does not model."
+          "body": "Heinz Isler's Deitingen Süd motorway canopies in Switzerland (1968) span 31.6 m across triangular three-point concrete wings (Chilton & Chuang 2017, DOI 10.1007/s00004-017-0357-5). This folio borrows only the 31.6 m span scale and 90.0 mm reference thickness for an idealized closed-form spherical cap; free-edge wing shells carry edge forces that a uniform spherical-cap formula does not model."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE A.13-B · INWARD DIMPLES VS. OUTWARD BUMPS (ABBASI ET AL. 2023)",
@@ -3789,8 +3789,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "21 MIN READ",
-        "word_count": "4,550 WORDS",
+        "reading_time": "12 MIN READ",
+        "word_count": "2,980 WORDS",
         "scite": {
           "doi": "10.1016/0141-0296(91)90050-M",
           "fetched_on": "2026-11-20",
@@ -3914,8 +3914,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,820 WORDS",
+        "reading_time": "13 MIN READ",
+        "word_count": "3,280 WORDS",
         "scite": {
           "doi": "10.14359/8024",
           "fetched_on": "2026-11-21",
@@ -4032,8 +4032,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "23 MIN READ",
-        "word_count": "5,300 WORDS",
+        "reading_time": "12 MIN READ",
+        "word_count": "2,910 WORDS",
         "scite": {
           "doi": "10.1016/0045-7825(74)90045-0",
           "fetched_on": "2026-11-28",
@@ -4149,8 +4149,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "24 MIN READ",
-        "word_count": "5,600 WORDS",
+        "reading_time": "14 MIN READ",
+        "word_count": "3,590 WORDS",
         "scite": {
           "doi": "10.1260/0266351991494722",
           "fetched_on": "2026-11-29",
@@ -4275,8 +4275,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,900 WORDS",
+        "reading_time": "17 MIN READ",
+        "word_count": "4,200 WORDS",
         "scite": {
           "doi": "10.1260/0266-3511.28.3-4.187",
           "fetched_on": "2026-12-01",
@@ -4337,7 +4337,7 @@
         ],
         "steps": [
           "Stage 1 (Hottel Crossed-String Enclosure & Floor Sky-View Geometry): Subdividing left wall, street floor, and right wall of an idealized H = 12.0 m 2D street canyon into 12 strips each (36 strips total) gives exact pairwise view factors F_{i→j} = (|p_1−q_1| + |p_2−q_2| − |p_2−q_1| − |p_1−q_2|) / (2 L_i) satisfying reciprocity to 10⁻¹⁵ and row closure ∑_j F_{i→j} + F_{i→S} = 1 (topic lineage: Harman, Best, and Belcher 2004, DOI 10.1023/a:1026029822517; bibliographic record read). At default width W = 8.0 m (aspect ratio H/W = 1.50) and cross-canyon solar altitude β_⊥ = 60°, the floor-average sky-view factor equals ψ_sky = √(1 + [H/W]²) − H/W = 0.3028 while the left cornice casts shadow across x_sh = H cot 60° = 6.928 m, shading 86.6% of the street floor and 100% of the central walkway [0.35 W, 0.65 W].",
-          "Stage 2 (Specular Curtain-Wall Down-Bounce vs. Diffuse Courtyard Scatter): Enforcing surface optical closure ρ_spec + ρ_diff + a_ext + τ_win = 1 on every strip closes incoming shortwave power W(I_b sin β_⊥ + I_d) against exterior absorption, window transmission, and sky escape within 10⁻¹⁰ W/m (topic lineage: Salvati, Kolokotroni, and Kotopouleas 2022, DOI 10.1016/j.buildenv.2021.108459; bibliographic record read). Matte lime-washed walls (ρ_diff = 0.50, a_ext = 0.50) scatter upper-wall sunlight isotropically so canyon effective albedo reaches α_eff = 0.169 at W = 8.0 m, β_⊥ = 60°. Replacing them with specular curtain walls (ρ_spec = 0.42, ρ_diff = 0.06, a_ext = 0.30, τ_win = 0.22) and dark asphalt (ρ_diff = 0.08, a_ext = 0.92) folds direct beam radiation downward into geometric shadow, cutting α_eff to 0.046 and raising walkway T_mrt by +3.30 °C at 60° and +6.81 °C at β_⊥ = 45° (48.73 vs. 41.91 °C under 100% floor shade).",
+          "Stage 2 (Specular Curtain-Wall Down-Bounce vs. Diffuse Courtyard Scatter): Enforcing surface optical closure ρ_spec + ρ_diff + a_ext + τ_win = 1 on every strip closes incoming shortwave power W(I_b sin β_⊥ + I_d) against exterior absorption, window transmission, and sky escape within 10⁻¹⁰ W/m (topic lineage: Salvati et al. 2022, DOI 10.1016/j.buildenv.2021.108459; bibliographic record read). Matte lime-washed walls (ρ_diff = 0.50, a_ext = 0.50) scatter upper-wall sunlight isotropically so canyon effective albedo reaches α_eff = 0.169 at W = 8.0 m, β_⊥ = 60°. Replacing them with specular curtain walls (ρ_spec = 0.42, ρ_diff = 0.06, a_ext = 0.30, τ_win = 0.22) and dark asphalt (ρ_diff = 0.08, a_ext = 0.92) folds direct beam radiation downward into geometric shadow, cutting α_eff to 0.046 and raising walkway T_mrt by +3.30 °C at 60° and +6.81 °C at β_⊥ = 45° (48.73 vs. 41.91 °C under 100% floor shade).",
           "Stage 3 (Nonlinear Stefan–Boltzmann Balance & Wide-Avenue Overheat): Coupling absorbed shortwave q_sw,i with ε = 0.92 gray longwave enclosure radiosity, daytime convection (h_c = 10.5 W/[m²·K] at assumed T_air = 34.0 °C), and substrate conductance to an assumed 27.0 °C thermal-mass core yields daytime surface temperatures and 8-point walkway standing-cylinder Mean Radiant Temperature T_mrt (topic lineage: Ali-Toudert and Mayer 2006, DOI 10.1016/j.buildenv.2005.01.013; Zhou, Antonini, and Gaspari 2025, DOI 10.3390/en18205433; bibliographic records read). At W = 8.0 m, β_⊥ = 60°, courtyard pavers settle at 39.93 °C and walkway T_mrt stays at 47.51 °C ≤ 50.00 °C (model bound). Widening to a W = 20.0 m glass avenue (H/W = 0.60, 34.6% shade) heats dark asphalt to 60.26 °C and lifts walkway T_mrt to 64.82 °C (+17.31 °C above the 8.0 m courtyard), while unshaded bright stone at 20.0 m reaches 69.20 °C from upward shortwave scatter.",
           "Stage 4 (Nocturnal Sky-View Purge vs. Narrow-Alley Infrared Trap): After sunset (q_sw = 0, assumed T_air,night = 23.0 °C, stored thermal-mass core T_core,night = 29.5 °C, clear-sky emissivity ε_sky,night = 0.72), the street floor cools by radiating infrared energy through its sky-view wedge ψ_sky (topic lineage: Oke 1981, DOI 10.1002/joc.3370010304; Domínguez-Torres and Domínguez-Delgado 2024, DOI 10.1007/s12273-024-1153-2; bibliographic records read). At W = 8.0 m (ψ_sky = 0.3028), net nocturnal floor radiative loss is 34.78 W/m² ≥ 30.00 W/m² (cooling stone to 23.62 °C). Narrowing the canyon to W = 4.0 m (H/W = 3.00, ψ_sky = 0.1623) traps warm wall infrared so floor purge drops to 19.02 W/m² < 30.00 W/m² (floor 24.94 °C); omitting 3D wind advection, evapotranspiration, transient storage, and humidity restricts this model strictly to mathematical explanation."
         ],
@@ -4363,7 +4363,7 @@
           "division": "EXPLANATORY MODEL · URBAN CANYON RADIATIVE GEOMETRY (NOT A DESIGN SPEC)",
           "title": "Stratified 36-Strip 2D Courtyard Canyon vs. Specular Curtain-Wall Radiosity (12.0 m Wall Model)",
           "body": "An explanation of a simplified steady-state 2D radiative enclosure model (not an architectural, urban-planning, or HVAC design method; none of its assumed numbers may be used on a real building, street, or structure, or as clinical heat-safety advice) contrasting matte lime-washed courtyard facades and pale stone paving against specular solar-control glass curtain walls and dark asphalt across H = 12.0 m street canyons. Figures omit 3D intersection wind channeling, tree transpiration, transient diurnal thermal-wave phase lag, air-conditioning waste heat rejection, and sweat humidity limits.",
-          "meta": "Topic-lineage bibliography (index records read only): Oke 1981 (DOI 10.1002/joc.3370010304) · Harman, Best & Belcher 2004 (DOI 10.1023/a:1026029822517) · Ali-Toudert & Mayer 2006 (DOI 10.1016/j.buildenv.2005.01.013) · Salvati, Kolokotroni & Kotopouleas 2022 (DOI 10.1016/j.buildenv.2021.108459) · Domínguez-Torres & Domínguez-Delgado 2024 (DOI 10.1007/s12273-024-1153-2) · Zhou, Antonini & Gaspari 2025 (DOI 10.3390/en18205433) · Assumed model values, not measurements"
+          "meta": "Topic-lineage bibliography (index records read only): Oke 1981 (DOI 10.1002/joc.3370010304) · Harman, Best & Belcher 2004 (DOI 10.1023/a:1026029822517) · Ali-Toudert & Mayer 2006 (DOI 10.1016/j.buildenv.2005.01.013) · Salvati et al. 2022 (DOI 10.1016/j.buildenv.2021.108459) · Domínguez-Torres & Domínguez-Delgado 2024 (DOI 10.1007/s12273-024-1153-2) · Zhou, Antonini & Gaspari 2025 (DOI 10.3390/en18205433) · Assumed model values, not measurements"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE A.18-A · SPECULAR DOWN-BOUNCE VS. THE UNSHADED HIGH-ALBEDO REVERSAL",
@@ -4395,8 +4395,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,950 WORDS",
+        "reading_time": "20 MIN READ",
+        "word_count": "4,990 WORDS",
         "scite": {
           "doi": "10.1002/joc.3370010304",
           "fetched_on": "2026-12-20",
@@ -4515,7 +4515,7 @@
         "volume": 7,
         "volume_code": "VOL. 07",
         "reading_time": "19 MIN READ",
-        "word_count": "3,950 WORDS",
+        "word_count": "4,750 WORDS",
         "scite": {
           "doi": "10.32604/jrm.2019.07647",
           "fetched_on": "2026-12-24",
@@ -4639,8 +4639,8 @@
         "title": "Non-Equilibrium Fluctuation-Dissipation Theorems and Allosteric Gating Energetics",
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "12 MIN READ",
+        "word_count": "2,890 WORDS",
         "scite": {
           "doi": "10.1088/0034-4885/75/12/126001",
           "fetched_on": "2026-11-08",
@@ -4762,8 +4762,8 @@
         "title": "Active Matter Hydrodynamics and Ciliary Metachronal Wave Synchronization",
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,840 WORDS",
         "scite": {
           "doi": "10.1016/s0022-5193(86)80098-4",
           "fetched_on": "2026-11-08",
@@ -4885,8 +4885,8 @@
         "title": "Soft Matter Rheology and Anomalous Subdiffusion in Entangled Mucin Hydrogels",
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,790 WORDS",
         "scite": {
           "doi": "10.1103/PhysRevLett.74.1250",
           "fetched_on": "2026-11-08",
@@ -5008,8 +5008,8 @@
         "title": "Electrokinetics, Donnan Equilibrium, and the Catastrophic Osmotic Collapse of the Periciliary Layer",
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "12 MIN READ",
+        "word_count": "2,880 WORDS",
         "scite": {
           "doi": "10.1126/science.1223012",
           "fetched_on": "2026-11-08",
@@ -5041,7 +5041,7 @@
         "kernel_verdict_es": "Comprobado con el script stdlib parabólico WKB y Bell",
         "pillar": "physics",
         "primary_kernel": "skills/physics/p05/verify_p05_wkb_bell_tunneling.py",
-        "reading_time": "18 MIN READ",
+        "reading_time": "8 MIN READ",
         "readouts": [
           {
             "label": "WKB Parabolic Transmission T_WKB(H)",
@@ -5132,7 +5132,7 @@
         "title": "Quantum WKB Barrier Penetration, Bell Parabolic Tunneling Corrections, and Hydrogen Isotope Effects",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "word_count": "3,900 WORDS",
+        "word_count": "2,040 WORDS",
         "headline": "How a proton leaks through a thinned barrier",
         "headline_es": "El protón que cruza como onda una barrera delgada"
       },
@@ -5154,30 +5154,30 @@
         "kernel_verdict_es": "Sin verificación independiente",
         "pillar": "physics",
         "primary_kernel": "tools/physics_kernel.py",
-        "reading_time": "22 MIN READ",
+        "reading_time": "11 MIN READ",
         "readouts": [
           {
             "label": "Reptation Coupling Efficiency",
-            "value": "0.88 (WT-Coupled)"
+            "value": "0.88 (assumed reference, not computed)"
           },
           {
             "label": "Tube Disengagement Ratio",
-            "value": "1.12 (D_rep ~ N^-2)"
+            "value": "1.12 (assumed reference, not computed)"
           },
           {
             "label": "Confining Tube Diameter",
-            "value": "85.0 nm (N > N_e)"
+            "value": "85.0 nm (assumed model tube, N > N_e)"
           },
           {
             "label": "Transport Regime",
-            "value": "STABLE_COUPLED_CYCLE"
+            "value": "ASSUMED MODEL REGIME (NOT COMPUTED)"
           }
         ],
         "revisions": [
           {
             "date": "2026-11-02",
             "edition": "REV 1.1",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified Doi-Edwards odd-mode Fourier sum psi(0) = 1.0, contour-length fluctuation exponent 3.4, and CSI 11 53 43 / 23 41 33 cleanroom aerosol containment.",
+            "opus": "Revision note: Checked Doi-Edwards odd-mode Fourier sum psi(0) = 1.0 and Milner-McLeish contour-length fluctuation exponent 3.4; cleanroom plate is an illustrative concept, not verified containment.",
             "summary": "REV 1.1 (Redated 2026-11-02): Verified de Gennes polymer reptation (D_rep ~ N^-2, tau_d ~ N^3) and Doi-Edwards topological tube disengagement dynamics for 4.5 kb CFTR mRNA and prime-editing ribonucleoprotein polyplex mucosal transit."
           },
           {
@@ -5251,14 +5251,14 @@
         "title": "de Gennes Polymer Reptation (D_rep ~ N⁻²), Doi–Edwards Tube Relaxation, and Kilobase Genetic Cargo Transport",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "word_count": "4,650 WORDS",
+        "word_count": "2,850 WORDS",
         "headline": "The garden hose that glides through bamboo",
         "headline_es": "La manguera que se desliza entre los bambúes"
       },
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "−C_p,peak = 2.84 · −C_L = 3.38 (Z-Mode) · −40% Drag (X-Mode)",
+          "benchmarks": "Model reference: −C_p,peak = 2.84 (at U/U_∞ = 1.96) · −C_L = 3.38 · −38% Drag (assumed Straight/X-Mode)",
           "bridge": "F1 Lamb–Oseen Vortex Sealing ↔ M.07 FNO Surrogates & Bronchial Dean Vortices",
           "identifier": "P.07 · Formula 1 Ground-Effect & 2026 Active Aero · FIA Art. 3",
           "kernels": "Venturi Bernoulli–Euler Suction · Lamb–Oseen Vortex · Hopf Porpoising"
@@ -5273,30 +5273,30 @@
         "kernel_verdict_es": "Parcial: 1 de 4 lecturas recalculadas",
         "pillar": "physics",
         "primary_kernel": "tools/physics_kernel.py",
-        "reading_time": "22 MIN READ",
+        "reading_time": "12 MIN READ",
         "readouts": [
           {
             "label": "Underfloor Suction Peak (−C_p)",
-            "value": "2.84 (at h_ride = 26 mm)"
+            "value": "2.84 (from U/U_∞ = 1.96 at h_ride = 26 mm, model)"
           },
           {
             "label": "Total Downforce Coefficient (−C_L)",
-            "value": "3.38 (L/D = 3.92 Z-Mode)"
+            "value": "3.38 (L/D = 3.92, assumed Corner/Z-Mode reference)"
           },
           {
             "label": "Edge Vortex Circulation (Γ_v)",
-            "value": "4.65 m²/s (Vortex Sealed)"
+            "value": "4.65 m²/s (assumed model circulation, not computed)"
           },
           {
             "label": "Aero-Elastic Stability Verdict",
-            "value": "ATTACHED · ZERO PORPOISING"
+            "value": "ATTACHED IN MODEL (h_ride > 19 mm ASSUMED)"
           }
         ],
         "revisions": [
           {
             "date": "2026-11-02",
             "edition": "REV 1.0",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified -C_p = 2.84 throat suction, -C_L = 3.38 Z-mode downforce, and h_crit = 19.0 mm Hopf stall boundary.",
+            "opus": "Revision note: Recomputed -C_p = 2.84 from 1 - 1.96^2; -C_L = 3.38, Gamma_v = 4.65 m^2/s, and h_crit = 19.0 mm are illustrative model assumptions, not computed or measured.",
             "summary": "REV 1.0 (Published 2026-11-02): Inaugural Volume IV Formula 1 fluid physics monograph uniting Zhang-Toet-Zerihan ground-effect aerodynamics (DOI 10.1115/1.2110263) with 2026 FIA Active X/Z-mode wings and porpoising Hopf stability."
           }
         ],
@@ -5348,23 +5348,23 @@
         ],
         "slug": "p07",
         "spec_plate": {
-          "body": "T1100G intermediate-modulus carbon-fiber/Rohacell sandwich underfloor diffuser with titanium skid blocks, floor-edge vortex vanes, and electro-hydraulic 40 ms X/Z-mode active flap actuators.",
+          "body": "Illustrative concept (not a tested F1 assembly): carbon-fiber sandwich floor and rear diffuser with Ti6Al4V or 17-4PH metallic skids and ECU-commanded Corner/Straight-Mode wing flap actuators (<= 400 ms maximum transition time under FIA 2026 Articles C3.10.10 and C3.11.6).",
           "division": "FIA 2026 ARTICLE 3 / CARBON AUTOCLAVE AERODYNAMICS",
-          "meta": "Zhang-Toet-Zerihan (2006) ground-effect verified · Stokes UV flo-vis calibrated",
+          "meta": "Illustrative specification; not wind-tunnel verified or calibrated",
           "title": "Formula 1 Autoclaved Carbon-Prepreg Venturi Floor & Dual-Element Active Wing Actuator"
         },
         "status_badge": "F1 FLUID PHYSICS · REV 1.0",
         "steps": [
           "Stage 1 (Front-Wing Outwash & Tire Squirt Control): Counter-rotating wingtip and floor-strake vortices deflect turbulent front-tire wake outboard, feeding clean total pressure into the floor.",
-          "Stage 2 (Underfloor Venturi Throat Acceleration, h_ride = 26 mm): Flow accelerates to 1.96 U_∞ at the minimum throat, generating peak suction −C_p = 2.84 and downforce −C_L = 3.38.",
-          "Stage 3 (2026 Active Aero Z-Mode vs. X-Mode Transition): Flattening front and rear flaps to δ_wing = 6° on straights (X-Mode) sheds 38% aerodynamic drag and prevents floor bottoming.",
-          "Stage 4 (Stratford Separation & Porpoising Hopf Bifurcation, h_ride < 19 mm): Choking the throat below 19 mm bursts the Lamb–Oseen sealing vortex, triggering 5.8 Hz aero-elastic porpoising."
+          "Stage 2 (Underfloor Venturi Throat Acceleration, h_ride = 26 mm model): Assumed throat flow of 1.96 U_∞ gives inviscid suction −C_p = 2.84 alongside an illustrative model downforce −C_L = 3.38.",
+          "Stage 3 (2026 Active Aero Corner/Z-Mode vs. Straight/X-Mode): In this illustrative model, flattening front and rear flaps to δ_wing = 6° on straights (Straight Mode, formerly X-Mode) sheds 38% drag and unloads the floor.",
+          "Stage 4 (Stratford Separation & Porpoising Hopf Bifurcation, h_ride < 19 mm model): In this model, choking the throat below 19 mm disrupts vortex sealing and triggers an illustrative ~6 Hz (5–7 Hz) porpoising oscillation."
         ],
         "subtitle": "How underfloor converging–diverging Venturi tunnels, Lamb–Oseen edge vortices, and 2026 FIA Active Aerodynamics (Z-Mode cornering vs. X-Mode drag shedding) balance −C_p suction against Hopf porpoising stall.",
         "title": "Formula 1 Ground-Effect Venturi Aerodynamics, 2026 Active X/Z-Mode Wings, Outwash Vortex Sealing & Porpoising Limit Cycles",
         "volume": 4,
         "volume_code": "VOL. 04",
-        "word_count": "4,650 WORDS",
+        "word_count": "2,990 WORDS",
         "headline": "Why race cars stick to the road",
         "headline_es": "Por qué un auto de carreras se pega al suelo"
       },
@@ -5386,7 +5386,7 @@
         "kernel_verdict_es": "Parcial: 2 de 4 lecturas recalculadas",
         "pillar": "physics",
         "primary_kernel": "tools/physics_kernel.py",
-        "reading_time": "22 MIN READ",
+        "reading_time": "12 MIN READ",
         "readouts": [
           {
             "label": "Constructive Peak Wavelength",
@@ -5427,7 +5427,7 @@
           "mentioning": 405,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 1,524 citing publications (4 supporting, 405 mentioning, 0 contrasting) on Robert Cook & Kenneth Torrance's physical microfacet reflectance model for wavelength-dependent Fresnel and interference color shifts."
+          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 1,524 citing publications (4 supporting, 405 mentioning, 0 contrasting) on Robert Cook & Kenneth Torrance's physical microfacet reflectance model for directional roughness and wavelength-dependent Fresnel color shifts."
         },
         "sidenote_1": {
           "body": "A sports car's compound-curved fender sweeps surface normals n(x) through 90° in a single glance, turning the sin²θ_i term of the interference condition into a living sculpture of shifting wavelengths. A flat 12-meter wall by Luis Barragán has constant surface normal—so it relies on Kubelka–Munk diffuse cavity bounces instead.",
@@ -5467,7 +5467,7 @@
         ],
         "slug": "p08",
         "spec_plate": {
-          "body": "Three-stage OEM/motorsport basecoat-pearlescent-clearcoat system (synthetic fluorophlogopite mica platelets encapsulated in 240 nm rutile TiO2) benchmarked at 15°, 45°, and 110° aspecular angles per ASTM E2539.",
+          "body": "Illustrative three-stage basecoat-pearlescent-clearcoat model scenario (synthetic fluorophlogopite mica platelets coated with 240 nm rutile TiO2); ASTM E2539 specifies multiangle viewing geometries including 15°, 45°, and 110° aspecular angles.",
           "division": "ASTM E2539 / AUTOMOTIVE & ARCHITECTURAL SPECTROPHOTOMETRY",
           "meta": "Cook-Torrance BRDF (DOI 10.1145/357290.357293) · simplified thin-film condition (model)",
           "title": "Multi-Angle (15° / 45° / 110°) Gonioapparent Pearlescent Clearcoat vs. Mineral Matte Standard"
@@ -5483,7 +5483,7 @@
         "title": "Electromagnetic Color Wave Physics: Bragg Thin-Film Interference, Gonioapparent Automotive Pearlescence & Barragán Stucco Optics",
         "volume": 4,
         "volume_code": "VOL. 04",
-        "word_count": "4,650 WORDS",
+        "word_count": "3,110 WORDS",
         "headline": "The color that changes as you walk past",
         "headline_es": "El color que cambia según el ángulo desde donde mires"
       },
@@ -5511,7 +5511,7 @@
         ],
         "pillar": "physics",
         "primary_kernel": "src/modules/solvers.mjs",
-        "reading_time": "21 MIN READ",
+        "reading_time": "11 MIN READ",
         "readouts": [
           {
             "label": "Taylor Half-Angle (θ_T)",
@@ -5608,14 +5608,14 @@
         "title": "Electrohydrodynamic Taylor Cones (49.3°), Rayleigh Fission Limits & Precision Monodisperse Aerosol Jet Physics",
         "volume": 5,
         "volume_code": "VOL. 05",
-        "word_count": "4,450 WORDS",
+        "word_count": "2,640 WORDS",
         "headline": "A fine thread that breaks into even drops",
         "headline_es": "Un hilo finísimo que se divide en gotas casi uniformes"
       },
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "m_T = 0.55 > m_P = 0.25 ⇒ C = +1 · Δω/ω_0 = 14.2% · T_forward = 99.8% (illustrative model)",
+          "benchmarks": "m_T = 0.55 > m_P = 0.25 ⇒ C = +1 · Δω/ω_0 = 14.2% (illustrative model) · T_forward = 99.8% (illustrative model)",
           "bridge": "Synthesizes E.03/A.05/P.08 · Topological Ring Biosensor ↔ Single-LNP Sizing",
           "identifier": "P.10 · Haldane–Raghu Topological Photonics & Berry Curvature",
           "kernels": "Berry Curvature Ω_n(k) · First Chern Invariant C_n ∈ ℤ · Bulk-Boundary Edge Mode"
@@ -5637,7 +5637,7 @@
         ],
         "pillar": "physics",
         "primary_kernel": "tools/physics_kernel.py",
-        "reading_time": "22 MIN READ",
+        "reading_time": "12 MIN READ",
         "readouts": [
           {
             "label": "Topological Chern Invariant",
@@ -5687,7 +5687,7 @@
           "filename": "topological-photonics-haldane-chern-SKILL.md",
           "name": "topological-photonics-haldane-chern",
           "rules": [
-            "Evaluate valley Dirac masses M_K = m_P - m_T and M_K' = m_P + m_T and compute First Chern Number C = (sgn(m_P + m_T) - sgn(m_P - m_T)) / 2.",
+            "Evaluate valley Dirac masses M_K = m_P + m_T and M_K' = m_P - m_T (so m_T > m_P > 0 inverts M_K') and compute First Chern Number C = (sgn(m_P + m_T) - sgn(m_P - m_T)) / 2.",
             "Verify topological phase condition |m_T| > |m_P| (|C| = 1) and relative bandgap width Delta_omega / omega_0 proportional to ||m_T| - |m_P||.",
             "Invoke bulk-boundary correspondence Delta_C = C_bulk - C_clad to count the number of unidirectional chiral edge modes immune to Anderson backscattering."
           ]
@@ -5712,23 +5712,23 @@
         ],
         "slug": "p10",
         "spec_plate": {
-          "body": "Silicon-on-insulator (SOI) honeycomb topological photonic crystal waveguide with broken inversion/gyromagnetic symmetry, routing 1550 nm optical modes around 60°/90° bends with < 0.05 dB bend loss.",
+          "body": "Target specification, not a tested device: conceptual topological photonic crystal waveguide routing 1550 nm optical modes around sharp 60°/90° bends with suppressed back-reflection.",
           "division": "INTEGRATED PHOTONICS & ACOUSTIC METAMATERIALS / IEEE",
-          "meta": "Haldane & Raghu (2008) DOI 10.1103/PhysRevLett.100.013904 & Wang et al. (2009) verified",
+          "meta": "Illustrative targets; Haldane & Raghu (2008) theory & Wang et al. (2009) microwave experiment",
           "title": "Valley-Hall & Chern Topological Photonic Waveguide / Micro-Ring Biosensor"
         },
         "status_badge": "TOPOLOGICAL PHOTONICS · REV 1.0",
         "steps": [
           "Stage 1 (Honeycomb Dirac Degeneracy, Continuing P.08 Bragg Optics): Time-reversal & inversion-symmetric honeycomb photonic crystal exhibits gapless Dirac cones at K and K'.",
-          "Stage 2 (Haldane–Raghu Gyromagnetic Gap Opening, DOI 10.1103/PhysRevLett.100.013904): Breaking T-symmetry with m_T = 0.55 > m_P = 0.25 inverts the K' valley mass and opens a 14.2% topological bandgap.",
+          "Stage 2 (Haldane–Raghu Faraday Gap Opening, DOI 10.1103/PhysRevLett.100.013904): In the folio's illustrative model, breaking T-symmetry with m_T = 0.55 > m_P = 0.25 inverts the K' valley mass and opens a 14.2% model topological bandgap.",
           "Stage 3 (Quantized Berry Flux & Chern Number C = +1): Integrating Berry curvature Ω_-(k) across the Brillouin zone yields C = +1, which implies a chiral gapless boundary state.",
           "Stage 4 (Backscatter-Free 90° Bend & Defect Bypass): In the folio's illustrative model, with disorder σ_def = 0.30 the one-way edge wave keeps 99.8% forward transmission; the figure is not taken from an experiment."
         ],
-        "subtitle": "Synthesizing the wave-physics archive of Folios E.03, A.05, A.08, and P.08: how Haldane & Raghu's non-zero Berry curvature Ω_n(k) and integer Chern numbers route waves around sharp defects with zero reflection.",
+        "subtitle": "Synthesizing the wave-physics archive of Folios E.03, A.05, A.08, and P.08: how Haldane & Raghu's non-zero Berry curvature and integer Chern numbers route electromagnetic edge waves around sharp defects while suppressing elastic backscattering.",
         "title": "Topological Photonics, Haldane–Raghu Photonic Chern Insulators, Berry Curvature & Backscatter-Free Chiral Edge Waveguides",
         "volume": 5,
         "volume_code": "VOL. 05",
-        "word_count": "4,650 WORDS",
+        "word_count": "2,940 WORDS",
         "headline": "A one-way highway for light",
         "headline_es": "Una autopista de un solo sentido para la luz"
       },
@@ -5753,7 +5753,7 @@
         "governing_law_latex": "p_L \\approx 0.03 \\left(\\frac{p}{p_{\\mathrm{th}}}\\right)^{(d+1)/2}, \\quad [A_s, B_p] = 0, \\\\ H_{\\mathrm{FeMoCo}} |\\Psi_0\\rangle = E_0 |\\Psi_0\\rangle",
         "colophon": {
           "identifier": "P.11 · Surface-Code Quantum Error Correction & FeMoCo Catalysis · Stim / PySCF",
-          "kernels": "Kitaev Surface-Code Stabilizers [A_s, B_p] = 0 · Fowler Threshold p_th ≈ 1% · FeMoCo [Fe7MoS9C]",
+          "kernels": "Kitaev Surface-Code Stabilizers [A_s, B_p] = 0 · Model Threshold p_th ≈ 1% (Fowler 2012: 0.57%) · FeMoCo [Fe7MoS9C]",
           "benchmarks": "d = 27 · p_phys = 0.001 ⇒ p_L = 3.0 × 10⁻¹⁶/cycle · ΔE_FeMoCo ≤ 1.0 kcal/mol",
           "bridge": "Continues P.05/P.10 · Choir Harmony Error Detection & Celtic Braid Topology ↔ Clean Nitrogen Fixation"
         },
@@ -5779,7 +5779,7 @@
           "Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space is too large for any classical supercomputer to store whole.",
           "Stage 2 (Choir-Harmony Parity Stabilizers in Stim, Continuing P.10): A rotated surface code of distance d = 27 measures commuting star A_s = ∏ X_i and plaquette B_p = ∏ Z_i parity checks ([A_s, B_p] = 0) in open-source quantumlib/Stim without collapsing the logical superposition.",
           "Stage 3 (Exponential Suppression Below Threshold p_th ≈ 1%): When physical gate error p = 0.001 sits 10× below threshold p_th = 0.01, each +2 increase in code distance slashes logical error rate p_L ≈ 0.03 (p / p_th)^((d+1)/2) by another factor of 10, reaching 3 × 10⁻¹⁶.",
-          "Stage 4 (Quantum Phase Estimation for Ambient-Pressure Ammonia): Fault-tolerant T-gate factories and Qubitization/QPE circuits compiled with PennyLane and PySCF resolve the FeMoCo N≡N triple-bond transition state to chemical accuracy (≤ 1.0 kcal/mol)."
+          "Stage 4 (Proposed Quantum Phase Estimation Target for FeMoCo): Resource estimates ask how fault-tolerant T-gate factories and QPE circuits paired with open tools such as PennyLane and PySCF could one day target FeMoCo active-space energies within chemical accuracy (≤ 1.0 kcal/mol); no such simulation has been run."
         ],
         "readouts": [
           {
@@ -5792,7 +5792,7 @@
           },
           {
             "label": "FeMoCo Active-Space Precision",
-            "value": "±0.82 kcal/mol (< 1.0 Limit)"
+            "value": "≤ 1.0 kcal/mol (Target, Not Run)"
           },
           {
             "label": "WEF Clean Fertilizer Verdict",
@@ -5833,8 +5833,8 @@
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "12 MIN READ",
+        "word_count": "3,070 WORDS",
         "scite": {
           "doi": "10.1103/PhysRevA.86.032324",
           "fetched_on": "2026-11-08",
@@ -5874,7 +5874,7 @@
           "identifier": "P.12 · Hilbert's 6th & TUR Bridge: Markov Jumps → Boltzmann → Navier–Stokes · arXiv:2503.01800",
           "kernels": "Barato–Seifert TUR (Q_TUR ≥ 2) · Boltzmann–Grad (N ε^(d−1) = 1/Kn) · Deng–Hani–Ma Trees · Chapman–Enskog σ_visc",
           "benchmarks": "Q_TUR = 2.3617 ≥ 2 (A = 1.5) · Kn = 10⁻⁴ ⇒ ||f_N − M_u||_L² ≤ C Kn · σ_visc = (2μ/T)S_ij S_ij > 0",
-          "bridge": "Synthesizes P.01/P.07/M.09/M.11 · Mesoscopic Markovian TUR Precision Floor ↔ Continuum Viscous Entropy"
+          "bridge": "Synthesizes P.01/P.07/M.09 · Mesoscopic Markovian TUR Precision Floor ↔ Continuum Viscous Entropy"
         },
         "sliders": [
           {
@@ -5897,7 +5897,7 @@
         "steps": [
           "Stage 1 (Level 1 — Mesoscopic Markovian TUR & Newtonian Hard Spheres): On non-equilibrium steady-state Markovian jump cycles (Barato & Seifert 2015, DOI 10.1103/PhysRevLett.114.158101), current precision obeys Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 while N hard spheres evolve under Boltzmann–Grad scaling N ε^(d−1) = 1/Kn.",
           "Stage 2 (Level 2 — Deng–Hani–Ma Long-Time Boltzmann Kinetic Limit, arXiv:2408.07818 and arXiv:2503.01800): Cutting cumulant recollision loops via layered Feynman interaction trees suppresses pathological memory correlations, which, as the authors' first paper (accepted by the Annals of Mathematics in 2025) shows, gives convergence to the Boltzmann equation over long times; their 2025 preprint builds on it to reach the fluid equations.",
-          "Stage 3 (Level 3 — Chapman–Enskog Viscous Entropy Production Kn → 0, Continuing P.07, M.09 & M.11): As Kn → 0, local Maxwellian projection yields incompressible Navier–Stokes flow with strictly non-negative viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5).",
+          "Stage 3 (Level 3 — Chapman–Enskog Viscous Entropy Production Kn → 0, Continuing P.07 & M.09): As Kn → 0, local Maxwellian projection yields incompressible Navier–Stokes flow with strictly non-negative viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5).",
           "Stage 4 (Thermodynamically Consistent Neural Climate Operators): Physics-informed neural networks (DOI 10.1016/j.jcp.2018.10.045) and neural operators can be constrained by conservation laws and positive dissipation; faster, trustworthy cyclone and flash-flood forecasts are this folio's outlook, not a reported result."
         ],
         "readouts": [
@@ -5930,14 +5930,14 @@
         },
         "sidenote_2": {
           "kicker": "SIDENOTE P.12-B · BARATO–SEIFERT TUR SCOPE & CONTINUUM VISCOUS BRIDGE",
-          "body": "For time-homogeneous non-equilibrium steady-state Markovian jump networks (DOI 10.1103/PhysRevLett.114.158101), Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 bounds current precision by entropy production; this folio's own bridge, not a theorem of either paper, is that under Kn → 0 coarse-graining (arXiv:2503.01800) microscopic irreversibility projects onto continuum viscous dissipation σ_visc = (2μ/T) S_ij S_ij ≥ 0."
+          "body": "For time-homogeneous non-equilibrium steady-state Markovian jump networks (DOI 10.1103/PhysRevLett.114.158101), Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 bounds current precision by entropy production; this folio's own conceptual bridge, not a theorem of either paper, juxtaposes that mesoscopic bound with the Kn → 0 hydrodynamic limit examined in the arXiv:2503.01800 preprint and continuum viscous dissipation σ_visc = (2μ/T) S_ij S_ij ≥ 0."
         },
         "skill": {
           "filename": "hilbert-sixth-boltzmann-navier-stokes-SKILL.md",
           "name": "hilbert-sixth-boltzmann-navier-stokes",
           "description": "AI-agnostic mathematical physics skill for Hilbert's Sixth Problem and Thermodynamic Uncertainty Relations (TUR): NESS Markovian jump bound Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 >= 2, Boltzmann-Grad scaling (N * eps^(d-1) = 1/Kn), Deng-Hani-Ma cumulant pruning, and Chapman-Enskog Navier-Stokes viscous entropy production sigma_visc = (2*mu/T) S_ij S_ij >= 0.",
           "rules": [
-            "Enforce Barato-Seifert TUR Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 = A * coth(A / 2) >= 2 within its time-homogeneous NESS Markovian jump network scope (rejecting sub-TUR Q_TUR < 2).",
+            "Enforce Barato-Seifert TUR Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 >= 2 within its time-homogeneous NESS Markovian jump network scope (equaling A * coth(A / 2) for a single biased Poisson jump transition, and rejecting sub-TUR Q_TUR < 2).",
             "Enforce Boltzmann-Grad kinetic scaling N * epsilon^(d - 1) = 1 / Kn and conserved elastic hard-sphere collision invariants (Delta m = 0, Delta p = 0, Delta E = 0 to < 1e-14).",
             "Require positive Chapman-Enskog viscous entropy production sigma_visc = (2 * mu / T) * S_ij * S_ij >= 0 with mu > 0 as Kn -> 0 across all continuum and neural operator rollouts."
           ]
@@ -5946,20 +5946,20 @@
           {
             "edition": "REV 1.4",
             "date": "2026-11-10",
-            "summary": "REV 1.4 (Redated 2026-11-10): Synthesized Barato & Seifert (2015, DOI 10.1103/PhysRevLett.114.158101) Thermodynamic Uncertainty Relation (Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² = A·coth(A/2) ≥ 2 for NESS Markovian jump networks, bridged to Folio M.11) across the Boltzmann–Grad hard-sphere limit (Kn → 0) into Chapman–Enskog Navier–Stokes viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5), with its reference values stated in the essay.",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B + Gemma 4 31B): Verified Markovian steady-state TUR scope (Q_TUR = 2.3617 > 2 at A = 1.5), hard-sphere collision invariants (< 1e-14), and positive Couette viscous dissipation σ_visc > 0."
+            "summary": "REV 1.4 (Redated 2026-11-10): Juxtaposed Barato & Seifert (2015, DOI 10.1103/PhysRevLett.114.158101) Thermodynamic Uncertainty Relation (Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 for NESS Markovian jump networks, with Q_TUR = A·coth(A/2) on a single biased jump transition) alongside the Boltzmann–Grad kinetic limit (N ε^(d−1) = 1/Kn fixed) and the Kn → 0 hydrodynamic limit into Chapman–Enskog Navier–Stokes viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5).",
+            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B + Gemma 4 31B): Checked single-transition Markovian TUR evaluation (Q_TUR = 1.5·coth(0.75) = 2.3617 > 2 at A = 1.5) and O(Kn) slider scaling; collision invariants and σ_visc remain fixed illustrative text."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-07",
-            "summary": "REV 1.0 (Published 2026-11-07): Volume VI Mathematical Physics monograph synthesizing Folios P.01 (DOI 10.1103/physrev.37.405), P.07 (DOI 10.1146/annurev.fluid.38.050304.092016), and M.09 (DOI 10.1007/s002110050002) via Deng–Hani–Ma's resolution of Hilbert's Sixth Problem (arXiv:2503.01800).",
+            "summary": "REV 1.0 (Published 2026-11-07): Volume VI Mathematical Physics monograph synthesizing Folios P.01 (DOI 10.1103/physrev.37.405), P.07 (DOI 10.1146/annurev.fluid.38.050304.092016), and M.09 (DOI 10.1007/s002110050002) alongside Deng, Hani, and Ma's 2025 preprint proposing a derivation of fluid equations from hard-sphere dynamics (arXiv:2503.01800, preprint).",
             "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B + Gemma 4 31B): Verified Boltzmann-Grad scaling, Lanford short-time vs. Deng-Hani-Ma long-time cluster expansion, and Chapman-Enskog projection."
           }
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "13 MIN READ",
+        "word_count": "3,150 WORDS",
         "scite": {
           "doi": "10.1007/s00222-003-0316-5",
           "fetched_on": "2026-11-08",
@@ -5996,7 +5996,7 @@
         "colophon": {
           "identifier": "P.13 · Neural Weather Surrogates & Conservation Drift · DOI 10.1126/science.adi2336 · REV 1.0",
           "kernels": "1.5-Layer QG Potential Vorticity Dispersion · Unitary Cayley Core vs. Physical-Space DFT+RK4 · Dual Energy–Enstrophy Guard & Energy-Only Rescaling Trap",
-          "benchmarks": "Model values (1D linear QG channel, T = 10.0 d, 40 × 6 h steps, β_s = 0.35): Classical & Hybrid E/E_0 = 1.000, Z/Z_0 = 1.000 (< 1e-12 Cayley, < 1e-9 RK4) · Unconstrained surrogate E/E_0 = 0.859, Z/Z_0 = 0.715, fine Z (k=4..8) = 0.131, NRMSE = 0.428, crest lag = 773 km · Energy-only rescale E/E_0 = 1.000 yet Z/Z_0 = 0.833",
+          "benchmarks": "Model values (1D linear QG channel, T = 10.0 d, 40 × 6 h steps, β_s = 0.35): Classical & Hybrid E/E_0 = 1.000, Z/Z_0 = 1.000 (< 1e-12 Cayley, < 1e-9 RK4) · Unconstrained surrogate E/E_0 = 0.859, Z/Z_0 = 0.715, fine Z/Z_0 (k=4..8) = 0.131, NRMSE = 0.428, crest lag = 773 km · Energy-only rescale E/E_0 = 1.000 yet Z/Z_0 = 0.833",
           "bridge": "Continues P.12/P.07/M.09 · Idealized 1D QG pedagogy alongside published 3D global weather papers, not an operational forecast tool"
         },
         "sliders": [
@@ -6018,9 +6018,9 @@
           }
         ],
         "steps": [
-          "Stage 1 (SINGLE RESULT · Published Fast Global Surrogates): Traditional numerical weather prediction marches fluid equations across global grids for hours on supercomputers. Trained on historical ERA5 reanalysis (Hersbach et al. 2020, DOI 10.1002/qj.3803), GraphCast (Lam et al. 2023, DOI 10.1126/science.adi2336) generates a 10-day global forecast at 0.25-degree resolution in 6-hour autoregressive steps in under 1 minute on a single TPU and outperforms ECMWF HRES on 90% of 1,380 ERA5 verification targets. Pangu-Weather (Bi et al. 2023, DOI 10.1038/s41586-023-06185-3) uses hierarchical temporal steps to limit compounding rollout error.",
+          "Stage 1 (SINGLE RESULT · Published Fast Global Surrogates): Traditional numerical weather prediction marches fluid equations across global grids for hours on supercomputers. Trained on historical ERA5 reanalysis (Hersbach et al. 2020, DOI 10.1002/qj.3803), GraphCast (Lam et al. 2023, DOI 10.1126/science.adi2336) generates a 10-day global forecast at 0.25-degree resolution in 6-hour autoregressive steps in under 1 minute on a single TPU and outperforms ECMWF HRES on 90% of 1,380 verification targets. Pangu-Weather (Bi et al. 2023, DOI 10.1038/s41586-023-06185-3) uses hierarchical temporal steps to limit compounding rollout error.",
           "Stage 2 (DERIVED · 1.5-Layer Quasigeostrophic Potential Vorticity Core): To inspect conservation drift cleanly without a black box, we build a pedagogical 1.5-layer quasigeostrophic channel of length scale L_0 = 4.5 × 10⁶ m, westerly jet U_0 = 15.0 m/s, planetary gradient β_phys = 1.6 × 10⁻¹¹ m⁻¹ s⁻¹, and Rossby deformation scale L_d = 1.5 × 10⁶ m (k_d = 3.0). Each potential vorticity mode q_k = −(k² + k_d²) ψ_k obeys ω_k = k U_* − β_* k / (k² + k_d²): planetary modes k = 1..3 retrograde westward (ω_2 = −0.381 rad/day) while storm modes k = 4..8 march eastward (ω_5 = +0.525 rad/day). The unitary Cayley step |g_CN| = 1 holds both total energy E = Σ |q_k|²/(k² + k_d²) and potential enstrophy Z = Σ |q_k|² within 10⁻¹² over 10 days, cross-checked within 10⁻⁹ by an independent 32-point physical-space DFT + RK4 solver.",
-          "Stage 3 (MODEL VALUE & BOUND · Autoregressive Blur, Drift, and the Energy-Only Rescaling Trap): In our hand-parameterized pedagogical surrogate (not fitted to GraphCast weights), each 6-hour step combines mean-squared-error smoothing (−γ_2 k²), biharmonic scale-selective hyperdiffusion (−γ_4 k⁴), low-mode secular drift (+ε_drift), and a small phase bias. At T = 10.0 days (40 steps, β_s = 0.35), total energy drops to E/E_0 = 0.859, potential enstrophy drops to Z/Z_0 = 0.715, fine-scale storm enstrophy (k = 4..8) falls to 0.131, peak amplitude falls to 55.6%, and the storm crest lags by 773 km. Crucially, applying naive global energy rescaling restores E/E_0 = 1.000 yet still leaves enstrophy depleted at Z/Z_0 = 0.833: global energy conservation is necessary, not sufficient, to keep storm peaks sharp.",
+          "Stage 3 (MODEL VALUE & BOUND · Autoregressive Blur, Drift, and the Energy-Only Rescaling Trap): In our hand-parameterized pedagogical surrogate (not fitted to GraphCast weights), each 6-hour step combines mean-squared-error smoothing (−γ_2 k²), biharmonic scale-selective hyperdiffusion (−γ_4 k⁴), low-mode secular drift (+ε_drift), and a small phase bias. At T = 10.0 days (40 steps, β_s = 0.35), total energy drops to E/E_0 = 0.859, potential enstrophy drops to Z/Z_0 = 0.715, fine-scale storm enstrophy (k = 4..8) falls to 13.1% of its initial value (ratio 0.131), peak amplitude falls to 55.6%, and the storm crest lags by 773 km. Crucially, applying naive global energy rescaling restores E/E_0 = 1.000 yet still leaves enstrophy depleted at Z/Z_0 = 0.833: global energy conservation is necessary, not sufficient, to keep storm peaks sharp.",
           "Stage 4 (SINGLE RESULT & CONJECTURE · Differentiable Dynamical-Core Hybrids & Open Limits): NeuralGCM (Kochkov et al. 2024, DOI 10.1038/s41586-024-07744-y) pairs a differentiable spectral dynamical core for resolved flow with neural subgrid physics for clouds and radiation, reporting stable multi-decade climate trajectories under prescribed sea surface temperatures. In our 1D QG benchmark, keeping resolved waves inside the unitary dynamical core holds both E/E_0 = 1.000 and Z/Z_0 = 1.000. CONJECTURE / OPEN BOUNDARY: This linear 1D channel excludes 3D nonlinear triad cascades, baroclinic instability, and moist convection; transferring dual invariants into operational multi-decade climate forecasting remains an active research frontier."
         ],
         "readouts": [
@@ -6075,8 +6075,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "20 MIN READ",
-        "word_count": "3,850 WORDS",
+        "reading_time": "16 MIN READ",
+        "word_count": "4,090 WORDS",
         "scite": {
           "doi": "10.1126/science.adi2336",
           "fetched_on": "2026-12-08",
@@ -6214,8 +6214,8 @@
         "governing_law_latex": "a^p + b^p = c^p \\;(p \\ge 3) \\;\\Longrightarrow\\; R_{\\mathbb{Q}} \\cong \\mathbb{T}_{\\mathbb{Q}}, \\\\ \\dim\\,S_2(\\Gamma_0(2)) = 0",
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,350 WORDS",
+        "reading_time": "12 MIN READ",
+        "word_count": "3,100 WORDS",
         "scite": {
           "doi": "10.2307/2118559",
           "fetched_on": "2026-11-30",
@@ -6345,8 +6345,8 @@
         "governing_law_latex": "N(\\sigma, T) \\ll T^{c(1-\\sigma)+\\varepsilon}, \\\\ c_{\\mathrm{Huxley}} = \\frac{12}{5}, \\quad c_{\\mathrm{GM}} = \\frac{30}{13}",
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "21 MIN READ",
-        "word_count": "4,550 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,750 WORDS",
         "scite": {
           "doi": "10.1515/crll.1989.399.1",
           "fetched_on": "2026-12-22",
@@ -6477,8 +6477,8 @@
         "governing_law": "FunSearch Cap Set (512 in F_3^8) · AlphaEvolve 48 products",
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "20 MIN READ",
-        "word_count": "4,500 WORDS",
+        "reading_time": "9 MIN READ",
+        "word_count": "2,320 WORDS",
         "scite": {
           "doi": "10.1038/s41586-023-06924-6",
           "fetched_on": "2026-11-30",
@@ -6595,8 +6595,8 @@
         ],
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "20 MIN READ",
-        "word_count": "4,970 WORDS",
+        "reading_time": "9 MIN READ",
+        "word_count": "2,270 WORDS",
         "scite": {
           "doi": "10.4007/annals.2025.201.2.5",
           "fetched_on": "2026-11-29",
@@ -6714,8 +6714,8 @@
         "governing_law_latex": "\\mathrm{DD}+\\mathrm{AR}\\;\\text{Closure}, \\\\ \\det(B_5) = 0 \\;(\\text{Cayley–Menger})",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "19 MIN READ",
-        "word_count": "3,800 WORDS",
+        "reading_time": "8 MIN READ",
+        "word_count": "2,070 WORDS",
         "scite": {
           "doi": "10.1038/s41586-023-06747-5",
           "fetched_on": "2026-12-23",
@@ -6736,7 +6736,7 @@
         "slug": "m06",
         "pillar": "math",
         "category_code": "M",
-        "title": "Sub-Cubic Fine-Grained Reductions (3SUM → APSP) and Step-Level Process Supervision (PRM800K)",
+        "title": "Fine-Grained Complexity of 3SUM and All-Pairs Shortest Paths, and Step-Level Process Supervision (PRM800K)",
         "subtitle": "Ryan Williams's circuit-complexity algorithm for All-Pairs Shortest Paths, a repository README's statement of a polynomial improvement for APSP and 3SUM, and OpenAI's step-level process-supervision paper. Comparisons with proof search or genomics are this folio's own analogies.",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-14",
@@ -6835,8 +6835,8 @@
         "governing_law_latex": "O\\left(\\frac{n^3}{2^{\\Omega(\\sqrt{\\log n})}}\\right)\\;\\text{APSP (randomized)}, \\\\ \\text{Step-Level PRM}",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,850 WORDS",
         "scite": {
           "doi": "10.1137/15M1024524",
           "fetched_on": "2026-11-08",
@@ -6954,8 +6954,8 @@
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,350 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,580 WORDS",
         "scite": {
           "doi": "10.1080/00207179.2014.900705",
           "fetched_on": "2026-11-25",
@@ -7073,8 +7073,8 @@
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,100 WORDS",
+        "reading_time": "9 MIN READ",
+        "word_count": "2,320 WORDS",
         "scite": {
           "doi": "10.1002/andp.19203682202",
           "fetched_on": "2026-12-25",
@@ -7198,8 +7198,8 @@
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,550 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,610 WORDS",
         "scite": {
           "doi": "10.1007/s002110050002",
           "fetched_on": "2026-11-22",
@@ -7321,8 +7321,8 @@
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,400 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,670 WORDS",
         "scite": {
           "doi": "10.1007/s00454-002-2885-2",
           "fetched_on": "2026-11-24",
@@ -7416,7 +7416,7 @@
         "skill": {
           "filename": "kakeya-3d-guth-maynard-zero-density-SKILL.md",
           "name": "kakeya-3d-guth-maynard-zero-density",
-          "description": "AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl 3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann zero-density estimate vs Ingham (1940) and Huxley (1971), and reading Lean 4 repository READMEs.",
+          "description": "AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl 3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann zero-density estimate vs Ingham (1940) and Huxley (1972), and reading Lean 4 repository READMEs.",
           "rules": [
             "Distinguish Kakeya delta-tube volume estimates in R^3 (arXiv:2502.17655, which states dim_H(K) = dim_M(K) = 3) from cylinder scaling |T| = (pi/4) delta^2 under the stated assumptions.",
             "Evaluate zero-density estimates E(sigma) (omitting o(1)): Guth-Maynard (30/13)(1 - sigma) with 30/13 ≈ 2.3077, Huxley (12/5)(1 - sigma) with 12/5 = 2.400, and Ingham 3(1 - sigma)/(2 - sigma), crossing at sigma = 7/10.",
@@ -7439,8 +7439,8 @@
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "18 MIN READ",
-        "word_count": "4,200 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,470 WORDS",
         "scite": {
           "doi": "10.4007/annals.2015.182.1.9",
           "fetched_on": "2026-12-01",
@@ -7570,8 +7570,8 @@
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "28 MIN READ",
-        "word_count": "7,400 WORDS",
+        "reading_time": "26 MIN READ",
+        "word_count": "6,390 WORDS",
         "scite": {
           "doi": "10.2307/2118559",
           "fetched_on": "2026-11-30",
@@ -7687,8 +7687,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,800 WORDS",
+        "reading_time": "12 MIN READ",
+        "word_count": "3,080 WORDS",
         "scite": {
           "doi": "10.1109/TIT.1979.1055985",
           "fetched_on": "2026-11-21",
@@ -7805,8 +7805,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,600 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,800 WORDS",
         "scite": {
           "doi": "10.4007/annals.2003.157.689",
           "fetched_on": "2026-11-21",
@@ -7924,8 +7924,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "23 MIN READ",
-        "word_count": "4,900 WORDS",
+        "reading_time": "15 MIN READ",
+        "word_count": "3,770 WORDS",
         "scite": {
           "doi": "10.1112/plms/s2-30.1.264",
           "fetched_on": "2026-12-20",
@@ -8044,8 +8044,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "24 MIN READ",
-        "word_count": "5,100 WORDS",
+        "reading_time": "17 MIN READ",
+        "word_count": "4,280 WORDS",
         "scite": {
           "doi": "10.1112/jlms/s1-28.1.104",
           "fetched_on": "2026-11-24",
@@ -8164,7 +8164,7 @@
         "volume": 7,
         "volume_code": "VOL. 07",
         "reading_time": "16 MIN READ",
-        "word_count": "3,400 WORDS",
+        "word_count": "3,930 WORDS",
         "scite": {
           "doi": "10.1007/s00454-019-00058-1",
           "fetched_on": "2026-11-29",
@@ -8282,8 +8282,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "16 MIN READ",
-        "word_count": "3,500 WORDS",
+        "reading_time": "17 MIN READ",
+        "word_count": "4,300 WORDS",
         "scite": {
           "doi": "10.4007/annals.2015.181.1.2",
           "fetched_on": "2026-12-01",
@@ -8400,8 +8400,8 @@
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,800 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,630 WORDS",
         "scite": {
           "doi": "10.1145/1568318.1568324",
           "fetched_on": "2026-11-08",
@@ -8520,7 +8520,7 @@
       "roman": "Volume VI",
       "kicker": "VOLUME VI (VOL. 06) · QUANTUM ERROR CORRECTION, HILBERT'S 6TH PROBLEM, 3D KAKEYA, READING A MACHINE-CHECKED PROOF, 3D GRAPHIC STATICS, TENSEGRITY SKY-COOLING, SIMP TOPOLOGY & CONTROL-BARRIER GRIDS · 8 FOLIOS",
       "title": "Fault-Tolerant Quantum Computing, Hilbert's Sixth Problem, 3D Kakeya & Guth–Maynard 30/13, Reading a Machine-Checked Proof, 3D Graphic Statics, Tensegrity Sky-Cooling, SIMP Topology & Control-Barrier Renewable Grids",
-      "subtitle": "Eight Volume VI monographs (E.11–E.12, A.11–A.12, P.11–P.12, M.11–M.12) selected by a 3-seat cross-lineage review panel to explain humanity's highest-value scientific breakthroughs and WEF grand challenges through vivid cross-field analogies, open-source software, and formal AI verification: Bendsøe–Sigmund SIMP topology optimization & Formula 1 inerter dampers (E.11), Control Barrier Functions, firefly-synchronized renewable grids & the published precedents for verified RISC-V processors (E.12), Maxwell 3D polyhedral graphic statics & zero-rebar stone/tile vaults (A.11), Pellegrino tensegrity cable domes & 8–13 μm radiative sky-cooling canopies (A.12), Kitaev surface-code quantum error correction & FeMoCo clean nitrogen catalysis (P.11), Deng–Hani–Ma's resolution of Hilbert's 6th Problem from Newton to Navier–Stokes (P.12), Wang–Zahl's 3D Kakeya proof & Guth–Maynard's 30/13 Riemann zero-density bound (M.11), and Reading a Machine-Checked Proof: a walkthrough of Fermat's Last Theorem in Lean 4 and six concrete reading moves (M.12).",
+      "subtitle": "Eight Volume VI monographs (E.11–E.12, A.11–A.12, P.11–P.12, M.11–M.12) selected by a 3-seat cross-lineage review panel to explain humanity's highest-value scientific breakthroughs and WEF grand challenges through vivid cross-field analogies, open-source software, and formal AI verification: Bendsøe–Sigmund SIMP topology optimization & Formula 1 inerter dampers (E.11), Control Barrier Functions, firefly-synchronized renewable grids & the published precedents for verified RISC-V processors (E.12), Maxwell 3D polyhedral graphic statics & zero-rebar stone/tile vaults (A.11), Pellegrino tensegrity cable domes & 8–13 μm radiative sky-cooling canopies (A.12), Kitaev surface-code quantum error correction & FeMoCo clean nitrogen catalysis (P.11), Deng–Hani–Ma's preprint on Hilbert's 6th Problem from Newton to Navier–Stokes (P.12), Wang–Zahl's 3D Kakeya proof & Guth–Maynard's 30/13 Riemann zero-density bound (M.11), and Reading a Machine-Checked Proof: a walkthrough of Fermat's Last Theorem in Lean 4 and six concrete reading moves (M.12).",
       "cadence": "Hourly Zero-Token Sentinel Gate + 12h Deep-Craft Atelier Heartbeat (:05 Math, :15 Arch, :20 Civil Eng, :40 Phys)",
       "folios": [
         "e11",

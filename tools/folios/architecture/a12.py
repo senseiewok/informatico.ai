@@ -139,8 +139,8 @@ FOLIO = {'folio_id': 'A.12',
                         'cooling figures are model values.'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
- 'reading_time': '19 MIN READ',
- 'word_count': '4,300 WORDS',
+ 'reading_time': '12 MIN READ',
+ 'word_count': '2,910 WORDS',
  'scite': {'doi': '10.1126/science.aat9513',
            'fetched_on': '2026-11-21',
            'citing_publications': 2339,
@@ -155,8 +155,8 @@ FOLIO = {'folio_id': 'A.12',
                       'tallies: 24 supporting, 1,653 mentioning, 4 contrasting) and no retraction '
                       "notice. Those counts describe that paper, not this folio's untested pairing."}}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,300 WORDS',
+LONGFORM_DATA = {'reading_time': '12 MIN READ',
+ 'word_count': '2,910 WORDS',
  'parent_folios': ['A.04', 'A.08', 'A.10'],
  'lineage_mode': 'SYNTHESIS · Synthesizes A.04 Lightweight Exoskeletons, A.08 Radiative '
                  'Sky-Cooling & A.10 Deployable Skins',
@@ -173,7 +173,7 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                       '10.1126/science.aat9513): 2,339 citing publications (distinct from statement '
                       'tallies: 24 supporting, 1,653 mentioning, 4 contrasting) and no retraction '
                       "notice. Those counts describe that paper, not this folio's untested pairing."},
- 'act1_title': 'Act I — Floating Struts in a Net of Cable, and a Skin That Radiates to the Sky',
+ 'act1_title': "Act I — Snelson's struts hanging in a web of cords",
  'act1_dropcap': 'In the late 1940s, the art student Kenneth Snelson met Buckminster Fuller at '
                  'Black Mountain College in North Carolina. Snelson built small sculptures in '
                  'which wooden struts hung apart from one another inside a taut web of cords. '
@@ -276,8 +276,8 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                                        'surface example',
                      'threshold_fail': 'Slack cables lose geometric stiffness; real buckling/wind '
                                        'not modeled'},
- 'act2_intuition': "Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) extended Maxwell's 1864 "
-                   'bar-and-joint count to three dimensions as b − 3j + 6 = s − m, linking bar '
+ 'act2_intuition': "Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) generalized Maxwell's 1864 "
+                   'bar-and-joint count as b − 3j + 6 = s − m, linking bar '
                    'count b and joint count j to self-stress count s and infinitesimal mechanism '
                    'count m. In the matrix formulation of Pellegrino and Calladine (1986, DOI '
                    '10.1016/0020-7683(86)90014-4), the equilibrium matrix A maps internal member '
@@ -430,6 +430,7 @@ ES_TRANSLATION = {'title_es': 'Domos de Tensegridad Cable-Puntal y Envolventes d
  'subtitle_es': 'Sintetizando los Folios A.04, A.08 y A.10: un modelo explicativo —no un método '
                 'de diseño estructural— que combina marcos de tensegridad con un cálculo '
                 'hipotético de enfriamiento radiativo exterior de 8–13 μm.',
+ 'act1_title_es': 'Acto I — Los puntales de Snelson suspendidos en una red de cuerdas',
  'why_es': 'Como una rueda de bicicleta cuyos rayos tensados sostienen carga dentro de un rin '
            'rígido, una red pretensada mantiene puntales aislados en equilibrio en el modelo '
            'idealizado. Dónde termina la analogía: una cubierta real enfrenta viento, '
@@ -463,7 +464,7 @@ ES_TRANSLATION = {'title_es': 'Domos de Tensegridad Cable-Puntal y Envolventes d
  'pullquote_es': '"En un modelo articulado idealizado, la pretensión de los cables añade rigidez geométrica a los modos de mecanismo; en pruebas de materiales independientes, los emisores selectivos de 8–13 μm enfrían por debajo del aire ambiente. Vincularlos aquí es una explicación, no un diseño estructural."',
  'act2_analogy_es': 'Imagina un rin de bicicleta con rayos. Un rayo de alambre flojo se dobla bajo la presión de dos dedos; sin embargo, apretar cada rayo dentro de un aro exterior rígido permite que la rueda soporte a un ciclista, porque la carga descendente alivia ligeramente la tensión existente en lugar de empujar los alambres hacia la compresión. Aquí termina la analogía: un rin de bicicleta depende de un aro circular rígido y de cargas predecibles en la maza, mientras que un techo arquitectónico de cables y puntales enfrenta la succión del viento, la acumulación de agua de lluvia, la fluencia de los cables, el pandeo de los puntales y el movimiento de los soportes, factores que la intuición de los rayos no cubre.',
  'act2_plain_primer_es': 'A continuación, el laboratorio presenta dos parámetros conceptuales antes de cualquier símbolo. El deslizador de Nivel de Autoestrés de Pretensión de Cables representa la tensión inicial aplicada a la red de cables durante el ensamblaje: en un modelo articulado idealizado, una mayor tensión inicial aumenta la resistencia geométrica a la oscilación de pequeños mecanismos. El deslizador de Emisividad de la Ventana Atmosférica de 8–13 μm representa con qué intensidad un recubrimiento superior expuesto emite radiación infrarroja térmica a través de la banda de cielo despejado. En esta página, si arrastras cualquiera de los deslizadores, solo se actualizará su etiqueta visible y una vista previa visual genérica de la onda; las cuatro tarjetas de lectura (incluyendo +42.8 kN/m, 12.4 kg/m² para un claro de 120 m, 98.4 W/m² y −5.2 °C) permanecen como texto ilustrativo fijo y no se ejecuta ningún solucionador.',
- 'act2_intuition_es': 'Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) amplió el conteo de barras y nodos de Maxwell de 1864 a tres dimensiones como b − 3j + 6 = s − m, vinculando el conteo de barras b y el conteo de nodos j con el conteo de autoestrés s y el conteo de mecanismos infinitesimales m. En la formulación matricial de Pellegrino y Calladine (1986, DOI 10.1016/0020-7683(86)90014-4), la matriz de equilibrio A mapea el vector de fuerza interna de los elementos t al vector de carga nodal externa f a través de A t = f, y la reducción por filas escalonadas extrae sus subespacios fundamentales: el núcleo ker(A) de dimensión s (estados de tensión interna t_0 en equilibrio con carga externa cero) y el núcleo izquierdo ker(Aᵀ) de dimensión m (desplazamientos de mecanismos inextensibles u donde la rigidez elástica lineal desaparece, K_E u = 0; posteriormente, el software de tensegridad puede calcular las mismas bases mediante la descomposición en valores singulares). Agregar un preestrés inicial de cables t_0 introduce la matriz de rigidez geométrica K_G(t_0); cuando la forma cuadrática uᵀ K_G(t_0) u > 0 se cumple para cada modo de mecanismo u, la rigidez tangente total K_T = K_E + K_G(t_0) es definida positiva en el modelo idealizado. La lectura de +42.8 kN/m a t_0 = 185 kN es texto ilustrativo fijo, no el autovalor de una matriz de domo resuelta.',
+ 'act2_intuition_es': 'Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) generalizó el conteo de barras y nodos de Maxwell de 1864 como b − 3j + 6 = s − m, vinculando el conteo de barras b y el conteo de nodos j con el conteo de autoestrés s y el conteo de mecanismos infinitesimales m. En la formulación matricial de Pellegrino y Calladine (1986, DOI 10.1016/0020-7683(86)90014-4), la matriz de equilibrio A mapea el vector de fuerza interna de los elementos t al vector de carga nodal externa f a través de A t = f, y la reducción por filas escalonadas extrae sus subespacios fundamentales: el núcleo ker(A) de dimensión s (estados de tensión interna t_0 en equilibrio con carga externa cero) y el núcleo izquierdo ker(Aᵀ) de dimensión m (desplazamientos de mecanismos inextensibles u donde la rigidez elástica lineal desaparece, K_E u = 0; posteriormente, el software de tensegridad puede calcular las mismas bases mediante la descomposición en valores singulares). Agregar un preestrés inicial de cables t_0 introduce la matriz de rigidez geométrica K_G(t_0); cuando la forma cuadrática uᵀ K_G(t_0) u > 0 se cumple para cada modo de mecanismo u, la rigidez tangente total K_T = K_E + K_G(t_0) es definida positiva en el modelo idealizado. La lectura de +42.8 kN/m a t_0 = 185 kN es texto ilustrativo fijo, no el autovalor de una matriz de domo resuelta.',
  'act2_deepening_es': 'Independientemente de la estática, q_net(T_a) = q_sky_net(T_a) − (1 − R_solar) I_sun combina datos publicados de recubrimientos con constantes asumidas. Citando R_solar = 0.97 de Raman et al. (2014, DOI 10.1038/nature13883, siete capas de HfO₂/SiO₂ sobre un espejo de plata encima de silicio) bajo una I_sun asumida de 1,000 W/m², se absorben 30 W/m². Al asignar un intercambio con el cielo ilustrativo fijo q_sky_net(T_a) = 128.4 W/m² a temperatura del aire (no es una integral de Planck y omite la radiación del suelo), se obtiene q_net(T_a) = 98.4 W/m²; al dividir por un h_comb asumido de 18.9 W/(m²·K), se estima ΔT ≈ −5.2 °C. Raman et al. (2014) midieron 4.9 °C por debajo de la temperatura ambiente y Mandal et al. (2018, DOI 10.1126/science.aat9513) midieron cerca de 6 °C en películas porosas de P(VdF-HFP). Ninguna de estas cifras puede usarse en una estructura real.',
  'act4_human_ai_es': 'Herramientas abiertas como compas-dev/compas (https://github.com/compas-dev/compas) y NREL/EnergyPlus (https://github.com/NREL/EnergyPlus) permiten a los investigadores estudiar las matrices de equilibrio y los balances térmicos de la envolvente por separado. Combinar redes de cables pretensados con recubrimientos de enfriamiento radiativo porosos (Mandal et al. 2018, DOI 10.1126/science.aat9513) sigue sin probarse: este folio no utilizó ninguna de las dos herramientas, y −5.2 °C describe una superficie superior modelada, no aire más frío en una plaza inferior.',
  'act4_deepening_es': 'Cualquier prototipo real requeriría revisar el aflojamiento no lineal de los cables, el pandeo de los puntales, el flameo por viento, el estancamiento de agua de lluvia, el anclaje del anillo y la radiación térmica ascendente del pavimento caliente. Aunque Raman et al. (2014, DOI 10.1038/nature13883) y Mandal et al. (2018, DOI 10.1126/science.aat9513) probaron enfriadores fotónicos y de polímeros porosos, sigue siendo una pregunta abierta cómo resiste cualquier recubrimiento radiativo ante la luz ultravioleta, la deformación de la membrana por tensión, la humedad y el polvo suspendido en el aire en un techo de cables flexible. Ningún número aquí puede usarse en el diseño.',

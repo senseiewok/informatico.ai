@@ -1067,6 +1067,7 @@ function m09(pg) {
   ];
   let blur = 0.0;
   let dragObj = null;
+  let picked = null;
 
   pg.addRange({
     labelEn: "Entropic Blur",
@@ -1138,6 +1139,16 @@ function m09(pg) {
       }
     },
     up: () => { dragObj = null; },
+    // On a phone an up-and-down finger scrolls the page: tap a pile or pit, then tap its new place.
+    click: (pt) => {
+      const hit = [...sources, ...targets].find((o) => dist2(pt.x, pt.y, o.x, o.y) < 625);
+      if (!hit && picked) {
+        picked.x = Math.max(55, Math.min(pg.W - 55, pt.x));
+        picked.y = Math.max(60, Math.min(pg.H - 50, pt.y));
+        syncInsight();
+      }
+      picked = hit || null;
+    },
   });
 
   pg.onKey((ev) => {
@@ -2498,6 +2509,7 @@ function m17(pg) {
 function m18(pg) {
   let pegs = [];
   let dragIdx = -1;
+  let picked = null;
   let cursorPeg = 0;
 
   function loadSquare() {
@@ -2576,6 +2588,16 @@ function m18(pg) {
       }
     },
     up: () => { dragIdx = -1; },
+    // On a phone an up-and-down finger scrolls the page: tap a peg, then tap its new place.
+    click: (pt) => {
+      const hit = pegs.find((o) => dist2(pt.x, pt.y, o.x, o.y) < 24 * 24);
+      if (!hit && picked) {
+        picked.x = Math.max(55, Math.min(460, pt.x));
+        picked.y = Math.max(55, Math.min(355, pt.y));
+        syncInsight();
+      }
+      picked = hit || null;
+    },
   });
 
   pg.setDraw(() => {

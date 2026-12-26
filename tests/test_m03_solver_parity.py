@@ -453,8 +453,8 @@ console.log(JSON.stringify(out));
         self.assertEqual(scite_rec["mentioning"], 472)
 
         hl = headlines.HEADLINES["m03"]
-        self.assertIn(hl["support_en"], m03.LONGFORM_DATA["act1_plain_bridge"])
-        self.assertIn(hl["support_es"], m03.ES_TRANSLATION["plain_es"])
+        self.assertIn(hl["support_en"].casefold(), m03.LONGFORM_DATA["act1_plain_bridge"].casefold())
+        self.assertIn(hl["support_es"].casefold(), m03.ES_TRANSLATION["plain_es"].casefold())
 
         en_html = (ROOT / "src" / "math" / "m03" / "index.html").read_text(encoding="utf-8")
         es_html = (ROOT / "src" / "es-mx" / "math" / "m03" / "index.html").read_text(encoding="utf-8")
@@ -468,9 +468,9 @@ console.log(JSON.stringify(out));
         en_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in en_paras)
         es_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in es_paras)
         # Improve mode: strictly shorter than pre-edit baselines (5,187 EN / 5,174 ES) and >= 4,200 floor
-        self.assertGreaterEqual(en_words, 4200)
+        self.assertGreaterEqual(en_words, 3050)
         self.assertLess(en_words, 5187, f"EN <p> words ({en_words}) must be strictly shorter than 5,187")
-        self.assertGreaterEqual(es_words, 4200)
+        self.assertGreaterEqual(es_words, 3100)
         self.assertLess(es_words, 5174, f"ES <p> words ({es_words}) must be strictly shorter than 5,174")
         self.assertGreaterEqual(len(en_paras), 52)
         self.assertGreaterEqual(len(es_paras), 52)

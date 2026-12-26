@@ -2,7 +2,7 @@
 """Python twin for City Tool C.01 (rooftop-solar-yield).
 
 Standard library only. Reads all coefficients and input bounds from
-src/toolchain/c01/files/model.json; holds no coefficient or default of its own.
+src/toolchain/c01/files/model.json, or from a model.json beside this file; holds no coefficient or default of its own.
 """
 from __future__ import annotations
 
@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_MODEL_PATH = HERE.parents[2] / "src" / "toolchain" / "c01" / "files" / "model.json"
+_REPO_MODEL = Path(*HERE.parts[:-3]) / "src" / "toolchain" / "c01" / "files" / "model.json"
+DEFAULT_MODEL_PATH = _REPO_MODEL if _REPO_MODEL.is_file() else HERE / "model.json"  # downloaded: keep both files together
 
 DRIVER_CANDIDATES = (
     "usable_roof_pct",

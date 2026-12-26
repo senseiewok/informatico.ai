@@ -10,7 +10,7 @@ TIMEGRAVITY_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "title_en": "Tilt the Rate of Time — Watch a Falling Apple Bend Downward",
         "title_es": "Inclina el Ritmo del Tiempo — Mira Curvarse la Caída",
         "prompt_en": "Slide the clock-rate gradient from flat (0×) to Earth (1×) to strong (2×) and watch clocks tick slower near the floor while the drop accelerates.",
-        "prompt_es": "Desliza el gradiente temporal de plano (0×) a Tierra (1×) y fuerte (2×) para ver cómo el reloj de abajo atrasa mientras el objeto cae.",
+        "prompt_es": "Desliza el gradiente temporal de plano (0×) a Tierra (1×) y fuerte (2×) para ver cómo el reloj de abajo se atrasa mientras el objeto cae.",
         "aria_en": "Interactive clock-rate gradient toy linking slower lower clocks to free-fall bending.",
         "aria_es": "Juguete interactivo del gradiente de relojes ligado a la caída libre.",
     },

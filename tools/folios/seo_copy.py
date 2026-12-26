@@ -437,6 +437,18 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
 
 # pillar -> (title_en, description_en, title_es, description_es); titles are complete (brand included).
 PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
+    "latest": (
+        "Latest Essays, Newest First | Informatico.ai",
+        "Every essay in the order it was published, newest first, across engineering, architecture, physics and mathematics, in English and Spanish.",
+        "Lo nuevo: ensayos recientes | Informatico.ai",
+        "Todos los ensayos en el orden en que se publicaron, del más nuevo al más antiguo: ingeniería, arquitectura, física y matemáticas.",
+    ),
+    "specials": (
+        "Specials: Cars, a Basilica and Time | Informatico.ai",
+        "Features built one at a time: the Sagrada Família, the Golf GTI, the MINI JCW and a step-by-step series on time and gravity, each with live models.",
+        "Especiales: autos, una basílica y el tiempo | Informatico.ai",
+        "Páginas hechas una por una: la Sagrada Família, el Golf GTI, el MINI JCW y una serie paso a paso sobre tiempo y gravedad, con modelos interactivos.",
+    ),
     "engineering": (
         "Civil Engineering & Construction Essays | Informatico.ai",
         "Eighteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.",
@@ -487,7 +499,7 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
         "Cómo un laboratorio independiente de código abierto crea ensayos interactivos y comprueba sus valores de modelo con scripts, en público.",
     ),
     "essays": (
-        "Cross-Scale Essays · Shared Laws & Verification | Informatico.ai",
+        "Essays Across Scales · Shared Laws & Verification | Informatico.ai",
         "Twenty-three long-form essays where quantum decoherence, formal proofs, buckling, fracture, waves and transport connect clocks, stone and living matter.",
         "Ensayos entre Escalas · Leyes y Verificación | Informatico.ai",
         "Veintitrés ensayos donde decoherencia cuántica, pruebas formales, pandeo, fractura, ondas y transporte conectan relojes, piedra y materia viva.",
@@ -568,7 +580,7 @@ BOUNTY_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "b04": (
         "Zero-Rebar Vaults and Sky-Cooling: Prize Context",
-        "How Maxwell polyhedral graphic statics in COMPAS and 8–13 μm sky-cooling roofs model zero-rebar vaults; model values only, not a prize entry.",
+        "How Rankine and Maxwell’s polyhedral statics in COMPAS and 8–13 μm sky-cooling roofs model zero-rebar vaults; model values only, not a prize entry.",
         "Bóvedas sin Acero y Enfriamiento: Contexto de Premios",
         "Una explicación de la estática gráfica poliédrica en COMPAS y cubiertas de enfriamiento de 8–13 μm para bóvedas sin acero; solo valores de modelo.",
     ),

@@ -422,8 +422,8 @@ function eImpedanceBragg(pg) {
       p.text("Z₂=9", 364, 120, { align: "center", size: 12, font: "mono", color: pal.ink });
       p.roundRect(80, 178, Math.max(8, refl * 84), 24, 4, pal.minium);
       p.roundRect(312, 178, Math.max(8, trans * 104), 24, 4, pal.verdigris);
-      p.text(`R ${(refl * 100).toFixed(0)}%`, 122, 226, { align: "center", size: 11, font: "mono", color: pal.minium });
-      p.text(`T ${(trans * 100).toFixed(0)}%`, 364, 226, { align: "center", size: 11, font: "mono", color: pal.verdigris });
+      p.text(`R ${(refl * 100).toFixed(0)}%`, 122, 226, { readout: ["Reflected", "Reflejado"], align: "center", size: 11, font: "mono", color: pal.minium });
+      p.text(`T ${(trans * 100).toFixed(0)}%`, 364, 226, { readout: ["Transmitted", "Transmitido"], align: "center", size: 11, font: "mono", color: pal.verdigris });
       drawPanel(p, 476, 56, 238, 286, p.L("TRANSMITTED", "TRANSMITIDO"));
       const sameAsBare = Math.abs(trans - 0.36) < 1e-9;
       const col = trans >= 0.99 ? pal.verdigris : (trans < 0.36 - 1e-9 ? pal.minium : (sameAsBare ? pal.prussian : pal.sienna));
@@ -703,8 +703,8 @@ function eBucklingSnap(pg) {
 
     drawPanel(pg, 476, 56, 238, 286, pg.L("KNOCKDOWN LOAD λ_c", "CARGA ABATIDA λ_c"));
     const col = lam >= 0.9 ? pal.verdigris : (lam >= 0.7 ? pal.sienna : pal.minium);
-    pg.text(`${(lam * 100).toFixed(1)}%`, 595, 146, { align: "center", size: 34, font: "mono", color: col });
-    pg.text(`${pg.L("Linear", "Lineal")}: ${(lamLin * 100).toFixed(1)}%`, 595, 182, { align: "center", size: 11, font: "mono", color: pal.slate });
+    pg.text(`${(lam * 100).toFixed(1)}%`, 595, 146, { readout: ["Knockdown load λ_c", "Carga abatida λ_c"], align: "center", size: 34, font: "mono", color: col });
+    pg.text(`${pg.L("Linear", "Lineal")}: ${(lamLin * 100).toFixed(1)}%`, 595, 182, { readout: true, align: "center", size: 11, font: "mono", color: pal.slate });
     pg.pill(
       lam >= 0.9 ? pg.L("ABOVE 90% FLOOR", "ARRIBA DEL PISO 90%") : pg.L("STEEP KNOCKDOWN", "ABATIMIENTO BRUSCO"),
       595,

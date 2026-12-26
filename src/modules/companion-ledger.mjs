@@ -108,10 +108,8 @@ export function initCompanionAndLedger(scope = document) {
         const v = ro.querySelector(".tp-readout-v");
         if (k && v) readouts[k.textContent.trim()] = v.textContent.trim();
       });
-      const activeLensBtn = mount.querySelector('.tp-lens-btn[aria-pressed="true"]');
       const packet = {
         folio_id: folioId,
-        active_lens: activeLensBtn ? activeLensBtn.textContent.trim() : "1 · 3D Surface",
         parameters: sliders,
         readouts,
         exported_at: new Date().toISOString(),

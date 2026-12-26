@@ -11,7 +11,6 @@
  *  - [data-cs-instrument="kinematic"]   (ES.04): Maxwell-Calladine rank-nullity rigidity vs su(4) microcausality normalizer.
  *  - [data-cs-instrument="island_page"] (ES.05): Unitary QES saddle switch vs subalgebra coarse-graining vs Doob h-transform.
  *  - [data-cs-instrument="wdw_clock"]   (ES.06): 64x64 Page-Wootters clock/branch conditioner & bilateral CPMG parity filter.
- *  - [data-cs-predict]: Predict-before-reveal interactive commitment prompt.
  */
 
 const KB = 1.380649e-23;
@@ -31,36 +30,6 @@ function fmtSci(x) {
   const ax = Math.abs(x);
   if (ax >= 0.01 && ax < 1000) return x.toPrecision(3);
   return x.toExponential(2);
-}
-
-function initPredict(root) {
-  const answer = root.getAttribute("data-answer");
-  const verdict = root.querySelector("[data-cs-verdict]");
-  const buttons = root.querySelectorAll("button[data-choice]");
-  let chosen = null;
-
-  function renderVerdict() {
-    if (!chosen || !verdict) return;
-    const isEs = lang() === "es";
-    const right = chosen === answer;
-    const prefix = right
-      ? (isEs ? "Predicción acertada: " : "Prediction confirmed: ")
-      : (isEs ? "Contraste instructivo: " : "Instructive contrast: ");
-    const explain = root.getAttribute(isEs ? "data-explain-es" : "data-explain-en") || "";
-    verdict.hidden = false;
-    verdict.setAttribute("data-correct", String(right));
-    verdict.textContent = prefix + explain;
-  }
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      chosen = btn.getAttribute("data-choice");
-      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      renderVerdict();
-    });
-  });
-  window.addEventListener("tp-lang-change", renderVerdict);
-  root.setAttribute("data-cs-ready", "true");
 }
 
 function initMesoscopic(root) {
@@ -4727,7 +4696,6 @@ export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
   });
-  once("[data-cs-predict]", initPredict);
   once('[data-cs-instrument="mesoscopic"]', initMesoscopic);
   once('[data-cs-instrument="epistemic"]', initEpistemic);
   once('[data-cs-instrument="tur_pores"]', initTurPores);

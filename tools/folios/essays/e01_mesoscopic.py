@@ -414,44 +414,6 @@ ESSAY: dict = {
         "con el tamizado estérico de Ogston–Amsden de sondas de 100 nm en hidrogeles a 310.15 K."
     ),
     "instrument_kind": "mesoscopic",
-    "predict": {
-        "question_en": (
-            "A 10⁻¹⁴ kg diamond sphere (radius 0.879 µm) falls at 4.0 K through 10⁻¹⁵ Pa helium gas. "
-            "If you double its spatial superposition split Δx from 100 µm to 200 µm, what happens to the "
-            "collisional decoherence rate caused by helium atoms—and how do 4.0 K thermal photons compare?"
-        ),
-        "question_es": (
-            "Una esfera de diamante de 10⁻¹⁴ kg (radio 0.879 µm) cae a 4.0 K en gas helio a 10⁻¹⁵ Pa. "
-            "Si duplicas su separación espacial Δx de 100 µm a 200 µm, ¿qué ocurre con la tasa de decoherencia "
-            "colisional por átomos de helio y cómo se comportan en cambio los fotones térmicos a 4.0 K?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Both rates quadruple (4×), because wider splits always expose superpositions as Δx².",
-                "es": "Ambas tasas se cuadruplican (4×), porque una división mayor siempre expone la superposición como Δx².",
-            },
-            {
-                "id": "b",
-                "en": "Helium gas decoherence stays unchanged (1×, already single-hit saturated), while photon decoherence quadruples (4×).",
-                "es": "La decoherencia por helio no cambia (1×, ya saturada a un solo impacto), mientras la fotónica se cuadruplica (4×).",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "At 4.0 K, helium's thermal de Broglie wavelength is 0.436 nm—more than 200000 times smaller than a "
-            "100 µm split. A single colliding atom already resolves which branch the diamond occupies, saturating "
-            "the kinetic rate at 6.40 × 10⁻³ s⁻¹ regardless of whether Δx is 100 µm or 200 µm (1×). Thermal photons "
-            "at 4.0 K have a 1228 µm wavelength, far wider than Δx, so their dipole localization rate scales as Δx² "
-            "and quadruples (4×)."
-        ),
-        "explain_es": (
-            "A 4.0 K, la longitud de onda térmica de de Broglie del helio es 0.436 nm, más de 200000 veces menor que "
-            "una división de 100 µm. Un solo átomo que choca ya resuelve qué rama ocupa el diamante, saturando la tasa "
-            "cinética en 6.40 × 10⁻³ s⁻¹ tanto en Δx de 100 µm como de 200 µm (1×). Los fotones térmicos a 4.0 K tienen "
-            "longitud de onda de 1228 µm, mucho mayor que Δx, por lo que su localización dipolar escala como Δx² y sube 4×."
-        ),
-    },
     "sections": [
         {
             "id": "thermal-floor",
@@ -466,9 +428,10 @@ ESSAY: dict = {
                         "Picture two spheres of matter, each invisible to the unaided eye yet composed of billions "
                         "of bound atoms. The first is a monocrystalline diamond microsphere of mass 10⁻¹⁴ kg and "
                         "density 3510 kg/m³, giving a radius of 0.879 µm. In tabletop quantum-gravity proposals "
-                        "following Bose et al. (2017) and Schut et al. (2024), that diamond drops inside a 4.0 K "
+                        "following Bose et al. (2017) and Schut et al. (2024), that diamond drops inside a "
                         "cryogenic chamber evacuated to 10⁻¹⁵ Pa while a magnetic gradient splits its center of mass "
-                        "into two spatial branches separated by Δx = 250 µm for 2.5 s. The second object is an "
+                        "into two spatial branches separated by Δx = 250 µm for 2.5 s. This essay works the case at "
+                        "4.0 K. The second object is an "
                         "uncharged dielectric nanoparticle 100 nm in diameter (radius 50 nm, mass 5.50 × 10⁻¹⁹ kg "
                         "at density 1050 kg/m³) immersed in water at 310.15 K (37 °C) inside an entangled polymer "
                         "hydrogel, the canonical probe of Mason and Weitz (1995) and Lai et al. (2009)."
@@ -478,7 +441,8 @@ ESSAY: dict = {
                         "millones de átomos enlazados. La primera es una microesfera monocristalina de diamante con "
                         "masa de 10⁻¹⁴ kg y densidad de 3510 kg/m³, lo que fija un radio de 0.879 µm. En las propuestas "
                         "de gravedad cuántica de mesa que siguen a Bose et al. (2017) y Schut et al. (2024), ese "
-                        "diamante cae dentro de una cámara criogénica a 4.0 K evacuada a 10⁻¹⁵ Pa mientras un gradiente "
+                        "diamante cae dentro de una cámara criogénica evacuada a 10⁻¹⁵ Pa (este ensayo trabaja el caso "
+                        "a 4.0 K) mientras un gradiente "
                         "magnético divide su centro de masa en dos ramas espaciales separadas por Δx = 250 µm durante "
                         "2.5 s. El segundo objeto es una nanopartícula dieléctrica neutra de 100 nm de diámetro (radio "
                         "de 50 nm, masa de 5.50 × 10⁻¹⁹ kg a densidad de 1050 kg/m³) inmersa en agua a 310.15 K (37 °C) "
@@ -1182,7 +1146,7 @@ ESSAY: dict = {
         },
         {
             "id": "ES01-DANIA2024",
-            "citation": "Dania, L., Bykov, D. S., Goschin, M., Teller, M., Kassid, A., & Northup, T. E. — Ultrahigh quality factor of a levitated nanomechanical oscillator, Physical Review Letters 132(13), 133602",
+            "citation": "Dania, L., Bykov, D. S., Goschin, F., Teller, M., Kassid, A., & Northup, T. E. — Ultrahigh quality factor of a levitated nanomechanical oscillator, Physical Review Letters 132(13), 133602",
             "doi": "10.1103/physrevlett.132.133602",
             "year": 2024,
             "role_en": "Verifies linear free-molecular Epstein gas damping down to 7 × 10⁻¹¹ mbar at quality factors above 10¹⁰.",

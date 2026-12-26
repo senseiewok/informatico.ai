@@ -12,6 +12,7 @@ import hashlib
 import html
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build_longform_folios as B  # noqa: E402
+import standalone_checkers  # noqa: E402
 from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.timegravity import (  # noqa: E402
     BOUNDARY_EN,
@@ -193,8 +195,8 @@ PLATE_CAPTIONS = {
         "dos pares de puntos unidos por cuatro líneas a la izquierda, y a la derecha una curva ascendente sobre una recta punteada plana con una banda rayada entre ambas y un punto sobre la curva",
     ),
     "T.06": (
-        "A collapse-time curve falling steeply with mass beside an exclusion bar for R0, with the two bounds and the parameter-free value on the excluded side.",
-        "Una curva de tiempo de colapso que cae abruptamente con la masa junto a una barra de exclusión para R0, con las dos cotas y el valor sin parámetros del lado excluido.",
+        "A collapse-time curve falling steeply with mass beside an exclusion bar for R0, marking the two lower bounds and placing the parameter-free value on the excluded side.",
+        "Una curva de tiempo de colapso que cae abruptamente con la masa junto a una barra de exclusión para R0, que marca las dos cotas inferiores y ubica el valor sin parámetros del lado excluido.",
         "a steep falling curve on the left and a horizontal bar with two tick marks and one dot on its shaded side on the right",
         "una curva que cae abruptamente a la izquierda y una barra horizontal con dos marcas y un punto en su lado sombreado a la derecha",
     ),
@@ -223,20 +225,20 @@ PLATE_CAPTIONS = {
         "una onda oscilante amortiguada a la izquierda, y una curva ascendente con puntos encima en una gráfica de frecuencia contra tiempo de amortiguamiento a la derecha",
     ),
     "T.11": (
-        "Left: the 2 × 2 clock reduced density matrix ρ_S as environmental photons scatter off the split, suppressing off-diagonal coherences as γ^N while leaving the pointer diagonal untouched. Right: the Quantum Darwinism mutual-information plateau I(S : E_k) across k of N = 6 bath modes.",
-        "Izquierda: la matriz de densidad reducida 2 × 2 del reloj ρ_S conforme los fotones del entorno se dispersan en la división, suprimiendo las coherencias fuera de la diagonal como γ^N mientras deja intacta la diagonal puntero. Derecha: la meseta de información mutua del darwinismo cuántico I(S : E_k) a lo largo de k de N = 6 modos del baño.",
-        "four matrix bars on the left where the two off-diagonal bars shrink with bath scattering, and a rising S-shaped mutual-information plateau curve with dots on the right",
-        "cuatro barras matriciales a la izquierda donde las dos barras fuera de la diagonal se encogen con la dispersión del baño, y una curva en S con meseta de información mutua y puntos a la derecha",
+        "Left: a central pointer state surrounded by environmental scattering rings broadcasting radial copies to six surrounding bath modes, with a captured two-mode fragment highlighted. Right: the Quantum Darwinism mutual-information plateau I(S : E_k) rising across k of N = 6 bath modes beside the decaying dashed coherence curve γ^k.",
+        "Izquierda: un estado puntero central rodeado por anillos de dispersión ambiental que difunden copias radiales hacia seis modos del baño, con un fragmento capturado de dos modos resaltado. Derecha: la meseta de información mutua del darwinismo cuántico I(S : E_k) en k de N = 6 modos junto a la curva punteada decreciente de coherencia γ^k.",
+        "a central node inside concentric circles connected by radial spokes to six outer nodes on the left, and a rising S-shaped curve with dots crossing a falling dashed curve on the right",
+        "un nodo central dentro de círculos concéntricos conectado por rayos a seis nodos exteriores a la izquierda, y una curva en S ascendente con puntos que cruza una curva punteada descendente a la derecha",
     ),
     "T.12": (
-        "Left: an electromagnetically transparent dark-matter subhalo flying past a two-node optical clock baseline (Λ_EM = 0), shifting the gravitational potential Φ(r) while leaving photon scattering at zero. Right: the accumulated proper-time step Δτ(t) across the flyby and its asymptotic plateau Δτ_∞ = −(2GM/c²v_0) ln(b_2/b_1).",
-        "Izquierda: un subhalo de materia oscura electromagnéticamente transparente que pasa junto a una línea base de dos relojes ópticos (Λ_EM = 0), desplazando el potencial gravitatorio Φ(r) sin dispersar fotones. Derecha: el escalón acumulado de tiempo propio Δτ(t) durante el sobrevuelo y su meseta asintótica Δτ_∞ = −(2GM/c²v_0) ln(b_2/b_1).",
-        "a trajectory passing two clock circles on the left, and a smooth step-shaped curve of accumulated proper-time difference against time on the right",
-        "una trayectoria que pasa junto a dos círculos de reloj a la izquierda, y una curva suave en forma de escalón de diferencia de tiempo propio acumulada contra el tiempo a la derecha",
+        "Left: an electromagnetically transparent dark-matter mass surrounded by gravitational-potential rings flying past a two-node optical clock baseline (Λ_EM = 0). Right: the peaked differential gravitational-redshift pulse across the flyby alongside the smooth accumulated proper-time step Δτ(t) approaching its plateau.",
+        "Izquierda: una masa de materia oscura electromagnéticamente transparente rodeada de anillos de potencial gravitatorio que pasa junto a una línea base de dos relojes ópticos (Λ_EM = 0). Derecha: el pulso diferencial de corrimiento al rojo gravitatorio durante el sobrevuelo junto al escalón suave acumulado de tiempo propio Δτ(t) que se acerca a su meseta.",
+        "concentric potential rings along a vertical trajectory beside two clock circles on the left, and a peaked pulse curve with dots alongside a smooth step-shaped curve on the right",
+        "anillos concéntricos de potencial sobre una trayectoria vertical junto a dos círculos de reloj a la izquierda, y una curva en forma de pulso con puntos junto a una curva suave en escalón a la derecha",
     ),
     "T.13": (
-        "Left: an oscillatory binary-merger gravitational wave riding onto Christodoulou's permanent DC displacement memory step Δh_char = G E_rad / (c⁴ D_L), shifting proper arm separation by ΔL = (1/2) L_0 Δh. Right: Weinberg's spin-2 soft Ward residual and the Standard Model chiral and mixed gauge–gravitational anomaly polynomials crossing zero together exclusively at N_c = 3 quark colours.",
-        "Izquierda: una onda gravitacional oscilatoria de fusión binaria montada sobre el escalón permanente de memoria de desplazamiento de Christodoulou Δh_char = G E_rad / (c⁴ D_L), desplazando la separación propia del brazo en ΔL = (1/2) L_0 Δh. Derecha: el residuo blando de Ward de espín 2 de Weinberg y los polinomios de anomalías quirales y mixtas del Modelo Estándar cruzando cero simultáneamente en N_c = 3 colores de quarks.",
+        "Left: an oscillatory binary-merger gravitational wave riding onto Christodoulou\'s permanent DC displacement memory step Δh_char = G E_rad / (c⁴ D_L), shifting proper arm separation by ΔL = (1/2) L_0 Δh. Right: for fixed observed Standard Model hypercharges, the flat mixed gravitational trace Tr[6Y] = 0 and the chiral SU(2)_L²U(1)_Y and scaled U(1)_Y³ anomaly lines intersecting zero together solely at N_c = 3 quark colours.",
+        "Izquierda: una onda gravitacional oscilatoria de fusión binaria montada sobre el escalón permanente de memoria de desplazamiento de Christodoulou Δh_char = G E_rad / (c⁴ D_L), desplazando la separación propia del brazo en ΔL = (1/2) L_0 Δh. Derecha: con las hipercargas observadas fijas del Modelo Estándar, la traza gravitacional mixta plana Tr[6Y] = 0 y las rectas de anomalías quirales SU(2)_L²U(1)_Y y U(1)_Y³ escalada coincidiendo todas en cero únicamente en N_c = 3 colores de quarks.",
         "an oscillating gravitational wave settling onto a permanent upward step on the left, and anomaly residual lines crossing zero together at N_c equals 3 on the right",
         "una onda gravitacional oscilante que se asienta en un escalón permanente hacia arriba a la izquierda, y líneas de residuos de anomalías que cruzan cero juntas en N_c igual a 3 a la derecha",
     ),
@@ -402,25 +404,6 @@ def worldline_instrument(page: dict) -> str:
     </section>"""
 
 
-def predict_block(page: dict) -> str:
-    """Pedagogy: predict before reveal. A static question without scripts; with scripts, the chosen answer gets a verdict."""
-    pr = page.get("predict")
-    if not pr:
-        return ""
-    slug = plate_slug(page)
-    opts = "\n".join(
-        f'          <button type="button" class="tp-step-btn" data-tg-option="{i}" aria-pressed="false" data-en="{a(en)}" data-es="{a(es)}">{t(en)}</button>'
-        for i, (en, es) in enumerate(pr["options"])
-    )
-    return f"""      <div class="tg-predict" data-tg-predict data-tg-answer="{pr['answer']}" role="group" aria-labelledby="tg-predict-q-{slug}">
-        <p id="tg-predict-q-{slug}" class="tg-predict-q"><span class="tg-predict-kicker" data-en="Predict before you reveal" data-es="Predice antes de revelar">Predict before you reveal</span> {bi("span", pr["q_en"], pr["q_es"])}</p>
-        <div class="tg-btn-row">
-{opts}
-        </div>
-        <p class="tg-predict-verdict" data-tg-verdict hidden aria-live="polite" data-tg-reveal-en="{a(pr['reveal_en'])}" data-tg-reveal-es="{a(pr['reveal_es'])}"></p>
-      </div>"""
-
-
 def gps_instrument(page: dict) -> str:
     ins = page["instrument"]
     beta0 = 0.6
@@ -439,7 +422,6 @@ def gps_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="gps" data-tg-gm="{GM_EARTH}" data-tg-rearth="{R_EARTH}" aria-labelledby="tg-instrument-heading-t02">
       <h2 id="tg-instrument-heading-t02" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 440" role="img" aria-labelledby="tg-stage-title-t02 tg-stage-desc-t02">
           <title id="tg-stage-title-t02">A light clock at rest and in motion, and the GPS clock budget computed from three constants</title>
           <desc id="tg-stage-desc-t02">Left: two mirrors with a photon bouncing between them; at rest the path is vertical, in motion it is a longer zigzag, so the tick takes longer by the Lorentz factor. Right: Earth, a satellite on its orbit, and three bars: the gravitational gain of the satellite clock, its velocity loss and the net, in microseconds per day; a fourth bar shows the pseudorange error after one uncorrected day.</desc>
@@ -541,7 +523,6 @@ def poisson_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="poisson" data-tg-gm="{GM_EARTH}" data-tg-rearth="{R_EARTH}" data-tg-gnewton="{G_NEWTON}" aria-labelledby="tg-instrument-heading-t03">
       <h2 id="tg-instrument-heading-t03" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 440" role="img" aria-labelledby="tg-stage-title-t03 tg-stage-desc-t03">
           <title id="tg-stage-title-t03">A mass and the clock-rate map around it from Poisson's equation, and two bodies of different composition falling together</title>
           <desc id="tg-stage-desc-t03">Left: a disc for the mass with concentric rings, darker and thicker where the potential is deeper and clocks run slower, and a small curve of the potential against radius below. Right: two bodies released from the same height above a ground line fall together; a readout gives their separation.</desc>
@@ -639,7 +620,6 @@ def pw_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="pw" data-tg-d="{d}" data-tg-k="1" aria-labelledby="tg-instrument-heading-t07">
       <h2 id="tg-instrument-heading-t07" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t07 tg-stage-desc-t07" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}" data-ty0="{ty0}" data-th="{th}">
           <title id="tg-stage-title-t07">A stationary Page–Wootters state as a grid, and the Schrödinger curve its conditional probabilities trace</title>
           <desc id="tg-stage-desc-t07">Left: a grid with one row per clock reading and two columns for the qubit's plus-x and minus-x components; the shading does not change because the global state is stationary. Right: the probability of plus-x given each clock reading, dots on a cosine-squared curve. A different clock basis gives a flat line at one half.</desc>
@@ -706,7 +686,6 @@ def zych_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="zych" data-tg-g="{G0}" aria-labelledby="tg-instrument-heading-t04">
       <h2 id="tg-instrument-heading-t04" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t04 tg-stage-desc-t04" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}">
           <title id="tg-stage-title-t04">Two interferometer arms at different heights with a clock on each, and the visibility against height difference</title>
           <desc id="tg-stage-desc-t04">Left: two horizontal arms one above the other, each with a clock face; the lower clock accumulates less proper time. Right: the interferometric visibility from one down to zero against the height difference from zero to ten metres, with a marker at the chosen setting.</desc>
@@ -785,7 +764,6 @@ def dp_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="dp" aria-labelledby="tg-instrument-heading-t06">
       <h2 id="tg-instrument-heading-t06" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t06 tg-stage-desc-t06" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}" data-bx0="{bx0}" data-bx1="{bx1}">
           <title id="tg-stage-title-t06">The Diósi–Penrose collapse time against mass, and the exclusion bar for the nuclear density size R0</title>
           <desc id="tg-stage-desc-t06">Left: a curve of the model's collapse time against mass on log scales, falling steeply as mass grows. Right: a horizontal bar for R0 from one picometre to one nanometre; the region below the Gran Sasso bound is shaded as excluded, the XENONnT bound sits further right, and the parameter-free value sits deep in the excluded region.</desc>
@@ -902,7 +880,6 @@ def bmv_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="bmv" aria-labelledby="tg-instrument-heading-t05">
       <h2 id="tg-instrument-heading-t05" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t05 tg-stage-desc-t05" data-lx0="{lx0}" data-lx1="{lx1}" data-ya="{ya}" data-yb="{yb}" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}" data-tmax="{T_MAX}">
           <title id="tg-stage-title-t05">Two masses each in two places with four branch lines, and entanglement against hold time for three channels</title>
           <desc id="tg-stage-desc-t05">Left: mass A in two positions on an upper row and mass B in two positions on a lower row, joined by four lines labelled with their separations in micrometres. Right: entanglement from zero to one against hold time from zero to thirty seconds, with a rising curve for the quantum channel, a dashed flat line at zero for the classical LOCC channel, and a hatched band between them for the disputed classical non-LOCC channel; a marker sits on the followed channel at the chosen hold time.</desc>
@@ -1027,7 +1004,6 @@ def page_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="page" data-tg-toyn="{N}" aria-labelledby="tg-instrument-heading-t10">
       <h2 id="tg-instrument-heading-t10" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t10 tg-stage-desc-t10" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}" data-ymax="{ymax}">
           <title id="tg-stage-title-t10">Hawking's rising line against Page's curve, with dots from a ten-qubit toy</title>
           <desc id="tg-stage-desc-t10">Entropy of the radiation against the number of emitted qubits. A straight line rises without end. A hill-shaped curve rises with it, peaks at half the qubits and falls back to zero. Dots from random ten-qubit states lie on the hill.</desc>
@@ -1107,7 +1083,6 @@ def horizon_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="horizon" data-tg-xi="{XI_DEFAULT}" data-tg-fockd="{FOCK_D}" aria-labelledby="tg-instrument-heading-t08">
       <h2 id="tg-instrument-heading-t08" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t08 tg-stage-desc-t08" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}" data-cx="{cx}" data-cy="{cy}">
           <title id="tg-stage-title-t08">Rindler causal horizon and accelerated worldline beside the Planck thermal occupation spectrum of the right wedge</title>
           <desc id="tg-stage-desc-t08">Left: spacetime diagram with null horizons X = ±cT, the accelerated clock hyperbola in the right wedge, and entangled mode partners across the horizon. Right: Fock occupation probabilities p_n of the reduced density matrix matching the Planck curve.</desc>
@@ -1128,7 +1103,7 @@ def horizon_instrument(page: dict) -> str:
           <text x="{px0 - 8}" y="{py0 + 4}" text-anchor="end" font-size="10">1.0</text>
           <text x="{px0 - 8}" y="{(py0 + py1) / 2 + 4:.0f}" text-anchor="end" font-size="10">0.5</text>
           <text x="{px0 - 8}" y="{py1 + 4}" text-anchor="end" font-size="10">0</text>
-          <text x="{px0}" y="{py0 - 12}" font-size="11" data-en="Reduced-state Fock weights pₙ = (1 − e⁻ᵝ)e⁻ⁿᵝ" data-es="Pesos de Fock del estado reducido pₙ = (1 − e⁻ᵝ)e⁻ⁿᵝ">Reduced-state Fock weights pₙ = (1 − e⁻ᵝ)e⁻ⁿᵝ</text>
+          <text x="{px0}" y="{py0 - 12}" font-size="11" data-en="Reduced-state Fock weights pₙ = (1 − exp(−ξ)) exp(−nξ)" data-es="Pesos de Fock del estado reducido pₙ = (1 − exp(−ξ)) exp(−nξ)">Reduced-state Fock weights pₙ = (1 − exp(−ξ)) exp(−nξ)</text>
           <path class="tg-planck-curve" d="{planck_path}" fill="none" stroke="var(--tp-minium)" stroke-width="2" stroke-dasharray="5 3"/>
           <g class="tg-fock-bars">{''.join(bars)}</g>
         </svg>
@@ -1205,7 +1180,6 @@ def kerr_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="kerr" data-tg-qnm="{qnm_json}" aria-labelledby="tg-instrument-heading-t09">
       <h2 id="tg-instrument-heading-t09" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t09 tg-stage-desc-t09" data-lx0="{lx0}" data-lx1="{lx1}" data-lyc="{lyc}" data-rx0="{rx0}" data-rx1="{rx1}" data-ry0="{ry0}" data-ry1="{ry1}">
           <title id="tg-stage-title-t09">Kerr ringdown damped sinusoid for the fundamental (2,2,0) mode and first overtone (2,2,1), beside the frequency–damping trajectory</title>
           <desc id="tg-stage-desc-t09">Left: ringdown strain h(t) over 18 milliseconds showing the fundamental tone and faster-decaying first overtone. Right: the Kerr spin trajectory in frequency versus damping time from chi = 0 to chi = 0.90.</desc>
@@ -1296,7 +1270,6 @@ def einselection_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="einselection" data-tg-n="{N}" aria-labelledby="tg-instrument-heading-t11">
       <h2 id="tg-instrument-heading-t11" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t11 tg-stage-desc-t11" data-ly0="{ly0}" data-ly1="{ly1}" data-rx0="{rx0}" data-rx1="{rx1}" data-ry0="{ry0}" data-ry1="{ry1}">
           <title id="tg-stage-title-t11">Clock reduced density matrix coherences beside the Quantum Darwinism mutual-information plateau across six environmental modes</title>
           <desc id="tg-stage-desc-t11">Left: four vertical bars for the clock's reduced density matrix elements; the two pointer diagonal populations stay at 0.5 while the two off-diagonal coherences shrink as gamma to the sixth power. Right: mutual information I(S:E_k) rising to the one-bit classical plateau at small k and jumping to two bits at k = N.</desc>
@@ -1381,7 +1354,6 @@ def dark_clock_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="dark_clock" aria-labelledby="tg-instrument-heading-t12">
       <h2 id="tg-instrument-heading-t12" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t12 tg-stage-desc-t12" data-rx0="{rx0}" data-rx1="{rx1}" data-ry0="{ry0}" data-ry1="{ry1}">
           <title id="tg-stage-title-t12">An electromagnetically transparent mass flying past two optical clocks and the accumulated gravitational proper-time step</title>
           <desc id="tg-stage-desc-t12">Left: a dark subhalo trajectory passing clock 1 at impact parameter b_1 and clock 2 at b_2 with zero photon scattering. Right: the accumulated proper-time step Delta tau(t) approaching the logarithmic plateau -(2GM/c^2 v_0) ln(b_2/b_1).</desc>
@@ -1397,7 +1369,7 @@ def dark_clock_instrument(page: dict) -> str:
           <circle cx="355" cy="245" r="11" fill="var(--tp-verdigris)"/>
           <text x="355" y="226" text-anchor="middle" font-size="9.5" fill="var(--tp-verdigris)" data-en="Clock 2 (b₂)" data-es="Reloj 2 (b₂)">Clock 2 (b₂)</text>
           <text x="235" y="330" text-anchor="middle" font-size="9.5" fill="var(--tp-graphite)" data-en="Planck 2018: Ω_c / Ω_b = 5.36 ± 0.06 (84.3 % dark)" data-es="Planck 2018: Ω_c / Ω_b = 5.36 ± 0.06 (84.3 % oscura)">Planck 2018: Ω_c / Ω_b = 5.36 ± 0.06 (84.3 % dark)</text>
-          <text x="{(rx0 + rx1) / 2:.0f}" y="38" text-anchor="middle" font-size="11" font-weight="700" data-en="Proper-time step Δτ(T) = −(2GM/c²v₀) ln(b₂/b₁)" data-es="Escalón de tiempo propio Δτ(T) = −(2GM/c²v₀) ln(b₂/b₁)">Proper-time step Δτ(T) = −(2GM/c²v₀) ln(b₂/b₁)</text>
+          <text x="{(rx0 + rx1) / 2:.0f}" y="38" text-anchor="middle" font-size="11" font-weight="700" data-en="Proper-time step Δτ(T) → Δτ_∞ = −(2GM/c²v₀) ln(b₂/b₁)" data-es="Escalón de tiempo propio Δτ(T) → Δτ_∞ = −(2GM/c²v₀) ln(b₂/b₁)">Proper-time step Δτ(T) → Δτ_∞ = −(2GM/c²v₀) ln(b₂/b₁)</text>
           <line class="tg-axis" x1="{rx0}" y1="{ry0}" x2="{rx0}" y2="{ry1}"/>
           <line class="tg-axis" x1="{rx0}" y1="{ry0 + 30}" x2="{rx1}" y2="{ry0 + 30}" stroke-dasharray="4 3"/>
           <line class="tg-axis" x1="{rx0}" y1="{ry1 - 30}" x2="{rx1}" y2="{ry1 - 30}" stroke="var(--tp-verdigris)" stroke-dasharray="4 3"/>
@@ -1485,7 +1457,6 @@ def holonomy_soft_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="holonomy_soft" aria-labelledby="tg-instrument-heading-t13">
       <h2 id="tg-instrument-heading-t13" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t13 tg-stage-desc-t13" data-lx0="{lx0}" data-lx1="{lx1}" data-ly0="{ly0}" data-ly1="{ly1}" data-rx0="{rx0}" data-rx1="{rx1}" data-ry0="{ry0}" data-ry1="{ry1}" data-rymid="{ry_mid}">
           <title id="tg-stage-title-t13">Gravitational-wave displacement memory step and infrared gauge-gravity Ward and anomaly residuals</title>
           <desc id="tg-stage-desc-t13">Left: oscillatory merger wave plus permanent DC memory strain step Delta h_char = G E_rad / (c^4 D_L). Right: Weinberg s=2 soft Ward residual and the Standard Model chiral and mixed gravitational anomaly traces vanishing together at N_c = 3.</desc>
@@ -1527,7 +1498,7 @@ def holonomy_soft_instrument(page: dict) -> str:
           <span class="tp-readout-v" data-tg-read="ward">{soft['s2_ward_vector_rel_norm']:.2e} (η = 0)</span>
         </div>
         <div class="tp-readout-box" data-alert="false">
-          <span class="tp-readout-k" data-en="Memory Δh_char · ΔL (4 km LIGO / 2.5 Gm LISA)" data-es="Memoria Δh_char · ΔL (4 km LIGO / 2.5 Gm LISA)">Memory Δh_char · ΔL (4 km LIGO / 2.5 Gm LISA)</span>
+          <span class="tp-readout-k" data-en="Memory Δh_char · ΔL (4 km LIGO)" data-es="Memoria Δh_char · ΔL (4 km LIGO)">Memory Δh_char · ΔL (4 km LIGO)</span>
           <span class="tp-readout-v" data-tg-read="mem">{dh_c:.2e} · {dl_c:.2e} m</span>
         </div>
         <div class="tp-readout-box" data-tg-readout-box="anom" data-alert="false">
@@ -1612,12 +1583,12 @@ def plate_d(page: dict) -> str:
             "p2_on1_es": "La suma de campo débil y Schwarzschild",
             "p2_on2_en": "agree to within 0.3 µs/day in GPS orbit.",
             "p2_on2_es": "exacto coinciden a 0.3 µs/día en órbita GPS.",
-            "p2_off_en": "▼ Knockout: drop the height term (ΔΦ → 0)",
-            "p2_off_es": "▼ Apagado: quitar el término de altura (ΔΦ → 0)",
-            "p2_off1_en": "Leaves only −7.2 µs/day; navigation",
-            "p2_off1_es": "Deja solo −7.2 µs/día; la navegación",
-            "p2_off2_en": "drifts by c · 45.7 µs ≈ 13.7 km/day.",
-            "p2_off2_es": "deriva por c · 45.7 µs ≈ 13.7 km/día.",
+            "p2_off_en": "▼ Knockout: leave clock uncorrected",
+            "p2_off_es": "▼ Apagado: dejar el reloj sin corregir",
+            "p2_off1_en": "Offset +38.4 µs/day; pseudorange",
+            "p2_off1_es": "Queda +38.4 µs/día; pseudodistancia",
+            "p2_off2_en": "drifts by c · 38.4 µs ≈ 11.5 km/day.",
+            "p2_off2_es": "deriva por c · 38.4 µs ≈ 11.5 km/día.",
             "p3_ok_en": "✓ DOUBLE-ENTRY GPS BUDGET",
             "p3_ok_es": "✓ PRESUPUESTO GPS DE DOBLE ENTRADA",
             "p3_ok1_en": "+45.65 − 7.21 = +38.4 µs/day (11.5 km/d)",
@@ -1625,15 +1596,15 @@ def plate_d(page: dict) -> str:
             "p3_ok2_en": "|weak − exact| < 0.3 µs/day",
             "p3_ok2_es": "|débil − exacto| < 0.3 µs/día",
             "p3_bad_en": "⚠ PLANTED DEFECT: WRONG SIGN ON HEIGHT",
-            "p3_bad_es": "⚠ DEFECTO PLANTADO: SIGNO ERRÓNEO EN LA ALTURA",
+            "p3_bad_es": "⚠ DEFECTO PLANTADO: SIGNO ERRÓNEO EN ALTURA",
             "p3_bad1_en": "−ΔΦ/c² gives −52.9 µs/day;",
             "p3_bad1_es": "−ΔΦ/c² da −52.9 µs/día;",
             "p3_bad2_en": "rejected against the Schwarzschild metric.",
             "p3_bad2_es": "rechazado frente a la métrica de Schwarzschild.",
             "foot_en": "PLATE T.02-D · VISUAL INTUITION BRIDGE → dτ/dt ≈ 1 + ΔΦ/c² − v²/(2c²) · GPS net +38.4 µs/day · Δr = 20,184 km",
             "foot_es": "LÁMINA T.02-D · PUENTE DE INTUICIÓN VISUAL → dτ/dt ≈ 1 + ΔΦ/c² − v²/(2c²) · neto GPS +38.4 µs/día · Δr = 20,184 km",
-            "cap_en": "Plate T.02-D · Visual Intuition Bridge: one clock law carries both the height speedup (+45.7 µs/day) and the speed slowing (−7.2 µs/day); the knockout drops the height term and the planted defect flips the height sign.",
-            "cap_es": "Lámina T.02-D · Puente de Intuición Visual: una sola ley del reloj lleva tanto el adelanto por altura (+45.7 µs/día) como el atraso por velocidad (−7.2 µs/día); el apagado quita la altura y el defecto plantado invierte el signo de la altura.",
+            "cap_en": "Plate T.02-D · Visual Intuition Bridge: one clock law carries both the height speedup (+45.7 µs/day) and the speed slowing (−7.2 µs/day); the knockout leaves the net offset uncorrected and the planted defect flips the height sign.",
+            "cap_es": "Lámina T.02-D · Puente de Intuición Visual: una sola ley del reloj lleva tanto el adelanto por altura (+45.7 µs/día) como el atraso por velocidad (−7.2 µs/día); el apagado deja el desfase neto sin corregir y el defecto plantado invierte el signo de la altura.",
         },
         "t03": {
             "title_en": "Plate T.03-D Visual Intuition Bridge: mass shapes the radial clock well via Poisson's equation and two different bodies fall side by side",
@@ -1665,8 +1636,8 @@ def plate_d(page: dict) -> str:
             "p2_off2_es": "marcha igual y ningún cuerpo de prueba cae.",
             "p3_ok_en": "✓ POISSON & EQUIVALENCE (η = 0)",
             "p3_ok_es": "✓ POISSON Y EQUIVALENCIA (η = 0)",
-            "p3_ok1_en": "max |Φ_num − Φ_exact| / |Φ| < 10⁻⁴",
-            "p3_ok1_es": "máx |Φ_num − Φ_exacto| / |Φ| < 10⁻⁴",
+            "p3_ok1_en": "max |Φ_num − Φ_exact| / |Φ| < 2×10⁻³",
+            "p3_ok1_es": "máx |Φ_num − Φ_exacto| / |Φ| < 2×10⁻³",
             "p3_ok2_en": "two-body separation = 0 (< 10⁻¹² m)",
             "p3_ok2_es": "separación entre dos cuerpos = 0 (< 10⁻¹² m)",
             "p3_bad_en": "⚠ PLANTED DEFECT: η = 10⁻³",
@@ -1675,8 +1646,8 @@ def plate_d(page: dict) -> str:
             "p3_bad1_es": "Una caída dependiente de la composición",
             "p3_bad2_en": "pair by 4.9 mm in 1 s; verifier rejects.",
             "p3_bad2_es": "separa el par 4.9 mm en 1 s; se rechaza.",
-            "foot_en": "PLATE T.03-D · VISUAL INTUITION BRIDGE → ∇²Φ = 4πGρ · g₀₀ = −(1 + 2Φ/c²) · MICROSCOPE |η| ≤ 1.5 × 10⁻¹⁵",
-            "foot_es": "LÁMINA T.03-D · PUENTE DE INTUICIÓN VISUAL → ∇²Φ = 4πGρ · g₀₀ = −(1 + 2Φ/c²) · MICROSCOPE |η| ≤ 1.5 × 10⁻¹⁵",
+            "foot_en": "PLATE T.03-D · VISUAL INTUITION BRIDGE → ∇²Φ = 4πGρ · g₀₀ ≈ −(1 + 2Φ/c²) · MICROSCOPE η = (−1.5 ± 2.3 ± 1.5) × 10⁻¹⁵",
+            "foot_es": "LÁMINA T.03-D · PUENTE DE INTUICIÓN VISUAL → ∇²Φ = 4πGρ · g₀₀ ≈ −(1 + 2Φ/c²) · MICROSCOPE η = (−1.5 ± 2.3 ± 1.5) × 10⁻¹⁵",
             "cap_en": "Plate T.03-D · Visual Intuition Bridge: mass bends the clock rate through Poisson's equation (left and center), and the equivalence principle demands that every test body follow the same curve (right).",
             "cap_es": "Lámina T.03-D · Puente de Intuición Visual: la masa curva el ritmo del reloj mediante la ecuación de Poisson (izquierda y centro), y el principio de equivalencia exige que todo cuerpo siga la misma curva (derecha).",
         },
@@ -1884,26 +1855,26 @@ def plate_d(page: dict) -> str:
             "p2_on_es": "▲ Traza parcial activa: tanh r = exp(−πcω/a)",
             "p2_on1_en": "Diagonal weights match Planck/Gibbs to",
             "p2_on1_es": "Los pesos diagonales igualan a Planck/Gibbs",
-            "p2_on2_en": "< 10⁻¹²; ∫ dM/(k_B T_H) = A / (4 ℓ_P²).",
-            "p2_on2_es": "a < 10⁻¹²; ∫ dM/(k_B T_H) = A / (4 ℓ_P²).",
-            "p2_off_en": "▼ Knockout: drop the 2π Euclidean period",
-            "p2_off_es": "▼ Apagado: quitar el factor 2π del periodo",
-            "p2_off1_en": "Setting κ → a/c instead of a/(2πc)",
-            "p2_off1_es": "Poner κ → a/c en lugar de a/(2πc)",
-            "p2_off2_en": "shifts T_H by 2π and breaks A/(4ℓ_P²).",
-            "p2_off2_es": "desplaza T_H por 2π y rompe A/(4ℓ_P²).",
+            "p2_on2_en": "< 10⁻¹²; ∫ c² dM/(k_B T_H) = A / (4 ℓ_P²).",
+            "p2_on2_es": "a < 10⁻¹²; ∫ c² dM/(k_B T_H) = A / (4 ℓ_P²).",
+            "p2_off_en": "▼ Knockout: sever horizon entanglement",
+            "p2_off_es": "▼ Apagado: cortar entrelazamiento del horizonte",
+            "p2_off1_en": "Product state |0_L⟩ ⊗ |0_R⟩ across horizon",
+            "p2_off1_es": "Estado producto |0_L⟩ ⊗ |0_R⟩ en el horizonte",
+            "p2_off2_en": "collapses thermal tail and S(ρ_R) → 0.",
+            "p2_off2_es": "colapsa la cola térmica y S(ρ_R) → 0.",
             "p3_ok_en": "✓ GIBBS WEIGHTS & FIRST LAW",
             "p3_ok_es": "✓ PESOS DE GIBBS Y PRIMERA LEY",
             "p3_ok1_en": "max |p_n − p_Gibbs| < 10⁻¹² · S_vN = S_Pl",
             "p3_ok1_es": "máx |p_n − p_Gibbs| < 10⁻¹² · S_vN = S_Pl",
             "p3_ok2_en": "|S_quad − A/(4ℓ_P²)| / S < 10⁻¹⁰",
             "p3_ok2_es": "|S_cuad − A/(4ℓ_P²)| / S < 10⁻¹⁰",
-            "p3_bad_en": "⚠ PLANTED DEFECT: MISSING 2π FACTOR",
-            "p3_bad_es": "⚠ DEFECTO PLANTADO: FALTA EL FACTOR 2π",
-            "p3_bad1_en": "Dropping 2π yields S = A / (8π ℓ_P²);",
-            "p3_bad1_es": "Omitir 2π arroja S = A / (8π ℓ_P²);",
-            "p3_bad2_en": "verifier rejects the first-law mismatch.",
-            "p3_bad2_es": "el verificador rechaza el desajuste.",
+            "p3_bad_en": "⚠ PLANTED DEFECT: UNENTANGLED VACUUM",
+            "p3_bad_es": "⚠ DEFECTO PLANTADO: VACÍO SIN ENTRELAZAR",
+            "p3_bad1_en": "Product state |0_L⟩ ⊗ |0_R⟩ gives S(ρ_R) = 0;",
+            "p3_bad1_es": "El estado |0_L⟩ ⊗ |0_R⟩ arroja S(ρ_R) = 0;",
+            "p3_bad2_en": "verifier rejects the 0.082 Planck mismatch.",
+            "p3_bad2_es": "el verificador rechaza el desajuste de Planck.",
             "foot_en": "PLATE T.08-D · VISUAL INTUITION BRIDGE → T_U = ħa/(2πck_B) · T_H = ħc³/(8πGMk_B) · S_BH = k_B A/(4ℓ_P²) · 1 M_☉ → 61.7 nK",
             "foot_es": "LÁMINA T.08-D · PUENTE DE INTUICIÓN VISUAL → T_U = ħa/(2πck_B) · T_H = ħc³/(8πGMk_B) · S_BH = k_B A/(4ℓ_P²) · 1 M_☉ → 61.7 nK",
             "cap_en": "Plate T.08-D · Visual Intuition Bridge: tracing over the hidden Rindler wedge turns a pure two-mode state into an exact Gibbs thermal state (left and center), and integrating the first law recovers the quarter-area entropy (right).",
@@ -1912,7 +1883,7 @@ def plate_d(page: dict) -> str:
         "t09": {
             "title_en": "Plate T.09-D Visual Intuition Bridge: a struck Kerr horizon rings at frequencies and damping times locked by mass M and spin chi alone",
             "title_es": "Lámina T.09-D Puente de Intuición Visual: un horizonte de Kerr golpeado resuena a frecuencias y tiempos de caída fijados solo por la masa M y el espín chi",
-            "p1_h_en": "Two bells cast from two numbers",
+            "p1_h_en": "One bell cast from two numbers",
             "p1_h_es": "Una campana fundida con dos números",
             "p1_l1_en": "Mass M sets the pitch scale 1/M; spin χ",
             "p1_l1_es": "La masa M fija la escala 1/M; el espín χ",
@@ -1921,7 +1892,7 @@ def plate_d(page: dict) -> str:
             "p1_art": (
                 '<path d="M 44 140 C 58 104, 72 176, 86 116 S 114 162, 128 130 S 156 148, 180 138 L 248 140" fill="none" stroke="var(--tp-prussian)" stroke-width="2.2"/>'
                 '<path d="M 44 140 C 56 114, 68 164, 82 132 S 108 144, 140 140 L 248 140" fill="none" stroke="var(--tp-verdigris)" stroke-width="1.6" stroke-dasharray="3 2"/>'
-                '<text x="150" y="182" text-anchor="middle" font-size="8.3" fill="var(--tp-graphite)" data-en="(2,2,0): 251 Hz, 4.2 ms · (2,2,1): 245 Hz, 1.4 ms" data-es="(2,2,0): 251 Hz, 4.2 ms · (2,2,1): 245 Hz, 1.4 ms">(2,2,0): 251 Hz, 4.2 ms · (2,2,1): 245 Hz, 1.4 ms</text>'
+                '<text x="150" y="182" text-anchor="middle" font-size="8.3" fill="var(--tp-graphite)" data-en="(2,2,0): 273.1 Hz, 3.75 ms · (2,2,1): 266.8 Hz, 1.24 ms" data-es="(2,2,0): 273.1 Hz, 3.75 ms · (2,2,1): 266.8 Hz, 1.24 ms">(2,2,0): 273.1 Hz, 3.75 ms · (2,2,1): 266.8 Hz, 1.24 ms</text>'
             ),
             "p2_on_en": "▲ Exact Kerr radical: √(1 − χ²)",
             "p2_on_es": "▲ Radical exacto de Kerr: √(1 − χ²)",
@@ -1937,8 +1908,8 @@ def plate_d(page: dict) -> str:
             "p2_off2_es": "y desvía el espectro QNM respecto a Leaver.",
             "p3_ok_en": "✓ SMARR & LEAVER BENCHMARK",
             "p3_ok_es": "✓ IDENTIDAD DE SMARR Y LEAVER",
-            "p3_ok1_en": "Smarr residual < 10⁻¹⁴ across χ ∈ [0, 0.95]",
-            "p3_ok1_es": "residuo de Smarr < 10⁻¹⁴ en χ ∈ [0, 0.95]",
+            "p3_ok1_en": "Smarr residual < 10⁻¹³ across χ ∈ [0, 0.90]",
+            "p3_ok1_es": "residuo de Smarr < 10⁻¹³ en χ ∈ [0, 0.90]",
             "p3_ok2_en": "matches Leaver (1985) QNM table to < 0.5 %",
             "p3_ok2_es": "iguala la tabla de Leaver (1985) a < 0.5 %",
             "p3_bad_en": "⚠ PLANTED DEFECT: CORRUPTED RADICAL",
@@ -1947,8 +1918,8 @@ def plate_d(page: dict) -> str:
             "p3_bad1_es": "Reemplazar √(1 − χ²) por √(1 + χ²)",
             "p3_bad2_en": "violates Smarr & Leaver; verifier rejects.",
             "p3_bad2_es": "viola Smarr y Leaver; el verificador falla.",
-            "foot_en": "PLATE T.09-D · VISUAL INTUITION BRIDGE → A(M,χ) = 8π(GM/c²)²(1 + √(1 − χ²)) · 62 M_☉, χ = 0.67 → 250.8 Hz, 4.16 ms",
-            "foot_es": "LÁMINA T.09-D · PUENTE DE INTUICIÓN VISUAL → A(M,χ) = 8π(GM/c²)²(1 + √(1 − χ²)) · 62 M_☉, χ = 0.67 → 250.8 Hz, 4.16 ms",
+            "foot_en": "PLATE T.09-D · VISUAL INTUITION BRIDGE → A(M,χ) = 8π(GM/c²)²(1 + √(1 − χ²)) · 62 M_☉, χ = 0.68 → 273.1 Hz, 3.75 ms",
+            "foot_es": "LÁMINA T.09-D · PUENTE DE INTUICIÓN VISUAL → A(M,χ) = 8π(GM/c²)²(1 + √(1 − χ²)) · 62 M_☉, χ = 0.68 → 273.1 Hz, 3.75 ms",
             "cap_en": "Plate T.09-D · Visual Intuition Bridge: a Kerr horizon's fundamental tone and first overtone are fixed by M and χ alone (left and center), checked against Smarr's identity and Leaver's continued-fraction benchmark (right).",
             "cap_es": "Lámina T.09-D · Puente de Intuición Visual: el modo fundamental y el primer sobretono de un horizonte de Kerr quedan fijados solo por M y χ (izquierda y centro), verificados frente a la identidad de Smarr y la tabla de Leaver (derecha).",
         },
@@ -2032,10 +2003,10 @@ def plate_d(page: dict) -> str:
             "p3_ok1_es": "máx |I_sv − I_Zurek| < 10⁻¹² nats",
             "p3_ok2_en": "Λ ∝ R⁶T⁹ exact · ε = 1 → Λ_EM = 0",
             "p3_ok2_es": "Λ ∝ R⁶T⁹ exacto · ε = 1 → Λ_EM = 0",
-            "p3_bad_en": "⚠ PLANTED DEFECT: SCRAMBLED POINTER",
-            "p3_bad_es": "⚠ DEFECTO PLANTADO: BASE MEZCLADA",
-            "p3_bad1_en": "Rotating Z_S → X_S breaks [Ĥ_int, Z_S]=0",
-            "p3_bad1_es": "Rotar Z_S → X_S rompe [Ĥ_int, Z_S]=0",
+            "p3_bad_en": "⚠ PLANTED DEFECT: UNCOUPLED BATH (θ = 0)",
+            "p3_bad_es": "⚠ DEFECTO PLANTADO: BAÑO DESACOPLADO (θ = 0)",
+            "p3_bad1_en": "Setting θ = 0 leaves |ρ₀₁|/|ρ₀₁(0)| = 1",
+            "p3_bad1_es": "Fijar θ = 0 deja |ρ₀₁|/|ρ₀₁(0)| = 1",
             "p3_bad2_en": "and collapses the Darwinism plateau.",
             "p3_bad2_es": "y destruye la meseta de información.",
             "foot_en": "PLATE T.11-D · VISUAL INTUITION BRIDGE → [Ĥ_int, Π_i] = 0 · I(S:E_k) = h₂(γ^N) + h₂(γ^k) − h₂(γ^{N−k}) · Λ_photon ∝ R⁶T⁹|(ε−1)/(ε+2)|²",
@@ -2079,12 +2050,12 @@ def plate_d(page: dict) -> str:
             "p3_ok1_es": "|Δτ_cuad − Δτ_arsinh| / |Δτ| < 10⁻⁹",
             "p3_ok2_en": "+c² ∂Δτ_∞/∂b₁ = 2GM/(b₁v₀) (< 10⁻⁶)",
             "p3_ok2_es": "+c² ∂Δτ_∞/∂b₁ = 2GM/(b₁v₀) (< 10⁻⁶)",
-            "p3_bad_en": "⚠ PLANTED DEFECT: MISSING FACTOR OF 2",
-            "p3_bad_es": "⚠ DEFECTO PLANTADO: FALTA EL FACTOR 2",
-            "p3_bad1_en": "Halving the arsinh step breaks both",
-            "p3_bad1_es": "Partir por dos el arsinh rompe tanto",
-            "p3_bad2_en": "quadrature and the impulse identity.",
-            "p3_bad2_es": "la cuadratura como el impulso.",
+            "p3_bad_en": "⚠ PLANTED DEFECT: NO GRAVITY (G_dark = 0)",
+            "p3_bad_es": "⚠ DEFECTO PLANTADO: SIN GRAVEDAD (G_dark = 0)",
+            "p3_bad1_en": "Setting G_dark = 0 gives Δτ = 0 across",
+            "p3_bad1_es": "Fijar G_dark = 0 anula Δτ y falla",
+            "p3_bad2_en": "d_c > 0 and fails trajectory quadrature.",
+            "p3_bad2_es": "la cuadratura de trayectoria en d_c > 0.",
             "foot_en": "PLATE T.12-D · VISUAL INTUITION BRIDGE → Ω_c/Ω_b = 5.364 ± 0.065 · Δτ_∞ = −(2GM/c²v₀) ln(b₂/b₁) · T^{μν}_dark → g₀₀ ONLY",
             "foot_es": "LÁMINA T.12-D · PUENTE DE INTUICIÓN VISUAL → Ω_c/Ω_b = 5.364 ± 0.065 · Δτ_∞ = −(2GM/c²v₀) ln(b₂/b₁) · T^{μν}_oscuro → SOLO g₀₀",
             "cap_en": "Plate T.12-D · Visual Intuition Bridge: an electromagnetically dark mass passes unseen through light yet bends the metric (left and center), producing a logarithmic proper-time step verified against Gauss–Legendre quadrature and the transverse impulse identity (right).",
@@ -2217,8 +2188,8 @@ def sigma_ladder(page: dict) -> str:
     schut = by_key["schut2024_z10"]
     xw0, xw1 = xs(schut["hybrid_sigma_c_m"]), xs(SIGMA_ESTIMATE_M)
     parts.append(f'<rect x="{xw0:.1f}" y="{axis_y - 18}" width="{xw1 - xw0:.1f}" height="8" rx="2" fill="var(--tp-prussian)" opacity="0.3" stroke="var(--tp-prussian)" stroke-width="1" stroke-dasharray="3 2"/>')
-    w_en = ("T.05 window: the hybrid model could still reach only the 2024", f"side-by-side geometry, {schut['hybrid_sigma_c_m'] * 1e6:.1f}–{SIGMA_ESTIMATE_M * 1e6:.0f} µm (PROPOSED, model-specific)")
-    w_es = ("Ventana T.05: el modelo híbrido solo podría alcanzar la geometría", f"lado a lado de 2024, {schut['hybrid_sigma_c_m'] * 1e6:.1f}–{SIGMA_ESTIMATE_M * 1e6:.0f} µm (PROPUESTO, específico del modelo)")
+    w_en = ("T.05 window: hybrid model at 21 µm-gap benchmark of the 2024", f"side-by-side geometry, {schut['hybrid_sigma_c_m'] * 1e6:.1f}–{SIGMA_ESTIMATE_M * 1e6:.0f} µm (PROPOSED, model-specific)")
+    w_es = ("Ventana T.05: modelo híbrido en referencia a 21 µm de la propuesta", f"lado a lado de 2024, {schut['hybrid_sigma_c_m'] * 1e6:.1f}–{SIGMA_ESTIMATE_M * 1e6:.0f} µm (PROPUESTO, específico del modelo)")
     for i, (en_line, es_line) in enumerate(zip(w_en, w_es)):
         parts.append(f'<text x="{xw0 - 8:.1f}" y="{axis_y - 28 + 10 * i}" text-anchor="end" font-size="7.8" font-weight="700" fill="var(--tp-prussian)" data-en="{a(en_line)}" data-es="{a(es_line)}">{t(en_line)}</text>')
     # the bounds and the natural cut-off, labels staggered
@@ -2252,7 +2223,7 @@ def sigma_ladder(page: dict) -> str:
             {body}
           </svg>
           <figcaption class="tp-distill-caption">
-            {bi("span", "Plate T.06-L · The σ ladder: three of the bounds from experimental data hold the smearing from below (green, allowed to the right); its authors' natural cut-off and the 2025 letter's entangling range are proposals (blue); the dashed red line is T.05's recast of the experiment's published 95 % limits onto the smeared pull, σ above 33 µm excluded (DERIVED, not a refit). The lighter dashed bar, 13.6 to 33 µm, is T.05's window where the letter's model could still entangle one published geometry, the 2024 side-by-side proposal; it is specific to that model and that geometry, not a bound on σ generally, and it moves or closes if the 2020 data are refit. The bottom row applies the model's formula to a single tubulin, the object the Orch-OR proposal refers to; the page does not assess that proposal. Each rung is a ledger row; the page draws no conclusion beyond the picture.", "Lámina T.06-L · La escalera σ: tres de las cotas desde datos experimentales sostienen el suavizado por abajo (verde, permitido a la derecha); el corte natural de sus autores y el rango de entrelazamiento de la carta de 2025 son propuestas (azul); la línea roja punteada es el recast que T.05 hace de los límites publicados del experimento al 95 % sobre la atracción suavizada, σ por encima de 33 µm excluida (DERIVADO, no un reajuste). La barra discontinua más clara, de 13.6 a 33 µm, es la ventana de T.05 donde el modelo de la carta aún podría entrelazar una geometría publicada, la propuesta lado a lado de 2024; es específica de ese modelo y esa geometría, no una cota de σ en general, y se mueve o se cierra si los datos de 2020 se reajustan. La fila inferior aplica la fórmula del modelo a una sola tubulina, el objeto al que se refiere la propuesta Orch-OR; la página no evalúa esa propuesta. Cada peldaño es una fila del libro de registro; la página no concluye nada más allá de la imagen.")}
+            {bi("span", "Plate T.06-L · The σ ladder: three of the bounds from experimental data hold the smearing from below (green, allowed to the right); its authors' natural cut-off and the 2025 letter's entangling range are proposals (blue); the dashed red line is T.05's recast of the experiment's published 95 % limits onto the smeared pull, σ above 33 µm excluded (DERIVED, not a refit). The lighter dashed bar, 13.6 to 33 µm, is T.05\'s window where the letter\'s model could still entangle the 21 µm-gap benchmark geometry of the 2024 side-by-side proposal (which reaches down to 7.1 µm at its closer 11 µm gap); it is specific to that model and that benchmark geometry, not a bound on σ generally, and it moves or closes if the 2020 data are refit. The bottom row applies the model's formula to a single tubulin, the object the Orch-OR proposal refers to; the page does not assess that proposal. Each rung is a ledger row; the page draws no conclusion beyond the picture.", "Lámina T.06-L · La escalera σ: tres de las cotas desde datos experimentales sostienen el suavizado por abajo (verde, permitido a la derecha); el corte natural de sus autores y el rango de entrelazamiento de la carta de 2025 son propuestas (azul); la línea roja punteada es el recast que T.05 hace de los límites publicados del experimento al 95 % sobre la atracción suavizada, σ por encima de 33 µm excluida (DERIVADO, no un reajuste). La barra discontinua más clara, de 13.6 a 33 µm, es la ventana de T.05 donde el modelo de la carta aún podría entrelazar la geometría de referencia a 21 µm de la propuesta lado a lado de 2024 (que baja hasta 7.1 µm en su separación menor de 11 µm); es específica de ese modelo y esa geometría de referencia, no una cota de σ en general, y se mueve o se cierra si los datos de 2020 se reajustan. La fila inferior aplica la fórmula del modelo a una sola tubulina, el objeto al que se refiere la propuesta Orch-OR; la página no evalúa esa propuesta. Cada peldaño es una fila del libro de registro; la página no concluye nada más allá de la imagen.")}
           </figcaption>
         </figure>"""
 
@@ -2537,13 +2508,27 @@ def spine(page: dict) -> str:
             <h4>{bi("span", te, ts)}</h4>
             {bi("p", be, bs)}
           </div>""")
+    # Each page shows its own governing equation and names the kernels its own verifier imports.
+    own = {
+        "t01": "d²z/dτ² = −(A′(z)/2)(c dt/dτ)²,  A(z) = 1 + 2gz/c²  ⇒  a = −g",
+        "t04": "Δτ = g Δh T/c²,  V = |⟨ψ(τ₁)|ψ(τ₂)⟩| = |cos(ω Δτ/2)|",
+        "t05": "φ = G m² t/(ħ d),  Δφ = φ_LR + φ_RL − φ_LL − φ_RR",
+    }
+    eq = own.get(page["slug"]) or next(b["text"] for b in page["sections"] if b.get("type") == "equation")
+    kick_en, kick_es = (
+        ("GEODESIC WITH NO FORCE TERM", "GEODÉSICA SIN TÉRMINO DE FUERZA") if page["slug"] == "t01"
+        else ("GOVERNING DERIVATION &amp; VERIFIER", "DERIVACIÓN Y VERIFICADOR")
+    )
+    kick_en, kick_es = f"{kick_en} · TIME &amp; GRAVITY {page['code']}", f"{kick_es} · TIEMPO Y GRAVEDAD {page['code']}"
+    eq_html = f'              <p class="tp-theorem-eq tp-theorem-eq--mathml">{get_cached_formula_mathml(eq)}</p>\n'
+    names = sorted(set(re.findall(r"timegravity_kernel\w*", (ROOT / page["verifier"]).read_text(encoding="utf-8"))))
+    kernels = ", ".join(f"<code>tools/{n}.py</code>" for n in names)
     return f"""        <section class="tp-proof-spine" aria-label="Formal derivation and verification spine">
-          <article class="tp-proof-chapter" id="spine-t01">
+          <article class="tp-proof-chapter" id="spine-{page['slug']}">
             {bi("h3", "§ II.1 · The derivation the verifier runs, in four stages", "§ II.1 · La derivación que corre el verificador, en cuatro etapas")}
             <div class="tp-theorem-box" role="region" aria-label="Governing equations and verifier">
-              <span class="tp-kicker" data-en="GEODESIC WITH NO FORCE TERM · TIME &amp; GRAVITY T.01" data-es="GEODÉSICA SIN TÉRMINO DE FUERZA · TIEMPO Y GRAVEDAD T.01">GEODESIC WITH NO FORCE TERM · TIME &amp; GRAVITY T.01</span>
-              <p class="tp-theorem-eq tp-theorem-eq--mathml">{get_cached_formula_mathml("d²z/dτ² = −(A′(z)/2)(c dt/dτ)²,  A(z) = 1 + 2gz/c²  ⇒  a = −g")}</p>
-              <p class="tp-theorem-meta"><strong data-en="Kernel:" data-es="Núcleo:">Kernel:</strong> <code>tools/timegravity_kernel.py</code> · <strong data-en="Verifier:" data-es="Verificador:">Verifier:</strong> <code>{page['verifier']}</code> · <strong data-en="Generator:" data-es="Generador:">Generator:</strong> <code>{page['generator']}</code></p>
+              <span class="tp-kicker" data-en="{kick_en}" data-es="{kick_es}">{kick_en}</span>
+{eq_html}              <p class="tp-theorem-meta"><strong data-en="Kernel:" data-es="Núcleo:">Kernel:</strong> {kernels} · <strong data-en="Verifier:" data-es="Verificador:">Verifier:</strong> <code>{page['verifier']}</code> · <strong data-en="Generator:" data-es="Generador:">Generator:</strong> <code>{page['generator']}</code></p>
             </div>
 {chr(10).join(blocks)}
           </article>
@@ -2857,8 +2842,8 @@ HUMANS_DATA: dict[str, dict] = {
         "lineage_es": "1905–2026 · Einstein · Ives y Stilwell · Pound y Rebka · Kerr · Hafele y Keating · Vessot y Levine · DeWitt · Page y Wootters · Bekenstein, Hawking y Unruh · Zurek, Joos y Zeh · Mather, Clowe y Planck · Haroche y Arndt · Eöt-Wash y HUST · Wineland, Ye, Peik y Huntemann · Brukner y Folman · Bose, Marletto y Vedral · Diósi, Penrose y Curceanu · MICROSCOPE, ALPHA, LIGO/Virgo/KAGRA, LZ y XENONnT",
         "title_en": "The Humans Who Built the Clockwork (1905–2026)",
         "title_es": "Las Personas que Construyeron esta Relojería (1905–2026)",
-        "lead_en": "Across all thirteen steps of this track (T.00–T.12), every equation and every row in the grounding ledger began with human beings: machinists cutting platinum wedges to the micrometer, physicists threading helium bags through brick towers, clockmakers booking airline seats for atomic standards, experimentalists trapping microwave cat states and comparing optical clocks against dark-matter waves, and theorists counting states by hand. Before we step into the instruments, we honor the people whose patience and craft built this record.",
-        "lead_es": "A lo largo de los trece pasos de esta serie (T.00–T.12), cada ecuación y cada fila del libro de registro comenzó con seres humanos: maquinistas que cortaron cuñas de platino al micrómetro, físicos que tendieron bolsas de helio por torres de ladrillo, relojeros que compraron boletos de avión para estándares atómicos, experimentalistas que atraparon estados gato en cavidades y compararon relojes ópticos frente al sector oscuro, y teóricos que contaron estados a mano. Antes de entrar a los instrumentos, honramos a las personas cuya paciencia y oficio construyeron este registro.",
+        "lead_en": "Across all fourteen steps of this track (T.00–T.13), every equation and every row in the grounding ledger began with human beings: machinists cutting platinum wedges to the micrometer, physicists threading helium bags through brick towers, clockmakers booking airline seats for atomic standards, experimentalists trapping microwave cat states and comparing optical clocks against dark-matter waves, and theorists counting states by hand. Before we step into the instruments, we honor the people whose patience and craft built this record.",
+        "lead_es": "A lo largo de los catorce pasos de esta serie (T.00–T.13), cada ecuación y cada fila del libro de registro comenzó con seres humanos: maquinistas que cortaron cuñas de platino al micrómetro, físicos que tendieron bolsas de helio por torres de ladrillo, relojeros que compraron boletos de avión para estándares atómicos, experimentalistas que atraparon estados gato en cavidades y compararon relojes ópticos frente al sector oscuro, y teóricos que contaron estados a mano. Antes de entrar a los instrumentos, honramos a las personas cuya paciencia y oficio construyeron este registro.",
         "cards": [
             {
                 "icon": "einstein-elevator",
@@ -2924,8 +2909,8 @@ HUMANS_DATA: dict[str, dict] = {
                 "names_es": "Diósi y Penrose · Curceanu, Donadi y XENONnT · Lee, Tan, Westphal y Arndt",
                 "place_en": "Underground germanium and liquid-xenon detectors, 52 µm wedges & 90 mg gold spheres",
                 "place_es": "Detectores subterráneos de germanio y xenón líquido, cuñas a 52 µm y esferas de oro de 90 mg",
-                "story_en": "Lajos Diósi (1987) and Roger Penrose (1996) proposed that gravity collapses superpositions at a rate set by gravitational self-energy. Deep under the Gran Sasso mountain, Sandro Donadi, Catalina Curceanu, Lajos Diósi and co-workers (2021) and the XENONnT Collaboration (2026) listened for the spontaneous X-rays that model predicts, while Jun-Ge Lee (Seattle), Wen-Hai Tan (Wuhan), Tobias Westphal and Markus Arndt (Vienna) pushed short-range gravity and matter-wave coherence to their laboratory limits.",
-                "story_es": "Lajos Diósi (1987) y Roger Penrose (1996) propusieron que la gravedad colapsa superposiciones a un ritmo fijado por la autoenergía gravitatoria. Bajo la montaña del Gran Sasso, Sandro Donadi, Catalina Curceanu, Lajos Diósi y colaboradores (2021) y la colaboración XENONnT (2026) buscaron los rayos X espontáneos que predice ese modelo, mientras Jun-Ge Lee (Seattle), Wen-Hai Tan (Wuhan), Tobias Westphal y Markus Arndt (Viena) llevaron la gravedad a corta distancia y las ondas de materia a sus límites de laboratorio.",
+                "story_en": "Lajos Diósi (1987) and Roger Penrose (1996) proposed that gravity collapses superpositions at a rate set by gravitational self-energy. Deep under the Gran Sasso mountain, Sandro Donadi, Catalina Curceanu, Lajos Diósi and co-workers (2021) and the XENONnT Collaboration (2026) listened for the spontaneous X-rays that model predicts, while John G. Lee (Seattle), Wen-Hai Tan (Wuhan), Tobias Westphal and Markus Arndt (Vienna) pushed short-range gravity and matter-wave coherence to their laboratory limits.",
+                "story_es": "Lajos Diósi (1987) y Roger Penrose (1996) propusieron que la gravedad colapsa superposiciones a un ritmo fijado por la autoenergía gravitatoria. Bajo la montaña del Gran Sasso, Sandro Donadi, Catalina Curceanu, Lajos Diósi y colaboradores (2021) y la colaboración XENONnT (2026) buscaron los rayos X espontáneos que predice ese modelo, mientras John G. Lee (Seattle), Wen-Hai Tan (Wuhan), Tobias Westphal y Markus Arndt (Viena) llevaron la gravedad a corta distancia y las ondas de materia a sus límites de laboratorio.",
                 "spec_en": "Steps T.05 · T.06",
                 "spec_es": "Pasos T.05 · T.06",
                 "doi": "10.1038/s41567-020-1008-4",
@@ -2938,8 +2923,8 @@ HUMANS_DATA: dict[str, dict] = {
                 "names_es": "Kerr · DeWitt · Page y Wootters · Bekenstein, Hawking y Unruh · Mather · LIGO/Virgo/KAGRA · Penington",
                 "place_en": "Spinning horizons, conditional clocks, Rindler wedges, ringdowns & the Page curve",
                 "place_es": "Horizontes en rotación, relojes condicionales, cuñas de Rindler, resonancias y la curva de Page",
-                "story_en": "Roy Kerr found the exact spinning horizon in 1963; Bryce DeWitt (1967) and Don Page and William Wootters (1983) showed how conditional probability recovers ticking time from a stationary state. Jacob Bekenstein, Stephen Hawking, and William Unruh linked horizon surface gravity to thermal states, Don Page (1993) derived the unitary turnover curve, and LIGO, Virgo, KAGRA, and Maximiliano Isi tested Kerr ringdowns and Hawking's area law on merging black holes. Wojciech Zurek, Erich Joos, H. Dieter Zeh, Serge Haroche, and Jean-Michel Brune showed how the photon bath selects pointer states, while Planck, Douglas Clowe, Jun Ye, Ekkehard Peik, and Nils Huntemann tested gravity and clocks across dark matter.",
-                "story_es": "Roy Kerr halló el horizonte en rotación exacto en 1963; Bryce DeWitt (1967) y Don Page y William Wootters (1983) mostraron cómo la probabilidad condicional recupera el tiempo desde un estado estacionario. Jacob Bekenstein, Stephen Hawking y William Unruh vincularon la gravedad superficial con estados térmicos, Don Page (1993) derivó la curva de retorno unitaria, y LIGO, Virgo, KAGRA y Maximiliano Isi probaron las resonancias de Kerr y la ley del área. Wojciech Zurek, Erich Joos, H. Dieter Zeh, Serge Haroche y Jean-Michel Brune mostraron cómo el baño de fotones selecciona estados puntero, mientras Planck, Douglas Clowe, Jun Ye, Ekkehard Peik y Nils Huntemann pusieron a prueba la gravedad y los relojes frente a la materia oscura.",
+                "story_en": "Roy Kerr found the exact spinning horizon in 1963; Bryce DeWitt (1967) and Don Page and William Wootters (1983) showed how conditional probability recovers ticking time from a stationary state. Jacob Bekenstein, Stephen Hawking, and William Unruh linked horizon surface gravity to thermal states, Don Page (1993) derived the unitary turnover curve, and LIGO, Virgo, KAGRA, and Maximiliano Isi tested Kerr ringdowns and Hawking's area law on merging black holes. Wojciech Zurek, Erich Joos, H. Dieter Zeh, Michel Brune, Serge Haroche, and Jean-Michel Raimond showed how the photon bath selects pointer states, while Planck, Douglas Clowe, Jun Ye, Ekkehard Peik, and Nils Huntemann tested gravity and clocks across dark matter.",
+                "story_es": "Roy Kerr halló el horizonte en rotación exacto en 1963; Bryce DeWitt (1967) y Don Page y William Wootters (1983) mostraron cómo la probabilidad condicional recupera el tiempo desde un estado estacionario. Jacob Bekenstein, Stephen Hawking y William Unruh vincularon la gravedad superficial con estados térmicos, Don Page (1993) derivó la curva de retorno unitaria, y LIGO, Virgo, KAGRA y Maximiliano Isi probaron las resonancias de Kerr y la ley del área. Wojciech Zurek, Erich Joos, H. Dieter Zeh, Michel Brune, Serge Haroche y Jean-Michel Raimond mostraron cómo el baño de fotones selecciona estados puntero, mientras Planck, Douglas Clowe, Jun Ye, Ekkehard Peik y Nils Huntemann pusieron a prueba la gravedad y los relojes frente a la materia oscura.",
                 "spec_en": "Steps T.07 · T.08 · T.09 · T.10 · T.11 · T.12 · T.13",
                 "spec_es": "Pasos T.07 · T.08 · T.09 · T.10 · T.11 · T.12 · T.13",
                 "doi": "10.1103/PhysRevD.27.2885",
@@ -3013,8 +2998,8 @@ HUMANS_DATA: dict[str, dict] = {
         ],
     },
     "t02": {
-        "lineage_en": "Pioneers of Step T.02 · Einstein (1905) · Ives & Stilwell (1938) · Hafele & Keating (1971) · Vessot & Levine (1976) · Ashby (2003) · Touboul & MICROSCOPE (2022)",
-        "lineage_es": "Pioneros del Paso T.02 · Einstein (1905) · Ives y Stilwell (1938) · Hafele y Keating (1971) · Vessot y Levine (1976) · Ashby (2003) · Touboul y MICROSCOPE (2022)",
+        "lineage_en": "Pioneers of Step T.02 · Einstein (1905) · Ives & Stilwell (1938) · Hafele & Keating (1971) · Vessot & Levine (1976) · Ashby (2003) · Chou & Wineland (2010) · Botermann et al. (2014)",
+        "lineage_es": "Pioneros del Paso T.02 · Einstein (1905) · Ives y Stilwell (1938) · Hafele y Keating (1971) · Vessot y Levine (1976) · Ashby (2003) · Chou y Wineland (2010) · Botermann et al. (2014)",
         "title_en": "The Humans Behind Step T.02 · Canal Rays, Airline Tickets, and Orbiting Clocks",
         "title_es": "Las Personas Detrás del Paso T.02 · Rayos Canales, Boletos de Avión y Relojes en Órbita",
         "lead_en": "A clock on a vehicle experiences both parts of the metric at once: higher potential speeds it up, while motion through space slows it down. These researchers turned that two-column ledger into laboratory and engineering reality.",
@@ -3094,8 +3079,8 @@ HUMANS_DATA: dict[str, dict] = {
                 "names_es": "Stephan Schlamminger, Ki-Young Choi, Todd Wagner, Jens Gundlach y Eric Adelberger",
                 "place_en": "Eöt-Wash Group, Center for Experimental Nuclear Physics and Astrophysics",
                 "place_es": "Grupo Eöt-Wash, Universidad de Washington en Seattle",
-                "story_en": "Continuing the torsion-balance tradition of Loránd Eötvös, the Seattle Eöt-Wash team rotated a precision pendulum carrying beryllium and titanium test bodies on a turntable inside multi-layer magnetic and thermal shields, bounding any composition-dependent acceleration toward the Earth or the Sun to 1.8 × 10⁻¹³.",
-                "story_es": "Continuando la tradición de la balanza de torsión de Loránd Eötvös, el equipo Eöt-Wash de Seattle hizo girar un péndulo de precisión con cuerpos de prueba de berilio y titanio dentro de blindajes magnéticos y térmicos, acotando cualquier aceleración dependiente de la composición a 1.8 × 10⁻¹³.",
+                "story_en": "Continuing the torsion-balance tradition of Loránd Eötvös, the Seattle Eöt-Wash team rotated a precision pendulum carrying beryllium and titanium test bodies on a turntable inside multi-layer magnetic and thermal shields, bounding the fractional acceleration difference toward the Earth to η(Be, Ti) = (0.3 ± 1.8) × 10⁻¹³.",
+                "story_es": "Continuando la tradición de la balanza de torsión de Loránd Eötvös, el equipo Eöt-Wash de Seattle hizo girar un péndulo de precisión con cuerpos de prueba de berilio y titanio dentro de blindajes magnéticos y térmicos, acotando la diferencia fraccional de aceleración hacia la Tierra a η(Be, Ti) = (0.3 ± 1.8) × 10⁻¹³.",
                 "spec_en": "Rotating Be–Ti torsion balance · η = (0.3 ± 1.8) × 10⁻¹³",
                 "spec_es": "Balanza de torsión rotatoria Be–Ti · η = (0.3 ± 1.8) × 10⁻¹³",
                 "doi": "10.1103/PhysRevLett.100.041101",
@@ -3108,8 +3093,8 @@ HUMANS_DATA: dict[str, dict] = {
                 "names_es": "Pierre Touboul y MICROSCOPE · Jeffrey S. Hangst y ALPHA",
                 "place_en": "ONERA / CNES Drag-Free Satellite & CERN Antiproton Decelerator",
                 "place_es": "Satélite sin arrastre ONERA / CNES y Desacelerador de Antiprotones del CERN",
-                "story_en": "In orbit, Pierre Touboul and the MICROSCOPE collaboration compared concentric platinum-rhodium and titanium cylinders over 1,500 orbits to reach |η| ≤ 1.5 × 10⁻¹⁵. At CERN in 2023, Jeffrey Hangst and the ALPHA collaboration released cold antihydrogen atoms in the vertical ALPHA-g magnetic trap and observed antimatter fall downward at (0.75 ± 0.13 ± 0.16) g.",
-                "story_es": "En órbita, Pierre Touboul y la colaboración MICROSCOPE compararon cilindros concéntricos de platino-rodio y titanio durante 1,500 órbitas hasta alcanzar |η| ≤ 1.5 × 10⁻¹⁵. En el CERN en 2023, Jeffrey Hangst y la colaboración ALPHA liberaron átomos fríos de antihidrógeno en la trampa vertical ALPHA-g y observaron caer la antimateria hacia abajo a (0.75 ± 0.13 ± 0.16) g.",
+                "story_en": "In orbit, Pierre Touboul and the MICROSCOPE collaboration compared concentric platinum-rhodium and titanium cylinders across more than 1,300 science orbits to measure η(Ti, Pt) = (−1.5 ± 2.3 ± 1.5) × 10⁻¹⁵. At CERN in 2023, Jeffrey Hangst and the ALPHA collaboration released cold antihydrogen atoms in the vertical ALPHA-g magnetic trap and observed antimatter fall downward at (0.75 ± 0.13 ± 0.16) g.",
+                "story_es": "En órbita, Pierre Touboul y la colaboración MICROSCOPE compararon cilindros concéntricos de platino-rodio y titanio durante más de 1,300 órbitas científicas para medir η(Ti, Pt) = (−1.5 ± 2.3 ± 1.5) × 10⁻¹⁵. En el CERN en 2023, Jeffrey Hangst y la colaboración ALPHA liberaron átomos fríos de antihidrógeno en la trampa vertical ALPHA-g y observaron caer la antimateria hacia abajo a (0.75 ± 0.13 ± 0.16) g.",
                 "spec_en": "MICROSCOPE Pt/Ti cylinders & CERN ALPHA-g antihydrogen trap",
                 "spec_es": "Cilindros Pt/Ti de MICROSCOPE y trampa de antihidrógeno ALPHA-g",
                 "doi": "10.1103/PhysRevLett.129.121102",
@@ -3208,14 +3193,14 @@ HUMANS_DATA: dict[str, dict] = {
                 "icon": "torsion-pendulum",
                 "era_en": "2003–2026 · Seattle, Wuhan, Vienna & Leiden",
                 "era_es": "2003–2026 · Seattle, Wuhan, Viena y Leiden",
-                "names_en": "Jun-Ge Lee & Eöt-Wash · Wen-Hai Tan & HUST · Tobias Westphal & Markus Aspelmeyer · Hornberger, Hackermüller & Arndt",
-                "names_es": "Jun-Ge Lee y Eöt-Wash · Wen-Hai Tan y HUST · Tobias Westphal y Markus Aspelmeyer · Hornberger, Hackermüller y Arndt",
+                "names_en": "John G. Lee & Eöt-Wash · Wen-Hai Tan & HUST · Tobias Westphal & Markus Aspelmeyer · Hornberger, Hackermüller & Arndt",
+                "names_es": "John G. Lee y Eöt-Wash · Wen-Hai Tan y HUST · Tobias Westphal y Markus Aspelmeyer · Hornberger, Hackermüller y Arndt",
                 "place_en": "52 µm platinum wedges, 48 µm tungsten plates, 90 mg gold spheres & C₇₀ beams",
                 "place_es": "Cuñas de platino a 52 µm, placas de tungsteno a 48 µm, esferas de oro de 90 mg y haces de C₇₀",
-                "story_en": "Jun-Ge Lee and the Seattle Eöt-Wash group tested Newton's law across a 52 µm gap with a 120-wedge platinum pendulum (2020), while Wen-Hai Tan and the Wuhan HUST group reached a 48 µm scale with tungsten plates. In Vienna, Tobias Westphal and Markus Aspelmeyer measured gravity between 90 mg gold spheres (2021), and Klaus Hornberger, Lucia Hackermüller, and Markus Arndt measured fullerene gas and thermal decoherence.",
-                "story_es": "Jun-Ge Lee y el grupo Eöt-Wash probaron la ley de Newton a 52 µm con un péndulo de platino de 120 cuñas (2020), mientras Wen-Hai Tan y el grupo HUST en Wuhan alcanzaron una escala de 48 µm con placas de tungsteno. En Viena, Tobias Westphal y Markus Aspelmeyer midieron la gravedad entre esferas de oro de 90 mg (2021), y Klaus Hornberger, Lucia Hackermüller y Markus Arndt midieron la decoherencia por gas y fotones en fulerenos.",
-                "spec_en": "52 µm 120-fold wedge torque (1.5 fN·m) & 90 mg gravity",
-                "spec_es": "Par de 120 cuñas a 52 µm (1.5 fN·m) y gravedad en 90 mg",
+                "story_en": "John G. Lee and the Seattle Eöt-Wash group tested Newton\'s law across a 52 µm gap with a 120-wedge platinum pendulum (2020), while Wen-Hai Tan and the Wuhan HUST group reached a 48 µm scale with tungsten plates. In Vienna, Tobias Westphal and Markus Aspelmeyer measured gravity between 90 mg gold spheres (2021), and Klaus Hornberger, Lucia Hackermüller, and Markus Arndt measured fullerene gas and thermal decoherence.",
+                "story_es": "John G. Lee y el grupo Eöt-Wash probaron la ley de Newton a 52 µm con un péndulo de platino de 120 cuñas (2020), mientras Wen-Hai Tan y el grupo HUST en Wuhan alcanzaron una escala de 48 µm con placas de tungsteno. En Viena, Tobias Westphal y Markus Aspelmeyer midieron la gravedad entre esferas de oro de 90 mg (2021), y Klaus Hornberger, Lucia Hackermüller y Markus Arndt midieron la decoherencia por gas y fotones en fulerenos.",
+                "spec_en": "52 µm 120-fold wedge test (1.5 fN·m at 72 µm) & 90 mg gravity",
+                "spec_es": "Prueba de 120 cuñas a 52 µm (1.5 fN·m a 72 µm) y gravedad en 90 mg",
                 "doi": "10.1103/PhysRevLett.124.101101",
             },
         ],
@@ -3325,8 +3310,8 @@ HUMANS_DATA: dict[str, dict] = {
         ],
     },
     "t08": {
-        "lineage_en": "Pioneers of Step T.08 · Penzias & Wilson (1965) · Jacob Bekenstein (1973) · Stephen Hawking (1975) · Joseph Bisognano & Eyvind Wichmann (1975) · William Unruh (1976) · John Mather & COBE FIRAS (1996) · Jeff Steinhauer (2016)",
-        "lineage_es": "Pioneros del Paso T.08 · Penzias y Wilson (1965) · Jacob Bekenstein (1973) · Stephen Hawking (1975) · Joseph Bisognano y Eyvind Wichmann (1975) · William Unruh (1976) · John Mather y COBE FIRAS (1996) · Jeff Steinhauer (2016)",
+        "lineage_en": "Pioneers of Step T.08 · Penzias & Wilson (1965) · Jacob Bekenstein (1973) · Stephen Hawking (1975) · Joseph Bisognano & Eyvind Wichmann (1975) · William Unruh (1976) · John Mather, Dale Fixsen & COBE FIRAS (1994–1996) · Jeff Steinhauer (2016)",
+        "lineage_es": "Pioneros del Paso T.08 · Penzias y Wilson (1965) · Jacob Bekenstein (1973) · Stephen Hawking (1975) · Joseph Bisognano y Eyvind Wichmann (1975) · William Unruh (1976) · John Mather, Dale Fixsen y COBE FIRAS (1994–1996) · Jeff Steinhauer (2016)",
         "title_en": "The Humans Behind Step T.08 · Causal Horizons, Rindler Wedges, and the Cosmic Microwave Sky",
         "title_es": "Las Personas Detrás del Paso T.08 · Horizontes Causales, Cuñas de Rindler y el Fondo Cósmico de Microondas",
         "lead_en": "Linking the steepening clock slope at a horizon to an exact thermal bath brought together quantum-field theorists studying accelerated observers and radio astronomers measuring the 2.725 K cosmic microwave background that bathes every astrophysical black hole.",
@@ -3350,12 +3335,12 @@ HUMANS_DATA: dict[str, dict] = {
                 "icon": "horn-antenna",
                 "era_en": "1965 & 1996 · Holmdel, New Jersey & NASA Goddard",
                 "era_es": "1965 y 1996 · Holmdel, Nueva Jersey y NASA Goddard",
-                "names_en": "Arno A. Penzias & Robert W. Wilson · John C. Mather & the COBE FIRAS Team",
-                "names_es": "Arno A. Penzias y Robert W. Wilson · John C. Mather y el Equipo COBE FIRAS",
+                "names_en": "Arno A. Penzias & Robert W. Wilson · John C. Mather, Dale J. Fixsen & the COBE FIRAS Team",
+                "names_es": "Arno A. Penzias y Robert W. Wilson · John C. Mather, Dale J. Fixsen y el Equipo COBE FIRAS",
                 "place_en": "Bell Labs Crawford Hill Horn Antenna & Cosmic Background Explorer",
                 "place_es": "Antena de cuerno de Bell Labs en Crawford Hill y satélite COBE",
-                "story_en": "In 1965 Arno Penzias and Robert Wilson detected the isotropic microwave background at 4,080 MHz with the Bell Labs horn reflector at Crawford Hill, and in 1996 John Mather and the COBE FIRAS team measured its Planck spectrum at 2.728 ± 0.004 K—nearly forty-four million times warmer than the 61.7 nK Hawking temperature of a solar-mass black hole.",
-                "story_es": "En 1965 Arno Penzias y Robert Wilson detectaron el fondo isótropo de microondas a 4,080 MHz con la antena de cuerno de Bell Labs en Crawford Hill, y en 1996 John Mather y el equipo COBE FIRAS midieron su espectro de Planck en 2.728 ± 0.004 K: casi cuarenta y cuatro millones de veces más cálido que los 61.7 nK de un agujero negro de una masa solar.",
+                "story_en": "In 1965 Arno Penzias and Robert Wilson detected the isotropic microwave background at 4,080 MHz with the Bell Labs horn reflector at Crawford Hill, and in 1994–1996 John Mather, Dale Fixsen, and the COBE FIRAS team measured its Planck spectrum (2.728 ± 0.004 K in the 1996 calibration)—nearly forty-four million times warmer than the 61.7 nK Hawking temperature of a solar-mass black hole.",
+                "story_es": "En 1965 Arno Penzias y Robert Wilson detectaron el fondo isótropo de microondas a 4,080 MHz con la antena de cuerno de Bell Labs en Crawford Hill, y en 1994–1996 John Mather, Dale Fixsen y el equipo COBE FIRAS midieron su espectro de Planck (2.728 ± 0.004 K en la calibración de 1996): casi cuarenta y cuatro millones de veces más cálido que los 61.7 nK de un agujero negro de una masa solar.",
                 "spec_en": "2.725 K CMB bath vs 61.7 nK solar Hawking temperature",
                 "spec_es": "Baño CMB de 2.725 K frente a 61.7 nK de temperatura de Hawking solar",
                 "doi": "10.1086/178173",
@@ -3369,9 +3354,9 @@ HUMANS_DATA: dict[str, dict] = {
                 "place_en": "Technion – Israel Institute of Technology · Acoustic BEC Horizon",
                 "place_es": "Technion – Instituto Tecnológico de Israel · Horizonte acústico en BEC",
                 "story_en": "Because astrophysical Hawking radiation is buried beneath the 2.725 K sky, Jeff Steinhauer swept a laser step potential through a rubidium-87 Bose–Einstein condensate at the Technion in 2016 to create a supersonic acoustic horizon, observing density correlations between partner phonons across the sonic boundary—an analogue kinematics test without gravitational dynamics.",
-                "story_es": "Como la radiación de Hawking astrofísica queda oculta bajo el cielo de 2.725 K, Jeff Steinhauer barrió un escalón láser a través de un condensado de Bose–Einstein de rubidio-87 en el Technion en 2016 para crear un horizonte acústico supersónico, observando correlaciones entre fonones a ambos lados de la frontera sónica.",
-                "spec_en": "⁸⁷Rb acoustic sonic-horizon analogue (MEASURED analogue)",
-                "spec_es": "Análogo de horizonte sónico en BEC de ⁸⁷Rb (MEDIDO en análogo)",
+                "story_es": "Como la radiación de Hawking astrofísica queda oculta bajo el cielo de 2.725 K, Jeff Steinhauer barrió un escalón láser a través de un condensado de Bose–Einstein de rubidio-87 en el Technion en 2016 para crear un horizonte acústico supersónico, observando correlaciones entre fonones compañeros a ambos lados de la frontera sónica: una prueba cinemática análoga sin dinámica gravitacional.",
+                "spec_en": "⁸⁷Rb acoustic sonic-horizon analogue (SINGLE RESULT, analogue)",
+                "spec_es": "Análogo de horizonte sónico en BEC de ⁸⁷Rb (RESULTADO ÚNICO, análogo)",
                 "doi": "10.1038/nphys3863",
             },
         ],
@@ -3420,8 +3405,8 @@ HUMANS_DATA: dict[str, dict] = {
                 "names_es": "Colaboraciones LIGO, Virgo y KAGRA · Maximiliano Isi, Matthew Giesler, Will Farr, Mark Scheel y Saul Teukolsky",
                 "place_en": "GW150914 & GW250114 Ringdown Spectroscopy",
                 "place_es": "Espectroscopía de resonancia en GW150914 y GW250114",
-                "story_en": "After LIGO and Virgo observed the GW150914 merger ringdown around 251 Hz (M_f ≈ 62 M_☉, χ_f ≈ 0.67), Maximiliano Isi, Matthew Giesler, Will Farr, Mark Scheel, and Saul Teukolsky formulated two-tone overtone spectroscopy in 2019, and in 2025 the LVK collaboration recorded GW250114 at network SNR ~80 to test Kerr quasinormal tones.",
-                "story_es": "Tras observar LIGO y Virgo la resonancia de GW150914 cerca de 251 Hz (M_f ≈ 62 M_☉, χ_f ≈ 0.67), Maximiliano Isi, Matthew Giesler, Will Farr, Mark Scheel y Saul Teukolsky formularon la espectroscopía con sobretonos en 2019, y en 2025 la colaboración LVK registró GW250114 con SNR ~80 para probar los modos de Kerr.",
+                "story_en": "After the twin LIGO detectors observed the GW150914 merger ringdown around 251 Hz in the detector frame (reported by LIGO and Virgo with source-frame M_f ≈ 62 M_☉, χ_f ≈ 0.67), Maximiliano Isi, Matthew Giesler, Will Farr, Mark Scheel, and Saul Teukolsky formulated two-tone overtone spectroscopy in 2019, and in 2025 the LVK collaboration reported GW250114 at network SNR ~80 to test Kerr quasinormal tones.",
+                "story_es": "Tras observar los dos detectores de LIGO la resonancia de GW150914 cerca de 251 Hz en el marco del detector (reportada por LIGO y Virgo con M_f ≈ 62 M_☉ y χ_f ≈ 0.67 en el marco fuente), Maximiliano Isi, Matthew Giesler, Will Farr, Mark Scheel y Saul Teukolsky formularon la espectroscopía de dos tonos con sobretonos en 2019, y en 2025 la colaboración LVK reportó GW250114 con SNR de red ~80 para probar los modos cuasinormales de Kerr.",
                 "spec_en": "GW150914 (MEASURED) & GW250114 SNR ~80 (SINGLE RESULT)",
                 "spec_es": "GW150914 (MEDIDO) y GW250114 SNR ~80 (RESULTADO ÚNICO)",
                 "doi": "10.1103/PhysRevLett.116.221101",
@@ -3433,8 +3418,8 @@ HUMANS_DATA: dict[str, dict] = {
         "lineage_es": "Pioneros del Paso T.10 · Hawking (1971, 1975) · Bekenstein (1973) · Don Page (1993) · LIGO/Virgo/KAGRA e Isi et al. (2015, 2021, 2025) · Penington y Almheiri, Engelhardt, Marolf, Maxfield (2019–2020) · Autores del debate de islas 2025–2026",
         "title_en": "The Humans Behind Step T.10 · Horizon Area, Subsystem Counting, and Gravitational-Wave Ringdowns",
         "title_es": "Las Personas Detrás del Paso T.10 · Área del Horizonte, Conteo de Subsistemas y Resonancias de Agujeros Negros",
-        "lead_en": "The final step of the track honors the theorists who linked horizon area to entropy and counted the entanglement of random quantum states, alongside the gravitational-wave collaborations that tested Hawking's area theorem on merging black holes.",
-        "lead_es": "El último paso de la serie honra a los teóricos que vincularon el área del horizonte con la entropía y contaron el entrelazamiento de estados cuánticos aleatorios, junto a las colaboraciones de ondas gravitacionales que pusieron a prueba el teorema del área de Hawking.",
+        "lead_en": "Step eleven of the fourteen-step track honors the theorists who linked horizon area to entropy and counted the entanglement of random quantum states, alongside the gravitational-wave collaborations that tested Hawking\'s area theorem on merging black holes.",
+        "lead_es": "El undécimo paso de la serie de catorce pasos honra a los teóricos que vincularon el área del horizonte con la entropía y contaron el entrelazamiento de estados cuánticos aleatorios, junto a las colaboraciones de ondas gravitacionales que pusieron a prueba el teorema del área de Hawking.",
         "cards": [
             {
                 "icon": "black-hole-qubits",
@@ -3472,8 +3457,8 @@ HUMANS_DATA: dict[str, dict] = {
                 "names_es": "Colaboraciones LIGO, Virgo y KAGRA · Maximiliano Isi, Will Farr, Matthew Giesler, Mark Scheel y Saul Teukolsky",
                 "place_en": "4 km Laser Interferometers & Ringdown Posterior Analysis",
                 "place_es": "Interferómetros láser de 4 km y análisis posterior de resonancia",
-                "story_en": "The LIGO and Virgo collaborations recorded the first binary black-hole merger GW150914 in 2015. In 2021 Maximiliano Isi, Will Farr, Matthew Giesler, Mark Scheel, and Saul Teukolsky independently reanalyzed its inspiral and ringdown portions to test Hawking's area law on a real signal, followed in 2025 by the LVK collaboration's SNR-80 event GW250114.",
-                "story_es": "Las colaboraciones LIGO y Virgo registraron la primera fusión de agujeros negros binarios GW150914 en 2015. En 2021 Maximiliano Isi, Will Farr, Matthew Giesler, Mark Scheel y Saul Teukolsky reanalizaron de forma independiente su inspiración y resonancia para probar la ley del área de Hawking, seguidos en 2025 por el evento GW250114 de relación señal a ruido 80.",
+                "story_en": "The twin LIGO detectors recorded the first binary black-hole merger observation, GW150914, in 2015, reported jointly by the LIGO and Virgo collaborations. In 2021 Maximiliano Isi, Will Farr, Matthew Giesler, Mark Scheel, and Saul Teukolsky independently reanalyzed its inspiral and ringdown portions to test Hawking\'s area law on a real signal, followed in 2025 by the LVK collaboration\'s SNR-80 event GW250114.",
+                "story_es": "Los dos detectores de LIGO registraron la primera observación de una fusión de agujeros negros binarios, GW150914, en 2015, reportada por las colaboraciones LIGO y Virgo. En 2021 Maximiliano Isi, Will Farr, Matthew Giesler, Mark Scheel y Saul Teukolsky reanalizaron de forma independiente su caída en espiral y resonancia para poner a prueba la ley del área de Hawking en una señal real, seguidos en 2025 por el evento GW250114 de la colaboración LVK con relación señal a ruido 80.",
                 "spec_en": "GW150914 & GW250114 horizon area tests (MEASURED / SINGLE RESULT)",
                 "spec_es": "Pruebas del área del horizonte en GW150914 y GW250114",
                 "doi": "10.1103/PhysRevLett.127.011103",
@@ -3495,8 +3480,8 @@ HUMANS_DATA: dict[str, dict] = {
         ],
     },
     "t11": {
-        "lineage_en": "Pioneers of Step T.11 · Hugh Everett III (1957) · H. Dieter Zeh (1970) · Wojciech Zurek (1981, 2003, 2009) · Erich Joos & H. Dieter Zeh (1985) · Michel Brune, Serge Haroche, Jean-Michel Raimond & Davidovich (1996) · Klaus Hornberger, Lucia Hackermüller & Markus Arndt (2003–2004)",
-        "lineage_es": "Pioneros del Paso T.11 · Hugh Everett III (1957) · H. Dieter Zeh (1970) · Wojciech Zurek (1981, 2003, 2009) · Erich Joos y H. Dieter Zeh (1985) · Michel Brune, Serge Haroche, Jean-Michel Raimond y Davidovich (1996) · Klaus Hornberger, Lucia Hackermüller y Markus Arndt (2003–2004)",
+        "lineage_en": "Pioneers of Step T.11 · Hugh Everett III (1957) · H. Dieter Zeh (1970) · Wojciech Zurek (1981, 2003, 2009) · Erich Joos & H. Dieter Zeh (1985) · Michel Brune, Jean-Michel Raimond, Serge Haroche et al. (1996) · Klaus Hornberger, Lucia Hackermüller & Markus Arndt (2003–2004)",
+        "lineage_es": "Pioneros del Paso T.11 · Hugh Everett III (1957) · H. Dieter Zeh (1970) · Wojciech Zurek (1981, 2003, 2009) · Erich Joos y H. Dieter Zeh (1985) · Michel Brune, Jean-Michel Raimond, Serge Haroche et al. (1996) · Klaus Hornberger, Lucia Hackermüller y Markus Arndt (2003–2004)",
         "title_en": "The Humans Behind Step T.11 · Pointer Bases, Photon Baths, and Cavity Cat States",
         "title_es": "Las Personas Detrás del Paso T.11 · Bases Puntero, Baños de Fotones y Estados Gato en Cavidad",
         "lead_en": "Why does a macroscopic clock appear in one definite position rather than a superposition of positions? These theorists and experimentalists showed how the interaction Hamiltonian and the ambient electromagnetic bath select the pointer states and copy them across the environment.",
@@ -3547,8 +3532,8 @@ HUMANS_DATA: dict[str, dict] = {
         ],
     },
     "t12": {
-        "lineage_en": "Pioneers of Step T.12 · Clowe, Bradač, Gonzalez, Markevitch, Randall, Jones & Zaritsky (2006) · Planck Collaboration (2020) · Kennedy, Oelker, Bothwell, Kedar, Robinson, Marti, Milne & Ye (2020) · Carney et al. (2021) · Filzinger, Dörscher, Lange, Klose, Steinel, Benkler, Peik, Lisdat & Huntemann (2023) · LUX-ZEPLIN Collaboration (2023)",
-        "lineage_es": "Pioneros del Paso T.12 · Clowe, Bradač, Gonzalez, Markevitch, Randall, Jones y Zaritsky (2006) · Colaboración Planck (2020) · Kennedy, Oelker, Bothwell, Kedar, Robinson, Marti, Milne y Ye (2020) · Carney et al. (2021) · Filzinger, Dörscher, Lange, Klose, Steinel, Benkler, Peik, Lisdat y Huntemann (2023) · Colaboración LUX-ZEPLIN (2023)",
+        "lineage_en": "Pioneers of Step T.12 · Clowe, Bradač, Gonzalez, Markevitch, Randall, Jones & Zaritsky (2006) · Planck Collaboration (2020) · Kennedy, Oelker, Robinson, Bothwell, Kedar, Milner, Marti, Derevianko & Ye (2020) · Carney, Ghosh, Krnjaic & Taylor (2020) · Filzinger, Dörscher, Lange, Klose, Steinel, Benkler, Peik, Lisdat & Huntemann (2023) · LUX-ZEPLIN Collaboration (2023)",
+        "lineage_es": "Pioneros del Paso T.12 · Clowe, Bradač, Gonzalez, Markevitch, Randall, Jones y Zaritsky (2006) · Colaboración Planck (2020) · Kennedy, Oelker, Robinson, Bothwell, Kedar, Milner, Marti, Derevianko y Ye (2020) · Carney, Ghosh, Krnjaic y Taylor (2020) · Filzinger, Dörscher, Lange, Klose, Steinel, Benkler, Peik, Lisdat y Huntemann (2023) · Colaboración LUX-ZEPLIN (2023)",
         "title_en": "The Humans Behind Step T.12 · Gravitational Lenses, the Cosmic Budget, and Dark-Sector Clock Comparisons",
         "title_es": "Las Personas Detrás del Paso T.12 · Lentes Gravitatorias, el Presupuesto Cósmico y Comparaciones de Relojes en el Sector Oscuro",
         "lead_en": "What happens when a mass sector has zero electromagnetic polarizability (Λ_EM = 0) and zero optical shadow, yet shares the spacetime metric g_μν? Cosmologists mapped its gravitational wells across the sky while atomic physicists turned optical clocks and underground detectors into dark-sector observatories.",
@@ -3584,14 +3569,14 @@ HUMANS_DATA: dict[str, dict] = {
             },
             {
                 "icon": "underground-crystal",
-                "era_en": "2021–2026 · Lead (South Dakota), Gran Sasso & Gaithersburg",
-                "era_es": "2021–2026 · Lead (Dakota del Sur), Gran Sasso y Gaithersburg",
+                "era_en": "2020–2026 · Lead (South Dakota), Gran Sasso & Gaithersburg",
+                "era_es": "2020–2026 · Lead (Dakota del Sur), Gran Sasso y Gaithersburg",
                 "names_en": "LUX-ZEPLIN (LZ) & XENONnT Collaborations · Daniel Carney, Sohitri Ghosh, Gordan Krnjaic & Jacob M. Taylor",
                 "names_es": "Colaboraciones LUX-ZEPLIN (LZ) y XENONnT · Daniel Carney, Sohitri Ghosh, Gordan Krnjaic y Jacob M. Taylor",
                 "place_en": "Sanford Underground Research Facility (SURF), Gran Sasso & Quantum-Sensor Arrays",
                 "place_es": "Laboratorio Subterráneo de Sanford (SURF), Gran Sasso y arreglos de sensores cuánticos",
-                "story_en": "One mile underground in South Dakota, the LUX-ZEPLIN Collaboration pushed spin-independent WIMP–nucleon cross sections down to 9.2 × 10⁻⁴⁸ cm² at 36 GeV/c² in 2023 without a positive recoil signal. To reach hypothetical dark sectors that have zero non-gravitational couplings at all, Daniel Carney, Jacob Taylor, and colleagues proposed using optomechanical accelerometer arrays and clock networks to detect passing dark-matter clumps purely through their Newtonian gravitational impulse.",
-                "story_es": "A una milla bajo tierra en Dakota del Sur, la colaboración LUX-ZEPLIN llevó las secciones eficaces WIMP–nucleón hasta 9.2 × 10⁻⁴⁸ cm² a 36 GeV/c² en 2023 sin señal de retroceso. Para alcanzar sectores oscuros con acoplamiento no gravitatorio nulo, Daniel Carney, Jacob Taylor y colegas propusieron usar redes de relojes y sensores optomecánicos para detectar subhalos puramente por su impulso gravitatorio.",
+                "story_en": "One mile underground in South Dakota, the LUX-ZEPLIN Collaboration pushed spin-independent WIMP–nucleon cross sections down to 9.2 × 10⁻⁴⁸ cm² at 36 GeV/c² in 2023 without a positive recoil signal. To reach hypothetical dark sectors that have zero non-gravitational couplings at all, Daniel Carney, Sohitri Ghosh, Gordan Krnjaic, and Jacob Taylor proposed in 2020 using arrays of quantum-limited mechanical impulse sensors to detect passing Planck-scale dark matter purely through its Newtonian gravitational impulse.",
+                "story_es": "A una milla bajo tierra en Dakota del Sur, la colaboración LUX-ZEPLIN llevó las secciones eficaces espín-independientes WIMP–nucleón hasta 9.2 × 10⁻⁴⁸ cm² a 36 GeV/c² en 2023 sin señal de retroceso. Para alcanzar sectores oscuros hipotéticos con acoplamiento no gravitatorio nulo, Daniel Carney, Sohitri Ghosh, Gordan Krnjaic y Jacob Taylor propusieron en 2020 usar arreglos de sensores mecánicos de impulso limitados cuánticamente para detectar materia oscura a escala de Planck puramente por su impulso gravitatorio newtoniano.",
                 "spec_en": "LZ 9.2 × 10⁻⁴⁸ cm² (BOUND) & pure-gravity sensor proposals (PROPOSED)",
                 "spec_es": "LZ 9.2 × 10⁻⁴⁸ cm² (COTA) y propuestas puramente gravitatorias (PROPUESTO)",
                 "doi": "10.1103/PhysRevLett.131.041002",
@@ -3615,7 +3600,7 @@ HUMANS_DATA: dict[str, dict] = {
                 "place_en": "University of California, Berkeley · Infrared S-Matrix Theory",
                 "place_es": "Universidad de California en Berkeley · Teoría de la Matriz S Infrarroja",
                 "story_en": "Working purely from Lorentz invariance and unitarity of flat-space scattering amplitudes, Steven Weinberg showed in 1964–1965 that soft massless spin-1 emission requires charge conservation, soft massless spin-2 emission forces every species to share one gravitational coupling κ (deriving the Equivalence Principle), and massless spins s ≥ 3 cannot mediate long-range forces.",
-                "story_es": "Partiendo solo de la invariancia de Lorentz y la unitariedad de amplitudes de dispersión, Steven Weinberg demostró en 1964–1965 que la emisión blanda de espín 1 exige conservar la carga, la emisión blanda de espín 2 obliga a toda especie a compartir un mismo acoplamiento gravitacional κ, y los espines sin masa s ≥ 3 no pueden mediar fuerzas macroscópicas.",
+                "story_es": "Partiendo solo de la invariancia de Lorentz y la unitariedad de amplitudes de dispersión en espaciotiempo plano, Steven Weinberg mostró en 1964–1965 que la emisión blanda sin masa de espín 1 exige conservar la carga, la emisión blanda sin masa de espín 2 obliga a toda especie a compartir un mismo acoplamiento gravitacional κ (derivando el Principio de Equivalencia), y los espines sin masa s ≥ 3 no pueden mediar fuerzas de largo alcance.",
                 "spec_en": "Soft Ward hierarchy · s = 1, 2, ≥ 3 (DERIVED)",
                 "spec_es": "Jerarquía blanda de Ward · s = 1, 2, ≥ 3 (DERIVADO)",
                 "doi": "10.1103/PhysRev.135.B1049",
@@ -3657,8 +3642,8 @@ def hero_lineage(page: dict) -> str:
     """Archival pioneer ribbon inside the hero header linking directly to #humans."""
     slug = page["slug"]
     info = HUMANS_DATA.get(slug, HUMANS_DATA[""])
-    jump_en = "Honor the humans &darr;" if slug else "Meet the pioneers (1905–2026) &darr;"
-    jump_es = "Honrar a las personas &darr;" if slug else "Conocer a los pioneros (1905–2026) &darr;"
+    jump_en = "The people &darr;" if slug else "Meet the pioneers (1905–2026) &darr;"
+    jump_es = "Las personas &darr;" if slug else "Conocer a los pioneros (1905–2026) &darr;"
     return f"""      <div class="tg-hero-lineage" role="note" aria-label="Historical human lineage for {page['code']}">
         <span class="tg-hero-lineage-badge" data-en="Human Lineage" data-es="Linaje Humano">Human Lineage</span>
         <span class="tg-hero-lineage-names" data-en="{a(info['lineage_en'])}" data-es="{a(info['lineage_es'])}">{t(info['lineage_en'])}</span>
@@ -3702,10 +3687,52 @@ def humans_section(page: dict, rel_res: str) -> str:
         </section>"""
 
 
+def lead_bridge(page: dict) -> dict | None:
+    """The plain-words box of a step's first section. It is printed under the standfirst, before the model."""
+    if not page["slug"]:
+        return None
+    seen_h2 = 0
+    for block in page["sections"]:
+        if block["type"] == "h2":
+            seen_h2 += 1
+            if seen_h2 > 1:
+                return None
+        elif block["type"] == "bridge":
+            return block
+    return None
+
+
+def plain_words_lead(page: dict, lang: str = "en") -> str:
+    block = lead_bridge(page)
+    if block is None:
+        return ""
+    inner = "\n".join("        " + para(p, lang) for p in block["paras"])
+    return f"""      <div class="tp-plain-bridge-box tp-why-matters-lead" role="note" aria-label="{'En palabras sencillas' if lang == 'es' else 'In plain words'}">
+        <span class="tp-plain-bridge-kicker" data-en="In plain words" data-es="En palabras sencillas">In plain words</span>
+{inner}
+      </div>"""
+
+
+def closing_start(page: dict) -> int | None:
+    """Where a step's last section stops being prose: the index of the first block of its closing run of change
+    boxes and ledger tables. The open question and the Continue link go there, above the references."""
+    blocks = page["sections"]
+    i = len(blocks)
+    while i > 0 and blocks[i - 1]["type"] in ("change_box", "ledger_table"):
+        i -= 1
+    return i if page["slug"] and i < len(blocks) else None
+
+
 def render_sections(page: dict, rel_res: str, lang: str = "en") -> str:
     out = []
-    for block in page["sections"]:
+    moved = lead_bridge(page)
+    close_at = closing_start(page)
+    for at, block in enumerate(page["sections"]):
         kind = block["type"]
+        if at == close_at:
+            out.append(open_question(page, rel_res))
+        if block is moved:
+            continue
         if kind == "h2":
             out.append(f'        <h2 id="{block["id"]}" class="tp-h2" data-en="{a(block["en"])}" data-es="{a(block["es"])}">{t(block["en"])}</h2>')
         elif kind == "h3":
@@ -3786,7 +3813,7 @@ def sources_list(page: dict) -> str:
         </ol>"""
 
 
-def skill_box(page: dict) -> str:
+def skill_box(page: dict, rel_res: str = "../..") -> str:
     if not page.get("skill"):
         return ""
     skill_md = (ROOT / page["skill"]).read_text(encoding="utf-8")
@@ -3798,11 +3825,11 @@ def skill_box(page: dict) -> str:
             <span class="tp-skill-kicker" data-en="SKILL.md companion &amp; Python verifier · {page['code']}" data-es="Compañero SKILL.md y verificador en Python · {page['code']}">SKILL.md companion &amp; Python verifier · {page['code']}</span>
             <span class="tp-skill-compat" data-en="Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3" data-es="Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
           </div>
-          {bi("p", f"Rebuild this instrument locally and run the verifier as the acceptance gate: python {page['generator']} then python {page['verifier']} (and --planted-defect, which must fail). Then python tools/check_timegravity_labels.py.", f"Reconstruye este instrumento localmente y corre el verificador como puerta de aceptación: python {page['generator']} y luego python {page['verifier']} (y --planted-defect, que debe fallar). Después python tools/check_timegravity_labels.py.", "tp-skill-desc")}
+          {bi("p", f"Rebuild this instrument locally and run the verifier as the acceptance gate: python {page['generator']} then python {page['verifier']} (and --planted-defect, which must fail). Then python tools/check_timegravity_labels.py. Those commands need the full repository. The verifier download below is one file and runs on its own: python {py_fn}.", f"Reconstruye este instrumento localmente y corre el verificador como puerta de aceptación: python {page['generator']} y luego python {page['verifier']} (y --planted-defect, que debe fallar). Después python tools/check_timegravity_labels.py. Esos comandos necesitan el repositorio completo. El verificador que se descarga abajo es un solo archivo y corre por sí mismo: python {py_fn}.", "tp-skill-desc")}
           <div class="tp-skill-actions">
             <button class="tp-skill-btn" type="button" data-skill-download="{skill_fn}" data-en="Download SKILL.md ({skill_fn})" data-es="Descargar SKILL.md ({skill_fn})">Download SKILL.md ({skill_fn})</button>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copy SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="{py_fn}" data-en="Download Python Verifier ({py_fn})" data-es="Descargar verificador en Python ({py_fn})">Download Python Verifier ({py_fn})</button>
+            {standalone_checkers.button(page["verifier"], rel_res)}
           </div>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary"><span data-en="Show the " data-es="Mostrar el código de ">Show the </span><code>SKILL.md</code><span data-en=" source" data-es=" fuente"> source</span></summary>
@@ -3810,7 +3837,7 @@ def skill_box(page: dict) -> str:
           </details>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary"><span data-en="Show the verifier " data-es="Mostrar el verificador ">Show the verifier </span><code>{py_fn}</code></summary>
-            <pre class="tp-skill-pre"><code data-py-source>{t(verify_src)}</code></pre>
+            <pre class="tp-skill-pre"><code>{t(verify_src)}</code></pre>
           </details>
         </section>"""
 
@@ -3877,44 +3904,25 @@ def open_question(page: dict, rel_res: str) -> str:
 
 
 def pager(page: dict, rel_res: str) -> str:
+    """The next published page of the series. A page still in preparation is named in the small label, never drawn as a link."""
     pv, nx = neighbours(page)
-    if pv is None:
-        prev = '<span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>'
-    else:
-        prev_href = "timegravity/" + (f"{pv['slug']}/" if pv["slug"] else "")
-        prev_lbl_en = "&larr; Hub" if not pv["slug"] else "&larr; Previous"
-        prev_lbl_es = "&larr; Inicio" if not pv["slug"] else "&larr; Anterior"
-        prev = (f'<a class="tp-pager-link tp-pager-prev" href="{B._href(rel_res, prev_href)}" rel="prev"><span class="tp-pager-dir">'
-                f'<span data-en="{prev_lbl_en}" data-es="{prev_lbl_es}">{prev_lbl_en}</span> · {pv["code"]}</span>'
-                f'<strong data-en="{a(pv["title_en"])}" data-es="{a(pv["title_es"])}">{t(pv["title_en"])}</strong></a>')
-    next_live = None
-    if nx is not None and not nx.get("built"):
-        idx = next((i for i, m in enumerate(TRACK_MAP) if m["code"] == page["code"]), -1)
-        for m in (TRACK_MAP[idx + 1:] if idx >= 0 else []):
-            if m["built"] and m["slug"]:
-                next_live = m
-                break
-    if nx is not None and nx.get("built"):
-        nxt = (f'<a class="tp-pager-link tp-pager-next" href="{B._href(rel_res, "timegravity/" + nx["slug"] + "/")}" rel="next"><span class="tp-pager-dir">'
-               f'<span data-en="Next &rarr;" data-es="Siguiente &rarr;">Next &rarr;</span> · {nx["code"]}</span>'
-               f'<strong data-en="{a(nx["title_en"])}" data-es="{a(nx["title_es"])}">{t(nx["title_en"])}</strong></a>')
-    elif next_live is not None and nx is not None:
-        nxt = (f'<a class="tp-pager-link tp-pager-next" href="{B._href(rel_res, "timegravity/" + next_live["slug"] + "/")}" rel="next"><span class="tp-pager-dir">'
-               f'<span data-en="Next live page &rarr; ({nx["code"]} in preparation)" data-es="Siguiente publicada &rarr; ({nx["code"]} en preparación)">Next live page &rarr; ({nx["code"]} in preparation)</span> · {next_live["code"]}</span>'
-               f'<strong data-en="{a(next_live["title_en"])}" data-es="{a(next_live["title_es"])}">{t(next_live["title_en"])}</strong></a>')
-    elif nx is not None:
-        nxt = (f'<span class="tp-pager-link tp-pager-next" aria-disabled="true"><span class="tp-pager-dir">'
-               f'<span data-en="Next (in preparation)" data-es="Siguiente (en preparación)">Next (in preparation)</span> · {nx["code"]}</span>'
-               f'<strong data-en="{a(nx["title_en"])}" data-es="{a(nx["title_es"])}">{t(nx["title_en"])}</strong></span>')
-    else:
-        nxt = '<span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>'
-    all_link = (f'<p class="tp-pager-all"><a href="{B._href(rel_res, "timegravity/")}" data-en="All Time &amp; Gravity pages &rarr;" '
-                f'data-es="Todas las páginas de Tiempo y Gravedad &rarr;">All Time &amp; Gravity pages &rarr;</a></p>')
-    return f"""    <nav class="tp-pager" aria-label="More in Time and Gravity">
-      {prev}
-      {nxt}
-    </nav>
-    {all_link}"""
+    codes = [m["code"] for m in TRACK_MAP]
+    after = TRACK_MAP[codes.index(page["code"]) + 1:] if page["code"] in codes else []
+    live = next((m for m in after if m["built"] and m["slug"]), None) if nx is not None else None
+
+    def item(m: dict) -> dict:
+        plate = B.ROOT / "src" / "plates" / f"{m['code'].replace('.', '').lower()}.png"
+        img = (f'<img class="tp-next-img" src="{rel_res}/plates/{plate.name}" width="1200" height="630" alt="" loading="lazy" decoding="async">'
+               if m["slug"] and plate.is_file() else "")
+        return {"href": B._href(rel_res, "timegravity/" + (f"{m['slug']}/" if m["slug"] else "")),
+                "title_en": m["title_en"], "title_es": m["title_es"], "line_en": m["q_en"], "line_es": m["q_es"], "image": img}
+
+    nxt = item(live) if live else None
+    if nxt and live["code"] != nx["code"]:
+        nxt |= {"note_en": f"{nx['code']} is in preparation", "note_es": f"{nx['code']} está en preparación"}
+    return B.next_nav(section_en="Time & Gravity", section_es="Tiempo y Gravedad", index_href=B._href(rel_res, "timegravity/"),
+                      all_en="All Time & Gravity pages", all_es="Todas las páginas de Tiempo y Gravedad",
+                      nxt=nxt, prev=item(pv) if pv else None)
 
 
 def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
@@ -3948,6 +3956,8 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
     )
 
     jump = [("#instrument" if slug else "#question", "Instrument", "Instrumento")]
+    if slug:  # the hub has no toy
+        jump.insert(0, (f"#tp-pg-title-{slug}", "Play", "Jugar"))
     for block in page["sections"]:
         if block["type"] == "h2":
             jump.append((f"#{block['id']}", block.get("short_en", block["en"]), block.get("short_es", block["es"])))
@@ -3984,18 +3994,19 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
         instrument = holonomy_soft_instrument(page)
     else:
         instrument = slope_instrument(page, rel_res)
-    lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
+    lt_gloss = lt_json = ""
     if slug and slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
-        lt_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
-        lt_poe = f'    <section class="tp-lt-card tp-lt-poe" data-lt-poe="{a(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>\n'
-        lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
-        lt_checks = f'    <section class="tp-lt-card tp-lt-checks" data-lt-checks="{a(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>\n'
-        lt_worked = f'    <section class="tp-lt-card tp-lt-worked" data-lt-worked="{a(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>\n'
+        if LEARNING_TOOLS_META[slug].get("glossary"):  # a page without its own words gets no list
+            lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'  <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     if slug and slug in TIMEGRAVITY_PLAYGROUNDS_META:
         pg = TIMEGRAVITY_PLAYGROUNDS_META[slug]
-        instrument = f"""{lt_depth}{lt_poe}    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+        # A step whose standfirst was rewritten in plain words keeps its technical one as the first line of the fold.
+        lab_note = ""
+        if page.get("lab_standfirst_en"):
+            lab_note = "        " + bi("p", page["lab_standfirst_en"], page["lab_standfirst_es"], "tp-method-subtitle") + "\n"
+        instrument = f"""    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
       <header class="tp-pg-head">
         <span class="tp-pg-kicker" data-en="{a(pg['kicker_en'])}" data-es="{a(pg['kicker_es'])}">{t(pg['kicker_es'] if es else pg['kicker_en'])}</span>
         <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(pg['title_en'])}" data-es="{a(pg['title_es'])}">{t(pg['title_es'] if es else pg['title_en'])}</h3>
@@ -4007,16 +4018,16 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
       <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
       <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
     </section>
-{lt_gloss}{lt_checks}    <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
+{lt_gloss}    <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
       <summary class="tp-deep-lab-summary">
         <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness" data-es="Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas">{'Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas' if es else 'Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness'}</span>
         <span class="tp-deep-lab-hint" data-en="For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry" data-es="Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría">{'Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría' if es else 'For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry'}</span>
       </summary>
       <div class="tp-deep-lab-body">
-{instrument}
+{lab_note}{instrument}
       </div>
     </details>
-{lt_worked}{lt_json}"""
+{lt_json}"""
     ai_line = bi("p", page["ai_line_en"], page["ai_line_es"], "tg-ai-line") if page.get("ai_line_en") else ""
     order = bi("span", page["order_label_en"], page["order_label_es"])
     rt = bi("span", page["reading_time_en"], page["reading_time_es"])
@@ -4032,6 +4043,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
       <p class="tp-kicker">{bi("span", page["kicker_en"], page["kicker_es"])} · {order} · {rt}</p>
       <h1 class="tp-h1" data-en="{a(page['title_en'])}" data-es="{a(page['title_es'])}">{t(page['title_en'])}</h1>
       {bi("p", page["standfirst_en"], page["standfirst_es"], "tp-standfirst")}
+{plain_words_lead(page, lang)}
 {hero_lineage(page)}
 {hub_cta(rel_res) if not slug else ""}
 {boundary_banner(compact=bool(slug))}
@@ -4046,16 +4058,16 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
       <div class="tp-prose">
 {render_sections(page, rel_res, lang)}
         {ai_line}
-{skill_box(page)}
+{skill_box(page, rel_res)}
 {sources_list(page)}
-{open_question(page, rel_res)}
+{open_question(page, rel_res) if closing_start(page) is None else ""}
       </div>
       <aside class="tp-rail" aria-label="{page['code']} margin notes">
 {sidenotes(page)}
       </aside>
     </section>
 </div>
-{B.render_cross_scale_essays_showcase(rel_res, lang) if not slug else ""}
+{B.render_cross_scale_essays_showcase(rel_res, lang, "physics") if not slug else ""}
 {pager(page, rel_res)}
 {B.render_site_footer(rel_res)}
   </main>
@@ -4069,6 +4081,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
 def write_pages(catalog: dict | None = None) -> list[Path]:
     catalog = catalog or B.update_catalogs()
     written = []
+    standalone_checkers.write("skills/timegravity/")
     for page in PAGES:
         slug = page["slug"]
         rel = Path("timegravity") / slug if slug else Path("timegravity")

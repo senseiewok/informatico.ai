@@ -2,7 +2,7 @@
 
 Every factual claim on the page lives in this module next to its verified primary source:
 - Volkswagen statements are attributed to Volkswagen ("VW says"); they are company statements, not independent tests.
-- 15 peer-reviewed papers (checked in Crossref and Scite on 2026-11-15 with zero retractions) explain mechanical and
+- 18 peer-reviewed papers (checked in Crossref and Scite on 2026-11-15 with zero retractions; Scite recheck of all 18 on 2026-12-25) explain mechanical and
   vehicle-dynamics principles in general; none of them tested a Golf GTI, and the page states that beside every study.
 - 9 Wikimedia Commons photographs (Public Domain / CC0 / CC BY — zero BY-SA) document the actual generations and cabin.
 - 2 maintainer track/hood-up photographs in images/classics/ remain untouched under the 2026-11-15 caption contract.
@@ -25,7 +25,7 @@ SEO = (
 )
 
 # ---------------------------------------------------------------------------------------------------------------
-# Sources (37 total). "kind": vw (company statement), press (independent coverage), paper (peer-reviewed DOI checked
+# Sources (38 total). "kind": vw (company statement), press (independent coverage), paper (peer-reviewed DOI checked
 # in Crossref and Scite on 2026-11-15 with zero retractions), photo (Wikimedia Commons PD / CC0 / CC BY).
 # ---------------------------------------------------------------------------------------------------------------
 SOURCES = {
@@ -49,6 +49,13 @@ SOURCES = {
         "kind": "vw",
         "label": "Volkswagen Newsroom, “Golf GTI Mk1” (history of the new Golf GTI: Anton Konrad, Hermann Hablitzel, Toni Schmücker, Herbert Schäfer, development order EA195)",
         "url": "https://www.volkswagen-newsroom.com/en/the-new-golf-gti-6025/golf-gti-history-6034",
+    },
+    "vw-uk-history": {
+        "short": "VW UK history",
+        "short_es": "VW Reino Unido",
+        "kind": "vw",
+        "label": "Volkswagen UK, Golf GTI history page (credits designer Gunhild Liljequist with the tartan upholstery and the golf-ball gear knob; read 2026-12-25)",
+        "url": "https://www.volkswagen.co.uk/en/life/news/vw-golf-evolution/gti-history.html",
     },
     "vw-mk5": {
         "short": "VW Mk5 archive",
@@ -278,8 +285,8 @@ KIND_LABEL = {
 }
 
 HERO = {
-    "kicker_en": "Cult Classics · CC.01 · Chassis Engineering & Powertrain",
-    "kicker_es": "Clásicos de Culto · CC.01 · Ingeniería de Chasis y Tren Motriz",
+    "kicker_en": "Special · Chassis Engineering & Powertrain",
+    "kicker_es": "Especial · Ingeniería de Chasis y Tren Motriz",
     "title_en": "One Brief, Eight Answers",
     "title_es": "Un reto, ocho respuestas",
     "dek_en": "Fifty years of the Golf GTI (1976–2026), told one mechanical engineering move at a time.",
@@ -302,39 +309,49 @@ HERO_TRIBUTE = {
     "kicker_es": "En honor a los ingenieros, diseñadores y pilotos · De EA195 a 2026",
     "architects_label_en": "1974–1976 EA195 Initiators & Leaders",
     "architects_label_es": "Iniciadores y Líderes EA195 (1974–1976)",
-    "architects_en": "Anton Konrad (Press officer & secret-project co-founder) · Hermann Hablitzel (Board Member for Technology) · Toni Schmücker (Board Chairman, 1975 approval) · Herbert Schäfer (Chief Designer, golf-ball gear knob)",
-    "architects_es": "Anton Konrad (jefe de prensa y cofundador del proyecto secreto) · Hermann Hablitzel (consejero de Tecnología) · Toni Schmücker (presidente, aprobación 1975) · Herbert Schäfer (jefe de Diseño, pomo tipo pelota de golf)",
+    "architects_en": "Anton Konrad (Press officer & secret-project co-founder) · Hermann Hablitzel (Board Member for Technology) · Toni Schmücker (Board Chairman, 1975 approval) · Herbert Schäfer (Chief Designer) · Gunhild Liljequist (designer; Volkswagen UK credits her with the tartan upholstery and the golf-ball gear knob, VW’s newsroom credits the knob to Schäfer)",
+    "architects_es": "Anton Konrad (jefe de prensa y cofundador del proyecto secreto) · Hermann Hablitzel (consejero de Tecnología) · Toni Schmücker (presidente, aprobación 1975) · Herbert Schäfer (jefe de Diseño) · Gunhild Liljequist (diseñadora; Volkswagen Reino Unido le atribuye la tapicería escocesa y la perilla de pelota de golf, la sala de prensa de VW atribuye la perilla a Schäfer)",
     "makers_label_en": "Chassis Tuners, Powertrain & Testers",
     "makers_label_es": "Chasis, Motores y Pilotos de Prueba",
     "makers_en": "Wolfsburg development & MQB suspension engineers · Hans-Joachim Stuck (Mk6 chassis tuning) · sport auto Nordschleife test drivers Horst von Saurma & Christian Gebhardt · Clubsport S & EDITION 50 teams",
     "makers_es": "Equipos de desarrollo y chasis MQB en Wolfsburgo · Hans-Joachim Stuck (puesta a punto Mk6) · pilotos de prueba de sport auto en Nordschleife Horst von Saurma y Christian Gebhardt · equipos Clubsport S y EDITION 50",
-    "src": ["vw-mk1-story", "vw-history", "wiki-nords"],
+    "src": ["vw-mk1-story", "vw-history", "vw-uk-history", "wiki-nords"],
 }
 
 OPENING = [
     {
-        "en": "Volkswagen’s own newsroom tells the beginning plainly. In 1974 about half a dozen people inside the company, "
-              "among them the chief press officer of the day, Anton Konrad, started work on a sporty Golf that nobody had "
-              "asked them for. Hermann Hablitzel, Board Member for Technology, kept the unofficial project alive and presented "
-              "it to Board Chairman Toni Schmücker in March 1975 under development order EA195; chief designer Herbert Schäfer "
-              "added the dimpled golf-ball gear knob before its September 1975 IAA debut and June 1976 German launch at 110 PS.",
-        "es": "La sala de prensa de Volkswagen cuenta el comienzo sin adornos. En 1974, alrededor de media docena de personas "
-              "dentro de la empresa, entre ellas el entonces jefe de prensa, Anton Konrad, empezaron a trabajar en un Golf "
-              "deportivo que nadie les había pedido. Hermann Hablitzel, consejero de Tecnología, sostuvo el proyecto hasta "
-              "presentarlo al presidente Toni Schmücker en marzo de 1975 como orden EA195; el jefe de diseño Herbert Schäfer "
-              "sumó la perilla de pelota de golf antes del estreno en septiembre de 1975 y el lanzamiento alemán en junio de 1976 con 110 PS.",
+        "en": "In 1974 about half a dozen people inside Volkswagen started work on a sporty Golf that nobody had asked them "
+              "for. The plan was modest: about 5,000 cars to recover tooling costs, and Volkswagen’s history page puts the "
+              "final count of the first generation at 461,690. So how do you make a family hatchback quick and keep it "
+              "sensible, eight generations in a row?",
+        "es": "En 1974, alrededor de media docena de personas dentro de Volkswagen empezaron a trabajar en un Golf deportivo "
+              "que nadie les había pedido. El plan era modesto: unos 5,000 autos para amortizar el herramental, y la página "
+              "de historia de Volkswagen cifra la producción final de la primera generación en 461,690. ¿Cómo haces rápido "
+              "un hatchback familiar y lo mantienes sensato, ocho generaciones seguidas?",
         "src": ["vw-mk1-story", "vw-history"],
     },
     {
-        "en": "The plan was modest: about 5,000 cars to recover tooling costs. Volkswagen’s history page puts the final count "
-              "of the first generation at 461,690. Everything that follows—from inline historical photographs to a 3D WebGL2 "
-              "MacPherson/VAQ transaxle bench and 15 Scite-checked vehicle-dynamics papers—traces how eight generations solved "
-              "the same physics limits of power, grip, mass, and stability on a front-wheel-drive compact platform.",
-        "es": "El plan era modesto: unos 5,000 autos para amortizar el herramental. La página de historia de Volkswagen cifra la "
-              "producción final de la primera generación en 461,690. Todo lo que sigue —desde fotografías históricas en línea hasta "
-              "un banco 3D en WebGL2 y 15 artículos de dinámica vehicular verificados en Scite— traza cómo ocho generaciones resolvieron "
-              "los mismos límites físicos de potencia, agarre, masa y estabilidad en un compacto de tracción delantera.",
-        "src": ["vw-history", "cronin1981"],
+        "en": "Volkswagen’s own newsroom tells the beginning plainly. Among the half dozen was the chief press officer of "
+              "the day, Anton Konrad. Hermann Hablitzel, Board Member for Technology, kept the unofficial project alive and "
+              "presented it to Board Chairman Toni Schmücker in March 1975 under development order EA195. The car made its "
+              "debut at the IAA in September 1975 and went on sale in Germany in June 1976 with 110 PS. The golf-ball gear "
+              "knob has two claimed authors: VW’s newsroom credits chief designer Herbert Schäfer, while Volkswagen UK "
+              "credits Gunhild Liljequist, the designer it also names for the tartan upholstery.",
+        "es": "La sala de prensa de Volkswagen cuenta el comienzo sin adornos. Entre esa media docena estaba el entonces "
+              "jefe de prensa, Anton Konrad. Hermann Hablitzel, consejero de Tecnología, sostuvo el proyecto no oficial y "
+              "lo presentó al presidente Toni Schmücker en marzo de 1975 como orden de desarrollo EA195. El auto se estrenó "
+              "en el IAA en septiembre de 1975 y salió a la venta en Alemania en junio de 1976 con 110 PS. La perilla de "
+              "pelota de golf tiene dos autores posibles: la sala de prensa de VW la atribuye al jefe de diseño Herbert "
+              "Schäfer; Volkswagen Reino Unido, a Gunhild Liljequist, la diseñadora a quien también atribuye la tapicería "
+              "escocesa.",
+        "src": ["vw-mk1-story", "vw-history", "vw-uk-history"],
+    },
+    {
+        "en": "Everything that follows traces how eight generations solved the same physics limits of power, grip, mass, "
+              "and stability on a front-wheel-drive compact platform.",
+        "es": "Todo lo que sigue traza cómo ocho generaciones resolvieron los mismos límites físicos de potencia, agarre, "
+              "masa y estabilidad en un compacto de tracción delantera.",
+        "src": [],
     },
 ]
 
@@ -976,8 +993,8 @@ LOUPE_NODES = [
         "short_es": "4 · Disco y Portafreno",
         "title_en": "340 × 30 mm Ventilated Disc, Aluminium Carrier & Steering Rack",
         "title_es": "Disco ventilado de 340 × 30 mm, muñón ligero y cremallera",
-        "summary_en": "Shaving 1.6 kg in front links and 2.8 kg at aluminium pivot bearings lifts the tyre wheel-hop natural frequency above body bounce so rubber holds rough tarmac; progressive variable teeth tighten the rack to 2.1 turns.",
-        "summary_es": "Ahorrar 1.6 kg en brazos delanteros y 2.8 kg en portamanguetas de aluminio despega la frecuencia de salto de rueda del rebote de carrocería; el dentado variable acorta el volante a 2.1 vueltas.",
+        "summary_en": "Shaving 1.6 kg in the front links and bearings and 2.8 kg in the aluminium pivot bearings raises the wheel-hop frequency a little, which helps the tyre follow rough tarmac; progressive variable teeth tighten the rack to 2.1 turns.",
+        "summary_es": "Ahorrar 1.6 kg en brazos y baleros delanteros y 2.8 kg en los muñones de aluminio sube un poco la frecuencia de salto de rueda, lo que ayuda a la llanta a seguir el asfalto irregular; el dentado variable acorta el volante a 2.1 vueltas.",
         "src": ["vw-mk7-chassis", "woo2021", "ahmadian2000"],
     },
 ]
@@ -989,8 +1006,8 @@ ATELIER_TEXT = {
     "title_es": "De la transferencia lateral al hardware 3D (Exportación GLB y DXF)",
     "intro_en": "Adjust lateral cornering acceleration (0.00 g to 0.90 g) and axle torque demand on the left: the 2D traction-ellipse schematic recomputes inside/outside front wheel load shift N_in / N_out, available tyre grip μ·N·r, and net direct yaw moment M_z—steering the 3D WebGL2 front assembly on the right live. Switch between all 4 hardware views (MacPherson Strut, VAQ Clutch Differential, Coaxial Dual-Clutch Shafts, and Twist-Beam vs. Multi-Link Corner) and export valid binary .glb or R2000 .dxf geometry directly.",
     "intro_es": "Ajusta la aceleración lateral en curva (0.00 g a 0.90 g) y el par pedido al eje a la izquierda: el esquema 2D recalcula la descarga interior N_in / N_out, los límites de agarre μ·N·r y el momento directo de guiñada M_z, orientando en vivo el modelo 3D WebGL2 a la derecha. Alterna entre las 4 vistas mecánicas (Puntal MacPherson, Diferencial VAQ, Doble Embrague Coaxial y Eje Trasero / Cuarto de Auto) y exporta archivos .glb o .dxf.",
-    "science_en": "Tire force saturation follows the nonlinear Pacejka slip-load framework (1992), differential torque vectoring yaw stabilization is formalized in Abe et al. (2001) and Rubin & Arogeti (2015), and integrated brake/e-diff/damper coordination in Trächtler (2004). None of those studies measured a Golf GTI; numeric bench readouts reflect the MODEL parameters in Part VI.",
-    "science_es": "La saturación de agarre sigue el marco no lineal de Pacejka y Bakker (1992), la estabilización de guiñada mediante diferencial activo se formaliza en Abe et al. (2001) y Rubin y Arogeti (2015), y la coordinación freno/suspensión/eje en Trächtler (2004). Ninguno midió un Golf GTI; las cifras del banco siguen el MODELO de la Parte VI.",
+    "science_en": "Tire force saturation follows the nonlinear Pacejka slip-load framework (1992), differential torque vectoring yaw stabilization is formalized in Abe et al. (2001) and Rubin & Arogeti (2015), and coordinated brake, steering and suspension control in Trächtler (2004). None of those studies measured a Golf GTI; numeric bench readouts reflect the MODEL parameters in Part VI.",
+    "science_es": "La saturación de agarre sigue el marco no lineal de Pacejka y Bakker (1992), la estabilización de guiñada mediante diferencial activo se formaliza en Abe et al. (2001) y Rubin y Arogeti (2015), y la coordinación de freno, dirección y suspensión en Trächtler (2004). Ninguno midió un Golf GTI; las cifras del banco siguen el MODELO de la Parte VI.",
 }
 
 SANKEY_TEXT = {
@@ -1000,8 +1017,8 @@ SANKEY_TEXT = {
     "title_es": "¿A dónde va el par motor cuando descarga la rueda interior?",
     "intro_en": "Compare the exact Part VI 3,000 Nm axle demand across the unloaded left-hander (inside tyre holds 832 Nm, outside holds 1,728 Nm MODEL limits): an open differential caps road tractive torque at 1,664 Nm (1,336 Nm wasted in inside spin), whereas the 1,600 Nm VAQ clutch pack delivers 2,560 Nm directly to the tarmac with zero brake heat.",
     "intro_es": "Compara la demanda exacta de 3,000 Nm de la Parte VI en plena curva (límite MODELO interior de 832 Nm y exterior de 1,728 Nm): un diferencial abierto topa en 1,664 Nm al camino (1,336 Nm perdidos en patinaje), mientras el paquete VAQ de 1,600 Nm entrega 2,560 Nm útiles sin calentar los frenos.",
-    "readout_lock_en": "MODEL Flow (VAQ 1,600 Nm Clutch Pack): 3,000 Nm demand -> 832 Nm inside road + 1,728 Nm outside road = 2,560 Nm net drive (440 Nm excess held at engine limit) · Brake heat = 0 Nm",
-    "readout_lock_es": "MODELO Flujo (Embrague VAQ 1,600 Nm): 3,000 Nm pedidos -> 832 Nm rueda interior + 1,728 Nm rueda exterior = 2,560 Nm al asfalto (440 Nm limitados por par motor) · Freno = 0 Nm",
+    "readout_lock_en": "MODEL Flow (VAQ 1,600 Nm Clutch Pack): 3,000 Nm demand -> 832 Nm inside road + 1,728 Nm outside road = 2,560 Nm net drive (440 Nm more than both tyres can hold) · Brake heat = 0 Nm",
+    "readout_lock_es": "MODELO Flujo (Embrague VAQ 1,600 Nm): 3,000 Nm pedidos -> 832 Nm rueda interior + 1,728 Nm rueda exterior = 2,560 Nm al asfalto (440 Nm más de lo que ambas llantas pueden sostener) · Freno = 0 Nm",
     "readout_xds_en": "MODEL Flow (XDS+ Brake Vectoring): 3,000 Nm demand -> 832 Nm inside + 1,332 Nm outside = 2,164 Nm to the road + 500 Nm inside brake heat + 336 Nm unapplied",
     "readout_xds_es": "MODELO Flujo (Vectorización XDS+): 3,000 Nm pedidos -> 832 Nm interior + 1,332 Nm exterior = 2,164 Nm al camino + 500 Nm calor de freno + 336 Nm sin aplicar",
     "readout_open_en": "MODEL Flow (Open Differential): 3,000 Nm demand -> 832 Nm inside + 832 Nm outside = 1,664 Nm to the road + 1,336 Nm wasted in inside-wheel slip",
@@ -1064,8 +1081,8 @@ ENGINEERS_STUDY = {
     "kicker_es": "Para Ingenieros Automotrices y de Chasis · Gramática Cinemática y Linaje Académico",
     "title_en": "How Chassis Engineers Study Front-Wheel-Drive Dynamics (1974–2026)",
     "title_es": "Cómo estudian los ingenieros la dinámica de tracción delantera (1974–2026)",
-    "intro_en": "Why does a transverse front-engine hatchback feel balanced rather than nose-heavy? Automotive engineers dissect the layout across four coupled subsystems—paired below with a constructive specifications ledger and six landmark peer-reviewed papers (all checked in Crossref and Scite with zero retractions, explicitly distinguishing general dynamics theory from VW’s published factory specs).",
-    "intro_es": "¿Por qué un hatchback transversal de motor delantero logra equilibrio en curva sin volverse torpe de trompa? La ingeniería automotriz descompone su arquitectura en cuatro subsistemas acoplados, acompañados abajo por una tabla constructiva y seis hitos bibliográficos arbitrados (verificados en Crossref y Scite sin retractaciones, separando claramente la teoría general de los datos publicados por VW).",
+    "intro_en": "Why does a transverse front-engine hatchback feel balanced rather than nose-heavy? Automotive engineers dissect the layout across four coupled subsystems—paired below with a constructive specifications ledger and eleven peer-reviewed papers at six stations (all checked in Crossref and Scite with zero retractions, explicitly distinguishing general dynamics theory from VW’s published factory specs).",
+    "intro_es": "¿Por qué un hatchback transversal de motor delantero logra equilibrio en curva sin volverse torpe de trompa? La ingeniería automotriz descompone su arquitectura en cuatro subsistemas acoplados, acompañados abajo por una tabla constructiva y once artículos arbitrados en seis estaciones (verificados en Crossref y Scite sin retractaciones, separando claramente la teoría general de los datos publicados por VW).",
     "subsystems": [
         {
             "name_en": "MacPherson Strut & Steering Axis",
@@ -1094,8 +1111,8 @@ ENGINEERS_STUDY = {
         {
             "name_en": "Modular Rear Compliance & Quarter-Car Mass",
             "name_es": "Eje Trasero y Masa No Suspendida",
-            "rule_en": "Transitioning to multi-link rear kinematics separates toe control from vertical bumps while light aluminium hubs keep high-frequency wheel hop separated from body bounce.",
-            "rule_es": "Los brazos independientes traseros separan convergencia del bacheo, y manguetas de aluminio despegan el salto de rueda del rebote de carrocería.",
+            "rule_en": "Transitioning to multi-link rear kinematics separates toe control from vertical bumps while light aluminium hubs trim unsprung mass and raise the wheel-hop frequency a little; it already sits far above body bounce.",
+            "rule_es": "Los brazos independientes traseros separan convergencia del bacheo, y las manguetas de aluminio recortan masa no suspendida y suben un poco la frecuencia de salto de rueda, que ya queda muy por encima del rebote de carrocería.",
             "where_en": "MQB modular multi-link rear & Clubsport S aluminium subframe/carriers",
             "where_es": "Trasera multibrazo MQB y subchasis/portamanguetas de aluminio en Clubsport S",
         },
@@ -1117,8 +1134,8 @@ ENGINEERS_STUDY = {
             "Altura rebajada respecto a Golf base",
             "10 mm front / 20 mm rear (Mk1) · 15 mm (Mk7)",
             "10 mm adelante / 20 mm atrás (Mk1) · 15 mm (Mk7)",
-            "Lower roll center and shorter spring travel cut lateral load transfer ΔF_z.",
-            "Bajar centro de gravedad y recorrido recorta transferencia lateral ΔF_z.",
+            "A lower center of gravity cuts lateral load transfer ΔF_z.",
+            "Un centro de gravedad más bajo recorta la transferencia lateral de carga ΔF_z.",
             "vw-mk1",
         ),
         (
@@ -1153,8 +1170,8 @@ ENGINEERS_STUDY = {
             "Ahorro en masa no suspendida",
             "1.6 kg + 2.8 kg + 4.0 kg = 8.4 kg",
             "1.6 kg + 2.8 kg + 4.0 kg = 8.4 kg",
-            "Raises unsprung wheel-hop mode above body bounce for cleaner tarmac contact.",
-            "Eleva frecuencia de salto de rueda por encima del rebote de carrocería.",
+            "Raises the wheel-hop frequency slightly; less unsprung mass helps road holding.",
+            "Sube un poco la frecuencia de salto de rueda; menos masa no suspendida mejora el agarre al camino.",
             "vw-mk7-chassis",
         ),
         (
@@ -1180,8 +1197,8 @@ ENGINEERS_STUDY = {
             "title_en": "Karnopp, Crosby & Harwood (1974) + Hać & Youn (1992) · Semi-Active Damping",
             "title_es": "Karnopp, Crosby y Harwood (1974) + Hać y Youn (1992) · Amortiguación Semiactiva",
             "who_en": "Karnopp et al. (ASME J. Eng. Ind. 1974) · Hać & Youn (J. Vib. Acoust. 1992)",
-            "note_en": "Introduced the skyhook damping concept: switching damper orifice resistance faster than body heave periods reconciles isolating sprung-mass heave with restraining unsprung wheel hop—the exact mathematical ancestry behind modern millisecond-rate adaptive DCC dampers.",
-            "note_es": "Introdujeron la lógica skyhook: variar en milisegundos la resistencia hidráulica del amortiguador concilia el aislamiento de la carrocería con el control de rebote de rueda, base directa de los amortiguadores DCC modernos.",
+            "note_en": "Karnopp and colleagues described a damper that adjusts its force from feedback signals without needing a servo’s power supply, and in computer simulations it came close to a fully active system. Hać and Youn later worked out a semi-active controller that also uses a preview of the road ahead. Adaptive dampers such as DCC belong to the same broad family of ideas; the sources we cite do not say which control law Volkswagen uses.",
+            "note_es": "Karnopp y sus colegas describieron un amortiguador que ajusta su fuerza con señales de retroalimentación sin necesitar la fuente de potencia de un servomecanismo, y en simulaciones por computadora se acercó a un sistema totalmente activo. Hać y Youn calcularon después un control semiactivo que además usa información anticipada del camino. Los amortiguadores adaptativos como el DCC pertenecen a la misma familia amplia de ideas; las fuentes que citamos no dicen qué ley de control usa Volkswagen.",
             "boundary_en": "Scope: General quarter-car semi-active vibration control studies; neither study tested a Golf GTI.",
             "boundary_es": "Alcance: teoría general en modelo de cuarto de auto; ninguno probó un Golf GTI.",
             "src": ["karnopp1974", "hac1992"],
@@ -1208,8 +1225,8 @@ ENGINEERS_STUDY = {
             "title_en": "H. B. Pacejka & E. Bakker (1992) · The Magic Formula Tyre Model",
             "title_es": "H. B. Pacejka y E. Bakker (1992) · La Fórmula Mágica del Neumático",
             "who_en": "Pacejka & Bakker (Vehicle System Dynamics 1992)",
-            "note_en": "Captured longitudinal traction, lateral cornering stiffness, self-aligning torque, and vertical-load sensitivity inside compact trigonometric curves—showing mathematically why loading an outside front tyre grows peak grip less than proportionally (load sensitivity), so splitting torque equitably maximizes total axle thrust.",
-            "note_es": "Sintetizó agarre longitudinal, fuerza lateral, par de autoalineación y sensibilidad de carga en curvas trigonométricas compactas: explica por qué el agarre crece menos que la carga vertical (sensibilidad de carga) y por qué vectorizar hacia afuera aprovecha el pico real.",
+            "note_en": "Captured longitudinal traction, lateral cornering stiffness, self-aligning torque, and vertical-load sensitivity inside compact trigonometric curves. They show that a tyre’s peak grip grows less than in proportion to its load (load sensitivity). In this page’s model, the loaded outside tyre in a corner can still take more torque than the light inside one.",
+            "note_es": "Sintetizó agarre longitudinal, fuerza lateral, par de autoalineación y sensibilidad de carga en curvas trigonométricas compactas: explica por qué el agarre crece menos que la carga vertical (sensibilidad de carga). En el modelo de esta página, la llanta exterior cargada aún admite más par en curva que la interior descargada.",
             "boundary_en": "Scope: Semi-empirical tyre physics framework; did not publish VW Golf GTI tyre test coefficients.",
             "boundary_es": "Alcance: formulación física general del neumático; no reporta ensayos de llantas del Golf GTI.",
             "src": ["pacejka1992"],
@@ -1236,8 +1253,8 @@ ENGINEERS_STUDY = {
             "title_en": "Fichera et al. (2004) + Galvagno (2011) · Rear Torsion Beam & Coaxial Clutches",
             "title_es": "Fichera et al. (2004) + Galvagno (2011) · Eje Trasero y Embragues Coaxiales",
             "who_en": "Fichera, Lacagnina & Petrone (2004) · Galvagno et al. (2011)",
-            "note_en": "Coupled multibody kinematics maps torsion-beam roll steer vs. independent links on compact hatches (explaining why higher-output trims moved from Mk1–Mk4 twist beams to Mk5–Mk8 multi-link), while Galvagno’s kinematic-dynamic equations model zero-torque-loss powershift clutch crossings.",
-            "note_es": "La dinámica multicuerpo compara la deformación de barras torsionales frente a esquemas multibrazo independientes (contexto técnico del salto del eje Mk4 al multibrazo desde Mk5), mientras Galvagno formula la cinemática de cambios sin pérdida de tracción.",
+            "note_en": "Fichera and colleagues modeled a torsion-beam rear suspension with the multibody method. That is background for the GTI’s change from a twist beam (Mk1 to Mk4) to a multi-link rear axle (from Mk5); the paper does not give Volkswagen’s reason. Galvagno’s kinematic-dynamic equations model gear changes in a dual-clutch transmission.",
+            "note_es": "Fichera y sus colegas modelaron una suspensión trasera de eje torsional con el método multicuerpo. Eso sirve de contexto para el cambio del GTI de eje torsional (Mk1 a Mk4) a multibrazo (desde Mk5); el artículo no da la razón de Volkswagen. Las ecuaciones cinemáticas y dinámicas de Galvagno modelan los cambios de marcha en una transmisión de doble embrague.",
             "boundary_en": "Scope: Generic torsion-beam and dual-clutch multibody papers; did not model VW Golf tolerances directly.",
             "boundary_es": "Alcance: modelos genéricos multicuerpo de suspensión trasera y caja DSG; no calibran piezas de fábrica VW.",
             "src": ["fichera2004", "galvagno2011"],
@@ -1527,11 +1544,11 @@ LAPS_TEXT = {
                 "Nordschleife de Nürburgring para su Supertest, desde el “25 Jahre GTI” de 2002 hasta el Clubsport 45 "
                 "de 2021. Presiona iniciar y los ocho corren a la vez.",
     "read_en": "What the numbers say, in our arithmetic: the 2016 Clubsport S was 57 seconds quicker than the 2002 car on "
-               "the same magazine’s lap, and the regular-production GTI improved by 25 seconds between the 2002 and 2013 "
-               "tests. The specials of 2016 to 2021 sit within ten seconds of each other.",
+               "the same magazine’s lap, and the 2013 GTI Performance was 25 seconds quicker than the 2002 “25 Jahre "
+               "GTI”. The specials of 2016 to 2021 sit within ten seconds of each other.",
     "read_es": "Lo que dicen los números, según nuestro cálculo: el Clubsport S de 2016 fue 57 segundos más rápido que el "
-               "auto de 2002 en la vuelta de la misma revista, y el GTI de producción normal mejoró 25 segundos entre las "
-               "pruebas de 2002 y 2013. Las ediciones especiales de 2016 a 2021 quedan a no más de diez segundos entre sí.",
+               "auto de 2002 en la vuelta de la misma revista, y el GTI Performance de 2013 fue 25 segundos más rápido que "
+               "el “25 Jahre GTI” de 2002. Las ediciones especiales de 2016 a 2021 quedan a no más de diez segundos entre sí.",
     "caveat_en": "Same magazine and circuit, not the same day: tyres, drivers, weather and track surface changed over "
                  "nineteen years, and the older rows are listed to the second. sport auto uses a 20,600 m configuration, "
                  "about 200 m shorter than a full lap; the list states it for the 2016 to 2021 rows and leaves it blank "
@@ -1707,10 +1724,10 @@ LAB = {
 
 FOOTER_NOTE = {
     "en": "Not affiliated with or endorsed by Volkswagen AG. Volkswagen, Golf and GTI are trademarks of Volkswagen AG, "
-          "used here only to identify the cars. Original schematics and 15 Crossref/Scite-checked peer-reviewed papers "
+          "used here only to identify the cars. Original schematics and 18 Crossref/Scite-checked peer-reviewed papers "
           "(zero retractions) explain mechanisms in general; numbers marked MODEL illustrate physics only. For learning, not buying, tuning or driving advice.",
     "es": "Sin afiliación ni respaldo de Volkswagen AG. Volkswagen, Golf y GTI son marcas de Volkswagen AG, usadas aquí "
-          "solo para identificar los autos. Esquemas originales y 15 artículos arbitrados verificados en Crossref/Scite "
+          "solo para identificar los autos. Esquemas originales y 18 artículos arbitrados verificados en Crossref/Scite "
           "(sin retractaciones) explican mecanismos en general; las cifras marcadas MODELO ilustran física únicamente. Para aprender; no es consejo de compra, modificación ni manejo.",
 }
 

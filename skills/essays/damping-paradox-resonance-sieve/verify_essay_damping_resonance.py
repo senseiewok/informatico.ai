@@ -26,7 +26,9 @@ import re
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e16_damping_paradox_resonance_sieve import (  # noqa: E402
@@ -202,16 +204,17 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
     _require(abs(rk_2dof_p["h1_amp_rk4"] - math.sqrt(21.0)) < 5e-3, f"2-DOF RK4 drift at r_P: {rk_2dof_p}")
     _require(abs(rk_2dof_mid["h1_amp_rk4"] - c_mid_lock["h1_amp_complex"]) < 5e-3, f"2-DOF RK4 drift at r_lock: {rk_2dof_mid}")
 
-    # 4. Bilingual parity & offline DOI cache
-    parity = _check_bilingual_parity()
-    doi_count = _check_cached_dois()
+    if IN_REPO:
+        # 4. Bilingual parity & offline DOI cache
+        parity = _check_bilingual_parity()
+        doi_count = _check_cached_dois()
 
     # 5. Pure Lean 4 Prelude companion audit
     lean_path = Path(__file__).resolve().parent / "DampingResonanceSieve.lean"
     lean_audit = audit_lean_companion(lean_path)
     _require(int(lean_audit["theorem_count"]) >= 12, f"Expected >= 12 Lean theorems, got {lean_audit['theorem_count']}")
 
-    return {
+    out = {
         "status": "PASS",
         "essay": CODE,
         "slug": SLUG,
@@ -223,13 +226,17 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
         "gate2_gamma_flip": [cc_over["gamma_on_res_exact"], cc_under["gamma_on_res_exact"]],
         "gate3_fp_h1_sq": dh_ref["fp_h1_sq_exact"],
         "gate3_rk4_r_p_amp": round(rk_2dof_p["h1_amp_rk4"], 6),
-        "bilingual_blocks_checked": parity["checked_blocks"],
-        "cached_dois": doi_count,
         "lean_theorems": lean_audit["theorem_count"],
         "lean_compiled": lean_audit["compiled"],
         "lean_version": lean_audit["lean_version"],
         "elapsed_seconds": round(time.perf_counter() - t0, 4),
     }
+    if IN_REPO:
+        out.update({
+            "bilingual_blocks_checked": parity["checked_blocks"],
+            "cached_dois": doi_count,
+        })
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

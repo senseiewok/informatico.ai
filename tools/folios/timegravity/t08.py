@@ -96,18 +96,6 @@ PAGE: dict = {
             "verificador rechaza la corrida. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you check the readout: how does the Hawking temperature of a one-solar-mass black hole compare with the 2.725 K cosmic microwave background?",
-        "q_es": "Antes de mirar la lectura: ¿cómo se compara la temperatura de Hawking de un agujero negro de una masa solar con el fondo cósmico de microondas de 2.725 K?",
-        "options": [
-            ("Much hotter, thousands of kelvin", "Mucho más caliente, miles de kelvin"),
-            ("About the same, a few kelvin", "Más o menos igual, unos cuantos kelvin"),
-            ("Forty million times colder, about 62 nanokelvin", "Cuarenta millones de veces más frío, unos 62 nanokelvin"),
-        ],
-        "answer": 2,
-        "reveal_en": "About 61.7 nanokelvin: forty-four million times colder than the 2.725 K sky, so a stellar black hole absorbs far more radiation than it emits.",
-        "reveal_es": "Unos 61.7 nanokelvin: cuarenta y cuatro millones de veces más frío que el cielo a 2.725 K, así que un agujero negro estelar absorbe mucha más radiación de la que emite.",
-    },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · Two measured anchors: redshifted clocks and a Planck sky", "es": "I · Dos anclas medidas: relojes desplazados al rojo y un cielo de Planck", "short_en": "I · Measured", "short_es": "I · Medido"},
         P(

@@ -4,7 +4,7 @@ description: AI-agnostic skill for fine-grained complexity reductions (3SUM/APSP
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
-# Sub-Cubic Fine-Grained Reductions (3SUM → APSP) and Step-Level Process Supervision (PRM800K) (Folio M.06)
+# Fine-Grained Complexity of 3SUM and All-Pairs Shortest Paths, and Step-Level Process Supervision (PRM800K) (Folio M.06)
 
 A plain-text companion to the essay at https://informatico.ai/math/m06/ (`M.06 · Fine-Grained Complexity & PRM`, `REV 1.2`, redated `2026-11-14`).
 

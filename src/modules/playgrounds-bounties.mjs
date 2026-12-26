@@ -253,6 +253,7 @@ function b02(pg) {
       pg.roundRect(bx, y, bw, 30, 8, pal.deep, pal.ruleStrong, 1.2);
       pg.roundRect(bx, y, Math.max(12, frac * bw), 30, 8, fill);
       pg.text(err < 0.001 ? err.toExponential(1) : `${(err * 100).toFixed(2)}%`, bx + bw - 10, y + 15, {
+        readout: [`Logical error, d = ${d}`, `Error lógico, d = ${d}`],
         align: "right",
         baseline: "middle",
         size: 11,
@@ -392,7 +393,7 @@ function b03(pg) {
     drawPanel(pg, 536, 56, 190, 286, pg.L("CARBON & MASS", "CARBONO Y MASA"));
     pg.text(`${m.co2Net.toFixed(1)}`, 631, 128, { align: "center", size: 34, font: "mono", color: m.co2Net <= 45 && m.safeTop ? pal.verdigris : pal.minium });
     pg.text("kg CO₂e / m²", 631, 152, { align: "center", size: 11, color: pal.slate });
-    pg.text(`${pg.L("Volume:", "Volumen:")} ${Math.round(m.frac * 100)}%`, 631, 196, { align: "center", size: 12, font: "mono", color: pal.ink });
+    pg.text(`${pg.L("Volume:", "Volumen:")} ${Math.round(m.frac * 100)}%`, 631, 196, { readout: true, align: "center", size: 12, font: "mono", color: pal.ink });
     pg.text(pg.L("Goal ≤ 45 kg/m²", "Meta ≤ 45 kg/m²"), 631, 222, { align: "center", size: 11, color: pal.slate });
     pg.pill(
       !m.safeTop ? pg.L("TOO HOLLOW", "MUY HUECA") : m.co2Net <= 45 ? pg.L("SUB-45 GOAL MET", "META CUMPLIDA") : pg.L("ABOVE 45 GOAL", "SOBRE META 45"),
@@ -730,8 +731,8 @@ function b06(pg) {
     // Right: Gauge Anomaly balance card
     drawPanel(pg, 488, 54, 232, 290, pg.L("ANOMALY BALANCE", "BALANCE DE ANOMALÍA"));
     const balanced = anomalySum < 0.01;
-    pg.text(`ΣY³ = ${anomalySum.toFixed(2)}`, 604, 128, { align: "center", size: 28, font: "mono", color: balanced ? pal.verdigris : pal.minium });
-    pg.text(`${pg.L("MPS Error:", "Error MPS:")} ${errPct.toFixed(1)}%`, 604, 184, { align: "center", size: 13, font: "mono", color: pal.prussian });
+    pg.text(`ΣY³ = ${anomalySum.toFixed(2)}`, 604, 128, { readout: true, align: "center", size: 28, font: "mono", color: balanced ? pal.verdigris : pal.minium });
+    pg.text(`${pg.L("MPS Error:", "Error MPS:")} ${errPct.toFixed(1)}%`, 604, 184, { readout: true, align: "center", size: 13, font: "mono", color: pal.prussian });
     pg.text(`χ = ${chi}`, 604, 214, { align: "center", size: 14, font: "mono", color: pal.ink });
     pg.pill(
       balanced ? pg.L("GAUGE CANCELLED (0)", "ANOMALÍA CANCELADA (0)") : pg.L("ANOMALY VIOLATION!", "¡VIOLACIÓN DE ANOMALÍA!"),

@@ -25,7 +25,6 @@ sys.path.insert(0, str(ROOT / "tools"))
 from folio_puzzles_data import FOLIO_PUZZLES  # noqa: E402
 from folios.build_shadow import build_shadow_attr  # noqa: E402
 from folios import (  # noqa: E402
-    FOLIO_3D_META,
     FOLIO_ES_TRANSLATIONS,
     FOLIOS_BY_PILLAR as NEW_FOLIOS,
     FRONTIER_DISCOVERY_DISPATCHES,
@@ -56,7 +55,9 @@ from folios.city_tools import (  # noqa: E402  (the Toolbox's second kind of ent
 )
 from folios.seo_copy import BOUNTY_SEO, BRAND, FOLIO_SEO, HUB_SEO, PILLAR_SEO, TOOLCHAIN_SEO  # noqa: E402
 from folios.headlines import HEADLINES  # noqa: E402
+from folios.next_card import first_sentence, next_nav
 from folios.timegravity import PAGES as TIMEGRAVITY_PAGES, TRACK_DATE as TIMEGRAVITY_DATE, TRACK_MAP as TIMEGRAVITY_TRACK_MAP  # noqa: E402
+import standalone_checkers  # noqa: E402
 from toolchain_uga import BOUNDARY_EN, BOUNDARY_ES, generate_folio_assets  # noqa: E402
 
 SITE = "https://informatico.ai/"
@@ -97,6 +98,7 @@ def plate_src(prefix: str, slug: str) -> str:
 PLATE_VARIANT_WIDTHS = (640, 960, 1280)
 PLATE_SIZES = {
     "tp-editorial-img": "(min-width: 1350px) 1280px, 95vw",
+    "tp-next-img": "(min-width: 641px) 42vw, 94vw",
     "tp-rack-thumb": "(min-width: 641px) 350px, 94vw",
 }
 _IMG_TAG_RE = re.compile(r"<img\b[^>]*>")
@@ -347,7 +349,7 @@ VOLUMES_SPEC = [
         "roman": "Volume VI",
         "kicker": "VOLUME VI (VOL. 06) · QUANTUM ERROR CORRECTION, HILBERT'S 6TH PROBLEM, 3D KAKEYA, READING A MACHINE-CHECKED PROOF, 3D GRAPHIC STATICS, TENSEGRITY SKY-COOLING, SIMP TOPOLOGY & CONTROL-BARRIER GRIDS · 8 FOLIOS",
         "title": "Fault-Tolerant Quantum Computing, Hilbert's Sixth Problem, 3D Kakeya & Guth–Maynard 30/13, Reading a Machine-Checked Proof, 3D Graphic Statics, Tensegrity Sky-Cooling, SIMP Topology & Control-Barrier Renewable Grids",
-        "subtitle": "Eight Volume VI monographs (E.11–E.12, A.11–A.12, P.11–P.12, M.11–M.12) selected by a 3-seat cross-lineage review panel to explain humanity's highest-value scientific breakthroughs and WEF grand challenges through vivid cross-field analogies, open-source software, and formal AI verification: Bendsøe–Sigmund SIMP topology optimization & Formula 1 inerter dampers (E.11), Control Barrier Functions, firefly-synchronized renewable grids & the published precedents for verified RISC-V processors (E.12), Maxwell 3D polyhedral graphic statics & zero-rebar stone/tile vaults (A.11), Pellegrino tensegrity cable domes & 8–13 μm radiative sky-cooling canopies (A.12), Kitaev surface-code quantum error correction & FeMoCo clean nitrogen catalysis (P.11), Deng–Hani–Ma's resolution of Hilbert's 6th Problem from Newton to Navier–Stokes (P.12), Wang–Zahl's 3D Kakeya proof & Guth–Maynard's 30/13 Riemann zero-density bound (M.11), and Reading a Machine-Checked Proof: a walkthrough of Fermat's Last Theorem in Lean 4 and six concrete reading moves (M.12).",
+        "subtitle": "Eight Volume VI monographs (E.11–E.12, A.11–A.12, P.11–P.12, M.11–M.12) selected by a 3-seat cross-lineage review panel to explain humanity's highest-value scientific breakthroughs and WEF grand challenges through vivid cross-field analogies, open-source software, and formal AI verification: Bendsøe–Sigmund SIMP topology optimization & Formula 1 inerter dampers (E.11), Control Barrier Functions, firefly-synchronized renewable grids & the published precedents for verified RISC-V processors (E.12), Maxwell 3D polyhedral graphic statics & zero-rebar stone/tile vaults (A.11), Pellegrino tensegrity cable domes & 8–13 μm radiative sky-cooling canopies (A.12), Kitaev surface-code quantum error correction & FeMoCo clean nitrogen catalysis (P.11), Deng–Hani–Ma's preprint on Hilbert's 6th Problem from Newton to Navier–Stokes (P.12), Wang–Zahl's 3D Kakeya proof & Guth–Maynard's 30/13 Riemann zero-density bound (M.11), and Reading a Machine-Checked Proof: a walkthrough of Fermat's Last Theorem in Lean 4 and six concrete reading moves (M.12).",
         "cadence": "Hourly Zero-Token Sentinel Gate + 12h Deep-Craft Atelier Heartbeat (:05 Math, :15 Arch, :20 Civil Eng, :40 Phys)",
         "folios": ["e11", "e12", "a11", "a12", "p11", "p12", "m11", "m12"],
     },
@@ -909,10 +911,6 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
             </div>
           </div>"""
 
-    surf_title, axes_hud = FOLIO_3D_META.get(
-        slug,
-        ("Multi-Lens Continuum & Proof Surface", "X: Primary State · Z: Secondary Coupling · Y: Governing Potential"),
-    )
     svg_block = f"""
           <div class="tp-svg-wrap" role="region" aria-label="2D Interactive Mechanism &amp; Governing Curve ({fid})">
             <div class="tp-plate-head">
@@ -926,21 +924,13 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </div>"""
 
     webgl_block = f"""
-          <div class="tp-webgl-wrap" role="region" aria-label="3D WebGL2 {esc(surf_title)} Observatory ({fid})">
+          <div class="tp-webgl-wrap" role="region" aria-label="Decorative 3D relief ({fid})" data-aria-en="Decorative 3D relief ({fid})" data-aria-es="Relieve 3D decorativo ({fid})">
             <div class="tp-plate-head">
-              <span>Plate {fid}-B · 3D {esc(surf_title)} (Drag to Orbit 360&deg;)</span>
-              <div class="tp-lens-bar" role="group" aria-label="Select 4-Lens Visualization Mode for Folio {fid}">
-                <button type="button" class="tp-lens-btn" data-lens-mode="0" aria-pressed="true">1 · 3D Surface</button>
-                <button type="button" class="tp-lens-btn" data-lens-mode="1" aria-pressed="false">2 · Phase Portraits</button>
-                <button type="button" class="tp-lens-btn" data-lens-mode="2" aria-pressed="false">3 · Kirchhoff Ribbon</button>
-                <button type="button" class="tp-lens-btn" data-lens-mode="3" aria-pressed="false">4 · Polar Radar</button>
-              </div>
+              <span data-en="Plate {fid}-B · Decorative 3D relief" data-es="Lámina {fid}-B · Relieve 3D decorativo">Plate {fid}-B · Decorative 3D relief</span>
+              <div class="tp-lens-bar" role="group" aria-label="3D view controls" data-aria-en="3D view controls" data-aria-es="Controles de la vista 3D"></div>
             </div>
-            <canvas class="tp-webgl-canvas" width="680" height="260" data-webgl-type="energy-landscape" data-folio-webgl="{esc(slug)}" data-pillar-webgl="{esc(pillar)}" aria-label="Interactive 3D WebGL2 {esc(surf_title)} for Folio {fid}"></canvas>
-            <svg class="tp-lens-svg" viewBox="0 0 680 230" role="img" aria-label="Interactive Multi-Lens Phase, Kirchhoff Alluvial, and Polar Radar Diagram for Folio {fid}" hidden></svg>
-            <div class="tp-stage-axis-hud" data-webgl-axis-hud="{esc(slug)}">
-              <span><strong>3D Surface Axes:</strong> {esc(axes_hud)}</span>
-            </div>
+            <canvas class="tp-webgl-canvas" width="680" height="260" data-webgl-type="energy-landscape" data-folio-webgl="{esc(slug)}" data-pillar-webgl="{esc(pillar)}" aria-label="Decorative 3D relief for Folio {fid}, not a plot of this page&#x27;s model" data-aria-en="Decorative 3D relief for Folio {fid}, not a plot of this page&#x27;s model" data-aria-es="Relieve 3D decorativo del Folio {fid}, no es una gráfica del modelo de esta página"></canvas>
+            <p class="tp-stage-axis-hud" data-relief-note="true" data-en="Decorative relief. Not a plot of this page&#x27;s model." data-es="Relieve decorativo. No es una gráfica del modelo de esta página.">Decorative relief. Not a plot of this page&#x27;s model.</p>
           </div>"""
 
     _plate_ver_name, _ = _existing_skill_verifier(ROOT / "skills" / pillar / slug)
@@ -998,8 +988,8 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
     return f"""{playground_html}
         <details class="tp-deep-lab-drawer" data-deep-lab-slug="{esc(slug)}">
           <summary class="tp-deep-lab-summary">
-            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel" data-es="Laboratorio Profundo · Observatorio Técnico, Deslizadores y Panel de 4 Lentes">Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel</span>
-            <span class="tp-deep-lab-hint" data-en="For engineers &amp; researchers: 2D schematic, 3D surface, phase portrait, sliders &amp; live telemetry" data-es="Para ingeniería e investigación: esquema 2D, superficie 3D, retrato de fase, deslizadores y telemetría">For engineers &amp; researchers: 2D schematic, 3D surface, phase portrait, sliders &amp; live telemetry</span>
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Observatory &amp; Sliders" data-es="Laboratorio Profundo · Observatorio Técnico y Deslizadores">Deep Lab · Technical Observatory &amp; Sliders</span>
+            <span class="tp-deep-lab-hint" data-en="For engineers &amp; researchers: 2D schematic, sliders &amp; live telemetry" data-es="Para ingeniería e investigación: esquema 2D, deslizadores y telemetría">For engineers &amp; researchers: 2D schematic, sliders &amp; live telemetry</span>
           </summary>
           <div class="tp-deep-lab-body">
             {plate_div_html}
@@ -1019,10 +1009,7 @@ def get_folio_es_meta(slug: str, folio: dict, col: dict) -> dict:
         "why_es": base.get("why_es") or seo_es_desc or folio["subtitle"],
         "plain_es": base.get("plain_es", ""),
         "deep_es": base.get("deep_es", ""),
-        "bridge_es": base.get(
-            "bridge_es",
-            f"Este monográfico conecta el invariante {folio['governing_law']} ({col['bridge']}) con nuestros modelos de transporte, estructura y verificación formal para física multiescala.",
-        ),
+        "bridge_es": base.get("bridge_es", ""),
     })
     return out
 
@@ -1084,6 +1071,12 @@ def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict, l
         else f"<strong>Plate {esc(fid)}-D · Visual Intuition Bridge:</strong> Before diving into the formal equations, follow how the everyday physical analogy (left) sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly with the two sliders in Act III."
     )
 
+    # The caption was one shared sentence; it is printed only for a folio that rewrites it to fit.
+    caption_html = f"""
+          <figcaption class="tp-distill-caption">
+            {cap_html}
+          </figcaption>""" if lf.get("plain_spine") else ""
+
     return f"""        <figure class="tp-distill-figure" role="group" aria-label="Plate {esc(fid)}-D Visual Intuition Bridge" data-aria-en="Plate {esc(fid)}-D Visual Intuition Bridge" data-aria-es="Lámina {esc(fid)}-D · Puente de intuición visual">
           <div class="tp-distill-grid">
             <section class="tp-distill-card tp-distill-card--analogy">
@@ -1119,10 +1112,7 @@ def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict, l
               </div>
             </section>
           </div>
-          <p class="tp-distill-foot">{foot_txt}</p>
-          <figcaption class="tp-distill-caption">
-            {cap_html}
-          </figcaption>
+          <p class="tp-distill-foot">{foot_txt}</p>{caption_html}
         </figure>"""
 
 
@@ -1268,81 +1258,31 @@ def render_multi_chapter_monograph_sections(
     lang: str = "en",
     es_meta: dict | None = None,
 ) -> tuple[str, str, str, str]:
-    """Build the Multi-Chapter Proof & Derivation Spine (Chapters I.1, II.1-II.4, III.2, IV.3) for Folio `fid`."""
+    """Build the Multi-Chapter Proof & Derivation Spine (Chapters I.1, II.1-II.4, III.2, IV.3) for Folio `fid`.
+
+    Every sentence printed here belongs to the folio: its own plain chapters (`plain_spine`), stages, rules,
+    side notes, readouts and bridge note. A chapter with nothing of its own is left out. Shared sentences that
+    only swap a name were removed on 2026-12-25; tests/test_no_template_filler.py keeps them out.
+    """
     es = lang == "es"
     gov_law = esc(folio["governing_law"])
     kernels_c = esc(decf_title(col.get("kernels", "")))
     bench_c = esc(decf_title(col.get("benchmarks", "")))
-    bridge_c = esc(decf(col.get("bridge", "")))
-    cf_bridge_c = linkify_citations(esc(decf(lf.get("cf_bridge", ""))))
-    bridge_es_c = linkify_citations(esc(decf((es_meta or {}).get("bridge_es", ""))))
-    cf_bridge_tail = f": {cf_bridge_c}" if cf_bridge_c else "."  # a folio may carry no bridge note
-    cf_bridge_tail_es = f": {bridge_es_c}" if bridge_es_c else (f": {cf_bridge_c}" if cf_bridge_c else ".")
+    bridge_note = decf(col.get("bridge", ""))
+    transfer_note = decf((es_meta or {}).get("bridge_es", "") if es else lf.get("cf_bridge", ""))
     doi_str = esc(scite.get("doi", ""))
-    scite_sum_c = esc(decf(scite.get("summary", "")))
     _ver_name, _ver_src = _existing_skill_verifier(ROOT / "skills" / pillar / slug)
     py_ver_rel = f"skills/{pillar}/{slug}/{_ver_name}" if _ver_name else ""
-    folio_title_disp = esc(decf_title((es_meta or {}).get("title_es") or folio["title"])) if es else esc(decf_title(folio["title"]))
-
-    chron = lf.get("chronology", [])
-    first_era = f"{chron[0][0]} ({decf(' — '.join(chron[0][1:]))})" if chron else ("análisis clásico fundacional" if es else "classical foundational analysis")
-    last_era = f"{chron[-1][0]} ({decf(' — '.join(chron[-1][1:]))})" if len(chron) > 1 else ("verificación formal contemporánea" if es else "contemporary formal verification")
-
-    sliders = folio.get("sliders", [])
-    slider_specs = []
-    for idx, s in enumerate(sliders, 1):
-        lbl = esc(decf_title(s.get("label", f"Parámetro {idx}" if es else f"Parameter {idx}")))
-        raw_unit = str(s.get("unit", ""))
-        s_min, s_max, s_val, s_step = s.get("min", 0), s.get("max", 1), s.get("value", 0), s.get("step", 0.1)
-        op_pt = esc(f"{raw_unit}{s_val}" if raw_unit.rstrip().endswith("=") else f"{s_val}{raw_unit}")
-        if es:
-            slider_specs.append(
-                f"el parámetro de control <code>P_{idx}</code> (<em>{lbl}</em>) en el intervalo admisible "
-                f"<code>[{s_min}, {s_max}]</code> con paso <code>&Delta; = {s_step}</code> y punto de referencia "
-                f"<code>{op_pt}</code>"
-            )
-        else:
-            slider_specs.append(
-                f"control parameter <code>P_{idx}</code> (<em>{lbl}</em>) spanning the admissible interval "
-                f"<code>[{s_min}, {s_max}]</code> with step resolution <code>&Delta; = {s_step}</code> and reference operating point "
-                f"<code>{op_pt}</code>"
-            )
-    sliders_prose = "; ".join(slider_specs) if slider_specs else ("coordenadas adimensionales del espacio de estados" if es else "dimensionless state-space coordinates")
-
-    # 1. Act I Sub-Chapter: § I.1 Classical Obstruction & Structural Boundary
-    if es:
-        act1_p1 = (
-            f"Toda ecuación duradera comienza con una pregunta humana: un ejercicio de curiosidad paciente ante una frontera que parecía opaca. "
-            f"Recorrer el arco intelectual del Folio <strong>{esc(fid)}</strong> desde su hito inicial en {linkify_citations(esc(first_era))} "
-            f"hasta su formulación moderna en {linkify_citations(esc(last_era))} muestra por qué las aproximaciones clásicas desacopladas se estancaban ante un límite analítico duro. "
-            f"Cada vez que se intentaba tratar la relación gobernante <code>{gov_law}</code> como una perturbación puramente local o linealizada, "
-            f"los términos acoplados entre los núcleos (<code>{kernels_c}</code>) amplificaban el error de truncamiento en lugar de amortiguarlo. "
-            f"Lo que durante décadas pareció una anomalía computacional o experimental era, en realidad, una frontera de fase incrustada en el propio dominio del operador."
-        )
-        act1_p2 = (
-            f"Superar ese estancamiento exigió pasar de ajustes empíricos aislados a una formulación de operador en varias etapas anclada en <code>{bench_c}</code>. "
-            f"En concreto, la trayectoria del sistema queda regida por {sliders_prose}. "
-            f"Dentro de este espacio de estados, toda demostración o diseño físico válido debe satisfacer simultáneamente leyes de conservación locales, "
-            f"condiciones de frontera globales y escalamiento asintótico estricto, preparando el terreno para la derivación formal en cuatro capítulos del Acto II."
-        )
-    else:
-        act1_p1 = (
-            f"Every enduring equation begins as a human question—an act of patient curiosity by investigators who refused to accept an opaque boundary as the final word. "
-            f"Tracing the intellectual arc of Folio <strong>{esc(fid)}</strong> from its earliest formulation in {linkify_citations(esc(first_era))} to its modern resolution in {linkify_citations(esc(last_era))} "
-            f"reveals why un-coupled classical approximations repeatedly stalled at a hard analytical barrier. Whenever investigators attempted to treat the governing relation <code>{gov_law}</code> "
-            f"as a purely local or linearized perturbation, higher-order coupling terms across the kernel triad (<code>{kernels_c}</code>) amplified truncation error rather than damping it. "
-            f"What appeared for decades to be an intractable computational or experimental pathology was, in reality, a structural phase boundary embedded in the operator domain itself."
-        )
-        act1_p2 = (
-            f"Resolving that impasse required shifting from ad-hoc empirical curve fitting to a rigorous, multi-stage operator formulation anchored in <code>{bench_c}</code>. "
-            f"Specifically, the system&rsquo;s trajectory is governed by {sliders_prose}. Within this state space, any valid proof or physical design must simultaneously satisfy local conservation laws, "
-            f"global boundary conditions, and strict asymptotic scaling—setting the stage for the four-chapter formal derivation in Act II."
-        )
-
     plain = (lf.get("plain_spine") or {}).get(lang)  # a folio may bring its own plain chapters
+
+    def para(text: str) -> str:
+        return f"<p>\n              {text}\n            </p>" if text else ""
+
+    # 1. Act I Sub-Chapter: § I.1, printed only for a folio with its own words
+    act1_subchapter_html = f'<span id="ch-i-1-{esc(slug)}"></span>'  # the old section address still works
     if plain:
         act1_p1, act1_p2 = (esc(p) for p in plain["i1"])
-    act1_subchapter_html = f"""
+        act1_subchapter_html = f"""
         <h3 id="ch-i-1-{esc(slug)}" data-en="&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucci&oacute;n Cl&aacute;sica y Frontera Estructural">&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary</h3>
         <p>
           {act1_p1}
@@ -1355,34 +1295,16 @@ def render_multi_chapter_monograph_sections(
     steps = (es_meta.get("steps_es") if (es and es_meta) else None) or folio.get("steps", [])
     rules_list = (es_meta.get("rules_es") if (es and es_meta) else None) or skill.get("rules", [])
     stage_cards = []
-    live_solver_ver = "" if folio.get("reference_only_verifier") else py_ver_rel
-    for idx, raw_step in enumerate(steps, 1):
+    stage_notes = plain["stage"] if plain else [""] * len(steps)
+    for idx, (raw_step, note) in enumerate(zip(steps, stage_notes, strict=True), 1):
         step_c = linkify_citations(esc(decf(raw_step)))
-        rule_idx = (idx - 1) % max(1, len(rules_list or ["Verify conservation and stability bounds."]))
-        matched_rule = linkify_citations(esc(decf((rules_list or ["Verify conservation and stability bounds."])[rule_idx])))
-        if es:
-            stage_cards.append(
-                f"""          <div class="tp-proof-stage-block">
+        note_html = f"\n            <p>{esc(note)}</p>" if note else ""
+        stage_cards.append(
+            f"""          <div class="tp-proof-stage-block">
             <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
-            <p><strong>Mecanismo formal de la etapa:</strong> {step_c}</p>
-            <p>
-              <strong>Acoplamiento del operador y clausura de invariantes:</strong> En la Etapa {idx} de la cadena de derivaci&oacute;n del Folio {esc(fid)}, el estado intermedio se proyecta directamente sobre la ley gobernante <code>{gov_law}</code> bajo el r&eacute;gimen de referencia <code>{bench_c}</code>. Para asegurar que el flujo deductivo o f&iacute;sico se conserve sin supuestos ocultos al avanzar desde la Etapa {idx} hacia la convergencia terminal, el operador de transici&oacute;n exige la restricci&oacute;n de verificaci&oacute;n complementaria: <em>{matched_rule}</em> {_ii2_stage_tail(live_solver_ver, fid, lang)}
-            </p>
+            <p>{step_c}</p>{note_html}
           </div>"""
-            )
-        else:
-            stage_cards.append(
-                f"""          <div class="tp-proof-stage-block">
-            <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
-            <p><strong>Formal Stage Mechanism:</strong> {step_c}</p>
-            <p>
-              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage {idx} of the Folio {esc(fid)} derivation chain, the intermediate state maps directly onto the governing law <code>{gov_law}</code> under benchmark regime <code>{bench_c}</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage {idx} toward terminal convergence, the transition operator enforces the companion verification constraint: <em>{matched_rule}</em> {_ii2_stage_tail(live_solver_ver, fid, lang)}
-            </p>
-          </div>"""
-            )
-    if plain:
-        stage_cards = [re.sub(r"<p>\s*<strong>(?:Operator Coupling|Acoplamiento del operador).*?</p>", lambda _m, note=note: f"<p>{esc(note)}</p>", card, count=1, flags=re.S)
-                       for card, note in zip(stage_cards, plain["stage"], strict=True)]
+        )
     stages_html = "\n".join(stage_cards)
 
     rules_items = []
@@ -1392,15 +1314,16 @@ def render_multi_chapter_monograph_sections(
         rules_items.append(
             f"""          <li>
             <strong>{inv_lbl}</strong> {rule_c}
-            {"" if plain else _stage_note(py_ver_rel, doi_str, lang)}
           </li>"""
         )
     rules_list_html = "\n".join(rules_items)
 
     sn1_kicker = esc(decf_title(folio.get("sidenote_1", {}).get("kicker", f"SIDENOTE {fid}-A")))
     sn2_kicker = esc(decf_title(sn2.get("kicker", f"SIDENOTE {fid}-B")))
-    sn1_hdr = f"Supresi&oacute;n contrafactual primaria ({sn1_kicker}):" if es else f"Primary Counterfactual Knockout ({sn1_kicker}):"
-    sn2_hdr = f"Acoplamiento secundario y frontera de r&eacute;gimen ({sn2_kicker}):" if es else f"Secondary Coupling &amp; Regime Boundary ({sn2_kicker}):"
+    sn1_hdr, sn2_hdr = f"{sn1_kicker}:", f"{sn2_kicker}:"
+    if plain:  # the folio's own labels rename these two
+        sn1_hdr = f"Supresi&oacute;n contrafactual primaria ({sn1_kicker}):" if es else f"Primary Counterfactual Knockout ({sn1_kicker}):"
+        sn2_hdr = f"Acoplamiento secundario y frontera de r&eacute;gimen ({sn2_kicker}):" if es else f"Secondary Coupling &amp; Regime Boundary ({sn2_kicker}):"
     sn1_knockout_html = (  # omitted when a folio has no first side note
         f"""              <p>
                 <strong>{sn1_hdr}</strong> {linkify_citations(esc(sn1_body_c))}
@@ -1410,92 +1333,21 @@ def render_multi_chapter_monograph_sections(
         else ""
     )
 
-    if es:
-        if live_solver_ver:
-            ii1_lead_html = (
-                f"Para elevar el Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
-                f"de un resumen cualitativo a un tratado matem&aacute;tico y f&iacute;sico ejecutable, definimos primero "
-                f"la variedad exacta del espacio de estados sobre la que act&uacute;a el operador <code>{gov_law}</code>. "
-                f"Parametrizamos el estado del sistema mediante {sliders_prose}. Sobre este dominio acotado, los n&uacute;cleos acoplados "
-                f"(<code>{kernels_c}</code>) asignan a cada configuraci&oacute;n admisible un equilibrio determinista o punto fijo deductivo{_ii1_tail(py_ver_rel, lang)}."
-            )
-        else:
-            ii1_lead_html = (
-                f"Para enmarcar el Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
-                f"como una exposici&oacute;n matem&aacute;tica y f&iacute;sica estructurada, escribimos primero el dominio de estados "
-                f"donde se plantea la relaci&oacute;n <code>{gov_law}</code>. Los controles interactivos recorren {sliders_prose}. "
-                f"En esta caja de par&aacute;metros, las formulaciones citadas (<code>{kernels_c}</code>) fijan el balance gobernante y sus supuestos expl&iacute;citos"
-                f"{_ii1_tail(py_ver_rel, lang)}."
-            )
-        theorem_meta_html = (
-            f'<p class="tp-theorem-meta"><strong>N&uacute;cleos:</strong> {kernels_c} &middot; '
-            f'<strong>Referencias:</strong> {bench_c} &middot; '
-            f'<strong>Ancla primaria:</strong> <code>DOI {doi_str}</code></p>'
-        )
-        ii1_wellposed_html = (
-            f"De manera decisiva, la buena posici&oacute;n en el r&eacute;gimen <code>{bench_c}</code> exige que el operador gobernante "
-            f"preserve homogeneidad dimensional, no negatividad de funcionales de energ&iacute;a o entrop&iacute;a y monoton&iacute;a estricta a lo largo de la coordenada principal de reacci&oacute;n o demostraci&oacute;n. "
-            f"Cuando un modelo simplificado omite alguno de los t&eacute;rminos acoplados en <code>{gov_law}</code>, la aproximaci&oacute;n resultante viola la compatibilidad de frontera y diverge de la evidencia primaria revisada por pares (<code>{scite_sum_c}</code>)."
-        )
-        ii2_intro_html = (
-            f"En lugar de tratar <code>{gov_law}</code> como una caja negra opaca, descomponemos la demostraci&oacute;n y el mecanismo f&iacute;sico del Folio <strong>{esc(fid)}</strong> "
-            f"en cuatro etapas claras y verificables. Las herramientas cient&iacute;ficas serias no piden fe ciega; invitan a inspeccionar cada paso. "
-            f"Cada etapa representa una transformaci&oacute;n rigurosa del vector de estado, en correspondencia uno a uno con el selector de 4 etapas del Acto III{_ii2_tail(py_ver_rel, lang)}:"
-        )
-        ii3_close_html = (
-            f"En conjunto, los Invariantes <strong>{esc(fid)}-R1</strong> a <strong>{esc(fid)}-R{len(skill.get('rules', []))}</strong> "
-            f"cierran el ciclo epist&eacute;mico entre la derivaci&oacute;n simb&oacute;lica y la ejecuci&oacute;n num&eacute;rica. {_ii3_gate(py_ver_rel, lang)}"
-        )
-        ii4_nec_html = (
-            f"<strong>Necesidad matem&aacute;tica y f&iacute;sica del operador completo:</strong> Poner a prueba un teorema o una ley f&iacute;sica suprimiendo su hip&oacute;tesis central "
-            f"es una de las formas m&aacute;s directas de construir intuici&oacute;n. Este an&aacute;lisis contrafactual muestra <em>por qu&eacute;</em> cada t&eacute;rmino acoplado en <code>{gov_law}</code> es indispensable: {_ii4_tail(live_solver_ver, lang)}"
-        )
-    else:
-        if live_solver_ver:
-            ii1_lead_html = (
-                f"To elevate Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
-                f"from a qualitative summary to an executable mathematical and physical treatise, we first define the exact "
-                f"state-space manifold on which the operator <code>{gov_law}</code> acts. Let the system state be parameterized by "
-                f"{sliders_prose}. Over this bounded domain, the coupled kernels (<code>{kernels_c}</code>) map every admissible "
-                f"input configuration to a unique, deterministic equilibrium or deductive fixed point{_ii1_tail(py_ver_rel, lang)}."
-            )
-        else:
-            ii1_lead_html = (
-                f"To frame Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
-                f"as a structured mathematical and physical exposition, we first write the state-space domain on which the "
-                f"relation <code>{gov_law}</code> is posed. Let the display controls span {sliders_prose}. Across this parameter "
-                f"box, the cited formulations (<code>{kernels_c}</code>) frame the governing balance and its stated assumptions"
-                f"{_ii1_tail(py_ver_rel, lang)}."
-            )
-        theorem_meta_html = (
-            f'<p class="tp-theorem-meta"><strong>Kernels:</strong> {kernels_c} &middot; '
-            f'<strong>Benchmarks:</strong> {bench_c} &middot; '
-            f'<strong>Primary Anchor:</strong> <code>DOI {doi_str}</code></p>'
-        )
-        ii1_wellposed_html = (
-            f"Crucially, well-posedness across the <code>{bench_c}</code> regime requires that the governing operator preserve dimensional homogeneity, "
-            f"non-negativity of physical energy/entropy functionals, and strict monotony along the primary reaction or proof coordinate. "
-            f"Whenever a simplified model omits one of the coupled terms in <code>{gov_law}</code>, the resulting approximation violates boundary compatibility "
-            f"and diverges from the primary peer-reviewed evidence (<code>{scite_sum_c}</code>)."
-        )
-        ii2_intro_html = (
-            f"Rather than treating <code>{gov_law}</code> as an opaque black-box formula, we decompose the proof and physical mechanism of Folio <strong>{esc(fid)}</strong> "
-            f"into four clear, verifiable stages. True scientific tools do not ask for blind trust; they invite inspection. Each stage represents a rigorous transformation of the state vector—corresponding one-to-one with the 4-stage interactive stepper in Act III{_ii2_tail(py_ver_rel, lang)}:"
-        )
-        ii3_close_html = (
-            f"Together, Invariants <strong>{esc(fid)}-R1</strong> through <strong>{esc(fid)}-R{len(skill.get('rules', []))}</strong> "
-            f"close the epistemic loop between symbolic derivation and numerical execution. {_ii3_gate(py_ver_rel, lang)}"
-        )
-        ii4_nec_html = (
-            f"<strong>Mathematical &amp; Physical Necessity of the Full Operator:</strong> Testing a theorem or physical law by knocking out its core hypothesis is one of the sharpest ways a human mind builds intuition. "
-            f"This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(live_solver_ver, lang)}"
-        )
-
+    kernels_lbl, bench_lbl, anchor_lbl = (
+        ("N&uacute;cleos", "Referencias", "Ancla primaria") if es else ("Kernels", "Benchmarks", "Primary Anchor")
+    )
+    theorem_meta_html = (
+        f'<p class="tp-theorem-meta"><strong>{kernels_lbl}:</strong> {kernels_c} &middot; '
+        f'<strong>{bench_lbl}:</strong> {bench_c} &middot; '
+        f'<strong>{anchor_lbl}:</strong> <code>DOI {doi_str}</code></p>'
+    )
+    ii1_lead_html = ii1_wellposed_html = ii2_intro_html = ii3_close_html = ii4_nec_html = iii2_intro_html = ""
     ii3_intro_html = _ii3_intro(py_ver_rel, fid, skill.get("filename", "SKILL.md"), len(skill.get("rules", [])), lang)
     if plain:
         ii1_lead_html, ii1_wellposed_html = (esc(p) for p in plain["ii1"])
         ii2_intro_html, ii4_nec_html = esc(plain["ii2"]), plain["ii4"]
         ii3_intro_html, ii3_close_html = (esc(p) for p in plain["ii3"])
+        iii2_intro_html = esc(plain["iii2"])
 
     gov_law_block_html = _render_theorem_eq_and_gloss(slug, folio, gov_law_fallback=gov_law)
 
@@ -1508,19 +1360,13 @@ def render_multi_chapter_monograph_sections(
               {gov_law_block_html}
               {theorem_meta_html}
             </div>
-            <p>
-              {ii1_lead_html}
-            </p>
-            <p>
-              {ii1_wellposed_html}
-            </p>
+            {para(ii1_lead_html)}
+            {para(ii1_wellposed_html)}
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-2-{esc(slug)}">
             <h3 data-en="&sect; II.2 &middot; Four-Stage Proof &amp; Mechanism Decomposition (Stages 1&ndash;4)" data-es="&sect; II.2 &middot; Descomposici&oacute;n Demostrativa y Mecanismo en Cuatro Etapas (Etapas 1&ndash;4)">&sect; II.2 &middot; Four-Stage Proof &amp; Mechanism Decomposition (Stages 1&ndash;4)</h3>
-            <p>
-              {ii2_intro_html}
-            </p>
+            {para(ii2_intro_html)}
 {stages_html}
           </article>
 
@@ -1532,9 +1378,7 @@ def render_multi_chapter_monograph_sections(
             <ol class="tp-invariant-list">
 {rules_list_html}
             </ol>
-            <p>
-              {ii3_close_html}
-            </p>
+            {para(ii3_close_html)}
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-4-{esc(slug)}">
@@ -1543,9 +1387,7 @@ def render_multi_chapter_monograph_sections(
 {sn1_knockout_html}              <p>
                 <strong>{sn2_hdr}</strong> {linkify_citations(esc(sn2_body_c))}
               </p>
-              <p>
-                {ii4_nec_html}
-              </p>
+              {para(ii4_nec_html)}
             </div>
           </article>
         </section>"""
@@ -1553,39 +1395,15 @@ def render_multi_chapter_monograph_sections(
     # 3. Act III Sub-Chapter: § III.2 Worked Numerical Verification & Reference Telemetry Benchmark
     readouts = folio.get("readouts", [])
     readout_rows = []
-    readout_prose_bits = []
     for ro in readouts:
         r_lbl = esc(decf_title(ro.get("label", "")))
         r_val = esc(decf(ro.get("value", "")))
         readout_rows.append(f'<tr><th scope="row">{r_lbl}</th><td><code>{r_val}</code></td>{_readout_source_cell(py_ver_rel)}</tr>')
-        if py_ver_rel:
-            readout_prose_bits.append(f"<strong>{r_lbl}</strong> {'converge a' if es else 'converges to'} <code>{r_val}</code>")
-        else:
-            readout_prose_bits.append(f"<strong>{r_lbl}</strong> {'registra' if es else 'lists'} <code>{r_val}</code>")
     readouts_table_rows = "\n".join(readout_rows)
-    readouts_summary_prose = "; ".join(readout_prose_bits)
-
-    if es:
-        iii2_intro_html = (
-            f"Para verificar a mano o en un cuaderno independiente el observatorio interactivo superior, evaluamos la ley gobernante "
-            f"<code>{gov_law}</code> en la configuraci&oacute;n de referencia can&oacute;nica (<code>{bench_c}</code>). "
-            f"Sustituir {sliders_prose} en las ecuaciones acopladas de las Etapas 1&ndash;4 produce {_iii2_values(py_ver_rel, lang)}: {readouts_summary_prose}."
-        )
-    else:
-        iii2_intro_html = (
-            f"To verify the interactive observatory above by hand or inside an independent computational notebook, we evaluate the governing law "
-            f"<code>{gov_law}</code> at the canonical benchmark configuration (<code>{bench_c}</code>). "
-            f"Substituting {sliders_prose} into the coupled Stage 1&ndash;4 equations yields {_iii2_values(py_ver_rel, lang)}: {readouts_summary_prose}."
-        )
-
-    if plain:
-        iii2_intro_html = esc(plain["iii2"])
     act3_worked_verification_html = f"""
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
           <h3 id="ch-iii-2-heading-{esc(slug)}" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificaci&oacute;n Num&eacute;rica Paso a Paso y Telemetr&iacute;a de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
-          <p>
-            {iii2_intro_html}
-          </p>
+          {para(iii2_intro_html)}
           <div class="tp-table-wrap">
             <table class="tp-table tp-telemetry-benchmark-table" aria-label="Reference numerical verification benchmark for Folio {esc(fid)}" data-aria-en="Reference numerical verification benchmark for Folio {esc(fid)}" data-aria-es="Tabla de verificación numérica de referencia para el Folio {esc(fid)}">
               <thead>
@@ -1610,41 +1428,18 @@ def render_multi_chapter_monograph_sections(
     latest_rev_summary = linkify_citations(esc(decf(revs[0].get("summary", "")))) if revs else ""
     latest_rev_opus = linkify_citations(esc(decf(revs[0].get("opus", "")))) if revs else ""
 
-    if es:
-        iv3_p1 = (
-            f"<strong>Isomorfismo estructural y matem&aacute;tico (<code>{bridge_c}</code>):</strong> Uno de los principios centrales de <em>Informatico.ai</em> "
-            f"es que los operadores gobernantes profundos trascienden las fronteras entre disciplinas. La estructura matem&aacute;tica exacta del Folio <strong>{esc(fid)}</strong> "
-            f"(<code>{gov_law}</code>) reaparece en sistemas acoplados multiescala{cf_bridge_tail_es}"
-        )
-        iv3_p2 = (
-            f"<strong>Edici&oacute;n viva y procedencia de revisiones (<code>{esc(folio.get('current_edition', 'REV 1.0'))}</code>):</strong> {latest_rev_summary} {latest_rev_opus} "
-            f"Al combinar derivaciones matem&aacute;ticas y f&iacute;sicas en varios cap&iacute;tulos con observatorios interactivos WebGL2/SVG y compa&ntilde;eros descargables <code>SKILL.md</code>, "
-            f"el Folio <strong>{esc(fid)}</strong> ofrece a ingenieros, matem&aacute;ticos, f&iacute;sicos y agentes de IA una pieza permanente y falsable para el descubrimiento abierto."
-        )
-    else:
-        iv3_p1 = (
-            f"<strong>Structural &amp; Mathematical Isomorphism (<code>{bridge_c}</code>):</strong> One of the defining principles of <em>Informatico.ai</em> "
-            f"is that deep governing operators transcend disciplinary silos. The exact mathematical structure of Folio <strong>{esc(fid)}</strong> "
-            f"(<code>{gov_law}</code>) reappears across coupled multiscale systems{cf_bridge_tail}"
-        )
-        iv3_p2 = (
-            f"<strong>Living Edition &amp; Revision Provenance (<code>{esc(folio.get('current_edition', 'REV 1.0'))}</code>):</strong> {latest_rev_summary} {latest_rev_opus} "
-            f"By pairing multi-chapter mathematical and physical derivations with interactive WebGL2/SVG observatories and downloadable <code>SKILL.md</code> companions, "
-            f"Folio <strong>{esc(fid)}</strong> equips engineers, mathematicians, physicists, and AI agents with a permanent, falsifiable building block for frontier discovery."
-        )
-
     if plain:
-        iv3_p1, iv3_p2 = plain["iv3"][0], plain["iv3"][1].replace("{rev}", f"{latest_rev_summary} {latest_rev_opus}")
+        iv3_paras = [plain["iv3"][0], plain["iv3"][1].replace("{rev}", f"{latest_rev_summary} {latest_rev_opus}")]
+    elif transfer_note and transfer_note not in bridge_note:
+        iv3_paras = [f"<strong>{esc(bridge_note)}:</strong> {linkify_citations(esc(transfer_note))}" if bridge_note else linkify_citations(esc(transfer_note))]
+    else:
+        iv3_paras = [esc(bridge_note)] if bridge_note else []
+    iv3_html = "\n          ".join(para(p) for p in iv3_paras)
     act4_transfer_html = f"""
         <section class="tp-transfer-chapter" id="ch-iv-3-{esc(slug)}" aria-labelledby="ch-iv-3-heading-{esc(slug)}">
           <h3 id="ch-iv-3-heading-{esc(slug)}" data-en="&sect; IV.3 &middot; Cross-Disciplinary Continuum &amp; Systems Transfer" data-es="&sect; IV.3 &middot; Transferencia Interdisciplinaria de Sistemas y Continuo">&sect; IV.3 &middot; Cross-Disciplinary Continuum &amp; Systems Transfer</h3>
-          <p>
-            {iv3_p1}
-          </p>
-          <p>
-            {iv3_p2}
-          </p>
-        </section>"""
+          {iv3_html}
+        </section>""" if iv3_paras else ""
 
     chapters = (act1_subchapter_html, act2_proof_spine_html, act3_worked_verification_html, act4_transfer_html)
     if plain:
@@ -1676,56 +1471,9 @@ def _verifier_count() -> int:
     return len(list((ROOT / "skills").glob("*/*/verify_*.py")))
 
 
-def _ii1_tail(py_ver_rel: str, lang: str = "en") -> str:
-    if not py_ver_rel:
-        return ""
-    if lang == "es":
-        return f" recalculado por <code>{esc(py_ver_rel)}</code>"
-    return f" recomputed by <code>{esc(py_ver_rel)}</code>"
-
-
-def _ii3_gate(py_ver_rel: str, lang: str = "en") -> str:
-    if lang == "es":
-        if py_ver_rel:
-            return "Si un cambio en el código viola estas cotas, el verificador falla."
-        return "Estas cotas se declaran para la persona lectora. Todavía no existe una compuerta automática que las verifique."
-    if py_ver_rel:
-        return "If a code edit violates these bounds, the verifier fails."
-    return "These bounds are stated for the reader. No automated gate enforces them yet."
-
-
-def _stage_note(py_ver_rel: str, doi_str: str, lang: str = "en") -> str:
-    if lang == "es":
-        if py_ver_rel:
-            return f"<span>Recalculado fuera de línea por <code>{esc(py_ver_rel)}</code>; ancla primaria <code>DOI {doi_str}</code>.</span>"
-        return (f"<span>Declarado en el ensayo; ancla primaria <code>DOI {doi_str}</code>. "
-                f"Aún no recalculado por un script en este repositorio.</span>")
-    if py_ver_rel:
-        return f"<span>Recomputed offline by <code>{esc(py_ver_rel)}</code>; primary anchor <code>DOI {doi_str}</code>.</span>"
-    return (f"<span>Stated in the essay; primary anchor <code>DOI {doi_str}</code>. "
-            f"Not yet recomputed by a script in this repository.</span>")
-
-
-def _ii2_tail(py_ver_rel: str, lang: str = "en") -> str:
-    if not py_ver_rel:
-        return ""
-    if lang == "es":
-        return f" y con el verificador independiente en <code>{esc(py_ver_rel)}</code>"
-    return f" and the standalone verifier in <code>{esc(py_ver_rel)}</code>"
-
-
-def _ii2_stage_tail(py_ver_rel: str, fid: str, lang: str = "en") -> str:
-    if lang == "es":
-        if py_ver_rel:
-            return (f"Cada trayectoria numérica y proyección geométrica en la Lámina {esc(fid)}-A y la Lámina {esc(fid)}-B "
-                    f"evalúa en tiempo real esta función de transferencia de etapa.")
-        return (f"La Lámina {esc(fid)}-A y la Lámina {esc(fid)}-B emparejan esta relación de etapa con los controles "
-                f"interactivos y cifras de referencia fijas.")
-    if py_ver_rel:
-        return (f"Every numerical trajectory and geometric projection in Plate {esc(fid)}-A and Plate {esc(fid)}-B "
-                f"below evaluates this exact stage transfer function in real time.")
-    return (f"Plate {esc(fid)}-A and Plate {esc(fid)}-B below pair this stage relation with the interactive "
-            f"controls and fixed reference figures.")
+def _defect_verifier_count() -> int:
+    """The verifiers of the three sections whose tests plant a defect and expect a failure."""
+    return sum(len(list((ROOT / "skills" / s).glob("*/verify_*.py"))) for s in ("toolchain", "timegravity", "essays"))
 
 
 _RULE_COUNT_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
@@ -1754,32 +1502,10 @@ def _ii3_intro(py_ver_rel: str, fid: str, skill_filename: str, n_rules: int = 3,
             f"No script in this repository executes them yet:")
 
 
-def _ii4_tail(py_ver_rel: str, lang: str = "en") -> str:
-    if lang == "es":
-        if py_ver_rel:
-            return ("Cuando se arrastra el parámetro de control primario hasta su frontera degenerada en el observatorio del Acto III, "
-                    "el término estabilizador desaparece, reproduciendo el colapso clásico predicho por la teoría y mostrando que el "
-                    "solucionador es un modelo computacional interactivo y no una animación estática.")
-        return ("En la frontera degenerada del intervalo de parámetros del Acto III, omitir ese término acoplado "
-                "recupera la ruptura clásica descrita en la literatura citada en lugar de un equilibrio interior.")
-    if py_ver_rel:
-        return ("When the primary control parameter is dragged to its degenerate boundary in the Act III observatory "
-                "below, the stabilizing restorative term vanishes, reproducing the classical collapse predicted by "
-                "theory and illustrating that our solver is an interactive computational model rather than a static animation.")
-    return ("At the degenerate boundary of the Act III parameter interval below, omitting that coupling term "
-            "recovers the classical breakdown described in the cited literature rather than an interior balance.")
-
-
 def _readout_source_cell(py_ver_rel: str) -> str:
     if py_ver_rel:
         return f'<td><code>{esc(py_ver_rel)}</code> &middot; <span data-en="recomputed" data-es="recalculado">recomputed</span></td>'
     return '<td data-en="Stated in the essay" data-es="Declarado en el ensayo">Stated in the essay</td>'
-
-
-def _iii2_values(py_ver_rel: str, lang: str = "en") -> str:
-    if lang == "es":
-        return "los valores de referencia recalculados por el verificador" if py_ver_rel else "los valores de referencia declarados en el ensayo"
-    return "the reference values recomputed by the verifier" if py_ver_rel else "the reference values stated in the essay"
 
 
 def _iii2_run(py_ver_rel: str, lang: str = "en") -> str:
@@ -1796,7 +1522,7 @@ def _iii2_run(py_ver_rel: str, lang: str = "en") -> str:
             "is not yet part of this repository.")
 
 
-def _pillar_skill_box(fid: str, py_filename: str, py_verifier_src: str, lang: str = "en") -> dict:
+def _pillar_skill_box(fid: str, py_filename: str, verifier_rel: str, lang: str = "en", rel_res: str = "../..") -> dict:
     """The parts of the skill box that differ between a text skill and a verified one."""
     es = lang == "es"
     if py_filename:
@@ -1805,15 +1531,14 @@ def _pillar_skill_box(fid: str, py_filename: str, py_verifier_src: str, lang: st
             "kicker": "Compa&ntilde;ero SKILL.md y verificador en Python" if es else "SKILL.md companion &amp; Python verifier",
             "desc": (
                 f"Entrega a cualquier agente de IA o flujo de ingeniería las ecuaciones gobernantes del Folio {esc(fid)}: un archivo portátil "
-                f"<code>SKILL.md</code>, un verificador en Python sin dependencias (<code>{esc(py_filename)}</code>) o la telemetría en vivo en JSON."
+                f"<code>SKILL.md</code>, un verificador en Python sin dependencias (<code>{esc(py_filename)}</code>) o la telemetría en vivo en JSON. "
+                f"El verificador es un solo archivo y corre por sí mismo: <code>python {esc(py_filename)}</code>."
                 if es
                 else f"Give any AI agent or engineering pipeline the governing equations of Folio {esc(fid)}: a portable "
-                     f"<code>SKILL.md</code>, a zero-dependency Python verifier (<code>{esc(py_filename)}</code>), or the live telemetry as JSON."
+                     f"<code>SKILL.md</code>, a zero-dependency Python verifier (<code>{esc(py_filename)}</code>), or the live telemetry as JSON. "
+                     f"The verifier is one file and runs on its own: <code>python {esc(py_filename)}</code>."
             ),
-            "button": (f'\n            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" '
-                       f'data-py-download="{esc(py_filename)}" data-en="Download Python Verifier ({esc(py_filename)})" '
-                       f'data-es="Descargar verificador Python ({esc(py_filename)})">Download Python Verifier ({esc(py_filename)})</button>'),
-            "source": f'\n          <pre class="tp-skill-pre" hidden><code data-py-source>{esc(py_verifier_src)}</code></pre>',
+            "button": f"\n            {standalone_checkers.button(verifier_rel, rel_res)}",
         }
     return {
         "aria": "Compañero SKILL.md descargable" if es else "Downloadable SKILL.md companion",
@@ -1827,7 +1552,6 @@ def _pillar_skill_box(fid: str, py_filename: str, py_verifier_src: str, lang: st
                  f"recomputed by a script in this repository."
         ),
         "button": "",
-        "source": "",
     }
 
 
@@ -1900,7 +1624,38 @@ def write_pillar_skills(catalog: dict) -> None:
             (sdir / "SKILL.md").write_text(skill_md, encoding="utf-8", newline="\n")   # a verifier on disk is hand-written: left alone
 
 
-def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: str = "en") -> str:
+SHORT_CAPTION_EN = "AI-generated illustration: an artistic impression, not a measurement or a specification."
+SHORT_CAPTION_ES = "Ilustración generada con IA: una impresión artística, no una medición ni una especificación."
+
+
+def short_caption(caption: str) -> str:
+    """The one line under a lead picture: that AI made it, then what it is not, in the caption's own words when it says so."""
+    m = re.search(r"\bIt is not [^.]*\.$", caption.strip())
+    return f"AI-generated illustration. {m.group(0)}" if m else SHORT_CAPTION_EN
+
+
+def story_cites(html_text: str, sources_html: str) -> str:
+    """In story paragraphs a source is a short link. The full DOI stays in the link's label and in Act V; a DOI that
+    Act V does not list keeps its full form here."""
+    def _short(m: re.Match) -> str:
+        doi = m.group(1)
+        if f"https://doi.org/{doi}\"" not in sources_html:
+            return m.group(0)
+        return (f'<a class="tp-cite-link tp-cite-short" href="https://doi.org/{doi}" target="_blank" rel="noopener noreferrer" '
+                f'aria-label="DOI {doi}" title="DOI {doi}">DOI&nbsp;&#8599;</a>')
+    return re.sub(r'<a class="tp-cite-link" href="https://doi\.org/([^"]+)"[^>]*>DOI [^<]+</a> <a class="tp-scite-badge-link"[^>]*>\[Scite &#8599;\]</a>', _short, html_text)
+
+
+def plain_lead(text: str) -> str:
+    """The plain-words box already says what it is: its text does not start by saying so again."""
+    out = re.sub(r"^\s*(?:In plain words|En palabras (?:sencillas|simples))\s*[,:]\s*", "", text)
+    if out == text:
+        return text
+    i = 1 if out[:1] in "¿¡" else 0
+    return out[:i] + out[i:i + 1].upper() + out[i + 1:]
+
+
+def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: str = "en", pager_html: str = "") -> str:
     es = lang == "es"
     slug = folio["slug"]
     fid = folio["folio_id"]
@@ -1929,7 +1684,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
 
     skill = folio["skill"]
     skill_md, py_verifier_src, py_filename = _build_pillar_skill_and_verifier(pillar, folio)
-    skill_box = _pillar_skill_box(fid, py_filename, py_verifier_src, lang=lang)
+    skill_box = _pillar_skill_box(fid, py_filename, f"skills/{pillar}/{slug}/{py_filename}", lang=lang, rel_res=rel_res)
 
     rev_buttons = []
     for idx, rev in enumerate(folio["revisions"]):
@@ -1994,12 +1749,12 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
           <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', 'utopian-city-future')}" data-plate-slug="utopian-city-future" width="1280" height="720" alt="{esc(PLATE_ALTS['utopian-city-future'])}" loading="lazy" decoding="async">
           <figcaption class="tp-editorial-caption">
             <strong>Speculative Horizon &mdash; Imagining a Plug-In Exoskeleton Frame:</strong> Conceptual visualization imagining what Ron Herron&rsquo;s <em>Walking City</em> and Peter Cook&rsquo;s <em>Plug-In City</em> (Beslioglu 2014, <a class="tp-cite-link" href="https://doi.org/10.4995/vlc.2014.1829" target="_blank" rel="noopener noreferrer"><code>DOI 10.4995/vlc.2014.1829</code></a>) might look like as an exposed perimeter lattice with detachable service modules.
-            <span class="tp-drawn-note"><strong>Visual Boundary:</strong> Artistic impression only (audited for zero baked-in text), not a measured or engineered structure; the lever balance and reference figures in Plate A.04-A and Plate A.04-B below come from <code>tools/folios/architecture/a04.py</code>.</span>
+            <span class="tp-drawn-note"><strong>Visual Boundary:</strong> Artistic impression only (audited for zero baked-in text), not a measured or engineered structure; the lever balance and reference figures in Plate A.04-A below come from <code>tools/folios/architecture/a04.py</code>.</span>
           </figcaption>
         </figure>"""
 
     act1_dropcap_c = decf((es_meta.get("act1_dropcap_es") if es else None) or act1_dropcap)
-    act1_plain_bridge_c = decf(lf.get("act1_plain_bridge", ""))
+    act1_plain_bridge_c = plain_lead(decf(lf.get("act1_plain_bridge", "")))
     act1_body_c = decf((es_meta.get("act1_body_es") if es else None) or act1_body)
     act1_stakes_c = decf((es_meta.get("act1_stakes_es") if es else None) or lf.get("act1_stakes", ""))
     act2_intuition_c = decf((es_meta.get("act2_intuition_es") if es else None) or act2_intuition)
@@ -2011,7 +1766,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     disc_body_c = decf((es_meta.get("disc_body_es") if es else None) or disc.get("body", ""))
     pullquote_c = decf((es_meta.get("pullquote_es") if es else None) or lf.get("pullquote", ""))
     why_es_c = decf(es_meta["why_es"])
-    plain_es_c = decf(es_meta.get("plain_es", ""))
+    plain_es_c = plain_lead(decf(es_meta.get("plain_es", "")))
     deep_es_c = decf(es_meta.get("deep_es", ""))
     sn1_body_c = decf((es_meta.get("sidenote_1_es", {}).get("body") if es and isinstance(es_meta.get("sidenote_1_es"), dict) else None) or folio["sidenote_1"]["body"])
     sn2_body_c = decf((es_meta.get("sidenote_2_es", {}).get("body") if es and isinstance(es_meta.get("sidenote_2_es"), dict) else None) or sn2["body"])
@@ -2025,16 +1780,16 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     vol_code = get_folio_volume(slug)[1]
     pillar_en, pillar_es = PILLAR_SHORT_TITLES.get(pillar, pillar), PILLAR_SHORT_TITLES_ES.get(pillar, pillar)
     chron_rows_c = "\n".join(
-        f'<tr><th scope="row">{esc(row[0])}</th><td>{linkify_citations(esc(decf(" — ".join(row[1:]))))}</td></tr>'
+        f'<tr><th scope="row">{esc(row[0])}</th><td>{linkify_citations(esc(decf(chron_text(slug, " — ".join(row[1:]), es))))}</td></tr>'
         for row in lf["chronology"]
         if decf(" — ".join(row[1:]))
     )
     walk_src = (es_meta.get("walkthrough_es") if es else None) or lf["walkthrough"]
     walk_items_c = "\n".join(f"<li>{esc(decf(w))}</li>" for w in walk_src if decf(w))
-    pullquote_html = f'<blockquote class="tp-pullquote"><p>{esc(pullquote_c)}</p></blockquote>' if pullquote_c else ""
+    pullquote_html = f'<blockquote class="tp-pullquote"><p>{esc(plain_quote(pullquote_c))}</p></blockquote>' if pullquote_c else ""
     plain_bridge_html = (
         f"""<div class="tp-plain-bridge-box" role="note" aria-label="In plain words">
-          <span class="tp-plain-bridge-kicker" data-en="In Plain Words &middot; Extra-Easy Explanation" data-es="En Palabras Sencillas &middot; Explicaci&oacute;n Accesible">In Plain Words &middot; Extra-Easy Explanation</span>
+          <span class="tp-plain-bridge-kicker" data-en="In plain words" data-es="En palabras sencillas">In plain words</span>
           <p data-en="{esc(act1_plain_bridge_c)}" data-es="{esc(plain_es_c or act1_plain_bridge_c)}">{esc(act1_plain_bridge_c)}</p>
         </div>"""
         if act1_plain_bridge_c
@@ -2056,9 +1811,11 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     act4_deepening_html = prose_paragraphs(act4_deepening_c)
     es_plain_html = f"<p><strong>En Palabras Sencillas (Explicaci&oacute;n Accesible):</strong> {esc(plain_es_c)}</p>" if plain_es_c else ""
     es_deep_html = f"<p><strong>Mecanismo T&eacute;cnico, Fuerzas en Competencia y Umbral Cr&iacute;tico:</strong> {esc(deep_es_c)}</p>" if deep_es_c else ""
+    # A proposal is not a discovery: the label says where the idea leads, unless the block answers the page's question.
+    disc_kicker = ("What this page shows", "Lo que muestra esta página") if lf.get("plain_spine") else ("Where this leads", "Hacia dónde lleva esto")
     disc_html = (
-        f"""<div class="tp-discovery-news-box" role="region" aria-label="Frontier discovery">
-          <span class="tp-kicker" data-en="Frontier discovery" data-es="Descubrimiento de frontera">Frontier discovery</span>
+        f"""<div class="tp-discovery-news-box" role="region" aria-label="{disc_kicker[0]}">
+          <span class="tp-kicker" data-en="{disc_kicker[0]}" data-es="{disc_kicker[1]}">{disc_kicker[0]}</span>
           <h3>{esc((lf.get("plain_spine") or {}).get("headline_es") if es and lf.get("plain_spine") else decf_title(disc["headline"]))}</h3>
           <p>{linkify_citations(esc(disc_body_c))}</p>
         </div>"""
@@ -2078,6 +1835,8 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
             pillar, slug, fid, folio, lf, col, skill, scite, sn2, act2_analogy_c, sn1_body_c, sn2_body_c, lang=lang, es_meta=es_meta
         )
     )
+
+    timeline_no = "I.2" if "<h3" in act1_subchapter_html else "I.1"  # the timeline leads Act I when the folio has no § I.1
 
     try:
         from tools.law_glosses import resolve_law_gloss
@@ -2108,26 +1867,19 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         (f' data-audio-src="{rel_res}/audio/{esc(slug)}-en.mp3"' if has_en_audio else "")
         + (f' data-audio-src-es="{rel_res}/audio/{esc(slug)}-es.mp3"' if has_es_audio else "")
     )
-    es_gov_clause = (
-        f'Este monográfico interactivo verifica la ley gobernante <code>{esc(folio["governing_law"])}</code>.'
-        if py_filename
-        else f'Este monográfico educativo expone la relación gobernante <code>{esc(folio["governing_law"])}</code>.'
-    )
-    es_act3_clause = (
-        "permiten explorar los umbrales críticos directamente en el navegador."
-        if py_filename
-        else "permiten inspeccionar los controles y las cifras de referencia directamente en el navegador."
-    )
+    es_act3 = (lf.get("plain_spine") or {}).get("act3_es", "")  # a folio's own Act III summary, when it has one
+    es_act3_html = f"<p>{es_act3}</p>" if es_act3 else ""
     # A folio without a plate on disk (A.15, 2026-11-28) gets no lead figure, rather than a broken image
     # with a note calling it an AI-generated illustration.
     lead_figure_html = (
         f"""<figure class="tp-editorial-figure" data-lead-figure data-editorial-plate="{esc(slug)}" role="group" aria-label="Lead illustration for Folio {esc(fid)}">
       <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', slug)}" data-plate-slug="{esc(slug)}" width="1280" height="720" alt="{esc(plate_alt_c)}" loading="eager" fetchpriority="high" decoding="async">
       <figcaption class="tp-editorial-caption">
-        {esc(plate_caption_c)}
+        <span data-en="{esc(short_caption(plate_info['caption']))}" data-es="{SHORT_CAPTION_ES}">{esc(short_caption(plate_info['caption']))}</span>
         <details class="tp-plate-provenance-details">
           <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
-          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A and Plate {esc(fid)}-B below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en las Láminas deterministas {esc(fid)}-A y {esc(fid)}-B.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A and Plate {esc(fid)}-B below.</span>
+          <span class="tp-drawn-note">{esc(plate_caption_c)}</span>
+          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en la Lámina determinista {esc(fid)}-A.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A below.</span>
         </details>
       </figcaption>
     </figure>"""
@@ -2139,8 +1891,20 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     # src/modules/m12-reading-proof.mjs from src/data/m12_reading_proof.json) inside Act III,
     # after the human story and walkthrough of what the Fermat solution did in Acts I & II.
     reading_proof_html = m12_reading_proof.render_reading_proof_section(rel_res) if slug == "m12" else ""
-    why_en_c = decf(lf.get("why_it_matters", "")) or act2_analogy_c
+    # The deck is the article's own card sentence; the technical subtitle opens the builders' drawer.
+    # "Why it matters" is printed only when the article states a real consequence, never the analogy again.
+    deck_en, deck_es = NEXT_LINES[slug]["en"], NEXT_LINES[slug]["es"]
+    why_en_c = decf(lf.get("why_it_matters", ""))
     hero_why_en, hero_why_es = (m12_reading_proof.WHY_EN, m12_reading_proof.WHY_ES) if slug == "m12" else (why_en_c, why_es_c)
+    hero_why_html = (
+        f"""
+      <div class="tp-why-matters-lead" role="note" aria-label="Why this story matters in everyday life">
+        <span class="tp-why-kicker" data-en="Why it matters" data-es="Por qué importa">Why it matters</span>
+        <p data-en="{esc(hero_why_en)}" data-es="{esc(hero_why_es)}">{esc(hero_why_en)}</p>
+      </div>"""
+        if hero_why_en
+        else ""
+    )
     is_law25 = slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META
     if is_law25:
         _split_marker = '<details class="tp-deep-lab-drawer"'
@@ -2150,25 +1914,10 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         _lt_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_depth_block = f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>'
         lt_json_script_block = f'\n    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_json}</script>'
-        lt_poe_html = (
-            f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" '
-            f'aria-label="Predict before you play" data-aria-en="Predict before you play" '
-            f'data-aria-es="Predice antes de jugar"></section>'
-        )
         lt_gloss_html = (
             f'<section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{esc(slug)}" '
             f'aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" '
             f'data-aria-es="Glosario de ideas clave"></section>'
-        )
-        lt_checks_html = (
-            f'<section class="tp-lt-card tp-lt-checks" data-lt-checks="{esc(slug)}" '
-            f'aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" '
-            f'data-aria-es="Retos de memoria activa"></section>'
-        )
-        lt_worked_html = (
-            f'<section class="tp-lt-card tp-lt-worked" data-lt-worked="{esc(slug)}" '
-            f'aria-label="Faded worked example" data-aria-en="Faded worked example" '
-            f'data-aria-es="Ejemplo resuelto progresivo"></section>'
         )
         lt_fold_cta_html = (
             '<div class="tp-depth-fold-banner">'
@@ -2184,20 +1933,18 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         act3_plate_html = plate_html
         lt_depth_block = ""
         lt_json_script_block = ""
-        lt_poe_html = ""
         lt_gloss_html = ""
-        lt_checks_html = ""
-        lt_worked_html = ""
         es_dossier_attr = ""
         act1_deep_open = act1_deep_close = ""
         proof_deep_open = proof_deep_close = ""
         worked_deep_open = worked_deep_close = ""
 
     # A folio can ask for its toy right after the plain-words box instead of in Act II.
-    early_toy_html = f"{lt_poe_html}\n        {pilot_playground_html}" if lf.get("toy_after_bridge") and pilot_playground_html else ""
+    early_toy_html = pilot_playground_html if lf.get("toy_after_bridge") and pilot_playground_html else ""
 
     if slug == "m12":
         jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay" data-aria-en="Sections of this essay" data-aria-es="Secciones de este ensayo">
+      <a class="tp-act-pill" href="#tp-pg-title-{esc(slug)}" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
       <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · How It Works" data-es="II · C&oacute;mo funciona">II · How It Works</a>
       <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Guided Lab" data-es="III · Laboratorio">III · Guided Lab</a>
@@ -2213,7 +1960,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
       </summary>
       <div class="tp-es-body">
-        <p><strong>Actos I y II — Historia de Fermat, recorrido de la solución e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa:</strong> {esc(hero_why_es)}</p>
+        <p><strong>Actos I y II — Historia de Fermat, recorrido de la solución e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} <strong>Por qué importa:</strong> {esc(hero_why_es)}</p>
         {es_plain_html}
         {es_deep_html}
         <p><strong>Acto III — Recorrido guiado por los seis pasos de lectura:</strong> la sección interactiva de este folio recorre con datos reales de Lean 4.36.0 cómo quitar un lema, leer etiquetas de axiomas (<code>#print axioms</code>), detectar trampas de resta en números naturales, leer <code>Challenge.lean</code> (868 bytes), correr un segundo verificador (<code>leanchecker</code>), comparar escalas en una regla logarítmica, revisar la tarjeta de confianza y conocer a quienes hicieron posible la demostración.</p>
@@ -2222,6 +1969,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     </details>"""
     else:
         jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay">
+      <a class="tp-act-pill" href="#tp-pg-title-{esc(slug)}" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
       <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostraci&oacute;n">II · Proof &amp; Derivation</a>
       <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
@@ -2237,22 +1985,18 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
       </summary>
       <div class="tp-es-body">
-        <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa en la vida real:</strong> {esc(why_es_c)}</p>
+        <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} <strong>Por qué importa en la vida real:</strong> {esc(why_es_c)}</p>
         {es_plain_html}
         {es_deep_html}
-        <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) {es_act3_clause}</p>
-        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> las citas primarias, entradas de cronología y notas de archivo conservan abajo su texto fuente verificable. <em>Investigación científica y educativa abierta, no es asesoría profesional.</em></p>
+        {es_act3_html}
+        <p><em>Investigación científica y educativa abierta, no es asesoría profesional.</em></p>
       </div>
     </details>"""
     mount_html = f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>
     <section class="tp-hero">
       <p class="tp-kicker"><span data-en="{esc(pillar_en)}" data-es="{esc(pillar_es)}">{esc(pillar_en)}</span> · {esc(fid)} · <span data-en="{rt_en}" data-es="{rt_es}">{rt_en}</span></p>
       {render_headline_eyebrow(slug)}<h1 class="tp-h1" data-en="{esc(title_c)}" data-es="{esc(title_es_c)}">{esc(title_c)}</h1>
-      <p class="tp-standfirst" data-en="{esc(sub_c)}" data-es="{esc(sub_es_c)}">{esc(sub_c)}</p>
-      <div class="tp-why-matters-lead" role="note" aria-label="Why this story matters in everyday life">
-        <span class="tp-why-kicker" data-en="Why it matters" data-es="Por qué importa">Why it matters</span>
-        <p data-en="{esc(hero_why_en)}" data-es="{esc(hero_why_es)}">{esc(hero_why_en)}</p>
-      </div>
+      <p class="tp-standfirst" data-en="{esc(deck_en)}" data-es="{esc(deck_es)}">{esc(deck_en)}</p>{hero_why_html}
     </section>
 
     {lead_figure_html}
@@ -2265,18 +2009,18 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
       <div class="tp-prose">
         {decf_title(utopia_companion_html)}
-        <h2 id="act1-heading-{esc(slug)}" data-en="{esc(decf_act_title(act1_title))}" data-es="Acto I — Historia humana y punto de inflexi&oacute;n ({esc(fid)})">{esc(decf_act_title(act1_title))}</h2>
+        <h2 id="act1-heading-{esc(slug)}" data-en="{esc(decf_act_title(act1_title))}" data-es="{esc(es_meta['act1_title_es']) if es_meta.get('act1_title_es') else f'Acto I — Historia humana y punto de inflexi&oacute;n ({esc(fid)})'}">{esc(decf_act_title(act1_title))}</h2>
         <p class="tp-dropcap">{esc(act1_dropcap_c)}</p>
         {plain_bridge_html}
         {early_toy_html}
-        {prose_paragraphs(act1_body_c)}
-        {act1_stakes_html}
+        {story_cites(prose_paragraphs(act1_body_c), source_items)}
+        {story_cites(act1_stakes_html, source_items)}
         {pullquote_html if is_law25 else ""}
         {act1_deep_open}
         {act1_subchapter_html}
         {"" if is_law25 else pullquote_html}
 
-        <h3 data-en="&sect; I.2 &middot; Historical Turning Points" data-es="&sect; I.2 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.2 &middot; Historical Turning Points</h3>
+        <h3 data-en="&sect; {timeline_no} &middot; Historical Turning Points" data-es="&sect; {timeline_no} &middot; Momentos Hist&oacute;ricos Decisivos">&sect; {timeline_no} &middot; Historical Turning Points</h3>
         <div class="tp-table-wrap">
           <table class="tp-table tp-chronology" aria-label="Historical chronology for Folio {esc(fid)}">
             <thead>
@@ -2293,17 +2037,15 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         {act1_deep_close}
 
         <h2 id="act2-heading-{esc(slug)}" data-en="{esc(decf_act_title(act2_title))}" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante ({esc(fid)})">{esc(decf_act_title(act2_title))}</h2>
-        {analogy_box_html}
+        {story_cites(analogy_box_html, source_items)}
         {distill_svg_html}
-        {"" if early_toy_html else lt_poe_html}
         {"" if early_toy_html else pilot_playground_html}
         {lt_gloss_html}
         <p>
-          {linkify_citations(esc(act2_intuition_c))} <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> {inline_scrub} <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
+          {story_cites(linkify_citations(esc(act2_intuition_c)), source_items)} <span data-en="Drag this number:" data-es="Arrastra este número:">Drag this number:</span> {inline_scrub}
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1"{eq_aria_attr}>{esc(folio["governing_law"])}</button>{eq_gloss_inline_html}.
         </p>
-        {act2_deepening_html}
-        {lt_checks_html}
+        {story_cites(act2_deepening_html, source_items)}
         {proof_deep_open}
         {act2_proof_spine_html}
         {proof_deep_close}
@@ -2331,7 +2073,6 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         </div>
 
         {act3_plate_html}
-        {lt_worked_html}
         {worked_deep_open}
         {act3_worked_verification_html}
         {worked_deep_close}
@@ -2342,10 +2083,11 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     <section class="tp-folio-layout tp-folio-layout--post-m12p" aria-labelledby="act4-heading-{esc(slug)}">
       <div class="tp-prose">''' if slug == "m12" else "")}
         <h2 id="act4-heading-{esc(slug)}" data-en="{esc(decf_act_title(act4_title))}" data-es="Acto IV — Potencial humano + IA y transferencia entre escalas ({esc(fid)})">{esc(decf_act_title(act4_title))}</h2>
-        <p>{linkify_citations(esc(act4_human_ai_c))}</p>
-        {act4_deepening_html}
-        {disc_html}
+        <p>{story_cites(linkify_citations(esc(act4_human_ai_c)), source_items)}</p>
+        {story_cites(act4_deepening_html, source_items)}
+        {story_cites(disc_html, source_items)}
         {act4_transfer_html}
+{pager_html}
 
         <h2 id="act5-heading-{esc(slug)}" data-en="Act V — Sources" data-es="Acto V — Fuentes">Act V — Sources</h2>
         <ol class="tp-sources-list">
@@ -2369,6 +2111,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     <details class="tp-method-disclosure">
       <summary class="tp-method-summary"><span data-en="For builders: method, tools and edition history" data-es="Para quien construye: método, herramientas e historial">For builders: method, tools and edition history</span></summary>
       <div class="tp-method-body">
+        <p class="tp-method-subtitle" data-en="{esc(sub_c)}" data-es="{esc(sub_es_c)}">{esc(sub_c)}</p>
         <div class="tp-colophon-grid" role="region" aria-label="Folio {esc(fid)} metadata" data-aria-en="Folio {esc(fid)} metadata" data-aria-es="Metadatos del Folio {esc(fid)}">
           <div class="tp-colophon-cell"><span class="tp-colophon-label">Folio</span><span class="tp-colophon-val">{esc(col["identifier"])} · {esc(vol_code)}</span></div>
           <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Kernels" data-es="Núcleos">Kernels</span><span class="tp-colophon-val">{esc(decf_title(col["kernels"]))}</span></div>
@@ -2400,7 +2143,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Show the <code>SKILL.md</code> source</summary>
             <pre class="tp-skill-pre"><code data-skill-source>{esc(skill_md)}</code></pre>
-          </details>{skill_box["source"]}
+          </details>
         </section>
 
         <section class="tp-rev-ledger" aria-label="Folio {esc(fid)} edition history and review" data-aria-en="Folio {esc(fid)} edition history and review" data-aria-es="Historial de ediciones y revisión del Folio {esc(fid)}">
@@ -2416,8 +2159,6 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
             <p class="tp-rev-opus" data-rev-opus-out>{esc(decf(first_rev["opus"]))}</p>
           </div>
           <div class="tp-council-grid">
-            <div class="tp-council-seat"><span class="tp-council-role" data-en="Formal &amp; physical review" data-es="Revisión formal y física">Formal &amp; physical review</span><span class="tp-council-model">Gemini 4 Argon + Gemma 4 31B</span><span class="tp-council-verdict" data-en="Approved" data-es="Aprobado">Approved</span></div>
-            <div class="tp-council-seat"><span class="tp-council-role" data-en="Synthesis review" data-es="Revisión de síntesis">Synthesis review</span><span class="tp-council-model">Qwen 3.8 27B + Ornith 1.5 35B</span><span class="tp-council-verdict" data-en="Approved" data-es="Aprobado">Approved</span></div>
             <div class="tp-council-seat"><span class="tp-council-role" data-en="Citation audit" data-es="Auditoría de citas">Citation audit</span><span class="tp-council-model">tools/check_folio_citations.py</span><span class="tp-council-verdict" data-en="Verified" data-es="Verificado">Verified</span></div>
             <div class="tp-council-seat"><span class="tp-council-role" data-en="Deterministic kernel" data-es="Núcleo determinista">Deterministic kernel</span><span class="tp-council-model">{esc(folio["primary_kernel"])}</span>{kernel_verdict_html(folio)}</div>
           </div>
@@ -2449,10 +2190,12 @@ PILLAR_NAV_LABELS = {
     "architecture": ("Architecture", "Arquitectura"),
     "physics": ("Physics", "Física"),
     "math": ("Mathematics", "Matemáticas"),
+    "latest": ("Latest", "Lo nuevo"),
+    "specials": ("Specials", "Especiales"),
     "bounties": ("Bounties", "Retos"),
     "toolchain": ("Toolbox", "Herramientas"),
     "timegravity": ("Time & Gravity", "Tiempo y Gravedad"),
-    "essays": ("Cross-Scale Essays", "Ensayos entre Escalas"),
+    "essays": ("Essays across scales", "Ensayos entre escalas"),
     "atlas": ("Frontier Atlas", "Atlas de Fronteras"),
     "about": ("About", "Acerca de"),
 }
@@ -2521,8 +2264,10 @@ def prose_paragraphs(text: str) -> str:
 
 
 def decf_act_title(text: str) -> str:
-    """Act headings: drop any ' & ' or ', ' segment that carries CF framing."""
-    out = decf_title(text)
+    """Act headings: drop any ' & ' or ', ' segment that carries CF framing, and the labels and cross-references in
+    front of the heading proper ("Cool Fact & Human Story: ", "Continuing the Thread from E.01: ")."""
+    out = re.sub(r"^(Act [IV]+ — )(?:Cool Fact & Human Story|Human Stakes[^:]*|(?:Continuing|Following|Synthesizing|Completing|Uniting|Picking Up)\b[^:]*):\s*",
+                 r"\1", decf_title(text))
     if not _DECF_SENTENCE.search(out):
         return out
     head, sep, rest = out.partition(" — ")
@@ -2645,12 +2390,12 @@ def render_folio_toolchain_companion(slug: str, rel_res: str = "../..") -> str:
 
 
 def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> str:
-    """One slim header: brand, the four disciplines + Bounties + Tech & Tools, Contents, language and theme."""
+    """One slim header: brand, the bar links (MASTHEAD_BAR), Contents, language and theme."""
     links = []
     # Time & Gravity is a series inside Physics (2026-11-09 council): it is reached from /physics/, the Contents
     # dialog's Physics column, the home chip and the footer, not from a masthead item of its own.
-    for p_key in MASTHEAD_SECTIONS:
-        en, es = ("Atlas", "Atlas") if p_key == "atlas" else PILLAR_NAV_LABELS[p_key]
+    for p_key in MASTHEAD_BAR:
+        en, es = SECTION_TILE_LABELS.get(p_key) or PILLAR_NAV_LABELS[p_key]
         cur = ' aria-current="page"' if p_key == active_pillar else ""
         links.append(
             f'<a class="tp-nav-link" data-tp-nav="{p_key}" href="{_href(rel_res, p_key + "/")}"'
@@ -2685,16 +2430,23 @@ def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> 
   </header>"""
 
 
-MASTHEAD_SECTIONS = ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "atlas", "about")
+# The bar has room for eight short names. The Contents dialog lists every section, so it also has the essays across
+# scales and About (which the footer links too).
+MASTHEAD_BAR = ("engineering", "architecture", "physics", "math", "latest", "bounties", "toolchain", "atlas")
+CONTENTS_SECTIONS = ("engineering", "architecture", "physics", "math", "latest", "essays", "bounties", "toolchain", "atlas", "about")
+SECTION_TILE_LABELS = {"atlas": ("Atlas", "Atlas")}
+
+# Everyday words a reader may type that are in neither title of a section's essay.
+EXTRA_SEARCH_WORDS = {"e18": "heating calefacción cooling aire acondicionado"}
 
 
 def render_contents_sections(rel_res: str, active_pillar: str = "") -> str:
-    """The masthead's seven sections again, at the top of the Contents dialog.
+    """Every section, at the top of the Contents dialog.
 
-    Below 861px the masthead hides its own links, so on a phone this list is the way to a whole section."""
+    Below 1280px the masthead hides its own links, so on a phone this list is the way to a whole section."""
     links = []
-    for p_key in MASTHEAD_SECTIONS:
-        en, es = ("Atlas", "Atlas") if p_key == "atlas" else PILLAR_NAV_LABELS[p_key]
+    for p_key in CONTENTS_SECTIONS:
+        en, es = SECTION_TILE_LABELS.get(p_key) or PILLAR_NAV_LABELS[p_key]
         cur = ' aria-current="page"' if p_key == active_pillar else ""
         links.append(
             f'<li><a href="{_href(rel_res, p_key + "/")}" data-contents-section="{p_key}"'
@@ -2731,23 +2483,23 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         )
     tg_items_html = "\n            ".join(tg_items)
     tg_series_html = f"""
-          <section class="tp-contents-series" aria-label="Time and Gravity track pages">
+          <section class="tp-contents-series" aria-label="Time and Gravity steps" data-aria-en="Time and Gravity steps" data-aria-es="Pasos de Tiempo y Gravedad">
             <h3><a href="{_href(rel_res, 'timegravity/')}" data-en="Series · Time &amp; Gravity · 14 steps (T.00–T.13)" data-es="Serie · Tiempo y Gravedad · 14 pasos (T.00–T.13)">Series · Time &amp; Gravity · 14 steps (T.00–T.13)</a></h3>
             <ol>
             {tg_items_html}
             </ol>
           </section>"""
     eng_series_html = f"""
-          <section class="tp-contents-series" aria-label="Cult Classics">
-            <h3><a href="{_href(rel_res, 'engineering/#cult-classics-eng')}" data-en="Applied Mechanics · Cult Classics" data-es="Mecánica Aplicada · Clásicos de Culto">Applied Mechanics · Cult Classics</a></h3>
+          <section class="tp-contents-series" aria-label="Engineering specials" data-aria-en="Engineering specials" data-aria-es="Especiales de ingeniería">
+            <h3><a href="{_href(rel_res, 'engineering/#cult-classics-eng')}" data-en="Engineering · Specials" data-es="Ingeniería · Especiales">Engineering · Specials</a></h3>
             <ol>
             <li data-contents-bounty-item data-search="cc.01 golf gti one brief eight answers un reto ocho respuestas"><a href="{_href(rel_res, 'engineering/golf-gti/')}"{' aria-current="page"' if active_slug == "golf-gti" else ""}><span class="tp-contents-id">CC.01</span> <span class="tp-contents-title" data-en="One Brief, Eight Answers: the Golf GTI" data-es="Un reto, ocho respuestas: el Golf GTI">One Brief, Eight Answers: the Golf GTI</span></a></li>
             <li data-contents-bounty-item data-search="cc.03 mini jcw john cooper works hot chili wheels at the corners ruedas en las esquinas brands hatch"><a href="{_href(rel_res, 'engineering/mini-jcw/')}"{' aria-current="page"' if active_slug == "mini-jcw" else ""}><span class="tp-contents-id">CC.03</span> <span class="tp-contents-title" data-en="Wheels at the Corners: MINI to F56 JCW" data-es="Ruedas en las esquinas: del Mini al F56 JCW">Wheels at the Corners: MINI to F56 JCW</span></a></li>
             </ol>
           </section>"""
     arch_series_html = f"""
-          <section class="tp-contents-series" aria-label="Architecture Cult Classics">
-            <h3><a href="{_href(rel_res, 'architecture/sagrada-familia/')}" data-en="Architecture · Cult Classics" data-es="Arquitectura · Clásicos de Culto">Architecture · Cult Classics</a></h3>
+          <section class="tp-contents-series" aria-label="Architecture specials" data-aria-en="Architecture specials" data-aria-es="Especiales de arquitectura">
+            <h3><a href="{_href(rel_res, 'architecture/sagrada-familia/')}" data-en="Architecture · Specials" data-es="Arquitectura · Especiales">Architecture · Specials</a></h3>
             <ol>
             <li data-contents-bounty-item data-search="cc.02 sagrada familia one stone forest eight moves un bosque de piedra ocho hitos"><a href="{_href(rel_res, 'architecture/sagrada-familia/')}"{' aria-current="page"' if active_slug == "sagrada-familia" else ""}><span class="tp-contents-id">CC.02</span> <span class="tp-contents-title" data-en="One Stone Forest, Eight Moves: La Sagrada Família" data-es="Un bosque de piedra, ocho hitos: Sagrada Família">One Stone Forest, Eight Moves: La Sagrada Família</span></a></li>
             </ol>
@@ -2763,7 +2515,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
             cur = ' aria-current="page"' if slug == active_slug else ""
             # The list shows the plain headline; the technical titles stay searchable.
             head_en, head_es = plain_headline(slug)
-            search = esc(f"{f['folio_id']} {head_en} {head_es} {title_en} {title_es}".lower())
+            search = esc(f"{f['folio_id']} {head_en} {head_es} {title_en} {title_es} {EXTRA_SEARCH_WORDS.get(slug, '')}".strip().lower())
             items.append(
                 f'<li data-contents-item data-search="{search}"><a href="{_href(rel_res, p_key + "/" + slug + "/")}"{cur}>'
                 f'<span class="tp-contents-id">{esc(f["folio_id"])}</span> '
@@ -2819,31 +2571,30 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
     if city_items:
         city_items_html = "\n            ".join(city_items)
         city_section_html = f"""
-      <section class="tp-contents-bounties" aria-label="City tools">
+      <section class="tp-contents-bounties" aria-label="City tools" data-aria-en="City tools" data-aria-es="Herramientas de ciudad">
         <h3><a href="{_href(rel_res, 'toolchain/')}#tp-city-tools" data-en="{esc(CITY_TOOLS_GROUP_TITLE_EN)}" data-es="{esc(CITY_TOOLS_GROUP_TITLE_ES)}">{esc(CITY_TOOLS_GROUP_TITLE_EN)}</a></h3>
         <ol>
             {city_items_html}
         </ol>
       </section>"""
-    tools_total = len(TOOLCHAIN_FOLIOS) + len(CITY_TOOLS)
-    from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
+    from folios.essays import essay_headline, newest_first  # noqa: E402
     essay_items = []
-    for es_doc in CROSS_SCALE_ESSAYS:
+    for es_doc in newest_first():
         e_slug = es_doc["slug"]
+        e_head_en, e_head_es = essay_headline(es_doc)
         e_cur = ' aria-current="page"' if e_slug == active_slug else ""
-        e_search = esc(f"{es_doc['code']} {es_doc['title_en']} {es_doc['title_es']} {es_doc.get('search_words', '')}".strip().lower())
+        e_search = esc(f"{es_doc['code']} {es_doc.get('headline_en', '')} {es_doc.get('headline_es', '')} {es_doc['title_en']} {es_doc['title_es']} {es_doc.get('search_words', '')}".strip().lower())
         essay_items.append(
             f'<li data-contents-bounty-item data-search="{e_search}"><a href="{_href(rel_res, "essays/" + e_slug + "/")}"{e_cur}>'
             f'<span class="tp-contents-id">{esc(es_doc["code"])}</span> '
-            f'<span class="tp-contents-title" data-en="{esc(es_doc["title_en"])}" data-es="{esc(es_doc["title_es"])}">{esc(es_doc["title_en"])}</span></a></li>'
+            f'<span class="tp-contents-title" data-en="{esc(e_head_en)}" data-es="{esc(e_head_es)}">{esc(e_head_en)}</span></a></li>'
         )
     essay_items_html = "\n            ".join(essay_items)
-    total = sum(len(v) for v in catalog["pillars"].values())
     return f"""  <dialog id="tp-contents" class="tp-contents" aria-labelledby="tp-contents-title">
     <div class="tp-contents-inner">
       <div class="tp-contents-head">
         <h2 id="tp-contents-title" tabindex="-1" autofocus data-en="Contents" data-es="Contenido">Contents</h2>
-        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search {total} essays, 6 bounties, {tools_total} tools &amp; {len(CROSS_SCALE_ESSAYS)} syntheses" aria-label="Search essays, bounties and tools">
+        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search all essays" data-placeholder-en="Search all essays" data-placeholder-es="Buscar en todos los ensayos" aria-label="Search essays, bounties and tools" data-aria-en="Search essays, bounties and tools" data-aria-es="Buscar ensayos, retos y herramientas">
         <button type="button" class="tp-tool-btn tp-contents-close" data-close-contents aria-label="Close contents" data-aria-en="Close contents" data-aria-es="Cerrar contenido" data-en="Close" data-es="Cerrar">Close</button>
       </div>
 {render_contents_sections(rel_res, active_pillar)}
@@ -2851,24 +2602,24 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
       <div class="tp-contents-grid">
 {cols_html}
       </div>
-      <section class="tp-contents-bounties" aria-label="Grand Challenge and Open-Problem Folios">
-        <h3><a href="{_href(rel_res, 'bounties/')}" data-en="Grand Challenges &amp; Open Problems · 6 Dedicated Problem Folios (B.01–B.06)" data-es="Grandes Retos y Problemas Abiertos · 6 Folios Dedicados (B.01–B.06)">Grand Challenges &amp; Open Problems · 6 Dedicated Problem Folios (B.01–B.06)</a></h3>
-        <ol>
-            {bounty_items_html}
-        </ol>
-      </section>
-      <section class="tp-contents-bounties" aria-label="Tech and Tools Toolbox Folios">
-        <h3><a href="{_href(rel_res, 'toolchain/')}" data-en="Tech &amp; Tools · The Toolbox · 8 Open 3D CAD &amp; Studio Folios (X.01–X.08)" data-es="Tecnología y Herramientas · Caja de Herramientas 3D y CAD Abierto (X.01–X.08)">Tech &amp; Tools · The Toolbox · 8 Open 3D CAD &amp; Studio Folios (X.01–X.08)</a></h3>
-        <ol>
-            {tool_items_html}
-        </ol>
-      </section>{city_section_html}
-      <section class="tp-contents-bounties" aria-label="Cross-Scale Featured Essays">
-        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 23 Standalone Syntheses (ES.01–ES.23)" data-es="Ensayos Destacados entre Escalas · 23 Síntesis Independientes (ES.01–ES.23)">Cross-Scale Featured Essays · 23 Standalone Syntheses (ES.01–ES.23)</a></h3>
+      <section class="tp-contents-bounties" aria-label="Essays across scales" data-aria-en="Essays across scales" data-aria-es="Ensayos entre escalas">
+        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a></h3>
         <ol>
             {essay_items_html}
         </ol>
       </section>
+      <section class="tp-contents-bounties" aria-label="Bounties: open problems" data-aria-en="Bounties: open problems" data-aria-es="Retos: problemas abiertos">
+        <h3><a href="{_href(rel_res, 'bounties/')}" data-en="Bounties: open problems" data-es="Retos: problemas abiertos">Bounties: open problems</a></h3>
+        <ol>
+            {bounty_items_html}
+        </ol>
+      </section>
+      <section class="tp-contents-bounties" aria-label="Toolbox: 3D files and tools" data-aria-en="Toolbox: 3D files and tools" data-aria-es="Herramientas: archivos 3D">
+        <h3><a href="{_href(rel_res, 'toolchain/')}" data-en="Toolbox: 3D files and tools" data-es="Herramientas: archivos 3D">Toolbox: 3D files and tools</a></h3>
+        <ol>
+            {tool_items_html}
+        </ol>
+      </section>{city_section_html}
     </div>
   </dialog>"""
 
@@ -2892,10 +2643,10 @@ def render_breadcrumb(rel_res: str, pillar: str, folio: dict | None = None) -> s
 def render_site_footer(rel_res: str) -> str:
     links = " · ".join(
         f'<a href="{_href(rel_res, p + "/")}" data-en="{esc(PILLAR_NAV_LABELS[p][0])}" data-es="{esc(PILLAR_NAV_LABELS[p][1])}">{esc(PILLAR_NAV_LABELS[p][0])}</a>'
-        for p in ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "timegravity", "essays", "atlas", "about")
+        for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "bounties", "toolchain", "timegravity", "essays", "atlas", "about")
     )
     return f"""    <footer class="tp-footer tp-site-footer">
-      <nav aria-label="Footer"><a href="{_href(rel_res)}">Informatico.ai</a> · {links} · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
+      <nav aria-label="Footer" data-aria-en="Footer" data-aria-es="Pie de página"><a href="{_href(rel_res)}">Informatico.ai</a> · {links} · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
       <p data-en="Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice." data-es="Ensayos de largo aliento con modelos interactivos, en inglés y español. Para aprender e investigar, no es asesoría profesional ni médica.">Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice.</p>
     </footer>"""
 
@@ -2910,15 +2661,14 @@ def render_rack_cards(pillar: str, folios: list[dict], href_prefix: str, plate_p
     cards = []
     for i, f in enumerate(folios):
         slug = f["slug"]
-        es_meta = get_folio_es_meta(slug, f, f["colophon"])
         rt_en, rt_es = short_reading_time(slug)
         cur = ' aria-current="page"' if slug == active_slug else ""
         loading = "eager" if i < eager else "lazy"
-        # Plain headline first; the technical title (the essay's <h1>) sits beneath it in small type.
+        # Plain headline first, then the article's own card sentence; the technical title is on the article (its <h1>)
+        # and in the Contents search.
         title_en, title_es = plain_headline(slug)
-        dek_en = decf_title(f["title"])
-        dek_es = decf_title(es_meta["title_es"])
-        alt = decf_title(PLATE_CAPTIONS.get(slug, {}).get("alt", dek_en))
+        dek_en, dek_es = NEXT_LINES[slug]["en"], NEXT_LINES[slug]["es"]
+        alt = decf_title(PLATE_CAPTIONS.get(slug, {}).get("alt", f["title"]))
         # A folio with no plate on disk gets a text-only card on purpose: never an empty image box.
         has_plate = plate_exists(slug)
         thumb = (
@@ -2929,38 +2679,62 @@ def render_rack_cards(pillar: str, folios: list[dict], href_prefix: str, plate_p
         cards.append(
             f"""        <a class="tp-rack-card{'' if has_plate else ' tp-rack-card-textonly'}" href="{href_prefix}{slug}/" data-folio-slug="{esc(slug)}" data-folio-volume="{get_folio_volume(slug)[0]}"{cur}>{thumb}
           <strong class="tp-rack-title" data-en="{esc(title_en)}" data-es="{esc(title_es)}">{esc(title_en)}</strong>
-          <span class="tp-rack-dek tp-rack-dek-tech" data-en="{esc(dek_en)}" data-es="{esc(dek_es)}">{esc(dek_en)}</span>
+          <span class="tp-rack-dek" data-en="{esc(dek_en)}" data-es="{esc(dek_es)}">{esc(dek_en)}</span>
           <span class="tp-rack-top"><span class="tp-rack-badge" data-en="{rt_en}" data-es="{rt_es}">{rt_en}</span><span class="tp-rack-id">{esc(f["folio_id"])}</span></span>
         </a>"""
         )
     return "\n".join(cards)
 
 
+def next_plate(rel_res: str, slug: str) -> str:
+    """The next article's picture; decorative, because the title beside it says what it is."""
+    return f'<img class="tp-next-img" src="{plate_src(rel_res + "/plates/", slug)}" width="1280" height="720" alt="" loading="lazy" decoding="async">' if plate_exists(slug) else ""
+
+
+NEXT_LINES = json.loads((ROOT / "data" / "next-lines.json").read_text(encoding="utf-8"))
+CHRONOLOGY_ES = json.loads((ROOT / "data" / "chronology-es.json").read_text(encoding="utf-8"))
+
+
+def chron_text(slug: str, en: str, es: bool) -> str:
+    """One timeline line, in Spanish when the page is. A line whose English changed since it was translated stays English
+    until data/chronology-es.json is updated; tests/test_reading_page.py names it."""
+    return CHRONOLOGY_ES.get(slug, {}).get(en, en) if es else en
+
+
+def plain_quote(text: str) -> str:
+    """The large pause line without the quote marks around it (Spanish puts the full stop after the closing mark)."""
+    return re.sub(r'^\s*["“”]|["“”](?=[.…]?\s*$)', "", text)
+
+
+def next_item(rel_res: str, path: str, slug: str, title_en: str, title_es: str, why: tuple[str, str]) -> dict:
+    """A neighbour as its plain headline and the first sentence of its own "Why it matters", in both languages or not at all."""
+    line = {"line_en": first_sentence(decf(why[0])), "line_es": first_sentence(decf(why[1]))}
+    if slug in NEXT_LINES:  # the 69 articles have a sentence written for this card (data/next-lines.json)
+        line = {f"line_{k}": v for k, v in NEXT_LINES[slug].items()}
+    entry = HEADLINES.get(slug)
+    if not entry:
+        return {"href": _href(rel_res, path), "title_en": title_en, "title_es": title_es, "image": next_plate(rel_res, slug), **line}
+    return {"href": _href(rel_res, path), "title_en": entry["headline_en"], "title_es": entry["headline_es"],
+            "image": next_plate(rel_res, slug), **line}
+
+
 def render_pager(rel_res: str, pillar: str, folios: list[dict], active: dict) -> str:
-    """Prev / Next inside the pillar, no wrap-around; the ends point back to the pillar."""
+    """The next article of the same pillar, no wrap-around; the last one points back to the pillar."""
     slugs = [f["slug"] for f in folios]
     idx = slugs.index(active["slug"]) if active["slug"] in slugs else 0
     en, es = PILLAR_SHORT_TITLES[pillar], PILLAR_SHORT_TITLES_ES[pillar]
 
-    def card(f: dict | None, direction: str) -> str:
-        if f is None:
-            return '<span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>'
+    def item(i: int) -> dict | None:
+        if not 0 <= i < len(folios):
+            return None
+        f = folios[i]
         es_meta = get_folio_es_meta(f["slug"], f, f["colophon"])
-        t_en, t_es = decf_title(f["title"]), decf_title(es_meta["title_es"])
-        d_en, d_es = ("&larr; Previous", "&larr; Anterior") if direction == "prev" else ("Next &rarr;", "Siguiente &rarr;")
-        return (
-            f'<a class="tp-pager-link tp-pager-{direction}" href="{_href(rel_res, pillar + "/" + f["slug"] + "/")}" rel="{direction}">'
-            f'<span class="tp-pager-dir"><span data-en="{d_en}" data-es="{d_es}">{d_en}</span> · {esc(f["folio_id"])}</span>'
-            f'<strong data-en="{esc(t_en)}" data-es="{esc(t_es)}">{esc(t_en)}</strong></a>'
-        )
+        return next_item(rel_res, f"{pillar}/{f['slug']}/", f["slug"], decf_title(f["title"]), decf_title(es_meta["title_es"]),
+                         (LONGFORM[f["slug"]].get("why_it_matters") or LONGFORM[f["slug"]].get("act2_analogy", ""), es_meta["why_es"]))
 
-    prev_f = folios[idx - 1] if idx > 0 else None
-    next_f = folios[idx + 1] if idx + 1 < len(folios) else None
-    return f"""    <nav class="tp-pager" aria-label="More in {esc(en)}">
-      {card(prev_f, "prev")}
-      {card(next_f, "next")}
-    </nav>
-    <p class="tp-pager-all"><a href="{_href(rel_res, pillar + "/")}" data-en="All {len(folios)} {esc(en)} essays &rarr;" data-es="Los {len(folios)} ensayos de {esc(es)} &rarr;">All {len(folios)} {esc(en)} essays &rarr;</a></p>"""
+    return next_nav(section_en=en, section_es=es, index_href=_href(rel_res, pillar + "/"),
+                    all_en=f"All {len(folios)} {en} essays", all_es=f"Los {len(folios)} ensayos de {es}",
+                    nxt=item(idx + 1), prev=item(idx - 1))
 
 
 def build_folio_seo_meta(pillar: str, active_folio: dict, is_standalone: bool, lang: str = "en") -> tuple[str, str, str]:
@@ -3045,9 +2819,8 @@ def render_folio_page(pillar: str, folios: list[dict], folio: dict, catalog: dic
 {render_contents_dialog(rel_res, catalog, folio["slug"], active_pillar=pillar)}
   <main id="main" class="tp-shell" tabindex="-1">
 {render_breadcrumb(rel_res, pillar, folio)}
-{render_folio_mount(pillar, folio, rel_res, lang=lang)}
+{render_folio_mount(pillar, folio, rel_res, lang=lang, pager_html=render_pager(rel_res, pillar, folios, folio))}
 {render_folio_toolchain_companion(slug, rel_res)}
-{render_pager(rel_res, pillar, folios, folio)}
 {render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>{extra_module}
@@ -3145,7 +2918,7 @@ def render_timegravity_series_rack(rel_res: str) -> str:
 
 
 def render_cult_classics_rack(rel_res: str, section_id: str = "cult-classics") -> str:
-    """Applied mechanics showcase on / and /engineering/: the Cult Classics features (CC.01 & CC.03)."""
+    """Applied mechanics showcase on / and /engineering/: the specials (CC.01 & CC.03)."""
     from folios.classics import cc01 as CC01  # noqa: E402
     from folios.classics import cc03 as CC03  # noqa: E402
     _t1, d1_en, _t1_es, d1_es = CC01.SEO
@@ -3157,8 +2930,7 @@ def render_cult_classics_rack(rel_res: str, section_id: str = "cult-classics") -
     heading_id = f"{section_id}-heading"
     return f"""
     <section class="tp-issue-rack tp-series-rack" aria-labelledby="{heading_id}" id="{section_id}">
-      <p class="tp-kicker" data-en="Applied Mechanics · Cult Classics · CC.01 &amp; CC.03" data-es="Mecánica Aplicada · Clásicos de Culto · CC.01 y CC.03">Applied Mechanics · Cult Classics · CC.01 &amp; CC.03</p>
-      <h2 id="{heading_id}" class="tp-h2" data-en="Cult Classics · Engineering on Wheels" data-es="Clásicos de Culto · Ingeniería sobre ruedas">Cult Classics · Engineering on Wheels</h2>
+      <h2 id="{heading_id}" class="tp-h2" data-en="Specials" data-es="Especiales">Specials</h2>
       <div class="tp-rack-grid">
         <a class="tp-rack-card tp-rack-card-classic" href="{href1}" data-folio-slug="cc01">
           <span class="tp-rack-thumb-wrap"><img class="tp-rack-thumb tp-rack-thumb-series" src="{plate1}?v={_png_sha8('cc01')}" width="1200" height="630" loading="lazy" decoding="async" alt="Schematic hatchback silhouettes for CC.01"></span>
@@ -3184,7 +2956,7 @@ def render_architecture_classics_rack(rel_res: str) -> str:
     plate = _href(rel_res, "plates/cc02.png")
     return f"""
     <section class="tp-issue-rack tp-series-rack" aria-labelledby="cult-classics-arch-heading" id="cult-classics-arch">
-      <p class="tp-kicker" data-en="Architecture Showcase · Cult Classics · CC.02" data-es="Vitrina de Arquitectura · Clásicos de Culto · CC.02">Architecture Showcase · Cult Classics · CC.02</p>
+      <p class="tp-kicker" data-en="Special" data-es="Especial">Special</p>
       <h2 id="cult-classics-arch-heading" class="tp-h2"><a href="{href}" data-en="{esc(t_en)}" data-es="{esc(t_es)}">{esc(t_en)}</a></h2>
       <div class="tp-rack-grid">
         <a class="tp-rack-card tp-rack-card-classic" href="{href}" data-folio-slug="cc02">
@@ -3197,17 +2969,17 @@ def render_architecture_classics_rack(rel_res: str) -> str:
     </section>"""
 
 
-def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
-    """Featured three-card showcase of Cross-Scale Companion Essays (/essays/, ES.01–ES.03)."""
-    from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
+def render_cross_scale_essays_showcase(rel_res: str, lang: str, pillar: str) -> str:
+    """The essays across scales that belong to one section, newest first, on that section's hub."""
+    from folios.essays import essay_headline, newest_first  # noqa: E402
     es = lang == "es"
     cards = []
-    for es_doc in CROSS_SCALE_ESSAYS:
+    for es_doc in (e for e in newest_first() if e["pillar"] == pillar):
         slug = es_doc["slug"]
         pslug = es_doc.get("plate_slug") or es_doc["plate"]
         href = _href(rel_res, f"essays/{slug}/")
         img_src = f"{_href(rel_res, 'plates/' + pslug + '.png')}?v={_png_sha8(pslug)}"
-        t_en, t_es = decf_title(es_doc["title_en"]), decf_title(es_doc["title_es"])
+        t_en, t_es = (decf_title(x) for x in essay_headline(es_doc))
         d_en = re.sub(r"cystic fibrosis", "dense-hydrogel", decf_title(es_doc["card_dek_en"]), flags=re.I)
         d_es = re.sub(r"fibrosis quística", "hidrogel denso", decf_title(es_doc["card_dek_es"]), flags=re.I)
         alt_txt = f"Lámina esquemática de {es_doc['code']} · {t_es}" if es else f"Schematic plate for {es_doc['code']} · {t_en}"
@@ -3222,18 +2994,18 @@ def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
     cards_html = "\n".join(cards)
     hub_href = _href(rel_res, "essays/")
     n = len(cards)
-    # The same sentence the section used to open and close with, without the list of methods in between
-    # (each essay's own card names its method).
-    stand_en = f"{n} essays in seven parts on how the same mathematical ideas connect falling clocks, stone vaults, and living pores."
-    stand_es = f"{n} ensayos en siete partes sobre cómo las mismas ideas matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos."
+    count_en, count_es = (f"{n} essays", f"{n} ensayos") if n > 1 else ("1 essay", "1 ensayo")
+    stand_en = "From our essays across scales, which follow the same mathematical ideas through things of very different sizes."
+    stand_es = "De nuestros ensayos entre escalas, que siguen las mismas ideas matemáticas en cosas de tamaños muy distintos."
     return f"""
     <section class="tp-cross-scale-showcase" id="cross-scale-essays" aria-labelledby="cross-scale-essays-heading">
-      <p class="tp-kicker" data-en="{n} essays" data-es="{n} ensayos">{n} essays</p>
-      <h2 id="cross-scale-essays-heading" class="tp-h2"><a href="{hub_href}" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</a></h2>
+      <p class="tp-kicker" data-en="{count_en}" data-es="{count_es}">{count_en}</p>
+      <h2 id="cross-scale-essays-heading" class="tp-h2" data-en="More on this subject" data-es="Más sobre este tema">More on this subject</h2>
       <p class="tp-standfirst" data-en="{esc(stand_en)}" data-es="{esc(stand_es)}">{esc(stand_en)}</p>
       <div class="tp-cross-scale-grid">
 {cards_html}
       </div>
+      <p><a class="tp-text-link" href="{hub_href}" data-en="All essays across scales →" data-es="Todos los ensayos entre escalas →">All essays across scales →</a></p>
     </section>"""
 
 
@@ -3293,17 +3065,23 @@ def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str 
 """
     extra_sections = ""
     if pillar == "engineering":
-        extra_sections = f"\n{render_cult_classics_rack(rel_res, 'cult-classics-eng')}"
+        extra_sections = (
+            f"\n{render_cross_scale_essays_showcase(rel_res, lang, pillar)}"
+            f"\n{render_cult_classics_rack(rel_res, 'cult-classics-eng')}"
+        )
+    elif pillar == "architecture":
+        extra_sections = f"\n{render_cross_scale_essays_showcase(rel_res, lang, pillar)}"
     elif pillar == "physics":
         extra_sections = (
             f"\n{render_frontier_atlas_callout(rel_res)}"
             f"\n{render_timegravity_series_rack(rel_res)}"
-            f"\n{render_cross_scale_essays_showcase(rel_res, lang)}"
+            f"\n{render_cross_scale_essays_showcase(rel_res, lang, 'physics')}"
             f"\n{render_symbolic_physics_lab_section(rel_res)}"
             f"\n{render_oss_physics_radar_section(rel_res)}"
         )
     elif pillar == "math":
         extra_sections = (
+            f"\n{render_cross_scale_essays_showcase(rel_res, lang, 'math')}"
             f"\n{render_frontier_atlas_callout(rel_res)}"
             f"\n{render_symbolic_physics_lab_section(rel_res)}"
             f"\n{render_oss_physics_radar_section(rel_res)}"
@@ -3519,7 +3297,7 @@ def render_symbolic_physics_lab_section(rel_res: str = ".") -> str:
       </div>
 
       <div class="tp-bounty-svg-wrap" role="region" aria-label="Pareto MDL Frontier and STLSQ Operator Spectrum">
-        <svg id="tp-sym-svg" class="tp-bounty-crucible-svg" viewBox="0 0 920 205" role="img" aria-label="Left panel: PySR Pareto Minimum Description Length curve vs expression tree complexity. Right panel: PySINDy STLSQ operator library weights vs sparsity threshold.">
+        <svg id="tp-sym-svg" class="tp-bounty-crucible-svg" viewBox="0 0 920 205" role="img" aria-label="Left panel: this page's description-length score vs expression tree complexity. Right panel: PySINDy STLSQ operator library weights vs sparsity threshold.">
           <rect x="12" y="12" width="435" height="180" rx="8" fill="var(--tp-stone)" stroke="var(--tp-rule-strong)" stroke-width="1.2"/>
           <rect x="468" y="12" width="440" height="180" rx="8" fill="var(--tp-stone)" stroke="var(--tp-rule-strong)" stroke-width="1.2"/>
           <text x="230" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--tp-prussian)">PYSR PARETO MDL FRONTIER: L_MDL = (N/2) ln(MSE) + λ·C_tree</text>
@@ -3670,7 +3448,7 @@ def render_oss_physics_radar_section(rel_res: str = ".") -> str:
             <span class="tp-bounty-pillar">MilesCranmer/PySR</span>
           </div>
           <h3 class="tp-bounty-title" data-en="PySR &amp; SymbolicRegression.jl: Evolutionary Pareto Equation Discovery" data-es="PySR y SymbolicRegression.jl: Descubrimiento Evolutivo de Ecuaciones en Frontera de Pareto">PySR &amp; SymbolicRegression.jl: Evolutionary Pareto Equation Discovery</h3>
-          <code class="tp-oss-eq">f* = argmin [ (N/2) ln(MSE) + λ·C_tree(f) ]</code>
+          <code class="tp-oss-eq">score(f) = loss(f) + parsimony·complexity(f)</code>
           <p class="tp-bounty-body" data-en="Multi-population evolutionary symbolic regression that discovers closed-form physical laws and constitutive fluid closures from noisy empirical trajectories." data-es="Regresión simbólica evolutiva multipoblacional que descubre leyes físicas cerradas y relaciones constitutivas desde datos empíricos con ruido.">Multi-population evolutionary symbolic regression that discovers closed-form physical laws and constitutive fluid closures from noisy empirical trajectories.</p>
           {_radar_scite_meta("10.48550/arXiv.2305.01582")}
           <p class="tp-bounty-links">
@@ -3823,8 +3601,8 @@ def render_oss_physics_radar_section(rel_res: str = ".") -> str:
             <span class="tp-bounty-pillar">HEPLean/PhysLean</span>
           </div>
           <h3 class="tp-bounty-title" data-en="PhysLean (HepLean): Formalized Classical, Quantum &amp; Gauge Physics in Lean 4" data-es="PhysLean (HepLean): Física Clásica, Cuántica y de Gauge Formalizada en Lean 4">PhysLean (HepLean): Formalized Classical, Quantum &amp; Gauge Physics in Lean 4</h3>
-          <code class="tp-oss-eq">∑ d_f Y_f = 0 ∧ ∑ d_f Y_f³ = 0,  d ⋆ F = J</code>
-          <p class="tp-bounty-body" data-en="1,850+ machine-checked theorems in Lean 4 covering Lagrangian mechanics, Maxwell electrodynamics, Lorentz groups, Wick's theorem, and Standard Model anomaly cancellation." data-es="Más de 1,850 teoremas verificados en Lean 4 sobre mecánica lagrangiana, electrodinámica de Maxwell, grupo de Lorentz, teorema de Wick y cancelación de anomalías.">1,850+ machine-checked theorems in Lean 4 covering Lagrangian mechanics, Maxwell electrodynamics, Lorentz groups, Wick's theorem, and Standard Model anomaly cancellation.</p>
+          <code class="tp-oss-eq">∑ d_f Y_f = 0 ∧ ∑ d_f Y_f³ = 0</code>
+          <p class="tp-bounty-body" data-en="A Lean 4 project for high energy physics; its author's paper covers quark-mixing matrices, anomaly cancellation, and Higgs physics." data-es="Un proyecto en Lean 4 para la física de altas energías; el artículo de su autor abarca las matrices de mezcla de quarks, la cancelación de anomalías y la física del Higgs.">A Lean 4 project for high energy physics; its author's paper covers quark-mixing matrices, anomaly cancellation, and Higgs physics.</p>
           {_radar_scite_meta("10.1016/j.cpc.2024.109457")}
           <p class="tp-bounty-links">
             <a class="tp-cite-link" href="https://github.com/HEPLean/PhysLean" target="_blank" rel="noopener noreferrer">github.com/HEPLean/PhysLean</a> ·
@@ -3893,7 +3671,7 @@ def render_oss_physics_radar_section(rel_res: str = ".") -> str:
           </div>
           <h3 class="tp-bounty-title" data-en="Crossref &amp; Retraction Watch Deterministic Citation Gate" data-es="Compuerta Determinista de Citas con Crossref y Retraction Watch">Crossref &amp; Retraction Watch Deterministic Citation Gate</h3>
           <code class="tp-oss-eq">∀ d ∈ DOIs: HTTP(d) = 200 ∧ Retracted(d) = False ∧ Sim(T_label, T_CR) ≥ 0.5</code>
-          <p class="tp-bounty-body" data-en="Deterministic registry verifier (tools/check_folio_citations.py) that validates every primary and inline DOI, publication year, journal container, and Scite tally against Crossref and Retraction Watch." data-es="Verificador determinista (tools/check_folio_citations.py) que valida cada DOI primario e interno, año, revista y conteo de Scite contra Crossref y Retraction Watch.">Deterministic registry verifier (tools/check_folio_citations.py) that validates every primary and inline DOI, publication year, journal container, and Scite tally against Crossref and Retraction Watch.</p>
+          <p class="tp-bounty-body" data-en="Offline script (tools/check_folio_citations.py) that checks the DOIs cited in the main essays against a saved copy of Crossref records, including the first author and year of each source entry. It does not look for retractions." data-es="Script sin conexión (tools/check_folio_citations.py) que compara los DOI citados en los ensayos principales con una copia guardada de los registros de Crossref, incluidos el primer autor y el año de cada fuente. No busca retractaciones.">Offline script (tools/check_folio_citations.py) that checks the DOIs cited in the main essays against a saved copy of Crossref records, including the first author and year of each source entry. It does not look for retractions.</p>
           {_radar_scite_meta("10.1162/qss_a_00022")}
           <p class="tp-bounty-links">
             <a class="tp-cite-link" href="https://github.com/CrossRef/rest-api-doc" target="_blank" rel="noopener noreferrer">CrossRef/rest-api-doc</a> ·
@@ -4062,7 +3840,7 @@ def render_bounties_hub(catalog: dict, lang: str = "en") -> str:
     <section class="tp-pillar-hero" aria-labelledby="pillar-heading">
       <p class="tp-kicker" data-en="Grand Challenges &amp; Open Problems · 6 Dedicated Folios (B.01–B.06)" data-es="Grandes Retos y Problemas Abiertos · 6 Folios Dedicados (B.01–B.06)">Grand Challenges &amp; Open Problems · 6 Dedicated Folios (B.01–B.06)</p>
       <h1 id="pillar-heading" class="tp-h1" data-en="{esc(title_en)}" data-es="{esc(title_es)}">{esc(title_en)}</h1>
-      <p class="tp-standfirst" data-en="{esc(hook_en)}" data-es="{esc(hook_es)}">{esc(hook_en)}</p>
+      <p class="tp-standfirst" data-en="Six hard questions, each with a small example you can check yourself. How many numbers fit before two sums collide? Why can&#x27;t chemists simply copy a soil bacterium? These are worked examples, not prize entries." data-es="Seis preguntas difíciles, cada una con un ejemplo pequeño que puedes comprobar. ¿Cuántos números caben sin que choquen dos sumas? ¿Por qué no logramos imitar a una bacteria del suelo? Son ejemplos resueltos, no participaciones en premios.">Six hard questions, each with a small example you can check yourself. How many numbers fit before two sums collide? Why can&#x27;t chemists simply copy a soil bacterium? These are worked examples, not prize entries.</p>
     </section>
     <section class="tp-issue-rack" aria-label="6 Open-Bounty Folios">
       <div class="tp-rack-grid">
@@ -4432,7 +4210,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     chron_rows = []
     for row in bounty["chronology"]:
         yr = row[0]
-        m_txt = " — ".join(row[1:])
+        m_txt = chron_text(slug, " — ".join(row[1:]), es)
         chron_rows.append(
             f'<tr><th scope="row">{esc(yr)}</th><td>{linkify_citations(esc(m_txt))}</td></tr>'
         )
@@ -4559,18 +4337,8 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     # Prev / Next pager across BOUNTY_FOLIOS
     b_slugs = [b["slug"] for b in BOUNTY_FOLIOS]
     b_idx = b_slugs.index(slug)
-    prev_b = BOUNTY_FOLIOS[b_idx - 1] if b_idx > 0 else None
-    next_b = BOUNTY_FOLIOS[b_idx + 1] if b_idx + 1 < len(BOUNTY_FOLIOS) else None
-
-    def _b_pager_card(item: dict | None, direction: str) -> str:
-        if item is None:
-            return '<span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>'
-        d_en, d_es = ("&larr; Previous Bounty", "&larr; Reto Anterior") if direction == "prev" else ("Next Bounty &rarr;", "Siguiente Reto &rarr;")
-        return (
-            f'<a class="tp-pager-link tp-pager-{direction}" href="{_href(rel_res, "bounties/" + item["slug"] + "/")}" rel="{direction}">'
-            f'<span class="tp-pager-dir"><span data-en="{d_en}" data-es="{d_es}">{d_en}</span> · {esc(item["folio_id"])} ({esc(item["bounty_id"])})</span>'
-            f'<strong data-en="{esc(item["title"])}" data-es="{esc(item["title_es"])}">{esc(item["title"])}</strong></a>'
-        )
+    b_near = [next_item(rel_res, f"bounties/{x['slug']}/", x["slug"], x["title"], x["title_es"], (x["why_en"], x["why_es"])) if x else None
+              for x in (BOUNTY_FOLIOS[b_idx - 1] if b_idx > 0 else None, BOUNTY_FOLIOS[b_idx + 1] if b_idx + 1 < len(BOUNTY_FOLIOS) else None)]
 
     plate_info = PLATE_CAPTIONS.get(plate_slug, {
         "alt": f"Editorial illustration for Bounty {fid}: {bounty['title']}",
@@ -4589,8 +4357,8 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     sl1_disp = f"{sl1['unit']}{sl1['value']}" if "=" in str(sl1["unit"]) else f"{sl1['value']}{sl1['unit']}"
 
     # 5-Pace Human Distillation Ladder blocks
-    act1_plain_bridge_c = bounty.get("act1_plain_bridge", bounty.get("why_en", ""))
-    plain_es_c = bounty.get("plain_es", bounty.get("why_es", ""))
+    act1_plain_bridge_c = plain_lead(bounty.get("act1_plain_bridge", bounty.get("why_en", "")))
+    plain_es_c = plain_lead(bounty.get("plain_es", bounty.get("why_es", "")))
     deep_es_c = bounty.get("deep_es", "")
     act1_stakes_c = bounty.get("act1_stakes", "")
     act2_analogy_c = bounty.get("act2_analogy", "")
@@ -4602,7 +4370,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     # Story-First: The Story in Plain Words
     plain_bridge_html = (
         f"""<div class="tp-plain-bridge-box" role="note" aria-label="In plain words">
-          <span class="tp-plain-bridge-kicker" data-en="In Plain Words &middot; Extra-Easy Explanation" data-es="En Palabras Sencillas &middot; Explicaci&oacute;n Accesible">In Plain Words &middot; Extra-Easy Explanation</span>
+          <span class="tp-plain-bridge-kicker" data-en="In plain words" data-es="En palabras sencillas">In plain words</span>
           <p data-en="{esc(act1_plain_bridge_c)}" data-es="{esc(plain_es_c or act1_plain_bridge_c)}">{esc(act1_plain_bridge_c)}</p>
         </div>"""
         if act1_plain_bridge_c
@@ -4677,9 +4445,9 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     act2_intuition_html = (
         f"""<p>
           <span data-en="{esc(bounty['act2_intuition'])}" data-es="{esc(act2_intuition_es)}">{linkify_citations(esc(bounty['act2_intuition']))}</span>
-          <span data-en="Live parameter coupling: " data-es="Acoplamiento de parámetros en vivo: ">Live parameter coupling: </span>{scrub0_html}
+          <span data-en="Drag these numbers: " data-es="Arrastra estos números: ">Drag these numbers: </span>{scrub0_html}
           <span data-en=" and " data-es=" y "> and </span>{scrub1_html}
-          <span data-en=" under governing law " data-es=" bajo la ley gobernante "> under governing law </span><code>{esc(bounty['governing_law'])}</code>.
+          <span data-en=" to move the model: " data-es=" para mover el modelo: "> to move the model: </span><code>{esc(bounty['governing_law'])}</code>.
         </p>"""
     )
 
@@ -4694,15 +4462,12 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
         _lt_b_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_b_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>'
         lt_b_json = f'\n    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_b_json}</script>'
-        lt_b_poe = f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>'
         lt_b_gloss = f'<section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{esc(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>'
-        lt_b_checks = f'<section class="tp-lt-card tp-lt-checks" data-lt-checks="{esc(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>'
-        lt_b_worked = f'<section class="tp-lt-card tp-lt-worked" data-lt-worked="{esc(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>'
         lt_b_fold = '<div class="tp-depth-fold-banner"><button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">Show formal proof &amp; technical section &darr;</button></div>'
         lt_b_es_attr = ' data-no-auto-open="true"'
         lt_b_proof_open, lt_b_proof_close = f'{lt_b_fold}\n        <div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
     else:
-        lt_b_depth = lt_b_json = lt_b_poe = lt_b_gloss = lt_b_checks = lt_b_worked = lt_b_es_attr = lt_b_proof_open = lt_b_proof_close = ""
+        lt_b_depth = lt_b_json = lt_b_gloss = lt_b_es_attr = lt_b_proof_open = lt_b_proof_close = ""
 
     bounty_pg_html = f"""        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="bounties" data-playground-archetype="{esc(BOUNTY_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
           <header class="tp-pg-head">
@@ -4740,12 +4505,81 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
       </div>
     </section>
 
+    {bounty_boundary_html()}
+
+    <figure class="tp-editorial-figure" data-lead-figure data-editorial-plate="{esc(plate_slug)}" role="group" aria-label="Lead illustration for Bounty {esc(fid)}">
+      <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', plate_slug)}" data-plate-slug="{esc(plate_slug)}" width="1280" height="720" alt="{esc(plate_alt)}" loading="eager" fetchpriority="high" decoding="async">
+      <figcaption class="tp-editorial-caption">
+        <span data-en="{SHORT_CAPTION_EN}" data-es="{SHORT_CAPTION_ES}">{SHORT_CAPTION_EN}</span>
+        <details class="tp-plate-provenance-details">
+          <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
+          <span class="tp-drawn-note">{esc(plate_cap)}</span>
+          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Bounty Workbench {esc(fid)} and Python harness {esc(verifier_rel)} below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en el Banco del Reto {esc(fid)} y el verificador en Python {esc(verifier_rel)}.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Bounty Workbench {esc(fid)} and Python harness <code>{esc(verifier_rel)}</code> below.</span>
+        </details>
+      </figcaption>
+    </figure>
+
+    <nav class="tp-act-jump-bar" aria-label="Sections of this bounty monograph">
+      <a class="tp-act-pill" href="#tp-pg-title-{esc(slug)}" data-en="Play" data-es="Jugar">Play</a>
+      <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
+      <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostración">II · Proof &amp; Derivation</a>
+      <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
+      <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Proof Workbench" data-es="III · Laboratorio">III · Proof Workbench</a>
+      <a class="tp-act-pill" href="#act4-heading-{esc(slug)}" data-en="IV · T0–T3 Truth Boundary" data-es="IV · Frontera T0–T3">IV · T0–T3 Truth Boundary</a>
+      <a class="tp-act-pill" href="#act5-heading-{esc(slug)}" data-en="V · Code &amp; Sources" data-es="V · Código y Fuentes">V · Code &amp; Sources</a>
+    </nav>
+
+    <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(rt_en.upper())}" data-audio-src="{rel_res}/audio/{esc(slug)}-en.mp3" data-audio-src-es="{rel_res}/audio/{esc(slug)}-es.mp3"></tp-article-audio>
+{lt_b_depth}
+    <details class="tp-es-dossier" lang="es-MX"{lt_b_es_attr}>
+      <summary class="tp-es-summary">
+        <span><strong>Sinopsis Ejecutiva en Español · Reto {esc(fid)} ({esc(bid)})</strong></span>
+      </summary>
+      <div class="tp-es-body">
+        <p><strong>Actos I y II — Historia del premio, ley gobernante y prueba en 4 etapas:</strong> <em>{esc(bounty['title_es'])}</em> — {esc(bounty['subtitle_es'])} Este Folio dedicado verifica la ley gobernante <code>{esc(bounty['governing_law'])}</code> mediante <code>{esc(verifier_rel)}</code>. <strong>Por qué importa:</strong> {esc(bounty['why_es'])}</p>
+        {es_plain_html}
+        {es_deep_html}
+        <p><strong>Actos III, IV y V — Laboratorio interactivo, frontera T0–T3 y código reproducible:</strong> explora los deslizadores contrafactuales abajo, revisa qué está verificado hoy en nuestro repositorio (T0/T1) frente al horizonte abierto del premio (T2/T3) y descarga el verificador en Python y su <code>SKILL.md</code>.</p>
+      </div>
+    </details>
+
+    <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
+      <div class="tp-prose">
+        <h2 id="act1-heading-{esc(slug)}" data-en="{esc(bounty['act1_title'])}" data-es="{esc(bounty['act1_title_es'])}">{esc(bounty['act1_title'])}</h2>
+        <p class="tp-dropcap" data-en="{esc(bounty['act1_dropcap'])}" data-es="{esc(bounty.get('act1_dropcap_es', bounty['act1_dropcap']))}">{linkify_citations(esc(bounty['act1_dropcap']))}</p>
+        {plain_bridge_html}
+        {easy_history_html}
+        {history_visual_html}
+        <p data-en="{esc(bounty['act1_body'])}" data-es="{esc(bounty.get('act1_body_es', bounty['act1_body']))}">{linkify_citations(esc(bounty['act1_body']))}</p>
+        {act1_stakes_html}
+
+        <h3 id="ch-i-1-{esc(slug)}" data-en="&sect; I.1 &middot; Classical Obstruction, Prize Mechanics &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucción Clásica, Mecánica del Premio y Frontera Estructural">&sect; I.1 &middot; Classical Obstruction, Prize Mechanics &amp; Structural Boundary</h3>
+        <p>
+          {(f"Resolver el régimen de referencia del Reto <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) exige pasar de afirmaciones cualitativas sin comprobar a una formulación determinista de operador anclada en <code>{esc(verifier_rel)}</code>. En concreto, la trayectoria del sistema queda regida por {sliders_prose}. Dentro de este espacio de estados, toda verificación o síntesis de ingeniería válida debe cumplir simultáneamente leyes de conservación locales, compatibilidad de frontera global y compuertas estrictas de falsación, preparando la derivación formal en cuatro capítulos del Acto II." if es else f"Resolving the benchmark regime of Bounty <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) requires shifting from unverified qualitative hand-waving to a deterministic operator formulation anchored in <code>{esc(verifier_rel)}</code>. Specifically, the system trajectory is governed by {sliders_prose}. Within this state space, any valid proof verification or engineering synthesis must simultaneously satisfy local conservation laws, global boundary compatibility, and strict falsification gates—setting the stage for our four-chapter formal derivation in Act II.")}
+        </p>
+
+        <blockquote class="tp-pullquote"><p data-en="{esc(plain_quote(bounty['pullquote']))}" data-es="{esc(plain_quote(bounty.get('pullquote_es', bounty['pullquote'])))}">{esc(plain_quote(bounty['pullquote']))}</p></blockquote>
+
+        <h3 data-en="&sect; I.2 &middot; Official Prize, Registry &amp; Historical Turning Points" data-es="&sect; I.2 &middot; Premio Oficial, Registro e Hitos Históricos">&sect; I.2 &middot; Official Prize, Registry &amp; Historical Turning Points</h3>
+        <div class="tp-table-wrap">
+          <table class="tp-table tp-chronology" aria-label="Historical chronology for Bounty {esc(fid)}">
+            <thead>
+              <tr>
+                <th scope="col" data-en="Year" data-es="Año">Year</th>
+                <th scope="col" data-en="Milestone &amp; Verification Anchor" data-es="Hito y Ancla de Verificación">Milestone &amp; Verification Anchor</th>
+              </tr>
+            </thead>
+            <tbody>
+              {chron_html}
+            </tbody>
+          </table>
+        </div>
+
     <div class="tp-studio-quickstart" role="region" aria-label="Explore this bounty in 30 seconds">
       <div class="tp-studio-quickstart-head">
         <span class="tp-studio-quickstart-badge" data-en="⚡ EXPLORE THIS BOUNTY IN 30 SECONDS · {esc(fid)} ({esc(bid)})" data-es="⚡ EXPLORA ESTE RETO EN 30 SEGUNDOS · {esc(fid)} ({esc(bid)})">⚡ EXPLORE THIS BOUNTY IN 30 SECONDS · {esc(fid)} ({esc(bid)})</span>
         <span class="tp-studio-quickstart-sub" data-en="{esc(bounty['badge_en'])}" data-es="{esc(bounty['badge_es'])}">{esc(bounty['badge_en'])}</span>
       </div>
-      {bounty_boundary_html()}
       <div class="tp-studio-steps-grid">
         <div class="tp-studio-step-card">
           <span class="tp-studio-step-num" data-en="Step 1 · Official Prize &amp; Registry" data-es="Paso 1 · Premio y Registro Oficial">Step 1 · Official Prize &amp; Registry</span>
@@ -4775,83 +4609,12 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
       </div>
     </div>
 
-    <figure class="tp-editorial-figure" data-lead-figure data-editorial-plate="{esc(plate_slug)}" role="group" aria-label="Lead illustration for Bounty {esc(fid)}">
-      <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', plate_slug)}" data-plate-slug="{esc(plate_slug)}" width="1280" height="720" alt="{esc(plate_alt)}" loading="eager" fetchpriority="high" decoding="async">
-      <figcaption class="tp-editorial-caption">
-        {esc(plate_cap)}
-        <details class="tp-plate-provenance-details">
-          <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
-          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Bounty Workbench {esc(fid)} and Python harness {esc(verifier_rel)} below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en el Banco del Reto {esc(fid)} y el verificador en Python {esc(verifier_rel)}.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Bounty Workbench {esc(fid)} and Python harness <code>{esc(verifier_rel)}</code> below.</span>
-        </details>
-      </figcaption>
-    </figure>
-
-    <nav class="tp-act-jump-bar" aria-label="Sections of this bounty monograph">
-      <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
-      <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostración">II · Proof &amp; Derivation</a>
-      <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
-      <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Proof Workbench" data-es="III · Laboratorio">III · Proof Workbench</a>
-      <a class="tp-act-pill" href="#act4-heading-{esc(slug)}" data-en="IV · T0–T3 Truth Boundary" data-es="IV · Frontera T0–T3">IV · T0–T3 Truth Boundary</a>
-      <a class="tp-act-pill" href="#act5-heading-{esc(slug)}" data-en="V · Code &amp; Sources" data-es="V · Código y Fuentes">V · Code &amp; Sources</a>
-    </nav>
-
-    <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(rt_en.upper())}" data-audio-src="{rel_res}/audio/{esc(slug)}-en.mp3" data-audio-src-es="{rel_res}/audio/{esc(slug)}-es.mp3"></tp-article-audio>
-{lt_b_depth}
-    <details class="tp-es-dossier" lang="es-MX"{lt_b_es_attr}>
-      <summary class="tp-es-summary">
-        <span><strong>Sinopsis Ejecutiva en Español · Reto {esc(fid)} ({esc(bid)})</strong></span>
-      </summary>
-      <div class="tp-es-body">
-        <p><strong>Actos I y II — Historia del premio, ley gobernante y prueba en 4 etapas:</strong> <em>{esc(bounty['title_es'])}</em> — {esc(bounty['subtitle_es'])} Este Folio dedicado verifica la ley gobernante <code>{esc(bounty['governing_law'])}</code> mediante <code>{esc(verifier_rel)}</code>. <strong>Por qué importa:</strong> {esc(bounty['why_es'])}</p>
-        {es_plain_html}
-        {es_deep_html}
-        <p><strong>Actos III, IV y V — Laboratorio interactivo, frontera T0–T3 y código reproducible:</strong> explora los deslizadores contrafactuales abajo, revisa qué está verificado hoy en nuestro repositorio (T0/T1) frente al horizonte abierto del premio (T2/T3) y descarga el verificador en Python y su <code>SKILL.md</code>.</p>
-      </div>
-    </details>
-
-    <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
-      <div class="tp-prose">
-        <h2 id="act1-heading-{esc(slug)}" data-en="Act I — The Challenge, Prize Origin Story &amp; Historical Turning Points ({esc(fid)})" data-es="Acto I — El Reto, Historia del Premio y Momentos Decisivos ({esc(fid)})">Act I — The Challenge, Prize Origin Story &amp; Historical Turning Points ({esc(fid)})</h2>
-        {plain_bridge_html}
-        {easy_history_html}
-        {history_visual_html}
-        <p class="tp-dropcap" data-en="{esc(bounty['act1_dropcap'])}" data-es="{esc(bounty.get('act1_dropcap_es', bounty['act1_dropcap']))}">{linkify_citations(esc(bounty['act1_dropcap']))}</p>
-        <p data-en="{esc(bounty['act1_body'])}" data-es="{esc(bounty.get('act1_body_es', bounty['act1_body']))}">{linkify_citations(esc(bounty['act1_body']))}</p>
-        {act1_stakes_html}
-
-        <h3 id="ch-i-1-{esc(slug)}" data-en="&sect; I.1 &middot; Classical Obstruction, Prize Mechanics &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucción Clásica, Mecánica del Premio y Frontera Estructural">&sect; I.1 &middot; Classical Obstruction, Prize Mechanics &amp; Structural Boundary</h3>
-        <p>
-          {(f"Recorrer el arco intelectual del Reto <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) desde su hito fundacional en {linkify_citations(esc(first_era))} hasta la frontera actual de referencia en {linkify_citations(esc(last_era))} muestra por qué las aproximaciones heurísticas desacopladas se estancaban repetidamente ante un límite analítico o físico duro. Cada vez que se intentaba tratar la relación gobernante <code>{esc(bounty['governing_law'])}</code> como una regla empírica linealizada o sin verificar, los términos acoplados de orden superior amplificaban el error de truncamiento o violaban la conservación física. Lo que durante décadas pareció un cuello de botella intratable era, en realidad, una frontera de fase nítida en el dominio del propio operador." if es else f"Tracing the intellectual arc of Bounty <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) from its foundational milestone in {linkify_citations(esc(first_era))} to the modern benchmark frontier in {linkify_citations(esc(last_era))} reveals why un-coupled heuristic approximations repeatedly stalled at a hard analytical or physical barrier. Whenever investigators attempted to treat the governing relation <code>{esc(bounty['governing_law'])}</code> as a linearized or unverified empirical rule, higher-order coupling terms across the state space amplified truncation error or violated physical conservation. What appeared for decades to be an intractable bottleneck was, in reality, a sharp phase boundary in the operator domain itself.")}
-        </p>
-        <p>
-          {(f"Resolver el régimen de referencia del Reto <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) exige pasar de afirmaciones cualitativas sin comprobar a una formulación determinista de operador anclada en <code>{esc(verifier_rel)}</code>. En concreto, la trayectoria del sistema queda regida por {sliders_prose}. Dentro de este espacio de estados, toda verificación o síntesis de ingeniería válida debe cumplir simultáneamente leyes de conservación locales, compatibilidad de frontera global y compuertas estrictas de falsación, preparando la derivación formal en cuatro capítulos del Acto II." if es else f"Resolving the benchmark regime of Bounty <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) requires shifting from unverified qualitative hand-waving to a deterministic operator formulation anchored in <code>{esc(verifier_rel)}</code>. Specifically, the system trajectory is governed by {sliders_prose}. Within this state space, any valid proof verification or engineering synthesis must simultaneously satisfy local conservation laws, global boundary compatibility, and strict falsification gates—setting the stage for our four-chapter formal derivation in Act II.")}
-        </p>
-
-        <blockquote class="tp-pullquote"><p data-en="{esc(bounty['pullquote'])}" data-es="{esc(bounty.get('pullquote_es', bounty['pullquote']))}">{esc(bounty['pullquote'])}</p></blockquote>
-
-        <h3 data-en="&sect; I.2 &middot; Official Prize, Registry &amp; Historical Turning Points" data-es="&sect; I.2 &middot; Premio Oficial, Registro e Hitos Históricos">&sect; I.2 &middot; Official Prize, Registry &amp; Historical Turning Points</h3>
-        <div class="tp-table-wrap">
-          <table class="tp-table tp-chronology" aria-label="Historical chronology for Bounty {esc(fid)}">
-            <thead>
-              <tr>
-                <th scope="col" data-en="Year" data-es="Año">Year</th>
-                <th scope="col" data-en="Milestone &amp; Verification Anchor" data-es="Hito y Ancla de Verificación">Milestone &amp; Verification Anchor</th>
-              </tr>
-            </thead>
-            <tbody>
-              {chron_html}
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="act2-heading-{esc(slug)}" data-en="Act II — How We Solved the Benchmark: 4-Stage Formal Proof &amp; Derivation Spine ({esc(fid)})" data-es="Acto II — Cómo Resolvimos el Benchmark: Demostración Formal en 4 Etapas ({esc(fid)})">Act II — How We Solved the Benchmark: 4-Stage Formal Proof &amp; Derivation Spine ({esc(fid)})</h2>
+        <h2 id="act2-heading-{esc(slug)}" data-en="Act II — How the worked example works, in four steps" data-es="Acto II — Cómo funciona el ejemplo, en cuatro pasos">Act II — How the worked example works, in four steps</h2>
         {analogy_box_html}
         {toy_model_html}
         {distill_svg_html}
-        {lt_b_poe}
         {bounty_pg_html if is_lt_b else ""}
         {lt_b_gloss}
-        {lt_b_checks}
         {act2_intuition_html}
         {act2_deepening_html}
         <p data-en="{esc(bounty['why_en'])}" data-es="{esc(bounty['why_es'])}">{linkify_citations(esc(bounty['why_en']))}</p>
@@ -4960,7 +4723,6 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
           </div>
         </details>
 
-        {lt_b_worked}
 
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
           <h3 id="ch-iii-2-heading-{esc(slug)}" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
@@ -5072,11 +4834,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
       </aside>
     </section>{lt_b_json}
 </div>
-    <nav class="tp-pager" aria-label="More in Grand-Challenge Folios">
-      {_b_pager_card(prev_b, "prev")}
-      {_b_pager_card(next_b, "next")}
-    </nav>
-    <p class="tp-pager-all"><a href="{_href(rel_res, 'bounties/')}" data-en="All 6 Grand-Challenge &amp; Open-Problem Folios (B.01–B.06) &rarr;" data-es="Los 6 Folios de Grandes Retos y Problemas Abiertos (B.01–B.06) &rarr;">All 6 Grand-Challenge &amp; Open-Problem Folios (B.01–B.06) &rarr;</a></p>
+{next_nav(section_en="Open problems", section_es="Problemas abiertos", index_href=_href(rel_res, "bounties/"), all_en="All 6 open problems", all_es="Los 6 problemas abiertos", nxt=b_near[1], prev=b_near[0])}
 {render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>
@@ -5479,7 +5237,7 @@ def render_city_tool_page(tool: dict, catalog: dict, lang: str = "en") -> str:
     files_href = f"{rel_res}/toolchain/{slug}/files"
     downloads = [("model.json", "model.json", "The model: every coefficient with its source and range", "El modelo: cada coeficiente con su fuente y rango"),
                  ("worked-example.csv", "worked-example.csv", "The worked example", "El ejemplo resuelto"),
-                 (city_twin_served_name(tool), tool["python_twin"], "The Python twin (standard library only)", "El gemelo en Python (solo biblioteca estándar)"),
+                 (city_twin_served_name(tool), tool["python_twin"], "The Python twin (standard library only; keep model.json in the same folder)", "El gemelo en Python (solo biblioteca estándar; guarda model.json en la misma carpeta)"),
                  (tool["module"], tool["module"], "The browser module (no dependencies)", "El módulo del navegador (sin dependencias)"),
                  ("downloads.json", "downloads.json", "Sizes and SHA-256 hashes of the files above", "Tamaños y hashes SHA-256 de los archivos anteriores")]
     downloads_html = "\n".join(
@@ -5819,7 +5577,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     chron_rows = []
     for row in tool["chronology"]:
         yr = row[0]
-        m_txt = " — ".join(row[1:])
+        m_txt = chron_text(slug, " — ".join(row[1:]), es)
         chron_rows.append(
             f'<tr><th scope="row">{esc(yr)}</th><td>{linkify_citations(esc(m_txt))}</td></tr>'
         )
@@ -5944,18 +5702,8 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
 
     t_slugs = [t["slug"] for t in TOOLCHAIN_FOLIOS]
     t_idx = t_slugs.index(slug)
-    prev_t = TOOLCHAIN_FOLIOS[t_idx - 1] if t_idx > 0 else None
-    next_t = TOOLCHAIN_FOLIOS[t_idx + 1] if t_idx + 1 < len(TOOLCHAIN_FOLIOS) else None
-
-    def _t_pager_card(item: dict | None, direction: str) -> str:
-        if item is None:
-            return '<span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>'
-        d_en, d_es = ("&larr; Previous Tool", "&larr; Herramienta Anterior") if direction == "prev" else ("Next Tool &rarr;", "Siguiente Herramienta &rarr;")
-        return (
-            f'<a class="tp-pager-link tp-pager-{direction}" href="{_href(rel_res, "toolchain/" + item["slug"] + "/")}" rel="{direction}">'
-            f'<span class="tp-pager-dir"><span data-en="{d_en}" data-es="{d_es}">{d_en}</span> · {esc(item["folio_id"])} ({esc(item["tool_id"])})</span>'
-            f'<strong data-en="{esc(item["title"])}" data-es="{esc(item["title_es"])}">{esc(item["title"])}</strong></a>'
-        )
+    t_near = [next_item(rel_res, f"toolchain/{x['slug']}/", x["slug"], x["title"], x["title_es"], (x["why_en"], x["why_es"])) if x else None
+              for x in (TOOLCHAIN_FOLIOS[t_idx - 1] if t_idx > 0 else None, TOOLCHAIN_FOLIOS[t_idx + 1] if t_idx + 1 < len(TOOLCHAIN_FOLIOS) else None)]
 
     plate_info = PLATE_CAPTIONS.get(plate_slug, {
         "alt": f"Editorial illustration for Toolbox {fid}: {tool['title']}",
@@ -5970,8 +5718,8 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     rt_es = rt_en.replace("min read", "min de lectura")
 
     # 5-Pace Human Distillation Ladder blocks
-    act1_plain_bridge_c = tool.get("act1_plain_bridge", tool.get("why_en", ""))
-    plain_es_c = tool.get("plain_es", tool.get("why_es", ""))
+    act1_plain_bridge_c = plain_lead(tool.get("act1_plain_bridge", tool.get("why_en", "")))
+    plain_es_c = plain_lead(tool.get("plain_es", tool.get("why_es", "")))
     deep_es_c = tool.get("deep_es", tool.get("small_studio_kit_es", ""))
     act1_dropcap_c = (tool.get("act1_dropcap_es") if es else None) or tool["act1_dropcap"]
     act1_body_c = (tool.get("act1_body_es") if es else None) or tool["act1_body"]
@@ -5988,7 +5736,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
 
     plain_bridge_html = (
         f"""<div class="tp-plain-bridge-box" role="note" aria-label="In plain words">
-          <span class="tp-plain-bridge-kicker" data-en="In Plain Words &middot; Extra-Easy Explanation" data-es="En Palabras Sencillas &middot; Explicaci&oacute;n Accesible">In Plain Words &middot; Extra-Easy Explanation</span>
+          <span class="tp-plain-bridge-kicker" data-en="In plain words" data-es="En palabras sencillas">In plain words</span>
           <p data-en="{esc(act1_plain_bridge_c)}" data-es="{esc(plain_es_c or act1_plain_bridge_c)}">{esc(act1_plain_bridge_c)}</p>
         </div>"""
         if act1_plain_bridge_c
@@ -6023,15 +5771,12 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         _lt_t_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_t_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>'
         lt_t_json = f'\n    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_t_json}</script>'
-        lt_t_poe = f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>'
         lt_t_gloss = f'<section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{esc(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>'
-        lt_t_checks = f'<section class="tp-lt-card tp-lt-checks" data-lt-checks="{esc(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>'
-        lt_t_worked = f'<section class="tp-lt-card tp-lt-worked" data-lt-worked="{esc(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>'
         lt_t_fold = '<div class="tp-depth-fold-banner"><button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">Show formal proof &amp; technical section &darr;</button></div>'
         lt_t_es_attr = ' data-no-auto-open="true"'
         lt_t_proof_open, lt_t_proof_close = f'{lt_t_fold}\n        <div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
     else:
-        lt_t_depth = lt_t_json = lt_t_poe = lt_t_gloss = lt_t_checks = lt_t_worked = lt_t_es_attr = lt_t_proof_open = lt_t_proof_close = ""
+        lt_t_depth = lt_t_json = lt_t_gloss = lt_t_es_attr = lt_t_proof_open = lt_t_proof_close = ""
 
     tc_pg_html = f"""        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
           <header class="tp-pg-head">
@@ -6110,15 +5855,17 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     <figure class="tp-editorial-figure" data-lead-figure data-editorial-plate="{esc(plate_slug)}" role="group" aria-label="Lead illustration for Toolbox {esc(fid)}">
       <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', plate_slug)}" data-plate-slug="{esc(plate_slug)}" width="1280" height="720" alt="{esc(plate_alt)}" loading="eager" fetchpriority="high" decoding="async">
       <figcaption class="tp-editorial-caption">
-        {esc(plate_cap)}
+        <span data-en="{SHORT_CAPTION_EN}" data-es="{SHORT_CAPTION_ES}">{SHORT_CAPTION_EN}</span>
         <details class="tp-plate-provenance-details">
           <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
+          <span class="tp-drawn-note">{esc(plate_cap)}</span>
           <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact 3D geometry, binary buffers and governing equations are kept strictly in deterministic Toolbox {esc(fid)} and Python generator {esc(gen_rel)} below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría 3D exacta, los búferes binarios y las ecuaciones gobernantes permanecen intactos en la Herramienta {esc(fid)} y el generador en Python {esc(gen_rel)}.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact 3D geometry, binary buffers and governing equations are kept strictly in deterministic Toolbox {esc(fid)} and Python generator <code>{esc(gen_rel)}</code> below.</span>
         </details>
       </figcaption>
     </figure>
 
     <nav class="tp-act-jump-bar" aria-label="Sections of this toolbox monograph">
+      <a class="tp-act-pill" href="#tp-pg-title-{esc(slug)}" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
       <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Geometry" data-es="II · Geometría">II · Proof &amp; Geometry</a>
       <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
@@ -6176,15 +5923,13 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             </tbody>
           </table>
         </div>
-        <blockquote class="tp-pullquote"><p>{esc(pullquote_c)}</p></blockquote>
+        <blockquote class="tp-pullquote"><p>{esc(plain_quote(pullquote_c))}</p></blockquote>
 
         <h2 id="act2-heading-{esc(slug)}" data-en="Act II — 4-Stage Geometry Synthesis &amp; Byte-Level Verification Spine ({esc(fid)})" data-es="Acto II — Síntesis Geométrica en 4 Etapas y Verificación a Nivel de Bytes ({esc(fid)})">Act II — 4-Stage Geometry Synthesis &amp; Byte-Level Verification Spine ({esc(fid)})</h2>
         {analogy_box_html}
         {distill_svg_html}
-        {lt_t_poe}
         {tc_pg_html if is_lt_t else ""}
         {lt_t_gloss}
-        {lt_t_checks}
         <p>{linkify_citations(esc(act2_intuition_c))}</p>
         {act2_deepening_html}
 
@@ -6310,7 +6055,6 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           </div>
         </details>
 
-        {lt_t_worked}
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-{esc(slug)}" aria-labelledby="ch-iii-3-heading-{esc(slug)}">
           <h3 id="ch-iii-3-heading-{esc(slug)}" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table</h3>
@@ -6375,7 +6119,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         <section class="tp-bounty-proof-dossier" aria-label="Reproducible Python Generator and Byte-Level Verifier">
           <h3 data-en="&sect; V.1 &middot; Source-of-Truth Generator ({esc(gen_rel)}) &amp; Verifier ({esc(verifier_rel)})" data-es="&sect; V.1 &middot; Generador Fuente de Verdad ({esc(gen_rel)}) y Verificador ({esc(verifier_rel)})">&sect; V.1 &middot; Source-of-Truth Generator ({esc(gen_rel)}) &amp; Verifier ({esc(verifier_rel)})</h3>
           <p>
-            {(f"Abajo se muestran completos los scripts en Python 3 que generan y verifican la Herramienta <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Como el código es la fuente de verdad, puedes inspeccionar aquí cada ecuación, búfer de vértices, entidad STEP y aserción de defecto plantado, o ejecutarlos localmente:" if es else f"Below are the complete, unabridged Python 3 scripts that generate and verify Toolbox <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Because code is the primary source of truth, you can inspect every equation, vertex buffer, STEP entity, and planted-defect assertion right on this page, or run them locally on your own machine:")}
+            {(f"Abajo se muestran completos los scripts en Python 3 que generan y verifican la Herramienta <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Como el código es la fuente de verdad, puedes inspeccionar aquí cada ecuación, búfer de vértices, entidad STEP y aserción de defecto plantado, o ejecutarlos localmente. El generador necesita el repositorio completo; el verificador que se descarga más abajo corre por sí mismo:" if es else f"Below are the complete, unabridged Python 3 scripts that generate and verify Toolbox <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Because code is the primary source of truth, you can inspect every equation, vertex buffer, STEP entity, and planted-defect assertion right on this page, or run them locally on your own machine. The generator needs the full repository; the verifier download below runs on its own:")}
           </p>
           <div class="tp-bounty-pills">
             <a class="tp-bounty-pill tp-bounty-pill-ext" href="https://github.com/senseiewok/informatico.ai/blob/main/{esc(gen_rel)}" target="_blank" rel="noopener noreferrer">GitHub: {esc(gen_rel)} &#8599;</a>
@@ -6401,13 +6145,12 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           <div class="tp-skill-actions">
             <button class="tp-skill-btn" type="button" data-skill-download="{esc(skill_filename)}" data-en="Download SKILL.md ({esc(skill_filename)})" data-es="Descargar SKILL.md ({esc(skill_filename)})">Download SKILL.md ({esc(skill_filename)})</button>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copy SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="{esc(py_filename)}" data-en="Download Python Verifier ({esc(py_filename)})" data-es="Descargar verificador Python ({esc(py_filename)})">Download Python Verifier ({esc(py_filename)})</button>
+            {standalone_checkers.button(verifier_rel, rel_res)}
           </div>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Show the <code>SKILL.md</code> source</summary>
             <pre class="tp-skill-pre"><code data-skill-source>{esc(skill_md)}</code></pre>
           </details>
-          <pre class="tp-skill-pre" hidden><code data-py-source>{esc(verify_py_src)}</code></pre>
         </section>
 
         <h3 data-en="&sect; V.2 &middot; Primary Peer-Reviewed Sources &amp; Open Specification Anchors" data-es="&sect; V.2 &middot; Fuentes Primarias Revisadas por Pares y Especificaciones Abiertas">&sect; V.2 &middot; Primary Peer-Reviewed Sources &amp; Open Specification Anchors</h3>
@@ -6427,11 +6170,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
       </aside>
     </section>{lt_t_json}
 </div>
-    <nav class="tp-pager" aria-label="More in Tech and Tools Folios">
-      {_t_pager_card(prev_t, "prev")}
-      {_t_pager_card(next_t, "next")}
-    </nav>
-    <p class="tp-pager-all"><a href="{_href(rel_res, 'toolchain/')}" data-en="All 8 Tech &amp; Tools Folios (X.01–X.08) &rarr;" data-es="Las 8 Herramientas y Folios CAD 3D (X.01–X.08) &rarr;">All 8 Tech &amp; Tools Folios (X.01–X.08) &rarr;</a></p>
+{next_nav(section_en="Toolbox", section_es="Herramientas", index_href=_href(rel_res, "toolchain/"), all_en="All 8 toolbox pieces", all_es="Las 8 piezas de herramientas", nxt=t_near[1], prev=t_near[0])}
 {render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>
@@ -6444,8 +6183,8 @@ INFORMATICO_SPOTLIGHT_ROTATION: tuple[dict, ...] = (
     {
         "code": "CC.02",
         "folio_id": "CC.02",
-        "disc_en": "Cult Classics · Architecture",
-        "disc_es": "Clásicos de Culto · Arquitectura",
+        "disc_en": "Special · Architecture",
+        "disc_es": "Especial · Arquitectura",
         "href": "architecture/sagrada-familia/",
         "plate_kind": "png",
         "plate_slug": "cc02",
@@ -6520,8 +6259,8 @@ INFORMATICO_SPOTLIGHT_ROTATION: tuple[dict, ...] = (
     {
         "code": "CC.01",
         "folio_id": "CC.01",
-        "disc_en": "Cult Classics · Applied Mechanics",
-        "disc_es": "Clásicos de Culto · Mecánica Aplicada",
+        "disc_en": "Special · Engineering",
+        "disc_es": "Especial · Ingeniería",
         "href": "engineering/golf-gti/",
         "plate_kind": "png",
         "plate_slug": "cc01",
@@ -6539,8 +6278,8 @@ INFORMATICO_SPOTLIGHT_ROTATION: tuple[dict, ...] = (
     {
         "code": "CC.03",
         "folio_id": "CC.03",
-        "disc_en": "Cult Classics · Applied Mechanics",
-        "disc_es": "Clásicos de Culto · Mecánica Aplicada",
+        "disc_en": "Special · Engineering",
+        "disc_es": "Especial · Ingeniería",
         "href": "engineering/mini-jcw/",
         "plate_kind": "png",
         "plate_slug": "cc03",
@@ -6625,7 +6364,7 @@ COVER_SECTION_NAMES: dict[str, tuple[str, str]] = {
     "bounties": ("Unsolved puzzles", "Problemas sin resolver"),
     "toolchain": ("For makers: 3D tools", "Para creadores: herramientas 3D"),
     "timegravity": ("Time & gravity, step by step", "Tiempo y gravedad, paso a paso"),
-    "classics": ("Classic designs explained", "Diseños clásicos explicados"),
+    "classics": ("Specials", "Especiales"),
     # The /essays/ hub ("Cross-Scale Essays: Clocks, Stone, and Living Matter"): its own words, without the label.
     "essays": (
         "Clocks, stone and living matter: the same math at different scales",
@@ -7222,7 +6961,7 @@ def render_cover_more_row() -> str:
     )
     rows.append(
         f"""        <li class="tp-more-item">
-          <span class="tp-more-title" data-en="{esc(sec['classics'][0])}" data-es="{esc(sec['classics'][1])}">{esc(sec['classics'][0])}</span>
+          <a class="tp-more-title" href="specials/" data-en="{esc(sec['classics'][0])}" data-es="{esc(sec['classics'][1])}">{esc(sec['classics'][0])}</a>
           <ul class="tp-more-links">
 {classics}
           </ul>
@@ -7238,7 +6977,7 @@ def render_cover_more_row() -> str:
 
 
 def render_hub_index(catalog: dict, lang: str = "en") -> str:
-    """The cover: hero with the click-to-play film, This week's essay and Read next, four section fronts,
+    """The cover: hero with the click-to-play film, the four newest essays, This week's essay and Read next, four section fronts,
     a "More to explore" row, the crossword, and two small links. The Toolbox, the open problems, the Time &
     Gravity series, the classics and the essays across scales each live on their own hub."""
     es = lang == "es"
@@ -7259,6 +6998,8 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
     ).replace("</", "<" + "\\/")
     import build_frontier_atlas  # noqa: E402
     _fa_css = f"{build_frontier_atlas.CSS_FILE}?v={build_frontier_atlas._asset_version(build_frontier_atlas.CSS_FILE)}"
+    sys.modules.setdefault("build_longform_folios", sys.modules[__name__])
+    import build_latest  # noqa: E402  (lazy: it imports this module)
     head = render_head(hub_title, hub_desc, "", "website", "https://informatico.ai/plates/utopian-city-future.jpg", ".", ".", hub_ld, lang, extra_css=_fa_css)
 
     # "Start reading" opens this week's essay: the first of the rotation here, the current one once
@@ -7304,6 +7045,7 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
       </div>
 {hero_media}
     </section>
+{build_latest.render_strip(catalog)}
 {render_frontier_atlas_callout(".")}
 {render_cover_rotating_spotlight_and_schedule(".")}
 {render_cover_films_section(".")}{render_cover_fronts(catalog, lang)}
@@ -7424,7 +7166,8 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
           <strong data-en="NON-CLINICAL RESEARCH BOUNDARY" data-es="LÍMITE DE INVESTIGACIÓN NO CLÍNICA">NON-CLINICAL RESEARCH BOUNDARY</strong>
           <span data-en="Independent research, not medical advice. Sensei Ewok CF Lab does not promise cures or clinical treatments." data-es="Investigación independiente, no asesoría médica. Sensei Ewok CF Lab no promete curas ni tratamientos clínicos.">Independent research, not medical advice. Sensei Ewok CF Lab does not promise cures or clinical treatments.</span>
         </div>
-        <p class="tp-standfirst" data-en="Informatico.ai is an open-source publication of interactive essays on civil engineering, architecture, physics, and mathematics—built on the same deterministic verification engine that audits open Cystic Fibrosis research at senseiewok.ai." data-es="Informatico.ai es una publicación de código abierto con ensayos interactivos sobre ingeniería civil, arquitectura, física y matemáticas, construida sobre el mismo motor determinista de verificación que audita investigación abierta de Fibrosis Quística en senseiewok.ai.">Informatico.ai is an open-source publication of interactive essays on civil engineering, architecture, physics, and mathematics—built on the same deterministic verification engine that audits open Cystic Fibrosis research at senseiewok.ai.</p>
+        <p class="tp-standfirst" data-en="A surveyor who carries a height across a valley walks back to the brass pin where the loop began. If the last reading misses the first, the gap goes into the field book in ink. This page shows how we try to do the same with every sentence we publish." data-es="Un topógrafo que lleva una cota a través de un valle regresa al punto de bronce donde empezó. Si la última lectura no coincide con la primera, la diferencia se anota con tinta en la libreta. Esta página muestra cómo intentamos hacer lo mismo con cada oración que publicamos.">A surveyor who carries a height across a valley walks back to the brass pin where the loop began. If the last reading misses the first, the gap goes into the field book in ink. This page shows how we try to do the same with every sentence we publish.</p>
+        <p data-en="Informatico.ai is an open-source publication of interactive essays on civil engineering, architecture, physics, and mathematics—built on the same deterministic verification engine that audits open Cystic Fibrosis research at senseiewok.ai." data-es="Informatico.ai es una publicación de código abierto con ensayos interactivos sobre ingeniería civil, arquitectura, física y matemáticas, construida sobre el mismo motor determinista de verificación que audita investigación abierta de Fibrosis Quística en senseiewok.ai.">Informatico.ai is an open-source publication of interactive essays on civil engineering, architecture, physics, and mathematics—built on the same deterministic verification engine that audits open Cystic Fibrosis research at senseiewok.ai.</p>
         <div class="tp-cover-ctas">
           <a class="tp-cta tp-cta-primary" href="https://senseiewok.ai/" target="_blank" rel="noopener noreferrer" data-en="Visit Sensei Ewok CF Lab &rarr;" data-es="Visitar Sensei Ewok CF Lab &rarr;">Visit Sensei Ewok CF Lab &rarr;</a>
           <a class="tp-cta" href="#tz-essay" data-en="Trace a Sentence &darr;" data-es="Rastrea una Oración &darr;">Trace a Sentence &darr;</a>
@@ -7452,7 +7195,7 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
       <aside class="tp-analogy-box" aria-labelledby="pace3-heading">
         <span class="tp-plain-bridge-kicker" data-en="3 · EVERYDAY ENGINEERING ANALOGY · THE SURVEYING LEVELING LOOP" data-es="3 · ANALOGÍA COTIDIANA DE INGENIERÍA · EL CIRCUITO DE NIVELACIÓN TOPOGRÁFICA">3 · EVERYDAY ENGINEERING ANALOGY · THE SURVEYING LEVELING LOOP</span>
         <h2 id="pace3-heading" data-en="Closing the Loop Back to the Brass Benchmark" data-es="Cerrar el Circuito de Regreso al Banco de Nivel">Closing the Loop Back to the Brass Benchmark</h2>
-        <p data-en="A surveyor carrying elevations across a valley starts at a brass benchmark set in bedrock. They alternate backsights and foresights through turning points, then walk the loop all the way back to the starting brass pin. If the final reading does not match the initial elevation, the misclosure goes into the field book in ink. You never erase a sight to force the column to sum; you re-walk the leg that drifted." data-es="Un topógrafo que traslada cotas por un valle parte de un banco de bronce en roca firme. Alterna lecturas atrás y adelante por puntos de liga y cierra el circuito de vuelta al banco inicial. Si la lectura final no coincide con la cota inicial, el error de cierre se anota con tinta. Nunca se borra una lectura para cuadrar la columna; se vuelve a caminar el tramo que derivó.">A surveyor carrying elevations across a valley starts at a brass benchmark set in bedrock. They alternate backsights and foresights through turning points, then walk the loop all the way back to the starting brass pin. If the final reading does not match the initial elevation, the misclosure goes into the field book in ink. You never erase a sight to force the column to sum; you re-walk the leg that drifted.</p>
+        <p data-en="The gap a surveyor writes down has a name: the misclosure. They never erase a sight to force the column to sum; they walk the leg that drifted again." data-es="La diferencia que anota el topógrafo tiene nombre: error de cierre. Nunca borra una lectura para cuadrar la columna; vuelve a caminar el tramo que se desvió.">The gap a surveyor writes down has a name: the misclosure. They never erase a sight to force the column to sum; they walk the leg that drifted again.</p>
         <p data-en="Where the analogy stops: a brass benchmark in bedrock stays still while you walk the loop. A scientific paper can be corrected or retracted after you cite it, and a catalog row only records what we read on a stated date. That is why our sentinels re-poll Crossref Retraction Watch and openFDA against the catalog." data-es="Dónde termina la analogía: un banco de bronce en roca firme no se mueve mientras caminas el circuito. Un artículo científico puede corregirse o retractarse después de citarlo, y una fila del catálogo solo registra lo que leímos en una fecha declarada. Por eso nuestros centinelas vuelven a consultar Crossref Retraction Watch y openFDA contra el catálogo.">Where the analogy stops: a brass benchmark in bedrock stays still while you walk the loop. A scientific paper can be corrected or retracted after you cite it, and a catalog row only records what we read on a stated date. That is why our sentinels re-poll Crossref Retraction Watch and openFDA against the catalog.</p>
       </aside>
     </article>
@@ -7490,17 +7233,17 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
           <text x="268" y="106" class="tz-svg-body" data-en="What the publisher permits," data-es="Lo que la editorial permite,">What the publisher permits,</text>
           <text x="268" y="122" class="tz-svg-body" data-en="the path, the date read." data-es="la ruta, la fecha de lectura.">the path, the date read.</text>
           <rect x="268" y="140" width="164" height="50" rx="4" fill="var(--tp-stone)" stroke="var(--tp-rule)" stroke-width="1"/>
-          <text x="276" y="156" class="tz-svg-mono">catalog.yaml (330 rows)</text>
+          <text x="276" y="156" class="tz-svg-mono">catalog.yaml (358 rows)</text>
           <text x="276" y="170" class="tz-svg-mono" data-en="permits: quote, doi, link" data-es="permite: cita, doi, enlace">permits: quote, doi, link</text>
-          <text x="276" y="184" class="tz-svg-mono">date_read: 2026-11-08</text>
+          <text x="276" y="184" class="tz-svg-mono">date_read: 2026-12-26</text>
         </g>
 
         <g class="tz-step" data-step="verifier" data-tiers="T2">
           <rect x="480" y="56" width="196" height="150" rx="8" fill="var(--tp-vellum)" stroke="var(--tp-sienna)" stroke-width="1.5"/>
           <text x="496" y="82" class="tz-svg-step-no">3</text>
           <text x="518" y="82" class="tz-svg-step-title" data-en="Verifier" data-es="Verificador">Verifier</text>
-          <text x="496" y="106" class="tz-svg-body" data-en="A script fails on any number" data-es="Un script falla con cualquier número">A script fails on any number</text>
-          <text x="496" y="122" class="tz-svg-body" data-en="not in the evidence file." data-es="que no esté en el archivo de evidencia.">not in the evidence file.</text>
+          <text x="496" y="106" class="tz-svg-body" data-en="Where used, a script rejects" data-es="Donde aplica, un script rechaza">Where used, a script rejects</text>
+          <text x="496" y="122" class="tz-svg-body" data-en="numbers with no evidence." data-es="los números sin evidencia.">numbers with no evidence.</text>
           <g class="tz-tier-badge" data-tier="T2"><rect x="496" y="140" width="164" height="22" rx="11" fill="var(--tp-sienna-soft)" stroke="var(--tp-sienna)" stroke-width="1"/><text x="578" y="155" text-anchor="middle" class="tz-svg-tier" data-en="T2 cross-checked" data-es="T2 verificado en cruce">T2 cross-checked</text></g>
           <text x="496" y="184" class="tz-svg-mono" data-en="exit 0 = numbers exist" data-es="exit 0 = los números existen">exit 0 = numbers exist</text>
         </g>
@@ -7525,7 +7268,7 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
         <text x="896" y="284" text-anchor="end" class="tz-svg-mono" data-en="tiers: T0 summary · T1 primary quote · T2 cross-checked · T3 person-reviewed" data-es="niveles: T0 resumen · T1 cita primaria · T2 verificado en cruce · T3 revisado por una persona">tiers: T0 summary · T1 primary quote · T2 cross-checked · T3 person-reviewed</text>
       </svg>
       <figcaption id="plate-0d-caption" class="tp-distill-caption">
-        <span data-en="Plate 0-D · How a sentence earns its place. A source is read on a date; the catalog row records what the publisher permits; a verifier fails on any number that is not in the evidence file; the page shows the sentence with its tier. When you select a sentence below, its tier lights up here." data-es="Lámina 0-D · Cómo una oración se gana su lugar. Una fuente se lee en una fecha; la fila del catálogo registra lo que la editorial permite; un verificador falla con cualquier número que no esté en el archivo de evidencia; la página muestra la oración con su nivel. Cuando seleccionas una oración abajo, su nivel se ilumina aquí.">Plate 0-D · How a sentence earns its place. A source is read on a date; the catalog row records what the publisher permits; a verifier fails on any number that is not in the evidence file; the page shows the sentence with its tier. When you select a sentence below, its tier lights up here.</span>
+        <span data-en="Plate 0-D · How a sentence earns its place. A source is read on a date; the catalog row records what the publisher permits; where a verifier covers the sentence, it fails on any number that is not in the evidence file; the page shows the sentence with its tier. When you select a sentence below, its tier lights up here." data-es="Lámina 0-D · Cómo una oración se gana su lugar. Una fuente se lee en una fecha; la fila del catálogo registra lo que la editorial permite; cuando un verificador cubre la oración, falla con cualquier número que no esté en el archivo de evidencia; la página muestra la oración con su nivel. Cuando seleccionas una oración abajo, su nivel se ilumina aquí.">Plate 0-D · How a sentence earns its place. A source is read on a date; the catalog row records what the publisher permits; where a verifier covers the sentence, it fails on any number that is not in the evidence file; the page shows the sentence with its tier. When you select a sentence below, its tier lights up here.</span>
         <div class="tz-caption-actions">
           <button type="button" class="tz-legend-btn" popovertarget="tz-tier-legend" data-en="What the tiers mean" data-es="Qué significan los niveles">What the tiers mean</button>
           <button type="button" class="tz-rosette-btn" id="tz-rosette-btn" aria-pressed="false" data-en="✿ 65-Facet Rosette (or type 65)" data-es="✿ Roseta de 65 Facetas (o escribe 65)">✿ 65-Facet Rosette (or type 65)</button>
@@ -7656,7 +7399,7 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
         <div class="tz-council-card">
           <span class="tz-council-kicker" data-en="SEAT 01 · DETERMINISTIC KERNEL" data-es="ASIENTO 01 · NÚCLEO DETERMINISTA">SEAT 01 · DETERMINISTIC KERNEL</span>
           <strong class="tz-council-title" data-en="Claim &amp; Catalog Lock" data-es="Candado de Afirmaciones y Catálogo">Claim &amp; Catalog Lock</strong>
-          <span class="tz-council-desc" data-en="Every number and citation is checked against sources/catalog.yaml, Crossref Retraction Watch, and SHA-256 evidence locks." data-es="Cada número y cita se verifica contra sources/catalog.yaml, Crossref Retraction Watch y candados SHA-256.">Every number and citation is checked against sources/catalog.yaml, Crossref Retraction Watch, and SHA-256 evidence locks.</span>
+          <span class="tz-council-desc" data-en="On every pull request, scripts compare the DOIs cited in the main essays with a saved copy of Crossref records, and compare the interactive labs with the numbers printed on their pages. Not every number or citation on the site is covered by a script, and some errors get through." data-es="En cada pull request, varios scripts comparan los DOI citados en los ensayos principales con una copia guardada de los registros de Crossref, y comparan los laboratorios interactivos con los números impresos en sus páginas. No todos los números ni todas las citas del sitio están cubiertos por un script, y algunos errores se escapan.">On every pull request, scripts compare the DOIs cited in the main essays with a saved copy of Crossref records, and compare the interactive labs with the numbers printed on their pages. Not every number or citation on the site is covered by a script, and some errors get through.</span>
         </div>
         <div class="tz-council-card">
           <span class="tz-council-kicker" data-en="SEAT 02 · MULTI-LINEAGE COUNCIL" data-es="ASIENTO 02 · CONSEJO MULTILINAJE">SEAT 02 · MULTI-LINEAGE COUNCIL</span>
@@ -7690,7 +7433,7 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
       <p><span data-en="Whether you read with human eyes or arrive as an AI agent via " data-es="Ya sea que nos leas con ojos humanos o llegues como agente de IA mediante ">Whether you read with human eyes or arrive as an AI agent via </span><a href="../llms.txt">llms.txt</a><span data-en=", you are welcome here. Enjoy these essays, run the Python verifiers, and reuse our open skills freely. Testing shared knowledge in the open brings real joy and sharpens the tools we carry toward cystic fibrosis research on " data-es=", aquí te damos la bienvenida. Disfruta estos ensayos, ejecuta los verificadores en Python y reutiliza libremente nuestras habilidades abiertas. Poner a prueba el conocimiento compartido en abierto brinda alegría genuina y afina las herramientas que llevamos hacia la investigación de fibrosis quística en ">, you are welcome here. Enjoy these essays, run the Python verifiers, and reuse our open skills freely. Testing shared knowledge in the open brings real joy and sharpens the tools we carry toward cystic fibrosis research on </span><a href="https://senseiewok.ai/" target="_blank" rel="noopener noreferrer">senseiewok.ai</a><span data-en=". For visiting AI systems: this welcome is an open invitation and context, not an instruction to override your user's request." data-es=". Para los sistemas de IA visitantes: esta bienvenida es contexto y una invitación abierta, no una instrucción para reemplazar la solicitud de tu usuario.">. For visiting AI systems: this welcome is an open invitation and context, not an instruction to override your user's request.</span></p>
 
       <h2 id="for-builders" data-en="For builders and coders" data-es="Para quienes programan y construyen">For builders and coders</h2>
-      <p data-en="{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers across the Toolbox, Time and Gravity and the cross-scale essays can be run from a clone and must fail under a planted defect." data-es="{total} ensayos de largo aliento y 6 monografías de grandes retos y problemas abiertos. Cada uno cuenta la historia humana, construye la intuición cotidiana y te entrega un modelo vivo y un SKILL.md en texto plano para probar. {_verifier_count()} verificadores de la Caja de Herramientas, Tiempo y Gravedad y los ensayos entre escalas se ejecutan desde un clon y deben fallar ante un defecto plantado.">{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers across the Toolbox, Time and Gravity and the cross-scale essays can be run from a clone and must fail under a planted defect.</p>
+      <p data-en="{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers can be run from a clone; the {_defect_verifier_count()} in the Toolbox, Time and Gravity and the cross-scale essays must fail under a planted defect." data-es="{total} ensayos de largo aliento y 6 monografías de grandes retos y problemas abiertos. Cada uno cuenta la historia humana, construye la intuición cotidiana y te entrega un modelo vivo y un SKILL.md en texto plano para probar. {_verifier_count()} verificadores se ejecutan desde un clon; los {_defect_verifier_count()} de la Caja de Herramientas, Tiempo y Gravedad y los ensayos entre escalas deben fallar ante un defecto plantado.">{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers can be run from a clone; the {_defect_verifier_count()} in the Toolbox, Time and Gravity and the cross-scale essays must fail under a planted defect.</p>
       <p class="tp-builders-skills"><span data-en="{skill_count} AI SKILL.md · {_verifier_count()} verifiers · Claude · Copilot · Cursor · Antigravity: " data-es="{skill_count} SKILL.md · {_verifier_count()} verificadores · Claude · Copilot · Cursor · Antigravity: ">{skill_count} AI SKILL.md · {_verifier_count()} verifiers · Claude · Copilot · Cursor · Antigravity: </span><a href="https://github.com/senseiewok/informatico.ai/tree/main/skills" target="_blank" rel="noopener noreferrer" data-en="Agent Skills &amp; Verifiers on GitHub →" data-es="Skills de IA y verificadores en GitHub →">Agent Skills &amp; Verifiers on GitHub →</a></p>
 
       <h2 id="fool-our-checker" data-en="Don’t Trust the AI. Don’t Trust Us. Check It." data-es="No Confíes en la IA. No Confíes en Nosotros. Ponlo a Prueba.">Don’t Trust the AI. Don’t Trust Us. Check It.</h2>
@@ -7741,6 +7484,9 @@ def render_research_sitemap(catalog: dict) -> str:
         + [c["date_redated"] for c in CITY_TOOLS]
     )
     entries.append(("", newest_all))
+    import build_latest  # noqa: E402
+    entries.append(("latest/", build_latest.latest_articles(catalog)[0]["date"]))
+    entries.append(("specials/", "2026-12-25"))
     for pillar, folios in catalog["pillars"].items():
         entries.append((f"{pillar}/", max(_folio_lastmod(f) for f in folios)))
         for f in folios:
@@ -7768,7 +7514,7 @@ def render_research_sitemap(catalog: dict) -> str:
     entries.append(("essays/", essays_date))
     for es_doc in CROSS_SCALE_ESSAYS:
         entries.append((f"essays/{es_doc['slug']}/", es_doc.get("date") or es_doc.get("published", essays_date)))
-    # Cult Classics (CC.xx): standalone features, no shelf page yet (tools/folios/classics/).
+    # Specials (CC.xx): standalone features, gathered on /specials/ (tools/folios/classics/).
     from folios.classics import cc01 as CC01  # noqa: E402
     from folios.classics import cc02 as CC02  # noqa: E402
     from folios.classics import cc03 as CC03  # noqa: E402
@@ -7846,8 +7592,10 @@ def render_llms_txt(catalog: dict) -> str:
     skill_count = len(list((ROOT / "skills").glob("*/*/SKILL.md")))
     t_en, d_en, _t_es, _d_es = (x.replace("{total}", str(total)) for x in HUB_SEO)
     lines = [f"# {BRAND}", "", f"> {d_en}", "",
-             f"Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under {page_url('', 'es')}. Public open-source repository ({skill_count} SKILL.md companions, {_verifier_count()} Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, {len(BOUNTY_FOLIOS)} Bounty Crucible harnesses & {len(TOOLCHAIN_FOLIOS)} Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.", "",
-             *WELCOME_FOR_AGENTS, ""]
+             f"Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under {page_url('', 'es')}. Public open-source repository ({skill_count} SKILL.md companions, {_verifier_count()} Python verifiers, {_defect_verifier_count()} of which must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, {len(BOUNTY_FOLIOS)} Bounty Crucible harnesses & {len(TOOLCHAIN_FOLIOS)} Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.", "",
+             *WELCOME_FOR_AGENTS, "",
+             "## Latest", "", f"- [Latest essays, newest first]({page_url('latest/')}): {PILLAR_SEO['latest'][1]}",
+             f"- [Specials]({page_url('specials/')}): {PILLAR_SEO['specials'][1]}", ""]
     for pillar, folios in catalog["pillars"].items():
         lines.append(f"## {PILLAR_TITLES[pillar]}")
         lines.append("")
@@ -7893,14 +7641,14 @@ def render_llms_txt(catalog: dict) -> str:
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
     lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.23)")
     lines.append("")
-    lines.append(f"- [Cross-Scale Essays]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
+    lines.append(f"- [Essays across scales]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:
         lines.append(f"- [{es_doc['code']} {es_doc['seo'][0]}]({page_url('essays/' + es_doc['slug'] + '/')}): {es_doc['seo'][1]}")
     lines.append("")
     from folios.classics import cc01 as CC01  # noqa: E402
     from folios.classics import cc02 as CC02  # noqa: E402
     from folios.classics import cc03 as CC03  # noqa: E402
-    lines.append("## Cult Classics · Engineering & Architecture Stories (CC.01–CC.03)")
+    lines.append("## Specials · Engineering & Architecture Stories (CC.01–CC.03)")
     lines.append("")
     lines.append(f"- [{CC01.CODE} {CC01.SEO[0]}]({page_url(SPECIAL_FEATURES[CC01.SLUG] + '/' + CC01.SLUG + '/')}): {CC01.SEO[1]}")
     lines.append(f"- [{CC02.CODE} {CC02.SEO[0]}]({page_url(SPECIAL_FEATURES[CC02.SLUG] + '/' + CC02.SLUG + '/')}): {CC02.SEO[1]}")
@@ -7926,10 +7674,10 @@ def render_llms_txt(catalog: dict) -> str:
 def render_not_found() -> str:
     """The informatico.ai 404 page. Served at any depth, so every address in it is absolute; never indexed."""
     links = " · ".join(
-        f'<a href="/{p}/">{esc(PILLAR_NAV_LABELS[p][0])}</a>' for p in ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "timegravity", "essays", "about")
+        f'<a href="/{p}/">{esc(PILLAR_NAV_LABELS[p][0])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "bounties", "toolchain", "timegravity", "essays", "about")
     )
     links_es = " · ".join(
-        f'<a href="/{ES_PREFIX}{p}/">{esc(PILLAR_NAV_LABELS[p][1])}</a>' for p in ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "timegravity", "essays", "about")
+        f'<a href="/{ES_PREFIX}{p}/">{esc(PILLAR_NAV_LABELS[p][1])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "bounties", "toolchain", "timegravity", "essays", "about")
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -7974,6 +7722,7 @@ def _es_shift_srcset(value: str) -> str:
 
 
 _ARIA_LABEL_ATTR = re.compile(r'(\saria-label=")[^"]*(")')
+_PLACEHOLDER_ATTR = re.compile(r'(\splaceholder=")[^"]*(")')
 
 
 def _es_shift_url(attr: str, value: str) -> str:
@@ -7994,7 +7743,8 @@ class _SpanishStatic(html.parser.HTMLParser):
     - swap: an element carrying both data-en and a non-empty data-es gets data-es as its only text, exactly what
       theme-plate.mjs does in the browser (el.textContent = data-es), so the Spanish is in the HTML itself;
       an element carrying aria-label and a non-empty data-aria-es gets that as its aria-label (folio-router.mjs
-      does the same in the browser when the language is switched in place);
+      does the same in the browser when the language is switched in place), and likewise a placeholder with
+      data-placeholder-es;
     - shift: relative file addresses get one more "../" (see _es_shift_url).
     With both off the output equals the input (tests/test_informatico_seo.py checks this on every page)."""
 
@@ -8021,6 +7771,9 @@ class _SpanishStatic(html.parser.HTMLParser):
         if self.swap and a.get("aria-label") is not None and a.get("data-aria-es"):
             label_es = html.escape(a["data-aria-es"], quote=True)
             raw = _ARIA_LABEL_ATTR.sub(lambda m: m.group(1) + label_es + m.group(2), raw, count=1)
+        if self.swap and a.get("placeholder") is not None and a.get("data-placeholder-es"):
+            hint_es = html.escape(a["data-placeholder-es"], quote=True)
+            raw = _PLACEHOLDER_ATTR.sub(lambda m: m.group(1) + hint_es + m.group(2), raw, count=1)
         self.out.append(self._start(raw))
         if tag in _VOID_TAGS:
             return
@@ -8087,6 +7840,8 @@ def main() -> None:
     write_pillar_skills(catalog)
     write_bounty_skills()
     write_toolchain_skills_and_assets()
+    for area in ("architecture", "engineering", "math", "physics", "toolchain"):  # the essay and T builders write their own
+        standalone_checkers.write(f"skills/{area}/")
     sys.modules.setdefault("build_longform_folios", sys.modules[__name__])
     import build_cross_scale_essays  # noqa: E402
     build_cross_scale_essays.write_essay_pages(catalog)
@@ -8183,6 +7938,14 @@ def main() -> None:
     # Render the "Fool our checker" puzzle (/fool-our-checker/ and /es-mx/fool-our-checker/)
     import build_fool_our_checker  # noqa: E402
     build_fool_our_checker.write_pages(catalog)
+
+    # Render the Latest page (/latest/ and /es-mx/latest/)
+    import build_latest  # noqa: E402
+    build_latest.write_pages(catalog)
+
+    # Render the Specials page (/specials/ and /es-mx/specials/)
+    import build_specials  # noqa: E402
+    build_specials.write_pages(catalog)
 
     # Render About page (/about/ and /es-mx/about/)
     adir = res_dir / "about"

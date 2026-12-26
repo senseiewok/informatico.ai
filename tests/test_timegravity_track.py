@@ -192,7 +192,8 @@ class TimeGravityTrackTests(unittest.TestCase):
             txt = path.read_text(encoding="utf-8")
             self.assertIn(boundary, txt, f"{path} lacks the fixed boundary line")
             for cls in ('data-tg-instrument="slope"', 'class="tg-worldline"', "data-tg-knockout", "data-tg-flip",
-                        'class="tp-plain-bridge-box"', 'class="tp-analogy-box"', 'class="tp-distill-figure"',
+                        # the plain-words box sits in the hero, under the standfirst and before the model
+                        'class="tp-plain-bridge-box tp-why-matters-lead"', 'class="tp-analogy-box"', 'class="tp-distill-figure"',
                         'class="tp-distill-svg"', 'class="tp-proof-spine"', 'class="tg-ai-line"', 'class="tg-change-box"',
                         'class="tg-open-question"', 'class="tp-skill-box"', 'class="tp-table tg-ledger-table"',
                         'timegravity-slope.mjs', 'timegravity.css', 'aria-live="polite"'):
@@ -213,10 +214,10 @@ class TimeGravityTrackTests(unittest.TestCase):
         self.assertIn('alt="Diagrama para T.01:', es)
         self.assertIn(">Descargar SKILL.md (timegravity-t01-time-slope-geodesic.SKILL.md)</button>", es)
         self.assertIn(">Copiar SKILL.md</button>", es)
-        self.assertIn(">Descargar verificador en Python (verify_t01_time_slope_geodesic.py)</button>", es)
+        self.assertIn(">Descargar verificador en Python (verify_t01_time_slope_geodesic.py)</a>", es)
         self.assertIn(">Línea de mundo de un cuerpo soltado en reposo", es)
         en_hub = (TG / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../timegravity/t0', en_hub)
+        self.assertIn('class="tp-next-card" rel="next" href="../timegravity/t0', en_hub)
 
     def test_label_lint_rejects_derived_tautology_rank_mismatch_and_handles_void_tags(self) -> None:
         import datetime as dt
@@ -380,7 +381,6 @@ class TimeGravityBatch2Tests(unittest.TestCase):
                 txt = path.read_text(encoding="utf-8")
                 self.assertIn(boundary, txt)
                 self.assertIn(f'data-tg-instrument="{"gps" if slug == "t02" else "poisson"}"', txt)
-                self.assertIn("data-tg-predict", txt, f"{path} lacks predict-before-reveal")
                 self.assertIn('class="tg-ai-line"', txt)
                 self.assertIn("Scite", txt)
                 for phrase in HUB_ONLY_PHRASES:
@@ -390,12 +390,12 @@ class TimeGravityBatch2Tests(unittest.TestCase):
         self.assertNotIn("BOUND", labels_of(TG / "t03" / "index.html"))
         # Reading order: T.00 -> T.02 -> T.01 -> T.03 ; every built neighbour is a real link.
         hub = (TG / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../timegravity/t02/"', hub)
+        self.assertIn('class="tp-next-card" rel="next" href="../timegravity/t02/"', hub)
         t02 = (TG / "t02" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t01/"', t02)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t01/"', t02)
         t01 = (TG / "t01" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t03/"', t01)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t02/"', t01)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t03/"', t01)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t02/"', t01)
         self.assertEqual(hub.count('data-built="true"'), 14)
 
     def test_lint_mutation_suite_kills_every_mutant_and_scite_tallies_are_cached(self) -> None:
@@ -416,7 +416,7 @@ class TimeGravityBatch2Tests(unittest.TestCase):
 
     def test_module_covers_the_four_instruments_and_stays_offline(self) -> None:
         mjs = (RESEARCH / "modules" / "timegravity-slope.mjs").read_text(encoding="utf-8")
-        for sel in ('data-tg-instrument="slope"', 'data-tg-instrument="worldline"', 'data-tg-instrument="gps"', 'data-tg-instrument="poisson"', "data-tg-predict"):
+        for sel in ('data-tg-instrument="slope"', 'data-tg-instrument="worldline"', 'data-tg-instrument="gps"', 'data-tg-instrument="poisson"'):
             self.assertIn(sel, mjs)
         code_only = re.sub(r"//.*?$|/\*.*?\*/", "", mjs, flags=re.M | re.S)
         self.assertIsNone(re.search(r"\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|import\s*\()\b", code_only))
@@ -462,7 +462,6 @@ class TimeGravityBatch3Tests(unittest.TestCase):
                 txt = path.read_text(encoding="utf-8")
                 self.assertIn(boundary, txt)
                 self.assertIn(f'data-tg-instrument="{"pw" if slug == "t07" else "zych"}"', txt)
-                self.assertIn("data-tg-predict", txt)
                 self.assertIn('class="tg-ai-line"', txt)
                 for phrase in HUB_ONLY_PHRASES:
                     self.assertNotIn(phrase, txt.lower())
@@ -474,8 +473,8 @@ class TimeGravityBatch3Tests(unittest.TestCase):
         self.assertIn("Whose clock?", (TG / "t07" / "index.html").read_text(encoding="utf-8"))
         # Reading order: T.03 -> T.04 -> T.05 -> T.06 -> T.07 -> T.08 -> T.09 -> T.10
         t03 = (TG / "t03" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t04/"', t03)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t03/"', t04)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t04/"', t03)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t03/"', t04)
         t07 = (TG / "t07" / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="../../timegravity/t04/"', t07)  # step rail link to T.04
         self.assertEqual((TG / "index.html").read_text(encoding="utf-8").count('data-built="true"'), 14)
@@ -489,7 +488,7 @@ class TimeGravityBatch3Tests(unittest.TestCase):
         for page in pages:
             txt = page.read_text(encoding="utf-8")
             self.assertNotIn('data-tp-nav="timegravity"', txt, f"{page} still has a Time & Gravity masthead item")
-            self.assertIn('aria-label="Time and Gravity track pages"', txt, f"{page} lacks the Contents-dialog series block")
+            self.assertRegex(txt, 'aria-label="(Time and Gravity steps|Pasos de Tiempo y Gravedad)"', f"{page} lacks the Contents-dialog series block")
             self.assertIn("T.07", txt, f"{page} Contents dialog lacks T.07")
             after_physics = txt.split('data-pillar="physics"', 1)[1]
             next_col = after_physics.find('class="tp-contents-col"')
@@ -582,7 +581,6 @@ class TimeGravityBatch4Tests(unittest.TestCase):
                 txt = path.read_text(encoding="utf-8")
                 self.assertIn(boundary, txt)
                 self.assertIn(f'data-tg-instrument="{"dp" if slug == "t06" else "page"}"', txt)
-                self.assertIn("data-tg-predict", txt)
                 self.assertIn('class="tg-ai-line"', txt)
                 for phrase in HUB_ONLY_PHRASES:
                     self.assertNotIn(phrase, txt.lower())
@@ -598,9 +596,9 @@ class TimeGravityBatch4Tests(unittest.TestCase):
         self.assertNotIn("solves the information paradox", t10.lower())
         self.assertEqual((TG / "index.html").read_text(encoding="utf-8").count('data-built="true"'), 14)
         # Reading order T.04 -> T.05 -> T.06 -> T.07 -> T.08 -> T.09 -> T.10 -> T.11 -> T.12
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t07/"', t06)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t09/"', t10)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t11/"', t10)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t07/"', t06)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t09/"', t10)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t11/"', t10)
 
 
 class TimeGravityBatch5Tests(unittest.TestCase):
@@ -638,7 +636,6 @@ class TimeGravityBatch5Tests(unittest.TestCase):
             txt = path.read_text(encoding="utf-8")
             self.assertIn(boundary, txt)
             self.assertIn('data-tg-instrument="bmv"', txt)
-            self.assertIn("data-tg-predict", txt)
             self.assertIn('class="tg-ai-line"', txt)
             for phrase in HUB_ONLY_PHRASES:
                 self.assertNotIn(phrase, txt.lower())
@@ -661,10 +658,10 @@ class TimeGravityBatch5Tests(unittest.TestCase):
             self.assertNotIn(banned, low)
         self.assertIn("does not say gravity is quantum, or that it is not", low)
         # Reading order: T.04 -> T.05 -> T.06, and the hub now lists eleven built pages.
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t04/"', t05)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t06/"', t05)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t04/"', t05)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t06/"', t05)
         t04 = (TG / "t04" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t05/"', t04)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t05/"', t04)
         self.assertNotIn("in preparation", t04)
         self.assertEqual((TG / "index.html").read_text(encoding="utf-8").count('data-built="true"'), 14)
 
@@ -734,7 +731,7 @@ class TimeGravityDisputeKernelTests(unittest.TestCase):
         self.assertEqual(labels_of(en), labels_of(es))
         txt = en.read_text(encoding="utf-8")
         for s in ("0.8508σ", "0.8501σ", "5 hours, 16 hours and 20 days", "18 % of", "525 µm", "KΔx²/(2ħ)", "ratio 1.000", "52 µm", "38.6 µm", "48 µm",
-                  "the page still picks no side", "follows the gas pressure in proportion", "neither prepares a spatial superposition", "is not among the measurements this page found", "a collision rate 1.4 times higher at the same pressure", "6.4 × 10¹² per second for each pascal", "ten orders of magnitude lighter", "tests no physics", "1.2 × 10⁻¹⁷ Pa", "about 28 atoms in a cubic centimetre", "with its sixth root", "necessary conditions, not a budget", "pronounces on no experiment's feasibility", "model-dependent upper limits", "Table T.05-H", "leaves it open", "computed, not chosen", "predicts entanglement only", "also a collapse test", "unless σ is above 130 µm", "would not by itself separate", "more than five orders", "letter's closer geometry", "66 and 259 µm", "for any value of its parameters", "within 1 % of the 1/τ_G", "nonlocal features", "one geometric axis", "1.2 to 38 times d", "0.37 to 1.0 times d", "draws no conclusion from the gap", "data-tg-figure=\"threshold-map\"", "a model difference, not an exclusion region", "data-tg-read=\"col\"", "the hybrid σ_c above is 4.0 × this", "the one explicit classical model on the page", "remove the whole 120-fold torque", "beyond that reach could be attributed to this model only with", "this page assesses none of them", "the signed limit the smeared pull faces", "time does the separating", "full entanglement in 14 hours", "roughly four to sixty times later", "does not predict a witness of the quantum channel's size", "Side by side the threshold drops", "among the geometries mapped here it is", "data-tg-figure=\"proposals-table\"", "not exclusions of anything", "in the collinear layout of the 2017 proposal", "so the table carries both readings", "Decoherence enters the same way for both models", "forty-five to a hundred and twenty-five times lower", "computes the two thresholds and measures neither", "The dispute's other classical route can be put on the same map", "approaching the Planck mass and beyond", "order-of-magnitude readings, not a", "where the model's entangling power sits", "zero wherever the kernel looks", "0.024 against", "the noise term only takes away", 'data-tg-logsig', 'class="tg-bmv-dp"', 'data-tg-read="ktm"', 'data-tg-read="dp"', 'data-tg-read="soft"'):
+                  "the page still picks no side", "follows the gas pressure in proportion", "neither prepares a spatial superposition", "is not among the measurements this page found", "a collision rate 1.4 times higher at the same pressure", "6.4 × 10¹² per second for each pascal", "ten orders of magnitude lighter", "tests no physics", "1.2 × 10⁻¹⁷ Pa", "about 28 atoms in a cubic centimetre", "with its sixth root", "necessary conditions, not a budget", "pronounces on no experiment's feasibility", "model-dependent upper limits", "Table T.05-H", "leaves it open", "computed, not chosen", "predicts entanglement only", "also a collapse test", "unless σ is above 130 µm", "would not by itself separate", "more than five orders", "letter's closer geometry", "66 and 259 µm", "for any value of its parameters", "within 1 % of the 1/τ_G", "nonlocal features", "one geometric axis", "1.2 to 38 times d", "0.37 to 1.0 times d", "draws no conclusion from the gap", "data-tg-figure=\"threshold-map\"", "a model difference, not an exclusion region", "data-tg-read=\"col\"", "the hybrid σ_c above is 4.0 × this", "the one explicit classical model on the page", "remove the whole 120-fold torque", "beyond that reach could be attributed to this model only with", "this page assesses none of them", "the signed limit the smeared pull faces", "time does the separating", "full entanglement in 14 hours", "roughly four to sixty times later", "does not predict a witness of the quantum channel's size", "Side by side the threshold drops", "only this 2024 side-by-side scheme", "data-tg-figure=\"proposals-table\"", "not exclusions of anything", "in the collinear layout of the 2017 proposal", "so the table carries both readings", "Decoherence enters the same way for both models", "forty-five to a hundred and twenty-five times lower", "computes the two thresholds and measures neither", "The dispute's other classical route can be put on the same map", "approaching the Planck mass and beyond", "order-of-magnitude readings, not a", "where the model's entangling power sits", "zero wherever the kernel looks", "0.024 against", "the noise term only takes away", 'data-tg-logsig', 'class="tg-bmv-dp"', 'data-tg-read="ktm"', 'data-tg-read="dp"', 'data-tg-read="soft"'):
             self.assertIn(s, txt, f"T.05 lacks {s!r}")
         low = txt.lower()
         for banned in ("the model is right", "the model is wrong", "classical gravity is ruled out", "classical gravity is confirmed", "unifies"):
@@ -871,7 +868,6 @@ class TimeGravityBatch6Tests(unittest.TestCase):
                 txt = path.read_text(encoding="utf-8")
                 self.assertIn(boundary, txt)
                 self.assertIn(f'data-tg-instrument="{"horizon" if slug == "t08" else "kerr"}"', txt)
-                self.assertIn("data-tg-predict", txt)
                 self.assertIn('class="tg-ai-line"', txt)
                 for phrase in HUB_ONLY_PHRASES:
                     self.assertNotIn(phrase, txt.lower())
@@ -884,11 +880,11 @@ class TimeGravityBatch6Tests(unittest.TestCase):
             self.assertIn(s, t09, f"T.09 lacks {s!r}")
         # Reading order: T.07 -> T.08 -> T.09 -> T.10
         t07 = (TG / "t07" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t08/"', t07)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t07/"', t08)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t09/"', t08)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t08/"', t09)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t10/"', t09)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t08/"', t07)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t07/"', t08)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t09/"', t08)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t08/"', t09)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t10/"', t09)
 
 
 class TimeGravityBatch7Tests(unittest.TestCase):
@@ -932,7 +928,6 @@ class TimeGravityBatch7Tests(unittest.TestCase):
                 txt = path.read_text(encoding="utf-8")
                 self.assertIn(boundary, txt)
                 self.assertIn(f'data-tg-instrument="{"einselection" if slug == "t11" else "dark_clock"}"', txt)
-                self.assertIn("data-tg-predict", txt)
                 self.assertIn('class="tg-ai-line"', txt)
                 for phrase in HUB_ONLY_PHRASES:
                     self.assertNotIn(phrase, txt.lower())
@@ -943,16 +938,16 @@ class TimeGravityBatch7Tests(unittest.TestCase):
         t12 = (TG / "t12" / "index.html").read_text(encoding="utf-8")
         for s in ("5.364", "84.3%", "Bullet Cluster", "LUX-ZEPLIN", "penultimate step of the fourteen-step track"):
             self.assertIn(s, t12, f"T.12 lacks {s!r}")
-        # Reading order: T.10 -> T.11 -> T.12 -> T.13 (last page has tp-pager-empty)
+        # Reading order: T.10 -> T.11 -> T.12 -> T.13 (the last page links to the hub)
         t10 = (TG / "t10" / "index.html").read_text(encoding="utf-8")
         t13 = (TG / "t13" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t11/"', t10)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t10/"', t11)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t12/"', t11)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t11/"', t12)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t13/"', t12)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t12/"', t13)
-        self.assertIn('class="tp-pager-link tp-pager-empty"', t13)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t11/"', t10)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t10/"', t11)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t12/"', t11)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t11/"', t12)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t13/"', t12)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t12/"', t13)
+        self.assertNotIn('rel="next"', t13)
 
 
 
@@ -987,7 +982,6 @@ class TimeGravityBatch7Tests(unittest.TestCase):
             txt = path.read_text(encoding="utf-8")
             self.assertIn(boundary, txt)
             self.assertIn('data-tg-instrument="holonomy_soft"', txt)
-            self.assertIn("data-tg-predict", txt)
             self.assertIn('class="tg-ai-line"', txt)
             for phrase in HUB_ONLY_PHRASES:
                 self.assertNotIn(phrase, txt.lower())

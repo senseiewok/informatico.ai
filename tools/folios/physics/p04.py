@@ -107,8 +107,8 @@ FOLIO = {'category_code': 'P',
           'Periciliary Layer',
  'volume': 2,
  'volume_code': 'VOL. 02',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+ 'reading_time': '12 MIN READ',
+ 'word_count': '2,880 WORDS',
  'scite': {'doi': '10.1126/science.1223012',
            'fetched_on': '2026-11-08',
            'citing_publications': 933,
@@ -120,8 +120,8 @@ FOLIO = {'category_code': 'P',
                       'publications (22 supporting, 1,034 mentioning, 0 contrasting) on two-gel '
                       'osmotic competition and periciliary brush compression in CF.'}}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+LONGFORM_DATA = {'reading_time': '12 MIN READ',
+ 'word_count': '2,880 WORDS',
  'scite': {'doi': '10.1126/science.1223012',
            'fetched_on': '2026-11-08',
            'citing_publications': 933,
@@ -310,7 +310,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
              'stabilized dispersions. Macromolecules, 23(21), 4581–4590.',
              'Schoenholz, S. S., & Cubuk, E. D. (2021). JAX, M.D.: A framework for differentiable '
              'physics (jax-md/jax-md, https://github.com/jax-md/jax-md). Journal of Statistical '
-             'Mechanics: Theory and Experiment, 2021(12), 124006. DOI: 10.1088/1742-5468/ac3ae9.',
+             'Mechanics: Theory and Experiment, 2021(12), 124016. DOI: 10.1088/1742-5468/ac3ae9.',
              'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
              'context of citations and classifies their intent using deep learning '
              '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '

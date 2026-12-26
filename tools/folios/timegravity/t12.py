@@ -82,35 +82,11 @@ PAGE: dict = {
         "title_en": "Instrument · Proper-time step of an electromagnetically transparent transit across a two-clock network",
         "title_es": "Instrumento · Escalón de tiempo propio de un tránsito transparente a la luz en una red de dos relojes",
         "how_en": (
-            "Left: the differential gravitational redshift Δν(t)/ν = (Φ₁(t) − Φ₂(t))/c² across two clocks separated by baseline d_c as an "
-            "electromagnetically transparent mass M_DM (α_EM = 0, Λ_EM = 0) flies past Clock 1 at impact parameter b₁ with galactic speed "
-            "v₀ = 220 km/s. Right: the integrated proper-time step |Δτ_∞| = (2 G M_DM / c² v₀) ln(1 + d_c / b₁) as a function of network "
-            "baseline d_c, alongside the ultralight scalar portal modulation δ(ν_A/ν_B)/(ν_A/ν_B) = ΔK_α d_e Φ_Pl for co-located clocks. "
-            "The sliders set the clock baseline d_c / b₁ and the scalar portal coupling d_e. The knockout severs universal gravitational "
-            "coupling (G_dark = 0): the proper-time step collapses to zero and the verifier rejects the run. Keyboard: Tab and arrows. "
-            "With reduced motion on, nothing animates."
+            "Left: the flyby geometry of an electromagnetically transparent mass M_DM (α_EM = 0, Λ_EM = 0, G > 0) passing Clock 1 at impact parameter b₁ and Clock 2 at impact parameter b₂ at galactic speed v₀ = 220 km/s without scattering photons, alongside Planck 2018\'s Ω_c / Ω_b = 5.36 ± 0.06 ratio. Right: the accumulated proper-time step Δτ(T) = −(2 G M_DM / c² v₀) [arsinh(v₀ T / b₁) − arsinh(v₀ T / b₂)] across integration window T, approaching Δτ_∞ = −(2 G M_DM / c² v₀) ln(b₂ / b₁). The sliders set log₁₀ M_DM (4 to 16 in kg) and the impact-parameter ratio b₂ / b₁ (1.5 to 1001). The knockout sets equal impact parameters b₂ = b₁ (common-mode potential Φ₁(t) = Φ₂(t)): the differential proper-time step vanishes (Δτ = 0). Keyboard: Tab and arrows. With reduced motion on, nothing animates."
         ),
         "how_es": (
-            "Izquierda: el corrimiento al rojo gravitacional diferencial Δν(t)/ν = (Φ₁(t) − Φ₂(t))/c² entre dos relojes separados por una línea "
-            "base d_c conforme una masa transparente a la luz M_DM (α_EM = 0, Λ_EM = 0) pasa frente al Reloj 1 con parámetro de impacto b₁ a "
-            "velocidad galáctica v₀ = 220 km/s. Derecha: el escalón integrado de tiempo propio |Δτ_∞| = (2 G M_DM / c² v₀) ln(1 + d_c / b₁) en "
-            "función de la línea base d_c, junto a la modulación por portal escalar ultraligero δ(ν_A/ν_B)/(ν_A/ν_B) = ΔK_α d_e Φ_Pl para relojes "
-            "colocalizados. Los deslizadores fijan la razón de línea base d_c / b₁ y el acoplamiento escalar d_e. El apagado corta el acoplamiento "
-            "gravitacional universal (G_dark = 0): el escalón de tiempo propio cae a cero y el verificador rechaza la corrida. Teclado: Tab y flechas. "
-            "Con movimiento reducido, nada se anima."
+            "Izquierda: la geometría del sobrevuelo de una masa transparente a la luz M_DM (α_EM = 0, Λ_EM = 0, G > 0) que pasa junto al Reloj 1 con parámetro de impacto b₁ y al Reloj 2 con parámetro de impacto b₂ a velocidad galáctica v₀ = 220 km/s sin dispersar fotones, junto a la razón Ω_c / Ω_b = 5.36 ± 0.06 de Planck 2018. Derecha: el escalón acumulado de tiempo propio Δτ(T) = −(2 G M_DM / c² v₀) [arsinh(v₀ T / b₁) − arsinh(v₀ T / b₂)] según la ventana de integración T, acercándose a Δτ_∞ = −(2 G M_DM / c² v₀) ln(b₂ / b₁). Los deslizadores fijan log₁₀ M_DM (4 a 16 en kg) y la razón de parámetros de impacto b₂ / b₁ (1.5 a 1001). El apagado iguala los parámetros de impacto b₂ = b₁ (potencial común Φ₁(t) = Φ₂(t)): el escalón diferencial de tiempo propio se anula (Δτ = 0). Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
-    },
-    "predict": {
-        "q_en": "Before you check the readout: if a passing dark-matter mass couples only through Einstein's metric (zero scalar portal coupling, d_e = 0), what differential frequency shift do two co-located clocks at the exact same position (baseline d_c = 0) record?",
-        "q_es": "Antes de mirar la lectura: si una masa de materia oscura en tránsito se acopla solo mediante la métrica de Einstein (acoplamiento escalar nulo, d_e = 0), ¿qué corrimiento diferencial de frecuencia registran dos relojes colocalizados exactamente en el mismo punto (línea base d_c = 0)?",
-        "options": [
-            ("A large shift proportional to the atomic number Z of each clock", "Un gran corrimiento proporcional al número atómico Z de cada reloj"),
-            ("Exactly zero: by the Equivalence Principle, pure gravity shifts co-located clocks identically, so a spatial baseline d_c > 0 is required", "Exactamente cero: por el Principio de Equivalencia, la gravedad pura desplaza igual a dos relojes colocalizados, por lo que se requiere una línea base d_c > 0"),
-            ("An infinite shift at closest approach", "Un corrimiento infinito en el punto de máximo acercamiento"),
-        ],
-        "answer": 1,
-        "reveal_en": "Exactly zero at d_c = 0: pure gravity curves proper time universally (dτ = (1 + Φ/c²) dt), so two clocks at the same point tick together; sensing a purely gravitational transit requires comparing clocks across a spatial baseline d_c > 0 where ΔΦ ≠ 0.",
-        "reveal_es": "Exactamente cero en d_c = 0: la gravedad pura curva el tiempo propio de manera universal (dτ = (1 + Φ/c²) dt), así que dos relojes en el mismo punto marcan el mismo paso; detectar un tránsito puramente gravitacional exige comparar relojes a través de una línea base espacial d_c > 0 donde ΔΦ ≠ 0.",
     },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · Five-sixths of gravitating matter is unseen in light, and gravity is universal", "es": "I · Cinco sextas partes de la materia gravitante no se ven en luz, y la gravedad es universal", "short_en": "I · Measured", "short_es": "I · Medido"},
@@ -164,15 +140,8 @@ PAGE: dict = {
                  "las luces apagadas no refleja radar ni enciende lámparas sobre el agua, pero su casco desplaza agua al pasar cerca del primer "
                  "muelle: comparar los dos mareógrafos revela el paso solo por la diferencia de nivel, mientras que dos medidores atornillados al "
                  "mismo poste suben y bajan juntos y ven diferencia cero.")),
-             P(T("How the controls work in plain words: the first slider changes the spatial baseline d_c between Clock 1 and Clock 2; setting "
-                 "d_c = 0 puts both clocks at the same point, where the pure-gravity proper-time difference vanishes. The second slider sets a "
-                 "hypothetical non-gravitational scalar coupling d_e to the electromagnetic fine-structure constant, which optical clock pairs "
-                 "test even at zero baseline. The knockout sets G_dark = 0: the gravitational dip vanishes and the verifier rejects the run.",
-                 "Cómo funcionan los controles en palabras sencillas: el primer deslizador cambia la línea base espacial d_c entre el Reloj 1 y el "
-                 "Reloj 2; poner d_c = 0 coloca ambos relojes en el mismo punto, donde la diferencia de tiempo propio por gravedad pura se anula. "
-                 "El segundo deslizador fija un acoplamiento escalar no gravitacional hipotético d_e con la constante de estructura fina, que los "
-                 "pares de relojes ópticos ponen a prueba incluso con línea base cero. El apagado fija G_dark = 0: el pozo gravitacional desaparece "
-                 "y el verificador rechaza la corrida.")),
+             P(T("How the controls work in plain words: the first slider changes log₁₀ M_DM, scaling the passing clump\'s mass from 10⁴ kg to 10¹⁶ kg and stretching the proper-time step linearly with M_DM. The second slider changes the impact-parameter ratio b₂ / b₁ between the farther and nearer clocks from 1.5 to 1001, growing the asymptotic step logarithmically as ln(b₂ / b₁). The knockout sets equal impact parameters b₂ = b₁: both clocks sample the same gravitational potential Φ(t) and the differential step Δτ vanishes.",
+                 "Cómo funcionan los controles en palabras sencillas: el primer deslizador cambia log₁₀ M_DM, escalando la masa en tránsito de 10⁴ kg a 10¹⁶ kg y ampliando linealmente el escalón de tiempo propio con M_DM. El segundo deslizador cambia la razón de parámetros de impacto b₂ / b₁ entre el reloj lejano y el cercano de 1.5 a 1001, haciendo crecer el escalón asintótico como ln(b₂ / b₁). El apagado iguala los parámetros de impacto b₂ = b₁: ambos relojes sienten el mismo potencial gravitacional Φ(t) y el escalón diferencial Δτ se anula.")),
          ]},
         {"type": "plate_d"},
         {"type": "h2", "id": "derived", "en": "II · Gravitational proper-time steps and optical-clock portal bounds", "es": "II · Escalones gravitacionales de tiempo propio y cotas de relojes ópticos", "short_en": "II · Derived", "short_es": "II · Derivado"},
@@ -294,7 +263,7 @@ PAGE: dict = {
         ("Einstein, A. (1916). Die Grundlage der allgemeinen Relativitätstheorie. Annalen der Physik, 354(7), 769–822.", "10.1002/andp.19163540702"),
         ("Joos, E., & Zeh, H. D. (1985). The emergence of classical properties through interaction with the environment. Zeitschrift für Physik B Condensed Matter, 59(2), 223–243.", "10.1007/BF01725541"),
         ("Kennedy, C. J., Oelker, E., Robinson, J. M., Bothwell, T., Kedar, D., Milner, W. R., Marti, G. E., Derevianko, A., & Ye, J. (2020). Precision metrology meets cosmology: Improved constraints on ultralight dark matter from atom-cavity frequency comparisons. Physical Review Letters, 125(20), 201302.", "10.1103/PhysRevLett.125.201302"),
-        ("Filzinger, M., Döring, S., Steinel, M., Huntemann, N., et al. (2023). Improved limits on the coupling of ultralight bosonic dark matter to photons from optical atomic clock comparisons. Physical Review Letters, 130(25), 253001.", "10.1103/PhysRevLett.130.253001"),
+        ("Filzinger, M., Dörscher, S., Lange, R., Klose, J., Steinel, M., Benkler, E., Peik, E., Lisdat, C., & Huntemann, N. (2023). Improved limits on the coupling of ultralight bosonic dark matter to photons from optical atomic clock comparisons. Physical Review Letters, 130(25), 253001.", "10.1103/PhysRevLett.130.253001"),
         ("Aalbers, J., et al. (LUX-ZEPLIN Collaboration). (2023). First dark matter search results from the LUX-ZEPLIN (LZ) experiment. Physical Review Letters, 131(4), 041002.", "10.1103/PhysRevLett.131.041002"),
         ("Carney, D., Ghosh, S., Krnjaic, G., & Taylor, J. M. (2020). Proposal for gravitational direct detection of dark matter. Physical Review D, 102(7), 072003.", "10.1103/PhysRevD.102.072003"),
     ],

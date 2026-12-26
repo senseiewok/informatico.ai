@@ -1,0 +1,1445 @@
+#!/usr/bin/env python3
+"""Why Slender Things Snap Before They Break: Buckling, Imperfection Knockdown, and Snap-Through Sieves
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_buckling_snap.py                    compare the article's numbers with numbers computed here
+    python verify_essay_buckling_snap.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_buckling_snap.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/buckling-imperfection-snap-through-sieve/verify_essay_buckling_snap.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone deterministic verifier for Cross-Scale Essay ES.19 (buckling-imperfection-snap-through-sieve).
+
+Pure Python standard library, zero network calls, `-O`-safe fail-closed assertions.
+Checks:
+  1. Gate 1: Rational Euler inverse-square slenderness, exact 16x boundary span (K=1/2 vs K=2),
+     and empirical Rankine-Gordon harmonic bound P_RG = P_y*P_E/(P_y+P_E) with 2x crossover trap.
+  2. Gate 2: Exact rational Koiter symmetric (2/3-power) and asymmetric (1/2-power, softening xi > 0)
+     imperfection knockdowns, cross-checked to < 1e-12 against an independent 2D fold-system Newton
+     solver {V'=0, V''=0} and bracketed closed-form/bisection solver, plus xi < 0 guard.
+  3. Gate 3: Shallow two-bar von Mises truss cubic equilibrium q(u) = u(u-1)(u-2), stiffness sign
+     flip (u=1/3 vs u=1/2), exact algebraic limit u_* = 1 - 1/sqrt(3), q_snap = 2/(3*sqrt(3)),
+     landing u_land = 1 + 2/sqrt(3), direct potential energy release DeltaPi = 2/3 + 1/12 = 3/4,
+     independent midpoint quadrature check, and unapproximated cancellation-free finite-angle Biot
+     truss convergence across theta_0 in {1e-5, 0.05, 0.10, 0.20, 0.40} verified by golden-section search.
+  4. Bilingual EN / es-MX prose & table numeric parity, zero es-MX decimal commas, and 10 cached DOIs.
+  5. Pure Lean 4 Prelude companion BucklingSnapSieve.lean (>= 14 theorems, 0 imports, 0 sorry/axiom).
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from fractions import Fraction
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e19_buckling_imperfection_snap_through_sieve.py ----
+
+CODE = "ES.19"
+
+SLUG = "buckling-imperfection-snap-through-sieve"
+
+_LEAN_SECONDS = [0.0]
+
+
+
+def _reject_bool(val: object, name: str) -> None:
+    """Reject Python bools (which subclass int) at every numeric solver entry point."""
+    if isinstance(val, bool):
+        raise TypeError(f"{name} must be numeric, not bool")
+
+
+
+def _require_finite_float(val: object, name: str) -> float:
+    """Reject bools and non-finite floats (NaN, +/-Inf)."""
+    _reject_bool(val, name)
+    fval = float(val)  # type: ignore[arg-type]
+    if not math.isfinite(fval):
+        raise ValueError(f"{name} must be a finite real number")
+    return fval
+
+
+
+def _require_fraction(val: object, name: str) -> Fraction:
+    """Reject bools and non-finite floats before converting to exact Fraction."""
+    _reject_bool(val, name)
+    if isinstance(val, float) and not math.isfinite(val):
+        raise ValueError(f"{name} must be finite")
+    return Fraction(val)  # type: ignore[arg-type]
+
+
+
+def evaluate_euler_rankine_column(
+    k_factor: Fraction | int,
+    length_ratio: Fraction | int,
+    p_yield: Fraction | int = Fraction(1, 1),
+    p_euler_ref: Fraction | int = Fraction(1, 1),
+    load_floor: Fraction | int = Fraction(3, 5),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Evaluate exact rational Euler load ratio and empirical Rankine-Gordon harmonic bound.
+
+    Assumes an ideal prismatic Euler-Bernoulli strut (elastic, no shear deformation, no eccentricity,
+    no local plate/flange buckling). Rankine-Gordon P_RG = P_y * P_E / (P_y + P_E) is an empirical
+    harmonic interpolation between squash load P_y and elastic Euler load P_E, not a bifurcation law.
+    If planted_defect=True, replaces P_RG with naive min(P_y, P_E) and replaces inverse-square
+    length scaling with linear 1 / (K * r_L).
+    """
+    fk = _require_fraction(k_factor, "k_factor")
+    fr = _require_fraction(length_ratio, "length_ratio")
+    fpy = _require_fraction(p_yield, "p_yield")
+    fpe0 = _require_fraction(p_euler_ref, "p_euler_ref")
+    ffloor = _require_fraction(load_floor, "load_floor")
+    if fk <= 0 or fr <= 0 or fpy <= 0 or fpe0 <= 0:
+        raise ValueError("k_factor, length_ratio, p_yield, and p_euler_ref must be strictly positive")
+    if ffloor <= 0:
+        raise ValueError("load_floor must be strictly positive")
+
+    denom = (fk * fr) * (fk * fr)
+    p_euler = fpe0 / denom
+    p_rg = (fpy * p_euler) / (fpy + p_euler)
+    p_naive_min = min(fpy, p_euler)
+    p_linear_length = fpe0 / (fk * fr)
+
+    if not (p_rg < fpy and p_rg < p_euler):
+        raise RuntimeError("Rankine-Gordon harmonic ceiling identity violated")
+
+    if planted_defect:
+        reported = min(fpy, p_linear_length)
+    else:
+        reported = p_rg
+
+    return {
+        "k_factor": float(fk),
+        "k_factor_exact": f"{fk.numerator}/{fk.denominator}",
+        "length_ratio": float(fr),
+        "p_euler": float(p_euler),
+        "p_euler_exact": f"{p_euler.numerator}/{p_euler.denominator}",
+        "p_rg": float(p_rg),
+        "p_rg_exact": f"{p_rg.numerator}/{p_rg.denominator}",
+        "p_naive_min": float(p_naive_min),
+        "p_naive_min_exact": f"{p_naive_min.numerator}/{p_naive_min.denominator}",
+        "naive_over_rg": float(p_naive_min / p_rg),
+        "naive_over_rg_exact": f"{(p_naive_min / p_rg).numerator}/{(p_naive_min / p_rg).denominator}",
+        "reported_load": float(reported),
+        "floor_pass": reported >= ffloor,
+    }
+
+
+
+def evaluate_koiter_symmetric_param(
+    w_c: Fraction | int,
+    a_coeff: Fraction | int = Fraction(1, 1),
+    load_floor: Fraction | int = Fraction(9, 10),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Exact rational point on the symmetric subcritical Koiter knockdown curve.
+
+    Potential: V_sym(w) = (1/2)(1 - lam)w^2 - (a/4)w^4 - lam * xi * w  (a > 0).
+    Fold conditions V'(w_c) = 0, V''(w_c) = 0 yield:
+      lam_c = 1 - 3 * a * w_c^2,   xi = 2 * a * w_c^3 / lam_c,
+      4 * (1 - lam_c)^3 = 27 * a * (lam_c * xi)^2.
+    If planted_defect=True, substitutes naive linear knockdown lam_lin = max(0, 1 - xi).
+    """
+    fw = _require_fraction(w_c, "w_c")
+    fa = _require_fraction(a_coeff, "a_coeff")
+    ffloor = _require_fraction(load_floor, "load_floor")
+    if fw <= 0 or fa <= 0:
+        raise ValueError("w_c and a_coeff must be strictly positive")
+    lam_c = Fraction(1, 1) - 3 * fa * fw * fw
+    if lam_c <= 0:
+        raise ValueError("3 * a_coeff * w_c^2 must be strictly less than 1 so lam_c > 0")
+    if ffloor <= 0 or ffloor > 1:
+        raise ValueError("load_floor must lie in (0, 1]")
+
+    xi = (2 * fa * fw * fw * fw) / lam_c
+    gap = 1 - lam_c
+    lhs = 4 * gap * gap * gap
+    rhs = 27 * fa * (lam_c * xi) * (lam_c * xi)
+    if lhs != rhs:
+        raise RuntimeError("Koiter symmetric fold polynomial identity mismatch")
+
+    lam_linear = max(Fraction(0, 1), Fraction(1, 1) - xi)
+    loss_ratio = gap / xi
+    reported = lam_linear if planted_defect else lam_c
+    return {
+        "w_c": float(fw),
+        "w_c_exact": f"{fw.numerator}/{fw.denominator}",
+        "a_coeff": float(fa),
+        "lam_c": float(lam_c),
+        "lam_c_exact": f"{lam_c.numerator}/{lam_c.denominator}",
+        "xi": float(xi),
+        "xi_exact": f"{xi.numerator}/{xi.denominator}",
+        "drop_exact": f"{gap.numerator}/{gap.denominator}",
+        "lam_linear": float(lam_linear),
+        "loss_over_linear": float(loss_ratio),
+        "loss_over_linear_exact": f"{loss_ratio.numerator}/{loss_ratio.denominator}",
+        "reported_lam": float(reported),
+        "floor_pass": reported >= ffloor,
+    }
+
+
+
+def evaluate_koiter_asymmetric_param(
+    w_c: Fraction | int,
+    c3_coeff: Fraction | int = Fraction(1, 1),
+    load_floor: Fraction | int = Fraction(9, 10),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Exact rational point on the asymmetric quadratic Koiter knockdown curve (softening xi > 0).
+
+    Potential: V_asym(w) = (1/2)(1 - lam)w^2 - (c3/3)w^3 - lam * xi * w  (c3 > 0, xi > 0).
+    Fold conditions V'(w_c) = 0, V''(w_c) = 0 yield:
+      lam_c = 1 - 2 * c3 * w_c,   xi = c3 * w_c^2 / lam_c,
+      (1 - lam_c)^2 = 4 * c3 * (lam_c * xi).
+    Note: for xi < 0 in this 1D cubic potential, the branch stiffens monotonically with no fold.
+    """
+    fw = _require_fraction(w_c, "w_c")
+    fc3 = _require_fraction(c3_coeff, "c3_coeff")
+    ffloor = _require_fraction(load_floor, "load_floor")
+    if fw <= 0 or fc3 <= 0:
+        raise ValueError("w_c and c3_coeff must be strictly positive")
+    lam_c = Fraction(1, 1) - 2 * fc3 * fw
+    if lam_c <= 0:
+        raise ValueError("2 * c3_coeff * w_c must be strictly less than 1 so lam_c > 0")
+    if ffloor <= 0 or ffloor > 1:
+        raise ValueError("load_floor must lie in (0, 1]")
+
+    xi = (fc3 * fw * fw) / lam_c
+    gap = 1 - lam_c
+    if gap * gap != 4 * fc3 * (lam_c * xi):
+        raise RuntimeError("Koiter asymmetric fold polynomial identity mismatch")
+
+    lam_linear = max(Fraction(0, 1), Fraction(1, 1) - xi)
+    loss_ratio = gap / xi
+    reported = lam_linear if planted_defect else lam_c
+    return {
+        "w_c": float(fw),
+        "w_c_exact": f"{fw.numerator}/{fw.denominator}",
+        "c3_coeff": float(fc3),
+        "lam_c": float(lam_c),
+        "lam_c_exact": f"{lam_c.numerator}/{lam_c.denominator}",
+        "xi": float(xi),
+        "xi_exact": f"{xi.numerator}/{xi.denominator}",
+        "drop_exact": f"{gap.numerator}/{gap.denominator}",
+        "lam_linear": float(lam_linear),
+        "loss_over_linear": float(loss_ratio),
+        "loss_over_linear_exact": f"{loss_ratio.numerator}/{loss_ratio.denominator}",
+        "reported_lam": float(reported),
+        "floor_pass": reported >= ffloor,
+    }
+
+
+
+def solve_koiter_fold_2d_newton(
+    kind: str,
+    xi: float,
+    coeff: float = 1.0,
+) -> dict[str, float]:
+    """Independent 2D Newton-Raphson solver on the fold system F(w, lam) = (V'(w, lam), V''(w, lam)) = 0.
+
+    Achieves quadratic convergence (unlike degenerate 1D double-root Newton) and strictly brackets
+    lam_c in (0, 1). Guards xi = 0 (exact bifurcation limit) and refuses xi < 0 for asymmetric folds
+    where the 1D cubic potential has no fold point.
+    """
+    if kind not in ("symmetric", "asymmetric"):
+        raise ValueError("kind must be 'symmetric' or 'asymmetric'")
+    xi = _require_finite_float(xi, "xi")
+    coeff = _require_finite_float(coeff, "coeff")
+    if coeff <= 0.0:
+        raise ValueError("coeff must be strictly positive")
+    if kind == "asymmetric" and xi < 0.0:
+        raise ValueError("Asymmetric 1D cubic potential has no fold for stiffening xi < 0")
+    xi_abs = abs(xi)
+    if xi_abs == 0.0:
+        return {"w_c": 0.0, "lam_c": 1.0, "residual": 0.0}
+
+    # Initial guess bracketed strictly inside (0, 1) from asymptotic scaling
+    if kind == "symmetric":
+        lam = max(0.05, min(0.98, 1.0 - 1.5 * (coeff * xi_abs * xi_abs) ** (1.0 / 3.0)))
+        w = math.sqrt(max(1e-12, (1.0 - lam) / (3.0 * coeff)))
+    else:
+        lam = max(0.05, min(0.98, 1.0 - 2.0 * math.sqrt(coeff * xi_abs) + 2.0 * coeff * xi_abs))
+        w = max(1e-10, (1.0 - lam) / (2.0 * coeff))
+
+    for _ in range(60):
+        if kind == "symmetric":
+            f1 = (1.0 - lam) * w - coeff * w * w * w - lam * xi_abs
+            f2 = (1.0 - lam) - 3.0 * coeff * w * w
+            j11 = (1.0 - lam) - 3.0 * coeff * w * w
+            j12 = -(w + xi_abs)
+            j21 = -6.0 * coeff * w
+            j22 = -1.0
+        else:
+            f1 = (1.0 - lam) * w - coeff * w * w - lam * xi_abs
+            f2 = (1.0 - lam) - 2.0 * coeff * w
+            j11 = (1.0 - lam) - 2.0 * coeff * w
+            j12 = -(w + xi_abs)
+            j21 = -2.0 * coeff
+            j22 = -1.0
+
+        det = j11 * j22 - j12 * j21
+        if abs(det) < 1e-18:
+            raise RuntimeError("Singular Jacobian in 2D Koiter fold Newton solver")
+        dw = (f1 * j22 - j12 * f2) / det
+        dl = (j11 * f2 - f1 * j21) / det
+        w = max(1e-12, w - dw)
+        lam = max(1e-12, min(1.0 - 1e-12, lam - dl))
+        if max(abs(f1), abs(f2), abs(dw), abs(dl)) < 1e-14:
+            break
+
+    if kind == "symmetric":
+        res = max(
+            abs((1.0 - lam) * w - coeff * w * w * w - lam * xi_abs),
+            abs((1.0 - lam) - 3.0 * coeff * w * w),
+        )
+    else:
+        res = max(
+            abs((1.0 - lam) * w - coeff * w * w - lam * xi_abs),
+            abs((1.0 - lam) - 2.0 * coeff * w),
+        )
+    if not (math.isfinite(res) and res <= 1e-11):
+        raise RuntimeError(f"2D Koiter fold Newton failed to converge: residual={res}")
+    return {"w_c": w, "lam_c": lam, "residual": res}
+
+
+
+def solve_koiter_fold_closed_form(
+    kind: str,
+    xi: float,
+    coeff: float = 1.0,
+) -> float:
+    """Closed-form / bracketed-bisection reference for lam_c in (0, 1)."""
+    if kind not in ("symmetric", "asymmetric"):
+        raise ValueError("kind must be 'symmetric' or 'asymmetric'")
+    xi = _require_finite_float(xi, "xi")
+    coeff = _require_finite_float(coeff, "coeff")
+    if coeff <= 0.0:
+        raise ValueError("coeff must be strictly positive")
+    if kind == "asymmetric" and xi < 0.0:
+        raise ValueError("Asymmetric 1D cubic potential has no fold for xi < 0")
+    xi_abs = abs(xi)
+    if xi_abs == 0.0:
+        return 1.0
+    if kind == "asymmetric":
+        # (1 - lam)^2 = 4*c3*xi*lam => lam^2 - 2*(1 + 2*c3*xi)*lam + 1 = 0
+        b = 1.0 + 2.0 * coeff * xi_abs
+        return b - math.sqrt(b * b - 1.0)
+    # Symmetric: g(lam) = 4*(1 - lam)^3 - 27*a*(lam*xi)^2 is strictly decreasing on (0, 1)
+    lo, hi = 0.0, 1.0
+    for _ in range(90):
+        mid = 0.5 * (lo + hi)
+        val = 4.0 * (1.0 - mid) ** 3 - 27.0 * coeff * (mid * xi_abs) ** 2
+        if val > 0.0:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+
+def evaluate_shallow_arch_point(u: Fraction | int) -> dict[str, object]:
+    """Evaluate exact rational shallow two-bar von Mises truss energy, force, and stiffness at u in Q."""
+    fu = _require_fraction(u, "u")
+    q = fu * (fu - 1) * (fu - 2)
+    dq = 3 * (fu - 1) * (fu - 1) - 1
+    energy = (fu * fu * (fu - 2) * (fu - 2)) / 4
+    return {
+        "u": float(fu),
+        "u_exact": f"{fu.numerator}/{fu.denominator}",
+        "q": float(q),
+        "q_exact": f"{q.numerator}/{q.denominator}",
+        "stiffness": float(dq),
+        "stiffness_exact": f"{dq.numerator}/{dq.denominator}",
+        "energy": float(energy),
+        "energy_exact": f"{energy.numerator}/{energy.denominator}",
+        "stable": dq > 0,
+    }
+
+
+
+def evaluate_shallow_arch_snap_summary(
+    q_load: Fraction | int = Fraction(2, 5),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Evaluate exact shallow-arch snap-through limit, landing jump, and 3/4 energy release.
+
+    At q_load = 2/5 = 0.40: exact q_snap = 2/(3*sqrt(3)) ~ 0.38490 < 0.40, so the arch SNAPS.
+    If planted_defect=True, uses naive initial tangent stiffness q_lin(u) = 2*u (predicting
+    q_lin(1) = 2.0 > 0.40 and falsely reporting safe stability without snap-through).
+    """
+    fq = _require_fraction(q_load, "q_load")
+    if fq < 0:
+        raise ValueError("q_load must be non-negative")
+    inv_sqrt3 = 1.0 / math.sqrt(3.0)
+    u_star = 1.0 - inv_sqrt3
+    u_land = 1.0 + 2.0 * inv_sqrt3
+    q_snap = 2.0 / (3.0 * math.sqrt(3.0))
+    jump_span = u_land - u_star  # sqrt(3)
+    u_energy_star = Fraction(1, 9)
+    u_energy_land = Fraction(1, 36)
+    work_dead = Fraction(2, 3)
+    delta_pi = work_dead + u_energy_star - u_energy_land
+    if delta_pi != Fraction(3, 4):
+        raise RuntimeError("Shallow arch snap energy identity mismatch")
+
+    # Exact rational square comparison: q_load^2 < 4/27 <=> q_load < 2/(3*sqrt(3))
+    exact_stable = (fq * fq) < Fraction(4, 27)
+    naive_linear_cap = Fraction(2, 1)  # q_lin(1) = q'(0) * 1 = 2
+    reported_stable = (fq < naive_linear_cap) if planted_defect else exact_stable
+
+    return {
+        "u_star": u_star,
+        "u_land": u_land,
+        "q_snap": q_snap,
+        "q_snap_sq_exact": "4/27",
+        "jump_span": jump_span,
+        "u_energy_star_exact": "1/9",
+        "u_energy_land_exact": "1/36",
+        "work_dead_exact": "2/3",
+        "delta_pi": float(delta_pi),
+        "delta_pi_exact": f"{delta_pi.numerator}/{delta_pi.denominator}",
+        "linear_cap_over_snap": 3.0 * math.sqrt(3.0),
+        "q_load": float(fq),
+        "exact_stable": exact_stable,
+        "reported_stable": reported_stable,
+    }
+
+
+
+def solve_shallow_arch_quadrature_and_newton() -> dict[str, float]:
+    """Independent 1D numerical solver: Newton on q'(u)=0, Newton on landing root,
+    4000-step composite midpoint Riemann quadrature of DeltaPi = integral(q_snap - q(u)) du,
+    and direct potential evaluation Pi(u_*) - Pi(u_land) (avoiding Simpson-on-cubic triviality).
+    """
+    # Find u_* in (0, 1) where q'(u) = 3(u-1)^2 - 1 = 0 via Newton
+    u_s = 0.35
+    for _ in range(30):
+        g = 3.0 * (u_s - 1.0) ** 2 - 1.0
+        dg = 6.0 * (u_s - 1.0)
+        u_s -= g / dg
+        if abs(g) < 1e-15:
+            break
+    q_s = u_s * (u_s - 1.0) * (u_s - 2.0)
+
+    # Find landing root u_land > 2 where q(u) - q_s = 0 via Newton
+    u_l = 2.3
+    for _ in range(30):
+        f = u_l * (u_l - 1.0) * (u_l - 2.0) - q_s
+        df = 3.0 * (u_l - 1.0) ** 2 - 1.0
+        u_l -= f / df
+        if abs(f) < 1e-15:
+            break
+
+    # Independent composite midpoint/trapezoidal Riemann sum (not algebraically exact on cubics)
+    n_steps = 4000
+    h = (u_l - u_s) / n_steps
+    area_mid = 0.0
+    for i in range(n_steps):
+        um = u_s + (i + 0.5) * h
+        area_mid += (q_s - um * (um - 1.0) * (um - 2.0)) * h
+
+    # Independent direct potential evaluation Pi(u_*) - Pi(u_land)
+    pi_s = 0.25 * (u_s * (u_s - 2.0)) ** 2 - q_s * u_s
+    pi_l = 0.25 * (u_l * (u_l - 2.0)) ** 2 - q_s * u_l
+    delta_pi_direct = pi_s - pi_l
+
+    return {
+        "u_star": u_s,
+        "q_snap": q_s,
+        "u_land": u_l,
+        "delta_pi_midpoint": area_mid,
+        "delta_pi_direct": delta_pi_direct,
+    }
+
+
+
+def finite_angle_truss_load(u: float, theta0: float) -> float:
+    """Exact unapproximated finite-angle Biot two-bar truss load normalized by E * A * theta0^3.
+
+    Cancellation-free rationalized form:
+      s0 = sqrt(1 + theta0^2),   su = sqrt(1 + theta0^2 * (1 - u)^2),
+      q_exact(u; theta0) = 2 * u * (u - 1) * (u - 2) / (su * s0 * (s0 + su)).
+    Assumes elastic axial deformation without Euler buckling of the individual bars.
+    """
+    u = _require_finite_float(u, "u")
+    theta0 = _require_finite_float(theta0, "theta0")
+    if theta0 <= 0.0:
+        raise ValueError("theta0 must be strictly positive")
+    s0 = math.hypot(1.0, theta0)
+    su = math.hypot(1.0, theta0 * (1.0 - u))
+    return (2.0 * u * (u - 1.0) * (u - 2.0)) / (su * s0 * (s0 + su))
+
+
+
+def evaluate_finite_angle_truss_peak(theta0: float) -> dict[str, float]:
+    """Closed-form and independent golden-section peak of the finite-angle Biot two-bar truss.
+
+    Exact peak occurs at su = s0^(1/3), giving:
+      u_star = 1 - sqrt(s0^(2/3) - 1) / theta0,
+      q_max  = (2 / theta0^3) * (1 - s0^(-2/3))^(3/2).
+    """
+    theta0 = _require_finite_float(theta0, "theta0")
+    if theta0 <= 0.0:
+        raise ValueError("theta0 must be strictly positive")
+    s0 = math.hypot(1.0, theta0)
+    # Rationalize s0^(2/3) - 1 cleanly for small theta0 using expm1/log1p
+    log_s0 = 0.5 * math.log1p(theta0 * theta0)
+    term_pos = math.expm1((2.0 / 3.0) * log_s0)  # s0^(2/3) - 1 > 0
+    term_neg = -math.expm1(-(2.0 / 3.0) * log_s0)  # 1 - s0^(-2/3) > 0
+    u_star_exact = 1.0 - math.sqrt(term_pos) / theta0
+    q_max_exact = (2.0 / (theta0 ** 3)) * (term_neg ** 1.5)
+    q_at_u = finite_angle_truss_load(u_star_exact, theta0)
+
+    # Independent golden-section search on (0, 1) to verify closed-form peak
+    phi = 0.5 * (math.sqrt(5.0) - 1.0)
+    a, b = 0.0, 1.0
+    c = b - phi * (b - a)
+    d = a + phi * (b - a)
+    fc = finite_angle_truss_load(c, theta0)
+    fd = finite_angle_truss_load(d, theta0)
+    for _ in range(95):
+        if fc < fd:
+            a, c, fc = c, d, fd
+            d = a + phi * (b - a)
+            fd = finite_angle_truss_load(d, theta0)
+        else:
+            b, d, fd = d, c, fc
+            c = b - phi * (b - a)
+            fc = finite_angle_truss_load(c, theta0)
+    u_gs = 0.5 * (a + b)
+    q_gs = finite_angle_truss_load(u_gs, theta0)
+
+    q_shallow = 2.0 / (3.0 * math.sqrt(3.0))
+    rel_shift_pct = 100.0 * (q_max_exact - q_shallow) / q_shallow
+    return {
+        "theta0": theta0,
+        "u_star_exact": u_star_exact,
+        "q_max_exact": q_max_exact,
+        "q_eval_at_u_star": q_at_u,
+        "u_star_golden": u_gs,
+        "q_max_golden": q_gs,
+        "rel_shift_pct": rel_shift_pct,
+    }
+
+
+
+def _strip_lean_comments(src: str) -> str:
+    out = re.sub(r"/-.*?-/", "", src, flags=re.S)
+    return re.sub(r"--.*?$", "", out, flags=re.M)
+
+
+
+def _filter_elan_shim_output(text: str) -> str:
+    """Drop only standalone elan release-check advisory lines; keep all Lean compiler diagnostics."""
+    kept: list[str] = []
+    for line in (text or "").splitlines():
+        if re.fullmatch(
+            r"\s*warning:\s+failed to query latest release,\s+using existing version '[^']+'\s*",
+            line,
+        ):
+            continue
+        if line.strip():
+            kept.append(line)
+    return "\n".join(kept)
+
+
+
+def audit_lean_companion(lean_path: Path) -> dict[str, object]:
+    """Audit BucklingSnapSieve.lean for zero imports, zero sorry/axiom, >= 14 theorems, and clean compile."""
+    if not lean_path.is_file():
+        raise FileNotFoundError(f"Missing Lean 4 companion: {lean_path}")
+    raw = lean_path.read_text(encoding="utf-8")
+    code = _strip_lean_comments(raw)
+    if re.search(r"^\s*import\s+", code, flags=re.M):
+        raise AssertionError("BucklingSnapSieve.lean must have zero external imports (pure Prelude)")
+    if re.search(r"\b(sorry|sorryAx|admit|axiom)\b", code):
+        raise AssertionError("Forbidden sorry/sorryAx/admit/axiom found in BucklingSnapSieve.lean")
+    theorems = re.findall(r"(?m)^\s*theorem\s+(\w+)", code)
+    if len(theorems) < 14:
+        raise AssertionError(f"Expected >= 14 public theorems in BucklingSnapSieve.lean, found {len(theorems)}")
+
+    lean_bin = shutil.which("lean")
+    compiled = False
+    lean_version = "unavailable"
+    if lean_bin:
+        t0 = time.perf_counter()
+        ver = subprocess.run([lean_bin, "--version"], capture_output=True, text=True, encoding="utf-8", timeout=20)
+        lean_version = (ver.stdout or ver.stderr).strip().splitlines()[0] if (ver.stdout or ver.stderr) else "unknown"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            olean_out = Path(tmpdir) / "BucklingSnapSieve.olean"
+            res = subprocess.run(
+                [lean_bin, "-o", str(olean_out), lean_path.name],
+                cwd=str(lean_path.parent),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=60,
+            )
+        _LEAN_SECONDS[0] = round(time.perf_counter() - t0, 4)
+        stderr_clean = _filter_elan_shim_output(res.stderr)
+        stdout_clean = _filter_elan_shim_output(res.stdout)
+        if res.returncode != 0:
+            raise AssertionError(f"Lean compile failed (rc={res.returncode}): {stdout_clean}\n{stderr_clean}")
+        if stderr_clean or stdout_clean:
+            raise AssertionError(f"Lean compiler emitted warnings: {stdout_clean}\n{stderr_clean}")
+        compiled = True
+
+    return {
+        "lean_path": str(lean_path),
+        "theorem_count": len(theorems),
+        "theorems": theorems,
+        "compiled": compiled,
+        "lean_version": lean_version,
+        "lean_seconds": _LEAN_SECONDS[0],
+    }
+
+# ---- from skills/essays/buckling-imperfection-snap-through-sieve/verify_essay_buckling_snap.py ----
+
+def _require(cond: bool, msg: str) -> None:
+    """Fail-closed check that survives `python -O` (never stripped like bare `assert`)."""
+    if not cond:
+        raise AssertionError(msg)
+
+
+
+def run_verification(
+    planted_defect: bool = False,
+    require_lean: bool = False,
+    defect_gate: str = "all",
+) -> dict[str, object]:
+    if defect_gate not in ("all", "gate1", "gate2", "gate3"):
+        raise ValueError("defect_gate must be one of: all, gate1, gate2, gate3")
+    t0 = time.perf_counter()
+    d1 = planted_defect and defect_gate in ("all", "gate1")
+    d2 = planted_defect and defect_gate in ("all", "gate2")
+    d3 = planted_defect and defect_gate in ("all", "gate3")
+
+    # 1. Gate 1: Euler inverse-square slenderness, 16x boundary span & empirical Rankine-Gordon
+    g1_clamped = evaluate_euler_rankine_column(Fraction(1, 2), 1, planted_defect=d1)
+    g1_pinned = evaluate_euler_rankine_column(1, 1, planted_defect=d1)
+    g1_doubled = evaluate_euler_rankine_column(1, 2, planted_defect=d1)
+    g1_cant = evaluate_euler_rankine_column(2, 1, planted_defect=d1)
+    g1_cant2 = evaluate_euler_rankine_column(2, 2, planted_defect=d1)
+
+    _require(g1_clamped["p_euler_exact"] == "4/1" and g1_clamped["p_rg_exact"] == "4/5", "Clamped K=1/2 mismatch")
+    _require(g1_pinned["p_euler_exact"] == "1/1" and g1_pinned["p_rg_exact"] == "1/2", "Pinned K=1 crossover mismatch")
+    _require(
+        g1_pinned["floor_pass"] is False,
+        "gate1_pinned_crossover false-passed P >= 0.60 floor: naive min(1,1)=1.0 passed while P_RG=1/2=0.50",
+    )
+    _require(g1_doubled["p_euler_exact"] == "1/4" and g1_doubled["p_rg_exact"] == "1/5", "Doubled 2L mismatch")
+    _require(g1_cant["p_euler_exact"] == "1/4" and g1_cant["p_rg_exact"] == "1/5", "Cantilever K=2 mismatch")
+    _require(g1_cant2["p_euler_exact"] == "1/16" and g1_cant2["p_rg_exact"] == "1/17", "Doubled cantilever mismatch")
+    _require(abs(float(g1_clamped["p_euler"]) / float(g1_cant["p_euler"]) - 16.0) < 1e-12, "16x boundary span failed")
+
+    # 2. Gate 2: Koiter symmetric (2/3-power) and asymmetric (1/2-power, xi > 0) knockdowns + 2D Newton parity
+    sym_1_6 = evaluate_koiter_symmetric_param(Fraction(1, 6), 1, planted_defect=d2)
+    sym_1_4 = evaluate_koiter_symmetric_param(Fraction(1, 4), 1, planted_defect=d2)
+    sym_1_3 = evaluate_koiter_symmetric_param(Fraction(1, 3), 1, planted_defect=d2)
+    sym_1_2 = evaluate_koiter_symmetric_param(Fraction(1, 2), 1, planted_defect=d2)
+    asym_1_10 = evaluate_koiter_asymmetric_param(Fraction(1, 10), 1, planted_defect=d2)
+    asym_1_4 = evaluate_koiter_asymmetric_param(Fraction(1, 4), 1, planted_defect=d2)
+
+    _require(sym_1_6["lam_c_exact"] == "11/12" and sym_1_6["xi_exact"] == "1/99", "Sym w=1/6 mismatch")
+    _require(sym_1_4["lam_c_exact"] == "13/16" and sym_1_4["xi_exact"] == "1/26", "Sym w=1/4 mismatch")
+    _require(
+        sym_1_4["floor_pass"] is False,
+        "gate2_koiter_sym_1_4 false-passed lam >= 0.90 floor: naive linear 1-xi~0.9615 passed while lam_c=13/16=0.8125",
+    )
+    _require(sym_1_3["lam_c_exact"] == "2/3" and sym_1_3["xi_exact"] == "1/9", "Sym w=1/3 mismatch")
+    _require(sym_1_2["lam_c_exact"] == "1/4" and sym_1_2["xi_exact"] == "1/1", "Sym w=1/2 mismatch")
+    _require(asym_1_10["lam_c_exact"] == "4/5" and asym_1_10["xi_exact"] == "1/80", "Asym w=1/10 mismatch")
+    _require(asym_1_10["loss_over_linear_exact"] == "16/1", "Asym 16x linear ratio mismatch")
+    _require(asym_1_4["lam_c_exact"] == "1/2" and asym_1_4["xi_exact"] == "1/8", "Asym w=1/4 mismatch")
+
+    # Cross-check all 6 Table 2 rows against independent 2D fold Newton AND bracketed closed-form/bisection (< 1e-12)
+    koiter_cases = [
+        ("symmetric", 1.0 / 99.0, 11.0 / 12.0, 1.0 / 6.0),
+        ("symmetric", 1.0 / 26.0, 13.0 / 16.0, 1.0 / 4.0),
+        ("symmetric", 1.0 / 9.0, 2.0 / 3.0, 1.0 / 3.0),
+        ("symmetric", 1.0, 1.0 / 4.0, 1.0 / 2.0),
+        ("asymmetric", 1.0 / 80.0, 4.0 / 5.0, 1.0 / 10.0),
+        ("asymmetric", 1.0 / 8.0, 1.0 / 2.0, 1.0 / 4.0),
+    ]
+    for kind, xi_v, lam_exp, wc_exp in koiter_cases:
+        n2d = solve_koiter_fold_2d_newton(kind, xi_v, 1.0)
+        cf = solve_koiter_fold_closed_form(kind, xi_v, 1.0)
+        _require(abs(n2d["lam_c"] - lam_exp) < 1e-12, f"2D Newton lam_c drift for {kind} xi={xi_v}: {n2d}")
+        _require(abs(n2d["w_c"] - wc_exp) < 1e-12, f"2D Newton w_c drift for {kind} xi={xi_v}: {n2d}")
+        _require(abs(cf - lam_exp) < 1e-12, f"Closed-form/bisection lam_c drift for {kind} xi={xi_v}: {cf}")
+
+    # 3. Gate 3: Shallow two-bar von Mises truss + quadrature + cancellation-free finite-angle Biot truss
+    pt_third = evaluate_shallow_arch_point(Fraction(1, 3))
+    pt_half = evaluate_shallow_arch_point(Fraction(1, 2))
+    pt_flat = evaluate_shallow_arch_point(1)
+    _require(pt_third["q_exact"] == "10/27" and pt_third["stiffness_exact"] == "1/3" and pt_third["stable"] is True, "u=1/3 mismatch")
+    _require(pt_half["q_exact"] == "3/8" and pt_half["stiffness_exact"] == "-1/4" and pt_half["stable"] is False, "u=1/2 mismatch")
+    _require(pt_flat["q_exact"] == "0/1" and pt_flat["energy_exact"] == "1/4", "u=1 barrier mismatch")
+
+    snap = evaluate_shallow_arch_snap_summary(Fraction(2, 5), planted_defect=d3)
+    _require(snap["delta_pi_exact"] == "3/4" and snap["q_snap_sq_exact"] == "4/27", "Shallow snap exact mismatch")
+    _require(
+        snap["reported_stable"] is False,
+        "gate3_snap_q040 false-passed stability: naive linear q_lin(1)=2.0 cleared q=0.40 while q_snap~0.3849",
+    )
+
+    num_arch = solve_shallow_arch_quadrature_and_newton()
+    _require(abs(num_arch["u_star"] - float(snap["u_star"])) < 1e-12, "Newton u_* drift")
+    _require(abs(num_arch["q_snap"] - float(snap["q_snap"])) < 1e-12, "Newton q_snap drift")
+    _require(abs(num_arch["u_land"] - float(snap["u_land"])) < 1e-12, "Newton u_land drift")
+    _require(abs(num_arch["delta_pi_direct"] - 0.75) < 1e-12, "Direct potential DeltaPi drift")
+    _require(abs(num_arch["delta_pi_midpoint"] - 0.75) < 1e-6, "Midpoint Riemann DeltaPi drift")
+
+    # Cancellation-free finite-angle Biot truss convergence & printed Table 3 values
+    tiny = evaluate_finite_angle_truss_peak(1e-5)
+    _require(abs(tiny["q_max_exact"] - float(snap["q_snap"])) < 1e-10, f"Small-theta0 convergence failed: {tiny}")
+    _require(abs(finite_angle_truss_load(0.5, 1e-5) - 0.375) < 1e-10, "Cancellation-free evaluation at theta0=1e-5 failed")
+
+    table3_expected = [
+        (0.05, 0.42289, 0.38394, -0.25),
+        (0.10, 0.42361, 0.38109, -0.99),
+        (0.20, 0.42643, 0.37006, -3.85),
+        (0.40, 0.43699, 0.33140, -13.90),
+    ]
+    for th, u_exp, q_exp, pct_exp in table3_expected:
+        pk = evaluate_finite_angle_truss_peak(th)
+        _require(abs(pk["q_max_exact"] - pk["q_max_golden"]) < 1e-12, f"Closed-form vs golden-section q_max drift at theta0={th}")
+        _require(abs(pk["q_max_exact"] - pk["q_eval_at_u_star"]) < 1e-12, f"Peak self-consistency drift at theta0={th}")
+        _require(abs(pk["u_star_exact"] - u_exp) < 1e-5, f"Table 3 u_* mismatch at theta0={th}: {pk['u_star_exact']}")
+        _require(abs(pk["q_max_exact"] - q_exp) < 1e-5, f"Table 3 q_max mismatch at theta0={th}: {pk['q_max_exact']}")
+        _require(abs(pk["rel_shift_pct"] - pct_exp) < 0.01, f"Table 3 shift % mismatch at theta0={th}: {pk['rel_shift_pct']}")
+
+    # Exercise all 3 planted-defect branches cleanly in non-defect runs so none can go stale
+    if not planted_defect:
+        _require(evaluate_euler_rankine_column(1, 1, planted_defect=True)["floor_pass"] is True, "Gate 1 defect branch inactive")
+        _require(evaluate_koiter_symmetric_param(Fraction(1, 4), 1, planted_defect=True)["floor_pass"] is True, "Gate 2 defect branch inactive")
+        _require(evaluate_shallow_arch_snap_summary(Fraction(2, 5), planted_defect=True)["reported_stable"] is True, "Gate 3 defect branch inactive")
+
+
+    # 5. Pure Lean 4 Prelude companion audit
+    lean_path = Path((_HOME / "skills/essays/buckling-imperfection-snap-through-sieve/verify_essay_buckling_snap.py")).resolve().parent / "BucklingSnapSieve.lean"
+    lean_audit = audit_lean_companion(lean_path)
+    _require(int(lean_audit["theorem_count"]) == 14, f"Expected 14 public Lean theorems, got {lean_audit['theorem_count']}")
+    if require_lean:
+        _require(bool(lean_audit["compiled"]), "Lean 4 compiler required (--require-lean) but unavailable")
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "gate1_clamped_pe": g1_clamped["p_euler_exact"],
+        "gate1_pinned_prg": g1_pinned["p_rg_exact"],
+        "gate1_cantilever_pe": g1_cant["p_euler_exact"],
+        "gate2_sym_1_4_lam": sym_1_4["lam_c_exact"],
+        "gate2_asym_1_10_lam": asym_1_10["lam_c_exact"],
+        "gate3_q_snap_sq": snap["q_snap_sq_exact"],
+        "gate3_delta_pi": snap["delta_pi_exact"],
+        "finite_angle_cases_verified": len(table3_expected) + 1,
+        "lean_theorems": lean_audit["theorem_count"],
+        "lean_compiled": lean_audit["compiled"],
+        "lean_version": lean_audit["lean_version"],
+        "elapsed_seconds": round(time.perf_counter() - t0, 4),
+    }
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Deterministic verifier for Informatico.ai Cross-Scale Essay ES.19.")
+    parser.add_argument("--planted-defect", action="store_true", help="Activate planted-defect mode (must exit 1).")
+    parser.add_argument(
+        "--defect-gate",
+        choices=("all", "gate1", "gate2", "gate3"),
+        default="all",
+        help="Target gate when --planted-defect is active (default: all).",
+    )
+    parser.add_argument("--require-lean", action="store_true", help="Fail closed if the Lean 4 compiler is absent.")
+    args = parser.parse_args(argv)
+    try:
+        report = run_verification(
+            planted_defect=args.planted_defect,
+            require_lean=args.require_lean,
+            defect_gate=args.defect_gate,
+        )
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "essay": CODE, "error": str(exc)}, indent=2))
+        return 1
+    print(json.dumps(report, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Why Slender Things Snap Before They Break: Buckling, Imperfection Knockdown, and Snap-Through Sieves'
+PAGE = 'https://informatico.ai/essays/buckling-imperfection-snap-through-sieve/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('capacity with a symmetric 1/26 flaw', '13/16', 'gate2_sym_1_4_lam', '{}'),
+    ('snap load squared', '4/27', 'gate3_q_snap_sq', '{}'),
+    ('energy let go in the snap', '3/4', 'gate3_delta_pi', '{}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+# Errors that mean the program itself broke, not that a check said no.
+CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError, ArithmeticError)
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}", "crashed": isinstance(exc, CRASHES)}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted and result.get("crashed"):
+        print("BROKEN: the checker stopped before it could judge the planted formula.")
+    elif planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/buckling-imperfection-snap-through-sieve/BucklingSnapSieve.lean': """\
+/-
+Copyright (c) 2026 Informatico.ai Cross-Scale Essays (ES.19).
+License: MIT
+Companion Formal Specification: Cross-Scale Essay ES.19 (`buckling-imperfection-snap-through-sieve`)
+Core Lean 4 (zero external imports; compiles in pure Lean 4 Prelude).
+
+Epistemic Boundary & Scope (`does_not_cover` — Mandatory, Read Alongside Essay ES.19):
+  BucklingSnapSieve.lean checks ONLY discrete integer algebraic identities, cleared-denominator
+  rational bounds, and exact ring identities in `Z[sqrt(3)]` (`ZSqrt3`, `DERIVED, NOT MEASURED`)
+  for idealized elastic stability normal forms:
+    (1) SI base-dimension exponent homogeneity for flexural rigidity `E * I = M * L^3 / T^2`,
+        Euler critical load `P_E = E * I / L^2 = M * L / T^2`, dimensionless load ratio `P / P_E = 1`,
+        and dimensionless potential energy ratio;
+    (2) Euler inverse-square length law: doubling length (`2 * L`) multiplies `(K * L)^2` by 4
+        (cutting elastic buckling load to 1/4), and changing supports from clamped-clamped
+        (`K = 1/2`, scaled `1`) to free cantilever (`K = 2`, scaled `4`) produces an exact 16x span;
+    (3) Empirical Rankine-Gordon harmonic interaction `P_RG = P_y * P_E / (P_y + P_E)`:
+        commutativity, strict ceiling below both `P_y` and `P_E` for `P_y, P_E > 0`, exact 1/2
+        crossover factor when `P_E = P_y`, and exact rational benchmarks `(1,1)->1/2`,
+        `(1,4)->4/5`, `(1,1/4)->1/5`;
+    (4) Koiter symmetric subcritical pitchfork fold identity (`V_sym = (1/2)(1-lam)w^2 - (a/4)w^4 - lam*xi*w`):
+        from `1 - lam = 3*a*w^2` and `lam*xi = 2*a*w^3` (cleared denominators), proves
+        `4 * (1 - lam)^3 = 27 * a * (lam * xi)^2` identically over `Int`;
+    (5) Koiter symmetric canonical rational knockdown witnesses at `a = 1`:
+        `w_c = 1/6 -> (lam_c = 11/12, xi = 1/99)`, `w_c = 1/4 -> (13/16, 1/26)`,
+        `w_c = 1/3 -> (2/3, 1/9)`, `w_c = 1/2 -> (1/4, 1/1)`;
+    (6) Koiter asymmetric quadratic fold identity (`V_asym = (1/2)(1-lam)w^2 - (c3/3)w^3 - lam*xi*w`,
+        `xi > 0` softening direction): from `1 - lam = 2*c3*w` and `lam*xi = c3*w^2`, proves
+        `(1 - lam)^2 = 4 * c3 * (lam * xi)` and canonical witnesses `w_c = 1/10 -> (4/5, 1/80)`
+        and `w_c = 1/4 -> (1/2, 1/8)`;
+    (7) Supercritical pitchfork buckled-branch stability (`V_sup = (1/2)(1-lam)w^2 + (b/4)w^4`, `b > 0`):
+        under the explicit buckled equilibrium hypothesis `lam - 1 = b * w^2`, proves
+        second derivative `(1 - lam) + 3 * b * w^2 = 2 * b * w^2 > 0` for every `w != 0`;
+    (8) Shallow two-bar von Mises truss cubic equilibrium `q(u) = u*(u - 1)*(u - 2)`:
+        exact roots at `u = 0, 1, 2`, odd antisymmetry `q(2 - u) = -q(u)`, double-well barrier
+        `4 * U(1) = 1` vs `U(0) = U(2) = 0`, and stiffness sign flip from `q'(1/3) = +1/3 > 0`
+        (stable) to `q'(1/2) = -1/4 < 0` (past the snap-through limit point);
+    (9) Exact algebraic snap-through limit point, landing factorization, and 3/4 energy release
+        encoded non-vacuously in the pure-Prelude ring `ZSqrt3` (`a + b*sqrt(3)`) at the nonzero
+        witness `s = ofInt 3`, `d = sqrt3` (`3 * d^2 = s^2`, `s != 0`, representing `d/s = 1/sqrt(3)`):
+        proves `27 * q_snap^2 = 4 * s^6`, exact cubic factorization
+        `q_scaled(u) - q_snap = (u - (s - d))^2 * (u - (s + 2*d))` for all `u : ZSqrt3`,
+        and direct potential-difference kinetic energy release
+        `4 * DeltaPi = 4 * (q_snap * D + U(u_*) - U(u_land)) = 3 * s^4` (`DeltaPi = 2/3 + 1/12 = 3/4`).
+  What this file does NOT cover: real-number completeness, finite-angle trigonometric truss
+  geometry, 2D Newton-Raphson convergence, plasticity, local flange buckling, residual stresses,
+  multi-mode 3D shell imperfections, building codes, or structural design certification.
+-/
+
+namespace Informatico.Essays.ES19
+
+/-- 1. SI Base Dimension Exponent Vector `[M, L, T, I, Θ, N, J]` over core `Int`. -/
+structure SIDim where
+  m : Int := 0
+  l : Int := 0
+  t : Int := 0
+  i : Int := 0
+  theta : Int := 0
+  n : Int := 0
+  j : Int := 0
+  deriving DecidableEq, Repr
+
+namespace SIDim
+
+def zero : SIDim := {}
+def add (a b : SIDim) : SIDim :=
+  { m := a.m + b.m, l := a.l + b.l, t := a.t + b.t,
+    i := a.i + b.i, theta := a.theta + b.theta, n := a.n + b.n, j := a.j + b.j }
+def sub (a b : SIDim) : SIDim :=
+  { m := a.m - b.m, l := a.l - b.l, t := a.t - b.t,
+    i := a.i - b.i, theta := a.theta - b.theta, n := a.n - b.n, j := a.j - b.j }
+def smul (k : Int) (a : SIDim) : SIDim :=
+  { m := k * a.m, l := k * a.l, t := k * a.t,
+    i := k * a.i, theta := k * a.theta, n := k * a.n, j := k * a.j }
+
+def Mass        : SIDim := { m := 1 }
+def Length      : SIDim := { l := 1 }
+def Time        : SIDim := { t := 1 }
+def Force       : SIDim := sub (add Mass Length) (smul 2 Time)
+def Stress      : SIDim := sub Force (smul 2 Length)
+def SecondMom   : SIDim := smul 4 Length
+def FlexRigid   : SIDim := add Stress SecondMom
+def EulerLoad   : SIDim := sub FlexRigid (smul 2 Length)
+def Energy      : SIDim := add Force Length
+
+/-- Theorem 1 (`si_buckling_homogeneity`):
+    Flexural rigidity `E * I` has exponents `M * L^3 / T^2`, Euler load `E * I / L^2` matches
+    `Force = M * L / T^2`, dimensionless load ratio `P / P_E` is `zero`, and `Force * Length`
+    matches `Energy = M * L^2 / T^2`. -/
+theorem si_buckling_homogeneity :
+    FlexRigid = { m := 1, l := 3, t := -2 } ∧
+    EulerLoad = Force ∧
+    sub Force EulerLoad = zero ∧
+    Energy = { m := 1, l := 2, t := -2 } := by
+  refine ⟨rfl, rfl, rfl, rfl⟩
+
+end SIDim
+
+/-- Theorem 2 (`euler_length_doubling_and_boundary_span`):
+    Doubling length multiplies `(k * L)^2` by 4 (cutting elastic buckling load to 1/4, not 1/2),
+    and comparing clamped-clamped (`2*K = 1`) against free cantilever (`2*K = 4`) yields an exact
+    16x span in elastic critical load on the identical prismatic bar. -/
+theorem euler_length_doubling_and_boundary_span (k L : Int) :
+    (k * (2 * L)) * (k * (2 * L)) = 4 * ((k * L) * (k * L)) ∧
+    ((4 * L) * (4 * L)) = 16 * ((1 * L) * (1 * L)) := by
+  constructor
+  · calc
+      (k * (2 * L)) * (k * (2 * L))
+          = (2 * (k * L)) * (2 * (k * L)) := by
+              have h : k * (2 * L) = 2 * (k * L) := by
+                rw [← Int.mul_assoc, Int.mul_comm k 2, Int.mul_assoc]
+              rw [h]
+      _ = 2 * ((k * L) * (2 * (k * L))) := Int.mul_assoc 2 (k * L) (2 * (k * L))
+      _ = 2 * (2 * ((k * L) * (k * L))) := by
+              have h : (k * L) * (2 * (k * L)) = 2 * ((k * L) * (k * L)) := by
+                rw [← Int.mul_assoc, Int.mul_comm (k * L) 2, Int.mul_assoc]
+              rw [h]
+      _ = 4 * ((k * L) * (k * L)) := by omega
+  · calc
+      (4 * L) * (4 * L) = 4 * (L * (4 * L)) := Int.mul_assoc 4 L (4 * L)
+      _ = 4 * (4 * (L * L)) := by
+            have h : L * (4 * L) = 4 * (L * L) := by
+              rw [← Int.mul_assoc, Int.mul_comm L 4, Int.mul_assoc]
+            rw [h]
+      _ = 16 * (L * L) := by omega
+      _ = 16 * ((1 * L) * (1 * L)) := by simp
+
+/-- Theorem 3 (`rankine_gordon_strictly_below_both`):
+    For positive squash load `py` and Euler load `pe`, the empirical Rankine-Gordon harmonic bound
+    `P_RG = py * pe / (py + pe)` lies strictly below both `py` and `pe` (cleared denominators),
+    and is symmetric in `(py, pe)`. -/
+theorem rankine_gordon_strictly_below_both (py pe : Int) (hy : 0 < py) (he : 0 < pe) :
+    py * pe < py * (py + pe) ∧
+    py * pe < pe * (py + pe) ∧
+    py * pe = pe * py ∧
+    py + pe = pe + py := by
+  have h1 : py * (py + pe) = py * py + py * pe := Int.mul_add py py pe
+  have h2 : pe * (py + pe) = pe * py + pe * pe := Int.mul_add pe py pe
+  have hpy2 : 0 < py * py := Int.mul_pos hy hy
+  have hpe2 : 0 < pe * pe := Int.mul_pos he he
+  have hc : py * pe = pe * py := Int.mul_comm py pe
+  refine ⟨?_, ?_, hc, Int.add_comm py pe⟩
+  · omega
+  · omega
+
+/-- Theorem 4 (`rankine_gordon_crossover_and_benchmarks`):
+    At crossover `pe = py`, `2 * (py * pe) = py * (py + pe)` (`P_RG = (1/2) * P_y`, half the naive
+    `min(P_y, P_E)` cap). Concrete cleared-denominator benchmarks: `(1, 1) -> 1/2`, `(1, 4) -> 4/5`,
+    and scaled `(4, 1) -> 4/5` (i.e. `(P_y = 1, P_E = 1/4) -> 1/5`). -/
+theorem rankine_gordon_crossover_and_benchmarks (py : Int) :
+    2 * (py * py) = py * (py + py) ∧
+    (1 : Int) * 1 * 2 = 1 * (1 + 1) ∧
+    (1 : Int) * 4 * 5 = 4 * (1 + 4) ∧
+    (4 : Int) * 1 * 5 = 4 * (4 + 1) := by
+  refine ⟨?_, by decide, by decide, by decide⟩
+  rw [Int.mul_add]
+  omega
+
+/-- Helper: `(x * y)^2 = x^2 * y^2` over `Int`. -/
+private theorem int_mul_sq (x y : Int) : (x * y) * (x * y) = (x * x) * (y * y) := by
+  calc
+    (x * y) * (x * y) = x * (y * (x * y)) := Int.mul_assoc x y (x * y)
+    _ = x * ((y * x) * y) := by rw [Int.mul_assoc y x y]
+    _ = x * ((x * y) * y) := by rw [Int.mul_comm y x]
+    _ = x * (x * (y * y)) := by rw [Int.mul_assoc x y y]
+    _ = (x * x) * (y * y) := (Int.mul_assoc x x (y * y)).symm
+
+/-- Helper: `(x * y)^3 = x^3 * y^3` over `Int`. -/
+private theorem int_mul_cube (x y : Int) :
+    (x * y) * (x * y) * (x * y) = (x * x * x) * (y * y * y) := by
+  rw [int_mul_sq]
+  calc
+    (x * x) * (y * y) * (x * y)
+        = (x * x) * ((y * y) * (x * y)) := Int.mul_assoc (x * x) (y * y) (x * y)
+    _ = (x * x) * (((y * y) * x) * y) := by rw [Int.mul_assoc (y * y) x y]
+    _ = (x * x) * ((x * (y * y)) * y) := by rw [Int.mul_comm (y * y) x]
+    _ = (x * x) * (x * ((y * y) * y)) := by rw [Int.mul_assoc x (y * y) y]
+    _ = ((x * x) * x) * ((y * y) * y) := (Int.mul_assoc (x * x) x ((y * y) * y)).symm
+
+/-- Theorem 5 (`koiter_symmetric_fold_identity`):
+    In the subcritical symmetric pitchfork normal form `V_sym(w) = (1/2)(1 - lam)w^2 - (a/4)w^4 - lam*xi*w`,
+    at any fold point satisfying `gap = 3 * a * w^2` (`gap = 1 - lam`) and `imp = 2 * a * w^3`
+    (`imp = lam * xi`), eliminating `w` yields the exact polynomial knockdown identity
+    `4 * gap^3 = 27 * a * imp^2` (the Koiter 2/3-power law). -/
+theorem koiter_symmetric_fold_identity (a w gap imp : Int)
+    (hgap : gap = 3 * a * (w * w)) (himp : imp = 2 * a * (w * w * w)) :
+    4 * (gap * gap * gap) = 27 * a * (imp * imp) := by
+  rw [hgap, himp]
+  have hw6 : (w * w) * (w * w) * (w * w) = (w * w * w) * (w * w * w) := by
+    calc
+      (w * w) * (w * w) * (w * w)
+          = ((w * w) * w) * w * (w * w) := by rw [← Int.mul_assoc (w * w) w w]
+      _ = (w * w * w) * (w * (w * w)) := Int.mul_assoc (w * w * w) w (w * w)
+      _ = (w * w * w) * (w * w * w) := by rw [← Int.mul_assoc w w w]
+  have hL : (3 * a * (w * w)) * (3 * a * (w * w)) * (3 * a * (w * w)) =
+      (27 * (a * a * a)) * ((w * w) * (w * w) * (w * w)) := by
+    rw [int_mul_cube (3 * a) (w * w), int_mul_cube 3 a]
+    have h27 : (3 : Int) * 3 * 3 = 27 := by decide
+    rw [h27]
+  have hR : (2 * a * (w * w * w)) * (2 * a * (w * w * w)) =
+      (4 * (a * a)) * ((w * w * w) * (w * w * w)) := by
+    rw [int_mul_sq (2 * a) (w * w * w), int_mul_sq 2 a]
+    have h4 : (2 : Int) * 2 = 4 := by decide
+    rw [h4]
+  rw [hL, hR, hw6]
+  calc
+    4 * (27 * (a * a * a) * ((w * w * w) * (w * w * w)))
+        = (4 * (27 * (a * a * a))) * ((w * w * w) * (w * w * w)) :=
+            (Int.mul_assoc 4 (27 * (a * a * a)) _).symm
+    _ = (27 * a * (4 * (a * a))) * ((w * w * w) * (w * w * w)) := by
+          have hc : 4 * (27 * (a * a * a)) = 27 * a * (4 * (a * a)) := by
+            calc
+              4 * (27 * (a * a * a)) = 108 * (a * (a * a)) := by
+                rw [Int.mul_assoc a a a]; omega
+              _ = (27 * 4) * (a * (a * a)) := by rfl
+              _ = 27 * (4 * (a * (a * a))) := Int.mul_assoc 27 4 (a * (a * a))
+              _ = 27 * (a * (4 * (a * a))) := by
+                    have h : 4 * (a * (a * a)) = a * (4 * (a * a)) := by
+                      rw [← Int.mul_assoc, Int.mul_comm 4 a, Int.mul_assoc]
+                    rw [h]
+              _ = 27 * a * (4 * (a * a)) := (Int.mul_assoc 27 a (4 * (a * a))).symm
+          rw [hc]
+    _ = 27 * a * (4 * (a * a) * ((w * w * w) * (w * w * w))) :=
+          Int.mul_assoc (27 * a) (4 * (a * a)) _
+
+/-- Theorem 6 (`koiter_symmetric_rational_witnesses`):
+    Cleared-denominator verification of the four canonical `a = 1` symmetric Koiter knockdown points
+    satisfying `4 * (1 - lam_c)^3 = 27 * (lam_c * xi)^2`:
+      - `w_c = 1/6`: `lam_c = 11/12`, `xi = 1/99` (`gap = 1/12`, `lam_c * xi = 1/108`)
+      - `w_c = 1/4`: `lam_c = 13/16`, `xi = 1/26` (`gap = 3/16`, `lam_c * xi = 1/32`)
+      - `w_c = 1/3`: `lam_c = 2/3`,   `xi = 1/9`  (`gap = 1/3`,  `lam_c * xi = 2/27`)
+      - `w_c = 1/2`: `lam_c = 1/4`,   `xi = 1/1`  (`gap = 3/4`,  `lam_c * xi = 1/4`). -/
+theorem koiter_symmetric_rational_witnesses :
+    (4 : Int) * (1 * 1 * 1) * (108 * 108) = 27 * (1 * 1) * (12 * 12 * 12) ∧
+    (11 : Int) * 1 * 108 = 1 * (12 * 99) ∧
+    (4 : Int) * (3 * 3 * 3) * (32 * 32) = 27 * (1 * 1) * (16 * 16 * 16) ∧
+    (13 : Int) * 1 * 32 = 1 * (16 * 26) ∧
+    (4 : Int) * (1 * 1 * 1) * (27 * 27) = 27 * (2 * 2) * (3 * 3 * 3) ∧
+    (2 : Int) * 1 * 27 = 2 * (3 * 9) ∧
+    (4 : Int) * (3 * 3 * 3) * (4 * 4) = 27 * (1 * 1) * (4 * 4 * 4) := by
+  decide
+
+/-- Theorem 7 (`koiter_asymmetric_fold_identity`):
+    In the asymmetric quadratic normal form `V_asym(w) = (1/2)(1 - lam)w^2 - (c3/3)w^3 - lam*xi*w`
+    (for the softening direction `xi > 0`), at any fold point `gap = 2 * c3 * w` (`gap = 1 - lam`)
+    and `imp = c3 * w^2` (`imp = lam * xi`), eliminating `w` proves `gap^2 = 4 * c3 * imp`
+    (the Koiter 1/2-power law) together with canonical `c3 = 1` witnesses `(4/5, 1/80)` and `(1/2, 1/8)`. -/
+theorem koiter_asymmetric_fold_identity (c3 w gap imp : Int)
+    (hgap : gap = 2 * c3 * w) (himp : imp = c3 * (w * w)) :
+    gap * gap = 4 * c3 * imp ∧
+    ((1 : Int) * 1 * (100 * 100) = 4 * 1 * (1 * 1) * (5 * 5) * 100) ∧
+    ((1 : Int) * 1 * 16 = 4 * 1 * 1 * 4) := by
+  refine ⟨?_, by decide, by decide⟩
+  rw [hgap, himp, int_mul_sq (2 * c3) w, int_mul_sq 2 c3]
+  have h4 : (2 : Int) * 2 = 4 := by decide
+  rw [h4]
+  calc
+    4 * (c3 * c3) * (w * w)
+        = (4 * c3 * c3) * (w * w) := by rw [Int.mul_assoc 4 c3 c3]
+    _ = 4 * c3 * (c3 * (w * w)) := Int.mul_assoc (4 * c3) c3 (w * w)
+
+/-- Theorem 8 (`koiter_asymmetric_witnesses_exact`):
+    Cleared-denominator check of `c3 = 1` asymmetric fold points:
+    `w_c = 1/10 -> lam_c = 4/5, xi = 1/80` (`(1/5)^2 = 4 * (4/5) * (1/80) = 1/25`)
+    and `w_c = 1/4 -> lam_c = 1/2, xi = 1/8` (`(1/2)^2 = 4 * (1/2) * (1/8) = 1/4`). -/
+theorem koiter_asymmetric_witnesses_exact :
+    (1 : Int) * 1 * (5 * 80) = 4 * (4 * 1) * (5 * 5) ∧
+    (1 : Int) * 1 * (2 * 8) = 4 * (1 * 1) * (2 * 2) := by
+  decide
+
+/-- Theorem 9 (`supercritical_buckled_branch_positive_stiffness`):
+    In the supercritical pitchfork `V_sup(w) = (1/2)(1 - lam)w^2 + (b/4)w^4` (`b > 0`),
+    under the explicit buckled equilibrium branch hypothesis `lam - 1 = b * w^2`, the curvature
+    `(1 - lam) + 3 * b * w^2` equals `2 * b * w^2` and is strictly positive for every `w != 0`
+    (stable post-buckling, zero fold knockdown). -/
+theorem supercritical_buckled_branch_positive_stiffness (b w lam : Int)
+    (hb : 0 < b) (hw : w ≠ 0) (hbranch : lam - 1 = b * (w * w)) :
+    (1 - lam) + 3 * (b * (w * w)) = 2 * (b * (w * w)) ∧
+    0 < (1 - lam) + 3 * (b * (w * w)) := by
+  have heq : (1 - lam) + 3 * (b * (w * w)) = 2 * (b * (w * w)) := by omega
+  have hw2 : 0 < w * w := by
+    cases Int.lt_trichotomy w 0 with
+    | inl hneg =>
+        have hpos : 0 < -w := by omega
+        have hmul : 0 < (-w) * (-w) := Int.mul_pos hpos hpos
+        rw [Int.neg_mul_neg] at hmul
+        exact hmul
+    | inr hrest =>
+        cases hrest with
+        | inl hzero => exact False.elim (hw hzero)
+        | inr hpos => exact Int.mul_pos hpos hpos
+  have hbw2 : 0 < b * (w * w) := Int.mul_pos hb hw2
+  refine ⟨heq, ?_⟩
+  omega
+
+/-- Shallow two-bar von Mises truss cubic equilibrium `q(u) = u * (u - 1) * (u - 2)`. -/
+def misesQ (u : Int) : Int := u * (u - 1) * (u - 2)
+
+/-- Scaled strain energy `4 * U(u) = u^2 * (u - 2)^2` (eliminating the `1/4` denominator). -/
+def misesFourU (u : Int) : Int := (u * u) * ((u - 2) * (u - 2))
+
+/-- Theorem 10 (`mises_arch_roots_antisymmetry_and_barrier`):
+    For the shallow two-bar von Mises truss `q(u) = u(u-1)(u-2)`:
+    - exact equilibrium roots at `u = 0` (undeformed), `u = 1` (flat unstable), `u = 2` (inverted);
+    - exact odd antisymmetry `q(2 - u) = -q(u)` around the flat state `u = 1`;
+    - exact double-well barrier `4 * U(1) = 1` (`U(1) = 1/4`) vs. `U(0) = U(2) = 0`. -/
+theorem mises_arch_roots_antisymmetry_and_barrier (u : Int) :
+    misesQ 0 = 0 ∧ misesQ 1 = 0 ∧ misesQ 2 = 0 ∧
+    misesQ (2 - u) = -misesQ u ∧
+    misesFourU 0 = 0 ∧ misesFourU 1 = 1 ∧ misesFourU 2 = 0 := by
+  refine ⟨by decide, by decide, by decide, ?_, by decide, by decide, by decide⟩
+  unfold misesQ
+  have h1 : (2 - u) - 1 = -(u - 1) := by omega
+  have h2 : (2 - u) - 2 = -u := by omega
+  have h3 : 2 - u = -(u - 2) := by omega
+  rw [h1, h2, h3, Int.neg_mul_neg]
+  calc
+    (u - 2) * (u - 1) * (-u) = -((u - 2) * (u - 1) * u) := Int.mul_neg _ u
+    _ = -(u * (u - 1) * (u - 2)) := by
+          have hc : (u - 2) * (u - 1) * u = u * (u - 1) * (u - 2) := by
+            calc
+              (u - 2) * (u - 1) * u = u * ((u - 2) * (u - 1)) := Int.mul_comm _ u
+              _ = u * ((u - 1) * (u - 2)) := by rw [Int.mul_comm (u - 2) (u - 1)]
+              _ = u * (u - 1) * (u - 2) := (Int.mul_assoc u (u - 1) (u - 2)).symm
+          rw [hc]
+
+/-- Theorem 11 (`mises_arch_stiffness_sign_flip_benchmarks`):
+    Exact rational pre-snap vs. post-snap stiffness `q'(u) = 3 * (u - 1)^2 - 1` benchmarks:
+    - at `u = 1/3` (scaled `3`): `q(1/3) = 10/27`, `q'(1/3) = +1/3 > 0` (stable);
+    - at `u = 1/2` (scaled `2`): `q(1/2) = 3/8`,   `q'(1/2) = -1/4 < 0` (unstable past snap limit). -/
+theorem mises_arch_stiffness_sign_flip_benchmarks :
+    ((1 : Int) * (1 - 3) * (1 - 6) = 10) ∧
+    ((3 : Int) * 3 * 3 = 27) ∧
+    ((3 : Int) * (1 - 3) * (1 - 3) - 3 * 3 = 3) ∧
+    ((1 : Int) * (1 - 2) * (1 - 4) = 3) ∧
+    ((2 : Int) * 2 * 2 = 8) ∧
+    ((3 : Int) * (1 - 2) * (1 - 2) - 2 * 2 = -1) := by
+  decide
+
+/-- Pure-Prelude exact ring `Z[sqrt(3)]` (`a + b * sqrt(3)`), providing a concrete nonzero
+    witness `s = 3, d = sqrt(3)` (`3 * d^2 = s^2`, `s ≠ 0`) so Gate 3 theorems are non-vacuous. -/
+structure ZSqrt3 where
+  a : Int
+  b : Int
+  deriving DecidableEq, Repr
+
+namespace ZSqrt3
+
+def ofInt (n : Int) : ZSqrt3 := ⟨n, 0⟩
+def sqrt3 : ZSqrt3 := ⟨0, 1⟩
+def add (x y : ZSqrt3) : ZSqrt3 := ⟨x.a + y.a, x.b + y.b⟩
+def sub (x y : ZSqrt3) : ZSqrt3 := ⟨x.a - y.a, x.b - y.b⟩
+def neg (x : ZSqrt3) : ZSqrt3 := ⟨-x.a, -x.b⟩
+def smul (k : Int) (x : ZSqrt3) : ZSqrt3 := ⟨k * x.a, k * x.b⟩
+def mul (x y : ZSqrt3) : ZSqrt3 := ⟨x.a * y.a + 3 * (x.b * y.b), x.a * y.b + x.b * y.a⟩
+
+/-- Homogeneous scaled shallow-arch equilibrium `s^3 * q(u/s) = u * (u - s) * (u - 2*s)` in `Z[sqrt(3)]`. -/
+def misesQHom (u s : ZSqrt3) : ZSqrt3 :=
+  mul (mul u (sub u s)) (sub u (smul 2 s))
+
+/-- Homogeneous scaled strain energy `4 * s^4 * U(u/s) = ((u - s)^2 - s^2)^2` in `Z[sqrt(3)]`. -/
+def misesFourUHom (u s : ZSqrt3) : ZSqrt3 :=
+  let diff := sub (mul (sub u s) (sub u s)) (mul s s)
+  mul diff diff
+
+end ZSqrt3
+
+/-- Theorem 12 (`mises_arch_critical_load_squared`):
+    At the concrete nonzero `Z[sqrt(3)]` witness `s = 3`, `d = sqrt(3)` (`d / s = 1 / sqrt(3)`),
+    verifies `3 * d^2 = s^2`, `s ≠ 0`, `misesQHom (s - d) s = 6 * sqrt(3)` (`q_snap = 2 / (3*sqrt(3))`),
+    and `27 * q_snap^2 = 4 * s^6` (`q_snap^2 = 4 / 27`) non-vacuously. -/
+theorem mises_arch_critical_load_squared :
+    let s := ZSqrt3.ofInt 3
+    let d := ZSqrt3.sqrt3
+    let qSnap := ZSqrt3.misesQHom (ZSqrt3.sub s d) s
+    ZSqrt3.smul 3 (ZSqrt3.mul d d) = ZSqrt3.mul s s ∧
+    s ≠ ZSqrt3.ofInt 0 ∧
+    qSnap = ZSqrt3.smul 6 d ∧
+    ZSqrt3.smul 27 (ZSqrt3.mul qSnap qSnap) =
+      ZSqrt3.smul 4 (ZSqrt3.mul (ZSqrt3.mul (ZSqrt3.mul s s) (ZSqrt3.mul s s)) (ZSqrt3.mul s s)) := by
+  decide
+
+/-- Theorem 13 (`mises_arch_cubic_landing_factorization`):
+    At the nonzero `Z[sqrt(3)]` witness `s = 3`, `d = sqrt(3)`, the dead-load cubic
+    `misesQHom u s - misesQHom (s - d) s` factors identically as `(u - (s - d))^2 * (u - (s + 2*d))`
+    for EVERY `u : ZSqrt3`, establishing `u_land = 1 + 2 / sqrt(3)` and jump span `D = sqrt(3)`. -/
+theorem mises_arch_cubic_landing_factorization (u : ZSqrt3) :
+    let s := ZSqrt3.ofInt 3
+    let d := ZSqrt3.sqrt3
+    let uStar := ZSqrt3.sub s d
+    let uLand := ZSqrt3.add s (ZSqrt3.smul 2 d)
+    ZSqrt3.sub (ZSqrt3.misesQHom u s) (ZSqrt3.misesQHom uStar s) =
+      ZSqrt3.mul (ZSqrt3.mul (ZSqrt3.sub u uStar) (ZSqrt3.sub u uStar)) (ZSqrt3.sub u uLand) := by
+  cases u with
+  | mk x y =>
+    simp only [ZSqrt3.ofInt, ZSqrt3.sqrt3, ZSqrt3.misesQHom, ZSqrt3.sub, ZSqrt3.add, ZSqrt3.smul, ZSqrt3.mul]
+    have hnorm : ∀ z : Int, z - 0 = z := fun z => by omega
+    have h23 : (2 : Int) * 3 = 6 := by decide
+    have h20 : (2 : Int) * 0 = 0 := by decide
+    have h30 : (3 : Int) - 0 = 3 := by decide
+    have h01 : (0 : Int) - 1 = -1 := by decide
+    have h02 : (0 : Int) + 2 * 1 = 2 := by decide
+    have h3p0 : (3 : Int) + 0 = 3 := by decide
+    have hy1 : y - (-1) = y + 1 := by omega
+    rw [h30, h23, h20, h01, h02, h3p0, hnorm y, hnorm (-1), hy1]
+    congr 1
+    · -- Component a (integer part): expand both cubic polynomials in (x, y) over Int
+      have h1 : (x * (x - 3) + 3 * (y * y)) * (x - 6) + 3 * ((x * y + y * (x - 3)) * y) =
+          x * x * x - 9 * (x * x) + 18 * x + 9 * (x * (y * y)) - 27 * (y * y) := by
+        have e1 : x * (x - 3) = x * x - 3 * x := by rw [Int.mul_sub, Int.mul_comm x 3]
+        have e2 : (x * x - 3 * x + 3 * (y * y)) * (x - 6) =
+            x * x * x - 9 * (x * x) + 18 * x + 3 * (x * (y * y)) - 18 * (y * y) := by
+          rw [Int.add_mul, Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.mul_sub]
+          have p1 : (x * x) * 6 = 6 * (x * x) := Int.mul_comm _ _
+          have p2 : (3 * x) * x = 3 * (x * x) := Int.mul_assoc 3 x x
+          have p3 : (3 * x) * 6 = 18 * x := by rw [Int.mul_comm (3 * x) 6, ← Int.mul_assoc]; omega
+          have p4 : (3 * (y * y)) * x = 3 * (x * (y * y)) := by
+            rw [Int.mul_assoc, Int.mul_comm (y * y) x]
+          have p5 : (3 * (y * y)) * 6 = 18 * (y * y) := by
+            rw [Int.mul_comm (3 * (y * y)) 6, ← Int.mul_assoc]; omega
+          rw [p1, p2, p3, p4, p5]; omega
+        have e3 : 3 * ((x * y + y * (x - 3)) * y) = 6 * (x * (y * y)) - 9 * (y * y) := by
+          have f1 : y * (x - 3) = x * y - 3 * y := by
+            rw [Int.mul_sub, Int.mul_comm y x, Int.mul_comm y 3]
+          rw [f1, Int.add_mul, Int.sub_mul]
+          have q1 : (x * y) * y = x * (y * y) := Int.mul_assoc x y y
+          have q2 : (3 * y) * y = 3 * (y * y) := Int.mul_assoc 3 y y
+          rw [q1, q2]; omega
+        rw [e1, e2, e3]; omega
+      have h2 : ((x - 3) * (x - 3) + 3 * ((y + 1) * (y + 1))) * (x - 3) +
+          3 * (((x - 3) * (y + 1) + (y + 1) * (x - 3)) * (y - 2)) =
+          x * x * x - 9 * (x * x) + 18 * x + 9 * (x * (y * y)) - 27 * (y * y) := by
+        have sqx : (x - 3) * (x - 3) = x * x - 6 * x + 9 := by
+          rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm 3 x]; omega
+        have sqy : (y + 1) * (y + 1) = y * y + 2 * y + 1 := by
+          rw [Int.add_mul, Int.mul_add, Int.mul_add]; omega
+        have prod_y : (y + 1) * (y - 2) = y * y - y - 2 := by
+          rw [Int.add_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm y 2]; omega
+        have pA : ((x - 3) * (x - 3) + 3 * ((y + 1) * (y + 1))) * (x - 3) =
+            x * x * x - 9 * (x * x) + 30 * x - 36 + 3 * (x * (y * y)) - 9 * (y * y) + 6 * (x * y) - 18 * y := by
+          rw [sqx, sqy, Int.add_mul, Int.add_mul, Int.sub_mul]
+          rw [Int.mul_sub, Int.mul_sub, Int.mul_sub, Int.mul_sub]
+          have t1 : (x * x) * 3 = 3 * (x * x) := Int.mul_comm _ _
+          have t2 : (6 * x) * x = 6 * (x * x) := Int.mul_assoc 6 x x
+          have t3 : (6 * x) * 3 = 18 * x := by rw [Int.mul_comm (6 * x) 3, ← Int.mul_assoc]; omega
+          have t4 : (3 * (y * y + 2 * y + 1)) * x = 3 * (x * (y * y)) + 6 * (x * y) + 3 * x := by
+            rw [Int.mul_add, Int.mul_add, Int.add_mul, Int.add_mul]
+            have u1 : (3 * (y * y)) * x = 3 * (x * (y * y)) := by rw [Int.mul_assoc, Int.mul_comm (y * y) x]
+            have u2 : (3 * (2 * y)) * x = 6 * (x * y) := by
+              have h6 : 3 * (2 * y) = 6 * y := by omega
+              rw [h6, Int.mul_assoc, Int.mul_comm y x]
+            rw [u1, u2]; omega
+          have t5 : (3 * (y * y + 2 * y + 1)) * 3 = 9 * (y * y) + 18 * y + 9 := by
+            rw [Int.mul_add, Int.mul_add]; omega
+          rw [t1, t2, t3, t4, t5]; omega
+        have pB : 3 * (((x - 3) * (y + 1) + (y + 1) * (x - 3)) * (y - 2)) =
+            6 * (x * (y * y)) - 18 * (y * y) - 6 * (x * y) + 18 * y - 12 * x + 36 := by
+          have c1 : (y + 1) * (x - 3) = (x - 3) * (y + 1) := Int.mul_comm _ _
+          rw [c1, Int.add_mul]
+          have c2 : ((x - 3) * (y + 1)) * (y - 2) = (x - 3) * ((y + 1) * (y - 2)) := Int.mul_assoc _ _ _
+          rw [c2, prod_y, Int.sub_mul]
+          have c3 : x * (y * y - y - 2) = x * (y * y) - x * y - 2 * x := by
+            rw [Int.mul_sub, Int.mul_sub, Int.mul_comm x 2]
+          have c4 : 3 * (y * y - y - 2) = 3 * (y * y) - 3 * y - 6 := by
+            rw [Int.mul_sub, Int.mul_sub]; omega
+          rw [c3, c4]; omega
+        rw [pA, pB]; omega
+      have h0 : ((3 : Int) * (3 - 3) + 3 * ((-1) * (-1))) * (3 - 6) +
+          3 * ((3 * (-1) + (-1) * (3 - 3)) * (-1)) = 0 := by decide
+      rw [h1, h0, h2]; omega
+    · -- Component b (sqrt(3) part): expand both cubic polynomials in (x, y) over Int
+      have g1 : (x * (x - 3) + 3 * (y * y)) * y + (x * y + y * (x - 3)) * (x - 6) =
+          3 * ((x * x) * y) - 18 * (x * y) + 18 * y + 3 * (y * y * y) := by
+        have e1 : x * (x - 3) = x * x - 3 * x := by rw [Int.mul_sub, Int.mul_comm x 3]
+        have f1 : y * (x - 3) = x * y - 3 * y := by
+          rw [Int.mul_sub, Int.mul_comm y x, Int.mul_comm y 3]
+        rw [e1, f1, Int.add_mul, Int.sub_mul, Int.add_mul, Int.sub_mul]
+        rw [Int.mul_sub, Int.mul_sub]
+        have q1 : (3 * x) * y = 3 * (x * y) := Int.mul_assoc 3 x y
+        have q2 : (3 * (y * y)) * y = 3 * (y * y * y) := Int.mul_assoc 3 (y * y) y
+        have q3 : (x * y) * x = (x * x) * y := by
+          rw [Int.mul_comm (x * y) x, ← Int.mul_assoc]
+        have q4 : (x * y) * 6 = 6 * (x * y) := Int.mul_comm _ _
+        have q5 : (3 * y) * x = 3 * (x * y) := by rw [Int.mul_assoc, Int.mul_comm y x]
+        have q6 : (3 * y) * 6 = 18 * y := by rw [Int.mul_comm (3 * y) 6, ← Int.mul_assoc]; omega
+        rw [q1, q2, q3, q4, q5, q6]; omega
+      have g2 : ((x - 3) * (x - 3) + 3 * ((y + 1) * (y + 1))) * (y - 2) +
+          ((x - 3) * (y + 1) + (y + 1) * (x - 3)) * (x - 3) =
+          3 * ((x * x) * y) - 18 * (x * y) + 18 * y + 3 * (y * y * y) - 6 := by
+        have sqx : (x - 3) * (x - 3) = x * x - 6 * x + 9 := by
+          rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm 3 x]; omega
+        have sqy : (y + 1) * (y + 1) = y * y + 2 * y + 1 := by
+          rw [Int.add_mul, Int.mul_add, Int.mul_add]; omega
+        have pA : ((x - 3) * (x - 3) + 3 * ((y + 1) * (y + 1))) * (y - 2) =
+            (x * x) * y - 2 * (x * x) - 6 * (x * y) + 12 * x + 9 * y - 18 +
+            3 * (y * y * y) - 9 * y - 6 := by
+          rw [sqx, sqy, Int.add_mul, Int.add_mul, Int.sub_mul]
+          rw [Int.mul_sub, Int.mul_sub, Int.mul_sub, Int.mul_sub]
+          have u1 : (x * x) * 2 = 2 * (x * x) := Int.mul_comm _ _
+          have u2 : (6 * x) * y = 6 * (x * y) := Int.mul_assoc 6 x y
+          have u3 : (6 * x) * 2 = 12 * x := by rw [Int.mul_comm (6 * x) 2, ← Int.mul_assoc]; omega
+          have u4 : (3 * (y * y + 2 * y + 1)) * y = 3 * (y * y * y) + 6 * (y * y) + 3 * y := by
+            rw [Int.mul_add, Int.mul_add, Int.add_mul, Int.add_mul]
+            have v1 : (3 * (y * y)) * y = 3 * (y * y * y) := Int.mul_assoc 3 (y * y) y
+            have v2 : (3 * (2 * y)) * y = 6 * (y * y) := by
+              have h6 : 3 * (2 * y) = 6 * y := by omega
+              rw [h6, Int.mul_assoc]
+            rw [v1, v2]; omega
+          have u5 : (3 * (y * y + 2 * y + 1)) * 2 = 6 * (y * y) + 12 * y + 6 := by
+            rw [Int.mul_add, Int.mul_add]; omega
+          rw [u1, u2, u3, u4, u5]; omega
+        have pB : ((x - 3) * (y + 1) + (y + 1) * (x - 3)) * (x - 3) =
+            2 * ((x * x) * y) + 2 * (x * x) - 12 * (x * y) - 12 * x + 18 * y + 18 := by
+          have c1 : (y + 1) * (x - 3) = (x - 3) * (y + 1) := Int.mul_comm _ _
+          rw [c1, Int.add_mul]
+          have c2 : ((x - 3) * (y + 1)) * (x - 3) = ((x - 3) * (x - 3)) * (y + 1) := by
+            rw [Int.mul_assoc, Int.mul_comm (y + 1) (x - 3), ← Int.mul_assoc]
+          rw [c2, sqx, Int.mul_add]
+          have c3 : (x * x - 6 * x + 9) * y = (x * x) * y - 6 * (x * y) + 9 * y := by
+            rw [Int.add_mul, Int.sub_mul, Int.mul_assoc 6 x y]
+          rw [c3]; omega
+        rw [pA, pB]; omega
+      have g0 : ((3 : Int) * (3 - 3) + 3 * ((-1) * (-1))) * (-1) +
+          (3 * (-1) + (-1) * (3 - 3)) * (3 - 6) = 6 := by decide
+      rw [g1, g0, g2]
+
+/-- Theorem 14 (`mises_arch_snap_energy_three_quarters`):
+    Non-vacuous direct potential-difference derivation at `s = 3, d = sqrt(3)` in `Z[sqrt(3)]`:
+    proves `9 * (4 * U(u_*)) = 4 * s^4` (`U(u_*) = 1/9`), `9 * (4 * U(u_land)) = s^4`
+    (`U(u_land) = 1/36`), `3 * (q_snap * D) = 2 * s^4` (`q_snap * D = 2/3`), and
+    `4 * DeltaPi = 4 * (q_snap * D) + (4*U(u_*) - 4*U(u_land)) = 3 * s^4` (`DeltaPi = 3/4`). -/
+theorem mises_arch_snap_energy_three_quarters :
+    let s := ZSqrt3.ofInt 3
+    let d := ZSqrt3.sqrt3
+    let uStar := ZSqrt3.sub s d
+    let uLand := ZSqrt3.add s (ZSqrt3.smul 2 d)
+    let qSnap := ZSqrt3.misesQHom uStar s
+    let s4 := ZSqrt3.mul (ZSqrt3.mul s s) (ZSqrt3.mul s s)
+    let work := ZSqrt3.mul qSnap (ZSqrt3.sub uLand uStar)
+    let fourUStar := ZSqrt3.misesFourUHom uStar s
+    let fourULand := ZSqrt3.misesFourUHom uLand s
+    ZSqrt3.smul 9 fourUStar = ZSqrt3.smul 4 s4 ∧
+    ZSqrt3.smul 9 fourULand = s4 ∧
+    ZSqrt3.smul 3 work = ZSqrt3.smul 2 s4 ∧
+    ZSqrt3.add (ZSqrt3.smul 4 work) (ZSqrt3.sub fourUStar fourULand) = ZSqrt3.smul 3 s4 := by
+  decide
+
+end Informatico.Essays.ES19
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())
