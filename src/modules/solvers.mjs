@@ -337,7 +337,7 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
       // (never on a plain chart: moving a plotted curve off its axes would misstate it).
       if (!isTwoPanelCf && !isPlainChart) {
         primaryDynamicCurves = Array.from(svg.querySelectorAll("path, polyline")).filter((el) => {
-          if (el.getAttribute("data-custom-curve") === "1") return false;
+          if (el.getAttribute("data-custom-curve") === "1" || svg.querySelector("#tp-p02-wave-path")) return false;
           const stroke = el.getAttribute("stroke") || "";
           return stroke.includes("var(--tp-") && !el.closest(".tp-svg-live-layer");
         });
@@ -4838,7 +4838,7 @@ export function initPlateSolvers(scope = document) {
         const hPcl = Number.isFinite(raw0) ? Math.min(10.0, Math.max(2.0, raw0)) : 7.0;
         const solids = Number.isFinite(raw1) ? Math.min(10.0, Math.max(1.0, raw1)) : 2.0;
         if (atpOut) atpOut.textContent = `${hPcl.toFixed(1)} μm`;
-        if (vmOut) vmOut.textContent = `${solids.toFixed(1)} %`;
+        if (vmOut) vmOut.textContent = `${solids.toFixed(1)}%`;
         if (inlineAtp) inlineAtp.textContent = `h_PCL = ${hPcl.toFixed(1)} μm`;
 
         const lC = 7.0;
@@ -4895,6 +4895,8 @@ export function initPlateSolvers(scope = document) {
           outR2.textContent = `${rOrder.toFixed(3)} (K/K_c = ${kRatio.toFixed(2)}, ${modWord})`;
         }
         if (statusOut) statusOut.textContent = regime;
+        const statusBox = findEl("out-status-box");
+        if (statusBox) statusBox.setAttribute("data-alert", rOrder > 0.0 ? "false" : "true");
 
         const mucusH = 24.0 + (solids - 1.0) * 1.5;
         const mucusBottom = 148.0 - (hPcl - 2.0) * 8.0;
@@ -5250,6 +5252,12 @@ export function initPlateSolvers(scope = document) {
     };
     physAtpInput.addEventListener("input", updatePhys);
     physVmInput.addEventListener("input", updatePhys);
+    const physLangRoot = (scope?.ownerDocument || document)?.documentElement;
+    if (typeof MutationObserver === "function" && physLangRoot && typeof physLangRoot.nodeType === "number") {
+      new MutationObserver(() => {
+        if (getActiveSlug() === "p02") updatePhys();
+      }).observe(physLangRoot, { attributes: true, attributeFilter: ["lang"] });
+    }
     const initPhysSlug = getActiveSlug() || "p01";
     if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
   }

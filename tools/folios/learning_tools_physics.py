@@ -164,8 +164,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                  'kicker_es': 'Predice Antes de Jugar · Bloqueo de Fase',
                  'question_en': 'At 2.0% mucus solids, if you lower Periciliary Layer (PCL) height from '
                                 '7.0 μm to 5.0 μm, what happens to the model wave phase speed?',
-                 'question_es': 'Con 2.0% de sólidos en el moco, si bajas la altura de la capa periciliar '
-                                '(PCL) de 7.0 μm a 5.0 μm, ¿qué pasa con la velocidad de fase del modelo?',
+                 'question_es': 'Con 2.0% de sólidos, si bajas la altura periciliar (h_PCL) de 7.0 μm a '
+                                '5.0 μm, ¿qué pasa con la velocidad de fase v_wave del modelo?',
                  'choices': [{'id': 'a',
                               'label_en': 'It rises because the fluid is shallower',
                               'label_es': 'Aumenta porque la capa es menos profunda',
@@ -179,11 +179,11 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                               'label_es': 'Se queda fija en 281.8 μm/s',
                               'correct': False}],
                  'explain_en': 'At h_PCL = 5.0 μm and w = 2.0%, effective coupling K drops to 5.88 rad/s, '
-                               'below K_c = 7.26 rad/s, so r = 0 and no coherent wave forms in the model.',
-                 'explain_es': 'En h_PCL = 5.0 μm y w = 2.0%, el acoplamiento K cae a 5.88 rad/s, por debajo '
-                               'de K_c = 7.26 rad/s, así que r = 0 y no se forma una onda coherente en el modelo.',
+                               'below K_c = 7.255 rad/s, so r = 0 and no coherent wave forms in the model.',
+                 'explain_es': 'En h_PCL = 5.0 μm y w = 2.0%, el acoplamiento efectivo K cae a 5.88 rad/s, '
+                               'bajo K_c = 7.255 rad/s, así que r = 0 y no hay onda coherente en el modelo.',
                  'try_cta_en': 'Move the PCL height slider to 5.0 μm below to see r and v_wave drop to zero.',
-                 'try_cta_es': 'Mueve el deslizador de altura PCL a 5.0 μm abajo para ver r y v_wave caer a cero.'},
+                 'try_cta_es': 'Baja el deslizador h_PCL a 5.0 μm para ver r y v_wave caer a cero.'},
          'glossary': [{'id': 'kuramoto-order-parameter',
                        'symbol': 'r',
                        'term_en': 'Kuramoto Order Parameter',
@@ -194,12 +194,12 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                    'osciladores; el 1 significa armonía perfecta.'},
                       {'id': 'metachronal-wave',
                        'symbol': 'v_wave',
-                       'term_en': 'Metachronal Wave',
-                       'term_es': 'Onda Metacronal',
-                       'plain_en': 'A coordinated wave of movement where neighboring cilia beat with a '
-                                   'slight time delay, like a stadium wave.',
-                       'plain_es': 'Una onda de movimiento coordinado donde los cilios vecinos laten con un '
-                                   'ligero retraso, como la ola en un estadio.'},
+                       'term_en': 'Metachronal Phase Speed',
+                       'term_es': 'Velocidad de Fase Metacrónica',
+                       'plain_en': 'Travel speed λ_0 f_coll of the coordinated ciliary phase ripple '
+                                   '(distinct from net mucus flow).',
+                       'plain_es': 'Rapidez λ_0 f_coll del pulso de fase ciliar coordinado (distinta del '
+                                   'flujo neto de moco).'},
                       {'id': 'periciliary-layer',
                        'symbol': 'h_PCL',
                        'term_en': 'Periciliary Layer',
@@ -212,18 +212,20 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                        'symbol': 'Re ≪ 1',
                        'term_en': 'Stokesian Hydrodynamics',
                        'term_es': 'Hidrodinámica Stokesiana',
-                       'plain_en': 'Fluid flow where viscosity is so dominant that inertia is negligible, '
-                                   'typical for microscopic objects in water.',
-                       'plain_es': 'Flujo de fluido donde la viscosidad domina tanto que la inercia es '
-                                   'despreciable, típico de objetos microscópicos en agua.'}],
+                       'plain_en': 'Low-Reynolds flow where viscous drag dominates fluid inertia so '
+                                   'reciprocal strokes yield zero net push.',
+                       'plain_es': 'Flujo a bajo Reynolds donde la viscosidad domina a la inercia y un '
+                                   'vaivén simétrico no avanza.'}],
          'worked_example': {'kicker_en': 'Faded Worked Example · Full → Partial → Your Turn',
                             'kicker_es': 'Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno',
                             'title_en': 'Evaluate Sakaguchi–Kuramoto Locking & Phase Speed',
                             'title_es': 'Evalúa el Bloqueo de Sakaguchi–Kuramoto y la Velocidad de Fase',
-                            'intro_en': 'Above K_c = 2γ / cos(α) = 7.255 rad/s, r = √(1 − K_c/K) and '
-                                        'v_wave = λ_0 f_coll with assumed λ_0 = 24 μm.',
-                            'intro_es': 'Sobre K_c = 2γ / cos(α) = 7.255 rad/s, r = √(1 − K_c/K) y '
-                                        'v_wave = λ_0 f_coll con λ_0 = 24 μm asumida.',
+                            'intro_en': 'Above K_c = 2γ/cos(α) = 7.255 rad/s, r = √(1 − K_c/K) and '
+                                        'v_wave = λ_0 f_coll (λ_0 = 24 μm assumed; educational model, not '
+                                        'clinical or design assessment).',
+                            'intro_es': 'Por encima de K_c = 2γ/cos(α) = 7.255 rad/s, r = √(1 − K_c/K) y '
+                                        'v_wave = λ_0 f_coll (λ_0 = 24 μm asumida; modelo educativo, no de '
+                                        'evaluación clínica ni diseño).',
                             'step1_label_en': 'Step 1 · Full Example (Baseline h_PCL = 7.0 μm, w = 2.0%)',
                             'step1_label_es': 'Paso 1 · Ejemplo Completo (Base h_PCL = 7.0 μm, w = 2.0%)',
                             'step1_body_en': 'Here K = 32.0 rad/s, so r = √(1 − 7.255/32.0) = 0.879. Phase lag '
@@ -238,8 +240,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                              'so r = 0.608, f_coll = 7.77 Hz, and v_wave = 186.5 μm/s (below the '
                                              'r ≥ 0.70 high-coherence mark).',
                             'step2_body_es': 'En h_PCL = 5.6 μm y w = 2.0%, s = 0.60 y K = 11.52 rad/s > K_c, '
-                                             'así que r = 0.608, f_coll = 7.77 Hz y v_wave = 186.5 μm/s (por '
-                                             'debajo de la marca r ≥ 0.70).',
+                                             'así que r = 0.608, f_coll = 7.77 Hz y v_wave = 186.5 μm/s (bajo la '
+                                             'marca de alta coherencia r ≥ 0.70).',
                             'step3_label_en': 'Step 3 · Your Turn (Below Threshold h_PCL = 5.0 μm)',
                             'step3_label_es': 'Paso 3 · Tu Turno (Bajo Umbral h_PCL = 5.0 μm)',
                             'step3_question_en': 'At h_PCL = 5.0 μm and w = 2.0%, K drops to 5.88 rad/s (< K_c). '
@@ -304,10 +306,10 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                         'label_en': 'Only below 1.0 μm',
                                         'label_es': 'Solo por debajo de 1.0 μm',
                                         'correct': False}],
-                           'explain_en': 'Synchronization breaks at h_PCL ≤ 5.17 μm (at w = 2%), while steric '
-                                         'collapse sets s(h) = 0 and f_drive = 0 at h_PCL ≤ 3.5 μm.',
-                           'explain_es': 'La sincronización se rompe en h_PCL ≤ 5.17 μm (con w = 2%), mientras '
-                                         'el colapso estérico fija s(h) = 0 y f_drive = 0 en h_PCL ≤ 3.5 μm.'}]},
+                           'explain_en': 'Locking fails below h_c ≈ 5.17 μm (w = 2%); steric collapse sets '
+                                         's(h) = 0 and f_drive = 0 at h_PCL ≤ 3.5 μm.',
+                           'explain_es': 'El bloqueo cesa bajo h_c ≈ 5.17 μm (w = 2%); el colapso estérico '
+                                         'fija s(h) = 0 y f_drive = 0 en h_PCL ≤ 3.5 μm.'}]},
  'p03': {'slug': 'p03',
          'folio_id': 'P.03',
          'poe': {'kicker_en': 'Predict Before You Play · Diffusion Dynamics',

@@ -286,8 +286,14 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "p02": {
         "headline_en": "Tiny hairs that coordinate without nerves",
         "headline_es": "Pelitos diminutos que se coordinan sin nervios",
-        "support_en": "A clear watery cushion about seven microns deep gives each hair room to stand upright and complete its stroke cleanly.",
-        "support_es": "Un colchón de agua de unas siete micras permite que cada cilio se estire por completo.",
+        "support_en": (
+            "Millions of microscopic hairs line our breathing passages like a living carpet whose job is to sweep dust and debris up toward the throat.",
+            "No nerve connects them. When one hair pushes water during its power stroke, that small wake nudges nearby hairs to follow a split second later.",
+        ),
+        "support_es": (
+            "Millones de pelitos microscópicos cubren nuestras vías respiratorias como una alfombra viva.",
+            "Ningún nervio conecta un pelito con otro. Cuando uno empuja el agua, su pequeña corriente invita al vecino a seguirlo.",
+        ),
     },
     "p03": {
         "headline_en": "Mucus as a dense, tangled fishing net",
