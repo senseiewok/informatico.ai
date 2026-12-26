@@ -1121,33 +1121,36 @@ function a04(pg) {
 // A.05: Sensory Concert Hall Clap Lab
 // =========================================================================
 function a05(pg) {
+  function evalA05Room(alpha) {
+    const t60 = (0.161 * 2400.0) / (-1075.0 * Math.log(1.0 - alpha));
+    const sti = clamp(0.74 - 0.22 * (t60 - 0.62), 0.42, 0.88);
+    return { t60, sti };
+  }
+
   const materials = {
     concrete: {
-      rt60: 2.65,
-      alpha: 0.04,
+      alpha: 0.18,
       scatter: 0.05,
-      en: "Bare Concrete",
-      es: "Concreto Desnudo",
-      descEn: "Long bright echo (RT60 = 2.65 s) — hard walls bounce sound back cleanly.",
-      descEs: "Eco largo y brillante (RT60 = 2.65 s): muros duros reflejan casi toda la energía.",
+      en: "Untreated Hall",
+      es: "Sala sin Tratar",
+      descEn: "Reflective room average (ᾱ = 0.18 → Eyring T_60 = 1.81 s, linear STI = 0.48) — lingering echo blurs syllables.",
+      descEs: "Promedio reflectante (ᾱ = 0.18 → Eyring T_60 = 1.81 s, STI lineal = 0.48): el eco largo mezcla las sílabas.",
     },
     wood: {
-      rt60: 1.15,
-      alpha: 0.22,
+      alpha: 0.44,
       scatter: 0.72,
       en: "Wood Diffusers",
       es: "Difusores de Madera",
-      descEn: "Warm balanced hall (RT60 = 1.15 s) — carved timber scatters rays smoothly without harsh slap.",
-      descEs: "Sala cálida y equilibrada (RT60 = 1.15 s): los difusores de madera dispersan el sonido.",
+      descEn: "Folio reference room (ᾱ = 0.44 → Eyring T_60 = 0.62 s, linear STI = 0.74) — perforated coffers absorb and scatter.",
+      descEs: "Sala de referencia (ᾱ = 0.44 → Eyring T_60 = 0.62 s, STI lineal = 0.74): los casetones absorben y dispersan.",
     },
     velvet: {
-      rt60: 0.35,
-      alpha: 0.65,
+      alpha: 0.64,
       scatter: 0.25,
       en: "Heavy Velvet",
       es: "Terciopelo Pesado",
-      descEn: "Dry quiet room (RT60 = 0.35 s) — soft folds soak up sound energy in milliseconds.",
-      descEs: "Sala muy apagada (RT60 = 0.35 s): las cortinas absorben la energía en milisegundos.",
+      descEn: "High-absorption lining (ᾱ = 0.64 → Eyring T_60 = 0.35 s, linear STI = 0.80) — rapid decay (over-dead losses unmodeled).",
+      descEs: "Alta absorción (ᾱ = 0.64 → Eyring T_60 = 0.35 s, STI lineal = 0.80): caída rápida (sin modelar sala sorda).",
     },
   };
 
@@ -1161,9 +1164,9 @@ function a05(pg) {
 
   pg.addToggleGroup({
     options: [
-      { id: "concrete", labelEn: "Concrete", labelEs: "Concreto" },
-      { id: "wood", labelEn: "Wood Diffusers", labelEs: "Madera" },
-      { id: "velvet", labelEn: "Velvet", labelEs: "Terciopelo" },
+      { id: "concrete", labelEn: "Untreated (ᾱ = 0.18)", labelEs: "Sin tratar (ᾱ = 0.18)" },
+      { id: "wood", labelEn: "Wood Diffusers (ᾱ = 0.44)", labelEs: "Madera (ᾱ = 0.44)" },
+      { id: "velvet", labelEn: "Velvet (ᾱ = 0.64)", labelEs: "Terciopelo (ᾱ = 0.64)" },
     ],
     value: finish,
     onChange: (next) => {
@@ -1174,11 +1177,12 @@ function a05(pg) {
 
   function triggerClap(playSound = true) {
     const m = materials[finish];
+    const { t60 } = evalA05Room(m.alpha);
     if (playSound) {
-      pg.audio.playClap({ rt60: m.rt60 });
+      pg.audio.playClap({ rt60: t60 });
     }
     if (pg.reducedMotion()) {
-      clapAge = Math.min(0.45, m.rt60 * 0.25);
+      clapAge = Math.min(0.45, t60 * 0.25);
       clapping = false;
     } else {
       clapAge = 0;
@@ -1227,9 +1231,10 @@ function a05(pg) {
     pg.clear();
 
     const m = materials[finish];
+    const { t60: rt60, sti } = evalA05Room(m.alpha);
     if (clapping && dt > 0 && !pg.reducedMotion()) {
       clapAge += dt;
-      if (clapAge > m.rt60 + 0.3) clapping = false;
+      if (clapAge > rt60 + 0.3) clapping = false;
     }
 
     pg.text(
@@ -1368,7 +1373,7 @@ function a05(pg) {
     c2d.beginPath();
     for (let s = 0; s <= 60; s++) {
       const t = (s / 60) * 3.0;
-      const db = Math.min(65, (60 * t) / m.rt60);
+      const db = Math.min(65, (60 * t) / rt60);
       const sx = lerp(px0, px1, t / 3.0);
       const sy = lerp(py0, py1, db / 65);
       if (s === 0) c2d.moveTo(sx, sy);
@@ -1384,9 +1389,8 @@ function a05(pg) {
     const curX = lerp(px0, px1, tCur / 3.0);
     pg.line(curX, py0, curX, py1, pal.verdigris, 1.5);
 
-    const sti = clamp(0.86 - 0.14 * m.rt60, 0.38, 0.92);
-    pg.text(`RT60: ${m.rt60.toFixed(2)} s`, gx + 20, gy + 244, { size: 12, font: "mono", color: pal.ink });
-    pg.text(`ᾱ = ${m.alpha.toFixed(2)} · STI = ${sti.toFixed(2)}`, gx + 20, gy + 266, { size: 11, font: "mono", color: pal.slate });
+    pg.text(`T_60: ${rt60.toFixed(2)} s`, gx + 20, gy + 244, { size: 12, font: "mono", color: pal.ink });
+    pg.text(`ᾱ = ${m.alpha.toFixed(2)} · STI (lin.) = ${sti.toFixed(2)}`, gx + 20, gy + 266, { size: 11, font: "mono", color: pal.slate });
     pg.pill(pg.L(m.en, m.es), gx + gw / 2, gy + 286, {
       align: "center",
       fill: finish === "concrete" ? pal.prussian : finish === "wood" ? pal.sienna : pal.verdigris,

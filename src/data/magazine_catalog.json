@@ -2728,6 +2728,7 @@
       },
       {
         "folio_id": "A.05",
+        "reference_only_verifier": true,
         "slug": "a05",
         "pillar": "architecture",
         "category_code": "A",
@@ -2737,9 +2738,9 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.2",
         "status_badge": "REDATED REV 1.2",
-        "primary_kernel": "tools/folios/architecture/a05.py",
-        "kernel_verdict": "Not independently verified",
-        "kernel_verdict_es": "Sin verificación independiente",
+        "primary_kernel": "skills/architecture/a05/verify_a05_sabine_eyring_qrd.py",
+        "kernel_verdict": "Checked against stdlib Sabine–Eyring & QRD script",
+        "kernel_verdict_es": "Comprobado con el script stdlib de Sabine–Eyring y QRD",
         "colophon": {
           "identifier": "A.05 · Architectural Acoustics · Teaching Model",
           "kernels": "T_60,Eyring = 0.62 s (model) · Linear Surrogates: STI = 0.74, C_50 = +4.8 dB",
@@ -2802,8 +2803,8 @@
           "description": "Explanatory architectural-acoustics companion for Sabine and Eyring decay, Schroeder QRD diffusers, and linear clarity surrogates. Explanation only, not a design method.",
           "rules": [
             "Scope caveat (untested, not verified) — explanation only, not an architectural or room-acoustics design method; none of its numbers may be used on a real room or structure.",
-            "Eyring decay and linear surrogates — under stated assumptions (V = 2,400 m^3, S = 1,075 m^2, alpha_bar = 0.44), Eyring T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (DOI 10.1121/1.1915175) estimates 0.62 s (Sabine 0.82 s); STI (0.67 at 0.32 vs 0.69 at 0.34) and C_50 are linear T_60 caveats, not IEC 60268-16 or ISO 3382-1 values.",
-            "Schroeder wells and fixed readout — prime-p depths d_n = (n^2 mod p) * c / (2 p f_0) follow DOI 10.1121/1.382601; Slider 2 (odd 5..23, composite 9, 15, 21) updates its p label and schematic 3D wave/lens amplitude without changing T_60, while Readout 4 is fixed text."
+            "Eyring decay and linear surrogates — under stated assumptions (V = 2,400 m^3, S = 1,075 m^2, alpha_bar = 0.44), Eyring T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (DOI 10.1121/1.1915175) estimates 0.62 s (Sabine 0.82 s); STI (0.67 at 0.32 vs 0.69 at 0.34) and C_50 are monotonic linear T_60 caveats, not IEC 60268-16 or ISO 3382-1 values.",
+            "Schroeder 1D phase grating and fixed readout — for odd modulus N >= 3, depths d_n = (n^2 mod N) * c / (2 N f_0) (DOI 10.1121/1.382601) make harmonic m in 1..N-1 spatially flat if and only if gcd(m, N) = 1 (all m = 1..N-1 flat when N is an odd prime; composite odd 9, 15, 21 extinguish 12, 64, 120 orders), and Readout 4 is fixed text."
           ]
         },
         "revisions": [
@@ -2834,13 +2835,15 @@
         "word_count": "3,850 WORDS",
         "scite": {
           "doi": "10.1121/1.1915175",
-          "fetched_on": "2026-12-23",
-          "citing_publications": 254,
+          "fetched_on": "2026-12-26",
+          "citing_publications": 258,
+          "total_smart_citations": 98,
           "supporting": 4,
           "mentioning": 84,
           "contrasting": 0,
+          "unclassified": 10,
           "retracted": false,
-          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-23; Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for Eyring, Reverberation Time in \"Dead\" Rooms (DOI 10.1121/1.1915175): 254 citing publications (distinct from 88 classified citation statements — 4 supporting, 84 mentioning, 0 contrasting — out of 98 total smart citations including 10 unclassified) and no retraction notice. Does not verify this folio's untested estimates."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-26; Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for Eyring, Reverberation Time in \"Dead\" Rooms (DOI 10.1121/1.1915175): 258 citing publications (distinct from 88 classified citation statements — 4 supporting, 84 mentioning, 0 contrasting — out of 98 total smart citations including 10 unclassified) and no retraction notice. Does not check this folio's untested estimates."
         },
         "headline": "Why talking in a tiled bathroom is tiring",
         "headline_es": "Por qué cansa platicar en un baño con azulejos"

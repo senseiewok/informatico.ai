@@ -756,12 +756,10 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
          'micro_checks': [{'id': 'a05-c1',
                            'kicker_en': 'What Breaks If…? · Retrieval Check 1',
                            'kicker_es': '¿Qué Se Rompe Si…? · Reto de Memoria 1',
-                           'question_en': 'What happens to the Speech Transmission Index (STI) if the '
-                                          "reverberation time increases significantly beyond the model's "
-                                          '0.62 s?',
-                           'question_es': '¿Qué pasa con el Índice de Transmisión del Habla (STI) si el '
-                                          'tiempo de reverberación aumenta significativamente más allá de '
-                                          'los 0.62 s del modelo?',
+                           'question_en': 'What happens to the illustrative linear STI surrogate if modeled '
+                                          'Eyring reverberation time rises well above 0.62 s?',
+                           'question_es': '¿Qué pasa con el sustituto lineal ilustrativo de STI si el tiempo '
+                                          'de reverberación de Eyring sube muy por encima de 0.62 s?',
                            'choices': [{'id': 'a',
                                         'label_en': 'It improves',
                                         'label_es': 'Mejora',
@@ -774,12 +772,12 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                         'label_en': 'It decreases',
                                         'label_es': 'Disminuye',
                                         'correct': True}],
-                           'explain_en': 'Higher reverberation times cause late reflections to smear '
-                                         'consonants, reducing the STI and making speech harder to '
-                                         'understand.',
-                           'explain_es': 'Tiempos de reverberación más altos provocan que las reflexiones '
-                                         'tardías emborronen las consonantes, reduciendo el STI y haciendo '
-                                         'que el habla sea más difícil de entender.'},
+                           'explain_en': 'In the folio surrogate clamp(0.74 − 0.22[T_60 − 0.62], 0.42, 0.88), '
+                                         'longer modeled T_60 lowers the score (an illustrative linear proxy, '
+                                         'not an IEC 60268-16 measurement).',
+                           'explain_es': 'En el sustituto del folio clamp(0.74 − 0.22[T_60 − 0.62], 0.42, 0.88), '
+                                         'un T_60 modelado más largo reduce el puntaje (estimación lineal '
+                                         'ilustrativa, no medición IEC 60268-16).'},
                           {'id': 'a05-c2',
                            'kicker_en': 'What Breaks If…? · Retrieval Check 2',
                            'kicker_es': '¿Qué Se Rompe Si…? · Reto de Memoria 2',

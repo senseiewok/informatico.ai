@@ -1558,23 +1558,44 @@ export function initPlateSolvers(scope = document) {
           Number.isFinite(rawP) && rawP >= 5.0 && rawP <= 23.0
             ? 5 + 2 * Math.floor((rawP - 5.0) / 2.0 + 0.5)
             : 13;
-        if (riseLabel) riseLabel.textContent = `α_bar = ${alpha.toFixed(2)}`;
+        const docLang = (document.documentElement?.getAttribute("lang") || "en").toLowerCase();
+        const isEs = docLang.startsWith("es");
+        const alphaStr = alpha.toFixed(2);
+        if (riseLabel) riseLabel.textContent = `α_bar = ${alphaStr}`;
         if (loadLabel) loadLabel.textContent = `p = ${pQrd}`;
-        if (inlineRise) inlineRise.textContent = `α_bar = ${alpha.toFixed(2)}`;
+        if (inlineRise) {
+          inlineRise.textContent = `α_bar = ${alphaStr}`;
+          inlineRise.setAttribute("aria-valuenow", alphaStr);
+          inlineRise.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Coeficiente medio de absorción igual a ${alphaStr}`
+              : `Mean acoustic absorption coefficient equals ${alphaStr}`
+          );
+        }
         const t60 = (0.161 * 2400.0) / (-1075.0 * Math.log(1.0 - alpha));
         const sti = Math.min(0.88, Math.max(0.42, 0.74 - 0.22 * (t60 - 0.62)));
         const c50Val = 4.8 - 6.5 * (t60 - 0.62);
         const t60Str = t60.toFixed(2);
         const stiStr = sti.toFixed(2);
-        const c50Str = c50Val.toFixed(1);
+        const rawC50 = c50Val.toFixed(1);
+        const c50Str = Number(rawC50) === 0 ? "0.0" : rawC50;
         const meetsSti = Number(stiStr) >= 0.68;
-        const r0Txt = `${t60Str} s (vs 1.85 s illustrative untreated)`;
+        const r0Txt = isEs
+          ? `${t60Str} s (vs 1.85 s sin tratar, ilustrativo)`
+          : `${t60Str} s (vs 1.85 s illustrative untreated)`;
         if (thrustOut) thrustOut.textContent = r0Txt;
         if (kernOut) {
-          kernOut.textContent = `${stiStr} (${meetsSti ? "folio target ≥ 0.68" : "below folio target 0.68"})`;
+          kernOut.textContent = isEs
+            ? `${stiStr} (${meetsSti ? "meta del folio ≥ 0.68" : "bajo meta del folio 0.68"})`
+            : `${stiStr} (${meetsSti ? "folio target ≥ 0.68" : "below folio target 0.68"})`;
         }
         if (outR2) outR2.textContent = `${Number(c50Str) >= 0 ? "+" : ""}${c50Str} dB`;
-        if (statusOut) statusOut.textContent = "FIXED TEXT · ILLUSTRATIVE MODEL ESTIMATES (NOT MEASURED)";
+        if (statusOut) {
+          statusOut.textContent = isEs
+            ? "TEXTO FIJO · ESTIMACIONES ILUSTRATIVAS DEL MODELO (NO MEDIDAS)"
+            : "FIXED TEXT · ILLUSTRATIVE MODEL ESTIMATES (NOT MEASURED)";
+        }
         if (statusBox) statusBox.setAttribute("data-alert", meetsSti ? "false" : "true");
         const eyringCurve = document.getElementById("tp-svg-stage-1");
         const eyringLbl = document.getElementById("tp-a05-eyring-label");
@@ -1592,7 +1613,9 @@ export function initPlateSolvers(scope = document) {
           eyringCurve.setAttribute("d", `M 60 36 L ${xEnd} 182`);
         }
         if (eyringLbl) {
-          eyringLbl.textContent = `Eyring: ${t60Str} s · STI ${stiStr} (illus.)`;
+          eyringLbl.textContent = isEs
+            ? `Eyring: ${t60Str} s · STI ${stiStr} (ilustr.)`
+            : `Eyring: ${t60Str} s · STI ${stiStr} (illus.)`;
         }
         syncSvgStageTelemetry("a05", r0Txt);
         return;
@@ -2838,7 +2861,7 @@ export function initPlateSolvers(scope = document) {
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       window.addEventListener("tp-lang-change", () => {
         const active = getActiveSlug() || "a01";
-        if (active === "a07" || active === "a13" || active === "a18" || active === "a19") updateArch();
+        if (active === "a05" || active === "a07" || active === "a13" || active === "a18" || active === "a19") updateArch();
       });
     }
     const initArchSlug = getActiveSlug() || "a01";
