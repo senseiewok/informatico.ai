@@ -284,7 +284,7 @@ LONGFORM_DATA = {
         'bolt pries sideways. Builders in bamboo regions answered that fragility with tight fiber lashings and '
         'slender wooden pins that slip slightly under a sudden squall. When a corner joint yields gently before the '
         'stalk cracks, the frame leans with the wind and recovers. Make the metal fastener stiffer than the hollow '
-        'wall around it, however, and a storm gust splits the stalk lengthwise. Riding out the gust depends on '
+        'wall around it, however, and a storm gust can split the stalk lengthwise. Riding out the gust depends on '
         'letting the joint bend first.'
     ),
     'act1_plain_bridge': (

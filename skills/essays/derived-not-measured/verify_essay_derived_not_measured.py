@@ -160,8 +160,6 @@ def main(argv: list[str] | None = None) -> int:
                 last_word = re.findall(r"[\wÀ-ÿ]+", s_desc)[-1].lower()
                 assert last_word not in DANGLING_WORDS, f"SEO desc_{lang_tag} ends on dangling word {last_word!r}"
 
-            # Predict block check
-
             _assert_parity(mod, "reading_time", essay["reading_time_en"], essay["reading_time_es"])
             _assert_parity(mod, "standfirst", essay["standfirst_en"], essay["standfirst_es"])
             _assert_parity(mod, "card_dek", essay["card_dek_en"], essay["card_dek_es"])

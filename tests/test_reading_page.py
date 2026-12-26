@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import html
+import contextlib
+import io
 import json
 import re
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -132,6 +135,26 @@ class ReadingPageTests(unittest.TestCase):
     def test_no_review_is_claimed_that_the_page_cannot_show(self) -> None:
         for path, text in self.pages.items():
             self.assertNotRegex(text, r'tp-council-verdict"[^>]*>(?:Approved|Aprobado por)', path)
+
+    def test_every_article_has_its_own_next_sentence_in_both_languages(self) -> None:
+        lines = json.loads((ROOT / "data" / "next-lines.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(lines), set(LONGFORM))
+        for slug, two in lines.items():
+            self.assertEqual(sorted(two), ["en", "es"], slug)
+            for text in two.values():
+                self.assertTrue(6 <= len(text.split()) <= 30 and text.endswith((".", "?")), f"{slug}: {text}")
+                self.assertNotRegex(text, r"^(But|Yet|And|Pero|Sin embargo|Everyday analogy|Analog)", slug)
+            self.assertIsNone(USTED.search(two["es"]), slug)
+
+    def test_a_planted_run_that_crashes_is_not_called_a_catch(self) -> None:
+        import standalone_checkers as C
+        for error, last in ((NameError("gone"), "BROKEN"), (ZeroDivisionError(), "BROKEN"), (AssertionError("wrong"), "FAIL, as it should")):
+            scope = {"TITLE": "", "PAGE": "", "NOT_CHECKED": "", "EXPECTED": [], "main": mock.Mock(side_effect=error)}
+            exec("import contextlib, io, json, sys\n" + C.REPORT, scope)
+            out = io.StringIO()
+            with mock.patch.object(sys, "argv", ["x", "--planted-defect"]), contextlib.redirect_stdout(out):
+                scope["report"]()
+            self.assertTrue(out.getvalue().strip().splitlines()[-1].startswith(last), out.getvalue())
 
     def test_spanish_timelines_are_in_spanish_and_say_the_same(self) -> None:
         rows = {s: [" — ".join(r[1:]) for r in d["chronology"]] for s, d in [

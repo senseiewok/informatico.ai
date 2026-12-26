@@ -345,7 +345,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "Bacterias que hacen fertilizante a temperatura ambiente",
         "support_en": "Yet right under our feet, tiny soil microbes make that same fertilizer gently at room temperature.",
         "support_es": (
-            "consideren que la mitad del nitrógeno en nuestros cuerpos proviene de gigantescas fábricas industriales que queman combustibles fósiles a cuatrocientos cincuenta grados para producir fertilizantes.",
+            "considera que la mitad del nitrógeno en nuestros cuerpos proviene de gigantescas fábricas industriales que queman combustibles fósiles a cuatrocientos cincuenta grados para producir fertilizantes.",
             "Sin embargo, bajo nuestros pies, diminutas bacterias del suelo realizan esa misma tarea química a temperatura ambiente y sin contaminar.",
         ),
     },

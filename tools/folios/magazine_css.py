@@ -477,19 +477,18 @@ MAGAZINE_CSS = """
   .tp-body .tp-pg-btn[aria-pressed] {
     padding-inline: 0.2rem;
     border: 0;
+    border-bottom: 2px solid transparent;
     background: none;
     color: var(--tp-graphite);
   }
 
   .tp-body .tp-pg-btn[aria-pressed="true"] {
-    box-shadow: inset 0 -2px 0 var(--tp-ink);
+    border-bottom: 2px solid var(--tp-ink);
     color: var(--tp-ink);
   }
 
   .tp-body .tp-pg-btn[aria-pressed]:hover {
     color: var(--tp-ink);
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
   }
 
   /* Links that were drawn as chips */
@@ -677,8 +676,19 @@ MAGAZINE_CSS = """
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    object-position: left center;
+    object-position: center;
     margin-bottom: 1rem;
+  }
+
+  .tp-special-img[src*="t00.png"] {
+    object-position: left;
+  }
+
+  /* A see-through line turns solid in high-contrast mode, so only the chosen word keeps one there */
+  @media (forced-colors: active) {
+    .tp-body .tp-pg-btn[aria-pressed="false"] {
+      border-bottom: 0;
+    }
   }
 
   .tp-special-head {

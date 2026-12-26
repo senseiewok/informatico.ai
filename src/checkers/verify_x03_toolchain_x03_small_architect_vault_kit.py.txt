@@ -1748,7 +1748,7 @@ def _value(result, path):
 
 
 # Errors that mean the program itself broke, not that a check said no.
-CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError)
+CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError, ArithmeticError)
 
 
 class _Capture(io.StringIO):

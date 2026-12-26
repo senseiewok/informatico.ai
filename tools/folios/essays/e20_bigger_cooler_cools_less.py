@@ -794,7 +794,7 @@ ESSAY: dict = {
         },
     ],
     "boundary_en": "This page studies formulas. It is not design advice. Size real equipment with a qualified engineer and the maker's data.",
-    "boundary_es": "Esta página estudia fórmulas. No es una guía de diseño. Dimensiona equipo real con un ingeniero o una ingeniera y los datos del fabricante.",
+    "boundary_es": "Esta página estudia fórmulas. No es una guía de diseño. Dimensiona equipo real con un ingeniero o una ingeniera con experiencia y los datos del fabricante.",
     "sidenotes": [
         {
             "label_en": "Size, or NTU",

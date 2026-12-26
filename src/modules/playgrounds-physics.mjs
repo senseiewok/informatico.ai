@@ -1295,8 +1295,8 @@ function p06(pg) {
       );
     } else if (longTime !== null) {
       syncInsight(
-        `Both escaped! Short: ${shortTime.toFixed(1)}s vs. Long: ${longTime.toFixed(1)}s — 4× length costs ~16× escape time.`,
-        `¡Ambas escaparon! Corta: ${shortTime.toFixed(1)} s vs. Larga: ${longTime.toFixed(1)} s — cuadruplicar el largo cuesta ~16× tiempo.`
+        `Both escaped! Short: ${shortTime.toFixed(1)}s vs. Long: ${longTime.toFixed(1)}s — 4× the length, ~16× the time to cross the same maze. To leave its own, longer tube, the rule gives 64×.`,
+        `¡Ambas escaparon! Corta: ${shortTime.toFixed(1)} s vs. Larga: ${longTime.toFixed(1)} s — 4 veces más larga, ~16 veces más tiempo en el mismo laberinto. Para salir de su propio tubo, que es más largo, la regla da 64 veces.`
       );
     } else {
       syncInsight(

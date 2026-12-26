@@ -236,7 +236,7 @@ LONGFORM_DATA = {
         'That stalled water plunges straight down toward the riverbed. At the bottom, the downward jet curls around '
         'both flanks like a horseshoe and sweeps loose sand grains out of the hole. In mild currents below the '
         'threshold that moves open riverbed sand, the vortex carves a clean pit without fresh sand washing in from '
-        'upstream. Digging that pit to its deepest possible level takes many days of steady flow. Real rainstorms '
+        'upstream. Digging that pit to its deepest possible level takes weeks of steady flow. Real rainstorms '
         'rarely hold peak speed that long. Roughly half of the final pit depth forms during the opening hours, then '
         'excavation slows sharply as the crater widens. A formula that leaves out grain size or storm duration can therefore give a deeper hole than one short flood digs. Design keeps that margin, and nothing on this page may be used to assess or reduce the design scour depth at a real bridge. Pairing sediment '
         'threshold rules with flood duration tracks how deep the pit grows before the storm recedes.'

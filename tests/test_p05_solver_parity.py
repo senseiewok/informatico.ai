@@ -333,7 +333,7 @@ console.log(JSON.stringify({{ en: await runLang('en'), es: await runLang('es-MX'
         self.assertIn("The analogy stops at", p05.LONGFORM_DATA["act2_analogy"])
         self.assertIn("La analogía termina en", p05.ES_TRANSLATION["act2_analogy_es"])
 
-        # Built pages must meet Law 21 CI depth (>= 4200 loose <p[^>]*> words, >= 52 <p>) while being strictly shorter than baseline under both strict <p> and loose <p[^>]*> counts.
+        # Built pages must keep their depth (the floors below, lowered on 2026-12-25 when the quiz and shared filler left the page; >= 52 <p>) while being strictly shorter than baseline under both strict <p> and loose <p[^>]*> counts.
         en_txt = EN_HTML.read_text(encoding="utf-8")
         es_txt = ES_HTML.read_text(encoding="utf-8")
         en_paras = re.findall(r"<p[^>]*>(.*?)</p>", en_txt, re.S)

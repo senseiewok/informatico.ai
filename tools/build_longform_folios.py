@@ -2641,6 +2641,7 @@ def next_plate(rel_res: str, slug: str) -> str:
     return f'<img class="tp-next-img" src="{plate_src(rel_res + "/plates/", slug)}" width="1280" height="720" alt="" loading="lazy" decoding="async">' if plate_exists(slug) else ""
 
 
+NEXT_LINES = json.loads((ROOT / "data" / "next-lines.json").read_text(encoding="utf-8"))
 CHRONOLOGY_ES = json.loads((ROOT / "data" / "chronology-es.json").read_text(encoding="utf-8"))
 
 
@@ -2658,9 +2659,9 @@ def plain_quote(text: str) -> str:
 def next_item(rel_res: str, path: str, slug: str, title_en: str, title_es: str, why: tuple[str, str]) -> dict:
     """A neighbour as its plain headline and the first sentence of its own "Why it matters", in both languages or not at all."""
     line = {"line_en": first_sentence(decf(why[0])), "line_es": first_sentence(decf(why[1]))}
+    if slug in NEXT_LINES:  # the 69 articles have a sentence written for this card (data/next-lines.json)
+        line = {f"line_{k}": v for k, v in NEXT_LINES[slug].items()}
     entry = HEADLINES.get(slug)
-    if entry and not (line["line_en"] and line["line_es"]):  # that sentence is too long for a card: use the one behind the headline
-        line = {f"line_{k}": v if isinstance(v, str) else v[-1] for k, v in (("en", entry["support_en"]), ("es", entry["support_es"]))}
     if not entry:
         return {"href": _href(rel_res, path), "title_en": title_en, "title_es": title_es, "image": next_plate(rel_res, slug), **line}
     return {"href": _href(rel_res, path), "title_en": entry["headline_en"], "title_es": entry["headline_es"],

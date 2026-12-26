@@ -189,7 +189,7 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
                 ('1997–2003',
                  'Alexei Kitaev formulates toric/surface topological quantum error-correcting '
                  'codes and non-Abelian anyon braiding.'),
-                ('2008–2017',
+                ('2017',
                  'Reiher et al. estimate the resources a fault-tolerant quantum computer would need to study the FeMoCo cluster of nitrogenase.'),
                 ('2024–2026',
                  'Below-threshold surface-code logical qubits are demonstrated (DOI 10.1038/s41586-024-08449-y), and open-source quantumlib/Stim + pyscf/pyscf + Qiskit/qiskit pipelines let anyone rehearse catalytic QPE resource estimates.')],
@@ -324,15 +324,13 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
                       "fertilizer gently at room temperature. Human chemists want to copy nature's "
                       "green recipe, but simulating the enzyme's dancing electrons requires "
                       'tracking more numbers than there are atoms in the solar system. Classical '
-                      'computers hit a brick wall. A quantum computer could easily crack this '
-                      'calculation because it speaks the native language of quantum physics. '
+                      'computers hit a brick wall. A large, reliable quantum computer might manage this calculation because it speaks the native language of quantum physics. '
                       'However, real-world quantum hardware is notoriously fragile. Stray heat and '
                       'electromagnetic vibrations constantly scramble delicate quantum bits. '
                       'Quantum error correction solves this riddle through brilliant teamwork. By '
                       'grouping hundreds of physical bits into a protective collective code, we '
                       'can monitor and fix hardware mistakes without ever disturbing the '
-                      'underlying chemical calculation. This unlocks clean, room-temperature '
-                      'fertilizer for our planet.',
+                      'underlying chemical calculation. One day that could help chemists search for cleaner, room-temperature fertilizer.',
  'act1_stakes': 'From the 1909 Haber–Bosch bench experiments to modern density functional theory, '
                 'computational chemistry has struggled against the exponential curse of quantum '
                 'entanglement. Classical supercomputers rely on mean-field approximations that '
@@ -426,28 +424,24 @@ META_3D = ('Kitaev Surface-Code Threshold & FeMoCo QPE Energy Surface',
 ES_TRANSLATION = {'title_es': 'Computación Cuántica Tolerante a Fallos y Fijación Limpia de Nitrógeno: '
              'Estabilizadores de Código de Superficie, Trenzado de Anyones y FeMoCo',
  'subtitle_es': 'Continuando los Folios P.05 y P.10: cómo los códigos de superficie en Stim, el '
-                'trenzado no abeliano y la simulación cuántica en PySCF permiten diseñar '
-                'fertilizantes a temperatura ambiente sin combustibles fósiles.',
+                'trenzado no abeliano y la simulación cuántica en PySCF podrían orientar algún día la búsqueda de fertilizantes a temperatura ambiente.',
  'why_es': 'La mitad del nitrógeno en tu ADN viene de fábricas a 450 °C que emiten el 1.8% del CO2 '
            'mundial, pero una bacteria del suelo lo produce a temperatura ambiente; la corrección '
            'de errores cuánticos funciona como un director de coro que detecta desafinaciones sin '
            'colapsar la nota para copiar esa receta natural.',
  'bridge_es': 'Los estabilizadores conmutativos [A_s, B_p] = 0 en quantumlib/Stim suprimen '
               'exponencialmente el error lógico bajo el umbral del 1%.',
- 'plain_es': 'En palabras sencillas, consideren que la mitad del nitrógeno en nuestros cuerpos '
+ 'plain_es': 'En palabras sencillas, considera que la mitad del nitrógeno en nuestros cuerpos '
              'proviene de gigantescas fábricas industriales que queman combustibles fósiles a '
              'cuatrocientos cincuenta grados para producir fertilizantes. Sin embargo, bajo '
              'nuestros pies, diminutas bacterias del suelo realizan esa misma tarea química a '
              'temperatura ambiente y sin contaminar. Los químicos del mundo sueñan con copiar esa '
              'receta natural, pero simular los electrones entrelazados de la enzima bacteriana '
              'requiere manejar más números que todos los átomos del sistema solar: las '
-             'computadoras clásicas quedan completamente paralizadas. Las computadoras cuánticas '
-             'pueden resolver este enigma porque operan con las mismas leyes que los átomos, pero '
-             'sus componentes físicos son extremadamente frágiles ante el ruido y el calor. La '
+             'computadoras clásicas quedan completamente paralizadas. Una computadora cuántica grande y confiable quizá podría hacer este cálculo porque opera con las mismas leyes que los átomos, pero sus componentes físicos son extremadamente frágiles ante el ruido y el calor. La '
              'corrección de errores cuánticos resuelve este dilema mediante un ingenioso trabajo '
              'en equipo: agrupa cientos de bits físicos en una malla protectora que detecta y '
-             'repara fallas sobre la marcha sin alterar el cálculo. Esto abrirá la puerta a '
-             'fertilizantes limpios y ecológicos para alimentar al planeta.',
+             'repara fallas sobre la marcha sin alterar el cálculo. Algún día eso podría ayudar a buscar fertilizantes más limpios.',
  'deep_es': 'La física profunda de los códigos de superficie de Kitaev radica en el principio de '
             'paridad sin colapso de la función de onda. El primer control ajusta la distancia '
             'topológica del código d; al aumentar el tamaño de la cuadrícula, se requieren cadenas '
