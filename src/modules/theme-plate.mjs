@@ -110,16 +110,6 @@ export function applyMagazineLanguage(isEs, scope = document) {
       : "About this illustration";
   });
 
-  const lensLabels = isEs
-    ? ["1 · Superficie 3D", "2 · Retrato de Fase", "3 · Listón de Conservación", "4 · Radar Polar de 6 Ejes"]
-    : ["1 · 3D Surface", "2 · Phase Portrait", "3 · Conservation Ribbon", "4 · 6-Axis Polar Radar"];
-  rootScope.querySelectorAll(".tp-lens-btn[data-lens-mode]").forEach((btn) => {
-    const idx = parseInt(btn.getAttribute("data-lens-mode") || "-1", 10);
-    if (idx >= 0 && idx < lensLabels.length) {
-      btn.textContent = lensLabels[idx];
-    }
-  });
-
   rootScope.querySelectorAll("button[data-skill-download]").forEach((el) => {
     const fn = el.getAttribute("data-skill-download") || "SKILL.md";
     el.textContent = (isEs ? "Descargar SKILL.md (" : "Download SKILL.md (") + fn + ")";
@@ -194,39 +184,71 @@ export function initThemePlate(scope = document) {
     });
   }
 
-  if (typeof window !== "undefined" && document.body && document.body.dataset.scrollProgressBound !== "true") {
-    document.body.dataset.scrollProgressBound = "true";
-    const updateScrollProgress = () => {
-      const docEl = document.documentElement;
-      const scrollTop = window.scrollY || docEl.scrollTop || 0;
-      const maxScroll = Math.max(1, docEl.scrollHeight - docEl.clientHeight);
-      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)).toFixed(1) + "%";
-      docEl.style.setProperty("--tp-scroll-pct", pct);
+  const sectionBar = typeof window === "undefined" ? null : document.querySelector(".tp-act-jump-bar, .tp-essay-jump-bar, .tg-jump-bar");
+  // The Golf GTI, MINI and Sagrada pages keep their own script.
+  if (sectionBar && sectionBar.dataset.markBound !== "true" && !document.body.matches(".cc-page, .sf-page")) {
+    sectionBar.dataset.markBound = "true";
+    const items = [...sectionBar.querySelectorAll('a[href^="#"]')]
+      .map((link) => ({ link, target: document.getElementById(link.getAttribute("href").slice(1)) }))
+      .filter((item) => item.target);
+    let current = null;
+    let queued = false;
+    const mark = () => {
+      queued = false;
+      const line = window.innerHeight * 0.35;
+      let best = null;
+      let bestTop = -Infinity;
+      items.forEach((item) => {
+        if (!item.target.getClientRects().length) return; // inside a closed part
+        const top = item.target.getBoundingClientRect().top;
+        if (top <= line && top > bestTop) {
+          best = item;
+          bestTop = top;
+        }
+      });
+      if (best === current) return;
+      if (current) {
+        current.link.classList.remove("is-active");
+        current.link.removeAttribute("aria-current");
+      }
+      current = best;
+      if (!best) return;
+      best.link.classList.add("is-active");
+      best.link.setAttribute("aria-current", "location");
+      // Slides the bar sideways so the marked word shows. Never moves the page.
+      if (getComputedStyle(sectionBar).position === "sticky" && !sectionBar.contains(document.activeElement)) {
+        const bar = sectionBar.getBoundingClientRect();
+        const word = best.link.getBoundingClientRect();
+        if (word.left < bar.left || word.right > bar.right - 40) sectionBar.scrollLeft += word.left - bar.left - 16;
+      }
     };
-    window.addEventListener("scroll", updateScrollProgress, { passive: true });
-    updateScrollProgress();
+    const ask = () => {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(mark);
+    };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask, { passive: true });
+    mark();
   }
 
-  if (typeof window !== "undefined" && "IntersectionObserver" in window) {
-    const rootScope = scope || document;
-    const actHeadings = rootScope.querySelectorAll("h2[id^='act']");
-    const actPills = rootScope.querySelectorAll(".tp-act-jump-bar .tp-act-pill");
-    if (actHeadings.length > 0 && actPills.length > 0) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.target.id) {
-              const targetHref = "#" + entry.target.id;
-              actPills.forEach((p) => {
-                p.classList.toggle("is-active", p.getAttribute("href") === targetHref);
-              });
-            }
-          });
-        },
-        { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
-      );
-      actHeadings.forEach((h) => obs.observe(h));
-    }
+  // A link that points deep into a page: pictures and fonts can move the page after the browser's own jump, so the
+  // target ends up low. Once everything has loaded, repeat the browser's jump one time. Never after the reader has
+  // touched the page, and never animated.
+  if (typeof window !== "undefined" && window.location.hash.length > 1 && document.documentElement.dataset.hashSettled !== "true") {
+    document.documentElement.dataset.hashSettled = "true";
+    let touched = false;
+    const touch = () => { touched = true; };
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((name) => window.addEventListener(name, touch, { once: true, passive: true }));
+    const settle = () => {
+      if (touched) return;
+      let target = null;
+      try { target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch { target = null; }
+      if (target && target.getClientRects().length) target.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((done) => window.addEventListener("load", done, { once: true }));
+    const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.all([loaded, fonts]).then(() => window.requestAnimationFrame(settle));
   }
 
   const params = new URLSearchParams(window.location.search);

@@ -26,8 +26,8 @@
   --m12-r-cell: 2px;
 
   max-width: 52rem;
-  margin: 2.5rem auto 3rem;
-  padding: 0 1rem;
+  margin: 2.5rem 0 3rem;
+  padding: 0;
   color: var(--m12-ink);
 }
 
@@ -168,7 +168,7 @@
   width: 100%;
   max-width: 25.5rem;
   height: auto;
-  margin: 0 auto;
+  margin: 0;
   overflow: visible;
 }
 
@@ -457,6 +457,10 @@
 
 .m12p-credits {
   border-left: 3px solid var(--m12-credit);
+}
+
+.m12p-series {
+  padding-inline: 0;
 }
 
 .m12p-series ul,
@@ -775,7 +779,7 @@
    at 320 px. Compact pre-Figure-1 vertical spacing keeps Figure 1 well within reach on 320 px screens. */
 @media (max-width: 719px) {
   .m12p {
-    margin: 1rem auto 2rem;
+    margin: 1rem 0 2rem;
     padding: 0;
   }
 
@@ -967,7 +971,7 @@
 .tp-folio-layout.tp-folio-layout--post-m12p {
   grid-template-columns: minmax(0, 1fr);
   max-width: 56rem;
-  margin: 2rem auto 0;
+  margin: 2rem 0 0;
 }
 
 @media (min-width: 1360px) {

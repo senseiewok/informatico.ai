@@ -74,8 +74,9 @@ FOLIO = {
         },
     ],
     'steps': [
-        'Stage 1 (Corridor Filtering, Coelho 2015, DOI 10.4000/ambiances.606): In Casa Gilardi (1976), '
-        'yellow corridor glass filters short-wave blue daylight; 582 nm is an unmeasured model choice.',
+        ('Stage 1 (Corridor Spectral Filtering, λ ≈ 582 nm): In Casa Gilardi (1975–1977; Zanco 2001), '
+           'daylight passing yellow glazing loses short-wave blue light; '
+           'about 582 nm is an illustrative dominant wavelength.'),
         'Stage 2 (Kubelka–Munk Reflectance, DOI 10.1364/JOSA.38.000448): At K/S = 0.48, thick matte '
         'reflectance R_∞ = 1 / (1 + K/S + √((K/S)² + 2 K/S)) = 0.3889 (0.389 rounded).',
         'Stage 3 (Collapsed Radiosity Series, cf. Goral et al. 1984, DOI 10.1145/800031.808601): With '
@@ -167,53 +168,58 @@ FOLIO = {
     ],
     'volume': 4,
     'volume_code': 'VOL. 04',
-    'reading_time': '19 MIN READ',
-    'word_count': '4,280 WORDS',
+    'reading_time': '9 MIN READ',
+    'word_count': '2,310 WORDS',
     'scite': dict(_SCITE_RECORD),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '19 MIN READ',
-    'word_count': '4,280 WORDS',
+    'reading_time': '9 MIN READ',
+    'word_count': '2,310 WORDS',
     'scite': dict(_SCITE_RECORD),
     'why_it_matters': (
-        'Sunlight hitting a matte colored courtyard wall does not stop at one surface: porous lime grains scatter '
-        'filtered light across neighboring planes, while calm water actually reflects like a mirror.'
-    ),
-    'act1_title': "Act I — Luis Barragán's Courtyard Walls, Chucho Reyes, Josef Albers & Diffuse Light",
+     'A lime plaster wall stays porous, so water vapor can pass through and the masonry can dry, and '
+     'its matte surface scatters daylight. Dense film-forming coatings restrict vapor transfer and may '
+     'create specular highlights.'
+ ),
+    'act1_title': 'Act I — A red wall rising from a pool',
     'act1_dropcap': (
-        'In Casa Gilardi in the Tacubaya neighborhood of Mexico City, completed in 1976, a narrow corridor with '
-        'yellow glass leads into a quiet indoor dining room and pool. Inside that room, a freestanding red wall '
-        'rises straight out of blue water while a shaft of Mexican daylight cuts across the surface. Luis Barragán '
-        'trained as an engineer in Guadalajara and spent decades shaping enclosed gardens, rough plastered walls, '
-        'and fountains saturated with mineral color. When he accepted the Pritzker Architecture Prize in 1980, he '
-        'spoke of beauty, silence, solitude, and serenity in architecture. Two close friends helped form that '
-        'visual language: the Guadalajara painter Jesús Reyes Ferreira and the sculptor Mathias Goeritz, who wrote '
-        'a 1953 manifesto calling for emotional architecture. This folio offers an optical explanation of how '
-        'matte colored walls exchange daylight, not an architectural specification or lighting design method.'
-    ),
+     'A freestanding red wall rises from the water of an indoor pool, against blue walls. This is Casa '
+     'Gilardi, in the San Miguel Chapultepec neighborhood of Mexico City, a house by Luis Barragán that '
+     'the Barragan Foundation dates to 1975–1977, and you reach the pool '
+     'along a corridor glazed in yellow. Put two strongly colored walls that close together and a '
+     'question follows: how much of the light on one wall comes straight from the source, and how much arrives after bouncing off the other? Barragán trained as an engineer in Guadalajara and worked with saturated '
+     'mineral walls and enclosed gardens. This page follows daylight as it bounces between two matte '
+     'walls and adds up what the bounces contribute. This folio offers an optical explanation of how matte '
+     'colored walls exchange daylight, not an architectural specification or lighting design method.'
+ ),
     'act1_plain_bridge': (
-        'In plain words: shiny plastic paint behaves like a shallow mirror and throws harsh white glare off a '
-        'smooth surface film. Traditional slaked lime plaster behaves differently as it dries in air. It hardens '
-        'into a microscopic porous network of pale calcite crystals (Cultrone et al. 2005). Sunlight enters that '
-        'rough mineral skin, bounces among crystal grains, and scatters back into the room in all directions '
-        '(Kubelka 1948). Mineral oxide pigments mixed into the wet plaster soak up part of the spectrum and send '
-        'the remaining hues outward. When two matte colored walls face each other across a courtyard or pool '
-        '(Zanco 2001; Coelho 2015), mutual diffuse reflection could transfer color between surfaces (Goral et al. '
-        '1984). Still water actually reflects like a mirror, yet this simplified teaching page treats every '
-        'surface as evenly matte. None of its illustrative figures may be used to specify plaster or lighting in '
-        'a real building.'
-    ),
+     'In plain words: shiny acrylic paint behaves like a shallow mirror, throwing glare off a flat '
+     'plastic film. In the design model here, rough lime plaster carbonates into a porous calcite '
+     'crystal network (Cultrone et al. 2005) that scatters daylight across interior grains (Kubelka '
+     '1948). When two matte colored walls face each other across a courtyard or pool (Zanco 2001), '
+     'mutual diffuse reflection could transfer color between surfaces (Goral et al. 1984). Still water '
+     'actually reflects like a mirror, yet this simplified teaching page treats every surface as evenly '
+     'matte. None of its illustrative figures may be used to specify plaster or lighting in a real building.'
+ ),
     'act1_body': (
-        'Across Casa Estudio (1948), Torres de Satélite (1957–58, with Goeritz; Pelletier 2008, DOI '
-        '10.1111/j.1531-314X.2008.00234.x), Cuadra San Cristóbal (1966–68), and Casa Gilardi (1976; Coelho 2015, '
-        'DOI 10.4000/ambiances.606), Barragán juxtaposed Rosa Mexicano, cobalt, and ochre walls (Zanco 2001). '
-        'At Black Mountain College and Yale, Josef Albers (1963) showed through paper studies that perceived hue '
-        'shifts with neighboring planes. Optical physics models matte coatings by two-flux pigment scattering '
-        '(Kubelka 1948, DOI 10.1364/JOSA.38.000448; Kubelka 1954, DOI 10.1364/JOSA.44.000330) and room color bleed '
-        'by diffuse radiosity (Goral et al. 1984, DOI 10.1145/800031.808601; Cohen & Greenberg 1985, DOI '
-        '10.1145/325165.325171).'
-    ),
+     'Barragán received the 1980 Pritzker Architecture Prize, with an acceptance speech on beauty, '
+     "silence, and serenity. Painter Jesús 'Chucho' Reyes Ferreira and sculptor Mathias Goeritz, whose "
+     "1953 manifesto framed 'emotional architecture', shaped his palette and spatial work. Across Casa "
+     'Estudio (1948), Torres de Satélite (1957–58, with Goeritz), Cuadra San Cristóbal (1966–68), and '
+     'Casa Gilardi (1975–1977), Barragán paired large Rosa Mexicano, cobalt, and ochre planes. At Black '
+     'Mountain College and Yale, Josef Albers (1963) showed through classroom exercises that apparent '
+     'hue and lightness depend on surrounding surfaces.'
+     '\n\n'
+     "Sources for this account: Zanco (2001) for Barragán's training, houses, and palette; Barragán "
+     '(1980) for the speech; Pelletier (2008, DOI 10.1111/j.1531-314X.2008.00234.x) for Goeritz and '
+     'Torres de Satélite. The dominant wavelengths assigned here (about 615 nm, 465 nm, and 582 nm) '
+     'are illustrative model choices, not yet measured in the buildings. In physical rendering, '
+     'diffuse inter-reflection follows Kubelka–Munk two-flux scattering (Kubelka 1948, DOI '
+     '10.1364/JOSA.38.000448; Kubelka 1954, DOI 10.1364/JOSA.44.000330) coupled to the Fredholm '
+     'radiosity integral B(x, λ) = E(x, λ) + ρ(x, λ) ∫ B(y, λ) F(x, y) dA_y (Goral et al. 1984, DOI '
+     '10.1145/800031.808601; Cohen & Greenberg 1985, DOI 10.1145/325165.325171).'
+ ),
     'act1_stakes': (
         'Carbonated aerial and hydraulic lime mortars form porous calcite (Cultrone et al. 2005, DOI '
         '10.1016/j.cemconres.2004.12.012) with water-vapor permeability that lets masonry dry (Isebaert et al. '
@@ -222,10 +228,9 @@ LONGFORM_DATA = {
         'wavelength-dependent inter-reflection (Ruppertsberg & Bloj 2008, DOI 10.3758/BRM.40.1.304).'
     ),
     'pullquote': (
-        'Editorial note: in Casa Gilardi, light exchanged between the freestanding red wall and blue pool '
-        'illustrates diffuse radiosity ideas (Coelho 2015, DOI 10.4000/ambiances.606; Goral et al. 1984, '
-        'DOI 10.1145/800031.808601).'
-    ),
+     "In this page's model, light bouncing between two facing matte walls adds 31.1 percent to what "
+     'arrives directly.'
+ ),
     'chronology': [
         (
             '1931 / 1948',
@@ -243,9 +248,11 @@ LONGFORM_DATA = {
             'contrast (Albers 1963).',
         ),
         (
-            '1976 / 1984',
-            'Barragán completes Casa Gilardi (Coelho 2015, DOI 10.4000/ambiances.606); Goral et al. (1984, '
-            'DOI 10.1145/800031.808601) formulate diffuse radiosity for color bleed.',
+            '1975–77 / 1984',
+            ('Barragán builds Casa Gilardi (Zanco 2001), which the Barragan Foundation dates to '
+                 '1975–1977; '
+                 'Goral et al. (1984, DOI 10.1145/800031.808601) formulate diffuse radiosity for '
+                 'architectural color bleed.'),
         ),
     ],
     'act2_title': 'Act II — Two-Flux Pigment Scattering & Simplified Enclosure Radiosity',
@@ -298,8 +305,10 @@ LONGFORM_DATA = {
         'to tilt the SVG sun shaft across the Rosa Mexicano pier and cobalt pool.',
         'Experiment 2 (Kubelka–Munk Ratio K/S): Vary K/S from 0.12 (R_∞ = 0.616, gain +60.1%) to 1.40 '
         '(R_∞ = 0.218, gain +15.4%) using Kubelka (1948, DOI 10.1364/JOSA.38.000448).',
-        'Experiment 3 (Fixed Text & Specular Limit): Verify that 615/465 nm and Readout 4 stay fixed text; real '
-        'pool water is specular, unlike Lambertian radiosity (Goral et al. 1984, DOI 10.1145/800031.808601).',
+        ('Experiment 3 (Four-Stage Sequence): Step through corridor filtering, '
+                 'Kubelka–Munk scattering, radiosity bounce '
+                 '(Goral et al. 1984, DOI 10.1145/800031.808601), and Torres de Satélite '
+                 'parallax (Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x).'),
     ],
     'act4_title': 'Act IV — Spectral Rendering, Lime Carbonation & Cross-Pillar Color Threads',
     'act4_human_ai': (
@@ -341,11 +350,11 @@ LONGFORM_DATA = {
         'rendering with RADIANCE. Behavior Research Methods. DOI: 10.3758/BRM.40.1.304.',
         'Pelletier, L. (2008). Modeling the Void. Journal of Architectural Education. '
         'DOI: 10.1111/j.1531-314X.2008.00234.x.',
-        'Coelho, A. (2015). The Living Experience as a design content: from concept to appropriation. Ambiances. '
+        'Coelho, C. (2015). The Living Experience as a design content: from concept to appropriation. Ambiances. '
         'DOI: 10.4000/ambiances.606.',
-        'Isebaert, A., De Boever, W., & Cnudde, V. (2016). An empirical method for the estimation of permeability '
-        'in natural hydraulic lime mortars. Materials and Structures. DOI: 10.1617/s11527-016-0829-1.',
-        'Parra-Fernández, S., & Varas-Muriel, M. J. (2025). Petrographic and petrophysical characterization of the '
+        'Isebaert, A., De Boever, W., Cnudde, V., & Van Parys, L. (2016). An empirical method for the estimation '
+        'of permeability in natural hydraulic lime mortars. Materials and Structures. DOI: 10.1617/s11527-016-0829-1.',
+        'Parra-Fernández, C., & Varas-Muriel, M. J. (2025). Petrographic and petrophysical characterization of the '
         'main aerial and hydraulic mortars used in the construction and rehabilitation sectors. Materiales de '
         'Construcción. DOI: 10.3989/mc.2025.379124.',
         'MacAdam, D. L. (1942). Visual Sensitivities to Color Differences in Daylight. Journal of the Optical '
@@ -405,12 +414,12 @@ PLATE_CAPTION = {
 DISPATCH = {
     'kicker': 'ARCHITECTURAL OPTICS TEACHING DISPATCH · BARRAGÁN, ALBERS & KUBELKA–MUNK',
     'headline': "A Kubelka–Munk and Radiosity Reading of Luis Barragán's Architecture of Color",
-    'body': (
-        "Pairing Paul Kubelka's two-flux scattering law (1948, DOI 10.1364/JOSA.38.000448) with diffuse radiosity "
-        "(Goral et al. 1984, DOI 10.1145/800031.808601) and Josef Albers's Interaction of Color (1963), this "
-        'explanatory folio models matte walls inspired by Casa Gilardi (Coelho 2015, DOI 10.4000/ambiances.606): '
-        'R_∞ = 0.389 at K/S = 0.48 and +31.1% gain at assumed F_12 = 0.61. No building was measured.'
-    ),
+    'body': ("Combining Paul Kubelka's two-flux scattering law (1948, DOI 10.1364/JOSA.38.000448), "
+         'diffuse radiosity (Goral et al. 1984, DOI 10.1145/800031.808601), and Josef '
+         "Albers's Interaction of Color (1963), this folio models how matte walls in rooms such "
+         'as Casa Gilardi inter-reflect light: '
+         'R_∞ = 0.389 at K/S = 0.48 and an illustrative +31.1% bounce gain at F_12 = 0.61. '
+         'No building was measured.'),
 }
 
 META_3D = (
@@ -418,7 +427,7 @@ META_3D = (
     'X: Pigment Ratio K/S · Z: Solar Tilt θ_sun · Y: Model Reflectance & Bounce Gain',
 )
 
-ES_TRANSLATION = {
+ES_TRANSLATION = {'act1_title_es': 'Acto I — Un muro rojo que sale de una alberca',
     'title_es': (
         'Tectónica Cromática de Luis Barragán, Radiosidad de Pigmentos de Kubelka–Munk y Campos de Onda Espaciales'
     ),
@@ -428,42 +437,51 @@ ES_TRANSLATION = {
         'radiosidad difusa (DOI 10.1145/800031.808601).'
     ),
     'why_es': (
-        'La luz solar sobre un muro mate de cal no termina en un solo plano: los granos porosos dispersan luz '
-        'filtrada hacia muros vecinos, aunque el agua quieta refleja en realidad como espejo.'
-    ),
+     'Un aplanado de cal queda poroso: deja pasar el vapor de agua para que la mampostería se seque, y '
+     'su superficie mate dispersa la luz del día. Los recubrimientos densos que forman película '
+     'restringen el paso del vapor y pueden crear brillos especulares.'
+ ),
     'plain_es': (
-        'En palabras sencillas: la pintura plástica brillante actúa como un espejo superficial y arroja '
-        'deslumbramiento blanco. Un aplanado tradicional de cal apagada responde distinto al secarse al aire. '
-        'Carbonata en una red porosa de cristales de calcita (Cultrone et al. 2005) que dispersa la luz solar '
-        'en todas direcciones (Kubelka 1948). Los pigmentos minerales mezclados en la pasta absorben parte del '
-        'espectro y devuelven los tonos restantes al recinto. Cuando dos muros mate se enfrentan en un patio o '
-        'alberca como la Casa Gilardi (Zanco 2001; Coelho 2015), la reflexión difusa mutua podría transferir '
-        'color entre superficies (Goral et al. 1984). El agua quieta refleja en realidad como espejo, pero este '
-        'modelo didáctico idealiza cada plano como mate. Es una explicación óptica, no una especificación de '
-        'obra ni un método de diseño arquitectónico.'
-    ),
+     'En el modelo de esta ficha, la pintura acrílica brillante genera reflejos especulares, mientras '
+     'que un aplanado mate de cal apagada carbonata en cristales porosos de calcita (Cultrone et al. '
+     '2005) que dispersan la luz (Kubelka 1948). Cuando dos muros mate se enfrentan en un patio o '
+     'alberca como la Casa Gilardi (Zanco 2001), la reflexión difusa mutua podría transferir color '
+     'entre superficies (Goral et al. 1984). El agua quieta refleja en realidad como espejo, pero este '
+     'modelo didáctico idealiza cada plano como mate. Es una explicación óptica, no una especificación de '
+     'obra ni un método de diseño arquitectónico.'
+ ),
     'deep_es': '',
     'act1_dropcap_es': (
-        'En la Casa Gilardi, terminada en 1976 en Tacubaya, Ciudad de México, un pasillo estrecho con vidrios '
-        'amarillos desemboca en un comedor interior con alberca. Dentro de ese recinto, un muro rojo exento '
-        'emerge del agua azul mientras un haz de sol atraviesa la superficie. Luis Barragán se formó como '
-        'ingeniero en Guadalajara y dedicó décadas a proyectar jardines cerrados, muros de aplanado rústico y '
-        'fuentes teñidas con color mineral. Al recibir el Premio Pritzker en 1980, habló de belleza, silencio, '
-        'soledad y serenidad. Dos amigos cercanos marcaron esa búsqueda visual: el pintor tapatío Jesús Reyes '
-        'Ferreira y el escultor Mathias Goeritz, autor en 1953 del manifiesto de la arquitectura emocional. '
-        'Este folio ofrece una explicación óptica del intercambio de luz entre muros mate, no una especificación '
-        'constructiva ni un método de diseño lumínico.'
-    ),
+     'Un muro rojo, separado de los demás, sale del agua de una alberca interior, frente a muros '
+     'azules. Es la Casa Gilardi, en la colonia San Miguel Chapultepec de la Ciudad de México, una casa '
+     'de Luis Barragán que la Barragan Foundation fecha en 1975–1977, y '
+     'a la alberca llegas por un corredor de vidrios amarillos. Si pones tan cerca dos muros de color '
+     'intenso, surge una pregunta: ¿cuánta de la luz que recibe un muro le llega directo, y cuánta le llega después de rebotar en el otro? Barragán se formó como ingeniero en Guadalajara y trabajó con muros '
+     'minerales de color saturado y jardines cerrados. Esta página sigue la luz del día mientras '
+     'rebota entre dos muros mate y suma lo que aportan esos rebotes. Este folio ofrece una explicación '
+     'óptica del intercambio de luz entre muros mate, no una especificación constructiva ni un método de '
+     'diseño lumínico.'
+ ),
     'act1_body_es': (
-        'En la Casa Estudio (1948), las Torres de Satélite (1957–58, con Goeritz; Pelletier 2008, DOI '
-        '10.1111/j.1531-314X.2008.00234.x), la Cuadra San Cristóbal (1966–68) y la Casa Gilardi (1976; Coelho '
-        '2015, DOI 10.4000/ambiances.606), Barragán contrapuso planos en Rosa Mexicano, cobalto y ocre (Zanco '
-        '2001). En Black Mountain College y Yale, Josef Albers (1963) mostró que el tono percibido cambia con el '
-        'entorno. La óptica modela recubrimientos mate mediante dispersión de dos flujos (Kubelka 1948, DOI '
-        '10.1364/JOSA.38.000448; Kubelka 1954, DOI 10.1364/JOSA.44.000330) y el rebote entre planos mediante '
-        'radiosidad difusa (Goral et al. 1984, DOI 10.1145/800031.808601; Cohen & Greenberg 1985, DOI '
-        '10.1145/325165.325171).'
-    ),
+     'Barragán recibió el Premio Pritzker de Arquitectura en 1980, con un discurso de aceptación sobre '
+     "la belleza, el silencio y la serenidad. El pintor Jesús 'Chucho' Reyes Ferreira y el escultor "
+     "Mathias Goeritz, cuyo manifiesto de 1953 planteó la 'arquitectura emocional', influyeron en su "
+     'paleta y en su trabajo con el espacio. En la Casa Estudio (1948), las Torres de Satélite '
+     '(1957–58, con Goeritz), la Cuadra San Cristóbal (1966–68) y la Casa Gilardi (1975–1977), Barragán '
+     'combinó grandes planos en Rosa Mexicano, cobalto y ocre. En el Black Mountain College y en Yale, '
+     'Josef Albers (1963) demostró mediante ejercicios de clase que el tono y la luminosidad aparentes '
+     'dependen de las superficies circundantes.'
+     '\n\n'
+     'Fuentes de este relato: Zanco (2001) para la formación, las casas y la paleta de Barragán; '
+     'Barragán (1980) para el discurso; Pelletier (2008, DOI 10.1111/j.1531-314X.2008.00234.x) para '
+     'Goeritz y las Torres de Satélite. Las longitudes de onda dominantes asignadas aquí '
+     '(aproximadamente 615 nm, 465 nm y 582 nm) son elecciones ilustrativas del modelo, no mediciones '
+     'reales de los edificios. En el renderizado físico, la interreflexión difusa sigue la dispersión '
+     'de dos flujos de Kubelka–Munk (Kubelka 1948, DOI 10.1364/JOSA.38.000448; Kubelka 1954, DOI '
+     '10.1364/JOSA.44.000330) vinculada a la integral de radiosidad de Fredholm B(x, λ) = E(x, λ) + '
+     'ρ(x, λ) ∫ B(y, λ) F(x, y) dA_y (Goral et al. 1984, DOI 10.1145/800031.808601; Cohen & Greenberg '
+     '1985, DOI 10.1145/325165.325171).'
+ ),
     'act1_stakes_es': (
         'Los morteros de cal aérea e hidráulica carbonatan en calcita porosa (Cultrone et al. 2005, DOI '
         '10.1016/j.cemconres.2004.12.012) permeable al vapor de agua (Isebaert et al. 2016, DOI '
@@ -472,10 +490,9 @@ ES_TRANSLATION = {
         'la interreflexión espectral (Ruppertsberg & Bloj 2008, DOI 10.3758/BRM.40.1.304).'
     ),
     'pullquote_es': (
-        'Nota editorial: en la Casa Gilardi, la luz intercambiada entre el muro rojo exento y la alberca azul '
-        'ilustra la radiosidad difusa (Coelho 2015, DOI 10.4000/ambiances.606; Goral et al. 1984, '
-        'DOI 10.1145/800031.808601).'
-    ),
+     'En el modelo de esta página, la luz que rebota entre dos muros mate enfrentados suma 31.1 por '
+     'ciento a la que llega directo.'
+ ),
     'act2_analogy_es': (
         'Acerca una flor amarilla bajo tu barbilla al sol y verás cómo la luz rebotada tiñe tu piel: los pétalos '
         'absorben luz azul y dispersan amarillo hacia la piel cercana. Este folio modela muros de cal mate con dispersión '
@@ -518,15 +535,9 @@ ES_TRANSLATION = {
         'Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124). Este folio explicativo no especifica '
         'mezclas de obra ni afirma efectos clínicos o de salud.'
     ),
-    'disc_body_es': (
-        'Combinando la ley de dos flujos de Kubelka (1948, DOI 10.1364/JOSA.38.000448), la radiosidad difusa '
-        '(Goral et al. 1984, DOI 10.1145/800031.808601) e Interaction of Color de Albers (1963), este folio '
-        'explicativo modela muros mate inspirados en la Casa Gilardi (Coelho 2015, DOI 10.4000/ambiances.606): '
-        'R_∞ = 0.389 en K/S = 0.48 y +31.1% con F_12 = 0.61 supuesto. Nada fue medido en obra.'
-    ),
+    'disc_body_es': 'Al combinar la ley de dispersión de dos flujos de Paul Kubelka (1948, DOI 10.1364/JOSA.38.000448), la radiosidad difusa (Goral et al. 1984, DOI 10.1145/800031.808601) y la Interacción del Color de Josef Albers (1963), este folio modela cómo los muros mate en habitaciones como Casa Gilardi inter-reflejan la luz: R_∞ = 0.389 con K/S = 0.48 y una ganancia por rebote ilustrativa de +31.1% con F_12 = 0.61. No se midió ningún edificio.',
     'steps_es': [
-        'Etapa 1 (Filtrado del pasillo, Coelho 2015, DOI 10.4000/ambiances.606): En la Casa Gilardi (1976), '
-        'el vidrio amarillo atenúa el azul; 582 nm es un valor ilustrativo.',
+        'Etapa 1 (Filtrado Espectral del Pasillo, λ ≈ 582 nm): En Casa Gilardi (1975–1977; Zanco 2001), la luz natural que pasa por los vidrios amarillos pierde la luz azul de onda corta; aproximadamente 582 nm es una longitud de onda dominante ilustrativa.',
         'Etapa 2 (Reflectancia Kubelka–Munk, DOI 10.1364/JOSA.38.000448): En K/S = 0.48, la capa mate gruesa da '
         'R_∞ = 1 / (1 + K/S + √((K/S)² + 2 K/S)) = 0.3889 (0.389 redondeado).',
         'Etapa 3 (Serie de radiosidad, cf. Goral et al. 1984, DOI 10.1145/800031.808601): Con F_12 = 0.61 '
@@ -548,8 +559,7 @@ ES_TRANSLATION = {
         '0.40) para inclinar el haz SVG sobre el muro Rosa Mexicano y la alberca.',
         'Experimento 2 (Relación Kubelka–Munk K/S): Cambia K/S de 0.12 (R_∞ = 0.616, rebote +60.1%) a 1.40 '
         '(R_∞ = 0.218, rebote +15.4%) según Kubelka (1948, DOI 10.1364/JOSA.38.000448).',
-        'Experimento 3 (Texto fijo y límite especular): Comprueba que 615/465 nm y la Lectura 4 quedan fijos; '
-        'el agua real es especular, no lambertiana (Goral et al. 1984, DOI 10.1145/800031.808601).',
+        'Experimento 3 (Secuencia de Cuatro Etapas): Sigue la secuencia de filtrado del pasillo, dispersión de Kubelka–Munk, rebote de radiosidad (Goral et al. 1984, DOI 10.1145/800031.808601) y el paralaje de las Torres de Satélite (Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x).',
     ],
     'distill_diagram_es': {
         'analogy_title': 'Flor Amarilla y Patio Mate',

@@ -43,7 +43,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 
 ## 6. Verified Reference Telemetry (T0/T1)
 - **7-Voussoir Topology (V, E, F) (fixed)**: `V=56, E=126, F=84 · χ=14`
-- **Thrust H & Heyman Kern**: `H = 27.0 kN · |e| = 18.0 ≤ 66.67 mm`
+- **Thrust H & Middle-Third Kern**: `H = 27.0 kN · |e| = 18.0 ≤ 66.67 mm`
 - **2-Band Sky-Cooling Model (fixed)**: `q_net = 98.4 W/m² · ΔT_eq = −7.08 °C`
 - **4-Format & Kern Gate**: `GLB · STEP · 3MF · DXF PASS`
 

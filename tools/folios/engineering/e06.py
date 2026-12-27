@@ -129,8 +129,8 @@ FOLIO = {'folio_id': 'E.06',
                         'β_eff = 22.0%, and ASCE 7-22 spectral displacement D_M = 232 mm.'}],
  'volume': 3,
  'volume_code': 'VOL. 03',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+ 'reading_time': '10 MIN READ',
+ 'word_count': '2,610 WORDS',
  'scite': {'doi': '10.1061/9780784415788',
            'fetched_on': '2026-11-08',
            'citing_publications': 445,
@@ -143,8 +143,8 @@ FOLIO = {'folio_id': 'E.06',
                       'mentioning, 0 contrasting) and no retraction notice. These counts '
                       'describe that one standard, not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+LONGFORM_DATA = {'reading_time': '10 MIN READ',
+ 'word_count': '2,610 WORDS',
  'scite': {'doi': '10.1061/9780784415788',
            'fetched_on': '2026-11-08',
            'citing_publications': 445,
@@ -156,8 +156,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                       'recorded 2026-11-08: 445 citing publications (0 supporting, 57 '
                       'mentioning, 0 contrasting) and no retraction notice. These counts '
                       'describe that one standard, not this folio.'},
- 'act1_title': "Act I — From Maurice Biot's Response Spectrum to William Robinson's Lead-Rubber "
-               'Seismic Isolator',
+ 'act1_title': 'Act I — From an earthquake curve to lead-rubber bearings',
  'act1_dropcap': 'In 1932 Maurice Biot introduced the earthquake response spectrum: a curve '
                  'showing how strongly simple structures with different natural periods respond '
                  'to a given ground motion. Newmark and Hall\'s 1982 monograph Earthquake Spectra '
@@ -351,14 +350,15 @@ DISPATCH = {'kicker': 'FRONTIER SEISMIC DISPATCH · ASCE/SEI 7-22 MULTI-PERIOD S
 META_3D = ('ASCE 7-22 Lead-Rubber Isolator Hysteretic Bowl',
  'X/Z: Biaxial Horizontal Shear Displacement D_M · Y: Bilinear Restoring Potential & Lead Core')
 
-ES_TRANSLATION = {'title_es': 'Dinámica Estructural No Lineal, Espectros Inelásticos ASCE 7-22 y Aisladores '
+ES_TRANSLATION = {'act1_title_es': 'Acto I — De una curva para sismos a los apoyos de plomo y caucho',
+                  'title_es': 'Dinámica Estructural No Lineal, Espectros Inelásticos ASCE 7-22 y Aisladores '
              'Sísmicos de Base',
  'subtitle_es': 'Cómo los espectros sísmicos de Maurice Biot, la ductilidad inelástica de '
                 'Newmark–Hall y los aisladores de plomo y caucho de William Robinson buscan '
                 'reducir el movimiento del suelo que llega a un edificio. Una explicación, no un '
                 'método de diseño.',
  'why_es': 'Viajar de pie con las rodillas rígidas en el metro te derriba al primer frenazo, '
-           'mientras que flexionar las piernas sobre rodamientos permite que el piso se mueva '
+           'mientras que flexionar las piernas, o ir sobre patines, permite que el piso se mueva '
            'debajo de ti manteniendo estable el torso.',
  'plain_es': 'En 1932 Maurice Biot introdujo el espectro de respuesta sísmica: una curva que '
              'muestra cuánto responden estructuras sencillas con distintos periodos naturales a '

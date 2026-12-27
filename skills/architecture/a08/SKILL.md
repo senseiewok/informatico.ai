@@ -4,7 +4,7 @@ description: Explanatory companion for daytime radiative sky cooling across the 
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
-# AI-Designed Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan Phase-Change Envelopes (Folio A.08)
+# Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan Phase-Change Envelopes (Folio A.08)
 
 A plain-text companion to the essay at https://informatico.ai/architecture/a08/ (`A.08 · Photonic Sky-Cooling & Stefan PCM · Teaching Model`, `REV 1.1`, redated `2026-11-14`).
 

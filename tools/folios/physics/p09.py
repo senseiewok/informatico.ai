@@ -27,7 +27,7 @@ FOLIO = {'category_code': 'P',
  'parent_folios': ['P.03', 'P.04', 'P.06'],
  'pillar': 'physics',
  'primary_kernel': 'src/modules/solvers.mjs',
- 'reading_time': '21 MIN READ',
+ 'reading_time': '11 MIN READ',
  'readouts': [{'label': 'Taylor Half-Angle (θ_T)', 'value': '49.29° (P_{1/2} Zero)'},
               {'label': 'Monodisperse Droplet (d_drop)', 'value': '2.42 μm (fixed reference, in 1.5–3.5 μm window)'},
               {'label': 'Rayleigh Charge Ratio (q/q_R)', 'value': '0.68 (assumed, not computed)'},
@@ -122,10 +122,10 @@ FOLIO = {'category_code': 'P',
           'Monodisperse Aerosol Jet Physics',
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'word_count': '4,450 WORDS'}
+ 'word_count': '2,640 WORDS'}
 
-LONGFORM_DATA = {'reading_time': '21 MIN READ',
- 'word_count': '4,450 WORDS',
+LONGFORM_DATA = {'reading_time': '11 MIN READ',
+ 'word_count': '2,640 WORDS',
  'parent_folios': ['P.03', 'P.04', 'P.06'],
  'lineage_mode': 'REFERENCE_COMPLETION · Follows P.03 Viscoelastic Shear, P.04 Electrostatic '
                  'Donnan Fields & P.06 4.5 kb Payloads',

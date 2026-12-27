@@ -8,7 +8,7 @@ TOOLCHAIN_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "kicker_en": "Manifold Toy · Euler Characteristic V − E + F = 2",
         "kicker_es": "Juguete Topológico · Característica de Euler V − E + F = 2",
         "title_en": "Poke a Hole in a Solid Mesh — Watch Euler's Balance Break",
-        "title_es": "Abre un Hueco en la Malla — Mira Romperse el Balance de Euler",
+        "title_es": "Abre un Hueco en la Malla — Mira cómo se rompe el balance de Euler",
         "prompt_en": "Toggle intact faces, drop one face to create an open boundary, or pinch a redundant edge to see why 3D printers require watertight 2-manifold shells.",
         "prompt_es": "Alterna entre una carcasa cerrada, una cara abierta o una arista extra para ver por qué las impresoras 3D exigen mallas herméticas.",
         "aria_en": "Interactive Euler characteristic and watertight 2-manifold mesh checker toggling defects.",

@@ -220,24 +220,16 @@ FOLIO = {
     ],
     'volume': 2,
     'volume_code': 'VOL. 02',
-    'reading_time': '20 MIN READ',
-    'word_count': '~4,550 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,680 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '~4,550 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,680 WORDS',
     'scite': _SCITE_RECORD,
-    'why_it_matters': (
-        'Like two trains passing in opposite directions while riders hand warm mugs window to '
-        'window, counter-current channels recover far more warmth than parallel streams without '
-        'mixing air. Where the analogy stops: vapor must dissolve and diffuse across a dense '
-        'membrane where cold condensate can freeze.'
-    ),
-    'act1_title': (
-        "Act I — Wilhelm Nusselt, Kays & London's NTU Method, and Counter-Current Enthalpy Recovery"
-    ),
+    'act1_title': 'Act I — Two air streams flowing in opposite directions',
     'act1_dropcap': (
         'In 1915 the German engineer Wilhelm Nusselt applied dimensionless similarity analysis to '
         'convective heat transfer, naming the scaling approach used across exchangers today. '
@@ -324,16 +316,21 @@ LONGFORM_DATA = {
         'membrane and diffuse across air boundary layers, and liquid condensate can still freeze '
         'inside cold exhaust channels.'
     ),
-    'act2_plain_primer': (
-        'Two sliders control the balanced-flow algebraic model in Act III. The first slider, '
-        'Sensible Transfer Units, sets the dimensionless heat-transfer conductance from 1.0 to '
-        '12.0, lengthening the effective exchange path so supply and exhaust temperatures draw '
-        'closer together along the counter-current curve. The second slider, Membrane Moisture '
-        'NTU, sets the dimensionless vapor-transfer conductance from 0.50 to 8.00 as water vapor '
-        'sorbs into the dense hydrophilic polymer sheet and diffuses across both air boundary '
-        'layers. Raising Membrane Moisture NTU lifts modeled latent recovery and shifts the '
-        "page's illustrative linear frost estimate toward colder outdoor temperatures."
-    ),
+    'act2_plain_primer': ('To see how this energy recovery core functions in practice, our model '
+                      'features two primary adjustments that govern the transfer process. The '
+                      'first adjustment is the Sensible Transfer Units dial, which represents the '
+                      'effective surface area and thermal conductivity available for swapping dry '
+                      'heat. Turning this dial up is like lengthening the train platforms and '
+                      'adding more passenger windows, allowing thermal energy to glide '
+                      'effortlessly across the thin membrane dividers until the two streams nearly '
+                      'match temperatures. The second adjustment is the Membrane Moisture NTU '
+                      'dial, which represents the chemical capacity of the specialized membrane to '
+                      'absorb and transport water vapor. Raising this moisture control lets more '
+                      'water vapor dissolve into the membrane and diffuse across '
+                      'to the dry supply stream. Balancing both dials ensures that fresh '
+                      'incoming air receives both the warmth and the gentle humidity needed for '
+                      'healthy indoor spaces, without letting liquid water freeze into damaging '
+                      'ice.'),
     'distill_diagram': {
         'analogy_title': 'Two Passing Trains & Thermos Exchange',
         'analogy_sub': 'Opposing streams transfer warmth and moisture without mixing.',
@@ -516,7 +513,7 @@ META_3D = (
     'X: Supply Channel · Z: Counter-Current Exhaust · Y: Uncalibrated Model Enthalpy Surface',
 )
 
-ES_TRANSLATION = {
+ES_TRANSLATION = {'act1_title_es': 'Acto I — Dos corrientes de aire que fluyen en sentidos opuestos',
     'title_es': (
         'Intercambiadores de Recuperación de Entalpía a Contracorriente: Efectividad–NTU, '
         'Sorción en Membrana y Límites de Escarcha'
@@ -601,16 +598,7 @@ ES_TRANSLATION = {
         'calor cruza una película sólida y el vapor debe disolverse y difundirse a través de '
         'capas límite donde el condensado aún puede congelarse.'
     ),
-    'act2_plain_primer_es': (
-        'Para ver cómo funciona este núcleo de recuperación de energía en la práctica, nuestro '
-        'modelo incluye dos ajustes principales bajo flujo balanceado. El primer deslizador, '
-        'Unidades de Transferencia Sensible, ajusta la conductancia térmica adimensional de 1.0 a '
-        '12.0, acercando las temperaturas de suministro y extracción sobre la curva a '
-        'contracorriente. El segundo deslizador, NTU de Humedad de la Membrana, ajusta de 0.50 a '
-        '8.00 la conductancia al vapor que se disuelve en la lámina polimérica densa y cruza '
-        'ambas capas límite de aire, moviendo también la estimación lineal ilustrativa de '
-        'escarcha.'
-    ),
+    'act2_plain_primer_es': 'Para ver cómo funciona este núcleo de recuperación de energía en la práctica, nuestro modelo incluye dos ajustes principales que controlan el proceso de transferencia. El primer ajuste es la perilla de Unidades de Transferencia Sensible, que representa el área superficial efectiva y la conductividad térmica disponible para el intercambio de calor seco. Subir esta perilla es como alargar los andenes del tren y añadir más ventanas para los pasajeros, permitiendo que la energía térmica se desplace sin esfuerzo a través de los delgados divisores de la membrana hasta que los dos flujos casi igualen sus temperaturas. El segundo ajuste es la perilla de NTU de Humedad de la Membrana, que representa la capacidad química de la membrana especializada para absorber y transportar vapor de agua. Al subir este control, más vapor de agua se disuelve en la membrana y se difunde hacia el aire seco que entra. Equilibrar ambas perillas asegura que el aire fresco entrante reciba tanto el calor como la humedad suave necesaria para espacios interiores saludables, sin permitir que el agua líquida se congele y forme hielo que dañe el sistema.',
     'act2_intuition_es': (
         'En un núcleo de entalpía a contracorriente balanceado (C_r = C_min / C_max = 1), el aire '
         'interior saliente fluye opuesto al exterior entrante a través de membranas hidrofílicas '

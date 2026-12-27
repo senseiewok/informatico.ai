@@ -256,18 +256,20 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '16 MIN READ',
-    'word_count': '3,500 WORDS',
+    'reading_time': '17 MIN READ',
+    'word_count': '4,300 WORDS',
     'scite': _SCITE,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '16 MIN READ',
-    'word_count': '3,500 WORDS',
+    'reading_time': '17 MIN READ',
+    'word_count': '4,300 WORDS',
     'parent_folios': ['M.11', 'M.14', 'M.16', 'M.17'],
     'lineage_mode': 'CONTINUATION · Extends M.11 Polynomial Partitioning, M.14 Lattice Norms & M.17 Planar Distance Graphs',
     'scite': _SCITE,
-    'act1_title': 'Act I — Pegs on a Flat Sheet, Repeated Right Triangles, and a Gap Narrowed to a Log Root',
+    'act1_title': (
+        'Act I — Counting the distances between dots on a sheet'
+    ),
     'act1_dropcap': (
         'Paul Erdős scattered dots across a blank sheet of paper in 1946 and asked how many different '
         'straight-line gap lengths must appear between pairs of dots. Place three dots at the corners of '
@@ -551,6 +553,9 @@ ES_TRANSLATION = {
         'de igual longitud en 968 rotaciones finitas (280 medias vueltas en z = 0) más 280 traslaciones '
         'paralelas (Elekes y Sharir 2011, arXiv:1005.0982), junto a la cota g(n) ≥ c n / log n de Guth y '
         'Katz (2015, DOI 10.4007/annals.2015.181.1.2; arXiv:1011.4105) y la brecha abierta √(log n).'
+    ),
+    'act1_title_es': (
+        'Acto I — Contar las distancias entre puntos en una hoja'
     ),
  'act1_dropcap_es': 'Paul Erdős esparció puntos sobre una hoja de papel en blanco en 1946 y preguntó cuántas longitudes distintas de intervalos en línea recta debían aparecer entre pares de puntos. Si colocas tres puntos en las esquinas de un triángulo equilátero, cada par queda a la misma distancia, resultando en una sola longitud compartida. Agrega un cuarto punto en cualquier lugar de la hoja plana y esa simetría perfecta se rompe, obligando a que existan al menos dos longitudes distintas. Organiza treinta y seis puntos en un tablero cuadrado de clavijas de seis por seis y los triángulos rectángulos repetidos comparten longitudes, dejando diecinueve tramos distintos. Reorganiza treinta y siete puntos en un parche compacto de panal y aún más pares coinciden, bajando la cuenta a quince tramos. El orden cerrado de la red oculta coincidencias sorprendentes. Pasaron más de seis décadas antes de que la geometría de líneas tridimensionales elevara el piso general cerca del techo de la red, dejando hoy una estrecha brecha logarítmica abierta.',
  'act1_body_es': 'El problema de las distancias distintas en el plano busca el menor número de longitudes euclidianas positivas y distintas determinadas por cualquier conjunto finito de puntos en el plano. Paul Erdős introdujo la pregunta en "On Sets of Distances of n Points" (1946, The American Mathematical Monthly, DOI 10.2307/2305092). Él combinó un límite inferior elemental de raíz cuadrada con el límite superior de una rejilla cuadrada de enteros, donde los tramos al cuadrado resultan en sumas de dos cuadrados y crecen como la cantidad de puntos dividida por la raíz cuadrada de su logaritmo. Mientras que el Folio M.17 preguntaba cómo una sola longitud unitaria restringe las coloraciones planas, este problema pregunta cuántas longitudes distintas pueden cubrir todos los pares de puntos a la vez. Esta ejecución leyó registros bibliográficos de Erdős (1946), Szemerédi y Trotter (1983), Székely (1997), y Solymosi y Vu (2008), junto con los resúmenes de preprints de Elekes y Sharir (arXiv:1005.0982), Guth y Katz (arXiv:1011.4105), y Kaplan, Matoušek y Sharir (arXiv:1102.5391), en lugar de los artículos completos de las revistas. Cada trabajo citado se referencia estrictamente por su tema bibliográfico o lo que indica su resumen, mientras que cada conteo de red, límite cuádruple, guardia de cruce e intersección de líneas racionales tridimensionales a continuación es computado independientemente por el verificador de este folio.',

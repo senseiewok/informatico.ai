@@ -497,7 +497,8 @@ class CoverFrontsTests(unittest.TestCase):
                 line = item.find("span", "tp-more-desc")
                 self.assertEqual((line.attrs["data-en"], line.attrs["data-es"]), desc, rel)
             classics = items[3]
-            label = classics.find("span", "tp-more-title")
+            label = classics.find("a", "tp-more-title")
+            self.assertEqual(label.attrs["href"], "specials/", rel)
             self.assertEqual((label.attrs["data-en"], label.attrs["data-es"]), names["classics"], rel)
             links = classics.find("ul", "tp-more-links").find_all("a")
             self.assertEqual([a.attrs["href"] for a in links], ["engineering/golf-gti/", "architecture/sagrada-familia/", "engineering/mini-jcw/"], rel)
@@ -605,9 +606,14 @@ class CoverFrontsTests(unittest.TestCase):
             self.assertIn(f".{cls}", block, cls)
         for banned in ("line-clamp", "text-overflow", "nowrap", "overflow: hidden", "max-height", "-webkit-box"):
             self.assertNotIn(banned, block, f"{banned!r} in the section-front styles")
-        # No older rule clamps these classes either.
+        # No other rule clamps or cuts these classes either: the magazine layer sets only their typeface, size and color.
+        rules = re.findall(r"([^{}]+)\{([^{}]*)\}", css)
         for cls in FRONT_TEXT_CLASSES + MORE_TEXT_CLASSES:
-            self.assertEqual(css.count(f".{cls}"), block.count(f".{cls}"), f".{cls} is styled outside the phase 2 block")
+            named = [(sel, body) for sel, body in rules if re.search(rf"\.{cls}(?![\w-])", sel)]
+            self.assertTrue(named, cls)
+            for sel, body in named:
+                for banned in ("line-clamp", "text-overflow", "nowrap", "overflow: hidden", "max-height", "-webkit-box"):
+                    self.assertNotIn(banned, body, f"{banned!r} on {sel.strip()[-120:]}")
 
     def test_section_dividers_use_the_strong_rule(self) -> None:
         css = " ".join((SRC / "informatico.css").read_text(encoding="utf-8").split())
@@ -1157,14 +1163,14 @@ class AboutBuildersTests(unittest.TestCase):
         en = (
             f"{total} long-form essays and 6 Grand-Challenge & Open-Problem monographs. Each one tells the human story, "
             "builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. "
-            f"{verifiers} verifiers across the Toolbox, Time and Gravity and the cross-scale essays can be run from a clone "
-            "and must fail under a planted defect."
+            f"{verifiers} verifiers can be run from a clone; the {B._defect_verifier_count()} in the Toolbox, Time and Gravity "
+            "and the cross-scale essays must fail under a planted defect."
         )
         es = (
             f"{total} ensayos de largo aliento y 6 monografías de grandes retos y problemas abiertos. Cada uno cuenta la "
             "historia humana, construye la intuición cotidiana y te entrega un modelo vivo y un SKILL.md en texto plano para "
-            f"probar. {verifiers} verificadores de la Caja de Herramientas, Tiempo y Gravedad y los ensayos entre escalas se "
-            "ejecutan desde un clon y deben fallar ante un defecto plantado."
+            f"probar. {verifiers} verificadores se ejecutan desde un clon; los {B._defect_verifier_count()} de la Caja de "
+            "Herramientas, Tiempo y Gravedad y los ensayos entre escalas deben fallar ante un defecto plantado."
         )
         for rel, lang in (("about/index.html", "en"), ("es-mx/about/index.html", "es")):
             root = page(rel)
@@ -1291,7 +1297,7 @@ class ActPillTests(unittest.TestCase):
 
     def test_every_pill_names_the_section_it_opens(self) -> None:
         bars = 0
-        eight = 0
+        nine = 0  # Play and the eight sections
         for section in PILLARS + ("bounties", "toolchain"):
             for prefix, lang in (("", "en"), ("es-mx/", "es")):
                 for folio_page in sorted((SRC / prefix / section).glob("*/index.html")):
@@ -1301,7 +1307,7 @@ class ActPillTests(unittest.TestCase):
                     for bar in root.find_all("nav", "tp-act-jump-bar"):
                         bars += 1
                         pills = bar.find_all("a", "tp-act-pill")
-                        eight += len(pills) == 8
+                        nine += len(pills) == 9
                         labels = [p.attrs["data-en"] for p in pills]
                         self.assertEqual(len(set(labels)), len(labels), f"{rel}: a label is on two pills: {labels}")
                         self.assertEqual(len({p.attrs["href"] for p in pills}), len(pills), rel)
@@ -1319,7 +1325,7 @@ class ActPillTests(unittest.TestCase):
                             if "Sources" in pill.attrs["data-en"]:
                                 self.assertEqual(href, f"#act5-heading-{slug}", rel)
         self.assertGreaterEqual(bars, 2 * (sum(len(v) for v in B.NEW_FOLIOS.values()) + len(B.BOUNTY_FOLIOS) + len(B.TOOLCHAIN_FOLIOS)))
-        self.assertGreaterEqual(eight, 2 * sum(len(v) for v in B.NEW_FOLIOS.values()), "the eight-pill essay bar is the case that broke")
+        self.assertGreaterEqual(nine, 2 * sum(len(v) for v in B.NEW_FOLIOS.values()), "the full essay bar is the case that broke")
 
 
 PHONE = {"width": 390, "height": 844}
@@ -1556,7 +1562,7 @@ class MagazineCoverBrowserTests(unittest.TestCase):
                     self.assertNotIn("mono", card["idFont"].lower(), f"{route}: {card['slug']}")
                     self.assertGreaterEqual(card["idTop"], card["titleBottom"] - 1, f"{route}: the code is above the title on {card['slug']}")
                     self.assertLess(card["idSize"], card["titleSize"] * 0.8, f"{route}: {card['slug']}")
-                    self.assertNotIn("grotesk", card["titleFont"].split(",")[0].lower(), f"{route}: {card['slug']}")
+                    self.assertIn("grotesk", card["titleFont"].split(",")[0].lower(), f"{route}: {card['slug']}")
                 self.assertEqual(problems, [], route)
             finally:
                 ctx.close()

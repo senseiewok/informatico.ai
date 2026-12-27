@@ -228,6 +228,8 @@ def run_checks(planted_defect: bool = False) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes otherwise use a code page without these symbols
     parser = argparse.ArgumentParser(description="Verify Folio E.15 Bažant Size Effect Law & Hillerborg FPZ model.")
     parser.add_argument("--planted-defect", action="store_true", help="Drop (1 + D/D_0) size scaling (must fail).")
     args = parser.parse_args(argv)

@@ -23,7 +23,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no site pages to compare with
 PAGES = (
     ROOT / "src" / "architecture" / "a13" / "index.html",
     ROOT / "src" / "es-mx" / "architecture" / "a13" / "index.html",
@@ -330,7 +332,8 @@ def main(argv: list[str] | None = None) -> int:
             if not re.search(pattern, str(exc)):
                 failures.append(f"Negative test {bad_kwargs} raised unexpected message {str(exc)!r} !~ {pattern!r}")
 
-    failures.extend(check_html_readouts(ref))
+    if IN_REPO:
+        failures.extend(check_html_readouts(ref))
 
     ok = len(failures) == 0
     payload = {

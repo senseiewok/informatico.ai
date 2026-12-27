@@ -23,7 +23,6 @@ FOLIOS_BY_PILLAR: dict[str, list[dict]] = {}
 LONGFORM: dict[str, dict] = {}
 PLATE_CAPTIONS: dict[str, dict] = {}
 FRONTIER_DISCOVERY_DISPATCHES: dict[str, dict] = {}
-FOLIO_3D_META: dict[str, tuple[str, str]] = {}
 FOLIO_ES_TRANSLATIONS: dict[str, dict] = {}
 
 for _pillar, _modules in PILLAR_PACKAGES.items():
@@ -36,8 +35,6 @@ for _pillar, _modules in PILLAR_PACKAGES.items():
             PLATE_CAPTIONS[_slug] = _mod.PLATE_CAPTION
         if _mod.DISPATCH:
             FRONTIER_DISCOVERY_DISPATCHES[_slug] = _mod.DISPATCH
-        if _mod.META_3D:
-            FOLIO_3D_META[_slug] = _mod.META_3D
         if _mod.ES_TRANSLATION:
             FOLIO_ES_TRANSLATIONS[_slug] = _mod.ES_TRANSLATION
 
@@ -74,7 +71,6 @@ __all__ = [
     "BOUNTY_BY_SLUG",
     "BOUNTY_FOLIOS",
     "FOLIOS_BY_PILLAR",
-    "FOLIO_3D_META",
     "FOLIO_ES_TRANSLATIONS",
     "FRONTIER_DISCOVERY_DISPATCHES",
     "LONGFORM",

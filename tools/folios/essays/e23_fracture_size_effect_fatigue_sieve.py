@@ -468,8 +468,18 @@ ESSAY: dict[str, object] = {
     "kicker_es": "Movimiento VII · Ensayo entre Escalas ES.23 · Fractura, Escala y Fatiga",
     "reading_time_en": "14 min read · 3 exact gates · Lean 4",
     "reading_time_es": "14 min de lectura · 3 compuertas · Lean 4",
+    "headline_en": "Why a Bigger Cracked Beam Breaks at a Lower Stress",
+    "headline_es": "Por Qué una Viga Agrietada Más Grande se Rompe a un Esfuerzo Menor",
+    "search_words": "crack grieta fatigue fatiga",
     "title_en": "Fracture, Size Effect & Fatigue-Life Sieves",
     "title_es": "Fractura, Efecto de Escala y Fatiga",
+    "deck_en": (
+        "A tiny nick can break a part that looks safe on average. Bigger cracked parts fail at lower stress, and under repeated small loads most of a part’s life passes while the crack is still hard to see."
+    ),
+    "deck_es": (
+        "Una muesca diminuta puede romper una pieza que en promedio parece segura. Las piezas agrietadas más grandes "
+        "fallan a menor esfuerzo y, con cargas pequeñas repetidas, casi toda la vida de la pieza transcurre mientras la grieta apenas se ve."
+    ),
     "card_dek_en": (
         "Why a tiny notch multiplies stress 9x, why scaling a cracked beam up drops its nominal strength "
         "below both yield and brittle lines, and why +25% cyclic load cuts m = 4 fatigue life by 59%."
@@ -509,49 +519,6 @@ ESSAY: dict[str, object] = {
         "Paris en m = 4 (40.96% en s = 5/4) y ajuste de ancho finito de Feddersen."
     ),
     "instrument_kind": "fracture_fatigue_sieve",
-    "predict": {
-        "kicker_en": "Predict First · 10-Second Intuition Check",
-        "kicker_es": "Predice Primero · Prueba de Intuición de 10 Segundos",
-        "answer": "b",
-        "question_en": (
-            "In a Stage-II Paris-Erdogan fatigue model with exponent m = 4 (from a_i = 0.10 to a_c = 1.00), "
-            "you increase the repeated stress range by +25% (s = 5/4). Roughly how much cycle life remains?"
-        ),
-        "question_es": (
-            "En un modelo de fatiga de Paris-Erdogan en Etapa II con exponente m = 4 (de a_i = 0.10 a "
-            "a_c = 1.00), subes el rango de esfuerzo repetido en +25% (s = 5/4). ¿Cuánta vida queda?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "About 80% — a 25% load increase should cut life by roughly one fifth.",
-                "es": "Cerca de 80% — subir la carga 25% debería quitar alrededor de un quinto de vida.",
-                "correct": False,
-            },
-            {
-                "id": "b",
-                "en": "Exactly 256/625 = 40.96% — a 59.04% loss from the fourth-power stress cliff.",
-                "es": "Exactamente 256/625 = 40.96% — una pérdida de 59.04% por el precipicio de cuarta potencia.",
-                "correct": True,
-            },
-            {
-                "id": "c",
-                "en": "Exactly 50% — fatigue life scales inversely with the square of stress.",
-                "es": "Exactamente 50% — la vida por fatiga escala con el inverso del cuadrado del esfuerzo.",
-                "correct": False,
-            },
-        ],
-        "explain_en": (
-            "In the infinite-plate Stage-II Paris model with m = 4, cycle life scales as 1 / s⁴. Raising "
-            "stress to s = 5/4 gives (4/5)⁴ = 256/625 = 40.96%, a 59.04% drop—more than double the "
-            "loss predicted by linear 1/s = 80.00%."
-        ),
-        "explain_es": (
-            "En el modelo de Paris de placa infinita en Etapa II con m = 4, la vida escala como 1 / s⁴. "
-            "Subir el esfuerzo a s = 5/4 da (4/5)⁴ = 256/625 = 40.96%, una caída de 59.04%, más del "
-            "doble de la pérdida lineal 1/s = 80.00%."
-        ),
-    },
     "sections": [
         {
             "id": "sec-story",
@@ -563,9 +530,11 @@ ESSAY: dict[str, object] = {
                 {
                     "type": "p",
                     "en": (
-                        "In 1920, Alan Arnold Griffith pulled thin glass fibers in a British aerodynamics "
-                        "laboratory and noticed a stark puzzle: slender fibers carried far more tensile "
-                        "stress per unit area than thick glass rods made from the same melt (Griffith 1921). "
+                        "In a paper published in 1921, Alan Arnold Griffith of Britain's Royal Aircraft "
+                        "Establishment described drawing thin glass fibers and pulling them until they broke: "
+                        "the thinner the fiber, the more tensile stress per unit area it tended to carry "
+                        "(Griffith 1921). "
+                        "Why would the same glass be stronger when there is less of it? "
                         "A naive material rule says every sample of the same glass breaks at one fixed stress. "
                         "The glass disagreed because tiny surface flaws concentrate force and release stored "
                         "elastic energy faster than fresh fracture surfaces can absorb it. This essay is an "
@@ -574,9 +543,11 @@ ESSAY: dict[str, object] = {
                         "or building."
                     ),
                     "es": (
-                        "En 1920, Alan Arnold Griffith estiró fibras delgadas de vidrio en un laboratorio "
-                        "británico de aerodinámica y notó un contraste claro: las fibras finas soportaban mucho "
-                        "más esfuerzo por unidad de área que varillas gruesas del mismo vidrio (Griffith 1921). "
+                        "En un artículo publicado en 1921, Alan Arnold Griffith, del Royal Aircraft "
+                        "Establishment británico, contó cómo estiró fibras delgadas de vidrio y las jaló hasta "
+                        "romperlas: mientras más fina era la fibra, más esfuerzo por unidad de área tendía a "
+                        "soportar (Griffith 1921). "
+                        "¿Por qué el mismo vidrio sería más resistente cuando hay menos de él? "
                         "Una regla ingenua supone una sola resistencia fija para todo el material. El vidrio "
                         "mostró otra cosa porque las microfisuras concentran la fuerza y liberan energía elástica "
                         "más rápido de lo que las nuevas superficies pueden absorberla. Este ensayo es una "
@@ -587,10 +558,10 @@ ESSAY: dict[str, object] = {
                 {
                     "type": "bridge",
                     "kicker_en": "In plain words",
-                    "kicker_es": "En palabras simples",
+                    "kicker_es": "En palabras sencillas",
                     "paras": [
                         (
-                            "In plain words: average pull across a wide cross-section hides what happens at a "
+                            "Average pull across a wide cross-section hides what happens at a "
                             "sharp corner. First, a narrow notch funnels load onto a few atomic bonds at its tip, "
                             "so a gentle pull outside becomes a severe pull inside. Second, bigger cracked parts "
                             "store more spring energy around a proportional flaw than small ones do, so scaling a "
@@ -598,7 +569,7 @@ ESSAY: dict[str, object] = {
                             "grow a tiny flaw step by step, and most cycles pass while the crack is still hard to "
                             "see. Because growth speed rises steeply with stress range, a small overload can erase "
                             "more than half of the remaining cycle life.",
-                            "En palabras simples: el esfuerzo promedio sobre toda una sección oculta lo que pasa "
+                            "El esfuerzo promedio sobre toda una sección oculta lo que pasa "
                             "en una esquina aguda. Primero, una muesca angosta concentra la carga en pocos enlaces "
                             "de su punta, así que un jalón suave afuera se vuelve severo adentro. Segundo, una pieza "
                             "fisurada grande guarda más energía elástica alrededor de una falla proporcional que una "
@@ -1072,8 +1043,8 @@ ESSAY: dict[str, object] = {
             "citation": "Bažant, Z. P., & Kazemi, M. T. — Determination of fracture energy, process zone length and brittleness number from size effect, with application to rock and concrete, International Journal of Fracture 44(2), 111–131",
             "doi": "10.1007/bf00047063",
             "year": 1990,
-            "role_en": "Extracts fracture energy and characteristic process-zone length D_0 from size-effect scaling.",
-            "role_es": "Extrae energía de fractura y longitud característica de zona de proceso D_0 del efecto de escala.",
+            "role_en": "Extracts fracture energy and the effective process-zone length from size-effect scaling.",
+            "role_es": "Extrae la energía de fractura y la longitud efectiva de la zona de proceso a partir del efecto de escala.",
         },
         {
             "id": "ES23-BAZANT2009",
@@ -1101,10 +1072,10 @@ ESSAY: dict[str, object] = {
         },
         {
             "id": "ES23-QIN2024",
-            "citation": "Qin, H., Kang, F., & Li, J. — Syncretic investigation on size effect in fracture behavior of dam concrete with physical experiment and mesoscale simulation, Theoretical and Applied Fracture Mechanics 134, 104649",
+            "citation": "Qin, X., Lin, W., Guo, J., Hu, S., Wang, X., & Chen, X. — Syncretic investigation on size effect in fracture behavior of dam concrete with physical experiment and mesoscale simulation, Theoretical and Applied Fracture Mechanics 134, 104649",
             "doi": "10.1016/j.tafmec.2024.104649",
             "year": 2024,
-            "role_en": "Recent experimental and mesoscale study of fracture size effect in large-scale dam concrete.",
+            "role_en": "Recent experimental and mesoscale study of the fracture size effect in dam concrete.",
             "role_es": "Estudio experimental y mesoscópico reciente del efecto de escala de fractura en concreto de presas.",
         },
     ],

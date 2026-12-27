@@ -29,7 +29,7 @@ def evaluate_pysr_pysindy_discovery(
     ]
     exact_support = active_terms == ["u*u_x", "u_xx"]
 
-    # PySR Pareto Minimum Description Length: L_MDL = (N/2) * ln(MSE) + mdl_penalty * C_tree
+    # This page's own description-length score (not PySR's): L_MDL = (N/2) * ln(MSE) + mdl_penalty * C_tree
     n_samples = 200
     pareto_candidates = [
         {"expr": "-u * u_x", "complexity": 3, "mse": 8.4e-3 + (noise_sigma ** 2)},

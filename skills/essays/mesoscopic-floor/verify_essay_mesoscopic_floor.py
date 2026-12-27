@@ -33,7 +33,9 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e01_mesoscopic import (  # noqa: E402
@@ -78,11 +80,7 @@ def _collect_bilingual_pairs(essay: dict) -> list[tuple[str, str, str]]:
         ("standfirst", essay["standfirst_en"], essay["standfirst_es"]),
         ("card_dek", essay["card_dek_en"], essay["card_dek_es"]),
         ("ai_line", essay["ai_line_en"], essay["ai_line_es"]),
-        ("predict.question", essay["predict"]["question_en"], essay["predict"]["question_es"]),
-        ("predict.explain", essay["predict"]["explain_en"], essay["predict"]["explain_es"]),
     ]
-    for idx, ch in enumerate(essay["predict"]["choices"]):
-        pairs.append((f"predict.choice[{idx}]", ch["en"], ch["es"]))
     for s_idx, sec in enumerate(essay["sections"]):
         pairs.append((f"section[{s_idx}].h2", sec["h2_en"], sec["h2_es"]))
         pairs.append((f"section[{s_idx}].short", sec["short_en"], sec["short_es"]))
@@ -270,7 +268,8 @@ def verify_physics(planted_defect: bool = False) -> dict:
 def main() -> int:
     planted = "--planted-defect" in sys.argv
     try:
-        meta = verify_metadata_and_parity()
+        if IN_REPO:
+            meta = verify_metadata_and_parity()
         phys = verify_physics(planted_defect=planted)
         uhv = phys["uhv_diamond"]
         gel = phys["aqueous_hydrogel"]
@@ -298,8 +297,11 @@ def main() -> int:
                 "slowdown_300nm_over_70nm": round(gel["slowdown_300_over_70"], 3),
                 "slowdown_300nm_over_63nm": round(gel["slowdown_300_over_63"], 3),
             },
-            "metadata_checks": meta,
         }
+        if IN_REPO:
+            payload.update({
+                "metadata_checks": meta,
+            })
         print(json.dumps(payload, indent=2, ensure_ascii=False))
         return 0
     except AssertionError as exc:

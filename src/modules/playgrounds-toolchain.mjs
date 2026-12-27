@@ -131,7 +131,7 @@ function x01(pg) {
     pts.forEach(([x, y]) => pg.circle(x, y, 5.5, pal.sienna, pal.card, 1.5));
 
     drawPanel(pg, 468, 60, 246, 270, pg.L("EULER CHARACTERISTIC", "CARACTERÍSTICA DE EULER"));
-    pg.text(`V = ${m.V}   E = ${m.E}   F = ${m.F}`, 591, 116, { align: "center", size: 13, font: "mono", color: pal.ink });
+    pg.text(`V = ${m.V}   E = ${m.E}   F = ${m.F}`, 591, 116, { readout: true, align: "center", size: 13, font: "mono", color: pal.ink });
     pg.text(`χ = ${chi}`, 591, 178, { align: "center", size: 42, font: "mono", color: m.ok ? pal.verdigris : pal.minium });
     pg.text(pg.L("Target for closed shell: χ = 2", "Meta carcasa cerrada: χ = 2"), 591, 214, { align: "center", size: 11, color: pal.slate });
     pg.pill(

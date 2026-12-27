@@ -672,51 +672,6 @@ ESSAY: dict = {
     ),
     "instrument_kind": "schur_recast",
     "instrument": {"kind": "schur_recast"},
-    "predict": {
-        "question_en": (
-            "In the 2020 Eöt-Wash 120-fold wedge experiment (12 separations from 52 µm to 3000 µm) under constant "
-            "absolute torque noise W = diag(T_N²), floating the calibration scale δγ and separation offset δs₀ absorbs "
-            "79.05% of the raw Fisher information of a σ = 33 µm smeared-gravity deficit. What happens to the 95% "
-            "recast exclusion bound σ_95^⊥ once you project both signal and Yukawa templates through P_⊥?"
-        ),
-        "question_es": (
-            "En el experimento de 120 cuñas de Eöt-Wash de 2020 (12 separaciones de 52 µm a 3000 µm) bajo ruido "
-            "absoluto constante de par W = diag(T_N²), dejar flotar la escala δγ y el desplazamiento δs₀ absorbe el "
-            "79.05% de la información cruda de Fisher en σ = 33 µm. ¿Qué ocurre con la cota σ_95^⊥ al 95% tras proyectar con P_⊥?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Losing 79.05% of the raw Fisher information inflates the uncertainty by more than 2×, weakening σ_95^⊥ from 33.01 µm back above 44.07 µm and closing the D = 75 µm island.",
-                "es": "Perder el 79.05% de la información cruda de Fisher duplica con creces la incertidumbre (> 2×), debilitando σ_95^⊥ desde 33.01 µm por encima de 44.07 µm y cerrando la isla en D = 75 µm.",
-            },
-            {
-                "id": "b",
-                "en": "Published Table 11.4 limits ALREADY profiled out (δγ, δs₀); projecting both d_σ and y_{18 µm} aligns them to cos θ_⊥ = 0.999935 (1.14% residual), shifting σ_95^⊥ slightly tighter to 32.87 µm and keeping D = 75 µm open.",
-                "es": "La Tabla 11.4 publicada YA perfiló (δγ, δs₀); proyectar d_σ e y_{18 µm} los alinea a cos θ_⊥ = 0.999935 (residuo 1.14%), ajustando σ_95^⊥ ligeramente a 32.87 µm y manteniendo abierta D = 75 µm.",
-            },
-            {
-                "id": "c",
-                "en": "Only 2 separation points suffice to separate all 3 parameters (γ, s₀, α), so Schur projection leaves 100% of the Fisher information untouched (0% absorbed).",
-                "es": "Bastan 2 puntos de separación para identificar los 3 parámetros (γ, s₀, α), de modo que la proyección de Schur conserva el 100% de la información de Fisher (0% absorbido).",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "The published signed 95% Yukawa column (−7.360 at λ = 18 µm) in Lee's 2020 dissertation already includes the "
-            "Δχ² = 6.17 profile penalty over floating γ and s₀. Applying P_⊥ removes the exact same nuisance components "
-            "from both the erf deficit and the λ = 18 µm Yukawa template, raising their W-cosine alignment to 0.999935 "
-            "(1.14% shape residual), moving α_eff^⊥(33 µm) to −7.534 < −7.360, pinning σ_95^⊥ at 32.87 µm (32.98 µm under "
-            "equal weights), and keeping 2.2109 σ_95 ≤ 73.14 µm < 75.00 µm."
-        ),
-        "explain_es": (
-            "La columna publicada al 95% con signo (−7.360 en λ = 18 µm) en la tesis de Lee de 2020 ya incorpora la "
-            "penalización de perfil Δχ² = 6.17 sobre γ y s₀ flotantes. Aplicar P_⊥ sustrae los mismos modos de molestia "
-            "tanto del déficit erf como de la plantilla de Yukawa en λ = 18 µm, elevando su coseno ponderado a 0.999935 "
-            "(residuo 1.14%), llevando α_eff^⊥(33 µm) a −7.534 < −7.360, fijando σ_95^⊥ en 32.87 µm (32.98 µm con pesos "
-            "iguales) y preservando 2.2109 σ_95 ≤ 73.14 µm < 75.00 µm."
-        ),
-    },
     "sections": [
         {
             "id": "calibration-skeptic-paradox",
@@ -1360,7 +1315,7 @@ ESSAY: dict = {
         },
         {
             "id": "ES08-VEIT2020",
-            "citation": "Veit, G., Roldan, A., Hancock, M. A., Da Fonte, D. F., Xu, H., Husmoller, N., & Lukacs, G. L. — Allosteric folding correction of F508del and rare mutants by elexacaftor-tezacaftor-ivacaftor combination, JCI Insight 5(18), e139983",
+            "citation": "Veit, G., Roldan, A., Hancock, M. A., Da Fonte, D. F., Xu, H., Hussein, M., Frenkiel, S., Matouk, E., Velkov, T., & Lukacs, G. L. — Allosteric folding correction of F508del and rare CFTR mutants by elexacaftor-tezacaftor-ivacaftor (Trikafta) combination, JCI Insight 5(18), e139983",
             "doi": "10.1172/jci.insight.139983",
             "year": 2020,
             "role_en": "Provides the 2-site cooperative rescue paradigm whose Schur Fisher information jumps 10.14× on a 2-D checkerboard.",

@@ -32,7 +32,9 @@ import re
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e24_capillary_wicking_kelvin_hysteresis_sieve import (  # noqa: E402
@@ -78,11 +80,6 @@ def _check_bilingual_parity() -> dict[str, int]:
     _pair(str(ESSAY["plate_caption_en"]), str(ESSAY["plate_caption_es"]), "plate_caption")
     _pair(str(ESSAY["boundary_en"]), str(ESSAY["boundary_es"]), "boundary")
     _pair(str(ESSAY["ai_line_en"]), str(ESSAY["ai_line_es"]), "ai_line")
-    pred = ESSAY["predict"]
-    _pair(pred["question_en"], pred["question_es"], "predict.question")
-    _pair(pred["explain_en"], pred["explain_es"], "predict.explain")
-    for ch in pred["choices"]:
-        _pair(ch["en"], ch["es"], f"predict.choice.{ch['id']}")
 
     for sec in ESSAY["sections"]:
         _pair(sec["h2_en"], sec["h2_es"], f"section.{sec['id']}.h2")
@@ -208,15 +205,16 @@ def run_verification(
         _require(bool(c_res["has_hysteresis_gap"]) and abs(float(c_res["reported_gap"]) - float(c_res["gap"])) < 1e-12,
                  "gate3_cohan_hysteresis failed: reversible defect erased squared hysteresis gap")
 
-    # 4. Bilingual parity & cached DOIs
-    bilingual = _check_bilingual_parity()
-    doi_count = _check_cached_dois()
+    if IN_REPO:
+        # 4. Bilingual parity & cached DOIs
+        bilingual = _check_bilingual_parity()
+        doi_count = _check_cached_dois()
 
     # 5. Lean 4 companion
     lean_path = Path(__file__).resolve().parent / "CapillaryKelvinSieve.lean"
     lean_info = audit_lean_companion(lean_path, require_lean=require_lean)
 
-    return {
+    out = {
         "status": "PASS",
         "essay": CODE,
         "slug": SLUG,
@@ -226,12 +224,16 @@ def run_verification(
         "gate2_crossover_h": round(cross["h_cross"], 6),
         "gate3_cohan_80_evap": "16/25",
         "gate3_water_rk_nm": round(rk_nm, 4),
-        "cached_dois": doi_count,
-        "bilingual_blocks": bilingual["checked_blocks"],
         "lean_theorems": lean_info["public_theorem_count"],
         "lean_compiled": lean_info["compiled"],
         "elapsed_seconds": round(time.perf_counter() - t0, 4),
     }
+    if IN_REPO:
+        out.update({
+            "cached_dois": doi_count,
+            "bilingual_blocks": bilingual["checked_blocks"],
+        })
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

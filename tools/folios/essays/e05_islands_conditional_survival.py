@@ -501,7 +501,7 @@ ESSAY: dict = {
     "seo": (
         "Islands, Blinders, and Conditional Survival",
         "Compare unitary island saddles, undressed detector subalgebras, and Doob conditional survival costs across six steps in harmonized nats.",
-        "Islas, Antojeras y Supervivencia Condicional",
+        "Islas, Anteojeras y Supervivencia Condicional",
         "Compara sillas de islas unitarias, subálgebras sin vestido gravitacional y costos condicionales de Doob en seis pasos medidos en nats.",
     ),
     "kicker_en": "Cross-Scale Essay · ES.05 · Quantum Information, Gravitational Algebras & Conditioned Markov Processes",
@@ -509,7 +509,7 @@ ESSAY: dict = {
     "reading_time_en": "15 min read",
     "reading_time_es": "15 min de lectura",
     "title_en": "Islands, Blinders, and Conditional Survival: Three Ways Entropy Curves Bend",
-    "title_es": "Islas, Antojeras y Supervivencia Condicional: Tres Formas en que Giran las Curvas de Entropía",
+    "title_es": "Islas, Anteojeras y Supervivencia Condicional: Tres Formas en que Giran las Curvas de Entropía",
     "standfirst_en": (
         "When an entropy curve turns downward halfway through a 6-step process—or when a noisy channel delivers an "
         "intact signal at step 6—what paid for that order? In harmonized natural units (nats), three distinct "
@@ -531,49 +531,10 @@ ESSAY: dict = {
         "and Doob conditional survival (1.726 nats KL cost, 82.20% discard) on an N = 6 chain."
     ),
     "card_dek_es": (
-        "Separación entre sillas unitarias de Page (pico de 2.079 nats, 0% descarte), antojeras algebraicas (4.159 nats) "
+        "Separación entre sillas unitarias de Page (pico de 2.079 nats, 0% descarte), anteojeras algebraicas (4.159 nats) "
         "y supervivencia condicional de Doob (1.726 nats de costo KL, 82.20% descarte) en una cadena de N = 6."
     ),
     "instrument_kind": "island_page",
-    "predict": {
-        "question_en": (
-            "On an N = 6-step evaporation or checkpoint chain, compare an asymptotic observer restricted to an "
-            "undressed radiation subalgebra ('detector blinders', Geng et al. 2026) against a Doob h-transformed "
-            "absorbing chain with per-step hazard gamma = 0.25. Which regime discards trajectories, and what are "
-            "their respective endpoint information figures at k = 6 in nats?"
-        ),
-        "question_es": (
-            "En una cadena de evaporación o control de N = 6 pasos, compara un observador asintótico restringido a una "
-            "subálgebra de radiación sin vestido ('antojeras detectoras', Geng et al. 2026) frente a una cadena absorbente "
-            "con transformada h de Doob y riesgo por paso gamma = 0.25. ¿Cuál régimen descarta trayectorias y cuáles son "
-            "sus cifras finales en k = 6 medidas en nats?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Both discard 82.20% of runs; detector blinders are a post-selection filter paying 1.726 nats to reach 0 nats at k = 6.",
-                "es": "Ambos descartan 82.20% de las corridas; las antojeras son un filtro de postselección que paga 1.726 nats para llegar a 0 nats en k = 6.",
-            },
-            {
-                "id": "b",
-                "en": "Blinders are trace-preserving (0% discard, V_Doob = 0 nats) with coarse-grained entropy 4.159 nats at k = 6; Doob conditioning discards 82.20% of runs at V_Doob = 1.726 nats.",
-                "es": "Las antojeras preservan la traza (0% descarte, V_Doob = 0 nats) con entropía gruesa de 4.159 nats en k = 6; el condicionamiento de Doob descarta 82.20% pagando V_Doob = 1.726 nats.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "Restricting a pure 12-qubit state to an undressed 6-qubit radiation subalgebra is a completely positive, "
-            "trace-preserving partial trace: 0% of runs are rejected and V_Doob = 0 nats, yet hiding interior partners "
-            "raises the subalgebra's von Neumann entropy to 6 ln 2 = 4.159 nats. Conversely, conditioning an absorbing "
-            "chain (gamma = 0.25) on survival discards 1 - (3/4)⁶ = 82.20% of runs and pays V_Doob = -6 ln(0.75) = 1.726 nats."
-        ),
-        "explain_es": (
-            "Restringir un estado puro de 12 qubits a una subálgebra de radiación sin vestido de 6 qubits es una traza "
-            "parcial completamente positiva que preserva la traza: se rechaza 0% de las corridas y V_Doob = 0 nats, pero "
-            "ocultar las parejas interiores eleva la entropía de von Neumann a 6 ln 2 = 4.159 nats. En cambio, condicionar "
-            "una cadena absorbente (gamma = 0.25) descarta 1 - (3/4)⁶ = 82.20% de las corridas y paga V_Doob = -6 ln(0.75) = 1.726 nats."
-        ),
-    },
     "sections": [
         {
             "id": "three-curves-six-steps",
@@ -705,11 +666,12 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "Begin with Don Page's two 1993 theorems (DERIVED mathematical physics). In Physical Review "
-                        "Letters 71, 1291 (1993), Page derived that if a bipartite Hilbert space of total dimension "
+                        "Begin with Don Page's two 1993 results (DERIVED mathematical physics). In Physical Review "
+                        "Letters 71, 1291 (1993), Page conjectured that if a bipartite Hilbert space of total dimension "
                         "m · n (with m ≤ n) sits in a Haar-random pure state, the average von Neumann entropy of "
                         "the smaller m-dimensional subsystem is S_Page(m, n) = Σ_{j=n+1}^{mn} (1 / j) − (m − 1) / (2n) "
-                        "nats. Four months later, in Physical Review Letters 71, 3743 (1993), he applied that "
+                        "nats; others proved the formula afterwards. Later that year, in Physical Review Letters 71, "
+                        "3743 (1993), he applied that "
                         "counting law to an evaporating black hole: if evaporation is globally unitary, radiation "
                         "entropy cannot climb Hawking's line k ln 2 past the halfway point where the black hole's "
                         "remaining coarse-grained dimension 2^(N−k) drops below the radiation's dimension 2^k. On "
@@ -720,11 +682,12 @@ ESSAY: dict = {
                         "1 / 2 = 0.500 nat Haar deficit at large N) and likewise hit 0 nats at k = 6."
                     ),
                     "es": (
-                        "Comencemos con los dos teoremas de Don Page de 1993 (física matemática DERIVADA). En "
-                        "Physical Review Letters 71, 1291 (1993), Page derivó que si un espacio de Hilbert "
+                        "Comencemos con los dos resultados de Don Page de 1993 (física matemática DERIVADA). En "
+                        "Physical Review Letters 71, 1291 (1993), Page conjeturó que si un espacio de Hilbert "
                         "bipartito de dimensión m · n (con m ≤ n) ocupa un estado puro aleatorio de Haar, la "
                         "entropía media de von Neumann del subsistema menor es S_Page(m, n) = Σ_{j=n+1}^{mn} "
-                        "(1 / j) − (m − 1) / (2n) nats. Cuatro meses después, en Physical Review Letters 71, 3743 "
+                        "(1 / j) − (m − 1) / (2n) nats; otros demostraron la fórmula después. Ese mismo año, en "
+                        "Physical Review Letters 71, 3743 "
                         "(1993), aplicó ese conteo a un agujero negro en evaporación: si la evolución global es "
                         "unitaria, la entropía de la radiación no puede seguir la recta de Hawking k ln 2 más allá "
                         "de la mitad, donde la dimensión restante 2^(N−k) cae por debajo de 2^k. En nuestro banco "
@@ -811,9 +774,9 @@ ESSAY: dict = {
         {
             "id": "detector-blinders-subalgebra",
             "h2_en": "III · Regime 2: Detector Blinders and Undressed Subalgebra Coarse-Graining",
-            "h2_es": "III · Régimen 2: Antojeras Detectoras y Grano Grueso por Subálgebra sin Vestido",
+            "h2_es": "III · Régimen 2: Anteojeras Detectoras y Grano Grueso por Subálgebra sin Vestido",
             "short_en": "III · Detector Blinders",
-            "short_es": "III · Antojeras",
+            "short_es": "III · Anteojeras",
             "blocks": [
                 {
                     "type": "p",
@@ -856,7 +819,7 @@ ESSAY: dict = {
                     ),
                     "es": (
                         "Geng et al. (2026) argumentan que si un observador asintótico idealizado restringe sus "
-                        "mediciones a una subálgebra de radiación sin vestido A_undressed —poniéndose 'antojeras' "
+                        "mediciones a una subálgebra de radiación sin vestido A_undressed —poniéndose 'anteojeras' "
                         "que ignoran las colas gravitacionales de la ley de Gauss entre el interior y las cargas de "
                         "borde—, aplica una restricción de subálgebra completamente positiva y que preserva la traza "
                         "(CPTP) E_sub: A_dressed → A_undressed. Verifiquemos esa álgebra lineal exacta en un estado "
@@ -881,7 +844,7 @@ ESSAY: dict = {
                         "DERIVED semiclassical QES saddles."
                     ),
                     "es": (
-                        "Observa cuán fácil distorsionan los resúmenes descuidados el Régimen 2. Usar antojeras de "
+                        "Observa cuán fácil distorsionan los resúmenes descuidados el Régimen 2. Usar anteojeras de "
                         "subálgebra NO es postselección: Tr(ρ_undressed(k)) = 1.0 en cada paso k, se rechaza 0% de "
                         "las trayectorias y V_Doob = 0 nats. A la inversa, obtener 4.159 nats en A_undressed NO "
                         "significa que falló la unitariedad global; significa que la pureza es relacional respecto "
@@ -909,7 +872,7 @@ ESSAY: dict = {
                             "peaks at 2.079 nats at step 3 and drops back to 0 nats at step 6—still with 0% "
                             "discarded couriers.",
                             "Imagina 6 mensajeros que portan 6 bits cifrados mediante XOR con una libreta secreta "
-                            "de 6 bits guardada en una bóveda. En el Régimen 2 (antojeras), los 6 mensajeros llegan "
+                            "de 6 bits guardada en una bóveda. En el Régimen 2 (anteojeras), los 6 mensajeros llegan "
                             "a salvo (0% de corridas descartadas), pero un auditor sin acceso a la bóveda examina "
                             "solo los 6 textos cifrados y mide 6 ln 2 = 4.159 nats de entropía aunque el estado "
                             "conjunto (bóveda + mensajero) tenga 0 nats. En el Régimen 1 (álgebra vestida), tras el "
@@ -1111,7 +1074,7 @@ ESSAY: dict = {
                         [
                             (
                                 "2 · Undressed Subalgebra Blinders (Geng et al. 2026 preprint)",
-                                "2 · Antojeras de Subálgebra sin Vestido (preimpresión Geng et al. 2026)",
+                                "2 · Anteojeras de Subálgebra sin Vestido (preimpresión Geng et al. 2026)",
                             ),
                             ("PROPOSED", "PROPUESTO"),
                             ("2.079 / 4.159 (global 12-qubit: 0.000)", "2.079 / 4.159 (global 12 qubits: 0.000)"),

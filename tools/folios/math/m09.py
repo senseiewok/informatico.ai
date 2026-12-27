@@ -149,18 +149,19 @@ FOLIO = {'folio_id': 'M.09',
                         'wording is withdrawn; no independent check was run.)'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '18 MIN READ',
- 'word_count': '4,350 WORDS',
+ 'reading_time': '10 MIN READ',
+ 'word_count': '2,410 WORDS',
  'scite': _SCITE}
 
-LONGFORM_DATA = {'reading_time': '18 MIN READ',
- 'word_count': '4,350 WORDS',
+LONGFORM_DATA = {'reading_time': '10 MIN READ',
+ 'word_count': '2,410 WORDS',
  'parent_folios': ['M.04', 'M.07', 'M.08'],
  'lineage_mode': 'TRIAD_SYNTHESIS · Synthesizes M.04 PFR Entropic Distance, M.07 Pontryagin '
                  'Control & M.08 Riemannian Geodesics',
  'scite': _SCITE,
- 'act1_title': 'Act I — Uniting M.04 Entropy, M.07 Optimal Control & M.08 Riemannian Geodesics: '
-               "From Gaspard Monge's Earthworks to Wasserstein-2 Fluid Dynamics",
+ 'act1_title': (
+     'Act I — Moving soil with the least labor'
+ ),
  'act1_dropcap': 'In 1781 the French mathematician Gaspard Monge presented a famous memoir in '
                  'Paris on cuts and fills for moving excavated soil into distant trenches. Workers '
                  'had to haul every single shovelful with minimal total labor. Crossing cart paths '
@@ -207,8 +208,7 @@ LONGFORM_DATA = {'reading_time': '18 MIN READ',
                  'Gaspard Monge formulates the cut-and-fill earthwork transport problem (déblais '
                  'et remblais).'),
                 ('1942–1991',
-                 'Kantorovich relaxes transport to linear programming over couplings; Brenier '
-                 'characterizes quadratic maps via convex gradients (DOI 10.1002/cpa.3160440402).'),
+                 'Kantorovich relaxes transport to linear programming over couplings; Brenier characterizes optimal maps for quadratic cost as gradients of convex functions (DOI 10.1002/cpa.3160440402).'),
                 ('1997–2001',
                  'McCann introduces displacement interpolation (DOI 10.1006/aima.1997.1634); '
                  'Benamou & Brenier publish the fluid formulation (DOI 10.1007/s002110050002); '
@@ -380,7 +380,10 @@ DISPATCH = {'kicker': 'OPTIMAL TRANSPORT DISPATCH · BRENIER MAPS, FLUID GEODESI
 META_3D = ('Benamou–Brenier Wasserstein-2 Geodesic Transport Bridge',
  'X: Spatial Domain x · Z: Geodesic Time t ∈ [0,1] · Y: Optimal Transport Density ρ(t, x)')
 
-ES_TRANSLATION = {'title_es': 'Transporte Óptimo de Monge–Kantorovich, Dinámica de Fluidos Geodésica Wasserstein-2 '
+ES_TRANSLATION = {'act1_title_es': (
+     'Acto I — Mover tierra con el menor esfuerzo'
+ ),
+    'title_es': 'Transporte Óptimo de Monge–Kantorovich, Dinámica de Fluidos Geodésica Wasserstein-2 '
              'de Benamou–Brenier, Regularización Entrópica de Sinkhorn y Flow Matching',
  'subtitle_es': 'Sintetizando los Folios M.04, M.07 y M.08: cómo Jean-David Benamou y Yann Brenier '
                 'replantearon el transporte óptimo Wasserstein-2 como un flujo sin presión de '

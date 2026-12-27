@@ -89,14 +89,6 @@ PAGE: dict = {
             "visibilidad llegue a cero para un reloj real. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you move the sliders: an optical clock held 1 m above its other copy for 1 s. How much interference visibility is lost?",
-        "q_es": "Antes de mover los deslizadores: un reloj óptico sostenido 1 m arriba de su otra copia durante 1 s. ¿Cuánta visibilidad de interferencia se pierde?",
-        "options": [("About 1 percent", "Alrededor de 1 por ciento"), ("About half", "Alrededor de la mitad"), ("None at all", "Nada en absoluto")],
-        "answer": 0,
-        "reveal_en": "V = 0.989: about 1.1 percent, from a proper-time difference of 1.1 × 10⁻¹⁶ s read by a clock ticking at 429 THz. Ten metre-seconds kills it completely.",
-        "reveal_es": "V = 0.989: alrededor de 1.1 por ciento, por una diferencia de tiempo propio de 1.1 × 10⁻¹⁶ s leída por un reloj que marcha a 429 THz. Diez metro-segundos la eliminan por completo.",
-    },
     "sections": [
         {"type": "h2", "id": "proposal", "en": "I · The proposal, and the number it predicts", "es": "I · La propuesta, y el número que predice", "short_en": "I · Proposal", "short_es": "I · Propuesta"},
         P(
@@ -235,7 +227,7 @@ PAGE: dict = {
         ("Pound, R. V., & Rebka, G. A. (1960). Apparent weight of photons. Physical Review Letters, 4(7), 337–341.", "10.1103/PhysRevLett.4.337"),
         ("Margalit, Y., et al. (2015). A self-interfering clock as a \"which path\" witness. Science, 349(6253), 1205–1208.", "10.1126/science.aac6498"),
         ("Paczos, J., Foo, J., & Zych, M. (2025). Witnessing mass-energy equivalence with trapped atom interferometers. Quantum, 9, 1827.", "10.22331/q-2025-08-08-1827"),
-        ("Sorci, M., Foo, J., Leibfried, D., Sanner, C., & Pikovski, I. (2026). Quantum signatures of proper time in optical ion clocks. Physical Review Letters, 136, 163602.", "10.1103/qhj9-pc2b"),
+        ("Sorci, G., Foo, J., Leibfried, D., Sanner, C., & Pikovski, I. (2026). Quantum signatures of proper time in optical ion clocks. Physical Review Letters, 136, 163602.", "10.1103/qhj9-pc2b"),
         ("Giacomini, F., Castro-Ruiz, E., & Brukner, Č. (2019). Quantum mechanics and the covariance of physical laws in quantum reference frames. Nature Communications, 10, 494.", "10.1038/s41467-018-08155-0"),
     ],
 }

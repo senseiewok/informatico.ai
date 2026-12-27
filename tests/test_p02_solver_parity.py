@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 
-from folios.learning_tools_physics import LEARNING_TOOLS_PHYSICS  # noqa: E402
 from folios.physics import p02  # noqa: E402
 
 VERIFIER = ROOT / "skills" / "physics" / "p02" / "verify_p02_kuramoto_cilia.py"
@@ -176,7 +175,8 @@ console.log(JSON.stringify({{ en: await runLang('en'), es: await runLang('es-MX'
         self.assertEqual(payload["es"]["init"]["readouts"][3], self.v.evaluate_sakaguchi_kuramoto_cilia(7.0, 2.0)["regime_es"])
 
     def test_grounding_and_clean_prose_invariants(self) -> None:
-        self.assertIn("281.8", LEARNING_TOOLS_PHYSICS["p02"]["worked_example"]["step1_body_en"])
+        # The quiz that carried this number left the site on 2026-12-25; the article itself has to state it.
+        self.assertIn("281.8", json.dumps(p02.LONGFORM_DATA, ensure_ascii=False))
         self.assertNotIn("modelled", p02.LONGFORM_DATA["act1_body"])
         self.assertNotIn("modelling", p02.DISPATCH["body"])
         self.assertNotIn("antiplectic", p02.ES_TRANSLATION["act2_intuition_es"])

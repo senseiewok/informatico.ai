@@ -32,7 +32,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no site pages to compare with
 PAGES = (
     ROOT / "src" / "architecture" / "a15" / "index.html",
     ROOT / "src" / "es-mx" / "architecture" / "a15" / "index.html",
@@ -307,7 +309,7 @@ def main() -> int:
 
     # The drawn center-line section (30 px per meter below y = 60) must match the solve.
     a15_src = ROOT / "tools" / "folios" / "architecture" / "a15.py"
-    if a15_src.is_file():
+    if IN_REPO:
         mp = re.search(r'id="tp-a15-profile" points="([^"]+)"', a15_src.read_text(encoding="utf-8"))
         if not mp:
             failures.append("a15.py has no tp-a15-profile polyline")
@@ -366,7 +368,7 @@ def main() -> int:
     dz_edge = math.sqrt(max(0.0, (float(ref["max_bar_force_kn"]) / Q_KN_M) ** 2 - a_sp ** 2))
     ce = dz_edge / (W_KN_M2 / Q_KN_M)
     js = ROOT / "src" / "modules" / "solvers.mjs"
-    if js.is_file():
+    if IN_REPO:
         jt = js.read_text(encoding="utf-8")
         mk = re.search(r"A15_SAG_COEFF\s*=\s*([0-9.]+)", jt)
         me = re.search(r"A15_EDGE_DROP_COEFF\s*=\s*([0-9.]+)", jt)
@@ -394,7 +396,8 @@ def main() -> int:
             if not re.search(pattern, str(exc)):
                 failures.append(f"Negative test {bad} raised the wrong error: {exc}")
 
-    failures.extend(check_html_readouts(ref))
+    if IN_REPO:
+        failures.extend(check_html_readouts(ref))
 
     payload = {
         "status": "FAIL" if failures else "PASS",

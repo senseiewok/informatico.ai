@@ -90,8 +90,8 @@ FOLIO = {'folio_id': 'E.08',
                         '= 18.8 mm at V_L = 0.75%, D = 9.8 m, i = 12.0 m. This was an arithmetic check only; no other verification is claimed.'}],
  'volume': 4,
  'volume_code': 'VOL. 04',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+ 'reading_time': '11 MIN READ',
+ 'word_count': '2,680 WORDS',
  'scite': {'doi': '10.1680/geot.1993.43.2.315',
            'fetched_on': '2026-11-08',
            'citing_publications': 575,
@@ -101,8 +101,13 @@ FOLIO = {'folio_id': 'E.08',
            'retracted': False,
            'summary': 'Scite index entry for Mair, Taylor & Bracegirdle 1993 (DOI 10.1680/geot.1993.43.2.315), fetched 2026-11-08: 575 citing publications (6 supporting, 183 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+LONGFORM_DATA = {'why_it_matters': (
+                     'If one side of a historic brick building sinks more than another, mortar joints crack and buried pipes '
+                     'strain. Crews limit the dip by pressurizing soil paste at the cutting face and grouting behind each '
+                     'concrete ring.'
+                 ),
+                 'reading_time': '11 MIN READ',
+ 'word_count': '2,680 WORDS',
  'scite': {'doi': '10.1680/geot.1993.43.2.315',
            'fetched_on': '2026-11-08',
            'citing_publications': 575,
@@ -111,19 +116,17 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
            'contrasting': 0,
            'retracted': False,
            'summary': 'Scite index entry for Mair, Taylor & Bracegirdle 1993 (DOI 10.1680/geot.1993.43.2.315), fetched 2026-11-08: 575 citing publications (6 supporting, 183 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio.'},
- 'act1_title': "Act I — From Marc Brunel's Thames Shield to Earth-Pressure-Balance TBMs & "
-               'Subsurface AI Digital Twins',
- 'act1_dropcap': 'In 1818 the French-born engineer Marc Isambard Brunel patented an iron tunneling '
-                 'shield beneath London. Accounts of the invention recall the shipworm, a marine '
-                 'mollusk whose shell plates rasp through wet timber while lining the burrow with a '
-                 'calcareous tube. Work began in 1825, and after river floods and a seven-year '
-                 'halt, Marc and Isambard Kingdom Brunel opened their Thames Tunnel in 1843. Miners '
-                 'worked inside thirty-six cast-iron cells, advancing timber boards a few inches at '
-                 'a time while bricklayers built the masonry arch right behind them. Their shield '
-                 'showed that waterlogged clay, silt, and sand could be tunneled under an active '
-                 'port without trenching. Advancing those frames still disturbed the ground '
-                 'overhead, leaving engineers with a lasting question: how does removing earth deep '
-                 'underground reshape the street and buildings above?',
+ 'act1_title': 'Act I — Thirty-six iron cells under the Thames',
+ 'act1_dropcap': (
+     'Miners worked inside thirty-six cast-iron cells, advancing timber boards a few inches at a time while '
+     'bricklayers built the masonry arch right behind them. This was the Thames Tunnel in London, begun in 1825. '
+     'Its iron frames disturbed the ground overhead and left engineers with a lasting question: how does removing '
+     'earth deep underground reshape the street and buildings above? The frames were a tunneling shield, which '
+     'the French-born engineer Marc Isambard Brunel had patented in 1818. Accounts of the invention recall the '
+     'shipworm, a marine mollusk that rasps through wet timber and lines its burrow as it goes. After river '
+     'floods and a seven-year halt, Marc and Isambard Kingdom Brunel opened the tunnel in 1843. Their shield '
+     'showed that waterlogged clay, silt, and sand could be tunneled under an active port without trenching.'
+ ),
  'act1_plain_bridge': 'In plain words, digging a subway tunnel under a busy city works like '
                       'drawing sand from an hourglass base. Twenty meters down, a boring machine '
                       "cuts wet clay. Cutting relieves part of the earth's natural support "
@@ -137,18 +140,20 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                       'each concrete ring. This folio also sketches, as an untested proposal, how '
                       'graph-based machine learning could help forecast ground movement from machine '
                       'data.',
- 'act1_body': 'Skempton and Chrimes (1994, DOI 10.1680/geot.1994.44.2.191) reconstructed the '
-              'geology and flooding of that Thames drive from original records. In 1969, Ralph B. '
-              'Peck synthesized soft-ground tunnel data in Mexico City and fit surface settlement '
-              'with an inverted Gaussian curve. In 1993, Robert J. Mair, R. N. Taylor, and A. '
-              'Bracegirdle (DOI 10.1680/geot.1993.43.2.315) showed that subsurface clay troughs are '
-              'also Gaussian, though wider at depth than a constant width factor gives. This folio '
-              'works at the surface with a constant 0.5 factor for clays. Earth-Pressure-Balance '
-              'Tunnel Boring Machines (EPB-TBMs) about ten meters wide balance face pressures with '
-              'conditioned muck (Anagnostou & Kovári 1996, DOI 10.1016/0886-7798(96)00017-X; Mair '
-              '2008, DOI 10.1680/geot.2008.58.9.695). Thrust and grout data could feed a Graph '
-              'Neural Network (GNN) forecast; no model was built, accuracy is not claimed, and CSI '
-              'MasterFormat 31 71 19 is named only for classification.',
+ 'act1_body': (
+     'An answer came from measurements. In 1969, Ralph B. Peck gathered settlement data from soft-ground tunnels '
+     'and fit the dip at the surface with an inverted bell curve, deepest above the tunnel and fading to either '
+     'side. In 1993, Robert J. Mair, R. N. Taylor, and A. Bracegirdle showed that the dips below the surface in '
+     'clay have the same shape, though they are wider at depth than a constant width factor gives. '
+     'Earth-pressure-balance tunnel boring machines about ten meters wide balance the pressure at the cutting '
+     'face with conditioned muck.\n\nSkempton and Chrimes (1994, DOI 10.1680/geot.1994.44.2.191) reconstructed the '
+     'geology and flooding of that Thames drive from original records. The clay profiles are in Mair, Taylor, and '
+     'Bracegirdle (1993, DOI 10.1680/geot.1993.43.2.315). This folio works at the surface with a constant 0.5 '
+     'factor for clays. Face-pressure balance in Earth-Pressure-Balance Tunnel Boring Machines (EPB-TBMs) is '
+     'treated by Anagnostou and Kovári (1996, DOI 10.1016/0886-7798(96)00017-X) and by Mair (2008, DOI '
+     '10.1680/geot.2008.58.9.695). Thrust and grout data could feed a Graph Neural Network (GNN) forecast; no '
+     'model was built, accuracy is not claimed, and CSI MasterFormat 31 71 19 is named only for classification.'
+ ),
  'act1_stakes': 'Urban tunneling must protect masonry buildings and utilities overhead (Mair 2008, '
                 'DOI 10.1680/geot.2008.58.9.695). Losing face pressure in silt or sand can trigger '
                 'inflow and a sinkhole, whereas excess pressure heaves pavement and strains pipes '
@@ -159,9 +164,10 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                 '(1989, DOI 10.1061/(ASCE)0733-9410(1989)115:1(1)) showed that excavation damage '
                 'couples angular distortion with horizontal tensile strain. This folio uses one in '
                 'five hundred on trough slope as an illustrative model limit, not a code rule.',
- 'pullquote': '"Every fraction of a percent of volume loss V_L at the TBM cutterhead propagates '
-              'upward through the soil continuum as a conservation-of-volume Gaussian settlement '
-              'trough at the city street above."',
+ 'pullquote': (
+     "In this page's model, a 9.8 m tunnel 24 m down that loses 0.75 percent of its volume lowers the street by "
+     'up to 18.8 mm.'
+ ),
  'chronology': [('1825',
                  'Marc & Isambard Kingdom Brunel drive the Thames Tunnel shield (Skempton & '
                  'Chrimes 1994, DOI 10.1680/geot.1994.44.2.191).'),
@@ -322,15 +328,16 @@ DISPATCH = {'kicker': 'FRONTIER GEOTECHNICAL DISPATCH · EPB-TBM TELEMETRY & GNN
 META_3D = ('EPB-TBM Peck–Mair Gaussian Settlement Trough',
  'X: Transverse Offset x / i · Z: Tunnel Face Advance · Y: Subsurface Volume-Loss Settlement S(x)')
 
-ES_TRANSLATION = {'title_es': 'Tuneladoras de Equilibrio de Presión de Tierras (EPB-TBM), Cubetas Gaussianas de '
+ES_TRANSLATION = {'act1_title_es': 'Acto I — Treinta y seis celdas de hierro bajo el Támesis',
+                  'title_es': 'Tuneladoras de Equilibrio de Presión de Tierras (EPB-TBM), Cubetas Gaussianas de '
              'Peck–Mair y Gemelos Subterráneos GNN',
  'subtitle_es': 'Cómo la cubeta gaussiana de asentamiento por conservación de volumen de Peck y '
                 'Mair S(y) = S_max exp(−y² / 2i²) gobierna la excavación urbana con TBM, acoplada '
                 'con Redes Neuronales de Grafos (GNN).',
- 'why_es': 'Empujar una espátula de madera de lado dentro de budín espeso de chocolate abre arriba '
-           'una depresión suave más ancha que la espátula, de volumen similar al desplazado en '
-           'arcilla no drenada; la analogía se detiene en arenas y gravas drenadas o '
-           'estratificadas, que cambian de volumen.',
+ 'why_es': (
+     'Si un edificio histórico de ladrillo se hunde disparejo, las juntas se agrietan y las tuberías enterradas quedan forzadas. Las cuadrillas limitan ese descenso sosteniendo pasta de suelo a presión en el frente de '
+     'corte e inyectando lechada detrás de cada anillo de concreto.'
+ ),
  'plain_es': 'En palabras sencillas, excavar un túnel de metro bajo una ciudad activa se parece a '
              'sacar arena de la base de un reloj de arena. Veinte metros abajo, la tuneladora '
              'corta arcilla saturada. Ese corte alivia parte del empuje natural del terreno. Basta '
@@ -339,7 +346,7 @@ ES_TRANSLATION = {'title_es': 'Tuneladoras de Equilibrio de Presión de Tierras 
              'instante, ese movimiento profundo sube lentamente por los estratos superiores. En la '
              'calle aparece entonces una depresión ancha y suave llamada cubeta de asentamiento. '
              'Si un edificio histórico de ladrillo se hunde disparejo, las juntas se agrietan y '
-             'las tuberías subterráneas se esfuerzan. Las cuadrillas reducen ese descenso '
+             'las tuberías subterráneas quedan forzadas. Las cuadrillas reducen ese descenso '
              'sosteniendo pasta acondicionada a presión en el frente e inyectando lechada anular '
              'tras cada anillo. Este folio plantea además, como propuesta no probada, usar redes '
              'de grafos para pronosticar movimientos del terreno.',
@@ -354,10 +361,40 @@ ES_TRANSLATION = {'title_es': 'Tuneladoras de Equilibrio de Presión de Tierras 
             '10.1680/ipeds.1956.12202; Boscardin y Cording 1989, DOI '
             '10.1061/(ASCE)0733-9410(1989)115:1(1)). La red GNN propuesta no se entrenó.',
  'bridge_es': 'El acondicionamiento con espumas reduce el esfuerzo de fluencia de la arcilla en el tornillo sinfín, vocabulario común con otros geles. Es solo una analogía: este folio no modela fluidos biológicos ni trata de salud.',
- 'act1_dropcap_es': 'En 1818, el ingeniero nacido en Francia Marc Isambard Brunel patentó un escudo de tunelación de hierro bajo Londres. Los relatos sobre el invento mencionan al gusano marino, un molusco cuya concha raspa la madera húmeda mientras recubre la madriguera con un tubo calcáreo. La obra comenzó en 1825 y, tras inundaciones del río y una pausa de siete años, Marc e Isambard Kingdom Brunel inauguraron su Túnel del Támesis en 1843. Los mineros trabajaban dentro de treinta y seis celdas de hierro fundido, avanzando las tablas de madera unos pocos centímetros a la vez, mientras los albañiles construían el arco de mampostería justo detrás de ellos. Su escudo demostró que se podía tunelar a través de arcilla, limo y arena saturados de agua bajo un puerto activo sin necesidad de zanjeo. El avance de esos marcos aun así perturbaba el terreno superior, dejando a los ingenieros con una pregunta permanente: ¿cómo el hecho de remover tierra a gran profundidad redefine la calle y los edificios que están arriba?',
- 'act1_body_es': 'Skempton y Chrimes (1994, DOI 10.1680/geot.1994.44.2.191) reconstruyeron la geología y las inundaciones de esa excavación del Támesis a partir de registros originales. En 1969, Ralph B. Peck sintetizó datos de túneles en terreno blando en la Ciudad de México y ajustó el asentamiento de la superficie con una curva gaussiana invertida. En 1993, Robert J. Mair, R. N. Taylor y A. Bracegirdle (DOI 10.1680/geot.1993.43.2.315) demostraron que las cubetas de arcilla subterráneas también son gaussianas, aunque más anchas en profundidad de lo que indica un factor de ancho constante. Este folio trabaja en la superficie con un factor constante de 0.5 para arcillas. Las Máquinas Tuneladoras de Equilibrio de Presiones de Tierra (EPB-TBMs) de unos diez metros de ancho equilibran las presiones del frente con material excavado acondicionado (Anagnostou & Kovári 1996, DOI 10.1016/0886-7798(96)00017-X; Mair 2008, DOI 10.1680/geot.2008.58.9.695). Los datos de empuje y lechada podrían alimentar un pronóstico de Red Neuronal de Grafos (GNN); no se construyó ningún modelo, no se afirma ninguna precisión y el CSI MasterFormat 31 71 19 se menciona únicamente para fines de clasificación.',
+ 'act1_dropcap_es': (
+     'Los mineros trabajaban dentro de treinta y seis celdas de hierro fundido, avanzando los tablones de madera '
+     'unos centímetros cada vez, mientras los albañiles levantaban el arco de mampostería justo detrás de ellos. '
+     'Era el Túnel del Támesis, en Londres, iniciado en 1825. Sus marcos de hierro perturbaban el terreno de '
+     'arriba y dejaron a los ingenieros una pregunta que sigue vigente: ¿cómo cambian la calle y los edificios '
+     'cuando se retira tierra muy por debajo de ellos? Esos marcos eran un escudo para excavar túneles, que el '
+     'ingeniero nacido en Francia Marc Isambard Brunel había patentado en 1818. Los relatos sobre el invento '
+     'recuerdan al teredo, un molusco marino que raspa la madera mojada y va recubriendo su galería mientras '
+     'avanza. Tras inundaciones del río y una pausa de siete años, Marc e Isambard Kingdom Brunel abrieron el '
+     'túnel en 1843. Su escudo mostró que se podía excavar en arcilla, limo y arena empapados, bajo un puerto en '
+     'actividad, sin abrir zanjas.'
+ ),
+ 'act1_body_es': (
+     'Una respuesta llegó de las mediciones. En 1969, Ralph B. Peck reunió datos de asentamiento de túneles en '
+     'terreno blando y ajustó la depresión de la superficie con una campana invertida, más honda sobre el túnel y '
+     'cada vez más suave hacia los lados. En 1993, Robert J. Mair, R. N. Taylor y A. Bracegirdle mostraron que, '
+     'en arcilla, las depresiones bajo la superficie tienen la misma forma, aunque en profundidad son más anchas '
+     'de lo que da un factor de ancho constante. Las tuneladoras de equilibrio de presión de tierras, de unos '
+     'diez metros de ancho, equilibran la presión en el frente de corte con material excavado y acondicionado.\n\n'
+     'Skempton y Chrimes (1994, DOI 10.1680/geot.1994.44.2.191) reconstruyeron la geología y las inundaciones de '
+     'esa excavación del Támesis a partir de registros originales. Los perfiles en arcilla están en Mair, Taylor '
+     'y Bracegirdle (1993, DOI 10.1680/geot.1993.43.2.315). Este folio trabaja en la superficie con un factor '
+     'constante de 0.5 para arcillas. El equilibrio de presiones en el frente de las Máquinas Tuneladoras de '
+     'Equilibrio de Presiones de Tierra (EPB-TBMs) se trata en Anagnostou y Kovári (1996, DOI '
+     '10.1016/0886-7798(96)00017-X) y en Mair (2008, DOI 10.1680/geot.2008.58.9.695). Los datos de empuje y '
+     'lechada podrían alimentar un pronóstico de Red Neuronal de Grafos (GNN); no se construyó ningún modelo, no '
+     'se afirma ninguna precisión y el CSI MasterFormat 31 71 19 se menciona únicamente para fines de '
+     'clasificación.'
+ ),
  'act1_stakes_es': 'La tunelación urbana debe proteger los edificios de mampostería y los servicios superiores (Mair 2008, DOI 10.1680/geot.2008.58.9.695). Perder la presión del frente en limo o arena puede provocar infiltraciones y un socavón, mientras que el exceso de presión levanta el pavimento y tensa las tuberías (Anagnostou & Kovári 1996, DOI 10.1016/0886-7798(96)00017-X). El asentamiento diferencial suele ser el límite más estricto porque el hundimiento desigual cizalla las juntas de mortero. Skempton y MacDonald (1956, DOI 10.1680/ipeds.1956.12202) establecieron aproximadamente uno en quinientos como límite de distorsión angular para evitar el agrietamiento de los muros. Boscardin y Cording (1989, DOI 10.1061/(ASCE)0733-9410(1989)115:1(1)) demostraron que el daño por excavación vincula la distorsión angular con la deformación unitaria de tensión horizontal. Este folio utiliza uno en quinientos en la pendiente de la cubeta como un límite de modelo ilustrativo, no como una regla de código.',
- 'pullquote_es': '"Cada fracción de porcentaje de pérdida de volumen V_L en el cabezal de corte de la TBM se propaga hacia arriba a través del continuo del suelo como una cubeta de asentamiento gaussiana por conservación de volumen en la calle de la ciudad superior."',
+ 'pullquote_es': (
+     'En el modelo de esta página, un túnel de 9.8 m a 24 m de profundidad que pierde 0.75 por ciento de su '
+     'volumen baja la calle hasta 18.8 mm.'
+ ),
  'act2_analogy_es': 'Empuja una espátula de madera lateralmente a gran profundidad dentro de un pudín de chocolate espeso. Saca el pudín demasiado rápido y la parte superior se hunde en un hueco ancho y superficial; presiona demasiado fuerte y la superficie se abulta hacia arriba. La arcilla blanda saturada sobre un escudo de túnel se deforma de una manera similar de volumen constante a corto plazo cuando se abren pequeños vacíos. La analogía termina en terrenos estratificados o de drenaje libre, porque la arena y la grava cambian el volumen y las cargas de arco de formas que un pudín uniforme no puede.',
  'act2_plain_primer_es': 'Dos deslizadores controlan el banco de trabajo de abajo. La Presión de Soporte del Frente de la TBM establece la presión asumida de la pasta de la cámara; como no se indica un perfil del suelo, moverlo actualiza la etiqueta de presión y la vista previa de la etapa sin cambiar las lecturas numéricas de asentamiento. La Relación de Pérdida de Volumen Geotécnica establece el porcentaje del área del túnel perdida en los huecos alrededor del escudo, definiendo directamente el asentamiento de la línea central y la pendiente de la cubeta. Si cambias la pérdida de volumen de 1.55 % a 1.60 %, cruzas el límite de pendiente de uno en quinientos cerca del 1.58 % y activas la alerta del modelo.',
  'act2_intuition_es': "Cuando una TBM-EPB de diámetro D avanza a una profundidad z_0, la presión de la cámara P_face equilibra el esfuerzo efectivo horizontal y la presión de poros sigma_h0 = K_0 sigma'_v + u_0 (Anagnostou & Kovári 1996, DOI 10.1016/0886-7798(96)00017-X). Bajo el soporte activo, la fluencia del suelo hacia adentro genera una pérdida de volumen V_L, lo que resulta en un volumen de la cubeta de asentamiento en arcilla no drenada V_s = V_L (pi D^2 / 4). Peck (1969) y Mair, Taylor & Bracegirdle (1993, DOI 10.1680/geot.1993.43.2.315) modelan el asentamiento mediante S(y) = S_max exp(-y^2 / [2 i^2]) con i = K (z_0 - z), S_max = V_s / (sqrt(2 pi) i), y una pendiente máxima beta_max = 0.6065 S_max / i en y = +-i. Para D = 9.8 m, V_L = 0.75%, K = 0.5 y z_0 = 24 m, V_s = 0.566 m^3/m, i = 12.0 m, S_max = 18.8 mm y beta_max = 1/1,050, lo cual está dentro del umbral del modelo de 1/500 (cf. Skempton & MacDonald 1956, DOI 10.1680/ipeds.1956.12202). En el widget, P_face = 210 kPa es un punto de operación asumido, desvinculado de V_L.",

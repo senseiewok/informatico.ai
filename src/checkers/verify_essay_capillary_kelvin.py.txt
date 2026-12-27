@@ -1,0 +1,894 @@
+#!/usr/bin/env python3
+"""Smaller Pores Pull Harder—Yet Wick Slower
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_capillary_kelvin.py                    compare the article's numbers with numbers computed here
+    python verify_essay_capillary_kelvin.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_capillary_kelvin.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/capillary-wicking-kelvin-hysteresis-sieve/verify_essay_capillary_kelvin.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone deterministic verifier for Cross-Scale Essay ES.24 (capillary-wicking-kelvin-hysteresis-sieve).
+
+Pure Python standard library, zero network calls, `-O`-safe fail-closed assertions.
+Checks:
+  1. Gate 1: Rational Young-Laplace capillary pressure & Jurin rise scaling Delta_P/Delta_P_0 = cos(theta)/rho_r
+     (unit baseline, 1/2 -> 2x, 1/4 -> 4x, partial wetting cos=1/2 -> 2x, hydrophobic cos=-1/2 -> -2x barrier)
+     and two-bubble soap-film inversion (r_1 = 1 vs r_2 = 2 -> 2/1 pressure ratio).
+     Planted defect (gate1): omits 1/r curvature scaling.
+  2. Gate 2: Wetting-only (cos > 0) Lucas-Washburn early imbibition L^2/L_0^2 = cos(theta)*rho_r*(t/t_0)
+     (quarter-radius 4x pull yet 1/4 squared distance = 1/2 speed and 4x arrival time), underflow-safe
+     z-variable gravity inversion tau = z + expm1(-z) cross-checked on tau in {0.10, 0.50, 1.00, 2.188620, 4.00}
+     against smooth Simpson quadrature of dtau/du = u/(1-u) and anchored RK4 (u_0 = 0.05) on du/dtau = (1-u)/u,
+     plus bracketed transcendental crossover root t_tilde* = 2.188620 (h*/h_0 = 0.95696) and race benchmarks
+     up to t_tilde = 200 for rho_w = 1 vs rho_n = 1/4.
+     Planted defect (gate2): substitutes naive 1/r pressure-driven speed scaling.
+  3. Gate 3: Open-ended smooth-cylinder Cohan hysteresis RH_evap = RH_cond^2 across {9/10, 4/5, 3/5, 1/2},
+     exact maximum gap 1/4 at RH_cond = 1/2, and continuum water Kelvin length r_K = 1.0782 nm at 293.15 K.
+     Planted defect (gate3): reversible RH_evap = RH_cond (zero hysteresis).
+  4. Bilingual EN / es-MX prose & table numeric parity, zero es-MX decimal commas, and 13 cached DOIs.
+  5. Pure Lean 4 Prelude companion CapillaryKelvinSieve.lean (>= 16 theorems, 0 imports, 0 sorry/axiom).
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from fractions import Fraction
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e24_capillary_wicking_kelvin_hysteresis_sieve.py ----
+
+CODE = "ES.24"
+
+SLUG = "capillary-wicking-kelvin-hysteresis-sieve"
+
+# Water continuum reference constants at T = 293.15 K (20 C)
+WATER_GAMMA_N_M = 0.0728       # Surface tension (N/m)
+
+WATER_VM_M3_MOL = 1.805e-5     # Liquid molar volume (m^3/mol)
+
+GAS_CONST_R = 8.314462618      # Exact CODATA 2018 molar gas constant (J/(mol*K))
+
+REF_TEMP_K = 293.15            # Reference temperature (K)
+
+_LEAN_SECONDS = [0.0]
+
+
+
+def _reject_bool(val: object, name: str) -> None:
+    """Reject Python bools (which subclass int) at every numeric solver entry point."""
+    if isinstance(val, bool):
+        raise TypeError(f"{name} must be numeric, not bool")
+
+
+
+def _require_finite_float(val: object, name: str) -> float:
+    """Reject bools and non-finite floats (NaN, +/-Inf)."""
+    _reject_bool(val, name)
+    fval = float(val)  # type: ignore[arg-type]
+    if not math.isfinite(fval):
+        raise ValueError(f"{name} must be a finite real number")
+    return fval
+
+
+
+def _require_fraction(val: object, name: str) -> Fraction:
+    """Reject bools and non-finite floats before converting to exact Fraction."""
+    _reject_bool(val, name)
+    if isinstance(val, float) and not math.isfinite(val):
+        raise ValueError(f"{name} must be finite")
+    return Fraction(val)  # type: ignore[arg-type]
+
+
+
+def evaluate_young_laplace_jurin(
+    radius_ratio: Fraction | int,
+    cos_theta: Fraction | int = Fraction(1, 1),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Exact rational Young-Laplace pressure & Jurin height scaling for a rigid circular pore.
+
+    Assumes small Bond number (Bo = rho*g*r^2/gamma << 1, spherical-cap meniscus) and a single
+    liquid-vapor interface (Delta_P = 2*gamma*cos(theta)/r).
+    Allows cos_theta in [-1, 1]: positive values draw liquid up; negative values create a
+    hydrophobic entry-pressure barrier (capillary depression).
+    If planted_defect=True, drops the 1/r curvature law (sets Delta_P / Delta_P_0 = cos_theta).
+    """
+    fr = _require_fraction(radius_ratio, "radius_ratio")
+    fc = _require_fraction(cos_theta, "cos_theta")
+    if fr <= 0:
+        raise ValueError("radius_ratio must be strictly positive")
+    if fc < -1 or fc > 1:
+        raise ValueError("cos_theta must lie in [-1, 1]")
+
+    dp_exact = fc / fr
+    dp_reported = fc if planted_defect else dp_exact
+    two_bubble_pressure = Fraction(2, 1) / fr  # Relative to single-interface unit at c = 1 (4*gamma/r vs 2*gamma/r)
+    return {
+        "radius_ratio": float(fr),
+        "radius_ratio_exact": f"{fr.numerator}/{fr.denominator}",
+        "cos_theta": float(fc),
+        "cos_theta_exact": f"{fc.numerator}/{fc.denominator}",
+        "pressure_ratio_exact": f"{dp_exact.numerator}/{dp_exact.denominator}",
+        "pressure_ratio": float(dp_exact),
+        "height_ratio_exact": f"{dp_exact.numerator}/{dp_exact.denominator}",
+        "reported_pressure_ratio": float(dp_reported),
+        "two_bubble_ratio_exact": f"{two_bubble_pressure.numerator}/{two_bubble_pressure.denominator}",
+        "hydrophobic_barrier": fc < 0,
+        "exceeds_unit_pull": dp_reported > Fraction(1, 1),
+    }
+
+
+
+def evaluate_two_bubble_inversion(
+    r_small: Fraction | int = Fraction(1, 1),
+    r_large: Fraction | int = Fraction(2, 1),
+) -> dict[str, object]:
+    """Exact rational Laplace pressure ratio between two connected soap bubbles (4*gamma/r each)."""
+    r1 = _require_fraction(r_small, "r_small")
+    r2 = _require_fraction(r_large, "r_large")
+    if r1 <= 0 or r2 <= 0:
+        raise ValueError("bubble radii must be strictly positive")
+    ratio = r2 / r1  # Delta_P_1 / Delta_P_2 = (4*gamma/r1) / (4*gamma/r2) = r2 / r1
+    return {
+        "r_small_exact": f"{r1.numerator}/{r1.denominator}",
+        "r_large_exact": f"{r2.numerator}/{r2.denominator}",
+        "pressure_ratio_1_over_2_exact": f"{ratio.numerator}/{ratio.denominator}",
+        "pressure_ratio_1_over_2": float(ratio),
+        "small_drains_into_large": ratio > Fraction(1, 1),
+    }
+
+
+
+def evaluate_washburn_zero_gravity(
+    radius_ratio: Fraction | int,
+    cos_theta: Fraction | int = Fraction(1, 1),
+    time_ratio: Fraction | int = Fraction(1, 1),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Exact rational horizontal / early-time Lucas-Washburn imbibition kernel.
+
+    Strictly restricted to wetting pores (cos_theta > 0) after the Bosanquet inertial transient
+    (t >> t_visc = rho*r^2/(8*eta)):
+      L^2 / L_0^2 = cos_theta * radius_ratio * time_ratio,
+      t_arrive(L = L_0) / t_0 = 1 / (cos_theta * radius_ratio).
+    If planted_defect=True, substitutes naive pressure-driven scaling L^2 / L_0^2 = (cos_theta / radius_ratio) * time_ratio,
+    which falsely predicts that narrower pores wick faster at early times.
+    """
+    fr = _require_fraction(radius_ratio, "radius_ratio")
+    fc = _require_fraction(cos_theta, "cos_theta")
+    ft = _require_fraction(time_ratio, "time_ratio")
+    if fr <= 0:
+        raise ValueError("radius_ratio must be strictly positive")
+    if fc <= 0 or fc > 1:
+        raise ValueError("cos_theta must lie in (0, 1] for wetting Lucas-Washburn imbibition")
+    if ft <= 0:
+        raise ValueError("time_ratio must be strictly positive")
+
+    l2_exact = fc * fr * ft
+    l2_naive = (fc / fr) * ft
+    l2_reported = l2_naive if planted_defect else l2_exact
+    t_arrive_exact = Fraction(1, 1) / (fc * fr)
+    pull_exact = fc / fr
+    return {
+        "radius_ratio_exact": f"{fr.numerator}/{fr.denominator}",
+        "cos_theta_exact": f"{fc.numerator}/{fc.denominator}",
+        "l2_ratio_exact": f"{l2_exact.numerator}/{l2_exact.denominator}",
+        "l_ratio": math.sqrt(float(l2_exact)),
+        "reported_l2_ratio": float(l2_reported),
+        "reported_l_ratio": math.sqrt(float(l2_reported)),
+        "arrive_time_exact": f"{t_arrive_exact.numerator}/{t_arrive_exact.denominator}",
+        "equilibrium_pull_exact": f"{pull_exact.numerator}/{pull_exact.denominator}",
+        "narrow_slower_than_unit": l2_reported < ft,
+    }
+
+
+
+def washburn_gravity_tau(u: float) -> float:
+    """Exact dimensionless implicit time tau(u) = -u - ln(1 - u) for vertical rise u = h / h_eq in [0, 1)."""
+    uv = _require_finite_float(u, "u")
+    if uv < 0.0 or uv >= 1.0:
+        raise ValueError("u must lie in [0, 1)")
+    return -uv - math.log1p(-uv)
+
+
+
+def solve_washburn_gravity_u(tau: float) -> float:
+    """Underflow-safe inversion of tau = -u - ln(1 - u) via z = -ln(1 - u) > 0.
+
+    Since tau = z + expm1(-z) with strictly positive derivative dtau/dz = -expm1(-z) = u,
+    z lies strictly in (tau, tau + 1) for every tau > 0, eliminating IEEE-754 underflow in 1 - u
+    even for tau >> 50. Returns u = -expm1(-z) in [0, 1] (rounds to 1.0 in float64 for tau >= 37).
+    """
+    tv = _require_finite_float(tau, "tau")
+    if tv < 0.0:
+        raise ValueError("tau must be non-negative")
+    if tv == 0.0:
+        return 0.0
+    lo = tv
+    hi = tv + 1.0
+    z = math.sqrt(2.0 * tv) if tv < 0.2 else tv + (1.0 - math.exp(-tv))
+    if not (lo < z < hi):
+        z = 0.5 * (lo + hi)
+    for _ in range(80):
+        f = z + math.expm1(-z) - tv
+        if abs(f) < 1e-15 * max(1.0, tv):
+            break
+        if f < 0.0:
+            lo = z
+        else:
+            hi = z
+        fp = -math.expm1(-z)
+        cand = z - f / fp if fp > 1e-15 else 0.5 * (lo + hi)
+        if lo < cand < hi:
+            z = cand
+        else:
+            z = 0.5 * (lo + hi)
+    return -math.expm1(-z)
+
+
+
+def integrate_tau_simpson(u_end: float, steps: int = 4000) -> float:
+    """Independent Solver 2: smooth composite Simpson quadrature of dtau/du = u / (1 - u) on [0, u_end]."""
+    ue = _require_finite_float(u_end, "u_end")
+    _reject_bool(steps, "steps")
+    if ue < 0.0 or ue >= 1.0:
+        raise ValueError("u_end must lie in [0, 1)")
+    if steps < 2 or steps % 2 != 0:
+        raise ValueError("steps must be an even integer >= 2")
+    if ue == 0.0:
+        return 0.0
+    h = ue / steps
+    acc = ue / (1.0 - ue)  # f(0) = 0
+    for k in range(1, steps):
+        uk = k * h
+        acc += (4.0 if k % 2 == 1 else 2.0) * (uk / (1.0 - uk))
+    return acc * h / 3.0
+
+
+
+def integrate_u_rk4_anchored(tau_end: float, u_start: float = 0.05, steps: int = 4000) -> float:
+    """Independent Solver 3: classical RK4 integration of du/dtau = (1 - u)/u from smooth anchor u_start > 0."""
+    te = _require_finite_float(tau_end, "tau_end")
+    us = _require_finite_float(u_start, "u_start")
+    _reject_bool(steps, "steps")
+    if us <= 0.0 or us >= 1.0:
+        raise ValueError("u_start must lie in (0, 1)")
+    if steps < 1:
+        raise ValueError("steps must be >= 1")
+    tau0 = washburn_gravity_tau(us)
+    if te <= tau0:
+        raise ValueError("tau_end must exceed anchor time tau(u_start)")
+    dt = (te - tau0) / steps
+    u = us
+    for _ in range(steps):
+        k1 = (1.0 - u) / u
+        u2 = u + 0.5 * dt * k1
+        k2 = (1.0 - u2) / u2
+        u3 = u + 0.5 * dt * k2
+        k3 = (1.0 - u3) / u3
+        u4 = u + dt * k3
+        k4 = (1.0 - u4) / u4
+        u += (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+    return u
+
+
+
+def find_wide_narrow_crossover(rho_narrow: float = 0.25) -> dict[str, float]:
+    """Bracketed transcendental root t_tilde* where narrow pore (rho_narrow) overtakes unit pore (rho_w = 1).
+
+    In physical time scaled by wide-pore gravity time t_g(r_0), tau_w = t_tilde and
+    tau_n = (rho_narrow^3) * t_tilde, with h_w/h_0 = u(t_tilde) and h_n/h_0 = (1/rho_narrow) * u(rho_narrow^3 * t_tilde).
+    """
+    rn = _require_finite_float(rho_narrow, "rho_narrow")
+    if rn <= 0.0 or rn >= 1.0:
+        raise ValueError("rho_narrow must lie in (0, 1)")
+    rn3 = rn * rn * rn
+    inv_rn = 1.0 / rn
+    lo, hi = 0.05, 1.0
+    while inv_rn * solve_washburn_gravity_u(rn3 * hi) - solve_washburn_gravity_u(hi) <= 0.0:
+        hi *= 2.0
+        if hi > 1e6:
+            raise RuntimeError("Failed to bracket crossover root")
+    for _ in range(100):
+        mid = 0.5 * (lo + hi)
+        diff = inv_rn * solve_washburn_gravity_u(rn3 * mid) - solve_washburn_gravity_u(mid)
+        if diff < 0.0:
+            lo = mid
+        else:
+            hi = mid
+    t_star = 0.5 * (lo + hi)
+    h_star = solve_washburn_gravity_u(t_star)
+    return {
+        "rho_narrow": rn,
+        "t_cross": t_star,
+        "h_cross": h_star,
+        "residual": abs(inv_rn * solve_washburn_gravity_u(rn3 * t_star) - h_star),
+    }
+
+
+
+def water_kelvin_length_nm(
+    gamma_n_m: float = WATER_GAMMA_N_M,
+    vm_m3_mol: float = WATER_VM_M3_MOL,
+    temp_k: float = REF_TEMP_K,
+) -> float:
+    """Continuum Kelvin length r_K = 2*gamma*V_m / (R*T) in nanometers (zero contact angle)."""
+    g = _require_finite_float(gamma_n_m, "gamma_n_m")
+    vm = _require_finite_float(vm_m3_mol, "vm_m3_mol")
+    tk = _require_finite_float(temp_k, "temp_k")
+    if g <= 0.0 or vm <= 0.0 or tk <= 0.0:
+        raise ValueError("gamma_n_m, vm_m3_mol, and temp_k must be strictly positive")
+    return (2.0 * g * vm / (GAS_CONST_R * tk)) * 1e9
+
+
+
+def evaluate_cohan_hysteresis(
+    rh_cond: Fraction | int,
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Exact rational Cohan (1938) open-ended cylindrical pore hysteresis RH_evap = RH_cond^2.
+
+    Assumes a smooth, open-ended circular cylinder with zero contact angle (theta = 0) and zero
+    pre-adsorbed multilayer film (t = 0): condensation via cylindrical sleeve (mean curvature sum 1/r)
+    vs. emptying via hemispherical meniscus (2/r).
+    If planted_defect=True, assumes reversible condensation/evaporation (RH_evap = RH_cond, gap = 0).
+    """
+    fx = _require_fraction(rh_cond, "rh_cond")
+    if fx <= 0 or fx >= 1:
+        raise ValueError("rh_cond must lie strictly in (0, 1)")
+
+    evap_exact = fx * fx
+    gap_exact = fx - evap_exact
+    evap_reported = fx if planted_defect else evap_exact
+    gap_reported = fx - evap_reported
+    r_over_rk = -1.0 / (2.0 * math.log(float(fx)))
+    r_nm = r_over_rk * water_kelvin_length_nm()
+    return {
+        "rh_cond_exact": f"{fx.numerator}/{fx.denominator}",
+        "rh_cond": float(fx),
+        "rh_evap_exact": f"{evap_exact.numerator}/{evap_exact.denominator}",
+        "rh_evap": float(evap_exact),
+        "gap_exact": f"{gap_exact.numerator}/{gap_exact.denominator}",
+        "gap": float(gap_exact),
+        "reported_rh_evap": float(evap_reported),
+        "reported_gap": float(gap_reported),
+        "r_over_rk": r_over_rk,
+        "continuum_r_nm_293k": r_nm,
+        "has_hysteresis_gap": gap_reported > Fraction(0, 1),
+    }
+
+
+
+def _filter_elan_shim_output(text: str) -> str:
+    """Strip benign elan release-check chatter while preserving genuine Lean compiler diagnostics."""
+    kept: list[str] = []
+    for line in text.splitlines():
+        low = line.strip().lower()
+        if not low:
+            continue
+        if "failed to query latest release" in low or "using existing version" in low:
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
+
+def audit_lean_companion(lean_path: Path, require_lean: bool = False) -> dict[str, object]:
+    """Audit CapillaryKelvinSieve.lean for zero imports, zero sorry/axiom, >= 16 public theorems."""
+    if not lean_path.is_file():
+        raise FileNotFoundError(f"Missing Lean 4 companion: {lean_path}")
+    raw = lean_path.read_text(encoding="utf-8")
+    code = re.sub(r"/-.*?-/", "", raw, flags=re.S)
+    code = re.sub(r"--.*?$", "", code, flags=re.M)
+
+    if re.search(r"^\s*import\s+", code, flags=re.M):
+        raise AssertionError(f"{lean_path.name} must have zero external imports")
+    if re.search(r"\b(sorry|sorryAx|admit|axiom)\b", code):
+        raise AssertionError(f"{lean_path.name} contains forbidden sorry/admit/axiom")
+
+    public_theorems = re.findall(r"(?m)^\s*theorem\s+([A-Za-z_][A-Za-z0-9_']*)\b", code)
+    if len(public_theorems) < 16:
+        raise AssertionError(f"Expected >= 16 public theorems in {lean_path.name}, found {len(public_theorems)}")
+
+    lean_bin = shutil.which("lean")
+    compiled = False
+    lean_elapsed = 0.0
+    if lean_bin:
+        t0 = time.perf_counter()
+        with tempfile.TemporaryDirectory() as td:
+            out_olean = Path(td) / "CapillaryKelvinSieve.olean"
+            res = subprocess.run(
+                [lean_bin, "-o", str(out_olean), lean_path.name],
+                cwd=str(lean_path.parent),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=120,
+            )
+            lean_elapsed = time.perf_counter() - t0
+            _LEAN_SECONDS[0] = lean_elapsed
+            diag = _filter_elan_shim_output((res.stdout or "") + "\n" + (res.stderr or ""))
+            if res.returncode != 0:
+                raise AssertionError(f"Lean compilation failed ({res.returncode}): {diag}")
+            if diag:
+                raise AssertionError(f"Unexpected Lean compiler diagnostics: {diag}")
+            compiled = True
+    elif require_lean:
+        raise RuntimeError("`lean` executable not found on PATH while --require-lean was set")
+
+    return {
+        "file": str(lean_path.name),
+        "public_theorem_count": len(public_theorems),
+        "public_theorems": public_theorems,
+        "compiled": compiled,
+        "lean_seconds": round(lean_elapsed, 4),
+    }
+
+# ---- from skills/essays/capillary-wicking-kelvin-hysteresis-sieve/verify_essay_capillary_kelvin.py ----
+
+def _require(cond: bool, msg: str) -> None:
+    """Fail-closed check that survives `python -O` (never stripped like bare `assert`)."""
+    if not cond:
+        raise AssertionError(msg)
+
+
+
+def run_verification(
+    planted_defect: bool = False,
+    require_lean: bool = False,
+    defect_gate: str = "all",
+) -> dict[str, object]:
+    if defect_gate not in ("all", "gate1", "gate2", "gate3"):
+        raise ValueError("defect_gate must be one of: all, gate1, gate2, gate3")
+    t0 = time.perf_counter()
+    d1 = planted_defect and defect_gate in ("all", "gate1")
+    d2 = planted_defect and defect_gate in ("all", "gate2")
+    d3 = planted_defect and defect_gate in ("all", "gate3")
+
+    # 1. Gate 1: Young-Laplace capillary pressure, Jurin height & two-bubble inversion
+    g1_unit = evaluate_young_laplace_jurin(1, 1, planted_defect=d1)
+    g1_half = evaluate_young_laplace_jurin(Fraction(1, 2), 1, planted_defect=d1)
+    g1_qtr = evaluate_young_laplace_jurin(Fraction(1, 4), 1, planted_defect=d1)
+    g1_part = evaluate_young_laplace_jurin(Fraction(1, 4), Fraction(1, 2), planted_defect=d1)
+    g1_hyd = evaluate_young_laplace_jurin(Fraction(1, 4), Fraction(-1, 2), planted_defect=d1)
+    bub = evaluate_two_bubble_inversion(1, 2)
+    _require(g1_unit["pressure_ratio_exact"] == "1/1", "Gate 1 unit baseline mismatch")
+    _require(g1_half["pressure_ratio_exact"] == "2/1", "Gate 1 half-radius mismatch")
+    _require(g1_qtr["pressure_ratio_exact"] == "4/1", "Gate 1 quarter-radius mismatch")
+    _require(g1_part["pressure_ratio_exact"] == "2/1", "Gate 1 partial-wetting mismatch")
+    _require(g1_hyd["pressure_ratio_exact"] == "-2/1" and bool(g1_hyd["hydrophobic_barrier"]), "Gate 1 hydrophobic mismatch")
+    _require(bub["pressure_ratio_1_over_2_exact"] == "2/1" and bool(bub["small_drains_into_large"]), "Two-bubble inversion mismatch")
+    _require(bool(g1_qtr["exceeds_unit_pull"]) and abs(float(g1_qtr["reported_pressure_ratio"]) - 4.0) < 1e-12,
+             "gate1_young_laplace failed: 1/r curvature pull dropped")
+
+    # 2. Gate 2: Lucas-Washburn paradox + 3-solver gravity-restrained race & crossover
+    w_qtr = evaluate_washburn_zero_gravity(Fraction(1, 4), 1, 1, planted_defect=d2)
+    _require(w_qtr["l2_ratio_exact"] == "1/4" and abs(float(w_qtr["l_ratio"]) - 0.5) < 1e-12, "Gate 2 quarter-radius L^2 mismatch")
+    _require(w_qtr["arrive_time_exact"] == "4/1" and w_qtr["equilibrium_pull_exact"] == "4/1", "Gate 2 arrival/pull mismatch")
+    _require(bool(w_qtr["narrow_slower_than_unit"]) and abs(float(w_qtr["reported_l2_ratio"]) - 0.25) < 1e-12,
+             "gate2_washburn_paradox failed: naive 1/r speed defect predicted narrow pore wicks faster")
+
+    # Cross-check z-variable inversion against smooth Simpson dtau/du and anchored RK4
+    for tau_chk in (0.10, 0.50, 1.00, 2.18861979, 4.00):
+        u_inv = solve_washburn_gravity_u(tau_chk)
+        tau_back = washburn_gravity_tau(u_inv)
+        tau_simp = integrate_tau_simpson(u_inv, steps=4000)
+        u_rk4 = integrate_u_rk4_anchored(tau_chk, u_start=0.05, steps=4000)
+        _require(abs(tau_back - tau_chk) < 1e-12, f"Closed-form tau round-trip drift at tau={tau_chk}")
+        _require(abs(tau_simp - tau_chk) < 1e-6, f"Smooth Simpson dtau/du drift at tau={tau_chk}")
+        _require(abs(u_rk4 - u_inv) < 1e-7, f"Anchored RK4 drift at tau={tau_chk}")
+
+    # Wide (rho=1) vs narrow (rho=1/4) race benchmarks & bracketed crossover
+    cross = find_wide_narrow_crossover(0.25)
+    _require(abs(cross["t_cross"] - 2.18861979) < 1e-6, f"Crossover t_cross drift: {cross['t_cross']}")
+    _require(abs(cross["h_cross"] - 0.95695795) < 1e-6, f"Crossover h_cross drift: {cross['h_cross']}")
+    _require(cross["residual"] < 1e-12, f"Crossover residual too large: {cross['residual']}")
+
+    expected_race = (
+        (0.10, 0.3832, 0.2195),
+        (0.50, 0.6983, 0.4794),
+        (1.00, 0.8414, 0.6661),
+        (4.00, 0.9932, 1.2527),
+        (10.00, 1.0000, 1.8403),
+        (50.00, 1.0000, 3.1712),
+        (200.00, 1.0000, 3.9343),
+    )
+    for t_val, hw_exp, hn_exp in expected_race:
+        hw = solve_washburn_gravity_u(t_val)
+        hn = 4.0 * solve_washburn_gravity_u(t_val / 64.0)
+        _require(abs(hw - hw_exp) < 1e-4, f"Wide pore h_w({t_val}) mismatch: {hw} vs {hw_exp}")
+        _require(abs(hn - hn_exp) < 1e-4, f"Narrow pore h_n({t_val}) mismatch: {hn} vs {hn_exp}")
+
+    # 3. Gate 3: Kelvin continuum water length & Cohan open-cylinder hysteresis
+    rk_nm = water_kelvin_length_nm()
+    _require(abs(rk_nm - 1.078238) < 1e-4, f"Water Kelvin length mismatch: {rk_nm}")
+    expected_cohan = (
+        (Fraction(9, 10), "81/100", "9/100", 5.12),
+        (Fraction(4, 5), "16/25", "4/25", 2.42),
+        (Fraction(3, 5), "9/25", "6/25", 1.06),
+        (Fraction(1, 2), "1/4", "1/4", 0.78),
+    )
+    for x_val, evap_exp, gap_exp, r_nm_exp in expected_cohan:
+        c_res = evaluate_cohan_hysteresis(x_val, planted_defect=d3)
+        _require(c_res["rh_evap_exact"] == evap_exp, f"Cohan RH_evap({x_val}) mismatch")
+        _require(c_res["gap_exact"] == gap_exp, f"Cohan gap({x_val}) mismatch")
+        _require(abs(float(c_res["continuum_r_nm_293k"]) - r_nm_exp) < 0.01, f"Continuum r_nm({x_val}) mismatch")
+        _require(bool(c_res["has_hysteresis_gap"]) and abs(float(c_res["reported_gap"]) - float(c_res["gap"])) < 1e-12,
+                 "gate3_cohan_hysteresis failed: reversible defect erased squared hysteresis gap")
+
+
+    # 5. Lean 4 companion
+    lean_path = Path((_HOME / "skills/essays/capillary-wicking-kelvin-hysteresis-sieve/verify_essay_capillary_kelvin.py")).resolve().parent / "CapillaryKelvinSieve.lean"
+    lean_info = audit_lean_companion(lean_path, require_lean=require_lean)
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "gate1_quarter_pull": g1_qtr["pressure_ratio_exact"],
+        "gate2_quarter_l2": w_qtr["l2_ratio_exact"],
+        "gate2_crossover_t": round(cross["t_cross"], 6),
+        "gate2_crossover_h": round(cross["h_cross"], 6),
+        "gate3_cohan_80_evap": "16/25",
+        "gate3_water_rk_nm": round(rk_nm, 4),
+        "lean_theorems": lean_info["public_theorem_count"],
+        "lean_compiled": lean_info["compiled"],
+        "elapsed_seconds": round(time.perf_counter() - t0, 4),
+    }
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Verify Cross-Scale Essay ES.24 (capillary-wicking-kelvin-hysteresis-sieve).")
+    ap.add_argument("--planted-defect", action="store_true", help="Inject planted defects and fail closed.")
+    ap.add_argument(
+        "--defect-gate",
+        choices=("all", "gate1", "gate2", "gate3"),
+        default="all",
+        help="Select which gate receives a planted defect.",
+    )
+    ap.add_argument("--require-lean", action="store_true", help="Fail if `lean` executable is not available.")
+    args = ap.parse_args(argv)
+    try:
+        report = run_verification(
+            planted_defect=args.planted_defect,
+            require_lean=args.require_lean,
+            defect_gate=args.defect_gate,
+        )
+    except Exception as exc:
+        print(json.dumps({"status": "FAIL", "essay": CODE, "error": str(exc)}, indent=2))
+        return 1
+    print(json.dumps(report, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Smaller Pores Pull Harder—Yet Wick Slower'
+PAGE = 'https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('squared early distance in a pore a quarter as wide', '1/4', 'gate2_quarter_l2', '{}'),
+    ('scaled time when the narrow tube takes the lead', '2.1886', 'gate2_crossover_t', '{:.4f}'),
+    ('water length of the Kelvin formula (nm)', '1.0782', 'gate3_water_rk_nm', '{:.4f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+# Errors that mean the program itself broke, not that a check said no.
+CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError, ArithmeticError)
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}", "crashed": isinstance(exc, CRASHES)}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted and result.get("crashed"):
+        print("BROKEN: the checker stopped before it could judge the planted formula.")
+    elif planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/capillary-wicking-kelvin-hysteresis-sieve/CapillaryKelvinSieve.lean': """\
+/-
+CapillaryKelvinSieve.lean — Pure Lean 4.37.1 Prelude Companion for Informatico.ai ES.24
+"Smaller Pores Pull Harder—Yet Wick Slower" (capillary-wicking-kelvin-hysteresis-sieve)
+
+Zero external imports, zero axioms, zero `sorry`, zero `Nat` division/subtraction truncation.
+Every theorem is stated as a cleared-denominator `Int` or positive-`Nat` algebraic identity,
+dimensional exponent balance, or strict inequality. Transcendental roots (Lambert W / Fries-Dreyer
+crossover tau*) and numerical quadrature/RK4 ODE checks live in `verify_essay_capillary_kelvin.py`.
+-/
+
+namespace CapillaryKelvinSieve
+
+/-- SI dimensional exponents (Mass M, Length L, Time T, Amount N, Temperature Theta). -/
+structure SIDim where
+  m : Int
+  l : Int
+  t : Int
+  n : Int
+  th : Int
+deriving DecidableEq, Repr
+
+def dimMul (a b : SIDim) : SIDim :=
+  ⟨a.m + b.m, a.l + b.l, a.t + b.t, a.n + b.n, a.th + b.th⟩
+
+def dimDiv (a b : SIDim) : SIDim :=
+  ⟨a.m - b.m, a.l - b.l, a.t - b.t, a.n - b.n, a.th - b.th⟩
+
+def dimPressure : SIDim := ⟨1, -1, -2, 0, 0⟩   -- Pa = kg m^-1 s^-2
+def dimSurfTens : SIDim := ⟨1, 0, -2, 0, 0⟩    -- N/m = kg s^-2
+def dimLength   : SIDim := ⟨0, 1, 0, 0, 0⟩     -- m
+def dimDensity  : SIDim := ⟨1, -3, 0, 0, 0⟩    -- kg m^-3
+def dimGravity  : SIDim := ⟨0, 1, -2, 0, 0⟩    -- m s^-2
+def dimVisc     : SIDim := ⟨1, -1, -1, 0, 0⟩   -- Pa*s = kg m^-1 s^-1
+def dimTime     : SIDim := ⟨0, 0, 1, 0, 0⟩     -- s
+def dimMolarVol : SIDim := ⟨0, 3, 0, -1, 0⟩    -- m^3 mol^-1
+def dimGasConst : SIDim := ⟨1, 2, -2, -1, -1⟩  -- J mol^-1 K^-1
+def dimTemp     : SIDim := ⟨0, 0, 0, 0, 1⟩     -- K
+
+/-- Theorem 1: Young-Laplace capillary pressure gamma / r carries SI pressure dimensions (Pa). -/
+theorem young_laplace_dim :
+    dimDiv dimSurfTens dimLength = dimPressure := rfl
+
+/-- Theorem 2: Jurin equilibrium rise height gamma / (rho * g * r) carries SI length dimensions (m). -/
+theorem jurin_height_dim :
+    dimDiv dimSurfTens (dimMul (dimMul dimDensity dimGravity) dimLength) = dimLength := rfl
+
+/-- Theorem 3: Lucas-Washburn squared distance (gamma * r * t) / eta carries SI area dimensions (m^2). -/
+theorem washburn_l2_dim :
+    dimDiv (dimMul (dimMul dimSurfTens dimLength) dimTime) dimVisc = dimMul dimLength dimLength := rfl
+
+/-- Theorem 4: Gravity-restrained timescale t_g = (eta * gamma) / (rho^2 * g^2 * r^3) carries SI time (s). -/
+theorem fries_dreyer_tg_dim :
+    dimDiv (dimMul dimVisc dimSurfTens)
+      (dimMul (dimMul dimDensity dimDensity)
+        (dimMul (dimMul dimGravity dimGravity)
+          (dimMul dimLength (dimMul dimLength dimLength)))) = dimTime := rfl
+
+/-- Theorem 5: Kelvin length r_K = (gamma * V_m) / (R * T) carries SI length dimensions (m). -/
+theorem kelvin_length_dim :
+    dimDiv (dimMul dimSurfTens dimMolarVol) (dimMul dimGasConst dimTemp) = dimLength := rfl
+
+/-- Theorem 6: Smaller radius pulls harder (cleared-denominator Young-Laplace / two-bubble pressure inequality):
+    for gamma > 0 and 0 < r_1 < r_2, (2*gamma/r_1 > 2*gamma/r_2) cleared to 2*gamma*r_2 > 2*gamma*r_1. -/
+theorem smaller_pore_higher_pressure (gamma r1 r2 : Int) (hg : 0 < gamma) (_hr1 : 0 < r1) (hlt : r1 < r2) :
+    2 * gamma * r1 < 2 * gamma * r2 := by
+  have h1 : 0 < 2 * gamma := by omega
+  have h2 : 0 < r2 - r1 := by omega
+  have hprod : 0 < (2 * gamma) * (r2 - r1) := Int.mul_pos h1 h2
+  have hdist : (2 * gamma) * (r2 - r1) = 2 * gamma * r2 - 2 * gamma * r1 := by
+    rw [Int.mul_sub]
+  omega
+
+/-- Theorem 7: Two-bubble soap-film inversion benchmark: at r_1 = 1, r_2 = 2, pressure ratio is 2:1
+    (cleared form: 4*gamma*r_2 = 2 * (4*gamma*r_1)). -/
+theorem two_bubble_double_pressure (gamma : Int) :
+    4 * gamma * 2 = 2 * (4 * gamma * 1) := by
+  omega
+
+/-- Theorem 8: Simultaneous Washburn paradox (cleared-denominator):
+    if 0 < r_n < r_w and positive prefactors g > 0, t > 0, then the narrower pore pulls harder
+    (r_n < r_w => 2*g*r_n < 2*g*r_w) YET advances strictly less distance squared (g*r_n*t < g*r_w*t). -/
+theorem washburn_paradox_simultaneous (g t rn rw : Int) (hg : 0 < g) (ht : 0 < t) (_hrn : 0 < rn) (hlt : rn < rw) :
+    2 * g * rn < 2 * g * rw ∧ g * rn * t < g * rw * t := by
+  have hgt : 0 < g * t := Int.mul_pos hg ht
+  have hdiff : 0 < rw - rn := by omega
+  have hp1 : 0 < (2 * g) * (rw - rn) := Int.mul_pos (by omega) hdiff
+  have hp2 : 0 < (g * t) * (rw - rn) := Int.mul_pos hgt hdiff
+  have hd1 : (2 * g) * (rw - rn) = 2 * g * rw - 2 * g * rn := by rw [Int.mul_sub]
+  have hd2 : (g * t) * (rw - rn) = g * rw * t - g * rn * t := by
+    rw [Int.mul_sub]
+    have ha : g * t * rw = g * rw * t := by
+      rw [Int.mul_assoc, Int.mul_comm t rw, ← Int.mul_assoc]
+    have hb : g * t * rn = g * rn * t := by
+      rw [Int.mul_assoc, Int.mul_comm t rn, ← Int.mul_assoc]
+    omega
+  exact ⟨by omega, by omega⟩
+
+/-- Theorem 9: Quarter-radius benchmark: cutting radius by 4x (r_w = 4 * r_n) multiplies equilibrium
+    rise by 4x while reducing zero-gravity squared wicking distance by 4x (half the distance). -/
+theorem quarter_radius_fourfold_tradeoff (g t rn : Int) :
+    g * (4 * rn) * t = 4 * (g * rn * t) := by
+  have h1 : g * (4 * rn) = 4 * (g * rn) := by
+    rw [← Int.mul_assoc, Int.mul_comm g 4, Int.mul_assoc]
+  rw [h1, Int.mul_assoc]
+
+/-- Theorem 10: Gravity timescale cube law for quarter-radius race:
+    with r_w = 4 * r_n, t_g(r_n) = 64 * t_g(r_w), so tau_n * 64 = tau_w at any equal physical time. -/
+theorem quarter_radius_timescale_cube (rn : Int) :
+    (4 * rn) * (4 * rn) * (4 * rn) = 64 * (rn * rn * rn) := by
+  have h1 : (4 * rn) * (4 * rn) = 16 * (rn * rn) := by
+    calc (4 * rn) * (4 * rn)
+        = 4 * (rn * (4 * rn)) := Int.mul_assoc 4 rn (4 * rn)
+      _ = 4 * ((4 * rn) * rn) := by rw [Int.mul_comm rn (4 * rn)]
+      _ = 4 * (4 * (rn * rn)) := by rw [Int.mul_assoc 4 rn rn]
+      _ = (4 * 4) * (rn * rn) := (Int.mul_assoc 4 4 (rn * rn)).symm
+      _ = 16 * (rn * rn) := rfl
+  rw [h1]
+  calc (16 * (rn * rn)) * (4 * rn)
+      = 16 * ((rn * rn) * (4 * rn)) := Int.mul_assoc 16 (rn * rn) (4 * rn)
+    _ = 16 * ((4 * rn) * (rn * rn)) := by rw [Int.mul_comm (rn * rn) (4 * rn)]
+    _ = 16 * (4 * (rn * (rn * rn))) := by rw [Int.mul_assoc 4 rn (rn * rn)]
+    _ = (16 * 4) * (rn * (rn * rn)) := (Int.mul_assoc 16 4 (rn * (rn * rn))).symm
+    _ = 64 * (rn * rn * rn) := by rw [Int.mul_assoc rn rn rn]; rfl
+
+/-- Theorem 11: Hydrophobic sign reversal: for c < 0 and gamma > 0, capillary drive 2 * gamma * c < 0
+    (repelling liquid instead of drawing it in). -/
+theorem hydrophobic_entry_barrier_negative (gamma c : Int) (hg : 0 < gamma) (hc : c < 0) :
+    2 * gamma * c < 0 := by
+  have hpos : 0 < (2 * gamma) * (-c) := Int.mul_pos (by omega) (by omega)
+  have hneg : (2 * gamma) * (-c) = -(2 * gamma * c) := Int.mul_neg (2 * gamma) c
+  omega
+
+/-- Theorem 12: Cohan cylindrical-vs-hemispherical hysteresis strict drop:
+    for rational condensation humidity x / D with 0 < x < D, RH_evap = x^2 / D^2 < x / D
+    (cleared form: x * x < x * D). -/
+theorem cohan_hysteresis_strict_drop (x D : Int) (hx : 0 < x) (hlt : x < D) :
+    x * x < x * D := by
+  have hdiff : 0 < D - x := by omega
+  have hp : 0 < x * (D - x) := Int.mul_pos hx hdiff
+  have hd : x * (D - x) = x * D - x * x := Int.mul_sub x D x
+  omega
+
+/-- Theorem 13: Exact Cohan hysteresis gap algebraic identity (cleared by 4 * D^2):
+    4 * x * (D - x) + (2 * x - D)^2 = D^2, proving Delta_RH = x/D - (x/D)^2 <= 1/4 for all real/rational x/D. -/
+theorem cohan_gap_completing_square (x D : Int) :
+    4 * x * (D - x) + (2 * x - D) * (2 * x - D) = D * D := by
+  have h1 : 4 * x * (D - x) = 4 * x * D - 4 * x * x := Int.mul_sub (4 * x) D x
+  have h2 : (2 * x - D) * (2 * x - D) = (2 * x) * (2 * x) - (2 * x) * D - D * (2 * x) + D * D := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+    omega
+  have h3 : (2 * x) * (2 * x) = 4 * x * x := by
+    calc (2 * x) * (2 * x)
+        = 2 * (x * (2 * x)) := Int.mul_assoc 2 x (2 * x)
+      _ = 2 * ((2 * x) * x) := by rw [Int.mul_comm x (2 * x)]
+      _ = 2 * (2 * (x * x)) := by rw [Int.mul_assoc 2 x x]
+      _ = (2 * 2) * (x * x) := (Int.mul_assoc 2 2 (x * x)).symm
+      _ = 4 * x * x := by rw [Int.mul_assoc 4 x x]; rfl
+  have h4 : D * (2 * x) = (2 * x) * D := Int.mul_comm D (2 * x)
+  have h5 : (2 * x) * D + (2 * x) * D = 4 * x * D := by
+    rw [← Int.add_mul]
+    have h22 : 2 * x + 2 * x = 4 * x := by omega
+    rw [h22]
+  omega
+
+/-- Theorem 14: Upper bound corollary: for any integers x, D, 4 * x * (D - x) <= D * D
+    (equivalently (x/D) - (x/D)^2 <= 1/4, with equality at 2 * x = D). -/
+theorem cohan_max_gap_quarter (x D : Int) :
+    4 * x * (D - x) ≤ D * D := by
+  have hid := cohan_gap_completing_square x D
+  have hsq : 0 ≤ (2 * x - D) * (2 * x - D) := by
+    cases Int.le_total 0 (2 * x - D) with
+    | inl h => exact Int.mul_nonneg h h
+    | inr h =>
+      have hneg : 0 ≤ -(2 * x - D) := by omega
+      have hp := Int.mul_nonneg hneg hneg
+      rw [Int.neg_mul, Int.mul_neg, Int.neg_neg] at hp
+      exact hp
+  omega
+
+/-- Theorem 15: Exact Cohan rational benchmarks:
+    RH_cond = 4/5 -> RH_evap = 16/25 (gap 4/25 = 16%), RH_cond = 1/2 -> RH_evap = 1/4 (max gap 1/4 = 25%),
+    and RH_cond = 9/10 -> RH_evap = 81/100 (gap 9/100 = 9%). -/
+theorem cohan_rational_benchmarks :
+    4 * 4 = 16 ∧ 5 * 5 = 25 ∧ 4 * 5 - 16 = 4 ∧
+    1 * 1 = 1 ∧ 2 * 2 = 4 ∧ 1 * 2 - 1 = 1 ∧
+    9 * 9 = 81 ∧ 10 * 10 = 100 ∧ 9 * 10 - 81 = 9 := by
+  omega
+
+/-- Theorem 16: Strict monotonicity of Cohan desorption RH_evap = (x/D)^2 on positive humidities:
+    0 < x_1 < x_2 => x_1^2 < x_2^2. -/
+theorem cohan_desorption_strict_mono (x1 x2 : Int) (h1 : 0 < x1) (hlt : x1 < x2) :
+    x1 * x1 < x2 * x2 := by
+  have hsum : 0 < x2 + x1 := by omega
+  have hdiff : 0 < x2 - x1 := by omega
+  have hp : 0 < (x2 + x1) * (x2 - x1) := Int.mul_pos hsum hdiff
+  have hd : (x2 + x1) * (x2 - x1) = x2 * x2 - x1 * x1 := by
+    rw [Int.add_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm x1 x2]
+    omega
+  omega
+
+end CapillaryKelvinSieve
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

@@ -39,7 +39,7 @@ FOLIO = {
     'kernel_verdict_es': 'Comprobado con el script stdlib parabólico WKB y Bell',
     'pillar': 'physics',
     'primary_kernel': 'skills/physics/p05/verify_p05_wkb_bell_tunneling.py',
-    'reading_time': '18 MIN READ',
+    'reading_time': '8 MIN READ',
     'readouts': [
         {'label': 'WKB Parabolic Transmission T_WKB(H)', 'value': '4.15 × 10⁻⁹ (Δx = 0.95 Å, model)'},
         {'label': 'Bell Tunneling Factor κ_tun(H)', 'value': '2.47 (u_b = 4.23 at 310 K, model)'},
@@ -124,12 +124,12 @@ FOLIO = {
     'title': 'Quantum WKB Barrier Penetration, Bell Parabolic Tunneling Corrections, and Hydrogen Isotope Effects',
     'volume': 3,
     'volume_code': 'VOL. 03',
-    'word_count': '3,900 WORDS',
+    'word_count': '2,040 WORDS',
 }
 
 LONGFORM_DATA = {
-    'reading_time': '18 MIN READ',
-    'word_count': '3,900 WORDS',
+    'reading_time': '8 MIN READ',
+    'word_count': '2,040 WORDS',
     'scite': _SCITE,
     'act1_title': "Act I — Gamow's Alpha Decay, WKB Wave Penetration, and Hydrogen Transfer",
     'act1_dropcap': (

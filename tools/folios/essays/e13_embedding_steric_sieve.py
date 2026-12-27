@@ -987,46 +987,6 @@ ESSAY: dict = {
     ),
     "instrument_kind": "embedding_sieve",
     "instrument": {"kind": "embedding_sieve"},
-    "predict": {
-        "question_en": (
-            "Take a 40 × 30 × 36 mm open-top U-trough mesh (24 vertices, 66 edges, 44 faces, floor thickness 10 mm) and widen "
-            "the inner slot past the outer walls to w_in = 46 mm with fixed vertex connectivity. What happens to Euler closure "
-            "and signed divergence volume?"
-        ),
-        "question_es": (
-            "Toma una malla de canal en U abierto de 40 × 30 × 36 mm (24 vértices, 66 aristas, 44 caras, piso de 10 mm) y "
-            "ensancha la ranura interior más allá de las paredes externas hasta w_in = 46 mm con conectividad fija. ¿Qué pasa "
-            "con la cuenta de Euler y el volumen con signo?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Half-edge pairing breaks as the side walls cross, moving V − E + F away from 2.",
-                "es": "El emparejamiento de semiaristas se rompe al cruzarse las paredes, alejando V − E + F de 2.",
-            },
-            {
-                "id": "b",
-                "en": "Combinatorial closure holds, but total signed divergence volume turns negative as soon as self-intersection starts.",
-                "es": "El cierre combinatorio se mantiene, pero el volumen total con signo se vuelve negativo al iniciar la autointersección.",
-            },
-            {
-                "id": "c",
-                "en": "Both combinatorial closure (V − E + F = 2) and signed volume (+7,320.0 mm³ > 0) stay positive because the +1 floor (+12,000.0 mm³) outweighs the −1 inverted walls (−4,680.0 mm³); rational triangle-pair and winding checks are needed.",
-                "es": "Tanto el cierre combinatorio (V − E + F = 2) como el volumen con signo (+7,320.0 mm³ > 0) siguen positivos porque el piso +1 (+12,000.0 mm³) supera las paredes −1 (−4,680.0 mm³); hacen falta pruebas racionales de cruce y devanado.",
-            },
-        ],
-        "answer": "c",
-        "explain_en": (
-            "Half-edge pairing inspects vertex indices rather than coordinates, keeping V = 24, E = 66, F = 44, and χ = 2 fixed. "
-            "Signed volume sums w(p) over space: (+1)(12,000.0) + 0(1,800.0) + (−1)(4,680.0) = +7,320.0 mm³ > 0, hiding 52 "
-            "vertex-disjoint triangle intersections unless spatial predicates and complete inward rays are evaluated."
-        ),
-        "explain_es": (
-            "El emparejamiento de semiaristas lee índices de vértices y no coordenadas, dejando fijos V = 24, E = 66, F = 44 y "
-            "χ = 2. El volumen con signo integra w(p): (+1)(12,000.0) + 0(1,800.0) + (−1)(4,680.0) = +7,320.0 mm³ > 0, ocultando "
-            "52 intersecciones triangulares salvo que se evalúen predicados espaciales y rayos interiores completos."
-        ),
-    },
     "sections": [
         {
             "id": "positive-volume-self-intersection",
@@ -1115,7 +1075,7 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "Opening Movement V on spatial geometry and transport sieves, this essay connects primary literature on "
+                        "Opening a group of essays on spatial geometry and transport sieves, this essay connects primary literature on "
                         "triangle–triangle intersection testing (Möller, 1997, DOI 10.1080/10867651.1997.10487472), inside-outside "
                         "segmentation with generalized winding numbers (Jacobson, Kavan, and Sorkine-Hornung, 2013, "
                         "DOI 10.1145/2461912.2461916), and mesh arrangements for solid geometry (Zhou, Grinspun, Zorin, and "
@@ -1125,7 +1085,7 @@ ESSAY: dict = {
                         "DOI 10.1021/ma980922a), and airway periciliary brush separation (Button et al., 2012, DOI 10.1126/science.1223012)."
                     ),
                     "es": (
-                        "Al abrir el Movimiento V sobre geometría espacial y cribas de transporte, este ensayo vincula la literatura "
+                        "Al abrir un grupo de ensayos sobre geometría espacial y cribas de transporte, este ensayo vincula la literatura "
                         "sobre pruebas de intersección entre triángulos (Möller, 1997, DOI 10.1080/10867651.1997.10487472), "
                         "segmentación interior-exterior con números de devanado generalizados (Jacobson, Kavan y Sorkine-Hornung, "
                         "2013, DOI 10.1145/2461912.2461916) y arreglos de mallas para geometría sólida (Zhou, Grinspun, Zorin y "

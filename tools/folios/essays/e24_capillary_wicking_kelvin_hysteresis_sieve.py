@@ -449,8 +449,19 @@ ESSAY: dict[str, object] = {
     "kicker_es": "Movimiento VII · Ensayo entre Escalas ES.24 · Capilaridad, Ascenso y Condensación",
     "reading_time_en": "13 min read · 3 exact gates · Lean 4",
     "reading_time_es": "13 min de lectura · 3 compuertas · Lean 4",
+    "headline_en": "The Thinner Tube Climbs Higher, Yet the Wider One Leads at the Start",
+    "headline_es": "El Tubo Más Fino Sube Más Alto, Pero al Principio Gana el Más Ancho",
+    "search_words": "capillary capilar wicking humidity humedad",
     "title_en": "Smaller Pores Pull Harder—Yet Wick Slower",
     "title_es": "Poros Más Finos Jalan Más—Pero Corren Más Lento",
+    "deck_en": (
+        "A wide pore sprints ahead at first, hits its low gravity ceiling, and stops. Only then does the slow, "
+        "tight pore overtake it and climb four times higher."
+    ),
+    "deck_es": (
+        "Un poro ancho arranca delante, choca pronto con su techo de gravedad y se frena. Solo entonces el poro "
+        "fino lo rebasa y sube cuatro veces más alto."
+    ),
     "card_dek_en": (
         "Why quartering a pore radius quadruples capillary pull yet halves early wicking speed, "
         "why a narrow tube overtakes a wide one only after gravity stalls the wide front, and why "
@@ -525,33 +536,6 @@ ESSAY: dict[str, object] = {
     "plate_credit_es": "Diagrama: generado de forma determinista con los solucionadores verificados del ensayo. Libre para reutilizar con crédito, CC BY 4.0.",
     "instrument": {"kind": "capillary_kelvin_sieve"},
     "instrument_kind": "capillary_kelvin_sieve",
-    "predict": {
-        "question_en": (
-            "You cut the radius of a clean, wetting glass capillary to one-quarter (r → r/4). "
-            "At equilibrium it pulls water 4× higher. Right after you dip both tubes into water, "
-            "how far does the narrower tube wick in the same short time compared with the wider one?"
-        ),
-        "question_es": (
-            "Reduces el radio de un capilar de vidrio limpio y humectable a una cuarta parte (r → r/4). "
-            "En equilibrio sube el agua 4× más alto. Justo después de mojar ambos tubos, ¿qué distancia "
-            "recorre el tubo fino en el mismo instante corto frente al tubo ancho?"
-        ),
-        "answer": "b",
-        "choices": [
-            {"id": "a", "en": "Twice as far (2×), because its capillary pull is 4× stronger.", "es": "El doble de lejos (2×), porque su succión capilar es 4× más fuerte."},
-            {"id": "b", "en": "Half as far (1/2×), because viscous drag grows faster than capillary pull.", "es": "La mitad de lejos (1/2×), porque el arrastre viscoso crece más rápido que la succión."},
-            {"id": "c", "en": "The exact same distance, because pressure and drag cancel out.", "es": "Exactamente la misma distancia, porque la presión y el arrastre se cancelan."},
-        ],
-        "explain_en": (
-            "Poiseuille viscous conductance shrinks as r² while Laplace suction grows only as 1/r. "
-            "Multiplying them leaves L²/t proportional to r, so dividing r by 4 cuts early-time distance L(t) in half."
-        ),
-        "explain_es": (
-            "La conductancia viscosa de Poiseuille se encoge como r² mientras la succión de Laplace solo "
-            "crece como 1/r. Al multiplicarlas, L²/t resulta proporcional a r, así que dividir r entre 4 "
-            "reduce a la mitad el avance temprano L(t)."
-        ),
-    },
     "sections": [
         {
             "id": "sec-opening",

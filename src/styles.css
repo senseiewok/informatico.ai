@@ -11,7 +11,7 @@
    2. The exact strings `--ink-secondary: #a0a0a0;` and `--muted: #9a9a9a;` stay byte for byte (MutationTests).
    3. The theme switch re-points TIER 0, not the semantic names, so the ~500 KB of legacy sheets that already
       say var(--bg-panel) re-theme with it. */
-@layer reset, tokens, base, chrome, layout, components, page, observatory, legacy, bench, overrides;
+@layer reset, tokens, base, chrome, layout, components, page, observatory, legacy, bench, overrides, revamp, timegravity, magazine;
 /* `bench` is reserved and EMPTY in Phase 1: Phase 2's workbench frame lives there, fenced by @scope (.workbench).
    Do not use the `.wb-` prefix for anything new. */
 

@@ -50,9 +50,8 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 5. `t12_reference.json` matches `manifest.json` and regenerates byte for byte.
 
 ## 5. What the instrument shows (reader side)
-- Left panel: Differential gravitational redshift `Δν(t)/ν` and accumulated proper-time step `Δτ(t)` across a two-clock network (`b_1`, baseline `d_c`) during the flyby of an electromagnetically transparent mass `M_DM` (`Λ_EM = 0`). Right panel: Co-located optical-clock portal bound `|d_e|` vs scalar mass `m_φ c²` (`Kennedy 2020`, `Filzinger 2023`) alongside the `d_c = 0` equivalence-principle null for pure gravity (`d_e = 0`).
-- Knockout: turn off universal gravitational coupling (`G_dark = 0`) or set clock baseline `d_c = 0`; the differential proper-time step collapses to `0`.
-- Predict before you reveal: whether two co-located clocks at the same point (`d_c = 0`) can detect a passing mass that couples only through Einstein's metric `g_{μν}` (`d_e = 0`).
+- Left panel: flyby geometry of an electromagnetically transparent mass `M_DM` (`Λ_EM = 0`) passing Clock 1 at impact parameter `b_1` and Clock 2 at `b_2`. Right panel: accumulated proper-time step `Δτ(T)` approaching `Δτ_∞ = −(2 G M_DM / c² v_0) ln(b_2 / b_1)`. Sliders: `log₁₀ M_DM` and the ratio `b_2 / b_1`.
+- Knockout: set equal impact parameters (`b_2 = b_1`); the differential proper-time step collapses to `0`.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)

@@ -1,6 +1,6 @@
 ---
 name: kakeya-3d-guth-maynard-zero-density
-description: AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl 3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann zero-density estimate vs Ingham (1940) and Huxley (1971), and reading Lean 4 repository READMEs.
+description: AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl 3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann zero-density estimate vs Ingham (1940) and Huxley (1972), and reading Lean 4 repository READMEs.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
@@ -36,4 +36,4 @@ The reference values above are stated in the essay. No script in this repository
 - What the essay compares against: dim_H(K) = 3 (preprint; refereed proof 2026; not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))
 
 ## Recent research context
-- **Wang–Zahl on the 3D Kakeya Conjecture & Guth–Maynard on Zero Density**: A preprint by Hong Wang and Joshua Zahl (arXiv:2502.17655) gives volume estimates for Kakeya sets in ℝ³, and Larry Guth and James Maynard (Annals of Mathematics, DOI 10.4007/annals.2026.203.2.6) lower the zero-density estimate to 30/13 below Huxley's 12/5 (DOI 10.1007/BF01418933) and Ingham's 1940 bound (DOI 10.1093/qmath/os-11.1.201).
+- **Wang–Zahl on the 3D Kakeya Conjecture & Guth–Maynard on Zero Density**: A preprint by Hong Wang and Joshua Zahl (arXiv:2502.17655) gives volume estimates for Kakeya sets in ℝ³, and Larry Guth and James Maynard (Annals of Mathematics, DOI 10.4007/annals.2026.203.2.6) lower the uniform zero-density exponent from Huxley's 12/5 (DOI 10.1007/BF01418933) to 30/13, which falls below Ingham's 1940 bound (DOI 10.1093/qmath/os-11.1.201) only for σ above 7/10.

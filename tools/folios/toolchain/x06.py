@@ -188,7 +188,7 @@ FOLIO = {'slug': 'x06',
              '10.1007/s00454-002-2885-2',
              'Fang, N., et al. (2006). Ultrasonic metamaterials with negative modulus. Nature '
              'Materials, 5(6), 452–456. DOI 10.1038/nmat1644',
-             'Zomorodian, A., & Carlsson, G. (2004). Computing persistent homology. Discrete & '
+             'Zomorodian, A., & Carlsson, G. (2005). Computing persistent homology. Discrete & '
              'Computational Geometry, 33(2), 249–274. DOI 10.1007/s00454-004-1146-y',
              'Crane, K. (2018). Discrete Differential Geometry: An Applied Introduction. Carnegie '
              'Mellon University.'],

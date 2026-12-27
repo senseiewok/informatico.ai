@@ -39,7 +39,7 @@ FOLIO = {
     'kernel_verdict_es': 'Comprobado con el script stdlib Sakaguchi–Kuramoto y RK4',
     'pillar': 'physics',
     'primary_kernel': 'skills/physics/p02/verify_p02_kuramoto_cilia.py',
-    'reading_time': '18 MIN READ',
+    'reading_time': '10 MIN READ',
     'readouts': [
         {'label': 'Collective Beat Frequency (f_coll)', 'value': '11.74 Hz (f_drive = 14.00 Hz, model)'},
         {'label': 'Metachronal Phase Speed (v_wave)', 'value': '281.8 μm/s (λ_0 = 24 μm assumed, model)'},
@@ -150,12 +150,12 @@ FOLIO = {
     'title': 'Active Matter Hydrodynamics and Ciliary Metachronal Wave Synchronization',
     'volume': 1,
     'volume_code': 'VOL. 01',
-    'word_count': '3,400 WORDS',
+    'word_count': '2,620 WORDS',
 }
 
 LONGFORM_DATA = {
-    'reading_time': '18 MIN READ',
-    'word_count': '3,400 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,620 WORDS',
     'scite': _SCITE,
     'act1_title': "Act I — Huygens's Clocks, Taylor's Micro-Swimmers, and Metachronal Waves",
     'act1_dropcap': (

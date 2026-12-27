@@ -17,7 +17,7 @@ A plain-text companion to the essay at https://informatico.ai/architecture/a07/ 
 3. Collapsed radiosity & fixed text — 1 / (1 - R_inf * F_12) - 1 (+31.1% at F_12 = 0.61) idealizes matte surfaces (cf. Goral et al. 1984, DOI 10.1145/800031.808601); cot(theta_sun) tilts the beam while 615/465 nm and Readout 4 stay fixed text.
 
 ## How it works, in four stages
-- Stage 1 (Corridor Filtering, Coelho 2015, DOI 10.4000/ambiances.606): In Casa Gilardi (1976), yellow corridor glass filters short-wave blue daylight; 582 nm is an unmeasured model choice.
+- Stage 1 (Corridor Spectral Filtering, λ ≈ 582 nm): In Casa Gilardi (1975–1977; Zanco 2001), daylight passing yellow glazing loses short-wave blue light; about 582 nm is an illustrative dominant wavelength.
 - Stage 2 (Kubelka–Munk Reflectance, DOI 10.1364/JOSA.38.000448): At K/S = 0.48, thick matte reflectance R_∞ = 1 / (1 + K/S + √((K/S)² + 2 K/S)) = 0.3889 (0.389 rounded).
 - Stage 3 (Collapsed Radiosity Series, cf. Goral et al. 1984, DOI 10.1145/800031.808601): With assumed return F_12 = 0.61, 1 / (1 − R_∞ F_12) − 1 gives +31.1% (illustrative model).
 - Stage 4 (Direct Beam Tilt & Parallax): Collimated rays at θ_sun = 42.0° give vertical-to-horizontal irradiance ratio cot θ_sun = 1.11; Torres de Satélite rise to ~52 m (DOI 10.1111/j.1531-314X.2008.00234.x).
@@ -41,4 +41,4 @@ python skills/architecture/a07/verify_a07_kubelka_munk_radiosity.py --planted-de
 - What the essay compares against: Model values: R_∞ = 0.389 at K/S = 0.48 · +31.1% gain at F_12 = 0.61 · cot 42.0° = 1.11
 
 ## Recent research context
-- **A Kubelka–Munk and Radiosity Reading of Luis Barragán's Architecture of Color**: Pairing Paul Kubelka's two-flux scattering law (1948, DOI 10.1364/JOSA.38.000448) with diffuse radiosity (Goral et al. 1984, DOI 10.1145/800031.808601) and Josef Albers's Interaction of Color (1963), this explanatory folio models matte walls inspired by Casa Gilardi (Coelho 2015, DOI 10.4000/ambiances.606): R_∞ = 0.389 at K/S = 0.48 and +31.1% gain at assumed F_12 = 0.61. No building was measured.
+- **A Kubelka–Munk and Radiosity Reading of Luis Barragán's Architecture of Color**: Combining Paul Kubelka's two-flux scattering law (1948, DOI 10.1364/JOSA.38.000448), diffuse radiosity (Goral et al. 1984, DOI 10.1145/800031.808601), and Josef Albers's Interaction of Color (1963), this folio models how matte walls in rooms such as Casa Gilardi inter-reflect light: R_∞ = 0.389 at K/S = 0.48 and an illustrative +31.1% bounce gain at F_12 = 0.61. No building was measured.

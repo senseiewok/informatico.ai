@@ -51,7 +51,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - Left panel: Rindler spacetime diagram (`cT` vs `X`) showing the null horizons `X = ±cT`, accelerated hyperbolas, and behind-the-horizon mode partner `L`. Right panel: Fock-level occupation bar chart of `ρ_R` against the Planck thermal curve, with readouts for `T_U`, `T_H(M)`, and `S_BH / k_B`.
 - Knockout: sever cross-horizon entanglement (`r = 0`, product vacuum `|0⟩_L ⊗ |0⟩_R`); the thermal tail collapses to `n = 0` and `S(ρ_R)` drops to `0`.
-- Predict before you reveal: whether a solar-mass black hole is hotter or colder than the `2.725 K` cosmic microwave background.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)
