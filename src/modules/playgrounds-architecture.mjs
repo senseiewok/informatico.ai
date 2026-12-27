@@ -745,9 +745,15 @@ function a03(pg) {
     const bothOpen = bottomOpen && topOpen;
     const baseDt = (sun / 1000) * 14.2;
     const dT = bothOpen ? baseDt : baseDt * 1.65;
-    const dp = bothOpen ? 3.92 * (dT / 11.2) : 0;
-    const vel = bothOpen ? 0.84 * Math.sqrt(Math.max(0.02, dp / 3.92)) : 0;
-    const ach = bothOpen ? 24.2 * (vel / 0.84) : 0;
+    const rho0 = 1.2;
+    const g = 9.81;
+    const hRef = 9.0;
+    const tExt = 303.0;
+    const zetaTot = 9.3;
+    const dp = bothOpen ? rho0 * g * hRef * (dT / tExt) : 0;
+    const vel = bothOpen && dp > 0 ? Math.sqrt((2.0 * dp) / (zetaTot * rho0)) : 0;
+    const vRef = Math.sqrt((2.0 * g * hRef * 11.2) / (zetaTot * tExt));
+    const ach = bothOpen ? 24.21 * (vel / vRef) : 0;
     return { bothOpen, dT, dp, vel, ach };
   }
 

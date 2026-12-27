@@ -6,6 +6,16 @@
 from __future__ import annotations
 
 CHECKERS: dict[str, dict] = {
+    "skills/architecture/a03/verify_a03_stack_buoyancy.py": {
+        "title": "Double-Skin Facade Buoyancy Stack Ventilation, Cavity Plumes, and 1:5 Acoustic Damper Louvers",
+        "page": "architecture/a03/",
+        "expected": [
+            ("buoyancy stack draft, 9.0 m cavity (Pa)", "3.92", "default_summary.dp_boussinesq_pa", "{:.2f}"),
+            ("induced cavity velocity (m/s)", "0.84", "default_summary.velocity_m_s", "{:.2f}"),
+            ("hourly airflow per meter of width (m³/h·m)", "142", "default_summary.flow_m3_h_per_m", "{}"),
+            ("worked 4.5 m / 54 m³ room example (ACH)", "24.21", "default_summary.worked_example_54m3_ach", "{:.2f}"),
+        ],
+    },
     "skills/architecture/a05/verify_a05_sabine_eyring_qrd.py": {
         "title": 'Acoustic Sabine–Eyring Reverberation, Diffusive Coffered Vaults, and Speech Intelligibility (STI ≥ 0.68)',
         "page": "architecture/a05/",

@@ -1497,15 +1497,23 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a03") {
-        const H = v0;
-        const dT = v1;
+        const rawH = Number.parseFloat(archSpanInput.value);
+        const rawDt = Number.parseFloat(archLoadInput.value);
+        const H = Number.isFinite(rawH) ? Math.max(0.0, rawH) : 9.0;
+        const dT = Number.isFinite(rawDt) ? Math.max(0.0, rawDt) : 11.2;
         if (riseLabel) riseLabel.textContent = `${H.toFixed(1)} m`;
         if (loadLabel) loadLabel.textContent = `${dT.toFixed(1)} K`;
         if (inlineRise) inlineRise.textContent = `H = ${H.toFixed(1)} m`;
-        const dp = 3.92 * (H / 9.0) * (dT / 11.2);
-        const vel = 0.84 * Math.sqrt(Math.max(0.05, dp / 3.92));
-        const flow = Math.round(142.0 * (vel / 0.84));
-        const ach = (24.21 * (vel / 0.84)).toFixed(2);
+        const rho0 = 1.2;
+        const g = 9.81;
+        const tExt = 303.0;
+        const zetaTot = 9.3;
+        const areaM = 0.047;
+        const dp = rho0 * g * H * (dT / tExt);
+        const vel = dp > 0 ? Math.sqrt((2.0 * dp) / (zetaTot * rho0)) : 0.0;
+        const flow = Math.round(areaM * vel * 3600.0);
+        const vRef = Math.sqrt((2.0 * g * 9.0 * 11.2) / (zetaTot * tExt));
+        const ach = (24.21 * (vel / vRef)).toFixed(2);
         if (thrustOut) thrustOut.textContent = `${dp.toFixed(2)} Pa`;
         if (kernOut) kernOut.textContent = `${vel.toFixed(2)} m/s (${flow} m³/h·m)`;
         if (outR2) outR2.textContent = `0.11 (assumed; EN ISO 52022-3 method)`;
