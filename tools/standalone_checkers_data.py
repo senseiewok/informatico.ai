@@ -568,6 +568,16 @@ CHECKERS: dict[str, dict] = {
             ("trivial model transmission (%)", "66.5", "trivial_state.trans_pct", "{:.1f}"),
         ],
     },
+    "skills/physics/p11/verify_p11_surface_code_femoco.py": {
+        "title": 'Fault-Tolerant Quantum Computing & Clean Nitrogen Fixation: Surface-Code Stabilizers, Non-Abelian Anyon Braiding & FeMoCo Catalysis',
+        "page": "physics/p11/",
+        "expected": [
+            ("logical error per cycle at d = 27, p = 0.001", "3.0e-16", "default_state.p_logical", "{:.1e}"),
+            ("asymptotic physical qubits per logical tile (2d²)", "1,458", "default_state.n_phys_2d2", "{:,}"),
+            ("bare rotated patch qubits (2d² − 1)", "1,457", "default_state.n_phys_bare_patch", "{:,}"),
+            ("stabilizer checks in distance-27 patch (d² − 1)", "728", "stabilizer_d27.n_stabilizers", "{}"),
+        ],
+    },
     "skills/physics/p13/verify_p13_neural_weather_surrogate.py": {
         "title": 'Neural Weather Surrogates and Conservation Drift: Fast Autoregressive Storm Rollouts, Spectral Blurring, and Dual Energy–Enstrophy Guards',
         "page": "physics/p13/",

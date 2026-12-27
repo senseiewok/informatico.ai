@@ -5662,21 +5662,101 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "p11") {
-        const dCode = Math.round(v0);
-        const pPhys = v1;
+        // Folio P.11 rotated surface-code threshold scaling & bilingual slider model
+        // (checked by skills/physics/p11/verify_p11_surface_code_femoco.py).
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
+        let dCode = Number.isFinite(raw0) ? Math.round(raw0) : 27;
+        dCode = Math.min(31, Math.max(5, dCode));
+        if (dCode % 2 === 0) dCode = dCode < 31 ? dCode + 1 : 31;
+        const pPhys = Number.isFinite(raw1) ? Math.min(0.015, Math.max(0.0005, raw1)) : 0.001;
         if (atpOut) atpOut.textContent = `d = ${dCode}`;
         if (vmOut) vmOut.textContent = `p = ${pPhys.toFixed(4)}`;
         if (inlineAtp) inlineAtp.textContent = `d = ${dCode}`;
         const pTh = 0.01;
         const expHalf = Math.floor((dCode + 1) / 2);
-        const pLog = 0.03 * Math.pow(pPhys / pTh, expHalf);
+        const pLogRaw = 0.03 * Math.pow(pPhys / pTh, expHalf);
+        const pLog = Math.min(0.5, pLogRaw);
+        const cappedHalf = pLogRaw >= 0.5;
         const nPhys = 2 * dCode * dCode;
-        const safe = pPhys < pTh && pLog <= 1e-12;
+        const nBare = nPhys - 1;
+        const atTh = Math.abs(pPhys - pTh) <= 1e-12;
+        const belowTh = pPhys < pTh - 1e-12;
+        const meetsTarget = belowTh && pLog < 1e-12;
         const sup = (s) => s.replace(/[-0-9]/g, (c) => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(c)]);
         const [mant, ex] = pLog.toExponential(1).split("e");
-        if (effOut) effOut.textContent = `${mant} × 10${sup(String(Number(ex)))} (${pLog <= 1e-12 ? "Fault-Tolerant" : "Above Target"})`;
-        if (ratioOut) ratioOut.textContent = `${nPhys.toLocaleString("en-US")} Physical / Logical`;
-        if (statusOut) statusOut.textContent = safe ? "RESOURCE ESTIMATE ONLY" : "ABOVE THRESHOLD (MODEL)";
+        const sciStr = `${mant} × 10${sup(String(Number(ex)))}`;
+        let effText;
+        let statusText;
+        let isAlert = true;
+        if (meetsTarget) {
+          effText = isEs ? `${sciStr} (Tolerante a Fallos)` : `${sciStr} (Fault-Tolerant)`;
+          statusText = isEs ? "SOLO ESTIMACIÓN DE RECURSOS" : "RESOURCE ESTIMATE ONLY";
+          isAlert = false;
+        } else if (belowTh) {
+          effText = isEs ? `${sciStr} (Bajo Umbral, > 10⁻¹²)` : `${sciStr} (Sub-Threshold, > 10⁻¹²)`;
+          statusText = isEs
+            ? "BAJO UMBRAL 1% · SUBE d PARA < 10⁻¹² (MODELO)"
+            : "BELOW 1% THRESHOLD · RAISE d FOR < 10⁻¹² (MODEL)";
+        } else if (atTh) {
+          effText = isEs ? `${sciStr} (En Umbral 1%)` : `${sciStr} (At 1% Threshold)`;
+          statusText = isEs
+            ? "EN UMBRAL MODELO 1% (SIN SUPRESIÓN CON d)"
+            : "AT 1% MODEL THRESHOLD (NO d SUPPRESSION)";
+        } else {
+          effText = cappedHalf
+            ? (isEs ? "0.50 (Tope 50%, > p_th)" : "0.50 (50% Flip Cap, > p_th)")
+            : (isEs ? `${sciStr} (Amplificado, > p_th)` : `${sciStr} (Amplified, > p_th)`);
+          statusText = isEs
+            ? "SOBRE UMBRAL MODELO 1% (AMPLIFICACIÓN DE ERROR)"
+            : "ABOVE 1% MODEL THRESHOLD (ERROR AMPLIFICATION)";
+        }
+        if (effOut) effOut.textContent = effText;
+        if (ratioOut) {
+          ratioOut.textContent = isEs
+            ? `${nPhys.toLocaleString("en-US")} Físicos / Lógico`
+            : `${nPhys.toLocaleString("en-US")} Physical / Logical`;
+        }
+        if (outR2) {
+          outR2.textContent = isEs
+            ? "≤ 1.0 kcal/mol (Meta, No Ejecutada)"
+            : "≤ 1.0 kcal/mol (Target, Not Run)";
+        }
+        if (statusOut) statusOut.textContent = statusText;
+        const statusBox = findEl("out-status-box");
+        if (statusBox) statusBox.setAttribute("data-alert", isAlert ? "true" : "false");
+
+        const paramsText = findEl("tp-p11-params-text");
+        if (paramsText) {
+          const cmpSym = belowTh ? "<" : (atTh ? "=" : ">");
+          paramsText.textContent = isEs
+            ? `d = ${dCode} (parche 2d²−1 = ${nBare.toLocaleString("en-US")}) · p = ${pPhys.toFixed(4)} ${cmpSym} p_th = 0.01`
+            : `d = ${dCode} (patch 2d²−1 = ${nBare.toLocaleString("en-US")}) · p = ${pPhys.toFixed(4)} ${cmpSym} p_th = 0.01`;
+        }
+        const plogText = findEl("tp-p11-plog-text");
+        if (plogText) {
+          const pDisp = (!belowTh && !atTh && cappedHalf) ? "0.50 (cap)" : sciStr;
+          plogText.textContent = isEs
+            ? `p_L = ${pDisp} / ciclo (escala modelo)`
+            : `p_L = ${pDisp} per cycle (Model Scaling)`;
+        }
+        const opDot = findEl("tp-p11-op-dot");
+        if (opDot) {
+          const dNorm = (dCode - 5.0) / (31.0 - 5.0);
+          const opX = 366.0 + dNorm * 180.0;
+          opDot.setAttribute("cx", opX.toFixed(1));
+          opDot.setAttribute("fill", meetsTarget ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        }
+        const suppBar = findEl("tp-p11-supp-bar");
+        if (suppBar) {
+          const negLog = Math.min(18.0, Math.max(0.3, -Math.log10(Math.max(1e-18, pLog))));
+          const barW = Math.min(220.0, Math.max(10.0, (negLog / 18.0) * 220.0));
+          suppBar.setAttribute("width", barW.toFixed(1));
+          suppBar.setAttribute("fill", belowTh ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        }
+        if (effOut) syncSvgStageTelemetry("p11", effOut.textContent);
         return;
       }
       if (slug === "p12") {
@@ -5796,11 +5876,11 @@ export function initPlateSolvers(scope = document) {
     if (typeof MutationObserver === "function" && physLangRoot && typeof physLangRoot.nodeType === "number") {
       new MutationObserver(() => {
         const curPhysSlug = getActiveSlug();
-        if (curPhysSlug === "p02" || curPhysSlug === "p04" || curPhysSlug === "p10") updatePhys();
+        if (curPhysSlug === "p02" || curPhysSlug === "p04" || curPhysSlug === "p10" || curPhysSlug === "p11") updatePhys();
       }).observe(physLangRoot, { attributes: true, attributeFilter: ["lang"] });
     }
     const initPhysSlug = getActiveSlug() || "p01";
-    if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p04" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p10" || initPhysSlug === "p13") updatePhys();
+    if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p04" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p10" || initPhysSlug === "p11" || initPhysSlug === "p13") updatePhys();
   }
 
   // 7. Engineering & Construction E.02: Herschel-Bulkley Concrete Pumping Solver
