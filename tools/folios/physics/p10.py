@@ -7,12 +7,10 @@ SLUG = 'p10'
 PILLAR = 'physics'
 
 FOLIO = {'category_code': 'P',
- 'colophon': {'benchmarks': 'm_T = 0.55 > m_P = 0.25 ⇒ C = +1 · Δω/ω_0 = 14.2% (illustrative model) · T_forward = 99.8% (illustrative model)',
-              'bridge': 'Synthesizes E.03/A.05/P.08 · Topological Ring Biosensor ↔ '
-                        'Single-LNP Sizing',
+ 'colophon': {'benchmarks': 'm_T = 0.55 > m_P = 0.25 ⇒ C = +1 · Δω/ω_0 = 14.2% (47.3|m_T−m_P| model) · T_forward = 99.8% (illustrative model)',
+              'bridge': 'Synthesizes E.03/A.05/P.08 · Disorder-Tolerant Waveguides & Optical Cavities',
               'identifier': 'P.10 · Haldane–Raghu Topological Photonics & Berry Curvature',
-              'kernels': 'Berry Curvature Ω_n(k) · First Chern Invariant C_n ∈ ℤ · Bulk-Boundary '
-                         'Edge Mode'},
+              'kernels': 'Berry Curvature Ω_n(k) · First Chern Invariant C_n ∈ ℤ · FHS Lattice Plaquette Check'},
  'current_edition': 'REV 1.0',
  'date_published': '2026-11-03',
  'date_redated': '2026-11-03',
@@ -20,23 +18,23 @@ FOLIO = {'category_code': 'P',
  'governing_law': 'C_n = (1/2π) ∮_{BZ} Ω_n(k) d²k ∈ ℤ · Ω_n = i⟨∇_k u_n | × | ∇_k u_n⟩ · |m_T| > '
                   '|m_P| ⇒ |C| = 1',
  'governing_law_latex': r"C_n = \frac{1}{2\pi}\oint_{\mathrm{BZ}} \Omega_n(k)\,d^2k \in \mathbb{Z}, \\ \Omega_n = i\langle \nabla_k u_n | \times | \nabla_k u_n \rangle, \\ |m_T| > |m_P| \;\Longrightarrow\; |C| = 1",
- 'kernel_verdict': 'Partial: 1 of 4 readouts recomputed',
- 'kernel_verdict_es': 'Parcial: 1 de 4 lecturas recalculadas',
+ 'kernel_verdict': 'Checked against stdlib Berry-flux & FHS lattice script',
+ 'kernel_verdict_es': 'Comprobado con el script stdlib de flujo de Berry y red FHS',
  'lineage_mode': 'TRIAD_SYNTHESIS · Synthesizes E.03/A.05 Acoustic Metamaterials & A.08/P.08 '
                  'Photonic Interference',
  'parent_folios': ['E.03', 'A.05', 'A.08', 'P.08'],
  'pillar': 'physics',
- 'primary_kernel': 'tools/physics_kernel.py',
- 'reading_time': '12 MIN READ',
+ 'primary_kernel': 'skills/physics/p10/verify_p10_haldane_chern.py',
+ 'reading_time': '11 MIN READ',
  'readouts': [{'label': 'Topological Chern Invariant', 'value': 'C = +1 (Topological Phase)'},
-              {'label': 'Relative Bandgap (Δω / ω_0)', 'value': '14.2% (|m_T − m_P| Gap)'},
+              {'label': 'Relative Bandgap (Δω / ω_0)', 'value': '14.2% (|m_T − m_P| model gap)'},
               {'label': 'Forward Defect Transmission', 'value': '99.8% (illustrative model)'},
-              {'label': 'Bulk-Boundary Verdict', 'value': 'EDGE MODE EXPECTED (C ≠ 0)'}],
+              {'label': 'Bulk-Boundary Verdict', 'value': 'EDGE MODE EXPECTED (C ≠ 0, MODEL)'}],
  'revisions': [{'date': '2026-11-03',
                 'edition': 'REV 1.0',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'two-valley Berry flux integral (1/2pi) int Omega d^2k = +1 for m_T = 0.55 '
-                        '> m_P = 0.25 and chiral dispersion.',
+                'opus': 'Updated with stdlib verifier skills/physics/p10/verify_p10_haldane_chern.py '
+                        '(two-valley Berry quadrature + discrete Haldane FHS lattice Chern check) '
+                        'and bilingual JS solver parity tests.',
                 'summary': 'REV 1.0 (Published 2026-11-03): Volume V topological wave-physics '
                            'monograph synthesizing Folios E.03, A.05, A.08 & P.08 via Haldane & '
                            "Raghu's photonic Chern insulators (DOI "
@@ -48,30 +46,35 @@ FOLIO = {'category_code': 'P',
            'mentioning': 2194,
            'contrasting': 1,
            'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 3,094 '
-                      'citing publications (22 supporting, 2,194 mentioning, 1 contrasting) on F. '
-                      "Duncan M. Haldane & Srinivas Raghu's discovery of unidirectional chiral "
-                      'edge modes in photonic crystals.'},
- 'sidenote_1': {'body': 'While Bragg mirrors in Folio P.08 rely on fragile phase cancellation that '
-                        "breaks when a layer is scratched, a Chern insulator's C = +1 invariant "
-                        'cannot change without closing the entire bulk bandgap.',
+           'summary': 'Scite index entry [observed: Scite ML citation classification, accessed '
+                      '2026-11-08] for Haldane & Raghu (DOI 10.1103/PhysRevLett.100.013904): '
+                      '3,094 citing publications (distinct from statement tallies: 22 supporting, '
+                      '2,194 mentioning, 1 contrasting) and no retraction notice. Counts describe '
+                      "that 2008 paper, not this folio's illustrative slider model."},
+ 'sidenote_1': {'body': 'Unlike Bragg mirrors in Folio P.08, which rely on phase cancellation that '
+                        "degrades when a layer is scratched, a Chern insulator's integer C = +1 "
+                        'cannot jump to 0 without closing the bulk bandgap at |m_T| = |m_P|.',
                 'kicker': 'SIDENOTE P.10-A · SYNTHESIZING E.03 ACOUSTICS & P.08 BRAGG OPTICS'},
- 'sidenote_2': {'body': 'Topological micro-ring resonators immune to sidewall roughness enable '
-                        'high-Q label-free optical detection of single viral capsids and 65 nm '
-                        'lipid nanoparticles.',
-                'kicker': 'SIDENOTE P.10-B · TOPOLOGICAL BIOSENSORS FOR NANOPARTICLE QC'},
- 'skill': {'description': 'AI-agnostic wave-physics and metamaterial skill for Haldane-Raghu '
-                          'photonic Chern insulators, Berry curvature integration, Dirac mass '
-                          'inversions, and backscatter-free chiral edge waveguides.',
+ 'sidenote_2': {'body': 'Ozawa et al. (2019) note that scaling non-reciprocal photonic Chern '
+                        'insulators from microwaves to optical frequencies remains limited by weak '
+                        'magneto-optical response, material absorption, and out-of-plane radiation.',
+                'kicker': 'SIDENOTE P.10-B · PRACTICAL LIMITS AT OPTICAL WAVELENGTHS'},
+ 'skill': {'description': 'AI-agnostic wave-physics skill for Haldane-Raghu photonic Chern '
+                          'insulators, two-valley Berry curvature quadrature, discrete FHS lattice '
+                          'Chern checks, and the folio illustrative slider model.',
            'filename': 'topological-photonics-haldane-chern-SKILL.md',
            'name': 'topological-photonics-haldane-chern',
-           'rules': ["Evaluate valley Dirac masses M_K = m_P + m_T and M_K\' = m_P - m_T (so m_T > m_P > 0 inverts M_K\') and compute First Chern Number C = (sgn(m_P + m_T) - sgn(m_P - m_T)) / 2."
-               '',
-                     'Verify topological phase condition |m_T| > |m_P| (|C| = 1) and relative '
-                     'bandgap width Delta_omega / omega_0 proportional to ||m_T| - |m_P||.',
-                     'Invoke bulk-boundary correspondence Delta_C = C_bulk - C_clad to count the '
-                     'number of unidirectional chiral edge modes immune to Anderson '
-                     'backscattering.']},
+           'rules': ["Evaluate valley Dirac masses M_K = m_P + m_T and M_K' = m_P - m_T (with "
+                     'fixed m_P = 0.25) and compute First Chern Number C = (sgn(M_K) - sgn(M_K\')) / 2; '
+                     'flag gap closing (C undefined) when |m_T| == |m_P|.',
+                     'Cross-check continuum Berry curvature quadrature against the discrete '
+                     'Fukui-Hatsugai-Suzuki (FHS) plaquette sum in '
+                     'skills/physics/p10/verify_p10_haldane_chern.py (C = +1 at m_T = 0.55, C = 0 '
+                     'at m_T = 0.15, C = -1 at m_T = -0.55).',
+                     'Disclose that the page slider bandgap (47.3 * |m_T - m_P|) and forward '
+                     'transmission curves (max(96.5, 99.9 - 0.4*sigma_def) for C=+1; '
+                     'max(18.0, 92.0 - 85.0*sigma_def) for C=0 and at the gap-closing boundary '
+                     'm_T = m_P) are illustrative teaching formulas, not FDTD simulations or lab data.']},
  'sliders': [{'label': 'Time-Reversal Breaking Mass (m_T)',
               'max': 0.9,
               'min': 0.05,
@@ -85,29 +88,37 @@ FOLIO = {'category_code': 'P',
               'unit': 'σ = ',
               'value': 0.3}],
  'slug': 'p10',
- 'spec_plate': {'body': 'Target specification, not a tested device: conceptual topological photonic crystal waveguide routing 1550 nm optical modes around sharp 60°/90° bends with suppressed back-reflection.',
+ 'spec_plate': {'body': 'Explanatory teaching model, not a tested device: conceptual topological '
+                        'photonic crystal waveguide illustrating chiral edge routing around sharp '
+                        'bends; real optical losses and magnetic bias limits are omitted.',
                 'division': 'INTEGRATED PHOTONICS & ACOUSTIC METAMATERIALS / IEEE',
-                'meta': 'Illustrative targets; Haldane & Raghu (2008) theory & Wang et al. (2009) microwave experiment',
-                'title': 'Valley-Hall & Chern Topological Photonic Waveguide / Micro-Ring '
-                         'Biosensor'},
+                'meta': 'Illustrative model; Haldane & Raghu (2008) theory & Wang et al. (2009) '
+                        'microwave observation',
+                'title': 'Haldane–Raghu Photonic Chern Waveguide (Explanatory Model)'},
  'status_badge': 'TOPOLOGICAL PHOTONICS · REV 1.0',
- 'steps': ['Stage 1 (Honeycomb Dirac Degeneracy, Continuing P.08 Bragg Optics): Time-reversal & '
-           'inversion-symmetric honeycomb photonic crystal exhibits gapless Dirac cones at K and '
-           "K'.",
-           'Stage 2 (Haldane–Raghu Faraday Gap Opening, DOI 10.1103/PhysRevLett.100.013904): In the folio\'s illustrative model, breaking T-symmetry with m_T = 0.55 > m_P = 0.25 inverts the K\' valley mass and opens a 14.2% model topological bandgap.',
-           'Stage 3 (Quantized Berry Flux & Chern Number C = +1): Integrating Berry curvature '
-           'Ω_-(k) across the Brillouin zone yields C = +1, which implies a chiral gapless boundary '
-           'state.',
-           'Stage 4 (Backscatter-Free 90° Bend & Defect Bypass): In the folio\'s illustrative model, with disorder σ_def = 0.30 the one-way edge wave keeps 99.8% forward transmission; the figure is not taken from an experiment.'],
- 'subtitle': 'Synthesizing the wave-physics archive of Folios E.03, A.05, A.08, and P.08: how Haldane & Raghu\'s non-zero Berry curvature and integer Chern numbers route electromagnetic edge waves around sharp defects while suppressing elastic backscattering.',
+ 'steps': ['Stage 1 (Honeycomb Dirac Degeneracy, Continuing P.08 Bragg Optics): A honeycomb '
+           'photonic crystal with both time-reversal and inversion symmetry hosts gapless Dirac '
+           "cones at the K and K' Brillouin-zone corners.",
+           'Stage 2 (Haldane–Raghu Faraday Gap Opening, DOI 10.1103/PhysRevLett.100.013904): With '
+           'fixed m_P = 0.25, setting m_T = 0.55 inverts M_K\' = m_P − m_T = −0.30; the folio '
+           'linear scaling 47.3|m_T − m_P| prints a 14.2% illustrative model gap (0.0% at m_T = 0.25).',
+           'Stage 3 (Quantized Berry Flux & Chern Number C = +1): Both continuum valley quadrature '
+           'and discrete FHS lattice plaquettes on the 2D Haldane Hamiltonian give C = +1 for '
+           'm_T = 0.55, C = 0 for m_T = 0.15, and C = −1 for m_T = −0.55.',
+           'Stage 4 (Illustrative Defect-Routing Readout): At σ_def = 0.30, the slider piecewise '
+           'model prints 99.8% forward transmission for C = +1 (99.9 − 0.4 σ_def) versus 66.5% '
+           'for C = 0 (92.0 − 85.0 σ_def); these are illustrative formulas, not measured data.'],
+ 'subtitle': 'Synthesizing Folios E.03, A.05, A.08, and P.08: how broken time-reversal symmetry '
+             'and integer Chern numbers create one-way electromagnetic edge channels in an '
+             'explanatory two-valley model.',
  'title': 'Topological Photonics, Haldane–Raghu Photonic Chern Insulators, Berry Curvature & '
           'Backscatter-Free Chiral Edge Waveguides',
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'word_count': '2,940 WORDS'}
+ 'word_count': '2,730 WORDS'}
 
-LONGFORM_DATA = {'reading_time': '12 MIN READ',
- 'word_count': '2,940 WORDS',
+LONGFORM_DATA = {'reading_time': '11 MIN READ',
+ 'word_count': '2,730 WORDS',
  'parent_folios': ['E.03', 'A.05', 'A.08', 'P.08'],
  'lineage_mode': 'TRIAD_SYNTHESIS · Synthesizes E.03/A.05 Acoustic Metamaterials & A.08/P.08 '
                  'Photonic Interference',
@@ -118,17 +129,43 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
            'mentioning': 2194,
            'contrasting': 1,
            'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 3,094 '
-                      'citing publications (22 supporting, 2,194 mentioning, 1 contrasting) on F. '
-                      "Duncan M. Haldane & Srinivas Raghu's discovery of unidirectional chiral "
-                      'edge modes in photonic crystals.'},
+           'summary': 'Scite index entry [observed: Scite ML citation classification, accessed '
+                      '2026-11-08] for Haldane & Raghu (DOI 10.1103/PhysRevLett.100.013904): '
+                      '3,094 citing publications (distinct from statement tallies: 22 supporting, '
+                      '2,194 mentioning, 1 contrasting) and no retraction notice. Counts describe '
+                      "that 2008 paper, not this folio's illustrative slider model."},
  'act1_title': 'Act I — Synthesizing E.03, A.05, A.08 & P.08: How Berry Curvature Creates '
-               'Backscatter-Free Light & Sound Highways',
- 'act1_dropcap': 'In March 2005, Princeton physicists F. Duncan M. Haldane and Srinivas Raghu posted a theoretical preprint—published in Physical Review Letters in January 2008—that crossed disciplinary boundaries. For decades, condensed matter physicists had treated quantum Hall phases and one-way boundary currents as phenomena belonging to two-dimensional electrons chilled to low temperatures inside strong magnetic fields. Haldane and Raghu asked whether the same band topology could govern classical electromagnetic waves. Earlier, in 1988, Haldane had shown that integer Chern invariants require broken time-reversal symmetry rather than uniform Landau levels. Transcribing that principle to Maxwell\'s equations, Haldane and Raghu analyzed a periodic hexagonal array of dielectric rods endowed with a non-reciprocal Faraday effect. The Faraday effect gives the photonic bands non-zero Chern numbers, and a domain wall where the Faraday axis reverses then guides electromagnetic energy along a unidirectional interface channel, suppressing elastic backscattering around bends and imperfections when material absorption stays low.',
- 'act1_body': 'In that paper (Physical Review Letters, January 2008, DOI 10.1103/PhysRevLett.100.013904), Haldane and Raghu proposed theoretically that topological Chern band invariants are not restricted to quantum electrons—they also arise in Maxwell\'s electromagnetic wave equations when time-reversal symmetry (T) is broken in a periodic medium (whereas breaking spatial inversion symmetry P alone leaves the Chern number zero). Starting from Dirac-cone degeneracies at the Brillouin zone corners of a two-dimensional hexagonal dielectric-rod array and adding a non-reciprocal Faraday perturbation, they opened a directional bandgap that endows the photonic Bloch bands with non-zero Berry curvature and integer First Chern Numbers C_n = (1 / 2*pi) * oint_{BZ} Omega_n(k) d^2k in Z. By bulk-boundary correspondence, an interface across which the total Chern number below the gap changes supports unidirectional chiral edge modes with one-sign group velocity v_g. In 2009, Wang, Chong, Joannopoulos, and Soljačić (Nature, DOI 10.1038/nature08293) experimentally demonstrated this one-way, backscattering-immune electromagnetic edge transport at microwave frequencies in a magneto-optical ferrite-rod photonic crystal, routing waves past large metallic scatterers without measurable back-reflection.',
+               'One-Way Light & Sound Highways',
+ 'act1_dropcap': 'In March 2005, Princeton physicists F. Duncan M. Haldane and Srinivas Raghu asked '
+                 'a startling question about light. For decades, physicists treated one-way '
+                 'boundary currents as a fragile quantum effect reserved for cold electrons inside '
+                 'strong magnetic fields. Haldane and Raghu tested whether ordinary light waves '
+                 'moving through a regular grid of transparent rods could share that same '
+                 'topological protection. Back in 1988, Haldane had studied a honeycomb lattice '
+                 'where breaking time-reversal symmetry gave energy bands an integer winding '
+                 'invariant without uniform magnetic fields. Applying that idea to classical '
+                 'electromagnetic waves, the pair added a magnetic optical twist to a hexagonal '
+                 'rod array. That twist opens a directional frequency gap and turns the boundary '
+                 'between opposite domains into a one-way channel for light. Around sharp bends or '
+                 'missing rods, backward reflection stays suppressed when material absorption '
+                 'remains low.',
+ 'act1_body': 'In that study (Physical Review Letters, January 2008, DOI '
+              '10.1103/PhysRevLett.100.013904), Haldane and Raghu proposed theoretically that '
+              'topological Chern band invariants extend from quantum electrons to classical '
+              'electromagnetic waves when time-reversal symmetry is broken in a periodic medium '
+              '(breaking spatial inversion symmetry leaves the Chern number at zero). Starting '
+              'from Dirac-cone degeneracies at the corners of a two-dimensional hexagonal '
+              'dielectric-rod crystal and adding a non-reciprocal Faraday perturbation, they opened '
+              'a directional bandgap whose Bloch bands carry non-zero Berry curvature and integer '
+              'First Chern Numbers. By bulk-boundary correspondence, an interface where the total '
+              'Chern number below the gap changes hosts unidirectional chiral edge modes. In 2009, '
+              'Wang, Chong, Joannopoulos, and Soljačić (Nature, DOI 10.1038/nature08293) '
+              'experimentally observed this one-way, backscattering-immune electromagnetic edge '
+              'transport at microwave frequencies in a magneto-optical ferrite-rod photonic '
+              'crystal, routing waves past metallic scatterers without measurable back-reflection.',
  'pullquote': '"When the bulk Brillouin zone carries a non-zero integer Chern number, '
-              'backscattering at the boundary is not merely suppressed—there is literally no '
-              'backward-propagating state in the bandgap for the wave to scatter into."',
+              'backscattering at the boundary is suppressed because no backward-propagating edge '
+              'state exists inside the bulk bandgap."',
  'chronology': [('1984',
                  'Sir Michael Berry discovers the geometric phase (Berry phase) acquired by '
                  'eigenstates cycled adiabatically in parameter space.'),
@@ -140,40 +177,66 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
                  'modes to Maxwell photonic crystals in Phys. Rev. Lett. (DOI '
                  '10.1103/PhysRevLett.100.013904).'),
                 ('2009',
-                 'Wang, Chong, Joannopoulos & Soljačić experimentally demonstrate backscatter-free '
-                 'one-way photonic edge transport around metallic obstacles at MIT.')],
+                 'Wang, Chong, Joannopoulos & Soljačić observe unidirectional '
+                 'backscattering-immune microwave edge modes around metallic obstacles at MIT '
+                 '(DOI 10.1038/nature08293).')],
  'act2_title': 'Act II — How It Actually Works: Berry Curvature Ω_n(k), Chern Invariants & '
                'Bulk-Boundary Protection',
- 'act2_intuition': 'Uniting the periodic Bragg wave optics of Folio P.08 with the differential geometry of Folio M.08, consider a 2D honeycomb photonic crystal whose Dirac point at wavevector K has effective two-band Bloch Hamiltonian H(q) = v_D * (tau_z * q_x * sigma_x + q_y * sigma_y) + (m_P + tau_z * m_T) * sigma_z, where tau_z = +/-1 indexes the K and K\' valleys, m_P is the spatial-inversion-breaking mass, and m_T is the time-reversal-breaking mass. The Berry curvature of the lower band concentrates near each valley as Omega_-(q) = tau_z * v_D^2 * M_tau / (2 * (v_D^2 * |q|^2 + M_tau^2)^(3/2)) with M_tau = m_P + tau_z * m_T. Integrating over both valleys yields the integer Chern number C = (sgn(m_P + m_T) - sgn(m_P - m_T)) / 2. '
-                   'Whenever |m_T| > |m_P|, the Chern number jumps to |C| = 1, opening a '
-                   'topological bandgap Delta_omega / omega_0 where a single chiral edge mode '
-                   'traverses the gap and routes 99.8% of wave power in the model around 90° corners without '
-                   'Fabry–Pérot back-reflection. Chern numbers of such band structures can be computed numerically; open tensor-network libraries like ITensor/ITensors.jl (https://github.com/ITensor/ITensors.jl, DOI 10.21468/SciPostPhysCodeb.4) serve related lattice calculations, and the folio\'s references were checked in the Scite citation index (DOI 10.1162/qss_a_00146).',
- 'act2_analogy': 'Everyday analogy: A conventional optical fiber is like a narrow two-way mountain '
-                 'road where a fallen boulder forces traffic to stop and back up. A topological '
-                 'Chern waveguide is like a divided multi-lane expressway where every single lane '
-                 'travels forward in one direction. When drivers encounter a stalled vehicle or '
-                 'sharp turn, they simply steer around it and keep cruising forward, because '
-                 'putting the car in reverse is physically impossible.',
- 'walkthrough': ['Experiment 1 (Topological Phase Transition |m_T| > |m_P|): Drag Time-Reversal '
-                 'Breaking Strength m_T from 0.05 across the critical boundary m_T = m_P = 0.25 up '
-                 'to 0.85. Watch the Chern Number jump from C = 0 (trivial insulator) to C = +1 '
-                 '(topological Chern insulator).',
-                 'Experiment 2 (Defect & 90° Corner Obstacle Immunity): Increase Structural Defect Perturbation sigma_def from 0.0 to 0.80 in the illustrative model. Compare how the trivial phase (C = 0) drops from 92.0% to 24.0% modeled forward transmission (up to 76.0% loss at sigma_def = 0.80), while the C = +1 topological edge mode stays between 99.9% and 99.6% modeled forward transmission.',
-                 'Experiment 3 (From Berry Phase to On-Chip Biosensor): Step through Stages 1 to 4 '
-                 'to inspect Dirac-cone splitting, Berry curvature monopoles, chiral edge '
-                 'dispersion, and disorder-immune biosensor cavities.'],
- 'act4_title': 'Act IV — Topological Wave Engineering, Archive Triad & Upstream Biophysical '
-               'Threads',
- 'act4_human_ai': "Connecting Folio E.03\'s sub-wavelength acoustic metamaterials, Folio A.05\'s room-acoustics diffusers, and Folio P.08\'s Bragg photonics, researchers are exploring laboratory prototypes of topological acoustic waveguides and disorder-tolerant silicon-photonic resonators (Ozawa et al., 2019)."
-               '',
+ 'act2_intuition': 'Uniting the periodic Bragg optics of Folio P.08 with the differential geometry '
+                   'of Folio M.08, consider a 2D honeycomb photonic crystal whose Dirac points at '
+                   'K and K\' follow the two-band valley Hamiltonian H(q) = v_D * (tau_z * q_x * '
+                   'sigma_x + q_y * sigma_y) + M_tau * sigma_z, where tau_z = +1 at K and −1 at '
+                   'K\', and M_tau = m_P + tau_z * m_T combines inversion-breaking mass m_P and '
+                   'time-reversal-breaking mass m_T. The lower-band Berry curvature concentrates '
+                   'near each valley as Omega_-(q) = tau_z * v_D^2 * M_tau / (2 * (v_D^2 * |q|^2 + '
+                   'M_tau^2)^(3/2)). Integrating over both valleys yields C = (1 / 2*pi) * '
+                   'oint_{BZ} Omega_-(k) d^2k = (sgn(m_P + m_T) − sgn(m_P − m_T)) / 2, which '
+                   'matches an independent discrete Fukui–Hatsugai–Suzuki (FHS) plaquette sum on '
+                   'the full Haldane honeycomb Hamiltonian (skills/physics/p10/verify_p10_haldane_chern.py). '
+                   'With fixed m_P = 0.25, setting m_T = 0.55 gives M_K = +0.80, M_K\' = −0.30, and '
+                   'C = +1; at m_T = 0.25, M_K\' = 0 closes the bulk gap so C is undefined; at '
+                   'm_T = 0.15, both masses stay positive and C = 0. For the interactive lab, this '
+                   'folio uses an assumed linear bandgap scaling Δω/ω_0 = 47.3 * |m_T − m_P| '
+                   '(14.2% at m_T = 0.55; 4.7% at m_T = 0.15) and illustrative piecewise forward '
+                   'transmission formulas: max(96.5, 99.9 − 0.4 * σ_def) for C = +1 (99.8% at '
+                   'σ_def = 0.30) and max(18.0, 92.0 − 85.0 * σ_def) for C = 0 and at the '
+                   'gap-closing boundary m_T = m_P (66.5% at σ_def = 0.30). Open tensor-network '
+                   'tools like ITensor/ITensors.jl '
+                   '(https://github.com/ITensor/ITensors.jl, DOI 10.21468/SciPostPhysCodeb.4) serve '
+                   'related lattice computations, and references were checked via Scite (DOI '
+                   '10.1162/qss_a_00146).',
+ 'act2_analogy': 'Picture a divided expressway where every lane runs forward with no reverse ramp. '
+                 'When a stalled truck blocks the right lane, traffic curves into the open lane '
+                 'and keeps moving ahead. A chiral edge mode behaves much the same way inside its '
+                 'bandgap: with no backward state available at that frequency, elastic reflection '
+                 'around a missing rod is suppressed. Where the analogy stops: real photonic '
+                 'crystals still lose energy to material absorption and out-of-plane radiation, '
+                 'and closing the bulk bandgap when the magnetic twist matches the crystal '
+                 'symmetry barrier destroys the one-way edge state altogether.',
+ 'walkthrough': ['Experiment 1 (Topological Phase Transition & Gap Closing at m_T = 0.25): Drag '
+                 'Time-Reversal Breaking Mass m_T from 0.05 across the critical Dirac gap-closing '
+                 'point m_T = m_P = 0.25 (where C is undefined and model gap hits 0.0%) up to '
+                 '0.90. Watch the Chern number jump from C = 0 (trivial) to C = +1 (topological).',
+                 'Experiment 2 (Illustrative Disorder Response σ_def): Sweep Lattice Defect '
+                 'Perturbation σ_def from 0.0 to 0.80. In the folio illustrative curves, the '
+                 'trivial phase (C = 0) falls from 92.0% to 24.0% (a 68.0-point drop, or 76.0% '
+                 'loss from 100%, at σ_def = 0.80), while the C = +1 curve stays between 99.9% '
+                 'and 99.6% (99.8% at σ_def = 0.30).',
+                 'Experiment 3 (Berry Flux & Lattice Check): Step through Stages 1 to 4 to inspect '
+                 'Dirac-cone splitting, valley mass inversion, FHS lattice Chern numbers, and the '
+                 'boundary between the integer topological invariant and the illustrative slider '
+                 'curves.'],
+ 'act4_title': 'Act IV — Topological Wave Engineering, Archive Triad & Open Experimental Hurdles',
+ 'act4_human_ai': 'Connecting Folio E.03\'s sub-wavelength acoustic metamaterials, Folio A.05\'s '
+                  'room-acoustics diffusers, and Folio P.08\'s Bragg photonics, researchers are '
+                  'exploring laboratory prototypes of topological acoustic waveguides and '
+                  'disorder-tolerant photonic resonators (Ozawa et al., 2019).',
  'cf_bridge': 'Standalone Wave-Physics Flagship & Triad Synthesis (E.03 + A.05 + P.08 -> P.10): '
-              'Written for optical physicists, metamaterial engineers, and silicon-photonics '
-              'designers. Upstream biophysical case study: topological photonic '
-              'ring-resonator and Mach–Zehnder biosensors eliminate fabrication-roughness '
-              'backscatter noise, enabling label-free single-particle refractive-index sizing and '
-              'RNA payload quantification of 65 nm CFTR mRNA lipid nanoparticles (P.09) in '
-              'microfluidic quality-control channels.',
+              'Written for optical physicists, metamaterial engineers, and photonics researchers. '
+              'Open research question: whether low-loss topological optical cavities can one day '
+              'reduce sidewall-roughness scatter in compact microfluidic particle sensors remains '
+              'untested at optical wavelengths due to material absorption and weak magnetic '
+              'response (Ozawa et al., 2019).',
  'sources': ['Haldane, F. D. M., & Raghu, S. (2008). Possible realization of directional optical '
              'waveguides in photonic crystals with broken time-reversal symmetry. Physical Review '
              'Letters, 100(1), 013904. DOI: 10.1103/PhysRevLett.100.013904.',
@@ -184,7 +247,12 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
              'Proceedings of the Royal Society of London A, 392(1802), 45–57.',
              'Ozawa, T., et al. (2019). Topological photonics. Reviews of Modern Physics, 91(1), '
              '015006.',
-             'Haldane, F. D. M. (1988). Model for a quantum Hall effect without Landau levels: Condensed-matter realization of the \"parity anomaly\". Physical Review Letters, 61(18), 2015–2018.',
+             'Haldane, F. D. M. (1988). Model for a quantum Hall effect without Landau levels: '
+             'Condensed-matter realization of the "parity anomaly". Physical Review Letters, '
+             '61(18), 2015–2018.',
+             'Fukui, T., Hatsugai, Y., & Suzuki, H. (2005). Chern numbers in discretized Brillouin '
+             'zone: Efficient method of computing (spin) Hall conductances. Journal of the '
+             'Physical Society of Japan, 74(6), 1674–1677.',
              'Fishman, M., White, S. R., & Stoudenmire, E. M. (2022). The ITensor software library '
              'for tensor network calculations (ITensor/ITensors.jl, '
              'https://github.com/ITensor/ITensors.jl). SciPost Physics Codebases, 4. DOI: '
@@ -224,87 +292,72 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
         'stroke-width="2.4"/>\n'
         '            <line id="tp-p10-chiral-line" x1="415" y1="162" x2="590" y2="62" '
         'stroke="var(--tp-verdigris)" stroke-width="2.8"/>\n'
-        '            <circle id="tp-p10-op-dot" cx="502" cy="112" r="6" fill="var(--tp-minium)"/>\n'
+        '            <circle id="tp-p10-op-dot" cx="517.1" cy="103.9" r="6" fill="var(--tp-verdigris)"/>\n'
         '            <text x="382" y="115" font-size="9.5" fill="var(--tp-verdigris)">One-Way '
         'Chiral Edge State (v_g = dω/dk &gt; 0)</text>\n'
         '            <text id="tp-p10-gap-text" x="382" y="206" font-size="10" '
         'fill="var(--tp-prussian)">Model Topological Bandgap Δω/ω_0 = 14.2% (C = +1)</text>\n'
         '          </svg>',
- 'act1_plain_bridge': 'In plain words, think of light traveling through a fiber optic cable as '
-                      'cars driving on a narrow two-way mountain road. If a rockslide blocks one '
-                      'lane, cars slam on their brakes and turn back in reverse. In conventional '
-                      'optics, whenever a light wave hits a manufacturing defect, dust particle, '
-                      'or sharp corner, some of the light bounces straight backward. That '
-                      'reflection wastes energy and scrambles optical signals. Topological '
-                      'photonics solves this by creating an absolute one-way highway for light. By '
-                      'designing materials with a special geometric twist, physicists force all '
-                      'waves on the boundary to travel in only one forward direction. Because '
-                      'backward travel is mathematically forbidden, the wave has nowhere to '
-                      'reflect. When the light beam encounters a scratch or a sharp ninety-degree '
-                      'bend, it simply wraps around the obstruction and continues forward instead of bouncing back. Real materials still absorb a little light. The idea could help build steadier optical links and sensitive biosensors.',
- 'act1_stakes': "Tracing wave physics from Michael Berry's geometric phase in 1984 to modern "
-                'topological metamaterials reveals why classical wave engineering hit a '
-                'fundamental roadblock. For over a century, telecommunications and photonic chip '
-                'design relied on constructive interference and index guiding. But as microchips '
-                'shrank toward nanometer scales, Anderson localization reared its head: tiny '
-                'microscopic roughness on etched silicon sidewalls scattered light backward, '
-                'causing destructive Fabry–Pérot resonance ripples and crippling signal integrity. '
-                'Traditional waveguides are symmetric under time reversal, meaning that every '
-                'forward propagation state has an identical backward twin. If an obstacle scatters '
-                'the wave, energy naturally leaks into that backward channel. Haldane and Raghu '
-                'broke this fundamental symmetry. By imbuing the bulk material with non-zero '
-                'topological invariants, they ensured that the backward-propagating channel simply '
-                'does not exist at the edge, converting a fragile interference balance into a '
-                'property protected by topology.',
- 'act2_plain_primer': 'Let us walk through how our two adjustment knobs control this '
-                      'backscatter-free wave highway. The first knob is the Time-Reversal Breaking '
-                      'Mass. In a standard crystal, light moves equally well forward or backward. '
-                      'Turning up this knob applies a magnetic or gyromagnetic twist to the '
-                      'lattice rods, breaking that balance. Once this knob exceeds the internal '
-                      'symmetry barrier of the crystal, a topological phase transition occurs: a '
-                      'protected one-way channel opens along the outer edge. The second knob is '
-                      'the Lattice Defect Perturbation. This knob simulates real-world '
-                      'manufacturing flaws, introducing missing rods, structural cracks, and sharp '
-                      'ninety-degree turns. In a normal waveguide, increasing defect severity '
-                      'causes over half of the incoming light to reflect backward in defeat. In '
-                      'the topological state, light flows smoothly around every obstacle, '
-                      'preserving nearly one hundred percent forward transmission regardless of '
-                      'how jagged the path becomes.',
- 'distill_diagram': {'analogy_title': 'One-Way Multi-Lane Highway Roundabout',
-                     'analogy_sub': 'Traffic flows smoothly around fallen obstacles without '
-                                    'reverse',
+ 'act1_plain_bridge': 'In plain words, light inside a regular fiber behaves like cars on a narrow '
+                      'two-way mountain road. When a rockslide blocks a lane, cars brake and turn '
+                      'back. In ordinary optical circuits, a tiny scratch, dust speck, or sharp '
+                      'corner sends part of the beam straight backward. That reflection wastes '
+                      'power and scrambles signals. Topological photonics addresses this by '
+                      'building a one-way boundary channel for light. By giving a crystal lattice '
+                      'a directional magnetic twist, physicists remove backward-moving states '
+                      'inside a target frequency band. Because no backward path exists at that '
+                      'frequency, an incoming wave has nowhere to bounce. When the beam meets a '
+                      'missing rod or a ninety-degree bend, it detours around the flaw and keeps '
+                      'moving forward. Real crystals still absorb some light, and bulk leakage '
+                      'remains a practical limit. Even so, the geometry offers a calmer route for '
+                      'optical links and compact sensors.',
+ 'act1_stakes': "Tracing wave physics from Michael Berry's 1984 geometric phase to modern "
+                'photonic crystals explains why classical waveguides hit a hard scattering limit. '
+                'Conventional optical chips rely on index guiding and constructive interference. '
+                'As etched silicon waveguides shrink, microscopic sidewall roughness scatters '
+                'light backward and creates Fabry–Pérot ripples that degrade signals. Because '
+                'ordinary waveguides obey time-reversal symmetry, every forward mode shares its '
+                'frequency with an equal backward twin. Any flaw couples energy into that reverse '
+                'channel. Haldane and Raghu broke time-reversal symmetry so that bulk bands carry '
+                'a non-zero Chern number, removing the backward edge state inside the gap.',
+ 'act2_plain_primer': 'Two controls drive the illustrative model below. Time-Reversal Breaking '
+                      'Mass adjusts the magnetic twist applied to the crystal lattice against a '
+                      'fixed symmetry barrier of 0.25. Below 0.25 the crystal sits in a trivial '
+                      'phase, at 0.25 the bulk bandgap closes so the topological count is '
+                      'undefined, and above 0.25 a one-way edge channel opens. Lattice Defect '
+                      'Perturbation dials up simulated flaws such as missing rods or ninety-degree '
+                      'bends. In the illustrative slider curves, defect loss grows steeply in the '
+                      'trivial phase while staying near flat in the topological phase; real '
+                      'crystals still face absorption and radiation loss.',
+ 'distill_diagram': {'analogy_title': 'Divided One-Way Expressway Detour',
+                     'analogy_sub': 'Traffic curves around a stalled vehicle with no reverse ramp',
                      'force_a_title': 'Time-Reversal Breaking m_T',
-                     'force_a_sub': 'Inverts Dirac valley mass and generates non-zero Berry flux',
+                     'force_a_sub': 'Inverts valley mass M_K\' above m_P = 0.25 to yield C = +1',
                      'force_b_title': 'Lattice Defect Disorder σ_def',
-                     'force_b_sub': 'Introduces sharp 90-degree bends and missing lattice rods',
-                     'threshold_title': 'Chern Inversion Transition |m_T| > |m_P|',
+                     'force_b_sub': 'Tests illustrative forward transmission against bends and flaws',
+                     'threshold_title': 'Chern Inversion Transition |m_T| > |m_P| (Gap Closes at 0.25)',
                      'threshold_pass': 'Quantized Chern C = +1 edge mode (model transmission 99.8%)',
                      'threshold_fail': 'Trivial phase (C = 0): 66.5% model forward transmission at σ_def = 0.30'},
- 'act2_deepening': 'The deeper mathematical mechanism linking bulk topology to boundary transport '
-                   'is the bulk-boundary correspondence. In geometric terms, the Berry curvature '
-                   'acts as an effective magnetic field residing inside momentum space (the '
-                   'Brillouin zone). When you integrate this curvature over the entire closed '
-                   'torus of the Brillouin zone, Gauss–Bonnet-type quantization forces the total '
-                   'flux to be an exact integer multiple of two pi: the Chern number C. If a '
-                   'crystal with Chern number C = 1 interfaces with air or a trivial insulator '
-                   'where C = 0, the difference in topological invariant Delta_C = 1 implies, by the bulk-boundary correspondence, '
-                   'the physical existence of exactly one gapless chiral boundary state crossing '
-                   'the bulk energy gap. Because the dispersion relation of this edge mode has a '
-                   'strictly positive group velocity v_g = d_omega/dk throughout the operating '
-                   'bandgap, there are literally no states available at that frequency traveling '
-                   'in the opposite direction. Consequently, elastic backscattering is forbidden '
-                   'by topology rather than by delicate phase cancellation.',
- 'act4_deepening': 'In frontier photonics laboratories, researchers are using generative neural '
-                   'networks and topology optimization to automate the inverse design of '
-                   'topological metamaterials. Rather than relying on idealized honeycomb pins, '
-                   'machine learning models discover complex aperiodic dielectric shapes that '
-                   'maximize topological bandgap width while minimizing magnetic bias '
-                   'requirements. These automated discovery pipelines interface with open-source '
-                   'electromagnetic solvers to synthesize on-chip topological lasers, optical '
-                   'isolators, and ultra-high-Q micro-ring resonators. The open frontier centers '
-                   'on translating topological protection from microwave and infrared domains into '
-                   'room-temperature visible light and integrated nanophotonic circuits without '
-                   'bulky external magnets. Using synthetic gauge fields, optomechanical modulation, or nonlinear polaritonic condensates, physicists are investigating reconfigurable topological photonic switches aimed at routing optical signals with low backscattering loss (Ozawa et al., 2019). If such designs can be integrated into wafer-scale silicon photonics, they could help reduce scattering penalties from sub-micron lithographic defects, though material absorption remains. Whether such circuits can serve optical quantum processors and fault-tolerant photonic interconnects is an open research question.'}
+ 'act2_deepening': 'Bulk-boundary correspondence connects the interior band topology to edge '
+                   'transport. Geometrically, Berry curvature plays the role of an effective '
+                   'magnetic field across the closed torus of the Brillouin zone. Integrating '
+                   'that curvature over the torus quantizes the total flux to an integer multiple '
+                   'of two pi: the First Chern Number C. Where a C = +1 crystal meets air or a '
+                   'trivial C = 0 insulator, the invariant jump Delta_C = 1 implies a single '
+                   'gapless chiral edge branch spanning the bulk bandgap. Its group velocity '
+                   'v_g = d_omega/dk keeps one sign across the gap, so no counter-propagating '
+                   'edge mode exists for elastic backscattering. That topological protection '
+                   'still requires an open bulk gap and low material absorption.',
+ 'act4_deepening': 'Recent photonics research uses inverse design and topology optimization to '
+                   'search for dielectric geometries that widen topological bandgaps while '
+                   'lowering magnetic bias demands (Ozawa et al., 2019). The central engineering '
+                   'challenge is moving from gigahertz microwave ferrite rigs to room-temperature '
+                   'near-infrared and visible silicon chips where magneto-optical effects are '
+                   'orders of magnitude weaker. Researchers are investigating synthetic gauge '
+                   'fields, time modulation, and coupled-resonator lattices to mimic broken '
+                   'time-reversal symmetry without bulky magnets. Whether such architectures can '
+                   'outperform conventional low-loss waveguides once material absorption and '
+                   'out-of-plane scattering are included remains an open experimental question.'}
 
 PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a honeycomb topological photonic Chern insulator '
         'crystal routing a glowing unidirectional chiral light wave seamlessly around a sharp '
@@ -313,85 +366,225 @@ PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a honeycomb top
  'caption': 'Conceptual Vision Plate P.10-V (Imagining What It Would Look Like) · Artistic '
             'wave-physics visualization (synthesizing Folios E.03, A.05, A.08 & P.08) imagining a '
             'Haldane–Raghu topological photonic honeycomb lattice where quantized Berry curvature '
-            '(C = +1) guides a backscatter-free chiral edge wave around a 90° obstacle.'}
+            '(C = +1) guides a chiral edge wave around a 90° obstacle.'}
 
 DISPATCH = {'kicker': 'FRONTIER WAVE PHYSICS DISPATCH · SYNTHESIZING E.03, A.05, A.08 & P.08 · TOPOLOGICAL '
            'PHOTONICS',
  'headline': 'Haldane–Raghu Photonic Chern Insulators & Berry Curvature Suppress Backscattering Around Sharp Defects',
  'body': 'Synthesizing the acoustic and optical wave monographs of Folios E.03, A.05, A.08, and '
-         'P.08, F. Duncan M. Haldane & Srinivas Raghu (Phys. Rev. Lett. DOI 10.1103/PhysRevLett.100.013904) proposed that non-zero Berry curvature in photonic crystals with a Faraday effect can create topologically protected C = +1 chiral edge highways immune to '
-         'disorder.'}
+         'P.08, F. Duncan M. Haldane & Srinivas Raghu (Phys. Rev. Lett. DOI 10.1103/PhysRevLett.100.013904) '
+         'proposed that non-zero Berry curvature in photonic crystals with a Faraday effect creates '
+         'C = +1 chiral edge channels that suppress elastic backscattering around defects.'}
 
 META_3D = ('Haldane–Raghu Berry Curvature & Chiral Edge Highway',
  'X/Z: Honeycomb Brillouin Zone (k_x, k_y) · Y: Quantized Berry Curvature Ω_-(k) & Edge Mode')
 
 ES_TRANSLATION = {'title_es': 'Fotónica Topológica, Aislantes de Chern Fotónicos de Haldane–Raghu, Curvatura de '
              'Berry y Guías de Onda Quirales Libres de Retrodispersión',
- 'subtitle_es': 'Sintetizando el archivo de física de ondas de los Folios E.03, A.05, A.08 y P.08: cómo la curvatura de Berry no nula de Haldane y Raghu y los números enteros de Chern guían ondas electromagnéticas de borde alrededor de defectos abruptos suprimiendo la retrodispersión elástica.',
+ 'subtitle_es': 'Sintetizando los Folios E.03, A.05, A.08 y P.08: cómo romper la simetría de '
+                'inversión temporal y los números enteros de Chern crean canales electromagnéticos '
+                'de borde en un solo sentido en un modelo explicativo de dos valles.',
  'why_es': 'Una guía óptica normal es como un camino de doble sentido donde una roca obliga a dar '
-           'vuelta atrás; una guía topológica de Chern es una autopista de un solo sentido donde '
-           'la luz rodea cualquier obstáculo y sigue avanzando sin reflejarse.',
- 'bridge_es': 'Los biosensores fotónicos topológicos de anillo eliminan el ruido de '
-              'retrodispersión por rugosidad, permitiendo detectar y cuantificar ópticamente '
-              'nanopartículas lipídicas individuales de 65 nm en canales microfluídicos de control '
-              'de calidad.',
- 'plain_es': 'En palabras sencillas, imagina que la luz que viaja por un cable de fibra óptica se parece a un desfile de autos en una carretera de montaña estrecha y de doble sentido. Si cae una roca en el camino, los autos tienen que frenar y retroceder. En la óptica tradicional ocurre lo mismo: cada vez que la luz choca con una imperfección de fábrica, una curva cerrada o una mota de polvo, una parte importante de la señal rebota hacia atrás, causando interferencias y pérdida de datos. La fotónica topológica resuelve este obstáculo creando una autopista absoluta de un solo sentido para las ondas de luz. Al dotar a los materiales de una torsión geométrica especial, se prohíbe matemáticamente que la luz pueda viajar hacia atrás en los bordes del cristal. Cuando el haz de luz se topa con un obstáculo o una esquina cerrada de noventa grados, simplemente lo rodea con total fluidez y sigue su camino sin rebotar. Los materiales reales aún absorben un poco de luz. La idea podría ayudar a construir enlaces ópticos más estables y biosensores sensibles.',
- 'deep_es': 'La física profunda de los aislantes de Chern radica en la correspondencia entre el '
-            'interior del material y su frontera. El primer control regula la intensidad con que '
-            'se rompe la simetría de inversión temporal; al superar la barrera de simetría '
-            'espacial, la masa de Dirac se invierte en los valles del cristal y el número de Chern '
-            'salta de cero a uno. El segundo control introduce defectos estructurales como '
-            'esquinas abruptas y postes faltantes. En una guía de onda ordinaria, los defectos '
-            'provocan retrodispersión destructiva y bloquean la señal. En la fase topológica '
-            'protegida, el número entero de Chern implica la existencia de un modo quiral en el '
-            'borde con velocidad de grupo unidireccional: no existen estados hacia atrás a los que '
-            'la luz pueda saltar. Hoy en día, los científicos emplean modelos de optimización por '
-            'computadora para diseñar microchips ópticos inmunes a errores de fabricación, '
-            'abriendo camino a biosensores de alta precisión y computadoras fotónicas veloces.',
- 'act1_dropcap_es': 'En marzo de 2005, los físicos de Princeton F. Duncan M. Haldane y Srinivas Raghu publicaron un preimpreso teórico —aparecido en Physical Review Letters en enero de 2008— que cruzó fronteras disciplinarias. Durante décadas, los físicos de la materia condensada habían tratado las fases de Hall cuántico y las corrientes de borde unidireccionales como fenómenos propios de electrones bidimensionales enfriados a bajas temperaturas bajo campos magnéticos intensos. Haldane y Raghu se preguntaron si esa misma topología de bandas podía regir ondas electromagnéticas clásicas. Ya en 1988, Haldane había mostrado que los invariantes enteros de Chern requieren romper la simetría de inversión temporal y no niveles de Landau uniformes. Al trasladar esa idea a las ecuaciones de Maxwell, analizaron un arreglo hexagonal periódico de varillas dieléctricas con efecto Faraday no recíproco. El efecto Faraday da a las bandas fotónicas números de Chern no nulos, y una pared de dominio donde se invierte el eje de Faraday guía entonces la energía electromagnética por un canal de interfaz unidireccional y suprime la retrodispersión elástica en curvas e imperfecciones cuando la absorción del material es baja.',
- 'act1_body_es': "En ese artículo (Physical Review Letters, enero de 2008, DOI 10.1103/PhysRevLett.100.013904), Haldane y Raghu propusieron teóricamente que los invariantes topológicos de banda de Chern no se limitan a los electrones cuánticos: también surgen en las ecuaciones de onda electromagnéticas de Maxwell cuando se rompe la simetría de inversión temporal (T) en un medio periódico (mientras que romper solo la inversión espacial P deja el número de Chern en cero). Partiendo de degeneraciones de cono de Dirac en las esquinas de la zona de Brillouin de un arreglo hexagonal bidimensional de varillas dieléctricas y añadiendo una perturbación de Faraday no recíproca, abrieron una brecha direccional que dota a las bandas de Bloch fotónicas de curvatura de Berry no nula y primeros números de Chern enteros C_n = (1 / 2*pi) * oint_{BZ} Omega_n(k) d^2k en Z. Por la correspondencia volumen-frontera, una interfaz donde cambia el número de Chern total bajo la brecha soporta modos de borde quirales unidireccionales con velocidad de grupo v_g de un solo signo. En 2009, Wang, Chong, Joannopoulos y Soljačić (Nature, DOI 10.1038/nature08293) demostraron experimentalmente este transporte electromagnético de borde unidireccional e inmune a la retrodispersión en frecuencias de microondas dentro de un cristal fotónico magnetoóptico de varillas de ferrita, rodeando grandes dispersores metálicos sin retroreflexión medible.",
- 'act1_stakes_es': 'Rastrear la física de ondas desde la fase geométrica de Michael Berry en 1984 hasta los metamateriales topológicos modernos revela por qué la ingeniería de ondas clásica alcanzó un obstáculo fundamental. Durante más de un siglo, las telecomunicaciones y el diseño de chips fotónicos dependieron de la interferencia constructiva y el guiado por índice. Pero a medida que los microchips se redujeron a escalas nanométricas, la localización de Anderson se hizo presente: la mínima rugosidad microscópica en las paredes laterales de silicio grabadas dispersaba la luz hacia atrás, provocando ondulaciones de resonancia de Fabry–Pérot destructivas y comprometiendo la integridad de la señal. Las guías de onda tradicionales son simétricas bajo la inversión temporal, lo que significa que cada estado de propagación hacia adelante tiene un gemelo idéntico en sentido inverso. Si un obstáculo dispersa la onda, la energía se filtra naturalmente hacia ese canal inverso. Haldane y Raghu rompieron esta simetría fundamental. Al dotar al material volumétrico de invariantes topológicos no nulos, aseguraron que el canal de propagación inversa simplemente no exista en el borde, convirtiendo un frágil equilibrio de interferencia en una propiedad protegida por la topología.',
- 'pullquote_es': '"Cuando la zona de Brillouin volumétrica posee un número de Chern entero no nulo, la retrodispersión en la frontera no es simplemente suprimida: literalmente no existe ningún estado de propagación inversa en la brecha de banda hacia el cual la onda pueda dispersarse."',
- 'act2_analogy_es': 'Una fibra óptica convencional es como un camino de montaña estrecho de doble sentido donde una roca caída obliga al tráfico a detenerse y retroceder. Una guía de onda de Chern topológica es como una autopista dividida de varios carriles donde cada carril viaja hacia adelante en una sola dirección. Cuando los conductores encuentran un vehículo averiado o un giro pronunciado, simplemente maniobran a su alrededor y siguen avanzando, porque poner el auto en reversa es físicamente imposible.',
- 'act2_plain_primer_es': 'Analicemos cómo nuestras dos perillas de ajuste controlan esta autopista de ondas libre de retrodispersión. La primera perilla es la Masa de Ruptura de la Inversión Temporal. En un cristal estándar, la luz se mueve igual de bien hacia adelante o hacia atrás. Al girar esta perilla, se aplica una torsión magnética o giromagnética a las varillas de la red, rompiendo ese equilibrio. Una vez que esta perilla supera la barrera de simetría interna del cristal, ocurre una transición de fase topológica: se abre un canal unidireccional protegido a lo largo del borde exterior. La segunda perilla es la Perturbación por Defecto de la Red. Esta perilla simula fallas de fabricación del mundo real, introduciendo varillas faltantes, grietas estructurales y giros bruscos de noventa grados. En una guía de onda normal, aumentar la gravedad del defecto provoca que más de la mitad de la luz entrante se refleje hacia atrás. En el estado topológico, la luz fluye suavemente alrededor de cada obstáculo, preservando casi el cien por ciento de la transmisión hacia adelante, independientemente de qué tan irregular sea la trayectoria.',
- 'act2_intuition_es': "Al integrar la óptica de ondas de Bragg periódicas del Folio P.08 con la geometría diferencial del Folio M.08, considera un cristal fotónico de panal 2D cuyo punto de Dirac en el vector de onda K tiene un hamiltoniano de Bloch efectivo de dos bandas H(q) = v_D * (tau_z * q_x * sigma_x + q_y * sigma_y) + (m_P + tau_z * m_T) * sigma_z, donde tau_z = +/-1 indexa los valles K y K\', m_P es la masa que rompe la inversión espacial y m_T es la masa que rompe la inversión temporal. La curvatura de Berry de la banda inferior se concentra cerca de cada valle como Omega_-(q) = tau_z * v_D^2 * M_tau / (2 * (v_D^2 * |q|^2 + M_tau^2)^(3/2)) con M_tau = m_P + tau_z * m_T. La integración sobre ambos valles produce el número de Chern entero C = (sgn(m_P + m_T) - sgn(m_P - m_T)) / 2. Siempre que |m_T| > |m_P|, el número de Chern salta a |C| = 1, abriendo una brecha de banda topológica Delta_omega / omega_0 donde un único modo de borde quiral atraviesa la brecha y encamina, en el modelo, el 99.8% de la potencia de la onda alrededor de esquinas de 90° sin retroreflexión de Fabry–Pérot. Los números de Chern de tales estructuras de banda pueden computarse numéricamente; librerías de redes de tensores abiertas como ITensor/ITensors.jl (https://github.com/ITensor/ITensors.jl, DOI 10.21468/SciPostPhysCodeb.4) sirven para cálculos de red relacionados, y las referencias del folio fueron verificadas en el índice de citas Scite (DOI 10.1162/qss_a_00146).",
- 'act2_deepening_es': 'El mecanismo matemático más profundo que vincula la topología del volumen con el transporte de frontera es la correspondencia volumen-frontera (bulk-boundary correspondence). En términos geométricos, la curvatura de Berry actúa como un campo magnético efectivo que reside dentro del espacio de momento (la zona de Brillouin). Cuando se integra esta curvatura sobre todo el toro cerrado de la zona de Brillouin, la cuantización de tipo Gauss–Bonnet obliga a que el flujo total sea un múltiplo entero exacto de dos pi: el número de Chern C. Si un cristal con número de Chern C = 1 hace interfaz con aire o con un aislante trivial donde C = 0, la diferencia en el invariante topológico Delta_C = 1 implica, por la correspondencia volumen-frontera, la existencia física de exactamente un estado de frontera quiral sin brecha que cruza la brecha de energía del volumen. Debido a que la relación de dispersión de este modo de borde tiene una velocidad de grupo estrictamente positiva v_g = d_omega/dk en toda la brecha de banda operativa, literalmente no hay estados disponibles a esa frecuencia que viajen en la dirección opuesta. En consecuencia, la retrodispersión elástica está prohibida por la topología y no por una delicada cancelación de fase.',
- 'act4_human_ai_es': 'Conectando los metamateriales acústicos de sublongitud de onda del Folio E.03, los difusores acústicos del Folio A.05 y la fotónica de Bragg del Folio P.08, los investigadores exploran prototipos de laboratorio de guías acústicas topológicas y resonadores fotónicos de silicio tolerantes al desorden (Ozawa et al., 2019).',
- 'act4_deepening_es': 'En los laboratorios de fotónica de vanguardia, los investigadores utilizan redes neuronales generativas y optimización topológica para automatizar el diseño inverso de metamateriales topológicos. En lugar de depender de pines de panal idealizados, los modelos de aprendizaje automático descubren formas dieléctricas aperiódicas complejas que maximizan el ancho de la brecha de banda topológica mientras minimizan los requisitos de polarización magnética. Estos flujos de descubrimiento automatizados se conectan con solucionadores electromagnéticos de código abierto para sintetizar láseres topológicos en chip, aisladores ópticos y resonadores de microanillo de Q ultra alto. La frontera abierta se centra en trasladar la protección topológica de los dominios de microondas e infrarrojos a la luz visible a temperatura ambiente y a circuitos nanofotónicos integrados sin imanes externos voluminosos. Mediante campos de gauge sintéticos, modulación optomecánica o condensados polaritónicos no lineales, los físicos investigan conmutadores fotónicos topológicos reconfigurables orientados a encaminar señales ópticas con baja pérdida por retrodispersión (Ozawa et al., 2019). Si estos diseños logran integrarse en la fotónica de silicio a escala de oblea, podrían ayudar a reducir las pérdidas por dispersión debidas a defectos litográficos submicrónicos, aunque persiste la absorción del material. Que esos circuitos lleguen a servir a procesadores cuánticos ópticos e interconexiones fotónicas tolerantes a fallos sigue siendo una pregunta abierta de investigación.',
- 'disc_body_es': 'Sintetizando las monografías de ondas acústicas y ópticas de los Folios E.03, A.05, A.08 y P.08, F. Duncan M. Haldane & Srinivas Raghu (Phys. Rev. Lett. DOI 10.1103/PhysRevLett.100.013904) propusieron que una curvatura de Berry no nula en cristales fotónicos con efecto Faraday puede crear autopistas de borde quirales C = +1 protegidas topológicamente e inmunes al desorden.',
+           'vuelta atrás; una guía topológica de Chern es como una autopista dividida de un solo '
+           'sentido donde la luz rodea obstáculos dentro de su brecha de banda.',
+ 'bridge_es': 'Pregunta abierta de investigación: si las cavidades fotónicas topológicas de bajas '
+              'pérdidas podrán reducir la dispersión por rugosidad en sensores microfluídicos '
+              'sigue abierto a frecuencias ópticas por la absorción del material (Ozawa et al., 2019).',
+ 'plain_es': 'En palabras sencillas, la luz dentro de una fibra normal se comporta como autos en '
+             'una carretera angosta de doble sentido. Si cae una roca en un carril, los autos '
+             'frenan y dan vuelta atrás. En circuitos ópticos comunes, un rasguño diminuto, una '
+             'mota de polvo o una curva cerrada devuelven parte del haz hacia atrás. Ese rebote '
+             'desperdicia potencia y ensucia la señal. La fotónica topológica aborda este límite '
+             'creando un canal de borde en un solo sentido para la luz. Al dar al cristal un giro '
+             'magnético direccional, los físicos eliminan los estados en reversa dentro de una '
+             'banda de frecuencias. Sin camino de regreso en esa frecuencia, la onda no tiene a '
+             'dónde rebotar. Al encontrar una varilla faltante o una esquina de noventa grados, '
+             'rodea el defecto y sigue adelante. Los cristales reales aún absorben algo de luz y '
+             'las fugas siguen importando, pero esta geometría abre rutas más estables para '
+             'enlaces ópticos y sensores.',
+ 'deep_es': 'La correspondencia volumen-frontera enlaza la topología interior con el borde. El '
+            'primer control ajusta la ruptura de inversión temporal m_T frente a la barrera fija '
+            'm_P = 0.25 y rige la brecha lineal ilustrativa 47.3|m_T − m_P|: debajo de 0.25 el '
+            'cristal es trivial (C = 0), en m_T = 0.25 se cierra la brecha de Dirac y C queda '
+            'indefinido, y arriba de 0.25 emerge C = +1 (comprobado por cuadratura de Berry y '
+            'plaquetas FHS en verify_p10_haldane_chern.py). El segundo control σ_def rige las '
+            'curvas ilustrativas de transmisión directa (99.9 − 0.4 σ_def para C = +1; '
+            '92.0 − 85.0 σ_def para C = 0 y en el cierre de brecha), no mediciones de laboratorio.',
+ 'act1_dropcap_es': 'En marzo de 2005, los físicos de Princeton F. Duncan M. Haldane y Srinivas '
+                    'Raghu plantearon una pregunta inesperada sobre la luz. Durante décadas, los '
+                    'físicos trataron las corrientes de borde unidireccionales como un efecto '
+                    'cuántico delicado reservado a electrones fríos bajo campos magnéticos '
+                    'intensos. Haldane y Raghu estudiaron si las ondas de luz comunes dentro de '
+                    'una red regular de varillas transparentes podían compartir esa protección '
+                    'topológica. En 1988, Haldane había analizado una red de panal donde romper la '
+                    'simetría de inversión temporal dotaba a las bandas de energía de un invariante '
+                    'entero sin campos magnéticos uniformes. Al trasladar esa idea a las ondas '
+                    'electromagnéticas clásicas, añadieron un giro magnetoóptico a un arreglo '
+                    'hexagonal de varillas. Ese giro abre una brecha direccional de frecuencias y '
+                    'convierte la frontera entre dominios opuestos en un canal de un solo sentido. '
+                    'En curvas cerradas o varillas faltantes, la reflexión hacia atrás queda '
+                    'suprimida mientras la absorción del material sea baja.',
+ 'act1_body_es': 'En ese estudio (Physical Review Letters, enero de 2008, DOI '
+                 '10.1103/PhysRevLett.100.013904), Haldane y Raghu propusieron teóricamente que '
+                 'los invariantes topológicos de banda de Chern se extienden de los electrones '
+                 'cuánticos a las ondas electromagnéticas clásicas al romper la simetría de '
+                 'inversión temporal en un medio periódico (romper la inversión espacial deja el '
+                 'número de Chern en cero). Partiendo de degeneraciones de cono de Dirac en las '
+                 'esquinas de un cristal hexagonal bidimensional de varillas dieléctricas y '
+                 'añadiendo una perturbación de Faraday no recíproca, abrieron una brecha '
+                 'direccional cuyas bandas de Bloch portan curvatura de Berry no nula y primeros '
+                 'números de Chern enteros. Por la correspondencia volumen-frontera, una interfaz '
+                 'donde cambia el número de Chern total bajo la brecha aloja modos de borde '
+                 'quirales unidireccionales. En 2009, Wang, Chong, Joannopoulos y Soljačić '
+                 '(Nature, DOI 10.1038/nature08293) observaron experimentalmente este transporte '
+                 'de borde unidireccional sin retrodispersión en microondas dentro de un cristal '
+                 'fotónico magnetoóptico de ferrita, rodeando obstáculos metálicos sin '
+                 'retroreflexión medible.',
+ 'act1_stakes_es': 'Seguir la física de ondas desde la fase geométrica de Michael Berry en 1984 '
+                   'hasta los cristales fotónicos modernos explica por qué las guías clásicas '
+                   'chocan con un límite de dispersión. Los chips ópticos comunes dependen del '
+                   'guiado por índice y de la interferencia constructiva. Al encoger las guías de '
+                   'silicio grabadas, la rugosidad microscópica de sus paredes dispersa luz hacia '
+                   'atrás y genera ondulaciones de Fabry–Pérot que degradan la señal. Como las '
+                   'guías comunes respetan la simetría temporal, cada modo hacia adelante comparte '
+                   'frecuencia con un gemelo hacia atrás. Cualquier defecto acopla energía a ese '
+                   'canal inverso. Haldane y Raghu rompieron esa simetría para que las bandas de '
+                   'volumen carguen un número de Chern no nulo, eliminando el estado de borde en '
+                   'reversa dentro de la brecha.',
+ 'pullquote_es': '"Cuando la zona de Brillouin de volumen porta un número de Chern entero no nulo, '
+                 'la retrodispersión en la frontera se suprime porque no existe un estado de borde '
+                 'en sentido contrario dentro de la brecha de banda."',
+ 'act2_analogy_es': 'Piensa en una autopista dividida donde todos los carriles avanzan sin rampa '
+                    'de retorno. Si un camión detenido bloquea el carril derecho, el tráfico rodea '
+                    'el obstáculo por el carril libre y sigue adelante. Un modo de borde quiral '
+                    'actúa de forma parecida dentro de su brecha de banda: sin un estado hacia '
+                    'atrás a esa frecuencia, se suprime la reflexión elástica alrededor de una '
+                    'varilla faltante. Dónde termina la analogía: los cristales fotónicos reales '
+                    'aún pierden energía por absorción del material y radiación fuera del plano, y '
+                    'cerrar la brecha de volumen cuando el giro magnético iguala la barrera de '
+                    'simetría del cristal destruye por completo el modo de borde unidireccional.',
+ 'act2_plain_primer_es': 'El modelo ilustrativo de abajo responde a dos controles. La Masa de '
+                         'Ruptura de Inversión Temporal ajusta el giro magnético aplicado a la red '
+                         'frente a una barrera fija de simetría de 0.25. Debajo de 0.25 el cristal '
+                         'es trivial, en 0.25 la brecha de volumen se cierra y el conteo topológico '
+                         'queda indefinido, y arriba de 0.25 se abre un canal de borde en un solo '
+                         'sentido. La Perturbación por Defecto de Red aumenta fallas simuladas como '
+                         'varillas faltantes o esquinas de noventa grados. En las curvas '
+                         'ilustrativas del deslizador, la pérdida crece rápido en la fase trivial '
+                         'y casi no cambia en la fase topológica; los cristales reales aún sufren '
+                         'absorción y pérdidas por radiación.',
+ 'act2_intuition_es': "Al unir la óptica periódica de Bragg del Folio P.08 con la geometría "
+                      "diferencial del Folio M.08, considera un cristal fotónico de panal 2D cuyos "
+                      "puntos de Dirac en K y K' siguen el hamiltoniano de dos bandas H(q) = v_D * "
+                      "(tau_z * q_x * sigma_x + q_y * sigma_y) + M_tau * sigma_z, con tau_z = +1 "
+                      "en K y −1 en K', y M_tau = m_P + tau_z * m_T combinando la masa de ruptura "
+                      "espacial m_P y temporal m_T. La curvatura de Berry de la banda inferior es "
+                      "Omega_-(q) = tau_z * v_D^2 * M_tau / (2 * (v_D^2 * |q|^2 + M_tau^2)^(3/2)). "
+                      "Integrar sobre ambos valles da C = (1 / 2*pi) * oint_{BZ} Omega_-(k) d^2k = "
+                      "(sgn(m_P + m_T) − sgn(m_P − m_T)) / 2, en acuerdo con la suma discreta de "
+                      "plaquetas Fukui–Hatsugai–Suzuki (FHS) en el hamiltoniano completo de "
+                      "Haldane (skills/physics/p10/verify_p10_haldane_chern.py). Con m_P = 0.25 "
+                      "fijo, m_T = 0.55 da M_K = +0.80, M_K' = −0.30 y C = +1; en m_T = 0.25, "
+                      "M_K' = 0 cierra la brecha y C queda indefinido; en m_T = 0.15, ambas masas "
+                      "son positivas y C = 0. Para el laboratorio interactivo, este folio usa una "
+                      "escala lineal asumida Δω/ω_0 = 47.3 * |m_T − m_P| (14.2% en m_T = 0.55; "
+                      "4.7% en m_T = 0.15) y fórmulas ilustrativas por tramos de transmisión: "
+                      "max(96.5, 99.9 − 0.4 * σ_def) para C = +1 (99.8% en σ_def = 0.30) y "
+                      "max(18.0, 92.0 − 85.0 * σ_def) para C = 0 y en el cierre de brecha "
+                      "m_T = m_P (66.5% en σ_def = 0.30). "
+                      "Librerías abiertas como ITensor/ITensors.jl "
+                      "(https://github.com/ITensor/ITensors.jl, DOI 10.21468/SciPostPhysCodeb.4) "
+                      "sirven para cálculos de red relacionados, y las referencias se revisaron en "
+                      "Scite (DOI 10.1162/qss_a_00146).",
+ 'act2_deepening_es': 'La correspondencia volumen-frontera conecta la topología interior de bandas '
+                      'con el transporte en el borde. Geométricamente, la curvatura de Berry actúa '
+                      'como un campo magnético efectivo sobre el toro cerrado de la zona de '
+                      'Brillouin. Integrar esa curvatura sobre el toro cuantiza el flujo total en '
+                      'un múltiplo entero de dos pi: el primer número de Chern C. Cuando un cristal '
+                      'con C = +1 colinda con aire o un aislante trivial C = 0, el salto '
+                      'Delta_C = 1 implica una única rama de borde quiral sin brecha que cruza la '
+                      'brecha de volumen. Su velocidad de grupo v_g = d_omega/dk conserva un solo '
+                      'signo en toda la brecha, así que no hay modo de borde en sentido opuesto '
+                      'para retrodispersión elástica. Esa protección topológica aún requiere una '
+                      'brecha abierta y baja absorción material.',
+ 'act4_human_ai_es': 'Conectando los metamateriales acústicos del Folio E.03, los difusores '
+                     'acústicos del Folio A.05 y la fotónica de Bragg del Folio P.08, los '
+                     'investigadores exploran prototipos de laboratorio de guías acústicas '
+                     'topológicas y resonadores fotónicos tolerantes al desorden (Ozawa et al., '
+                     '2019).',
+ 'act4_deepening_es': 'La investigación reciente en fotónica aplica diseño inverso y optimización '
+                      'topológica para buscar geometrías dieléctricas que ensanchen las brechas '
+                      'topológicas reduciendo el sesgo magnético (Ozawa et al., 2019). El reto '
+                      'central de ingeniería es pasar de montajes de ferrita en microondas a chips '
+                      'de silicio en infrarrojo cercano y luz visible a temperatura ambiente, donde '
+                      'los efectos magnetoópticos son órdenes de magnitud más débiles. Los físicos '
+                      'investigan campos de gauge sintéticos, modulación temporal y redes de '
+                      'resonadores acoplados para imitar la ruptura temporal sin imanes '
+                      'voluminosos. Si estas arquitecturas superan a las guías convencionales de '
+                      'bajas pérdidas al incluir absorción y dispersión fuera del plano sigue '
+                      'siendo una pregunta experimental abierta.',
+ 'disc_body_es': 'Sintetizando las monografías de ondas acústicas y ópticas de los Folios E.03, '
+                 'A.05, A.08 y P.08, F. Duncan M. Haldane y Srinivas Raghu (Phys. Rev. Lett. DOI '
+                 '10.1103/PhysRevLett.100.013904) propusieron que una curvatura de Berry no nula '
+                 'en cristales fotónicos con efecto Faraday crea canales de borde quirales C = +1 '
+                 'que suprimen la retrodispersión elástica alrededor de defectos.',
  'steps_es': [
-     "Etapa 1 (Degeneración de Dirac en panal, continuando Óptica de Bragg P.08): Un cristal fotónico de panal con simetría de inversión y reversión temporal exhibe conos de Dirac sin brecha en K y K'.",
-     "Etapa 2 (Apertura de brecha de Faraday de Haldane–Raghu, DOI 10.1103/PhysRevLett.100.013904): En el modelo ilustrativo del folio, romper la simetría T con m_T = 0.55 > m_P = 0.25 invierte la masa del valle K\' y abre una brecha de banda topológica de modelo del 14.2%.",
-     'Etapa 3 (Flujo de Berry cuantizado y número de Chern C = +1): La integración de la curvatura de Berry Ω_-(k) a través de la zona de Brillouin produce C = +1, lo que implica un estado de frontera quiral sin brecha.',
-     'Etapa 4 (Curva de 90° sin retrodispersión y omisión de defectos): En el modelo ilustrativo del folio, con un desorden σ_def = 0.30, la onda de borde unidireccional mantiene una transmisión directa del 99.8%; la cifra no proviene de un experimento.',
+     "Etapa 1 (Degeneración de Dirac en panal, continuando Óptica de Bragg P.08): Un cristal "
+     "fotónico de panal con simetría temporal y de inversión presenta conos de Dirac sin brecha "
+     "en las esquinas K y K' de la zona de Brillouin.",
+     "Etapa 2 (Apertura de brecha de Faraday de Haldane–Raghu, DOI 10.1103/PhysRevLett.100.013904): "
+     "Con m_P = 0.25 fijo, m_T = 0.55 invierte M_K' = m_P − m_T = −0.30; la escala lineal del "
+     "folio 47.3|m_T − m_P| muestra una brecha ilustrativa de 14.2% (0.0% en m_T = 0.25).",
+     'Etapa 3 (Flujo de Berry cuantizado y número de Chern C = +1): Tanto la cuadratura continua '
+     'por valles como las plaquetas discretas FHS del hamiltoniano de Haldane 2D dan C = +1 para '
+     'm_T = 0.55, C = 0 para m_T = 0.15 y C = −1 para m_T = −0.55.',
+     'Etapa 4 (Lectura ilustrativa de desvío ante defectos): Con σ_def = 0.30, el modelo por '
+     'tramos del deslizador muestra 99.8% de transmisión directa para C = +1 (99.9 − 0.4 σ_def) '
+     'frente a 66.5% para C = 0 (92.0 − 85.0 σ_def); son fórmulas ilustrativas, no mediciones.',
  ],
  'rules_es': [
-     "Evalúa las masas de Dirac de valle M_K = m_P + m_T y M_K\' = m_P - m_T (de modo que m_T > m_P > 0 invierte M_K\') y calcula el primer número de Chern C = (sgn(m_P + m_T) - sgn(m_P - m_T)) / 2.",
-     'Verifica la condición de fase topológica |m_T| > |m_P| (|C| = 1) y el ancho relativo de la brecha de banda Delta_omega / omega_0 proporcional a ||m_T| - |m_P||.',
-     'Invoca la correspondencia volumen-frontera (bulk-boundary) Delta_C = C_bulk - C_clad para contar el número de modos de borde quirales unidireccionales inmunes a la retrodispersión de Anderson.',
+     "Evalúa las masas de Dirac de valle M_K = m_P + m_T y M_K' = m_P - m_T (con m_P = 0.25 fijo) "
+     "y calcula C = (sgn(M_K) - sgn(M_K')) / 2; marca cierre de brecha (C indefinido) si |m_T| == |m_P|.",
+     'Contrasta la cuadratura continua de curvatura de Berry con la suma discreta de plaquetas '
+     'Fukui-Hatsugai-Suzuki (FHS) en skills/physics/p10/verify_p10_haldane_chern.py (C = +1 en '
+     'm_T = 0.55, C = 0 en m_T = 0.15, C = -1 en m_T = -0.55).',
+     'Declara que la brecha del deslizador (47.3 * |m_T - m_P|) y las curvas de transmisión '
+     '(max(96.5, 99.9 - 0.4*sigma_def) para C=+1; max(18.0, 92.0 - 85.0*sigma_def) para C=0 y en '
+     'el cierre de brecha m_T = m_P) son fórmulas didácticas ilustrativas, no mediciones.',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Transición de fase topológica |m_T| > |m_P|): Desplaza la intensidad de ruptura de la inversión temporal m_T desde 0.05, cruzando el límite crítico m_T = m_P = 0.25, hasta 0.85. Observa cómo el número de Chern salta de C = 0 (aislante trivial) a C = +1 (aislante de Chern topológico).',
-     'Experimento 2 (Inmunidad a defectos y obstáculos de esquina de 90°): Aumenta la perturbación de defecto estructural sigma_def de 0.0 a 0.80 en el modelo ilustrativo. Compara cómo la fase trivial (C = 0) cae del 92.0% al 24.0% de transmisión directa modelada (hasta 76.0% de pérdida en sigma_def = 0.80), mientras que el modo de borde topológico C = +1 se mantiene entre 99.9% y 99.6% de transmisión directa modelada.',
-     'Experimento 3 (De la fase de Berry al biosensor en chip): Sigue las etapas 1 a 4 para inspeccionar la división del cono de Dirac, los monopolos de curvatura de Berry, la dispersión de borde quiral y las cavidades de biosensores inmunes al desorden.',
+     'Experimento 1 (Transición topológica y cierre de brecha en m_T = 0.25): Desplaza m_T desde '
+     '0.05, pasando por el punto crítico m_T = m_P = 0.25 (donde C queda indefinido y la brecha '
+     'cae a 0.0%), hasta 0.90. Observa el salto de C = 0 (trivial) a C = +1 (topológico).',
+     'Experimento 2 (Respuesta ilustrativa al desorden σ_def): Recorre σ_def de 0.0 a 0.80. En las '
+     'curvas ilustrativas del folio, la fase trivial (C = 0) baja de 92.0% a 24.0% (caída de 68.0 '
+     'puntos, o 76.0% de pérdida respecto a 100%, en σ_def = 0.80), mientras la curva C = +1 sigue '
+     'entre 99.9% y 99.6% (99.8% en σ_def = 0.30).',
+     'Experimento 3 (Flujo de Berry y comprobación de red): Recorre las etapas 1 a 4 para revisar '
+     'la apertura de Dirac, la inversión de masa, el número de Chern FHS y la frontera entre el '
+     'invariante topológico entero y las curvas ilustrativas del deslizador.',
  ],
  'distill_diagram_es': {
-     'analogy_title': 'Glorieta de autopista multidireccional de un solo sentido',
-     'analogy_sub': 'El tráfico fluye sin problemas alrededor de obstáculos caídos sin retroceder',
-     'force_a_title': 'Ruptura de la inversión temporal m_T',
-     'force_a_sub': 'Invierte la masa del valle de Dirac y genera un flujo de Berry no nulo',
+     'analogy_title': 'Desvío en autopista dividida de un solo sentido',
+     'analogy_sub': 'El tráfico rodea un vehículo detenido sin rampa de retorno',
+     'force_a_title': 'Ruptura de inversión temporal m_T',
+     'force_a_sub': "Invierte la masa del valle M_K' arriba de m_P = 0.25 para dar C = +1",
      'force_b_title': 'Desorden por defecto de red σ_def',
-     'force_b_sub': 'Introduce curvas pronunciadas de 90 grados y ausencia de varillas de la red',
-     'threshold_title': 'Transición de inversión de Chern |m_T| > |m_P|',
-     'threshold_pass': 'Modo de borde de Chern cuantizado C = +1 (transmisión del modelo 99.8%)',
+     'force_b_sub': 'Evalúa la transmisión directa ilustrativa ante curvas y fallas',
+     'threshold_title': 'Transición de inversión de Chern |m_T| > |m_P| (cierre en 0.25)',
+     'threshold_pass': 'Modo de borde de Chern cuantizado C = +1 (transmisión modelo 99.8%)',
      'threshold_fail': 'Fase trivial (C = 0): 66.5% de transmisión directa en el modelo con σ_def = 0.30',
  },
  'sidenote_1_es': {
-     'body': 'Mientras que los espejos de Bragg en el Folio P.08 dependen de una cancelación de fase frágil que se rompe si una capa se raya, el invariante C = +1 de un aislante de Chern no puede cambiar sin cerrar la brecha de banda total del volumen.',
+     'body': 'A diferencia de los espejos de Bragg del Folio P.08, que dependen de una cancelación '
+             'de fase frágil si una capa se raya, el entero C = +1 de un aislante de Chern no '
+             'puede saltar a 0 sin cerrar la brecha de volumen en |m_T| = |m_P|.',
      'kicker': 'NOTA LATERAL P.10-A · SINTETIZANDO ACÚSTICA E.03 Y ÓPTICA DE BRAGG P.08',
  },
  'sidenote_2_es': {
-     'body': 'Los resonadores de microanillo topológicos inmunes a la rugosidad de las paredes laterales permiten la detección óptica sin marcadores de cápsides virales individuales y nanopartículas lipídicas de 65 nm con un Q alto.',
-     'kicker': 'NOTA LATERAL P.10-B · BIOSENSORES TOPOLÓGICOS PARA QC DE NANOPARTÍCULAS',
+     'body': 'Ozawa et al. (2019) señalan que llevar aislantes de Chern fotónicos no recíprocos '
+             'de microondas a frecuencias ópticas sigue limitado por la respuesta magnetoóptica '
+             'débil, la absorción del material y la radiación fuera del plano.',
+     'kicker': 'NOTA LATERAL P.10-B · LÍMITES PRÁCTICOS EN FRECUENCIAS ÓPTICAS',
  },
 }

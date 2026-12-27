@@ -5582,19 +5582,83 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "p10") {
-        const mT = v0;
-        const sigDef = v1;
+        // Folio P.10 Haldane-Raghu two-valley Chern number & illustrative slider model
+        // (checked by skills/physics/p10/verify_p10_haldane_chern.py).
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
+        const mT = Number.isFinite(raw0) ? Math.min(0.90, Math.max(0.05, raw0)) : 0.55;
+        const sigDef = Number.isFinite(raw1) ? Math.min(0.80, Math.max(0.0, raw1)) : 0.30;
         if (atpOut) atpOut.textContent = `m_T = ${mT.toFixed(2)}`;
         if (vmOut) vmOut.textContent = `σ_def = ${sigDef.toFixed(2)}`;
         if (inlineAtp) inlineAtp.textContent = `m_T = ${mT.toFixed(2)}`;
         const mP = 0.25;
-        const chern = mT > mP ? 1 : 0;
+        const gapClosing = Math.abs(mT - mP) < 1e-12;
+        const chern = gapClosing ? null : (mT > mP ? 1 : 0);
         const gapPct = Math.abs(mT - mP) * 47.3;
-        const transPct = chern === 1 ? Math.max(96.5, 99.9 - 0.4 * sigDef) : Math.max(18.0, 92.0 - 85.0 * sigDef);
-        if (effOut) effOut.textContent = `C = ${chern === 1 ? "+1 (Topological Phase)" : "0 (Trivial Phase)"}`;
-        if (ratioOut) ratioOut.textContent = `${gapPct.toFixed(1)}% (|m_T − m_P| Gap)`;
-        if (outR2) outR2.textContent = `${transPct.toFixed(1)}% (illustrative model)`;
-        if (statusOut) statusOut.textContent = chern === 1 ? "EDGE MODE EXPECTED (C ≠ 0)" : "NO PROTECTED EDGE MODE (C = 0)";
+        const transPct = chern === 1
+          ? Math.max(96.5, 99.9 - 0.4 * sigDef)
+          : Math.max(18.0, 92.0 - 85.0 * sigDef);
+        const isAlert = chern !== 1;
+        let chernText;
+        let verdictText;
+        if (chern === 1) {
+          chernText = isEs ? "C = +1 (Fase Topológica)" : "C = +1 (Topological Phase)";
+          verdictText = isEs ? "MODO DE BORDE ESPERADO (C ≠ 0, MODELO)" : "EDGE MODE EXPECTED (C ≠ 0, MODEL)";
+        } else if (gapClosing) {
+          chernText = isEs ? "C indefinido (Cierre de Brecha)" : "C undefined (Dirac Gap Closing)";
+          verdictText = isEs ? "CIERRE DE BRECHA (Punto de Dirac, C indefinido)" : "GAP CLOSING (Dirac Point, C undefined)";
+        } else {
+          chernText = isEs ? "C = 0 (Fase Trivial)" : "C = 0 (Trivial Phase)";
+          verdictText = isEs ? "SIN MODO DE BORDE PROTEGIDO (C = 0, MODELO)" : "NO PROTECTED EDGE MODE (C = 0, MODEL)";
+        }
+        if (effOut) effOut.textContent = chernText;
+        if (ratioOut) {
+          ratioOut.textContent = isEs
+            ? `${gapPct.toFixed(1)}% (brecha |m_T − m_P|, modelo)`
+            : `${gapPct.toFixed(1)}% (|m_T − m_P| model gap)`;
+        }
+        if (outR2) {
+          outR2.textContent = isEs
+            ? `${transPct.toFixed(1)}% (modelo ilustrativo)`
+            : `${transPct.toFixed(1)}% (illustrative model)`;
+        }
+        if (statusOut) statusOut.textContent = verdictText;
+        const statusBox = findEl("out-status-box");
+        if (statusBox) statusBox.setAttribute("data-alert", isAlert ? "true" : "false");
+
+        const opDot = findEl("tp-p10-op-dot");
+        if (opDot) {
+          const tNorm = (mT - 0.05) / (0.90 - 0.05);
+          const opX = 420.0 + tNorm * 165.0;
+          const opY = 158.0 - tNorm * 92.0;
+          opDot.setAttribute("cx", opX.toFixed(1));
+          opDot.setAttribute("cy", opY.toFixed(1));
+          opDot.setAttribute("fill", chern === 1 ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        }
+        const chiralLine = findEl("tp-p10-chiral-line");
+        if (chiralLine) {
+          chiralLine.setAttribute("stroke-opacity", chern === 1 ? "1.0" : "0.2");
+        }
+        const transText = findEl("tp-p10-svg-trans-text");
+        if (transText) {
+          const cShort = chern === 1 ? "+1" : (gapClosing ? (isEs ? "indef." : "undef") : "0");
+          transText.textContent = isEs
+            ? `Chern C = ${cShort} · Transmisión modelo T = ${transPct.toFixed(1)}%`
+            : `Chern Number C = ${cShort} · Model Forward Transmission T = ${transPct.toFixed(1)}%`;
+        }
+        const gapText = findEl("tp-p10-gap-text");
+        if (gapText) {
+          const cShort = chern === 1 ? "+1" : (gapClosing ? (isEs ? "indef." : "undef") : "0");
+          const gapLabel = chern === 1
+            ? (isEs ? "Brecha topológica modelo" : "Model Topological Bandgap")
+            : (gapClosing
+              ? (isEs ? "Brecha modelo (cierre)" : "Model Bandgap (Closing)")
+              : (isEs ? "Brecha trivial modelo" : "Model Trivial Bandgap"));
+          gapText.textContent = `${gapLabel} Δω/ω_0 = ${gapPct.toFixed(1)}% (C = ${cShort})`;
+        }
+        if (effOut) syncSvgStageTelemetry("p10", effOut.textContent);
         return;
       }
       if (slug === "p11") {
@@ -5732,11 +5796,11 @@ export function initPlateSolvers(scope = document) {
     if (typeof MutationObserver === "function" && physLangRoot && typeof physLangRoot.nodeType === "number") {
       new MutationObserver(() => {
         const curPhysSlug = getActiveSlug();
-        if (curPhysSlug === "p02" || curPhysSlug === "p04") updatePhys();
+        if (curPhysSlug === "p02" || curPhysSlug === "p04" || curPhysSlug === "p10") updatePhys();
       }).observe(physLangRoot, { attributes: true, attributeFilter: ["lang"] });
     }
     const initPhysSlug = getActiveSlug() || "p01";
-    if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p04" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
+    if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p04" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p10" || initPhysSlug === "p13") updatePhys();
   }
 
   // 7. Engineering & Construction E.02: Herschel-Bulkley Concrete Pumping Solver

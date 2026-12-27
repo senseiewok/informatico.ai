@@ -558,6 +558,16 @@ CHECKERS: dict[str, dict] = {
             ("tunneling correction, deuterium", "1.50", "default_h_310k.kappa_tun_d", "{:.2f}"),
         ],
     },
+    "skills/physics/p10/verify_p10_haldane_chern.py": {
+        "title": 'Topological Photonics, Haldane–Raghu Photonic Chern Insulators, Berry Curvature & Backscatter-Free Chiral Edge Waveguides',
+        "page": "physics/p10/",
+        "expected": [
+            ("Chern number (m_T = 0.55)", "1", "default_state.chern", "{}"),
+            ("model relative bandgap (%)", "14.2", "default_state.gap_pct", "{:.1f}"),
+            ("model forward transmission (%)", "99.8", "default_state.trans_pct", "{:.1f}"),
+            ("trivial model transmission (%)", "66.5", "trivial_state.trans_pct", "{:.1f}"),
+        ],
+    },
     "skills/physics/p13/verify_p13_neural_weather_surrogate.py": {
         "title": 'Neural Weather Surrogates and Conservation Drift: Fast Autoregressive Storm Rollouts, Spectral Blurring, and Dual Energy–Enstrophy Guards',
         "page": "physics/p13/",

@@ -5639,10 +5639,10 @@
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "m_T = 0.55 > m_P = 0.25 ⇒ C = +1 · Δω/ω_0 = 14.2% (illustrative model) · T_forward = 99.8% (illustrative model)",
-          "bridge": "Synthesizes E.03/A.05/P.08 · Topological Ring Biosensor ↔ Single-LNP Sizing",
+          "benchmarks": "m_T = 0.55 > m_P = 0.25 ⇒ C = +1 · Δω/ω_0 = 14.2% (47.3|m_T−m_P| model) · T_forward = 99.8% (illustrative model)",
+          "bridge": "Synthesizes E.03/A.05/P.08 · Disorder-Tolerant Waveguides & Optical Cavities",
           "identifier": "P.10 · Haldane–Raghu Topological Photonics & Berry Curvature",
-          "kernels": "Berry Curvature Ω_n(k) · First Chern Invariant C_n ∈ ℤ · Bulk-Boundary Edge Mode"
+          "kernels": "Berry Curvature Ω_n(k) · First Chern Invariant C_n ∈ ℤ · FHS Lattice Plaquette Check"
         },
         "current_edition": "REV 1.0",
         "date_published": "2026-11-03",
@@ -5650,8 +5650,8 @@
         "folio_id": "P.10",
         "governing_law": "C_n = (1/2π) ∮_{BZ} Ω_n(k) d²k ∈ ℤ · Ω_n = i⟨∇_k u_n | × | ∇_k u_n⟩ · |m_T| > |m_P| ⇒ |C| = 1",
         "governing_law_latex": "C_n = \\frac{1}{2\\pi}\\oint_{\\mathrm{BZ}} \\Omega_n(k)\\,d^2k \\in \\mathbb{Z}, \\\\ \\Omega_n = i\\langle \\nabla_k u_n | \\times | \\nabla_k u_n \\rangle, \\\\ |m_T| > |m_P| \\;\\Longrightarrow\\; |C| = 1",
-        "kernel_verdict": "Partial: 1 of 4 readouts recomputed",
-        "kernel_verdict_es": "Parcial: 1 de 4 lecturas recalculadas",
+        "kernel_verdict": "Checked against stdlib Berry-flux & FHS lattice script",
+        "kernel_verdict_es": "Comprobado con el script stdlib de flujo de Berry y red FHS",
         "lineage_mode": "TRIAD_SYNTHESIS · Synthesizes E.03/A.05 Acoustic Metamaterials & A.08/P.08 Photonic Interference",
         "parent_folios": [
           "E.03",
@@ -5660,8 +5660,8 @@
           "P.08"
         ],
         "pillar": "physics",
-        "primary_kernel": "tools/physics_kernel.py",
-        "reading_time": "12 MIN READ",
+        "primary_kernel": "skills/physics/p10/verify_p10_haldane_chern.py",
+        "reading_time": "11 MIN READ",
         "readouts": [
           {
             "label": "Topological Chern Invariant",
@@ -5669,7 +5669,7 @@
           },
           {
             "label": "Relative Bandgap (Δω / ω_0)",
-            "value": "14.2% (|m_T − m_P| Gap)"
+            "value": "14.2% (|m_T − m_P| model gap)"
           },
           {
             "label": "Forward Defect Transmission",
@@ -5677,14 +5677,14 @@
           },
           {
             "label": "Bulk-Boundary Verdict",
-            "value": "EDGE MODE EXPECTED (C ≠ 0)"
+            "value": "EDGE MODE EXPECTED (C ≠ 0, MODEL)"
           }
         ],
         "revisions": [
           {
             "date": "2026-11-03",
             "edition": "REV 1.0",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified two-valley Berry flux integral (1/2pi) int Omega d^2k = +1 for m_T = 0.55 > m_P = 0.25 and chiral dispersion.",
+            "opus": "Updated with stdlib verifier skills/physics/p10/verify_p10_haldane_chern.py (two-valley Berry quadrature + discrete Haldane FHS lattice Chern check) and bilingual JS solver parity tests.",
             "summary": "REV 1.0 (Published 2026-11-03): Volume V topological wave-physics monograph synthesizing Folios E.03, A.05, A.08 & P.08 via Haldane & Raghu's photonic Chern insulators (DOI 10.1103/PhysRevLett.100.013904)."
           }
         ],
@@ -5696,24 +5696,24 @@
           "mentioning": 2194,
           "contrasting": 1,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 3,094 citing publications (22 supporting, 2,194 mentioning, 1 contrasting) on F. Duncan M. Haldane & Srinivas Raghu's discovery of unidirectional chiral edge modes in photonic crystals."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-08] for Haldane & Raghu (DOI 10.1103/PhysRevLett.100.013904): 3,094 citing publications (distinct from statement tallies: 22 supporting, 2,194 mentioning, 1 contrasting) and no retraction notice. Counts describe that 2008 paper, not this folio's illustrative slider model."
         },
         "sidenote_1": {
-          "body": "While Bragg mirrors in Folio P.08 rely on fragile phase cancellation that breaks when a layer is scratched, a Chern insulator's C = +1 invariant cannot change without closing the entire bulk bandgap.",
+          "body": "Unlike Bragg mirrors in Folio P.08, which rely on phase cancellation that degrades when a layer is scratched, a Chern insulator's integer C = +1 cannot jump to 0 without closing the bulk bandgap at |m_T| = |m_P|.",
           "kicker": "SIDENOTE P.10-A · SYNTHESIZING E.03 ACOUSTICS & P.08 BRAGG OPTICS"
         },
         "sidenote_2": {
-          "body": "Topological micro-ring resonators immune to sidewall roughness enable high-Q label-free optical detection of single viral capsids and 65 nm lipid nanoparticles.",
-          "kicker": "SIDENOTE P.10-B · TOPOLOGICAL BIOSENSORS FOR NANOPARTICLE QC"
+          "body": "Ozawa et al. (2019) note that scaling non-reciprocal photonic Chern insulators from microwaves to optical frequencies remains limited by weak magneto-optical response, material absorption, and out-of-plane radiation.",
+          "kicker": "SIDENOTE P.10-B · PRACTICAL LIMITS AT OPTICAL WAVELENGTHS"
         },
         "skill": {
-          "description": "AI-agnostic wave-physics and metamaterial skill for Haldane-Raghu photonic Chern insulators, Berry curvature integration, Dirac mass inversions, and backscatter-free chiral edge waveguides.",
+          "description": "AI-agnostic wave-physics skill for Haldane-Raghu photonic Chern insulators, two-valley Berry curvature quadrature, discrete FHS lattice Chern checks, and the folio illustrative slider model.",
           "filename": "topological-photonics-haldane-chern-SKILL.md",
           "name": "topological-photonics-haldane-chern",
           "rules": [
-            "Evaluate valley Dirac masses M_K = m_P + m_T and M_K' = m_P - m_T (so m_T > m_P > 0 inverts M_K') and compute First Chern Number C = (sgn(m_P + m_T) - sgn(m_P - m_T)) / 2.",
-            "Verify topological phase condition |m_T| > |m_P| (|C| = 1) and relative bandgap width Delta_omega / omega_0 proportional to ||m_T| - |m_P||.",
-            "Invoke bulk-boundary correspondence Delta_C = C_bulk - C_clad to count the number of unidirectional chiral edge modes immune to Anderson backscattering."
+            "Evaluate valley Dirac masses M_K = m_P + m_T and M_K' = m_P - m_T (with fixed m_P = 0.25) and compute First Chern Number C = (sgn(M_K) - sgn(M_K')) / 2; flag gap closing (C undefined) when |m_T| == |m_P|.",
+            "Cross-check continuum Berry curvature quadrature against the discrete Fukui-Hatsugai-Suzuki (FHS) plaquette sum in skills/physics/p10/verify_p10_haldane_chern.py (C = +1 at m_T = 0.55, C = 0 at m_T = 0.15, C = -1 at m_T = -0.55).",
+            "Disclose that the page slider bandgap (47.3 * |m_T - m_P|) and forward transmission curves (max(96.5, 99.9 - 0.4*sigma_def) for C=+1; max(18.0, 92.0 - 85.0*sigma_def) for C=0 and at the gap-closing boundary m_T = m_P) are illustrative teaching formulas, not FDTD simulations or lab data."
           ]
         },
         "sliders": [
@@ -5736,23 +5736,23 @@
         ],
         "slug": "p10",
         "spec_plate": {
-          "body": "Target specification, not a tested device: conceptual topological photonic crystal waveguide routing 1550 nm optical modes around sharp 60°/90° bends with suppressed back-reflection.",
+          "body": "Explanatory teaching model, not a tested device: conceptual topological photonic crystal waveguide illustrating chiral edge routing around sharp bends; real optical losses and magnetic bias limits are omitted.",
           "division": "INTEGRATED PHOTONICS & ACOUSTIC METAMATERIALS / IEEE",
-          "meta": "Illustrative targets; Haldane & Raghu (2008) theory & Wang et al. (2009) microwave experiment",
-          "title": "Valley-Hall & Chern Topological Photonic Waveguide / Micro-Ring Biosensor"
+          "meta": "Illustrative model; Haldane & Raghu (2008) theory & Wang et al. (2009) microwave observation",
+          "title": "Haldane–Raghu Photonic Chern Waveguide (Explanatory Model)"
         },
         "status_badge": "TOPOLOGICAL PHOTONICS · REV 1.0",
         "steps": [
-          "Stage 1 (Honeycomb Dirac Degeneracy, Continuing P.08 Bragg Optics): Time-reversal & inversion-symmetric honeycomb photonic crystal exhibits gapless Dirac cones at K and K'.",
-          "Stage 2 (Haldane–Raghu Faraday Gap Opening, DOI 10.1103/PhysRevLett.100.013904): In the folio's illustrative model, breaking T-symmetry with m_T = 0.55 > m_P = 0.25 inverts the K' valley mass and opens a 14.2% model topological bandgap.",
-          "Stage 3 (Quantized Berry Flux & Chern Number C = +1): Integrating Berry curvature Ω_-(k) across the Brillouin zone yields C = +1, which implies a chiral gapless boundary state.",
-          "Stage 4 (Backscatter-Free 90° Bend & Defect Bypass): In the folio's illustrative model, with disorder σ_def = 0.30 the one-way edge wave keeps 99.8% forward transmission; the figure is not taken from an experiment."
+          "Stage 1 (Honeycomb Dirac Degeneracy, Continuing P.08 Bragg Optics): A honeycomb photonic crystal with both time-reversal and inversion symmetry hosts gapless Dirac cones at the K and K' Brillouin-zone corners.",
+          "Stage 2 (Haldane–Raghu Faraday Gap Opening, DOI 10.1103/PhysRevLett.100.013904): With fixed m_P = 0.25, setting m_T = 0.55 inverts M_K' = m_P − m_T = −0.30; the folio linear scaling 47.3|m_T − m_P| prints a 14.2% illustrative model gap (0.0% at m_T = 0.25).",
+          "Stage 3 (Quantized Berry Flux & Chern Number C = +1): Both continuum valley quadrature and discrete FHS lattice plaquettes on the 2D Haldane Hamiltonian give C = +1 for m_T = 0.55, C = 0 for m_T = 0.15, and C = −1 for m_T = −0.55.",
+          "Stage 4 (Illustrative Defect-Routing Readout): At σ_def = 0.30, the slider piecewise model prints 99.8% forward transmission for C = +1 (99.9 − 0.4 σ_def) versus 66.5% for C = 0 (92.0 − 85.0 σ_def); these are illustrative formulas, not measured data."
         ],
-        "subtitle": "Synthesizing the wave-physics archive of Folios E.03, A.05, A.08, and P.08: how Haldane & Raghu's non-zero Berry curvature and integer Chern numbers route electromagnetic edge waves around sharp defects while suppressing elastic backscattering.",
+        "subtitle": "Synthesizing Folios E.03, A.05, A.08, and P.08: how broken time-reversal symmetry and integer Chern numbers create one-way electromagnetic edge channels in an explanatory two-valley model.",
         "title": "Topological Photonics, Haldane–Raghu Photonic Chern Insulators, Berry Curvature & Backscatter-Free Chiral Edge Waveguides",
         "volume": 5,
         "volume_code": "VOL. 05",
-        "word_count": "2,940 WORDS",
+        "word_count": "2,730 WORDS",
         "headline": "A one-way highway for light",
         "headline_es": "Una autopista de un solo sentido para la luz"
       },

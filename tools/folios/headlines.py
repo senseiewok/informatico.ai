@@ -340,8 +340,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "p10": {
         "headline_en": "A one-way highway for light",
         "headline_es": "Una autopista de un solo sentido para la luz",
-        "support_en": "Topological photonics solves this by creating an absolute one-way highway for light.",
-        "support_es": "La fotónica topológica resuelve este obstáculo creando una autopista absoluta de un solo sentido para las ondas de luz.",
+        "support_en": "Topological photonics addresses this by building a one-way boundary channel for light.",
+        "support_es": "La fotónica topológica aborda este límite creando un canal de borde en un solo sentido para la luz.",
     },
     "p11": {
         "headline_en": "The soil microbes that make fertilizer gently",
