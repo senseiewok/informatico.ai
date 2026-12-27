@@ -204,9 +204,9 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         errs.append("critical coupling K_c mismatch")
     if abs(d0["kuramoto_r"] - 0.8793606) > 5e-4:
         errs.append("default order parameter r mismatch")
-    if abs(d0["f_coll_hz"] - 11.7418) > 5e-3:
+    if abs(d0["f_coll_hz"] - 11.742196) > 1e-5:
         errs.append("default collective frequency f_coll mismatch")
-    if abs(d0["v_wave_um_s"] - 281.803) > 0.05:
+    if abs(d0["v_wave_um_s"] - 281.81271) > 1e-4:
         errs.append("default metachronal wave phase speed mismatch")
 
     # 2. Independent RK4 numerical verification of Sakaguchi-Kuramoto ODE
@@ -225,15 +225,27 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     if r_sim_sub > 0.15 or d_low_h["kuramoto_r"] != 0.0 or d_low_h["v_wave_um_s"] != 0.0:
         errs.append(f"sub-threshold incoherence check failed: sim_r={r_sim_sub:.4f}")
 
-    # 3. Regime boundaries & positivity over full slider domain [2, 10] x [1, 10]
-    if not (0.0 < d_part["kuramoto_r"] < COHERENCE_THRESHOLD_R):
-        errs.append("partial coherence regime check failed at (5.6, 2.0)")
+    # 3. Regime boundaries, worked prose numbers, thresholds & positivity over [2, 10] x [1, 10]
+    if abs(d_part["kuramoto_r"] - 0.608448) > 5e-4:
+        errs.append("partial coherence r(5.6, 2.0) mismatch")
+    if abs(d_low_h["k_eff_rad_s"] - 5.877551) > 5e-4:
+        errs.append("sub-threshold K(5.0, 2.0) mismatch")
     if d_col["kuramoto_r"] != 0.0 or d_col["f_drive_hz"] != 0.0:
         errs.append("steric collapse check failed at (3.0, 2.0)")
+    if abs(d_hi_w["relative_drag"] - 5.0) > 1e-9 or abs(d_hi_w["k_eff_rad_s"] - 6.40) > 1e-9:
+        errs.append("high-solids drag/coupling mismatch at (7.0, 10.0)")
     if d_hi_w["kuramoto_r"] != 0.0 or d_hi_w["v_wave_um_s"] != 0.0:
         errs.append("high-solids desynchronization failed at (7.0, 10.0)")
+    if abs(d_lo_w["relative_drag"] - 0.875) > 1e-9 or abs(d_lo_w["f_coll_hz"] - 13.378413) > 1e-4:
+        errs.append("low-solids drag/frequency mismatch at (10.0, 1.0)")
     if not (d_lo_w["kuramoto_r"] > d0["kuramoto_r"] and d_lo_w["v_wave_um_s"] > d0["v_wave_um_s"]):
         errs.append("low-solids monotonicity failed at (10.0, 1.0)")
+    h_c_um = COLLAPSE_HEIGHT_UM + (CILIUM_LENGTH_UM - COLLAPSE_HEIGHT_UM) * math.sqrt(expected_kc / BASELINE_K0_RAD_S)
+    k_r70 = expected_kc / (1.0 - COHERENCE_THRESHOLD_R * COHERENCE_THRESHOLD_R)
+    h_r70_um = COLLAPSE_HEIGHT_UM + (CILIUM_LENGTH_UM - COLLAPSE_HEIGHT_UM) * math.sqrt(k_r70 / BASELINE_K0_RAD_S)
+    w_c_pct = 2.0 * math.sqrt((1.20 * (BASELINE_K0_RAD_S / expected_kc) - 1.0) / 0.20)
+    if abs(h_c_um - 5.166547) > 1e-4 or abs(h_r70_um - 5.833633) > 1e-4 or abs(w_c_pct - 9.265805) > 1e-4:
+        errs.append("stated clearance/solids threshold mismatch")
 
     for h_step in range(20, 101, 2):
         h_val = h_step / 10.0

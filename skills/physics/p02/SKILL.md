@@ -12,9 +12,9 @@ A plain-text companion to the essay at https://informatico.ai/physics/p02/ (`P.0
 `∂_t θ_i = ω_i + (K/N) ∑_j sin(θ_j − θ_i − α) · r = √(1 − K_c/K) · v_wave = λ_0 f_coll`
 
 ## Rules the essay derives
-1. Compute critical coupling K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s for Lorentzian half-width gamma = pi rad/s and phase lag alpha = pi/6.
-2. For K > K_c, compute exact all-to-all order parameter r = sqrt(1 - K_c/K) and collective angular frequency Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); report v_wave = lambda_0*f_coll as phase speed on the locked branch only.
-3. Flag steric collapse when h_PCL <= 3.5 um, desynchronization when K <= K_c (h_PCL <= 5.17 um at w = 2.0% or w >= 9.27% at h_PCL = 7.0 um), and keep all-to-all model outputs distinct from 3D tissue measurements.
+1. Compute K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s for gamma = pi rad/s and alpha = pi/6.
+2. For K > K_c, compute r = sqrt(1 - K_c/K) and Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); report phase speed v_wave = lambda_0*f_coll on the locked branch only.
+3. Flag steric collapse at h_PCL <= 3.5 um and desynchronization at K <= K_c (below h_c ≈ 5.17 um at w = 2.0% or above w_c ≈ 9.27% at h_PCL = 7.0 um); keep mean-field outputs distinct from 3D tissue data. Educational model, not medical advice or a clinical or engineering assessment method.
 
 ## How it works, in four stages
 - Stage 1 (Baseline Drive, f_0 = 14.0 Hz): Individual airway cilia beat with intrinsic frequency spread γ = π rad/s (0.50 Hz) in low-Reynolds-number Stokes flow (Re ~ 10⁻⁴).
@@ -38,7 +38,7 @@ python skills/physics/p02/verify_p02_kuramoto_cilia.py --planted-defect
 
 ## Primary source
 - https://doi.org/10.1016/s0022-5193(86)80098-4 (Scite report: https://scite.ai/reports/10.1016/s0022-5193(86)80098-4)
-- What the essay compares against: Fulford & Blake 1986 · Button et al. 2012 · Kuramoto 1975
+- What the essay compares against: Fulford & Blake 1986 · Sakaguchi & Kuramoto 1986 · Ott & Antonsen 2008 · Button et al. 2012
 
 ## Recent research context
 - **Sakaguchi–Kuramoto Phase Locking and Periciliary Clearance Thresholds**: Active-matter modeling (Fulford & Blake 1986, DOI 10.1016/s0022-5193(86)80098-4; Kuramoto 1975; Button et al. 2012, DOI 10.1126/science.1223012) frames how periciliary layer height and mucus solids load govern whether coupled airway cilia stay above the synchronization threshold.

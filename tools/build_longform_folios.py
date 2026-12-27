@@ -199,9 +199,9 @@ def linkify_citations(escaped_text: str) -> str:
     """Turn DOIs, PMIDs, NCT trial IDs, arXiv IDs, and PDB IDs in HTML-escaped text into clickable external links."""
     # 1. Linkify DOIs (10.xxxx/...)
     def _doi_repl(m: re.Match) -> str:
-        doi = m.group(2).rstrip(".,;:")
+        doi = m.group(2).rstrip(".,;:—–")
         while doi.endswith(")") and doi.count(")") > doi.count("("):
-            doi = doi[:-1].rstrip(".,;:")
+            doi = doi[:-1].rstrip(".,;:—–")
         trailing = m.group(2)[len(doi):]
         doi_url = f"https://doi.org/{doi}"
         scite_url = f"https://scite.ai/reports/{doi}"
@@ -1565,6 +1565,25 @@ def _pillar_skill_box(fid: str, py_filename: str, verifier_rel: str, lang: str =
     }
 
 
+_YAML_RESERVED_SCALARS = {"true", "false", "null", "yes", "no", "on", "off", "~"}
+
+
+def _yaml_quote_scalar(raw: str) -> str:
+    """Quote a single-line YAML frontmatter scalar whenever plain-scalar syntax could truncate or retype it."""
+    needs_quote = (
+        not raw
+        or bool(re.search(r":(?:\s|$)", raw))
+        or bool(re.search(r"(?:^|\s)#", raw))
+        or "\n" in raw
+        or "\r" in raw
+        or raw != raw.strip()
+        or raw.strip().lower() in _YAML_RESERVED_SCALARS
+        or raw in {"-", "?"}
+        or bool(raw[0] in "[{*&!|>%@`\"'" or raw.startswith(("- ", "? ")))
+    )
+    return json.dumps(raw, ensure_ascii=False) if needs_quote else raw
+
+
 def _build_pillar_skill_and_verifier(pillar: str, folio: dict) -> tuple[str, str, str]:
     """Return (skill_md, py_verifier_src, py_filename) for a Pillar Folio E/A/P/M."""
     slug = folio["slug"]
@@ -1601,19 +1620,7 @@ def _build_pillar_skill_and_verifier(pillar: str, folio: dict) -> tuple[str, str
         f"- https://doi.org/{primary_doi} (Scite report: https://scite.ai/reports/{primary_doi})\n" if primary_doi
         else "- See the source list in the essay.\n"
     )
-    _raw_desc = decf_title(skill["description"])
-    _yaml_reserved = {"true", "false", "null", "yes", "no", "on", "off", "~"}
-    _needs_yaml_quote = (
-        ": " in _raw_desc
-        or _raw_desc.endswith(":")
-        or bool(re.search(r"(?:^|\s)#", _raw_desc))
-        or "\n" in _raw_desc
-        or "\r" in _raw_desc
-        or _raw_desc != _raw_desc.strip()
-        or _raw_desc.strip().lower() in _yaml_reserved
-        or bool(_raw_desc and (_raw_desc[0] in "[{*&!|>%@`\"'" or _raw_desc.startswith(("- ", "? "))))
-    )
-    _yaml_desc = json.dumps(_raw_desc, ensure_ascii=False) if _needs_yaml_quote else _raw_desc
+    _yaml_desc = _yaml_quote_scalar(decf_title(skill["description"]))
     skill_md = (
         f"---\nname: {skill['name']}\n"
         f"description: {_yaml_desc}\n"
@@ -3739,10 +3746,7 @@ def _build_bounty_skill_and_verifier(bounty: dict) -> tuple[str, str, str]:
         f"Governing law, 4-stage proof spine, and T0-T3 truth boundary for {fid} ({bid}), "
         f"{bounty['title'].replace(': ', ' — ')}. The proof harness is {bounty['verifier_script']}."
     )
-    if ": " in desc_raw or re.search(r"(?:^|\s)#", desc_raw) or (desc_raw and desc_raw[0] in "[{*&!|>%@`"):
-        desc_yaml = json.dumps(desc_raw, ensure_ascii=False)
-    else:
-        desc_yaml = desc_raw
+    desc_yaml = _yaml_quote_scalar(desc_raw)
     skill_md = (
         f"---\nname: {skill_name}\n"
         f"description: {desc_yaml}\n"
@@ -4941,9 +4945,12 @@ def _build_toolchain_skill_and_scripts(tool: dict) -> tuple[str, str, str, str]:
     t2_md = "\n".join(f"- {item}" for item in tool["t2_t3_open_horizon"])
 
     safe_desc_title = tool["title"].replace(": ", " - ")
+    tool_desc_yaml = _yaml_quote_scalar(
+        f"Deterministic 3D CAD generator, byte-level stdlib verifier, and small-studio open-tool kit for {fid} ({tid}) - {safe_desc_title}."
+    )
     skill_md = (
         f"---\nname: {skill_name}\n"
-        f"description: Deterministic 3D CAD generator, byte-level stdlib verifier, and small-studio open-tool kit for {fid} ({tid}) - {safe_desc_title}.\n"
+        f"description: {tool_desc_yaml}\n"
         f"license: MIT\n"
         f"compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)\n"
         f"---\n# {tool['title']} ({fid} · {tid})\n\n"

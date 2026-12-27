@@ -24,7 +24,7 @@ _SCITE = {
 FOLIO = {
     'category_code': 'P',
     'colophon': {
-        'benchmarks': 'Fulford & Blake 1986 · Button et al. 2012 · Kuramoto 1975',
+        'benchmarks': 'Fulford & Blake 1986 · Sakaguchi & Kuramoto 1986 · Ott & Antonsen 2008 · Button et al. 2012',
         'bridge': 'Sakaguchi–Kuramoto Phase Locking ↔ Airway Periciliary Clearance Context',
         'identifier': 'P.02 · Active Matter & Cilia',
         'kernels': 'Sakaguchi–Kuramoto Mean Field · Ott–Antonsen Order Parameter · RK4 Cross-Check',
@@ -102,9 +102,9 @@ FOLIO = {
         'filename': 'ciliary-active-matter-SKILL.md',
         'name': 'ciliary-active-matter',
         'rules': [
-            'Compute critical coupling K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s for Lorentzian half-width gamma = pi rad/s and phase lag alpha = pi/6.',
-            'For K > K_c, compute exact all-to-all order parameter r = sqrt(1 - K_c/K) and collective angular frequency Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); report v_wave = lambda_0*f_coll as phase speed on the locked branch only.',
-            'Flag steric collapse when h_PCL <= 3.5 um, desynchronization when K <= K_c (h_PCL <= 5.17 um at w = 2.0% or w >= 9.27% at h_PCL = 7.0 um), and keep all-to-all model outputs distinct from 3D tissue measurements.',
+            'Compute K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s for gamma = pi rad/s and alpha = pi/6.',
+            'For K > K_c, compute r = sqrt(1 - K_c/K) and Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); report phase speed v_wave = lambda_0*f_coll on the locked branch only.',
+            'Flag steric collapse at h_PCL <= 3.5 um and desynchronization at K <= K_c (below h_c ≈ 5.17 um at w = 2.0% or above w_c ≈ 9.27% at h_PCL = 7.0 um); keep mean-field outputs distinct from 3D tissue data. Educational model, not medical advice or a clinical or engineering assessment method.',
         ],
     },
     'sliders': [
@@ -132,7 +132,7 @@ FOLIO = {
             'with stated Stokesian clearance scaling and an independent N = 240 RK4 check.'
         ),
         'division': 'ACTIVE MATTER & MICROHYDRODYNAMICS MODEL',
-        'meta': 'Fulford & Blake 1986 · Kuramoto 1975 · Button et al. 2012 · RK4 N=240 Parity',
+        'meta': 'Fulford & Blake 1986 · Sakaguchi & Kuramoto 1986 · Ott & Antonsen 2008 · RK4 N=240',
         'title': 'Sakaguchi–Kuramoto Ciliary Synchronization & Periciliary Clearance Model',
     },
     'status_badge': 'REDATED REV 1.2',
@@ -181,17 +181,17 @@ LONGFORM_DATA = {
         'When that cushion shrinks or the overlying mucus thickens with solids, viscous drag overwhelms the fluid nudge, breaking the shared rhythm and stopping the traveling wave.'
     ),
     'act1_body': (
-        'In 1972, John R. Blake modeled airway cilia as slender-body Stokeslets operating '
-        'above a solid no-slip boundary wall. Three years later, Yoshiki Kuramoto formulated '
-        'a tractable phase-oscillator model showing how distributed oscillators with spread '
-        'frequencies lock above a sharp coupling threshold (Kuramoto 1975). '
+        'In 1972, John R. Blake modeled microorganism cilia as slender-body Stokeslets '
+        'above a no-slip wall. Three years later, Yoshiki Kuramoto formulated a '
+        'phase-oscillator model showing how oscillators with spread '
+        'frequencies lock above a coupling threshold (Kuramoto 1975). '
         'In 1986, Fulford and Blake modeled mucociliary transport in '
-        'the lung as a two-layer low-Reynolds-number flow coupling a watery periciliary layer '
-        'to an overlying mucus blanket (DOI 10.1016/s0022-5193(86)80098-4). Later '
-        'experiments by Button and colleagues (Science 2012, DOI 10.1126/science.1223012) '
-        'showed that a periciliary polymer brush near seven microns thick helps keep mucus '
-        'from collapsing onto epithelial cilia. Together, these foundations show why geometric '
-        'clearance and viscous load set whether collective phase locking can persist.'
+        'the lung as a two-layer low-Reynolds-number flow coupling a periciliary layer '
+        'to an overlying mucus blanket (DOI 10.1016/s0022-5193(86)80098-4). '
+        'Button and colleagues (Science 2012, DOI 10.1126/science.1223012) '
+        'proposed a gel-on-brush model in which a tethered periciliary brush prevents mucus '
+        'penetration into the periciliary space. Together, these models frame how geometric '
+        'clearance and viscous load set whether collective phase locking persists.'
     ),
     'act1_stakes': (
         'Ships and propellers push water using inertia, accelerating a fluid mass backward '
@@ -249,9 +249,9 @@ LONGFORM_DATA = {
     },
     'act2_intuition': (
         'Each cilium executes an asymmetric stroke in low-Reynolds-number fluid (Re ~ 10⁻⁴), '
-        'with an extended power stroke and a tucked recovery stroke. To turn that qualitative '
-        'picture into a checkable calculation, this folio uses an all-to-all Sakaguchi–Kuramoto '
-        'mean-field model with Lorentzian natural-frequency half-width γ = π rad/s (0.50 Hz) '
+        'with an extended power stroke and a tucked recovery stroke. To make that '
+        'picture a checkable calculation, this folio uses an all-to-all Sakaguchi–Kuramoto (1986) '
+        'mean-field model with Lorentzian frequency half-width γ = π rad/s (0.50 Hz) '
         'and phase lag α = π/6 rad. The exact critical coupling is K_c = 2γ / cos(α) = '
         '4π / √3 ≈ 7.255 rad/s. Above K_c, the stationary order parameter is r = √(1 − K_c / K), '
         'and phase frustration shifts the locked collective angular frequency to '
@@ -261,63 +261,63 @@ LONGFORM_DATA = {
         'a wave phase speed v_wave = 281.8 μm/s.'
     ),
     'act2_deepening': (
-        'Transparency about reduced-model assumptions matters here. First, the closed-form '
-        'Ott–Antonsen expressions for r and Ω are exact for uniform all-to-all coupling '
+        'Reduced-model assumptions matter here. First, the closed-form '
+        'Ott–Antonsen (2008) expressions for r and Ω are exact for uniform all-to-all coupling '
         '(K_ij = K/N) in the N → ∞ limit with Lorentzian frequency spread; our offline script '
-        'cross-checks them against RK4 integration of N = 240 oscillators (giving r ≈ 0.881 '
-        'and f_coll ≈ 11.74 Hz at default). A spatial 2D lattice with Blake image Stokeslets '
-        '(decaying as h²/d³ above a no-slip wall) can also form local defects and chimeras '
+        'checks them against RK4 integration of N = 240 oscillators (giving r ≈ 0.881 '
+        'and f_coll ≈ 11.74 Hz at default). A 2D lattice with Blake image Stokeslets '
+        '(decaying as h²/d³ above a no-slip wall) can form local defects '
         'that a mean-field order parameter omits. Second, the model scales coupling as '
         'K(h, w) = K_0 s(h)² / D(w) with clearance fraction s(h) = clamp((h − 3.5)/3.5, 0, 1) '
-        'and drag factor D(w) = (1 + 0.20 (w/2)²) / 1.20. Thus coupling plateaus flat for '
+        'and drag factor D(w) = (1 + 0.20 (w/2)²) / 1.20. Coupling plateaus for '
         'h_PCL ≥ 7.0 μm, and f_0 = 14.0 Hz is the baseline drive at (h ≥ 7.0 μm, w = 2.0%), '
-        'not an unloaded zero-mucus limit (at w = 1.0%, D = 0.875 raises f_coll to 13.38 Hz). '
-        'Third, λ_0 = 24.0 μm and antiplectic wave sense are stated inputs rather than outputs '
-        'of K_ij, so v_wave = λ_0 f_coll is wave phase speed rather than net mucus advection '
-        'speed. Because v_wave is reported only on the locked branch (K > K_c), crossing '
+        'not a zero-mucus limit (at w = 1.0%, D = 0.875 raises f_coll to 13.38 Hz). '
+        'Third, λ_0 = 24.0 μm and antiplectic wave sense are stated inputs, '
+        'so v_wave = λ_0 f_coll is wave phase speed rather than net mucus advection '
+        'speed. Reporting v_wave only on the locked branch (K > K_c), crossing '
         'threshold at h_c = 5.17 μm (w = 2%) or w_c = 9.27% (h = 7 μm) produces a step jump '
         'in v_wave while r rises continuously from zero.'
     ),
     'walkthrough': [
-        'Experiment 1 (Default Locked State): At h_PCL = 7.0 μm and w = 2.0%, observe K/K_c = 4.41, Kuramoto order parameter r = 0.879, collective frequency f_coll = 11.74 Hz, and phase speed v_wave = 281.8 μm/s.',
-        'Experiment 2 (Periciliary Compression): Lower Periciliary Layer Height from 7.0 μm to 5.6 μm (partial coherence, r = 0.608), then to 5.0 μm where K = 5.88 < K_c = 7.26 rad/s drops r and v_wave to zero, and to 3.4 μm for steric collapse.',
-        'Experiment 3 (Mucus Viscous Load): Return h_PCL to 7.0 μm and raise Mucus Solids Concentration toward 10.0%; viscous load D(w) = 5.0 pushes K = 6.40 below K_c and extinguishes the synchronized wave.',
+        'Experiment 1 (Default Locked State): At h_PCL = 7.0 μm and w = 2.0%, observe K/K_c = 4.41, r = 0.879, f_coll = 11.74 Hz, and v_wave = 281.8 μm/s.',
+        'Experiment 2 (Periciliary Compression): Lower h_PCL to 5.6 μm (r = 0.608), then 5.0 μm (K = 5.88 < K_c = 7.26 rad/s; r = 0, v_wave = 0), and 3.4 μm (steric collapse).',
+        'Experiment 3 (Mucus Viscous Load): At h_PCL = 7.0 μm, raise solids w to 10.0%; D(w) = 5.0 drops K = 6.40 below K_c and stops the wave.',
     ],
     'act4_title': 'Act IV — Computational Methods, Verification & Research Context',
     'act4_human_ai': (
-        'High-speed video microscopy of airway epithelial cultures paired with optical-flow '
-        'phase analysis lets researchers estimate beat frequency, spatial coherence, and '
-        'metachronal wave patterns from image sequences. Open-source computational tools '
-        'support complementary pieces of this workflow: sparse system identification in '
-        'dynamicslab/pysindy (DOI 10.1073/pnas.1517384113) fits candidate low-dimensional '
-        'dynamical equations to time-series data, while spectral PDE solvers such as '
+        'High-speed microscopy of epithelial cultures with optical-flow '
+        'phase tracking estimates beat frequency, coherence, and '
+        'metachronal waves from video. Open-source tools '
+        'cover complementary steps: sparse identification in '
+        'dynamicslab/pysindy (DOI 10.1073/pnas.1517384113) fits low-dimensional '
+        'ODEs to time series, while spectral PDE solvers like '
         'DedalusProject/dedalus (Burns et al. 2020, DOI 10.1103/PhysRevResearch.2.023068) '
-        'simulate continuum fluid layers. Primary literature references on this page are '
-        'cross-checked against the citation cache and Scite index (DOI 10.1162/qss_a_00146).'
+        'simulate continuum fluid layers. Citations here are '
+        'checked against the cache and Scite index (DOI 10.1162/qss_a_00146).'
     ),
     'act4_deepening': (
-        'In this folio, the interactive browser solver and the standalone Python verifier '
-        '(skills/physics/p02/verify_p02_kuramoto_cilia.py) implement the exact same '
-        'Sakaguchi–Kuramoto formulas and pass automated Node.js parity tests across slider '
-        'regimes. The verifier also integrates N = 240 coupled oscillators via fourth-order '
-        'Runge–Kutta to check both the locked state above K_c and the incoherent state below '
-        'K_c without relying solely on closed-form algebra. Open research questions remain '
-        'beyond this reduced model: how patchy tissue damage, non-Newtonian mucus yield '
-        'stress, and full three-dimensional hydrodynamic interactions shape local clearance '
-        'in living airways.'
+        'The browser solver and standalone Python verifier '
+        '(skills/physics/p02/verify_p02_kuramoto_cilia.py) evaluate the same '
+        'Sakaguchi–Kuramoto equations and pass Node.js parity tests across slider '
+        'regimes. The verifier also integrates N = 240 oscillators via fourth-order '
+        'Runge–Kutta above and below K_c without relying on closed-form algebra alone. '
+        'Open questions remain outside this reduced model: how patchy tissue damage, '
+        'mucus yield stress, and 3D hydrodynamic coupling shape clearance in living airways.'
     ),
     'cf_bridge': (
         'Cross-disciplinary context (not modeled here): Button et al. (2012, DOI '
-        '10.1126/science.1223012) describe how airway surface dehydration compresses the '
-        'periciliary brush in cystic fibrosis airway disease. Whether approved CFTR '
-        'modulators or investigational approaches such as ENaC blockers or inhaled nucleic-acid '
-        'therapies restore mucociliary clearance in patients depends on clinical and tissue '
-        'evidence outside this educational 1D phase-oscillator model. Independent open-source '
+        '10.1126/science.1223012) describe how dehydration of the periciliary brush disrupts '
+        'mucus clearance in airway disease, a mechanism relevant to cystic fibrosis. Whether '
+        'approved CFTR modulators or investigational ENaC blockers or inhaled nucleic-acid '
+        'therapies restore clearance in patients depends on clinical and tissue evidence '
+        'outside this educational mean-field phase-oscillator model. Independent open-source '
         'research, not medical advice.'
     ),
     'sources': [
         'Fulford, G. R., & Blake, J. R. (1986). Muco-ciliary transport in the lung. Journal of Theoretical Biology, 121(4), 381–402. DOI: 10.1016/s0022-5193(86)80098-4.',
         'Kuramoto, Y. (1975). Self-entrainment of a population of coupled non-linear oscillators. Lecture Notes in Physics, 39, 420–422.',
+        'Sakaguchi, H., & Kuramoto, Y. (1986). A soluble active rotator model showing phase transitions via mutual entrainment. Progress of Theoretical Physics, 76(3), 576–581.',
+        'Ott, E., & Antonsen, T. M. (2008). Low dimensional behavior of large systems of globally coupled oscillators. Chaos, 18(3), 037113.',
         'Button, B., et al. (2012). A Periciliary Brush Promotes the Lung Health by Separating the Mucus Layer from Airway Epithelia. Science, 337(6097), 937–941. DOI: 10.1126/science.1223012.',
         'Blake, J. R. (1972). A model for the micro-structure in ciliated organisms. Journal of Fluid Mechanics, 55(1), 1–23.',
         'Purcell, E. M. (1977). Life at low Reynolds number. American Journal of Physics, 45(1), 3–11.',
@@ -412,10 +412,12 @@ ES_TRANSLATION = {
     ),
     'bridge_es': (
         'Contexto interdisciplinario (no modelado aquí): Button et al. (2012, DOI '
-        '10.1126/science.1223012) describen cómo la deshidratación superficial comprime el '
-        'cepillo periciliar en la fibrosis quística. Si los moduladores aprobados de CFTR o '
-        'enfoques en investigación restauran el aclaramiento mucociliar depende de evidencia '
-        'clínica fuera de este modelo educativo. Investigación independiente, no asesoría médica.'
+        '10.1126/science.1223012) describen cómo la deshidratación del cepillo periciliar '
+        'altera el aclaramiento mucociliar en enfermedades respiratorias, relevante en '
+        'fibrosis quística. Si moduladores aprobados de CFTR o bloqueadores de ENaC o terapias '
+        'inhaladas de ácidos nucleicos en investigación restauran el aclaramiento depende de '
+        'evidencia clínica y tisular fuera de este modelo educativo de campo medio. '
+        'Investigación independiente, no asesoría médica.'
     ),
     'act1_dropcap_es': (
         'En febrero de 1665, en cama en La Haya por una fiebre persistente, Christiaan '
@@ -430,17 +432,17 @@ ES_TRANSLATION = {
         'organiza ondas viajeras.'
     ),
     'act1_body_es': (
-        'En 1972, John R. Blake modeló los cilios respiratorios como Stokeslets de cuerpo '
-        'esbelto sobre una pared sólida sin deslizamiento. Tres años después, Yoshiki '
-        'Kuramoto formuló un modelo de osciladores de fase que muestra cómo frecuencias '
-        'distintas se acoplan al superar un umbral crítico (Kuramoto 1975). '
+        'En 1972, John R. Blake modeló cilios de microorganismos como Stokeslets '
+        'esbeltos sobre una pared sin deslizamiento. Tres años después, Yoshiki '
+        'Kuramoto formuló un modelo de osciladores de fase donde frecuencias '
+        'distintas se acoplan sobre un umbral crítico (Kuramoto 1975). '
         'En 1986, Fulford y Blake modelaron el transporte mucociliar '
-        'pulmonar como un flujo de dos capas a bajo número de Reynolds que acopla la capa '
-        'periciliar acuosa con el manto de moco (DOI 10.1016/s0022-5193(86)80098-4). '
-        'Experimentos posteriores de Button y colaboradores (Science 2012, DOI '
-        '10.1126/science.1223012) mostraron que un cepillo periciliar cercano a siete micras '
-        'ayuda a separar el moco del epitelio. Juntas, estas bases explican por qué el '
-        'espacio libre y la carga viscosa deciden si la sincronización persiste.'
+        'pulmonar como flujo de dos capas a bajo número de Reynolds entre la capa '
+        'periciliar y el manto de moco (DOI 10.1016/s0022-5193(86)80098-4). '
+        'Button y colaboradores (Science 2012, DOI '
+        '10.1126/science.1223012) propusieron un modelo de gel sobre cepillo donde polímeros '
+        'periciliares anclados impiden que el moco penetre el espacio periciliar. Así, la '
+        'holgura y la carga viscosa deciden si la sincronización persiste.'
     ),
     'act1_stakes_es': (
         'Los barcos y las hélices impulsan agua gracias a la inercia. En las vías '
@@ -480,8 +482,8 @@ ES_TRANSLATION = {
     ),
     'act2_intuition_es': (
         'Cada cilio ejecuta un golpe asimétrico a bajo número de Reynolds (Re ~ 10⁻⁴). Para '
-        'volver esa imagen un cálculo comprobable, este folio usa un modelo de campo medio '
-        'todo-con-todo de Sakaguchi–Kuramoto con semiancho lorentziano γ = π rad/s (0.50 Hz) '
+        'volver esa imagen un cálculo comprobable, este folio usa el campo medio '
+        'todo-con-todo de Sakaguchi–Kuramoto (1986) con semiancho lorentziano γ = π rad/s (0.50 Hz) '
         'y desfase α = π/6 rad. El acoplamiento crítico exacto es K_c = 2γ / cos(α) = '
         '4π / √3 ≈ 7.255 rad/s. Por encima de K_c, el parámetro de orden estacionario es '
         'r = √(1 − K_c / K) y el desfase desplaza la frecuencia angular colectiva a '
@@ -491,43 +493,42 @@ ES_TRANSLATION = {
         'velocidad de fase v_wave = 281.8 μm/s.'
     ),
     'act2_deepening_es': (
-        'Conviene dejar claros los límites del modelo reducido. Primero, las fórmulas '
-        'cerradas de Ott–Antonsen para r y Ω son exactas para acoplamiento uniforme '
-        'todo-con-todo (K_ij = K/N) en el límite N → ∞ con distribución lorentziana; nuestro '
-        'script sin conexión las contrasta con integración RK4 de N = 240 osciladores '
-        '(r ≈ 0.881 y f_coll ≈ 11.74 Hz en el valor base). Una red espacial 2D con '
-        'Stokeslets imagen de Blake (decaimiento h²/d³ sobre pared sólida) puede presentar '
+        'Importan los límites del modelo reducido. Primero, las fórmulas '
+        'cerradas de Ott–Antonsen (2008) para r y Ω son exactas para acoplamiento '
+        'todo-con-todo (K_ij = K/N) en N → ∞ con distribución lorentziana; nuestro '
+        'script las contrasta con integración RK4 de N = 240 osciladores '
+        '(r ≈ 0.881 y f_coll ≈ 11.74 Hz en el valor base). Una red 2D con '
+        'Stokeslets de Blake (decaimiento h²/d³ sobre pared sólida) puede presentar '
         'defectos locales ausentes en el campo medio. Segundo, el modelo escala '
         'K(h, w) = K_0 s(h)² / D(w) con fracción libre s(h) = clamp((h − 3.5)/3.5, 0, 1) y '
-        'carga viscosa D(w) = (1 + 0.20 (w/2)²) / 1.20. Así, el acoplamiento se aplana para '
+        'carga viscosa D(w) = (1 + 0.20 (w/2)²) / 1.20. El acoplamiento se aplana para '
         'h_PCL ≥ 7.0 μm y f_0 = 14.0 Hz es la frecuencia base en (h ≥ 7.0 μm, w = 2.0%), no '
         'un límite sin carga (en w = 1.0%, D = 0.875 eleva f_coll a 13.38 Hz). Tercero, '
-        'λ_0 = 24.0 μm y el sentido antipléctico son entradas asumidas, por lo que '
-        'v_wave = λ_0 f_coll es velocidad de fase y no rapidez neta de arrastre del moco. '
-        'Al definir v_wave solo en la rama acoplada (K > K_c), cruzar el umbral en '
+        'λ_0 = 24.0 μm y el sentido antipléctico son entradas asumidas, así que '
+        'v_wave = λ_0 f_coll es velocidad de fase y no rapidez de arrastre del moco. '
+        'Al definir v_wave solo en la rama acoplada (K > K_c), cruzar '
         'h_c = 5.17 μm (w = 2%) o w_c = 9.27% (h = 7 μm) produce un salto en v_wave mientras '
-        'r crece de manera continua desde cero.'
+        'r crece de forma continua desde cero.'
     ),
     'act4_human_ai_es': (
-        'La microscopía de video de alta velocidad en cultivos epiteliales, combinada con '
-        'análisis de fase por flujo óptico, permite estimar frecuencia de batido, coherencia '
-        'espacial y patrones metacrónicos a partir de imágenes. Herramientas de código abierto '
-        'cubren etapas complementarias: la identificación dispersa en dynamicslab/pysindy '
-        '(DOI 10.1073/pnas.1517384113) ajusta ecuaciones dinámicas candidatas a series de '
-        'tiempo, mientras que solucionadores espectrales de EDP como DedalusProject/dedalus '
-        '(Burns et al. 2020, DOI 10.1103/PhysRevResearch.2.023068) simulan capas de fluido '
-        'continuo. Las citas primarias de esta página se contrastan contra el caché de citas '
-        'y el índice Scite (DOI 10.1162/qss_a_00146).'
+        'La microscopía de alta velocidad en cultivos epiteliales con '
+        'flujo óptico estima frecuencia de batido, coherencia '
+        'y ondas metacrónicas en video. Herramientas abiertas '
+        'cubren etapas complementarias: dynamicslab/pysindy '
+        '(DOI 10.1073/pnas.1517384113) ajusta ecuaciones dinámicas a series de '
+        'tiempo, y solucionadores espectrales como DedalusProject/dedalus '
+        '(Burns et al. 2020, DOI 10.1103/PhysRevResearch.2.023068) simulan capas '
+        'continuas. Las citas se verifican en caché '
+        'y Scite (DOI 10.1162/qss_a_00146).'
     ),
     'act4_deepening_es': (
-        'En este folio, el solucionador del navegador y el verificador independiente en '
-        'Python (skills/physics/p02/verify_p02_kuramoto_cilia.py) ejecutan las mismas '
-        'ecuaciones de Sakaguchi–Kuramoto y superan pruebas automáticas de paridad en Node.js. '
-        'El verificador integra además N = 240 osciladores mediante Runge–Kutta de cuarto '
-        'orden para comprobar tanto la rama acoplada sobre K_c como la pérdida de coherencia '
-        'bajo K_c. Fuera de este modelo reducido siguen abiertas preguntas clave: cómo el '
-        'daño heterogéneo en parches, el esfuerzo de fluencia no newtoniano del moco y las '
-        'interacciones hidrodinámicas en tres dimensiones moldean el transporte en tejido vivo.'
+        'El solucionador web y el verificador en '
+        'Python (skills/physics/p02/verify_p02_kuramoto_cilia.py) evalúan las mismas '
+        'ecuaciones de Sakaguchi–Kuramoto y pasan pruebas de paridad en Node.js. '
+        'El verificador integra N = 240 osciladores con Runge–Kutta de cuarto '
+        'orden sobre y bajo K_c. Fuera del modelo reducido siguen abiertas preguntas: cómo el '
+        'daño en parches, la fluencia no newtoniana del moco y el acoplamiento '
+        'hidrodinámico 3D moldean el transporte en tejido vivo.'
     ),
     'disc_body_es': (
         'El modelado de materia activa (Fulford & Blake 1986, DOI '
@@ -542,14 +543,14 @@ ES_TRANSLATION = {
         'Etapa 4 (Desincronización y colapso): Comprimir h_PCL a 5.0 μm (K = 5.88 < K_c) o subir sólidos del moco a 10.0% (K = 6.40 < K_c) lleva r a 0; el colapso estérico ocurre en h_PCL ≤ 3.5 μm.',
     ],
     'rules_es': [
-        'Calcular el acoplamiento crítico K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s para semiancho lorentziano gamma = pi rad/s y desfase alpha = pi/6.',
-        'Para K > K_c, calcular el parámetro de orden exacto todo-con-todo r = sqrt(1 - K_c/K) y la frecuencia angular colectiva Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); reportar v_wave = lambda_0*f_coll como velocidad de fase solo en la rama acoplada.',
-        'Marcar colapso estérico cuando h_PCL <= 3.5 um, desincronización cuando K <= K_c (h_PCL <= 5.17 um en w = 2.0% o w >= 9.27% en h_PCL = 7.0 um), y distinguir las salidas del modelo de campo medio de mediciones en tejido 3D.',
+        'Calcular K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s para gamma = pi rad/s y alpha = pi/6.',
+        'Para K > K_c, calcular r = sqrt(1 - K_c/K) y Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); reportar velocidad de fase v_wave = lambda_0*f_coll solo en la rama acoplada.',
+        'Marcar colapso estérico en h_PCL <= 3.5 um y desincronización en K <= K_c (bajo h_c ≈ 5.17 um en w = 2.0% o sobre w_c ≈ 9.27% en h_PCL = 7.0 um); distinguir el campo medio de datos 3D. Modelo educativo, no asesoría médica ni método de evaluación clínica o de ingeniería.',
     ],
     'walkthrough_es': [
-        'Experimento 1 (Estado acoplado base): En h_PCL = 7.0 μm y w = 2.0%, observa K/K_c = 4.41, parámetro de orden de Kuramoto r = 0.879, frecuencia colectiva f_coll = 11.74 Hz y velocidad de fase v_wave = 281.8 μm/s.',
-        'Experimento 2 (Compresión periciliar): Reduce la Altura de la Capa Periciliar de 7.0 μm a 5.6 μm (coherencia parcial, r = 0.608), luego a 5.0 μm donde K = 5.88 < K_c = 7.26 rad/s anula r y v_wave, y a 3.4 μm para colapso estérico.',
-        'Experimento 3 (Carga viscosa del moco): Regresa h_PCL a 7.0 μm y sube la Concentración de Sólidos hacia 10.0%; la carga D(w) = 5.0 empuja K = 6.40 por debajo de K_c y apaga la onda sincronizada.',
+        'Experimento 1 (Estado base): En h_PCL = 7.0 μm y w = 2.0%, observa K/K_c = 4.41, r = 0.879, f_coll = 11.74 Hz y v_wave = 281.8 μm/s.',
+        'Experimento 2 (Compresión): Baja h_PCL a 5.6 μm (r = 0.608), luego a 5.0 μm (K = 5.88 < K_c = 7.26 rad/s; r = 0, v_wave = 0) y a 3.4 μm (colapso estérico).',
+        'Experimento 3 (Carga viscosa): En h_PCL = 7.0 μm, sube sólidos w a 10.0%; D(w) = 5.0 baja K = 6.40 bajo K_c y detiene la onda.',
     ],
     'distill_diagram_es': {
         'analogy_title': 'Relevo metacrónico de la ola del estadio',

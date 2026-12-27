@@ -98,9 +98,11 @@ def evaluate_candela_hypar(
 
 def check_html_readouts(ref: dict[str, object]) -> list[str]:
     errs: list[str] = []
+    sigma_2_val = float(ref["sigma_2_mpa"])
+    sigma_2_tok = f"+{sigma_2_val:.3f} MPa" if sigma_2_val > 0.0 else f"{sigma_2_val:.3f} MPa"
     expected_tokens = (
         f"{ref['membrane_shear_kn_m']:.2f} kN/m",
-        f"{ref['sigma_2_mpa']:.3f} MPa",
+        sigma_2_tok,
         f"λ_comp = {ref['lambda_comp']:.1f}",
         f"{ref['volume_savings_pct']:.1f}%",
         f"{ref['stormwater_l_s']:.1f} L/s",
@@ -113,7 +115,10 @@ def check_html_readouts(ref: dict[str, object]) -> list[str]:
             continue
         txt = page.read_text(encoding="utf-8")
         strip = re.search(r'<div class="tp-readout-strip".*?</div>\s*</div>', txt, re.S)
-        scope = strip.group(0) if strip else txt
+        if strip is None:
+            errs.append(f"{page.relative_to(ROOT).as_posix()} missing .tp-readout-strip")
+            continue
+        scope = strip.group(0)
         for tok in expected_tokens:
             if tok not in scope:
                 errs.append(f"{page.relative_to(ROOT).as_posix()} missing readout token {tok!r}")
@@ -159,6 +164,16 @@ def main() -> int:
     # Negative control: shallow rise h = 0.10 m must fail lambda_comp >= 3.0.
     if bool(shallow_neg["comp_safe"]) or float(shallow_neg["lambda_comp"]) >= 3.0:
         failures.append(f"Negative control h=0.10 m unexpectedly passed: lambda_comp={shallow_neg['lambda_comp']}")
+
+    # Walkthrough Experiment 3 (in-range alert state: a=b=18.0 m, h=1.0 m).
+    exp3 = evaluate_candela_hypar(semi_span_a_m=18.0, semi_span_b_m=18.0, corner_rise_h_m=1.0, planted_defect=DEFECT)
+    if (
+        exp3["membrane_shear_kn_m"] != 282.11
+        or exp3["sigma_2_mpa"] != -7.053
+        or exp3["lambda_comp"] != 2.2
+        or bool(exp3["comp_safe"])
+    ):
+        failures.append(f"Experiment 3 (18m, 1m) mismatch: {exp3}")
 
     # Sign consistency: principal compression sigma_2 must be negative.
     if float(ref["sigma_2_mpa"]) >= 0.0:

@@ -66,15 +66,17 @@ class P02SolverAndGroundingParityTests(unittest.TestCase):
         self.assertEqual(printed, d0["readouts"])
 
     def test_negative_controls_and_planted_defect(self) -> None:
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"h_pcl_um must be positive"):
             self.v.evaluate_sakaguchi_kuramoto_cilia(0.0, 2.0)
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"mucus_solids_pct must be positive"):
             self.v.evaluate_sakaguchi_kuramoto_cilia(7.0, -1.0)
 
         normal = self.v.run_verification(planted_defect=False)
         self.assertEqual(normal["status"], "PASS")
         planted = self.v.run_verification(planted_defect=True)
         self.assertEqual(planted["status"], "FAIL")
+        self.assertIn("critical coupling K_c mismatch", planted["failures"])
+        self.assertTrue(any("RK4 synchronized Omega mismatch" in f for f in planted["failures"]))
 
         opt_fail = subprocess.run(
             [sys.executable, "-O", "-X", "utf8", str(VERIFIER), "--planted-defect"],
@@ -191,7 +193,10 @@ console.log(JSON.stringify({{ en: await runLang('en'), es: await runLang('es-MX'
             self.assertIn("281.8", en_txt)
             self.assertIn("281.8", es_txt)
             self.assertTrue(SKILL_MD.exists())
-            self.assertIn("verify_p02_kuramoto_cilia.py", SKILL_MD.read_text(encoding="utf-8"))
+            skill_txt = SKILL_MD.read_text(encoding="utf-8")
+            self.assertIn("verify_p02_kuramoto_cilia.py", skill_txt)
+            self.assertIn("not medical advice or a clinical or engineering assessment method", skill_txt)
+            self.assertTrue(any("no asesoría médica" in r for r in p02.ES_TRANSLATION["rules_es"]))
 
 
 if __name__ == "__main__":

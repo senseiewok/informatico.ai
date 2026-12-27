@@ -140,6 +140,16 @@ def main() -> int:
     if bool(shallow_neg["comp_safe"]) or float(shallow_neg["lambda_comp"]) >= 3.0:
         failures.append(f"Negative control h=0.10 m unexpectedly passed: lambda_comp={shallow_neg['lambda_comp']}")
 
+    # Walkthrough Experiment 3 (in-range alert state: a=b=18.0 m, h=1.0 m).
+    exp3 = evaluate_candela_hypar(semi_span_a_m=18.0, semi_span_b_m=18.0, corner_rise_h_m=1.0, planted_defect=DEFECT)
+    if (
+        exp3["membrane_shear_kn_m"] != 282.11
+        or exp3["sigma_2_mpa"] != -7.053
+        or exp3["lambda_comp"] != 2.2
+        or bool(exp3["comp_safe"])
+    ):
+        failures.append(f"Experiment 3 (18m, 1m) mismatch: {exp3}")
+
     # Sign consistency: principal compression sigma_2 must be negative.
     if float(ref["sigma_2_mpa"]) >= 0.0:
         failures.append(f"Principal compressive stress sign error: sigma_2={ref['sigma_2_mpa']} >= 0")

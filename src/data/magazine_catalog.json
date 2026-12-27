@@ -4672,7 +4672,7 @@
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "Fulford & Blake 1986 · Button et al. 2012 · Kuramoto 1975",
+          "benchmarks": "Fulford & Blake 1986 · Sakaguchi & Kuramoto 1986 · Ott & Antonsen 2008 · Button et al. 2012",
           "bridge": "Sakaguchi–Kuramoto Phase Locking ↔ Airway Periciliary Clearance Context",
           "identifier": "P.02 · Active Matter & Cilia",
           "kernels": "Sakaguchi–Kuramoto Mean Field · Ott–Antonsen Order Parameter · RK4 Cross-Check"
@@ -4749,9 +4749,9 @@
           "filename": "ciliary-active-matter-SKILL.md",
           "name": "ciliary-active-matter",
           "rules": [
-            "Compute critical coupling K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s for Lorentzian half-width gamma = pi rad/s and phase lag alpha = pi/6.",
-            "For K > K_c, compute exact all-to-all order parameter r = sqrt(1 - K_c/K) and collective angular frequency Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); report v_wave = lambda_0*f_coll as phase speed on the locked branch only.",
-            "Flag steric collapse when h_PCL <= 3.5 um, desynchronization when K <= K_c (h_PCL <= 5.17 um at w = 2.0% or w >= 9.27% at h_PCL = 7.0 um), and keep all-to-all model outputs distinct from 3D tissue measurements."
+            "Compute K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s for gamma = pi rad/s and alpha = pi/6.",
+            "For K > K_c, compute r = sqrt(1 - K_c/K) and Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); report phase speed v_wave = lambda_0*f_coll on the locked branch only.",
+            "Flag steric collapse at h_PCL <= 3.5 um and desynchronization at K <= K_c (below h_c ≈ 5.17 um at w = 2.0% or above w_c ≈ 9.27% at h_PCL = 7.0 um); keep mean-field outputs distinct from 3D tissue data. Educational model, not medical advice or a clinical or engineering assessment method."
           ]
         },
         "sliders": [
@@ -4776,7 +4776,7 @@
         "spec_plate": {
           "body": "Educational reduced model pairing Sakaguchi–Kuramoto mean-field phase locking with stated Stokesian clearance scaling and an independent N = 240 RK4 check.",
           "division": "ACTIVE MATTER & MICROHYDRODYNAMICS MODEL",
-          "meta": "Fulford & Blake 1986 · Kuramoto 1975 · Button et al. 2012 · RK4 N=240 Parity",
+          "meta": "Fulford & Blake 1986 · Sakaguchi & Kuramoto 1986 · Ott & Antonsen 2008 · RK4 N=240",
           "title": "Sakaguchi–Kuramoto Ciliary Synchronization & Periciliary Clearance Model"
         },
         "status_badge": "REDATED REV 1.2",
