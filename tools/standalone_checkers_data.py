@@ -118,6 +118,17 @@ CHECKERS: dict[str, dict] = {
             ("illustrative frost estimate (°C)", "-12.5", "default_summary.t_frost_illustrative_c", "{:.1f}"),
         ],
     },
+    "skills/engineering/e09/verify_e09_washburn_calcite.py": {
+        "title": "Autogenous Bacterial & Crystalline Self-Healing Concrete: Lucas–Washburn Capillary Imbibition, Fickian–Michaelis–Menten Calcite Precipitation & Ultrasonic Coda-Wave Digital Twins",
+        "page": "engineering/e09/",
+        "expected": [
+            ("modeled crack closure at 0.30 mm (%)", "94.0", "default_summary.eta_seal_pct", "{:.1f}"),
+            ("remaining crack aperture (mm)", "0.018", "default_summary.w_rem_mm", "{:.3f}"),
+            ("idealized parallel-plate flow reduction (%)", "99.98", "default_summary.flow_cut_pct", "{:.2f}"),
+            ("planar-to-cylindrical imbibition ratio 2/√3", "1.1547", "default_summary.slit_to_cyl_ratio", "{:.4f}"),
+            ("cylindrical 50 mm cover wetting time at 0.30 mm (s)", "0.53", "default_summary.cover_50mm_cyl_s", "{:.2f}"),
+        ],
+    },
     "skills/engineering/e11/verify_e11_numbers.py": {
         "title": 'Continuum Topology Optimization & Skyscraper Inerter Damping: SIMP Penalization, Michell Funicular Trusses & Trabecular Bone Mechanics',
         "page": "engineering/e11/",

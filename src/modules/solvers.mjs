@@ -9,6 +9,8 @@
 const SVG_NS = "http://www.w3.org/2000/svg";
 const ARCH_LANG_LISTENERS = new WeakMap();
 const ARCH_LANG_OBSERVERS = new WeakMap();
+const ENG_LANG_LISTENERS = new WeakMap();
+const ENG_LANG_OBSERVERS = new WeakMap();
 
 function createSvgNode(tag, attrs = {}, text = "") {
   const el = document.createElementNS(SVG_NS, tag);
@@ -4668,10 +4670,126 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "e09") {
-        // The readouts are the folio's illustrative values; the lab only updates the slider labels.
-        if (phiLabel) phiLabel.textContent = `${v0.toFixed(2)} mm`;
-        if (radLabel) radLabel.textContent = `${v1.toFixed(2)}×`;
-        if (inlinePhi) inlinePhi.textContent = `w_0 = ${v0.toFixed(2)} mm`;
+        // Folio E.09 illustrative 28-day two-wall calcite crack-closure & smooth-plate cubic flow teaching model
+        // (parity with skills/engineering/e09/verify_e09_washburn_calcite.py; explanatory model, not a design method).
+        const w0 = Number.isFinite(p0) ? Math.min(0.80, Math.max(0.10, p0)) : 0.30;
+        const kHeal = Number.isFinite(p1) ? Math.min(2.20, Math.max(0.40, p1)) : 1.20;
+        const doc = scope?.ownerDocument || document;
+        const langAttr = (doc?.documentElement?.getAttribute?.("lang") || "en").toLowerCase();
+        const isEs = langAttr.startsWith("es");
+        const w0Str = w0.toFixed(2);
+        const khStr = kHeal.toFixed(2);
+        if (phiLabel) phiLabel.textContent = `${w0Str} mm`;
+        if (radLabel) radLabel.textContent = `${khStr}×`;
+        if (inlinePhi) {
+          inlinePhi.textContent = `w_0 = ${w0Str} mm`;
+          inlinePhi.setAttribute("aria-valuenow", w0Str);
+          inlinePhi.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Apertura inicial de fisura w_0 igual a ${w0Str} milímetros`
+              : `Initial crack aperture w_0 equals ${w0Str} millimeters`
+          );
+        }
+        const lambdaRef = 0.25 * Math.log(50.0 / 3.0);
+        const theta = (lambdaRef * kHeal) / w0;
+        const remRatio = Math.exp(-theta);
+        const wRem = w0 * remRatio;
+        const etaSeal = 1.0 - remRatio;
+        const flowRatio = remRatio * remRatio * remRatio;
+        const flowCutPct = (1.0 - flowRatio) * 100.0;
+        const stiffPct = (0.40 + 0.60 * etaSeal) * 100.0;
+        const wLim = 0.375 * kHeal;
+        const sealed = w0 <= wLim + 1e-12;
+
+        const etaStr = (etaSeal * 100.0).toFixed(1);
+        const wRemStr = wRem.toFixed(3);
+        const flowCutStr = flowCutPct.toFixed(2);
+        const stiffStr = stiffPct.toFixed(1);
+        const wLim2 = wLim.toFixed(2);
+        const need3dp = (!sealed && Number(wLim2) >= Number(w0Str)) || (sealed && Number(wLim2) < Number(w0Str));
+        const wLimStr = need3dp ? wLim.toFixed(3) : wLim2;
+
+        const r0Txt = isEs
+          ? `${etaStr}% (w_rem = ${wRemStr} mm, ilustrativo)`
+          : `${etaStr}% (w_rem = ${wRemStr} mm, illustrative)`;
+        const r1Txt = isEs
+          ? `−${flowCutStr}% (placas lisas ideales w³)`
+          : `−${flowCutStr}% (idealized smooth-plate w³)`;
+        const r2Txt = isEs
+          ? `${stiffStr}% (sustituto lineal no calibrado)`
+          : `${stiffStr}% (uncalibrated linear surrogate)`;
+        const r3Txt = isEs
+          ? (sealed
+              ? `DENTRO DEL MODELO (w_0 ≤ ${wLimStr} mm, ilustrativo)`
+              : `FUERA DEL MODELO (w_0 > ${wLimStr} mm, ilustrativo)`)
+          : (sealed
+              ? `WITHIN MODEL WINDOW (w_0 ≤ ${wLimStr} mm, illustrative)`
+              : `OUTSIDE MODEL WINDOW (w_0 > ${wLimStr} mm, illustrative)`);
+
+        if (kappaOut) kappaOut.textContent = r0Txt;
+        if (deffOut) deffOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (percOut) percOut.textContent = r3Txt;
+        if (percBox) percBox.setAttribute("data-alert", sealed ? "false" : "true");
+
+        const mapX = (wVal) => 60.0 + ((Math.min(0.80, Math.max(0.10, wVal)) - 0.10) / 0.70) * 560.0;
+        const mapY = (fVal) => 180.0 - 148.0 * Math.min(1.0, Math.max(0.0, fVal));
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+
+        const healCurve = findEl("tp-e09-heal-curve");
+        const leakCurve = findEl("tp-e09-leak-curve");
+        if (healCurve || leakCurve) {
+          const hPts = [];
+          const lPts = [];
+          for (let idx = 0; idx <= 28; idx += 1) {
+            const wSample = 0.10 + 0.025 * idx;
+            const remS = Math.exp(-(lambdaRef * kHeal) / wSample);
+            const etaS = 1.0 - remS;
+            const leakS = remS * remS * remS;
+            const px = mapX(wSample).toFixed(1);
+            const cmd = idx === 0 ? "M" : "L";
+            hPts.push(`${cmd} ${px} ${mapY(etaS).toFixed(1)}`);
+            lPts.push(`${cmd} ${px} ${mapY(leakS).toFixed(1)}`);
+          }
+          if (healCurve) healCurve.setAttribute("d", hPts.join(" "));
+          if (leakCurve) leakCurve.setAttribute("d", lPts.join(" "));
+        }
+        const opDot = findEl("tp-e09-op-dot");
+        if (opDot) {
+          opDot.setAttribute("cx", mapX(w0).toFixed(1));
+          opDot.setAttribute("cy", mapY(etaSeal).toFixed(1));
+        }
+        const limLine = findEl("tp-e09-limit-line");
+        if (limLine) {
+          const lx = mapX(wLim).toFixed(1);
+          limLine.setAttribute("x1", lx);
+          limLine.setAttribute("x2", lx);
+        }
+        const crackTxt = findEl("tp-e09-svg-crack-text");
+        if (crackTxt) {
+          crackTxt.textContent = isEs
+            ? `Modelo: w_0 = ${w0Str} mm → w_rem = ${wRemStr} mm (η_seal = ${etaStr}%, k_heal = ${khStr}×)`
+            : `Model: w_0 = ${w0Str} mm → w_rem = ${wRemStr} mm (η_seal = ${etaStr}%, k_heal = ${khStr}×)`;
+        }
+        const cwiTxt = findEl("tp-e09-cwi-text");
+        if (cwiTxt) {
+          cwiTxt.textContent = isEs
+            ? `Cambio de flujo cúbico w³: −${flowCutStr}% · Ventana w_0 ≤ ${wLimStr} mm (ilustrativo)`
+            : `Cubic w³ flow change: −${flowCutStr}% · Window w_0 ≤ ${wLimStr} mm (illustrative)`;
+        }
+        const svgTitle = findEl("tp-e09-svg-title");
+        if (svgTitle) {
+          svgTitle.textContent = isEs
+            ? "Cierre ilustrativo de fisura por calcita bacteriana η_seal(w_0) a 28 días y flujo cúbico residual (w_rem / w_0)³ entre 0.10 y 0.80 mm"
+            : "Illustrative 28-day bacterial calcite crack closure η_seal(w_0) and smooth-plate cubic residual flow (w_rem / w_0)³ across apertures 0.10 to 0.80 mm";
+        }
+        syncSvgStageTelemetry(
+          "e09",
+          isEs
+            ? `Cierre por calcita (η_seal): ${r0Txt}`
+            : `Calcite Closure (η_seal): ${r0Txt}`
+        );
         return;
       }
       if (slug === "e10") {
@@ -5339,22 +5457,30 @@ export function initPlateSolvers(scope = document) {
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
+    const refreshBilingualEng = () => {
+      const active = getActiveSlug() || "e01";
+      if (active === "e04" || active === "e09" || active === "e18") updateEng();
+    };
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-      window.addEventListener("tp-lang-change", () => {
-        const active = getActiveSlug() || "e01";
-        if (active === "e04" || active === "e18") updateEng();
-      });
+      const prevFn = ENG_LANG_LISTENERS.get(window);
+      if (prevFn && typeof window.removeEventListener === "function") {
+        window.removeEventListener("tp-lang-change", prevFn);
+      }
+      window.addEventListener("tp-lang-change", refreshBilingualEng);
+      ENG_LANG_LISTENERS.set(window, refreshBilingualEng);
     }
     const engDocEl = (scope?.ownerDocument || document)?.documentElement;
     if (typeof MutationObserver === "function" && engDocEl && engDocEl.nodeType === 1) {
-      const obs = new MutationObserver(() => {
-        const active = getActiveSlug() || "e01";
-        if (active === "e04" || active === "e18") updateEng();
-      });
+      const prevObs = ENG_LANG_OBSERVERS.get(engDocEl);
+      if (prevObs && typeof prevObs.disconnect === "function") {
+        prevObs.disconnect();
+      }
+      const obs = new MutationObserver(refreshBilingualEng);
       obs.observe(engDocEl, { attributes: true, attributeFilter: ["lang"] });
+      ENG_LANG_OBSERVERS.set(engDocEl, obs);
     }
     const initEngSlug = getActiveSlug() || "e01";
-    if (["e01", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e04" || initEngSlug === "e07") updateEng();
+    if (["e01", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e04" || initEngSlug === "e07" || initEngSlug === "e09") updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)

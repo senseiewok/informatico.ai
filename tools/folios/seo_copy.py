@@ -66,9 +66,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "e09": (
         "Self-Healing Concrete: Bacterial and Crystalline",
-        "How Bacillus pseudofirmus spores and crystalline admixtures can seal microcracks with calcium carbonate, in an illustrative model with coda-wave monitoring.",
+        "How Bacillus spores and crystalline admixtures may seal concrete microcracks with calcium carbonate; an explanation, not a design method.",
         "Concreto Autocurativo Bacteriano y Cristalino",
-        "Cómo las esporas de Bacillus pseudofirmus y los aditivos cristalinos pueden sellar microfisuras con carbonato de calcio, en un modelo ilustrativo.",
+        "Cómo las esporas de Bacillus y los aditivos cristalinos pueden sellar microfisuras con carbonato de calcio; explicación, no método de diseño.",
     ),
     "e10": (
         "3D Concrete Printing: Extrusion and Buildability",
