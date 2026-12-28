@@ -35,7 +35,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. Exact T0–T3 Truth Boundary
 ### Verified in Repository Today (T0/T1)
 - Self-contained synthetic STLSQ operator pruning and Pareto MDL harness in bounties/bounty_p2_pysr_pysindy_pde_discovery.py (< 0.05s runtime, with --planted-defect overfit/underfit controls; does not execute Dedalus, PySINDy, PySR, or JAX-MD).
-- Primary literature references checked against Brunton, Proctor & Kutz (2016, DOI 10.1073/pnas.1517384113), de Silva et al. (2020, DOI 10.21105/joss.02104), and Burns et al. (2020, DOI 10.1103/PhysRevResearch.2.023068).
+- Primary literature references checked against Brunton, Proctor & Kutz (2016, DOI 10.1073/pnas.1517384113), de Silva et al. (2020, DOI 10.21105/joss.02104), Burns et al. (2020, DOI 10.1103/PhysRevResearch.2.023068), and Cranmer (2023, arXiv:2305.01582).
 - Mounted live on Informatico.ai's Cover, Physics Hub, and Math Hub via src/modules/physics-discovery-crucible.mjs.
 
 ### Open Global Prize Horizon (T2/T3)

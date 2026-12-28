@@ -521,8 +521,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "Descartar el ruido de los sensores, conservar la física",
         "support_en": "The core challenge of physics discovery is separating real nature from sensor clutter.",
         "support_es": (
-            "que representan el ruido eléctrico de los sensores",
-            "De este modo, el algoritmo descarta el ruido engañoso y conserva únicamente las ecuaciones fundamentales del fluido",
+            "mientras el ruido eléctrico de los sensores, la temperatura y la vibración agregan estática a cada lectura",
+            "De este modo, el algoritmo descarta el ruido engañoso y conserva solo los términos fundamentales del fluido",
         ),
     },
     "b06": {

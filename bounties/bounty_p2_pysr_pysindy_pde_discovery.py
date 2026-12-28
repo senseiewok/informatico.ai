@@ -10,12 +10,34 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
+def _check_real(name: str, value: float) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{name} must be a finite real number")
+    try:
+        val = float(value)
+    except OverflowError as exc:
+        raise ValueError(f"{name} must be a finite real number") from exc
+    if not math.isfinite(val):
+        raise ValueError(f"{name} must be a finite real number")
+    return val
+
+
 def evaluate_pysr_pysindy_discovery(
     noise_sigma: float = 0.02,
     stlsq_lambda: float = 0.05,
     mdl_penalty: float = 0.45,
 ) -> dict:
     """Verify STLSQ sparse PDE operator recovery (u_t = -u u_x + nu u_xx) and PySR Pareto MDL selection."""
+    noise_sigma = _check_real("noise_sigma", noise_sigma)
+    stlsq_lambda = _check_real("stlsq_lambda", stlsq_lambda)
+    mdl_penalty = _check_real("mdl_penalty", mdl_penalty)
+    if noise_sigma < 0.0:
+        raise ValueError("noise_sigma must be finite and non-negative")
+    if stlsq_lambda <= 0.0:
+        raise ValueError("stlsq_lambda must be finite and positive")
+    if mdl_penalty < 0.0:
+        raise ValueError("mdl_penalty must be finite and non-negative")
+
     # Candidate PDE library: [1, u, u_x, u*u_x, u_xx, u^3]
     library_terms = ["1", "u", "u_x", "u*u_x", "u_xx", "u^3"]
     true_weights = [0.0, 0.0, 0.0, -1.00, 0.10, 0.0]

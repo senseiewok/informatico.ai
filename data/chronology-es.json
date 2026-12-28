@@ -474,9 +474,9 @@
   "Jyotirmoy Mandal et al. report hierarchically porous P(VdF-HFP) polymer coatings with solar reflectance about 0.96 and atmospheric-window emissivity about 0.97 (DOI 10.1126/science.aat9513).": "Jyotirmoy Mandal et al. reportan recubrimientos poliméricos de P(VdF-HFP) con porosidad jerárquica, reflectancia solar de alrededor de 0.96 y emisividad en la ventana atmosférica de alrededor de 0.97 (DOI 10.1126/science.aat9513)."
  },
  "b05": {
-  "Michael Schmidt and Hod Lipson demonstrate automated discovery of Hamiltonian and Lagrangian invariants from motion-capture data.": "Michael Schmidt y Hod Lipson demuestran el descubrimiento automatizado de invariantes hamiltonianos y lagrangianos a partir de datos de captura de movimiento.",
+  "Michael Schmidt and Hod Lipson report automated discovery of Hamiltonian and Lagrangian invariants from motion-capture data.": "Michael Schmidt y Hod Lipson reportan el descubrimiento automatizado de invariantes hamiltonianos y lagrangianos a partir de datos de captura de movimiento.",
   "Steven Brunton, Joshua Proctor, and J. Nathan Kutz introduce Sparse Identification of Nonlinear Dynamics (SINDy, DOI 10.1073/pnas.1517384113).": "Steven Brunton, Joshua Proctor y J. Nathan Kutz introducen Sparse Identification of Nonlinear Dynamics (SINDy, DOI 10.1073/pnas.1517384113).",
-  "Keaton Burns et al. release Dedalus v2/v3 spectral PDE solver (DOI 10.1103/PhysRevResearch.2.023068) and Brian de Silva et al. release PySINDy (DOI 10.21105/joss.02104).": "Keaton Burns et al. lanzan Dedalus v2/v3, un programa espectral para resolver EDP (DOI 10.1103/PhysRevResearch.2.023068), y Brian de Silva et al. lanzan PySINDy (DOI 10.21105/joss.02104).",
+  "Keaton Burns et al. release Dedalus spectral PDE solver (DOI 10.1103/PhysRevResearch.2.023068) and Brian de Silva et al. release PySINDy (DOI 10.21105/joss.02104).": "Keaton Burns et al. lanzan Dedalus, un programa espectral para resolver EDP (DOI 10.1103/PhysRevResearch.2.023068), y Brian de Silva et al. lanzan PySINDy (DOI 10.21105/joss.02104).",
   "Miles Cranmer releases PySR multi-population symbolic regression (arXiv:2305.01582).": "Miles Cranmer lanza PySR, regresión simbólica con múltiples poblaciones (arXiv:2305.01582)."
  },
  "b06": {

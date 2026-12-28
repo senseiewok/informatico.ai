@@ -428,9 +428,9 @@ function bindBountyWorkbench(wb) {
       const mseC3 = 8.4e-3 + p0 * p0;
       const mseC6 = 1.2e-6 + p0 * p0 * 0.05;
       const mseC11 = 1.15e-6 + p0 * p0 * 0.049;
-      const mdlC3 = 0.5 * nSamples * Math.log(Math.max(mseC3, 1e-12)) + mdlPenalty * 3;
-      const mdlC6 = 0.5 * nSamples * Math.log(Math.max(mseC6, 1e-12)) + mdlPenalty * 6;
-      const mdlC11 = 0.5 * nSamples * Math.log(Math.max(mseC11, 1e-12)) + mdlPenalty * 11;
+      const mdlC3 = Math.round((0.5 * nSamples * Math.log(Math.max(mseC3, 1e-12)) + mdlPenalty * 3) * 1e4) / 1e4;
+      const mdlC6 = Math.round((0.5 * nSamples * Math.log(Math.max(mseC6, 1e-12)) + mdlPenalty * 6) * 1e4) / 1e4;
+      const mdlC11 = Math.round((0.5 * nSamples * Math.log(Math.max(mseC11, 1e-12)) + mdlPenalty * 11) * 1e4) / 1e4;
       const paretoOptimal = mdlC6 <= mdlC3 && mdlC6 <= mdlC11;
 
       pass = exactSupport && paretoOptimal;
@@ -630,7 +630,7 @@ function bindBountyWorkbench(wb) {
         caption.textContent = captionOverride;
       } else {
         caption.textContent = pass
-          ? `Certified Benchmark Regime (${slug.toUpperCase()}) — All 4 stage invariants satisfied (${out[3]}).`
+          ? `Benchmark Regime (${slug.toUpperCase()}) — All 4 stage invariants satisfied (${out[3]}).`
           : `Counterfactual Boundary Violation (${slug.toUpperCase()}) — Invariant threshold breached (${out[3]}).`;
       }
     }

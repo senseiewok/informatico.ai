@@ -178,7 +178,34 @@ class BountyBoundaryTests(unittest.TestCase):
         self.assertIsNotNone(PRIZE_VERDICT.search("XPRIZE Carbon Verdict"))
 
     def test_b05_matches_verifier_mdl_and_rejects_planted_defect(self) -> None:
+        import importlib.util
+
         script = ROOT / "bounties" / "bounty_p2_pysr_pysindy_pde_discovery.py"
+        spec = importlib.util.spec_from_file_location("bounty_p2", script)
+        assert spec and spec.loader
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        with self.assertRaisesRegex(ValueError, "noise_sigma must be finite and non-negative"):
+            mod.evaluate_pysr_pysindy_discovery(noise_sigma=-0.05)
+        with self.assertRaisesRegex(ValueError, "noise_sigma must be a finite real number"):
+            mod.evaluate_pysr_pysindy_discovery(noise_sigma=float("nan"))
+        with self.assertRaisesRegex(ValueError, "noise_sigma must be a finite real number"):
+            mod.evaluate_pysr_pysindy_discovery(noise_sigma=True)
+        with self.assertRaisesRegex(ValueError, "noise_sigma must be a finite real number"):
+            mod.evaluate_pysr_pysindy_discovery(noise_sigma=10**400)
+        with self.assertRaisesRegex(ValueError, "stlsq_lambda must be finite and positive"):
+            mod.evaluate_pysr_pysindy_discovery(stlsq_lambda=0.0)
+        with self.assertRaisesRegex(ValueError, "stlsq_lambda must be a finite real number"):
+            mod.evaluate_pysr_pysindy_discovery(stlsq_lambda=float("inf"))
+        with self.assertRaisesRegex(ValueError, "mdl_penalty must be finite and non-negative"):
+            mod.evaluate_pysr_pysindy_discovery(mdl_penalty=-0.1)
+
+        low_noise = mod.evaluate_pysr_pysindy_discovery(noise_sigma=0.01, stlsq_lambda=0.05)
+        self.assertEqual(low_noise["active_pde_terms"], ["u*u_x", "u_xx"])
+        self.assertEqual(low_noise["pysr_selected_law"], "-u * u_x + 0.10 * u_xx + 0.005 * u^3")
+        self.assertEqual(low_noise["verdict"], "FAIL")
+
         normal = subprocess.run(
             [sys.executable, "-X", "utf8", str(script), "--json"],
             capture_output=True,
@@ -189,6 +216,11 @@ class BountyBoundaryTests(unittest.TestCase):
         self.assertEqual(normal.returncode, 0, normal.stdout + normal.stderr)
         payload = json.loads(normal.stdout)
         self.assertEqual(payload["verdict"], "PASS")
+        self.assertEqual(payload["active_pde_terms"], ["u*u_x", "u_xx"])
+        expected_weights = [0.0, 0.0, 0.0, -0.9992, 0.0996, 0.0]
+        self.assertEqual(len(payload["stlsq_weights"]), len(expected_weights))
+        for got_w, exp_w in zip(payload["stlsq_weights"], expected_weights):
+            self.assertAlmostEqual(got_w, exp_w, places=6)
         self.assertAlmostEqual(payload["pysr_mdl_score"], -1073.4509, places=4)
 
         defect = subprocess.run(
@@ -217,6 +249,16 @@ class BountyBoundaryTests(unittest.TestCase):
             self.assertNotIn("1360.9", text, path)
             if path.suffix != ".mjs":
                 self.assertIn("1073.45", text, path)
+
+        en_html = (SRC / "bounties" / "b05" / "index.html").read_text(encoding="utf-8")
+        es_html = (SRC / "es-mx" / "bounties" / "b05" / "index.html").read_text(encoding="utf-8")
+        en_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", en_html, re.S))
+        es_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", es_html, re.S))
+        self.assertGreaterEqual(en_words, 4100, f"EN <p> words fell below 4,100 floor (got {en_words})")
+        self.assertGreaterEqual(es_words, 4100, f"ES-MX <p> words fell below 4,100 floor (got {es_words})")
+        self.assertLess(en_words, 5677, f"improve pass must shorten EN <p> words (< 5677, got {en_words})")
+        self.assertLess(es_words, 5760, f"improve pass must shorten ES-MX <p> words (< 5760, got {es_words})")
+        self.assertNotIn("demuestran el descubrimiento automatizado", es_html)
 
     def test_b04_matches_verifier_tolerances_and_rejects_planted_defect_and_bad_inputs(self) -> None:
         import importlib.util
