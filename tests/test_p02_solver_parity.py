@@ -177,6 +177,18 @@ console.log(JSON.stringify({{ en: await runLang('en'), es: await runLang('es-MX'
         self.assertEqual(payload["es"]["init"]["readouts"][3], self.v.evaluate_sakaguchi_kuramoto_cilia(7.0, 2.0)["regime_es"])
 
     def test_grounding_and_clean_prose_invariants(self) -> None:
+        from folios.headlines import supports
+        from folios.learning_tools_physics import LEARNING_TOOLS_PHYSICS
+
+        for q in supports("p02", "en"):
+            self.assertIn(q, p02.LONGFORM_DATA["act1_plain_bridge"])
+        for q in supports("p02", "es"):
+            self.assertIn(q, p02.ES_TRANSLATION["plain_es"])
+        gloss_p02 = LEARNING_TOOLS_PHYSICS["p02"]["glossary"]
+        self.assertEqual([g["symbol"] for g in gloss_p02], ["r", "v_wave", "h_PCL", "Re ≪ 1"])
+        self.assertEqual(gloss_p02[1]["term_en"], "Metachronal Phase Speed")
+        self.assertIn("λ_0 f_coll", gloss_p02[1]["plain_en"])
+        self.assertIn("reciprocal strokes", gloss_p02[3]["plain_en"])
         # The quiz that carried this number left the site on 2026-12-25; the article itself has to state it.
         self.assertIn("281.8", json.dumps(p02.LONGFORM_DATA, ensure_ascii=False))
         self.assertNotIn("modelled", p02.LONGFORM_DATA["act1_body"])

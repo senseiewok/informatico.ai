@@ -42,8 +42,9 @@ def order_errors(text: str, slug: str) -> list[str]:
     if slug in TOY_FIRST:
         marks[0], marks[1] = marks[1], marks[0]
     at = [text.find(m) for m in marks]
+    present = [(m, i) for m, i in zip(marks, at) if i >= 0]
     return [f"missing {m}" for m, i in zip(marks, at) if i < 0] + [
-        f"{marks[i]} must come before {marks[i + 1]}" for i in range(len(marks) - 1) if at[i] > at[i + 1] >= 0]
+        f"{m1} must come before {m2}" for (m1, i1), (m2, i2) in zip(present, present[1:]) if i1 > i2]
 
 
 class ReadingPageTests(unittest.TestCase):
@@ -91,7 +92,12 @@ class ReadingPageTests(unittest.TestCase):
                     self.assertEqual(order_errors(self.pages[f"{lang}{SECTIONS[slug[0]]}/{slug}/index.html"], slug), [], lang + slug)
                     checked += 1
         self.assertEqual(checked, 2 * 83)
-        self.assertTrue(order_errors('tp-proof-spine tp-distill-figure data-playground-slug="e01"', "e01"))
+        bad_order = (
+            'tp-proof-spine tp-distill-figure data-playground-slug="e01" '
+            'data-lt-gloss="e01" id="act3-heading-e01" data-deep-lab-slug="e01"'
+        )
+        errs = order_errors(bad_order, "e01")
+        self.assertTrue(any("must come before" in e for e in errs), errs)
 
     def test_one_next_link_that_says_what_it_opens(self) -> None:
         self.assertGreaterEqual(len(self.articles), 2 * 119)

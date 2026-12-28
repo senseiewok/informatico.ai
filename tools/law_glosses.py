@@ -173,8 +173,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "la viscosidad del moco disminuye suavemente con la velocidad de corte entre dos mesetas, mientras el tamaño de malla polimérica se reduce como ley de potencias de la concentración",
     },
     "p04": {
-        "en": "ion flux combines diffusion with electrical drift, while periciliary fluid height changes with hydraulic permeability times the balance of osmotic and hydrostatic pressures",
-        "es": "el flujo iónico combina difusión con arrastre eléctrico, mientras la altura del líquido periciliar cambia según la permeabilidad hidráulica por el balance osmótico e hidrostático",
+        "en": "ideal Donnan counterion pressure rises as brush height shrinks and fixed charge concentrates, balancing mucus osmotic pressure growing as the nine-fourths power of solids",
+        "es": "la presión ideal de Donnan sube cuando el cepillo baja y concentra su carga fija, equilibrando la presión del moco a la potencia nueve cuartos de sus sólidos",
     },
     "p05": {
         "en": "quantum tunneling transmission decays exponentially with barrier width and the square root of barrier height, while Bell\'s curvature factor weights lighter hydrogen over deuterium near the crest",

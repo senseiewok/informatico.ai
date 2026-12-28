@@ -267,7 +267,12 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     pi_err = abs(d_def["pi_brush0_pa"] - pi_from_ions)
     record(
         "donnan_exact_identities",
-        electroneut_err < 1e-12 and product_err < 1e-10 and pi_err < 1e-9 and abs(d_def["pi_brush0_pa"] - 303.0527) < 0.01,
+        electroneut_err < 1e-12
+        and product_err < 1e-10
+        and pi_err < 1e-9
+        and abs(c_plus - 154.2588) < 0.0005
+        and abs(c_minus - 145.8588) < 0.0005
+        and abs(d_def["pi_brush0_pa"] - 303.0527) < 0.01,
         f"Pi_brush0={d_def['pi_brush0_pa']:.4f} Pa, ion_err={pi_err:.2e}, en_err={electroneut_err:.2e}",
     )
 
@@ -286,10 +291,10 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     d_hyp = evaluate_donnan_brush(2.0, 0.5, planted_defect=planted_defect)
     record(
         "hyper_secretory_no_dead_zone",
-        d_hyp["mucus_solids_pct"] < 1.0
+        abs(d_hyp["mucus_solids_pct"] - 0.8765) < 0.0005
         and abs(d_hyp["pi_muc_pa"] - 31.2515) < 0.005
         and abs(d_hyp["h_pcl_um"] - 7.00) < 1e-12,
-        f"w={d_hyp['mucus_solids_pct']:.3f}%, Pi_muc={d_hyp['pi_muc_pa']:.4f} Pa",
+        f"w={d_hyp['mucus_solids_pct']:.4f}%, Pi_muc={d_hyp['pi_muc_pa']:.4f} Pa",
     )
 
     # 4. Partial compression (0.5, 1.0) and independent bisection check
@@ -297,7 +302,8 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     h_bisect_part = bisect_equilibrium_height_um(d_part["pi_muc_pa"])
     record(
         "partial_compression_and_bisection",
-        abs(d_part["pi_muc_pa"] - 392.8066) < 0.005
+        abs(d_part["mucus_solids_pct"] - 2.6997) < 0.0005
+        and abs(d_part["pi_muc_pa"] - 392.8066) < 0.005
         and abs(d_part["h_pcl_um"] - 6.1483) < 0.0005
         and abs(d_part["h_pcl_um"] - h_bisect_part) < 1e-9
         and "PARTIAL" in d_part["regime"],
@@ -311,7 +317,11 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     h_bisect_ext = bisect_equilibrium_height_um(d_ext["pi_muc_pa"])
     record(
         "collapse_regimes_and_bisection",
-        abs(d_cf["pi_muc_pa"] - 3522.9971) < 0.01
+        abs(d_cf["mucus_solids_pct"] - 7.1574) < 0.0005
+        and abs(d_cf["c_f_eq_mm"] - 28.6700) < 0.0005
+        and abs(d_cf["c_plus_mm"] - 165.0184) < 0.0005
+        and abs(d_cf["c_minus_mm"] - 136.3484) < 0.0005
+        and abs(d_cf["pi_muc_pa"] - 3522.9971) < 0.01
         and abs(d_cf["h_pcl_um"] - 2.0509) < 0.0005
         and abs(d_cf["h_pcl_um"] - h_bisect_cf) < 1e-9
         and d_cf["alert"]

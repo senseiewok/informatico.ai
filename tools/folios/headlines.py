@@ -302,10 +302,16 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "imagina que el moco protector es como una red de pescar enredada.",
     },
     "p04": {
-        "headline_en": "How a tethered brush keeps airway mucus apart",
-        "headline_es": "Cómo un cepillo anclado separa el moco en las vías",
-        "support_en": "Water stays inside the tethered brush as long as its own osmotic swelling resists the overlying mucus gel.",
-        "support_es": "El agua se queda dentro del cepillo anclado mientras su propia presión osmótica resiste el empuje del gel de moco superior.",
+        "headline_en": "How an airway brush resists overlying mucus",
+        "headline_es": "Cómo un cepillo en las vías resiste al moco",
+        "support_en": (
+            "Your airways clear dust and microbes by riding a slippery mucus layer atop microscopic beating hairs called cilia.",
+            "Water stays inside the tethered brush as long as its own osmotic swelling resists the overlying mucus gel.",
+        ),
+        "support_es": (
+            "Tus vías respiratorias limpian polvo y microbios deslizando una capa de moco sobre vellos microscópicos llamados cilios.",
+            "El agua se queda dentro del cepillo anclado mientras su propia presión osmótica resiste el empuje del gel de moco superior.",
+        ),
     },
     "p05": {
         "headline_en": "How a proton leaks through a thinned barrier",
@@ -338,8 +344,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "la punta emite un hilo finísimo que se divide en gotas de tamaño casi uniforme.",
     },
     "p10": {
-        "headline_en": "A one-way highway for light",
-        "headline_es": "Una autopista de un solo sentido para la luz",
+        "headline_en": "A one-way channel for light",
+        "headline_es": "Un canal de un solo sentido para la luz",
         "support_en": "Topological photonics addresses this by building a one-way boundary channel for light.",
         "support_es": "La fotónica topológica aborda este límite creando un canal de borde en un solo sentido para la luz.",
     },

@@ -9,10 +9,10 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 A plain-text companion to the essay at https://informatico.ai/physics/p04/ (`P.04 · Electrokinetics & Donnan Brush Osmosis`, `REV 1.2`, redated `2026-11-02`).
 
 ## The governing relation
-`J_k = −D_k (∇c_k + (z_k F / RT) c_k ∇Φ) · dh_PCL/dt = L_p (ΔΠ_osm − ΔP_hydro)`
+`Π_Donnan(h) = R T (√(4 c_s² + c_f(h)²) − 2 c_s) · Π_muc(w) = Π_0 (w / w_0)^(9/4) · c_f(h) = c_f0 (h_0 / h)`
 
 ## Rules the essay derives
-1. State plainly that this is a physics teaching model, not medical advice; never apply its numbers to a person.
+1. State plainly that this is a physics teaching model, not medical advice or a clinical predictor or assessment method; never apply its numbers to a person.
 2. Compute ideal 1:1 Donnan pressure at T = 310 K, c_s = 150 mol/m^3, c_f0 = 8.40 mol/m^3, h_0 = 7.00 um (Pi_brush,0 = 303.1 Pa); disclose omitted elasticity.
 3. Verify h_PCL against skills/physics/p04/verify_p04_donnan_brush.py (7.00 um at (1.0,1.0); 6.15 um at (0.5,1.0); 2.05 um at (0.0,2.5)).
 

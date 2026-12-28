@@ -16,7 +16,7 @@ FOLIO = {'category_code': 'P',
  'date_redated': '2026-11-02',
  'folio_id': 'P.04',
  'governing_law': 'Π_Donnan(h) = R T (√(4 c_s² + c_f(h)²) − 2 c_s) · Π_muc(w) = Π_0 (w / w_0)^(9/4) · c_f(h) = c_f0 (h_0 / h)',
- 'governing_law_latex': r"\Pi_{\mathrm{Donnan}}(h) = RT\!\left(\sqrt{4c_s^2 + c_f(h)^2} - 2c_s\right), \\ \Pi_{\mathrm{muc}}(w) = \Pi_0\!\left(\frac{w}{w_0}\right)^{9/4}, \quad c_f(h) = c_{f0}\frac{h_0}{h}",
+ 'governing_law_latex': r"\Pi_{\mathrm{Donnan}}(h) = RT\left(\sqrt{4c_s^2 + c_f(h)^2} - 2c_s\right), \\ \Pi_{\mathrm{muc}}(w) = \Pi_0\left(\frac{w}{w_0}\right)^{9/4}, \quad c_f(h) = c_{f0}\frac{h_0}{h}",
  'kernel_verdict': 'Checked against stdlib Donnan & bisection script',
  'kernel_verdict_es': 'Comprobado con el script stdlib Donnan y bisección',
  'pillar': 'physics',
@@ -27,7 +27,7 @@ FOLIO = {'category_code': 'P',
               {'label': 'Hydration Regime (Model)', 'value': 'HYDRATED BRUSH (h_PCL ≥ 6.5 μm, MODEL)'}],
  'revisions': [{'date': '2026-11-02',
                 'edition': 'REV 1.2',
-                'opus': 'Replaced conflicting pressures with ideal 1:1 Donnan + 9/4 model verified by verify_p04_donnan_brush.py; refreshed citations and non-clinical boundaries.',
+                'opus': 'Grounding update (2026-12-26): Replaced conflicting pressures with ideal 1:1 Donnan + 9/4 model verified by verify_p04_donnan_brush.py; refreshed citations and non-clinical boundaries.',
                 'summary': 'REV 1.2 (Redated 2026-11-02): Coupled ideal 1:1 Donnan pressure to 9/4 mucus scaling in a verified steady-state teaching model.'},
                {'date': '2026-11-01',
                 'edition': 'REV 1.1',
@@ -47,7 +47,7 @@ FOLIO = {'category_code': 'P',
  'skill': {'description': 'AI-agnostic skill for ideal 1:1 Donnan equilibrium and 9/4 semi-dilute brush compression.',
            'filename': 'periciliary-osmotic-SKILL.md',
            'name': 'periciliary-osmotic',
-           'rules': ['State plainly that this is a physics teaching model, not medical advice; never apply its numbers to a person.',
+           'rules': ['State plainly that this is a physics teaching model, not medical advice or a clinical predictor or assessment method; never apply its numbers to a person.',
                      'Compute ideal 1:1 Donnan pressure at T = 310 K, c_s = 150 mol/m^3, c_f0 = 8.40 mol/m^3, h_0 = 7.00 um (Pi_brush,0 = 303.1 Pa); disclose omitted elasticity.',
                      'Verify h_PCL against skills/physics/p04/verify_p04_donnan_brush.py (7.00 um at (1.0,1.0); 6.15 um at (0.5,1.0); 2.05 um at (0.0,2.5)).']},
  'sliders': [{'label': 'CFTR Conductance Factor',
@@ -120,16 +120,16 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
                  'cilia as an ordinary puddle of watery salt. In 2012, Brian Button, Michael '
                  'Rubinstein, Richard Boucher, and colleagues proposed a gel-on-brush model in which '
                  'tethered surface mucins form a dense brush that keeps overlying mucus separate.',
- 'act1_plain_bridge': 'In plain words: your airways clear dust and microbes by riding a slippery mucus '
+ 'act1_plain_bridge': 'In plain words: Your airways clear dust and microbes by riding a slippery mucus '
                       'layer atop microscopic beating hairs called cilia. Earlier models pictured those '
                       'hairs standing inside plain watery salt. Button and colleagues proposed in 2012 '
                       'that the lower layer is instead a densely anchored brush of large sugar-coated '
-                      'proteins. Both layers attract water through osmosis, which is the pull dissolved '
+                      'proteins. Both layers attract water through osmosis, the pull dissolved '
                       'particles exert on surrounding fluid. Healthy airway cells keep salt and water in '
-                      'steady balance through chloride channels (CFTR, cystic fibrosis transmembrane '
+                      'balance through chloride channels (CFTR, cystic fibrosis transmembrane '
                       'conductance regulator) and sodium channels (ENaC, epithelial sodium channel). '
                       'Water stays inside the tethered brush as long as its own osmotic swelling resists '
-                      'the overlying mucus gel. When salt loss concentrates the upper mucus layer, its '
+                      'the overlying mucus gel. When water loss concentrates the upper mucus layer, its '
                       'osmotic pull rises past the brush threshold and squeezes water out of the lower '
                       'space. That compression flattens the brush and leaves less room for cilia to move.',
  'act1_body': 'Button, Cai, Ehre, Kesimer, Hill, Sheehan, Boucher, and Rubinstein (2012, Science, '
@@ -137,10 +137,10 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
               'picture fails to explain a distinct mucus layer in health or clearance failure in '
               'disease. They propose a gel-on-brush model where densely tethered surface mucins and '
               'mucopolysaccharides exclude mucus from the periciliary space, and relative osmotic '
-              'moduli govern stability versus failure. Scaling laws from Alexander (1977, DOI '
+              'moduli govern stability versus failure. Polymer-brush and nanofluidic papers by Alexander (1977, DOI '
               '10.1051/jphys:01977003808098300), de Gennes (1980, DOI 10.1021/ma60077a009), Pincus '
               '(1991, DOI 10.1021/ma00010a043), and Schoch, Han, and Renaud (2008, DOI '
-              '10.1103/RevModPhys.80.839) ground our reduced teaching model.',
+              '10.1103/RevModPhys.80.839) frame our reduced teaching model.',
  'act1_stakes': 'Inside a charged brush, fixed polyanions trap extra counterions and build Donnan '
                 'osmotic pressure against compression. Concentrating a semi-dilute mucus gel raises '
                 'external osmotic pressure nonlinearly; once it beats the brush modulus, equilibrium '
@@ -184,19 +184,17 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
                      'threshold_title': 'Ideal Donnan Threshold (Π_brush,0 = 303.1 Pa)',
                      'threshold_pass': 'Hydrated plateau: h_PCL = 7.00 μm while Π_muc ≤ 303.1 Pa',
                      'threshold_fail': 'Compressed brush: h_PCL falls to 2.05 μm at (0.0, 2.5)'},
- 'act2_intuition': 'Rather than integrating spatial Nernst–Planck and Starling PDEs, '
-                   'verify_p04_donnan_brush.py evaluates a transparent steady-state algebraic '
-                   'balance using stated illustrative constants: body temperature T = 310 K (with '
-                   'CODATA exact gas constant R = 8.314462618 J/(mol·K), giving R T = 2,577.48 '
-                   'J/mol), univalent 1:1 salt bath c_s = 150 mol/m³, uncollapsed brush height '
-                   'h_0 = 7.00 μm, and illustrative fixed negative charge density c_f0 = 8.40 '
-                   'mol/m³ (a model parameter, not a Button et al. measurement). Enforcing exact '
-                   'electroneutrality c_+ − c_- = c_f and the Donnan product c_+ c_- = c_s² yields '
+ 'act2_intuition': 'Rather than integrating Nernst–Planck and Starling PDEs, '
+                   'verify_p04_donnan_brush.py evaluates a steady-state algebraic '
+                   'balance with illustrative constants: T = 310 K (CODATA '
+                   'R = 8.314462618 J/(mol·K), R T = 2,577.48 J/mol), 1:1 salt bath '
+                   'c_s = 150 mol/m³, uncollapsed height h_0 = 7.00 μm, and illustrative fixed '
+                   'charge c_f0 = 8.40 mol/m³ (model parameter, not a Button et al. measurement). '
+                   'Electroneutrality c_+ − c_- = c_f and Donnan product c_+ c_- = c_s² yield '
                    'c_± = √(c_s² + c_f²/4) ± c_f/2. At h_0, c_+ = 154.26 mol/m³ and c_- = 145.86 '
-                   'mol/m³, so excess van ’t Hoff pressure R T (c_+ + c_- − 2 c_s) equals '
-                   'Π_brush,0 = 303.05 Pa (rounded to 303.1 Pa). Because this reduced closure omits '
-                   'grafted-chain entropic elasticity and steric excluded volume, h_PCL caps at the '
-                   '7.00 μm tether ceiling whenever Π_muc ≤ 303.1 Pa.',
+                   'mol/m³, so excess van ’t Hoff pressure R T (c_+ + c_- − 2 c_s) gives '
+                   'Π_brush,0 = 303.05 Pa (303.1 Pa). Omitting chain elasticity and steric '
+                   'excluded volume caps h_PCL at 7.00 μm while Π_muc ≤ 303.1 Pa.',
  'act2_deepening': 'Across the full slider domain g_Cl ∈ [0.0, 2.0] and g_Na ∈ [0.5, 3.0], the '
                    'reduced flux balance J_net = 2.00 g_Cl − 1.50 g_Na μEq/(cm²·h) maps smoothly '
                    'with zero dead zone to illustrative mucus solids '
@@ -220,7 +218,7 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
  'act4_title': 'Act IV — Differentiable Molecular Models, ENaC Research, and Scope Limits',
  'act4_human_ai': 'Particle simulations test what ideal Donnan balances omit: differentiable molecular '
                   'dynamics in jax-md/jax-md (Schoenholz & Cubuk 2021, DOI 10.1088/1742-5468/ac3ae9) '
-                  'computes gradients through coarse-grained potentials. Every number on this page '
+                  'differentiates interaction potentials and trajectories. Each solver state and readout '
                   'is checked offline by verify_p04_donnan_brush.py, which cross-checks closed-form '
                   'heights against 90-step bisection and fails under --planted-defect if the factor '
                   'of 4 in √(4 c_s² + c_f²) or the 9/4 scaling exponent is dropped. References were '
@@ -256,13 +254,13 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
              'Reviews of Modern Physics, 80(3), 839–883. DOI: 10.1103/RevModPhys.80.839.',
              'Danahay, H., McCarthy, C., Schofield, T., et al. (2025). ETD001: A novel inhaled '
              'ENaC blocker with an extended duration of action in vivo. Journal of Cystic '
-             'Fibrosis, 24(1). DOI: 10.1016/j.jcf.2024.06.002 (ClinicalTrials.gov: NCT06478706).',
+             'Fibrosis, 24(1), 72–78. DOI: 10.1016/j.jcf.2024.06.002.',
              'Schoenholz, S. S., & Cubuk, E. D. (2021). JAX, M.D.: A framework for differentiable '
-             'physics (jax-md/jax-md, https://github.com/jax-md/jax-md). Journal of Statistical '
+             'physics (jax-md/jax-md). Journal of Statistical '
              'Mechanics: Theory and Experiment, 2021(12), 124016. DOI: 10.1088/1742-5468/ac3ae9.',
              'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
-             'context of citations and classifies their intent using deep learning '
-             '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. '
+             'context of citations and classifies their intent using deep learning. '
+             'Quantitative Science Studies, 2(3), 882–898. '
              'DOI: 10.1162/qss_a_00146.'],
  'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" '
         'aria-label="Ideal 1:1 Donnan brush threshold (303.1 Pa) versus de Gennes 9/4 mucus osmotic curve (teaching model)">\n'
@@ -316,35 +314,36 @@ ES_TRANSLATION = {'title_es': 'Electrocinética, Equilibrio de Donnan y Compresi
                 'y un modelo algebraico didáctico en estado estacionario de la compresión del cepillo periciliar.',
  'why_es': 'En el modelo de gel sobre cepillo, el agua permanece dentro del cepillo anclado mientras su '
            'presión osmótica interna supere la succión del moco; si el moco se concentra, el cepillo se comprime.',
- 'plain_es': 'En palabras sencillas: tus vías respiratorias limpian polvo y microbios deslizando una '
+ 'plain_es': 'En palabras sencillas: Tus vías respiratorias limpian polvo y microbios deslizando una '
              'capa de moco sobre vellos microscópicos llamados cilios. Los modelos antiguos suponían '
-             'que esos cilios se movían dentro de un simple charco de agua salada. En 2012, Button y '
-             'sus colegas propusieron que la capa inferior es un cepillo denso de proteínas '
-             'ancladas a la superficie celular. Ambas capas atraen agua por ósmosis, que es la fuerza '
-             'con la que las partículas disueltas jalan el líquido vecino. Las células respiratorias '
-             'sanas equilibran sal y agua mediante canales de cloruro (CFTR, regulador de '
-             'conductancia transmembrana de la fibrosis quística) y canales de sodio (ENaC, canal '
-             'epitelial de sodio). El agua se queda dentro del cepillo anclado mientras su propia '
-             'presión osmótica resiste el empuje del gel de moco superior. Cuando la pérdida de agua '
-             'concentra el moco, su tracción osmótica rebasa el umbral del cepillo y lo comprime.',
+             'que esos cilios se movían en un simple charco salino. En 2012, Button y colegas '
+             'propusieron que la capa inferior es un cepillo denso de proteínas ancladas a las '
+             'células. Ambas capas atraen agua por ósmosis, el jalón que las partículas disueltas '
+             'ejercen sobre el líquido. Las células sanas equilibran sal y agua mediante canales de '
+             'cloruro (CFTR, regulador de conductancia transmembrana de la fibrosis quística) y de '
+             'sodio (ENaC, canal epitelial de sodio). El agua se queda dentro del cepillo anclado '
+             'mientras su propia presión osmótica resiste el empuje del gel de moco superior. Cuando '
+             'la pérdida de agua concentra el moco, su tracción rebasa el umbral del cepillo, '
+             'exprime agua y deja menos espacio a los cilios.',
  'deep_es': 'Modelo didáctico de física, no asesoría médica ni predictor clínico; ninguno de sus '
             'números debe usarse en una persona. A T = 310 K y c_s = 150 mol/m³ (h_0 = 7.00 μm, '
             'c_f0 = 8.40 mol/m³), verify_p04_donnan_brush.py fija Π_cepillo,0 = 303.1 Pa (sin '
             'elasticidad de cadena). Con J_net = 2.00 g_Cl − 1.50 g_Na, w = 2.0 exp(0.30 (0.50 − J_net)) % '
             'y Π_muc = 200.0 (w / 2.0)^(9/4) Pa, (1.0, 1.0) da 7.00 μm y 200.0 Pa; (0.5, 1.0) da '
             '6.15 μm y 392.8 Pa; y (0.0, 2.5) da 2.05 μm y 3,523.0 Pa.',
- 'bridge_es': 'Gel sobre cepillo (Button et al. 2012) con equilibrio ideal de Donnan 1:1 y escala 9/4; modelo didáctico, sin afirmaciones clínicas.',
- 'act1_dropcap_es': "Jacobus Henricus van 't Hoff mostró en 1887 que los solutos disueltos ejercen "
-                    'una presión osmótica medible contra una membrana semipermeable. Dos décadas '
-                    'después, Frederick Donnan analizó qué pasa cuando macromoléculas cargadas '
-                    'quedan retenidas de un lado: los iones móviles de sal se reparten de forma '
-                    'desigual para mantener neutralidad eléctrica y crean presión de hinchamiento. '
-                    'En 1977 y 1980, Shlomo Alexander y Pierre-Gilles de Gennes describieron cómo '
-                    'cadenas poliméricas ancladas densamente a una superficie se estiran en cepillo. '
-                    'Durante décadas, los libros trataron el líquido periciliar como un charco '
-                    'salino; en 2012, Brian Button, Michael Rubinstein, Richard Boucher y colegas '
-                    'propusieron el modelo de gel sobre cepillo donde mucinas ancladas separan el '
-                    'moco del epitelio.',
+ 'bridge_es': 'Nuestros números algebraicos son valores ilustrativos, no metas clínicas. '
+              'ClinicalTrials.gov registra el ensayo fase 2 NCT06478706 de ETD001 (57 participantes, '
+              'completado el 2025-11-14, sin resultados al 2026-12-26). ClinicalTrials.gov no evalúa '
+              'seguridad ni eficacia; figurar en el registro no implica respaldo gubernamental.',
+ 'act1_dropcap_es': "Jacobus Henricus van 't Hoff mostró en 1887 que los solutos ejercen presión "
+                    'osmótica medible contra una pared semipermeable. Dos décadas después, Frederick '
+                    'Donnan analizó macromoléculas cargadas retenidas de un lado: los iones móviles '
+                    'se reparten de modo desigual por neutralidad eléctrica y crean presión de '
+                    'hinchamiento. En 1977 y 1980, Shlomo Alexander y Pierre-Gilles de Gennes '
+                    'describieron cómo polímeros anclados en alta densidad se estiran en cepillo. '
+                    'Por décadas se trató el líquido periciliar como charco salino; en 2012, Brian '
+                    'Button, Michael Rubinstein, Richard Boucher y colegas propusieron el modelo de '
+                    'gel sobre cepillo donde mucinas ancladas separan el moco.',
  'act1_body_es': 'Button, Cai, Ehre, Kesimer, Hill, Sheehan, Boucher y Rubinstein (2012, Science, '
                  'DOI 10.1126/science.1223012) señalan en su resumen que el esquema de gel sobre '
                  'líquido no explica la capa separada de moco ni su falla en enfermedad. Proponen '
@@ -352,7 +351,7 @@ ES_TRANSLATION = {'title_es': 'Electrocinética, Equilibrio de Donnan y Compresi
                  'excluyen el moco del espacio periciliar y los módulos osmóticos relativos rigen '
                  'la estabilidad. Alexander (1977, DOI 10.1051/jphys:01977003808098300), de Gennes '
                  '(1980, DOI 10.1021/ma60077a009), Pincus (1991, DOI 10.1021/ma00010a043) y Schoch, '
-                 'Han y Renaud (2008, DOI 10.1103/RevModPhys.80.839) sustentan este modelo reducido.',
+                 'Han y Renaud (2008, DOI 10.1103/RevModPhys.80.839) enmarcan este modelo reducido.',
  'act1_stakes_es': 'Dentro de un cepillo cargado, los polianiones fijos atrapan contraiones extra y '
                    'generan presión de Donnan contra la compresión. Al concentrarse el gel de moco, '
                    'su presión osmótica sube de forma no lineal y comprime el cepillo cuando supera '
@@ -367,24 +366,22 @@ ES_TRANSLATION = {'title_es': 'Electrocinética, Equilibrio de Donnan y Compresi
                     'termina la analogía: la esponja jala por poros capilares macroscópicos, '
                     'mientras nuestro modelo equilibra presión ideal de Donnan contra escalamiento '
                     'osmótico semidiluido.',
- 'act2_plain_primer_es': 'Abre el cajón del Deep Lab debajo del juguete superior para mover dos '
+ 'act2_plain_primer_es': 'Abre el Laboratorio Profundo debajo del juguete superior para mover dos '
                          'deslizadores: CFTR Conductance Factor (0.0 a 2.0, predeterminado 1.0) y '
                          'ENaC Hyperactivity Factor (0.5 a 3.0, predeterminado 1.0). Reducir '
                          'cloruro o subir sodio vuelve negativo el flujo neto, concentra los '
                          'sólidos del modelo y eleva la presión en curva 9/4 arriba de 303.1 Pa, '
-                         'comprimiendo la altura por debajo de 7.00 micras.',
- 'act2_intuition_es': 'En vez de integrar EDP espaciales de Nernst–Planck y Starling, '
-                      'verify_p04_donnan_brush.py evalúa un balance algebraico transparente con '
-                      'constantes ilustrativas declaradas: temperatura corporal T = 310 K (con la '
-                      'constante exacta CODATA R = 8.314462618 J/(mol·K), dando R T = 2,577.48 '
+                         'comprimiendo la altura bajo 7.00 micras.',
+ 'act2_intuition_es': 'En vez de integrar EDP de Nernst–Planck y Starling, '
+                      'verify_p04_donnan_brush.py evalúa un balance algebraico con constantes '
+                      'ilustrativas: T = 310 K (CODATA R = 8.314462618 J/(mol·K), R T = 2,577.48 '
                       'J/mol), baño salino 1:1 c_s = 150 mol/m³, altura h_0 = 7.00 μm y carga fija '
-                      'ilustrativa c_f0 = 8.40 mol/m³ (parámetro del modelo, no medición de Button '
-                      'et al.). Imponer electroneutralidad exacta c_+ − c_- = c_f y el producto de '
-                      'Donnan c_+ c_- = c_s² da c_± = √(c_s² + c_f²/4) ± c_f/2. En h_0, '
-                      'c_+ = 154.26 mol/m³ y c_- = 145.86 mol/m³, fijando la presión de van ’t Hoff '
-                      'R T (c_+ + c_- − 2 c_s) en Π_cepillo,0 = 303.05 Pa (redondeado a 303.1 Pa). Sin '
-                      'elasticidad entrópica de cadena ni volumen excluido, h_PCL se mantiene en el '
-                      'tope de 7.00 μm mientras Π_muc ≤ 303.1 Pa.',
+                      'c_f0 = 8.40 mol/m³ (parámetro del modelo, no medición de Button et al.). '
+                      'La electroneutralidad c_+ − c_- = c_f y c_+ c_- = c_s² dan '
+                      'c_± = √(c_s² + c_f²/4) ± c_f/2. En h_0, c_+ = 154.26 mol/m³ y '
+                      'c_- = 145.86 mol/m³, fijando R T (c_+ + c_- − 2 c_s) en '
+                      'Π_cepillo,0 = 303.05 Pa (303.1 Pa). Sin elasticidad de cadena ni volumen '
+                      'excluido, h_PCL queda en 7.00 μm mientras Π_muc ≤ 303.1 Pa.',
  'act2_deepening_es': 'En todo el dominio g_Cl ∈ [0.0, 2.0] y g_Na ∈ [0.5, 3.0], el balance '
                       'reducido J_net = 2.00 g_Cl − 1.50 g_Na μEq/(cm²·h) pasa sin zona muerta a '
                       'los sólidos ilustrativos w = w_0 exp(α_w (0.50 − J_net)) % (con constantes '
@@ -399,32 +396,31 @@ ES_TRANSLATION = {'title_es': 'Electrocinética, Equilibrio de Donnan y Compresi
                       'da 6.15 μm en (0.5, 1.0), 2.05 μm en (0.0, 2.5) (con c_f = 28.67 mol/m³, '
                       'c_+ = 165.02 mol/m³, c_- = 136.35 mol/m³) y 1.59 μm en (0.0, 3.0).',
  'act4_human_ai_es': 'Las simulaciones de partículas prueban lo que el balance ideal omite: '
-                     'jax-md/jax-md (Schoenholz y Cubuk 2021, DOI 10.1088/1742-5468/ac3ae9) calcula '
-                     'gradientes sobre potenciales de grano grueso. Cada número de esta página se '
-                     'verifica fuera de línea con verify_p04_donnan_brush.py, que contrasta la '
-                     'fórmula cerrada contra bisección de 90 pasos y falla con --planted-defect si '
-                     'se omite el factor 4 en √(4 c_s² + c_f²) o el exponente 9/4. Las citas se '
+                     'jax-md/jax-md (Schoenholz y Cubuk 2021, DOI 10.1088/1742-5468/ac3ae9) '
+                     'diferencia potenciales de interacción y trayectorias. Cada estado y lectura '
+                     'se verifica fuera de línea con verify_p04_donnan_brush.py, que contrasta la '
+                     'forma cerrada contra bisección de 90 pasos y falla con --planted-defect si '
+                     'falta el factor 4 en √(4 c_s² + c_f²) o el exponente 9/4. Las citas se '
                      'revisaron en Crossref y Scite (Nicholson et al. 2021, DOI '
                      '10.1162/qss_a_00146). El juguete superior usa otra escala genérica '
-                     '(0–100 kPa, nm), mientras el Deep Lab corre este modelo de 303.1 Pa.',
+                     '(0–100 kPa, nm); el Laboratorio Profundo corre este modelo de 303.1 Pa.',
  'act4_deepening_es': 'Tres límites quedan fuera de este cierre algebraico. Primero, las mucinas '
-                      'reales son polielectrolitos ramificados cuyo volumen excluido estérico, '
-                      'elasticidad entrópica y puentes con calcio divalente modifican la compresión '
-                      'frente a una sal 1:1 ideal. Segundo, el epitelio real acopla gradientes '
-                      'transitorios de Nernst–Planck con flujo de agua en vez de saltar entre '
-                      'equilibrios. Tercero, llevar modelos físicos a farmacología exige ensayos '
-                      'clínicos independientes: Danahay et al. (2025, DOI '
-                      '10.1016/j.jcf.2024.06.002) señalan en su resumen que bloqueadores inhalados '
-                      'de ENaC previos (VX-371, BI 1265162, AZD5634, QBW276) no mostraron beneficio '
-                      'clínico en personas con fibrosis quística pese a actuar en ovejas.',
+                      'reales son polielectrolitos ramificados cuyo volumen excluido, elasticidad '
+                      'entrópica y puentes con calcio divalente alteran la compresión frente a una '
+                      'sal 1:1 ideal. Segundo, el epitelio real acopla gradientes transitorios de '
+                      'Nernst–Planck con flujo de agua. Tercero, llevar física a farmacología exige '
+                      'ensayos clínicos: Danahay et al. (2025, DOI 10.1016/j.jcf.2024.06.002) '
+                      'señalan en su resumen que bloqueadores inhalados previos de ENaC (VX-371, '
+                      'BI 1265162, AZD5634, QBW276) no mostraron beneficio clínico en personas con '
+                      'fibrosis quística pese a mejorar la depuración mucociliar en ovejas.',
  'disc_body_es': 'Button et al. (2012, Science, DOI 10.1126/science.1223012) propusieron el modelo '
                  'de gel sobre cepillo. Danahay et al. (2025, J. Cyst. Fibros., DOI '
-                 '10.1016/j.jcf.2024.06.002) reportan que bloqueadores inhalados de ENaC previos '
-                 'fallaron en clínica, mientras ETD001 mostró ≥ 16 h de acción en un modelo en '
-                 'ovejas con tolerabilidad en fase 1. El ensayo de fase 2 NCT06478706 (57 '
-                 'participantes, completado el 2025-11-14) no tiene resultados publicados al '
-                 '2026-12-26; ClinicalTrials.gov no evalúa seguridad ni eficacia; figurar en el '
-                 'registro no implica respaldo gubernamental.',
+                 '10.1016/j.jcf.2024.06.002) señalan en su resumen que bloqueadores inhalados '
+                 'previos de ENaC fallaron en clínica, mientras ETD001 mostró ≥ 16 h de acción en '
+                 'depuración mucociliar ovina a dosis reportada bien tolerada en fase 1. El ensayo '
+                 'fase 2 NCT06478706 (57 participantes, completado el 2025-11-14) no tiene '
+                 'resultados al 2026-12-26; ClinicalTrials.gov no evalúa seguridad ni eficacia; '
+                 'figurar en el registro no implica respaldo gubernamental.',
  'steps_es': [
      'Etapa 1 (Balance de flujo): J_net = 2.00 g_Cl − 1.50 g_Na μEq/(cm²·h) (+0.50 en predeterminados; −3.75 en (0.0, 2.5)).',
      'Etapa 2 (Escala del moco): w = 2.0 exp(0.30 (0.50 − J_net)) % impulsa Π_muc = 200.0 (w / 2.0)^(9/4) Pa (200.0 Pa; 3,523.0 Pa en (0.0, 2.5)).',
@@ -432,7 +428,7 @@ ES_TRANSLATION = {'title_es': 'Electrocinética, Equilibrio de Donnan y Compresi
      'Etapa 4 (Altura de equilibrio): h_PCL queda en 7.00 μm para Π_muc ≤ 303.1 Pa y baja a 6.15 μm en (0.5, 1.0) y 2.05 μm en (0.0, 2.5).',
  ],
  'rules_es': [
-     'Declara que es un modelo didáctico de física, no asesoría médica; nunca apliques sus números a una persona.',
+     'Declara que es un modelo didáctico de física, no asesoría médica ni predictor clínico o método de evaluación; nunca apliques sus números a una persona.',
      'Calcula la presión ideal de Donnan 1:1 a T = 310 K, c_s = 150 mol/m³, c_f0 = 8.40 mol/m³, h_0 = 7.00 μm (303.1 Pa); declara la elasticidad omitida.',
      'Verifica h_PCL con skills/physics/p04/verify_p04_donnan_brush.py (7.00 μm en (1.0,1.0); 6.15 μm en (0.5,1.0); 2.05 μm en (0.0,2.5)).',
  ],

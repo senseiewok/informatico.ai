@@ -2,6 +2,7 @@
 """Solver parity, ideal 1:1 Donnan & bisection checks, planted-defect, and bilingual tests for Folio P.04."""
 from __future__ import annotations
 
+import html
 from html.parser import HTMLParser
 import importlib.util
 import json
@@ -16,8 +17,10 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 
-from folios.headlines import HEADLINES  # noqa: E402
+from folios.headlines import supports  # noqa: E402
+from folios.learning_tools_physics import LEARNING_TOOLS_PHYSICS  # noqa: E402
 from folios.physics import p04  # noqa: E402
+from law_glosses import LAW_GLOSSES  # noqa: E402
 
 VERIFIER = ROOT / "skills" / "physics" / "p04" / "verify_p04_donnan_brush.py"
 SKILL_MD = ROOT / "skills" / "physics" / "p04" / "SKILL.md"
@@ -118,6 +121,11 @@ class P04SolverAndGroundingParityTests(unittest.TestCase):
         self.assertEqual(normal["status"], "PASS")
         planted = self.v.run_verification(planted_defect=True)
         self.assertEqual(planted["status"], "FAIL")
+        failed_names = {c["name"] for c in planted["checks"] if not c["ok"]}
+        self.assertGreaterEqual(
+            failed_names,
+            {"donnan_exact_identities", "partial_compression_and_bisection", "collapse_regimes_and_bisection"},
+        )
 
         opt_fail = subprocess.run(
             [sys.executable, "-O", "-X", "utf8", str(VERIFIER), "--planted-defect"],
@@ -128,7 +136,12 @@ class P04SolverAndGroundingParityTests(unittest.TestCase):
             check=False,
         )
         self.assertNotEqual(opt_fail.returncode, 0)
-        self.assertEqual(json.loads(opt_fail.stdout)["status"], "FAIL")
+        opt_payload = json.loads(opt_fail.stdout)
+        self.assertEqual(opt_payload["status"], "FAIL")
+        self.assertGreaterEqual(
+            {c["name"] for c in opt_payload["checks"] if not c["ok"]},
+            {"donnan_exact_identities", "partial_compression_and_bisection", "collapse_regimes_and_bisection"},
+        )
 
     def test_node_js_solver_matches_python_verifier_across_points(self) -> None:
         node = shutil.which("node")
@@ -196,6 +209,7 @@ async function runLang(lang) {{
     nodes['p-slider-atp'].value = String(gcl);
     nodes['p-slider-vm'].value = String(gna);
     nodes['p-slider-atp'].listeners.input();
+    nodes['p-slider-vm'].listeners.input();
     rows.push({{
       readouts: [nodes['out-eff'].textContent, nodes['out-ratio'].textContent, nodes['out-r2'].textContent, nodes['out-status'].textContent],
       alert: nodes['out-status-box'].getAttribute('data-alert'),
@@ -241,22 +255,40 @@ console.log(JSON.stringify(out));
             self.assertEqual(float(row_en["cy"]), py_res["svg_op_y"])
 
     def test_bilingual_boundaries_headlines_and_shorter_word_count(self) -> None:
-        self.assertIn(HEADLINES["p04"]["support_en"], p04.LONGFORM_DATA["act1_plain_bridge"])
-        self.assertIn(HEADLINES["p04"]["support_es"], p04.ES_TRANSLATION["plain_es"])
-        # The quiz that carried these two numbers left the site on 2026-12-25; the article itself has to state them.
-        prose = json.dumps(p04.LONGFORM_DATA, ensure_ascii=False)
+        for q in supports("p04", "en"):
+            self.assertIn(q, p04.LONGFORM_DATA["act1_plain_bridge"])
+        for q in supports("p04", "es"):
+            self.assertIn(q, p04.ES_TRANSLATION["plain_es"])
+        # The quiz that carried these two numbers left the site on 2026-12-25; the article prose itself has to state them.
+        prose = json.dumps({k: v for k, v in p04.LONGFORM_DATA.items() if k != "svg"}, ensure_ascii=False)
         self.assertIn("2.05 μm", prose)
         self.assertIn("303.1 Pa", prose)
-        self.assertIn("verify_p04_donnan_brush.py", SKILL_MD.read_text(encoding="utf-8"))
+        skill_txt = SKILL_MD.read_text(encoding="utf-8")
+        self.assertIn("verify_p04_donnan_brush.py", skill_txt)
+        self.assertIn(p04.FOLIO["governing_law"], skill_txt)
+        self.assertIn("not medical advice or a clinical predictor or assessment method", skill_txt)
+
+        gloss_p04 = LEARNING_TOOLS_PHYSICS["p04"]["glossary"]
+        self.assertEqual([g["symbol"] for g in gloss_p04], ["PCL", "Π_Donnan", "CFTR", "ENaC"])
+        self.assertIn("Periciliary Brush", gloss_p04[0]["term_en"])
+        self.assertIn("ideal 1:1 Donnan brush", gloss_p04[0]["plain_en"])
+        self.assertIn("g_Cl", gloss_p04[2]["plain_en"])
+        self.assertIn("g_Na", gloss_p04[3]["plain_en"])
 
         en_txt = EN_HTML.read_text(encoding="utf-8")
         es_txt = ES_HTML.read_text(encoding="utf-8")
+        self.assertIn(html.escape(p04.FOLIO["governing_law"]), en_txt)
+        self.assertIn(html.escape(p04.FOLIO["governing_law"]), es_txt)
+        self.assertIn(LAW_GLOSSES["p04"]["en"], en_txt)
+        self.assertIn(LAW_GLOSSES["p04"]["es"], es_txt)
+        self.assertNotIn("dh_PCL/dt", en_txt)
         self.assertIn("Where the analogy stops:", en_txt)
         self.assertIn("Dónde termina la analogía:", es_txt)
         self.assertIn("not medical advice or a clinical predictor", en_txt)
         self.assertIn("no asesoría médica ni predictor clínico", es_txt)
         self.assertIn("ClinicalTrials.gov does not evaluate safety or efficacy", en_txt)
         self.assertIn("ClinicalTrials.gov no evalúa seguridad ni eficacia", es_txt)
+        self.assertIn("NCT06478706", p04.ES_TRANSLATION["bridge_es"])
         self.assertIn("sheep", en_txt)
         self.assertIn("ovejas", es_txt)
         self.assertNotIn("10.1021/acscatal.0c04525", en_txt)
@@ -270,11 +302,11 @@ console.log(JSON.stringify(out));
         es_counter.feed(es_txt)
         en_words = sum(len(p.split()) for p in en_counter.p_texts)
         es_words = sum(len(p.split()) for p in es_counter.p_texts)
-        # Strictly shorter than pre-improve baselines (4,442 EN / 4,947 ES) while >= 4,200 (Law 21 CI)
-        self.assertGreaterEqual(en_words, 2400, f"EN words {en_words} fell below 2400")  # lowered 2026-12-26: the quizzes and shared filler these pages were first counted with are gone
-        self.assertLess(en_words, 4442, f"EN words {en_words} not shorter than baseline 4442")
+        # Strictly shorter than origin/main post-#305 baselines (2,824 EN / 3,230 ES) while >= 2,400 EN / 2,350 ES
+        self.assertGreaterEqual(en_words, 2400, f"EN words {en_words} fell below 2400")
+        self.assertLess(en_words, 2824, f"EN words {en_words} not shorter than origin/main baseline 2824")
         self.assertGreaterEqual(es_words, 2350, f"ES words {es_words} fell below 2350")
-        self.assertLess(es_words, 4947, f"ES words {es_words} not shorter than baseline 4947")
+        self.assertLess(es_words, 3230, f"ES words {es_words} not shorter than origin/main baseline 3230")
         declared_wc = int(p04.FOLIO["word_count"].split()[0].replace(",", ""))
         self.assertLessEqual(abs(en_words - declared_wc), 80, f"declared {declared_wc} vs actual {en_words}")
         self.assertGreaterEqual(len(en_counter.p_texts), 52)
