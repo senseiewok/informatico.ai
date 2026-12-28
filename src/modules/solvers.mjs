@@ -6171,10 +6171,136 @@ export function initPlateSolvers(scope = document) {
         return;
       }
 
-      // P.01: the readouts are the essay's stated reference values; the lab updates the slider labels only.
-      if (atpOut) atpOut.textContent = v0.toFixed(1) + " kJ/mol";
-      if (vmOut) vmOut.textContent = v1.toFixed(0) + " mV";
-      if (inlineAtp) inlineAtp.textContent = "A_ATP = " + v0.toFixed(1) + " kJ/mol";
+      // Folio P.01: 3-state, 2-cycle Hill-Keizer-Seifert non-equilibrium gating model
+      // (parity with skills/physics/p01/verify_p01_keizer_fdt.py).
+      const doc = scope?.ownerDocument || document;
+      const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+      const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+      const isEs = langAttr.toLowerCase().startsWith("es");
+      const aAtp = Number.isFinite(raw0) ? Math.min(25.0, Math.max(0.0, raw0)) : 18.4;
+      const vmMv = Number.isFinite(raw1) ? Math.min(20.0, Math.max(-80.0, raw1)) : -30.0;
+
+      const rGas = 8.314462618;
+      const tempK = 310.15;
+      const faraday = 96485.33212;
+      const rtOverFMv = ((rGas * tempK) / faraday) * 1000.0;
+      const e1 = 0.0;
+      const e2 = 1.0;
+      const e3Zero = 3.5;
+      const zGate = 0.60;
+      const theta = 0.50;
+      const kA0 = 1.0;
+      const kB0 = 20.0;
+      const kC0 = 8.0;
+      const kS0 = 0.15;
+
+      const e3 = e3Zero + zGate * (vmMv / rtOverFMv);
+      const k12A = kA0 * Math.exp(theta * aAtp);
+      const k21A = kA0 * Math.exp(e2 - e1);
+      const k23 = kB0 * Math.exp(0.5 * (e2 - e3));
+      const k32 = kB0 * Math.exp(0.5 * (e3 - e2));
+      const k31 = kC0;
+      const k13 = kC0 * Math.exp(e1 - e3 - (1.0 - theta) * aAtp);
+      const k21S = kS0;
+      const k12S = kS0 * Math.exp(e1 - e2 - (1.0 - theta) * aAtp);
+
+      const w12 = k12A + k12S;
+      const w21 = k21A + k21S;
+      const t1 = w21 * (k31 + k32) + k23 * k31;
+      const t2 = w12 * (k31 + k32) + k13 * k32;
+      const t3 = w12 * k23 + k13 * (w21 + k23);
+      const zNorm = t1 + t2 + t3;
+      const p1 = t1 / zNorm;
+      const p2 = t2 / zNorm;
+      const p3 = t3 / zNorm;
+
+      const jProd = k23 * p2 - k32 * p3;
+      const jAtp = k12A * p1 - k21A * p2;
+      const isEq = aAtp === 0.0;
+      const etaC = isEq ? 0.0 : (Math.abs(jAtp) > 0.0 ? jProd / jAtp : 0.0);
+      const rDf = !isEq && etaC > 0.0 ? 1.0 / etaC : null;
+
+      const edges = [
+        [k12A * p1, k21A * p2],
+        [k23 * p2, k32 * p3],
+        [k31 * p3, k13 * p1],
+        [k21S * p2, k12S * p1],
+      ];
+      let sigmaEdges = 0.0;
+      for (const [vp, vm] of edges) {
+        if (vp > 0.0 && vm > 0.0) sigmaEdges += (vp - vm) * Math.log(vp / vm);
+      }
+
+      const c2Zero = (w12 + k13) + (w21 + k23) + (k32 + k31);
+      const c0P = -(w12 * k23 * k31 - w21 * k32 * k13);
+      const c0PP = -(w12 * k23 * k31 + w21 * k32 * k13);
+      const lam1 = -c0P / zNorm;
+      const twoDProd = (-c0PP - 2.0 * c2Zero * lam1 * lam1) / zNorm;
+      const qTur = !isEq && Math.abs(jProd) > 1e-12 ? (sigmaEdges * twoDProd) / (jProd * jProd) : null;
+
+      let statusTxt = "";
+      if (isEq) {
+        statusTxt = isEs
+          ? "EQUILIBRIO · BALANCE DETALLADO (J = 0, MODELO)"
+          : "EQUILIBRIUM · DETAILED BALANCE (J = 0, MODEL)";
+      } else if (rDf !== null && rDf > 2.0) {
+        statusTxt = isEs
+          ? "TRAMPA DISIPATIVA DESACOPLADA (R_df > 2.0, MODELO)"
+          : "UNCOUPLED DISSIPATIVE TRAP (R_df > 2.0, MODEL)";
+      } else if (aAtp < 2.0) {
+        statusTxt = isEs
+          ? "IMPULSO BAJO CERCA DEL EQUILIBRIO (A_ATP < 2 k_B T, MODELO)"
+          : "LOW-DRIVE NEAR-EQUILIBRIUM (A_ATP < 2 k_B T, MODEL)";
+      } else if (etaC < 0.75) {
+        statusTxt = isEs
+          ? "ACOPLAMIENTO LIMITADO POR DESLIZAMIENTO (η_c < 0.75, MODELO)"
+          : "SLIP-LIMITED COUPLING (η_c < 0.75, MODEL)";
+      } else {
+        statusTxt = isEs
+          ? "CICLO ACOPLADO ESTABLE (η_c ≥ 0.75, MODELO)"
+          : "STABLE COUPLED CYCLE (η_c ≥ 0.75, MODEL)";
+      }
+
+      const modelTag = isEs ? "modelo" : "model";
+      if (atpOut) atpOut.textContent = `${aAtp.toFixed(1)} k_B T`;
+      if (vmOut) vmOut.textContent = `${vmMv.toFixed(0)} mV`;
+      if (inlineAtp) inlineAtp.textContent = `A_ATP = ${aAtp.toFixed(1)} k_B T`;
+
+      if (isEq || rDf === null || qTur === null) {
+        if (effOut) effOut.textContent = `${etaC.toFixed(3)} (${isEs ? "equilibrio" : "equilibrium"}, J_prod = ${jProd.toFixed(3)} s⁻¹, ${modelTag})`;
+        if (ratioOut) ratioOut.textContent = `— (${isEs ? "balance detallado" : "detailed balance"}, Σ̇ = 0.00 k_B/s, ${modelTag})`;
+        if (outR2) outR2.textContent = `P_O^eq = ${p3.toFixed(3)} · Q_23 = 0.000 s⁻¹ (${modelTag})`;
+      } else {
+        if (effOut) effOut.textContent = `${etaC.toFixed(3)} (J_prod = ${jProd.toFixed(3)} s⁻¹, ${modelTag})`;
+        if (ratioOut) ratioOut.textContent = `${rDf.toFixed(3)} (Σ̇ = ${sigmaEdges.toFixed(2)} k_B/s, ${modelTag})`;
+        if (outR2) outR2.textContent = `P_O = ${p3.toFixed(3)} · Q_TUR = ${qTur.toFixed(2)} ≥ 2 (${modelTag})`;
+      }
+      if (statusOut) statusOut.textContent = statusTxt;
+
+      const coupledOk = !isEq && aAtp >= 2.0 && etaC >= 0.75 && rDf !== null && rDf <= 2.0;
+      const statusBox = findEl("out-status-box");
+      if (statusBox) statusBox.setAttribute("data-alert", coupledOk ? "false" : "true");
+      const strokeCol = coupledOk ? "var(--tp-verdigris)" : "var(--tp-minium)";
+      const ringEl = findEl("tp-p01-cycle-ring");
+      if (ringEl) ringEl.setAttribute("stroke", strokeCol);
+      const driveTxt = findEl("tp-p01-drive-text");
+      if (driveTxt) driveTxt.textContent = `A_ATP = ${aAtp.toFixed(1)} k_B T`;
+      const dotEl = findEl("tp-p01-op-dot");
+      if (dotEl) {
+        const dotX = 345.0 + (aAtp / 25.0) * 270.0;
+        const dotY = 172.0 - Math.min(1.0, p3 / 0.30) * 124.0;
+        dotEl.setAttribute("cx", dotX.toFixed(1));
+        dotEl.setAttribute("cy", dotY.toFixed(1));
+        dotEl.setAttribute("fill", strokeCol);
+      }
+      const statSvg = findEl("tp-p01-status-text");
+      if (statSvg) {
+        statSvg.textContent = isEq || qTur === null
+          ? `P_O^eq = ${p3.toFixed(3)} · J_prod = 0.000 s⁻¹ · Q_23 = 0`
+          : `P_O = ${p3.toFixed(3)} · J_prod = ${jProd.toFixed(3)} s⁻¹ · Q_TUR = ${qTur.toFixed(2)}`;
+        statSvg.setAttribute("fill", strokeCol);
+      }
+      if (effOut) syncSvgStageTelemetry("p01", effOut.textContent);
     };
     physAtpInput.addEventListener("input", updatePhys);
     physVmInput.addEventListener("input", updatePhys);
@@ -6182,7 +6308,7 @@ export function initPlateSolvers(scope = document) {
     if (typeof MutationObserver === "function" && physLangRoot && typeof physLangRoot.nodeType === "number") {
       new MutationObserver(() => {
         const curPhysSlug = getActiveSlug();
-        if (curPhysSlug === "p02" || curPhysSlug === "p04" || curPhysSlug === "p10" || curPhysSlug === "p11") updatePhys();
+        if (curPhysSlug === "p01" || curPhysSlug === "p02" || curPhysSlug === "p04" || curPhysSlug === "p10" || curPhysSlug === "p11") updatePhys();
       }).observe(physLangRoot, { attributes: true, attributeFilter: ["lang"] });
     }
     const initPhysSlug = getActiveSlug() || "p01";

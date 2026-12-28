@@ -1746,7 +1746,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     elif pillar == "architecture":
         inline_scrub = f'<span id="tp-inline-rise" class="tp-scrub">{"f = 4.50 m" if slug == "a01" else ("τ = 3.2 d" if slug == "a06" else esc(sl0_txt))}</span>'
     elif pillar == "physics":
-        inline_scrub = f'<span id="tp-inline-atp" class="tp-scrub">{"Delta_mu_ATP = 18.4 k_BT" if slug == "p01" else esc(sl0_txt)}</span>'
+        inline_scrub = f'<span id="tp-inline-atp" class="tp-scrub">{"A_ATP = 18.4 k_B T" if slug == "p01" else esc(sl0_txt)}</span>'
     elif pillar == "cf":
         inline_scrub = f'<span id="tp-inline-cf" data-target-slider="{esc(sl0_inline.get("id", ""))}" class="tp-scrub">{esc(sl0_short)} = {esc(sl0_v)}</span>'
     else:

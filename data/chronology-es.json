@@ -238,10 +238,13 @@
   "Aniñon and Garciano synthesize 62 raw-bamboo connection studies from 2003 to 2024, mapping failure-mode and standardization gaps (DOI 10.3390/buildings14041126; abstract read).": "Aniñon y Garciano sintetizan 62 estudios sobre conexiones de bambú sin procesar de 2003 a 2024 y ubican los vacíos en modos de falla y normalización (DOI 10.3390/buildings14041126; resumen leído)."
  },
  "p01": {
-  "Albert Einstein derives the Brownian fluctuation-mobility relation D = k_B T / gamma.": "Albert Einstein deduce la relación browniana entre fluctuación y movilidad D = k_B T / gamma.",
-  "Lars Onsager establishes the reciprocal relations L_{ij} = L_{ji} for irreversible processes (DOI 10.1103/PhysRev.37.405).": "Lars Onsager establece las relaciones recíprocas L_{ij} = L_{ji} para procesos irreversibles (DOI 10.1103/PhysRev.37.405).",
-  "Joel Keizer formulates statistical thermodynamics of non-equilibrium steady states and fluctuation covariances.": "Joel Keizer formula la termodinámica estadística de los estados estacionarios fuera del equilibrio y las covarianzas de las fluctuaciones.",
-  "Udo Seifert unifies stochastic thermodynamics, fluctuation theorems, and molecular machines (DOI 10.1088/0034-4885/75/12/126001).": "Udo Seifert unifica la termodinámica estocástica, los teoremas de fluctuación y las máquinas moleculares (DOI 10.1088/0034-4885/75/12/126001)."
+  "Albert Einstein relates Brownian diffusion D to mobility and temperature k_B T / γ.": "Albert Einstein relaciona la difusión browniana D con la movilidad y la temperatura k_B T / γ.",
+  "Lars Onsager derives reciprocal relations L_ij = L_ji near equilibrium (DOI 10.1103/PhysRev.37.405).": "Lars Onsager deduce las relaciones recíprocas L_ij = L_ji cerca del equilibrio (DOI 10.1103/PhysRev.37.405).",
+  "Joel Keizer formulates covariance dynamics dΣ/dt = M Σ + Σ M^T + Γ for steady states.": "Joel Keizer formula la dinámica de covarianza dΣ/dt = M Σ + Σ M^T + Γ para estados estacionarios.",
+  "Takahiro Harada and Shin-ichi Sasa link excess heat to fluctuation-response breakdown (DOI 10.1103/PhysRevLett.95.130602).": "Takahiro Harada y Shin-ichi Sasa vinculan el calor en exceso con la ruptura fluctuación-respuesta (DOI 10.1103/PhysRevLett.95.130602).",
+  "László Csanády, Angus Nairn, and David Gadsby analyze irreversible CFTR gating thermodynamics (DOI 10.1085/jgp.200609558).": "László Csanády, Angus Nairn y David Gadsby analizan la termodinámica irreversible de apertura de CFTR (DOI 10.1085/jgp.200609558).",
+  "Udo Seifert unifies stochastic thermodynamics for driven molecular machines (DOI 10.1088/0034-4885/75/12/126001).": "Udo Seifert unifica la termodinámica estocástica para máquinas moleculares impulsadas (DOI 10.1088/0034-4885/75/12/126001).",
+  "Andre Barato and Udo Seifert derive the Thermodynamic Uncertainty Relation Q_TUR ≥ 2 (DOI 10.1103/PhysRevLett.114.158101).": "Andre Barato y Udo Seifert deducen la Relación de Incertidumbre Termodinámica Q_TUR ≥ 2 (DOI 10.1103/PhysRevLett.114.158101)."
  },
  "p02": {
   "Christiaan Huygens documents anti-phase locking of pendulum clocks on a shared beam.": "Christiaan Huygens documenta el bloqueo en antifase de relojes de péndulo sobre una viga compartida.",

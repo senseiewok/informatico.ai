@@ -565,6 +565,17 @@ CHECKERS: dict[str, dict] = {
             ("equal-length quadruples in the square grid", "115,120", "s6.equal_length_quadruples", "{:,}"),
         ],
     },
+    "skills/physics/p01/verify_p01_keizer_fdt.py": {
+        "title": 'Non-Equilibrium Fluctuation-Dissipation Theorems and Allosteric Gating Energetics',
+        "page": "physics/p01/",
+        "expected": [
+            ("coupling efficiency η_c (18.4 k_B T, −30 mV)", "0.881", "default_summary.eta_c", "{:.3f}"),
+            ("dissipation ratio R_df = 1 / η_c", "1.135", "default_summary.r_df", "{:.3f}"),
+            ("open probability P_O", "0.122", "default_summary.p_open", "{:.3f}"),
+            ("TUR product Q_TUR (floor 2.00)", "20.27", "default_summary.q_tur", "{:.2f}"),
+            ("uncoupled trap coupling efficiency η_c", "0.096", "default_summary.uncoupled_eta_c", "{:.3f}"),
+        ],
+    },
     "skills/physics/p02/verify_p02_kuramoto_cilia.py": {
         "title": 'Active Matter Hydrodynamics and Ciliary Metachronal Wave Synchronization',
         "page": "physics/p02/",

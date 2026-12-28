@@ -4562,10 +4562,10 @@
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "Cryo-EM 6MSM / 8EIQ · Eyring Rate Theory",
-          "bridge": "Keizer Fluctuation-Dissipation Matrix ↔ ABC-transporter Allosteric Rescue",
+          "benchmarks": "Onsager 1931 · Keizer 1987 · Harada & Sasa 2005 · Csanády et al. 2006 · Seifert 2012 · Barato & Seifert 2015",
+          "bridge": "Hill–Keizer Non-Equilibrium Gating Cycle ↔ ABC-Transporter Allosteric Context",
           "identifier": "P.01 · Non-Equilibrium Gating",
-          "kernels": "Keizer FDT · Harada-Sasa · Hill Cycle Diagrams"
+          "kernels": "3-State 2-Cycle Hill Network · Keizer Lyapunov Covariance · Koza/TUR Cumulants · RK4 Cross-Check"
         },
         "current_edition": "REV 1.2",
         "date_published": "2026-11-01",
@@ -4573,102 +4573,49 @@
         "folio_id": "P.01",
         "governing_law": "σ_ij = −k_B (∂²S / ∂α_i ∂α_j)⁻¹ · A_r = k_B T ln(v_r⁺ / v_r⁻)",
         "governing_law_latex": "\\sigma_{ij} = -k_B \\left(\\frac{\\partial^2 S}{\\partial \\alpha_i \\partial \\alpha_j}\\right)^{-1}, \\\\ A_r = k_B T \\ln\\frac{v_r^+}{v_r^-}",
+        "kernel_verdict": "Checked against stdlib 3-state Hill–Keizer–Seifert & RK4 script",
+        "kernel_verdict_es": "Comprobado con el script stdlib Hill–Keizer–Seifert de 3 estados y RK4",
         "pillar": "physics",
-        "primary_kernel": "tools/physics_kernel.py",
+        "primary_kernel": "skills/physics/p01/verify_p01_keizer_fdt.py",
+        "reading_time": "10 MIN READ",
         "readouts": [
           {
-            "label": "Coupling Efficiency",
-            "value": "0.88 (WT) vs 0.08 (G551D)"
+            "label": "Coupling Efficiency (η_c)",
+            "value": "0.881 (J_prod = 0.974 s⁻¹, model)"
           },
           {
-            "label": "Dissipation-Fluctuation Ratio",
-            "value": "1.12 (Coupled Cycle)"
+            "label": "Dissipation Ratio (R_df = 1/η_c)",
+            "value": "1.135 (Σ̇ = 20.35 k_B/s, model)"
+          },
+          {
+            "label": "Open Probability & TUR (P_O, Q_TUR)",
+            "value": "P_O = 0.122 · Q_TUR = 20.27 ≥ 2 (model)"
           },
           {
             "label": "Gating Regime",
-            "value": "STABLE_COUPLED_CYCLE"
-          },
-          {
-            "label": "Reference Values",
-            "value": "STATED IN ESSAY"
+            "value": "STABLE COUPLED CYCLE (η_c ≥ 0.75, MODEL)"
           }
         ],
         "revisions": [
           {
             "date": "2026-11-02",
             "edition": "REV 1.2",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified non-equilibrium covariance positive-definiteness, active dissipation-fluctuation ratio (1.12 <= 2.0), and CSI 11 53 00 / 13 21 00 cryo-EM suite environmental criteria.",
-            "summary": "REV 1.2 (Redated 2026-11-02): Verified Keizer fluctuation-dissipation matrix (d sigma/dt = M sigma + sigma M^T + Gamma) and Harada-Sasa broken detailed balance bounds against Cryo-EM 8EIQ/6MSM gating kinetics."
+            "opus": "Grounding update (2026-12-28): wired 3-state, 2-cycle Hill–Keizer–Seifert solver and RK4 Lyapunov verifier (verify_p01_keizer_fdt.py), aligned slider units to k_B T (18.4 k_B T = 47.45 kJ/mol at 310.15 K) and [-80, +20] mV, fixed American English spelling, and shortened bilingual prose.",
+            "summary": "REV 1.2 (2026-11-02): Keizer covariance (M Σ + Σ M^T + Γ = 0), broken-detailed-balance circulation (Q_23 = −J_prod), and Barato–Seifert TUR floor."
           },
           {
             "date": "2026-11-01",
             "edition": "REV 1.1",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified Keizer covariance matrix positive-definiteness, tight ATP-Cl coupling (0.88), and CSI 11 53 00 / 13 21 00 cleanroom spec compliance.",
-            "summary": "REV 1.1 (Redated 2026-11-01): Added CSI MasterFormat 11 53 00 / 13 21 00 cleanroom cryo-EM structural specification plate and explicit Keizer fluctuation-dissipation covariance coupling proof to ivacaftor allosteric rescue."
+            "opus": "Added cryo-EM suite environmental context and Harada–Sasa citation links.",
+            "summary": "REV 1.1 (2026-11-01): Added microcalorimetry specification context and Harada–Sasa references."
           },
           {
             "date": "2026-11-01",
             "edition": "REV 1.0",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified non-equilibrium covariance bounds, positive ATP-Cl coupling (0.88), and uncoupled G551D dissipative trap.",
-            "summary": "REV 1.0 (Inaugural Edition 2026-11-01): Keizer non-equilibrium fluctuation-dissipation theory and reaction-diffusion non-linear coupling in ABC-transporter gating."
+            "opus": "Initial monograph on non-equilibrium fluctuation-dissipation and ATP-driven gating.",
+            "summary": "REV 1.0 (2026-11-01): Non-equilibrium fluctuation-dissipation theory for ATP-driven gating cycles."
           }
         ],
-        "sidenote_1": {
-          "body": "While traditional pharmacology treats ABC-transporter gating as an on/off equilibrium switch, this folio's non-equilibrium model pictures a gating variant such as G551D as a dissipation sink where ATP hydrolysis is poorly coupled to pore work, and a potentiator as restoring that coupling. This is a physical analogy inside the model, not a measured mechanism of ivacaftor.",
-          "kicker": "SIDENOTE P.01 · TWO-WAY TRANSFER TO ABC-TRANSPORTER MODULATOR THERAPY"
-        },
-        "sidenote_2": {
-          "body": "Harada and Sasa showed that broken detailed balance in steady-state molecular motors produces an anomalous dissipation Q_hk = gamma integral [v_omega^2 - (2 k_B T / gamma) Re(mu_omega)] d omega / (2 pi) directly proportional to ATP hydrolysis rate.",
-          "kicker": "SIDENOTE P.01-B · HARADA–SASA VIOLATION OF DETAILED BALANCE (DOI 10.1103/PhysRevLett.95.130602)"
-        },
-        "skill": {
-          "description": "AI-agnostic physical skill for non-equilibrium chemical reaction-diffusion fluctuation covariance, Harada-Sasa dissipation, and Hill cycle diagrams.",
-          "filename": "keizer-fluctuation-dissipation-SKILL.md",
-          "name": "keizer-fluctuation-dissipation",
-          "rules": [
-            "Evaluate covariance sigma_ij from second entropy derivatives and linear stability matrix M.",
-            "Enforce positive coupling efficiency >= 0.75 for functional cyclic transport.",
-            "Check dissipation-fluctuation ratio <= 2.0 to exclude kinetic traps."
-          ]
-        },
-        "sliders": [
-          {
-            "label": "ATP Chemical Affinity (A_ATP)",
-            "max": 25.0,
-            "min": 0.0,
-            "step": 0.1,
-            "unit": "kJ/mol",
-            "value": 18.4
-          },
-          {
-            "label": "Transmembrane Potential (V_m)",
-            "max": 20.0,
-            "min": -60.0,
-            "step": 5.0,
-            "unit": "mV",
-            "value": -30.0
-          }
-        ],
-        "slug": "p01",
-        "spec_plate": {
-          "body": "Exact generalized covariance matrix sigma_ij mapping microscopic chemical transition fluxes to macroscopic ion conductance variance, satisfying Onsager-Machlup extremum principles under ISO 14644-1 Class 5 environmental criteria.",
-          "division": "CSI MASTERFORMAT 11 53 00 / 13 21 00",
-          "meta": "Keizer JCP 1976 · Csanady JGP 2006 · Cryo-EM PDB 6MSM / 8EIQ · ISO 14644-1 Class 5",
-          "title": "Cryo-EM Structural Suite & High-Precision Microcalorimetry Enclosure"
-        },
-        "status_badge": "REDATED REV 1.2",
-        "steps": [
-          "Stage 1 (Uncoupled Kinetic Trap, G551D): Gating cross-covariance sigma_ATP,Cl ≈ 0.05 fails to transmit chemical affinity into pore dilation.",
-          "Stage 2 (Fluctuation-Dissipation Coupling): Keizer matrix d sigma/dt = M sigma + sigma M^T + Gamma matches forward and backward reaction fluxes.",
-          "Stage 3 (Potentiator Rescue, Model): In the kernel, a potentiator such as ivacaftor lowers activation barrier Delta G^‡ and restores the modelled coupling efficiency to 0.84.",
-          "Stage 4 (Stationary NESS Cycle): Bounded dissipation-fluctuation ratio (1.12 <= 2.0) maintains stable open-state chloride conduction."
-        ],
-        "subtitle": "How Keizer's non-equilibrium fluctuation theory, Harada-Sasa dissipation, and Hill cycle flux diagrams quantify the energetic efficiency of ABC-transporter gating cycles and allosteric rescue.",
-        "title": "Non-Equilibrium Fluctuation-Dissipation Theorems and Allosteric Gating Energetics",
-        "volume": 1,
-        "volume_code": "VOL. 01",
-        "reading_time": "12 MIN READ",
-        "word_count": "2,890 WORDS",
         "scite": {
           "doi": "10.1088/0034-4885/75/12/126001",
           "fetched_on": "2026-11-08",
@@ -4677,8 +4624,63 @@
           "mentioning": 5055,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 4,173 citing publications (76 supporting, 5,055 mentioning, 0 contrasting) on Seifert stochastic thermodynamics & molecular machines."
+          "summary": "Scite index entry for Seifert 2012 (DOI 10.1088/0034-4885/75/12/126001), checked 2026-11-08 [observed: Scite ML citation classification]: 4,173 citing publications (76 supporting, 5,055 mentioning, 0 contrasting), 0 retractions."
         },
+        "sidenote_1": {
+          "body": "Under the stated 3-state, 2-cycle model at 310.15 K (E_2 = 1.0, E_3^0 = 3.5 k_B T, z_g = 0.60, k_b^0 = 20 s⁻¹, k_s^0 = 0.15 s⁻¹), the coupled cycle yields η_c = 0.881 and R_df = 1.135 at −30 mV. Dropping k_b^0 to 0.04 s⁻¹ models an uncoupled trap (η_c = 0.096, R_df = 10.463); this is a teaching analogy, not a measured drug mechanism.",
+          "kicker": "SIDENOTE P.01-A · TWO-CYCLE MODEL PARAMETERS & SCOPE"
+        },
+        "sidenote_2": {
+          "body": "Harada and Sasa (DOI 10.1103/PhysRevLett.95.130602) connected broken detailed balance to excess heat dissipation in driven Langevin systems. For discrete Markov cycles, Barato and Seifert (DOI 10.1103/PhysRevLett.114.158101) bounded current precision by Q_TUR = Σ̇ · (2 D_prod / J_prod²) ≥ 2, checked here at every driven slider point.",
+          "kicker": "SIDENOTE P.01-B · HARADA–SASA DISSIPATION & TUR FLOOR"
+        },
+        "skill": {
+          "description": "AI-agnostic physics skill for the 3-state, 2-cycle Hill–Keizer–Seifert non-equilibrium gating model, Lyapunov covariance, and Barato–Seifert TUR bound.",
+          "filename": "keizer-fluctuation-dissipation-SKILL.md",
+          "name": "keizer-fluctuation-dissipation",
+          "rules": [
+            "Enforce local detailed balance on every edge so productive and slip cycles share cycle affinity A_ATP / (k_B T) and vanish identically at A_ATP = 0.",
+            "Solve M*Sigma + Sigma*M^T + Gamma = 0 for the 2x2 Keizer covariance and check Q_23 = (M*Sigma - Sigma*M^T)_23 = -J_prod as the broken-detailed-balance witness.",
+            "Track coupling efficiency eta_c = J_prod / (J_prod + J_slip), dissipation ratio R_df = 1 / eta_c, and Q_TUR >= 2; label all outputs as illustrative teaching-model values, not medical advice."
+          ]
+        },
+        "sliders": [
+          {
+            "label": "ATP Chemical Affinity (A_ATP)",
+            "max": 25.0,
+            "min": 0.0,
+            "step": 0.2,
+            "unit": "k_B T",
+            "value": 18.4
+          },
+          {
+            "label": "Transmembrane Potential (V_m)",
+            "max": 20.0,
+            "min": -80.0,
+            "step": 5.0,
+            "unit": "mV",
+            "value": -30.0
+          }
+        ],
+        "slug": "p01",
+        "spec_plate": {
+          "body": "Generalized 2×2 Keizer covariance M Σ + Σ M^T + Γ = 0 coupled to a 3-state, 2-cycle Hill Markov network at T = 310.15 K (RT = 2.5787 kJ/mol, RT/F = 26.7267 mV). Educational physics model, not a clinical or laboratory specification.",
+          "division": "CSI MASTERFORMAT 11 53 00 / 13 21 00 (CONTEXT)",
+          "meta": "Keizer 1987 · Harada & Sasa 2005 · Csanády et al. 2006 · Seifert 2012 · Barato & Seifert 2015",
+          "title": "Single-Molecule Patch-Clamp & Microcalorimetry Context"
+        },
+        "status_badge": "REDATED REV 1.2",
+        "steps": [
+          "Stage 1 (Equilibrium vs. Driven Cycle): At A_ATP = 0, detailed balance forces zero net current (J_prod = 0) and zero dissipation (Σ̇ = 0), with equilibrium open fraction P_O^eq = 0.041 at V_m = −30 mV.",
+          "Stage 2 (Keizer Covariance & Circulation): Solving M Σ + Σ M^T + Γ = 0 gives a positive-definite covariance Σ, while antisymmetric circulation Q_23 = −J_prod measures broken detailed balance.",
+          "Stage 3 (Uncoupled Trap vs. Rescued Hinge): Lowering the pore-opening hinge rate k_b^0 from 20 to 0.04 s⁻¹ collapses modeled coupling η_c to 0.096 (R_df = 10.463); restoring k_b^0 to 11 s⁻¹ lifts η_c back to 0.869.",
+          "Stage 4 (Stationary Cycle & TUR Floor): At 18.4 k_B T (47.45 kJ/mol) and −30 mV, the coupled model runs at η_c = 0.881, R_df = 1.135, P_O = 0.122, and Q_TUR = 20.27 ≥ 2."
+        ],
+        "subtitle": "How Keizer's non-equilibrium covariance, Harada–Sasa dissipation, and a 2-cycle Hill network separate coupled molecular gating from futile fuel burn.",
+        "title": "Non-Equilibrium Fluctuation-Dissipation Theorems and Allosteric Gating Energetics",
+        "volume": 1,
+        "volume_code": "VOL. 01",
+        "word_count": "2,610 WORDS",
         "headline": "A cell gate that runs like a tiny motor",
         "headline_es": "La compuerta celular que funciona como un motor pequeño"
       },

@@ -279,8 +279,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "La compuerta celular que funciona como un motor pequeño",
         "support_en": "The cell operates this gate like a tiny motor that runs on chemical fuel.",
         "support_es": (
-            "imagina una compuerta microscópica en la pared de una célula que deja pasar sales minerales indispensables.",
-            "Esta compuerta funciona exactamente como un motor pequeño con una cadena de bicicleta.",
+            "Imagina una compuerta microscópica en la pared de una célula que deja pasar sales minerales indispensables.",
+            "Esta compuerta funciona como un motor pequeño que consume combustible químico.",
         ),
     },
     "p02": {
