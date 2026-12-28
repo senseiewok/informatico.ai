@@ -33,6 +33,17 @@ CHECKERS: dict[str, dict] = {
             ("wall light over pool light, sun at 42°", "1.11", "default_summary.cot_theta", "{:.2f}"),
         ],
     },
+    "skills/architecture/a09/verify_a09_timoshenko_hygroscopic.py": {
+        "title": "Bending-Active & Hygroscopic Programmable Timber Skins: Timoshenko Bilayer Curvature, Orthotropic Moisture Swelling & Zero-Energy Climate Facades",
+        "page": "architecture/a09/",
+        "expected": [
+            ("Timoshenko geometry factor f(2, 10.6)", "0.4621", "default_summary.geometry_factor_f", "{:.4f}"),
+            ("unrounded bilayer curvature (m⁻¹)", "1.4234", "default_summary.kappa_unrounded_m_inv", "{:.4f}"),
+            ("slider baseline curvature (m⁻¹)", "1.42", "default_summary.kappa_slider_m_inv", "{:.2f}"),
+            ("parabolic tip deflection from unrounded κ (mm)", "128.6", "default_summary.tip_unrounded_parabolic_mm", "{:.1f}"),
+            ("slider tip deflection at L = 425 mm (mm)", "128.2", "default_summary.tip_slider_mm", "{:.1f}"),
+        ],
+    },
     "skills/architecture/a13/verify_a13_isler_buckling.py": {
         "title": "Heinz Isler's Funicular Thin-Shell Domes: Inverted-Hanging Form-Finding, Zoelly Buckling & Imperfection Knockdowns",
         "page": "architecture/a13/",

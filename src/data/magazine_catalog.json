@@ -3224,7 +3224,7 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "HYGROSCOPIC TIMBER · REV 1.1",
-        "primary_kernel": "tools/tectonic_verify.py",
+        "primary_kernel": "skills/architecture/a09/verify_a09_timoshenko_hygroscopic.py",
         "governing_law": "κ = 6(1+m)² Δα ΔMC / [h (3(1+m)² + (1+mn)(m² + 1/mn))] · EN 1995-1-1 · CSI 06 18 00",
         "governing_law_latex": "\\kappa = \\frac{6(1 + m)^2\\,\\Delta\\alpha\\,\\Delta\\mathrm{MC}}{h\\left[3(1 + m)^2 + (1 + m n)\\left(m^2 + \\frac{1}{m n}\\right)\\right]}, \\\\ \\text{EN 1995-1-1}, \\quad \\mathrm{CSI\\;06\\;18\\;00}",
         "colophon": {
@@ -3252,9 +3252,9 @@
           }
         ],
         "steps": [
-          "Stage 1 (Orthotropic Cell-Wall Sorption): Below fiber saturation (assumed ~28% MC), this model assumes European beech swells tangentially at α_T = 0.0032 per %MC (0.32%/%MC) and longitudinally at α_L = 0.00012 per %MC (0.012%/%MC); both are assumed round constants.",
-          "Stage 2 (Timoshenko Adaptation, DOI 10.1364/JOSA.11.000233): Bonding passive longitudinal restraint ply 1 (h_1, E_1) to active tangential ply 2 (h_2, E_2) with Δε = (α_T − α_L)ΔMC = 0.01848 and assumed m = h_1/h_2 = 2, n = E_1/E_2 = 10.6 gives f = 0.4621 and κ = 1.4234 m⁻¹ (1.42 m⁻¹ rounded; m = n = 1 gives 4.62 m⁻¹).",
-          "Stage 3 (Slider Heuristic & Boundary): At L = 425 mm, unrounded κ = 1.4234 m⁻¹ gives ½ κ L² = 128.6 mm (124.7 mm arc), while the page slider scales from 1.42 m⁻¹ to 128.2 mm (240 mm cap) and scales vent area in [12%, 92%]. Not for real structures.",
+          "Stage 1 (Orthotropic Cell-Wall Sorption): Below fiber saturation (about 28% MC assumed), this model assumes European beech swells tangentially at α_T = 0.0032/%MC and longitudinally at α_L = 0.00012/%MC.",
+          "Stage 2 (Timoshenko Adaptation, DOI 10.1364/JOSA.11.000233): Bonding longitudinal restraint ply 1 (h_1, E_1) to tangential ply 2 (h_2, E_2) at ΔMC = 6.0%, h = 6.0 mm (Δε = 0.01848) with assumed m = h_1/h_2 = 2 and n = E_1/E_2 = 10.6 gives f = 0.4621 and κ = 1.4234 m⁻¹ (1.42 m⁻¹ rounded; m = n = 1 gives 4.62 m⁻¹).",
+          "Stage 3 (Slider Heuristic & Boundary): At L = 425 mm, unrounded κ = 1.4234 m⁻¹ gives ½ κ L² = 128.6 mm (124.7 mm arc). The page slider scales from 1.42 m⁻¹ to 128.2 mm (240 mm cap) and clamps vent area to [12%, 92%]; none may size real structures.",
           "Stage 4 (Self-Shaping Mass Timber): Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) modeled self-shaping wood bilayers for curved mass timber, applied in Urbach Tower components (Wood et al. 2020)."
         ],
         "readouts": [
@@ -3315,8 +3315,8 @@
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "11 MIN READ",
-        "word_count": "2,770 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,580 WORDS",
         "scite": {
           "doi": "10.1364/JOSA.11.000233",
           "fetched_on": "2026-11-24",

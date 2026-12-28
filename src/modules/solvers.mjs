@@ -7,6 +7,8 @@
  */
 
 const SVG_NS = "http://www.w3.org/2000/svg";
+const ARCH_LANG_LISTENERS = new WeakMap();
+const ARCH_LANG_OBSERVERS = new WeakMap();
 
 function createSvgNode(tag, attrs = {}, text = "") {
   const el = document.createElementNS(SVG_NS, tag);
@@ -1820,19 +1822,93 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a09") {
-        const dMc = v0;
-        const hMm = v1;
-        if (riseLabel) riseLabel.textContent = `${dMc.toFixed(1)}%`;
-        if (loadLabel) loadLabel.textContent = `${hMm.toFixed(1)} mm`;
-        if (inlineRise) inlineRise.textContent = `ΔMC = +${dMc.toFixed(1)}%`;
-        const kappa = (1.42 * (dMc / 6.0) * (6.0 / Math.max(2.0, hMm)));
+        // Folio A.09 Timoshenko hygroscopic wood bilayer slider heuristic (baseline 1.42 m⁻¹, 240 mm cap, [12%, 92%] vent).
+        const doc = scope?.ownerDocument || document;
+        const isEs = ((doc?.documentElement?.getAttribute?.("lang") || "").toLowerCase()).startsWith("es");
+        const rawDmc = Number.parseFloat(archSpanInput.value);
+        const rawH = Number.parseFloat(archLoadInput.value);
+        const dMc = Number.isFinite(rawDmc) ? Math.min(12.0, Math.max(1.0, rawDmc)) : 6.0;
+        const hMm = Number.isFinite(rawH) ? Math.min(14.0, Math.max(3.0, rawH)) : 6.0;
+        const dMcStr = dMc.toFixed(1);
+        const hStr = hMm.toFixed(1);
+        if (riseLabel) riseLabel.textContent = `${dMcStr}%`;
+        if (loadLabel) loadLabel.textContent = `${hStr} mm`;
+        if (inlineRise) {
+          inlineRise.textContent = `ΔMC = +${dMcStr}%`;
+          inlineRise.setAttribute("aria-valuenow", dMcStr);
+          inlineRise.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Cambio en el contenido de humedad de la madera igual a +${dMcStr} por ciento`
+              : `Wood moisture content shift equals +${dMcStr} percent`
+          );
+        }
+        const kappa = 1.42 * (dMc / 6.0) * (6.0 / hMm);
+        const radiusM = 1.0 / Math.max(0.1, kappa);
         const tipMm = Math.min(240.0, 0.5 * kappa * 0.425 * 0.425 * 1000.0);
         const ventPct = Math.min(92.0, Math.max(12.0, 64.5 * (kappa / 1.42)));
-        if (thrustOut) thrustOut.textContent = `${kappa.toFixed(2)} m⁻¹ (R = ${(1.0 / Math.max(0.1, kappa)).toFixed(2)} m)`;
-        if (kernOut) kernOut.textContent = `${tipMm.toFixed(1)} mm (at L = 425 mm)`;
-        if (outR2) outR2.textContent = `${ventPct.toFixed(1)}% Free Area (Illustrative)`;
-        if (statusOut) statusOut.textContent = kappa >= 0.45 ? "ACTUATION WITHOUT MOTORS (MODEL)" : "LOW HYGROSCOPIC STROKE (MODEL)";
-        if (statusBox) statusBox.setAttribute("data-alert", kappa >= 0.45 ? "false" : "true");
+        const highStroke = kappa >= 0.45;
+        const kappaStr = kappa.toFixed(2);
+        const radStr = radiusM.toFixed(2);
+        const tipStr = tipMm.toFixed(1);
+        const ventStr = ventPct.toFixed(1);
+        const r0Txt = `${kappaStr} m⁻¹ (R = ${radStr} m)`;
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) {
+          kernOut.textContent = isEs
+            ? `${tipStr} mm (con L = 425 mm)`
+            : `${tipStr} mm (at L = 425 mm)`;
+        }
+        if (outR2) {
+          outR2.textContent = isEs
+            ? `${ventStr}% área libre (ilustrativo)`
+            : `${ventStr}% Free Area (Illustrative)`;
+        }
+        if (statusOut) {
+          statusOut.textContent = highStroke
+            ? isEs
+              ? "ACTUACIÓN SIN MOTORES (MODELO)"
+              : "ACTUATION WITHOUT MOTORS (MODEL)"
+            : isEs
+              ? "CARRERA HIGROSCÓPICA BAJA (MODELO)"
+              : "LOW HYGROSCOPIC STROKE (MODEL)";
+        }
+        if (statusBox) statusBox.setAttribute("data-alert", highStroke ? "false" : "true");
+
+        const byId = (id) => scope?.querySelector?.("#" + id) || doc?.getElementById?.(id) || null;
+        const activePly = byId("tp-a09-active-ply");
+        const passivePly = byId("tp-a09-passive-ply");
+        const curvTxt = byId("tp-a09-svg-curv-text");
+        const opDot = byId("tp-a09-op-dot");
+        const ventTxt = byId("tp-a09-vent-text");
+        const uTip = Math.min(1.0, Math.max(0.0, tipMm / 240.0));
+        const innerCtrlY = Math.floor(142.0 - 13.0 * uTip + 0.5);
+        const innerTipX = Math.floor(295.0 - 28.0 * uTip + 0.5);
+        const innerTipY = Math.floor(142.0 - 110.0 * uTip + 0.5);
+        if (passivePly) passivePly.setAttribute("d", `M 65 142 Q 185 ${innerCtrlY} ${innerTipX} ${innerTipY}`);
+        if (activePly) activePly.setAttribute("d", `M 65 148 Q 188 ${innerCtrlY + 6} ${innerTipX + 4} ${innerTipY + 5}`);
+        if (opDot) {
+          const kNorm = Math.min(1.0, Math.max(0.0, kappa / 2.84));
+          opDot.setAttribute("cx", (380.0 + 245.0 * kNorm).toFixed(1));
+          opDot.setAttribute("cy", (172.0 - 116.0 * kNorm).toFixed(1));
+          opDot.setAttribute("fill", highStroke ? "var(--tp-minium)" : "var(--tp-sienna)");
+        }
+        if (curvTxt) {
+          curvTxt.textContent = isEs
+            ? `Modelo: κ = ${kappaStr} m⁻¹ · δ_tip = ${tipStr} mm`
+            : `Model: κ = ${kappaStr} m⁻¹ · δ_tip = ${tipStr} mm`;
+        }
+        if (ventTxt) {
+          ventTxt.textContent = isEs
+            ? `Vent.: ${ventStr}% (ilustr.) · No es método de diseño`
+            : `Vent: ${ventStr}% (illus.) · Not a Design Method`;
+        }
+        syncSvgStageTelemetry(
+          "a09",
+          isEs
+            ? `Curvatura bicapa: ${r0Txt}`
+            : `Bilayer curvature: ${r0Txt}`
+        );
         return;
       }
       if (slug === "a10") {
@@ -2888,11 +2964,29 @@ export function initPlateSolvers(scope = document) {
     };
     archSpanInput.addEventListener("input", updateArch);
     archLoadInput.addEventListener("input", updateArch);
+    const refreshBilingualArch = () => {
+      const active = getActiveSlug() || "a01";
+      if (active === "a03" || active === "a05" || active === "a07" || active === "a09" || active === "a13" || active === "a18" || active === "a19") {
+        updateArch();
+      }
+    };
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-      window.addEventListener("tp-lang-change", () => {
-        const active = getActiveSlug() || "a01";
-        if (active === "a03" || active === "a05" || active === "a07" || active === "a13" || active === "a18" || active === "a19") updateArch();
-      });
+      const prevFn = ARCH_LANG_LISTENERS.get(window);
+      if (prevFn && typeof window.removeEventListener === "function") {
+        window.removeEventListener("tp-lang-change", prevFn);
+      }
+      window.addEventListener("tp-lang-change", refreshBilingualArch);
+      ARCH_LANG_LISTENERS.set(window, refreshBilingualArch);
+    }
+    const archDocEl = (scope?.ownerDocument || document)?.documentElement;
+    if (typeof MutationObserver === "function" && archDocEl && archDocEl.nodeType === 1) {
+      const prevObs = ARCH_LANG_OBSERVERS.get(archDocEl);
+      if (prevObs && typeof prevObs.disconnect === "function") {
+        prevObs.disconnect();
+      }
+      const obs = new MutationObserver(refreshBilingualArch);
+      obs.observe(archDocEl, { attributes: true, attributeFilter: ["lang"] });
+      ARCH_LANG_OBSERVERS.set(archDocEl, obs);
     }
     const initArchSlug = getActiveSlug() || "a01";
     if (
@@ -2904,6 +2998,7 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a06" ||
       initArchSlug === "a07" ||
       initArchSlug === "a08" ||
+      initArchSlug === "a09" ||
       initArchSlug === "a10" ||
       initArchSlug === "a13" ||
       initArchSlug === "a17" ||

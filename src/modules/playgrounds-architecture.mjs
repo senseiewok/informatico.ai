@@ -2073,13 +2073,30 @@ function a08(pg) {
 // A.09: Zero-Motor Hygroscopic Timber Skin
 // =========================================================================
 function a09(pg) {
+  if (pg.canvas && typeof pg.canvas.hasAttribute === "function" && !pg.canvas.hasAttribute("tabindex")) {
+    pg.canvas.setAttribute("tabindex", "0");
+  }
+
   let targetRh = 30;
   let currentRh = 30;
+  const geomF = 3180.0 / 6881.0; // exact f(m = 2, n = 10.6) from Timoshenko (1925)
+  const deltaAlpha = 0.0032 - 0.00012; // assumed European beech (alpha_T - alpha_L) per %MC
 
   const drops = Array.from({ length: 24 }, (_, i) => ({
     x: 56 + ((i * 53) % 390),
     y: 44 + ((i * 61) % 280),
   }));
+
+  function computeBilayer(rhVal) {
+    const rh = clamp(rhVal, 25, 95);
+    const wetFrac = (rh - 25) / 70; // 0 = 25% RH dry open, 1 = 95% RH wet flat
+    const mcPct = 6.0 + 7.0 * wetFrac; // 6.0%..13.0% below fiber saturation (35% RH -> dMc = 6.0% -> kappa = 1.42 m^-1)
+    const dMcDesorp = Math.max(0.0, 13.0 - mcPct);
+    const kappa = (geomF * deltaAlpha * dMcDesorp) / 0.006;
+    const openDeg = lerp(62, 5, wetFrac);
+    const curlAmt = lerp(1.0, 0.08, wetFrac);
+    return { rh, wetFrac, mcPct, dMcDesorp, kappa, openDeg, curlAmt };
+  }
 
   const modeToggle = pg.addToggleGroup({
     options: [
@@ -2090,7 +2107,7 @@ function a09(pg) {
     onChange: (next) => {
       targetRh = next === "dry" ? 30 : 92;
       rhSlider.setValue(targetRh);
-      if (pg.reducedMotion()) currentRh = targetRh;
+      if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
       syncInsight();
     },
   });
@@ -2102,47 +2119,84 @@ function a09(pg) {
     max: 95,
     step: 1,
     value: targetRh,
-    formatValue: (v) => `${Math.round(v)}% RH`,
+    formatValue: (v, isEs) => `${Math.round(v)}% ${isEs ? "HR" : "RH"}`,
     onInput: (v) => {
-      targetRh = v;
-      if (pg.reducedMotion()) currentRh = v;
-      modeToggle.setValue(v >= 65 ? "rain" : "dry");
+      targetRh = clamp(Math.round(v), 25, 95);
+      if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
+      modeToggle.setValue(targetRh >= 65 ? "rain" : "dry");
       syncInsight();
     },
   });
 
   function syncInsight() {
-    if (targetRh < 55) {
+    const st = computeBilayer(targetRh);
+    if (st.rh < 55) {
       pg.setInsight(
-        `Low humidity (${Math.round(targetRh)}% RH) shrinks the active wood layer, curling louvers open for daylight with zero motors.`,
-        `La baja humedad (${Math.round(targetRh)}% HR) contrae la capa activa y abre las celosías sin motores ni electricidad.`
+        `Low humidity (${Math.round(st.rh)}% RH, desorption ΔMC = ${st.dMcDesorp.toFixed(1)}%) dries the active beech ply, curling louvers open (κ = ${st.kappa.toFixed(2)} m⁻¹) with zero motors.`,
+        `La baja humedad (${Math.round(st.rh)}% HR, desorción ΔMC = ${st.dMcDesorp.toFixed(1)}%) seca la capa activa de haya y abre las celosías (κ = ${st.kappa.toFixed(2)} m⁻¹) sin motores.`
       );
     } else {
       pg.setInsight(
-        `High moisture (${Math.round(targetRh)}% RH) swells the active spruce grain, curling fins shut like pine-cone scales.`,
-        `La humedad alta (${Math.round(targetRh)}% HR) hincha la madera activa y cierra las láminas como escamas de piña.`
+        `High moisture (${Math.round(st.rh)}% RH, desorption ΔMC = ${st.dMcDesorp.toFixed(1)}%) swells the active beech ply toward its wet-bonded state (κ = ${st.kappa.toFixed(2)} m⁻¹), closing the fins.`,
+        `La humedad alta (${Math.round(st.rh)}% HR, desorción ΔMC = ${st.dMcDesorp.toFixed(1)}%) hincha la capa activa de haya hacia su estado plano (κ = ${st.kappa.toFixed(2)} m⁻¹) y cierra las láminas.`
       );
     }
   }
   syncInsight();
 
-  pg.startLoop((dt, elapsed) => {
+  if (typeof pg.onKey === "function") {
+    pg.onKey((ev) => {
+      if (ev.key === "ArrowRight" || ev.key === "ArrowUp") {
+        targetRh = clamp(targetRh + 5, 25, 95);
+        rhSlider.setValue(targetRh);
+        if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
+        modeToggle.setValue(targetRh >= 65 ? "rain" : "dry");
+        syncInsight();
+        return true;
+      }
+      if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") {
+        targetRh = clamp(targetRh - 5, 25, 95);
+        rhSlider.setValue(targetRh);
+        if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
+        modeToggle.setValue(targetRh >= 65 ? "rain" : "dry");
+        syncInsight();
+        return true;
+      }
+      if (ev.key === "d" || ev.key === "D") {
+        targetRh = 30;
+        rhSlider.setValue(targetRh);
+        if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
+        modeToggle.setValue("dry");
+        syncInsight();
+        return true;
+      }
+      if (ev.key === "r" || ev.key === "R") {
+        targetRh = 92;
+        rhSlider.setValue(targetRh);
+        if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
+        modeToggle.setValue("rain");
+        syncInsight();
+        return true;
+      }
+      return false;
+    });
+  }
+
+  pg.startLoop((dt) => {
     const pal = pg.pal;
     const c2d = pg.c2d;
     pg.clear();
 
-    if (dt > 0 && !pg.reducedMotion()) {
+    if (dt > 0 && !(pg.reducedMotion && pg.reducedMotion())) {
       currentRh += (targetRh - currentRh) * Math.min(1, dt * 4.5);
     } else {
       currentRh = targetRh;
     }
 
-    const wetFrac = clamp((currentRh - 25) / 70, 0, 1); // 0=dry open, 1=wet shut
-    const openDeg = lerp(62, 5, wetFrac);
-    const curlAmt = lerp(1.0, 0.08, wetFrac);
+    const { wetFrac, kappa, openDeg, curlAmt } = computeBilayer(currentRh);
 
     pg.text(
-      pg.L("BILAYER TIMBER LOUVERS · ZERO MOTORS · ZERO WIRES", "CELOSÍAS BIMATERIAL DE MADERA · CERO MOTORES · CERO CABLES"),
+      pg.L("BILAYER BEECH LOUVERS · ZERO MOTORS · ZERO WIRES", "CELOSÍAS BICAPA DE HAYA · CERO MOTORES · CERO CABLES"),
       pg.W / 2,
       22,
       { align: "center", size: 11, color: pal.slate }
@@ -2181,7 +2235,6 @@ function a09(pg) {
       const ctrlX = 210 + Math.sin((openDeg * Math.PI) / 180) * finLen * 0.42 + curlAmt * 18;
       const ctrlY = anchorY + finLen * 0.46;
 
-      // Active swelling layer (outer)
       c2d.save();
       c2d.beginPath();
       c2d.moveTo(210, anchorY);
@@ -2191,7 +2244,6 @@ function a09(pg) {
       c2d.lineCap = "round";
       c2d.stroke();
 
-      // Passive backing layer (inner)
       c2d.beginPath();
       c2d.moveTo(210, anchorY);
       c2d.quadraticCurveTo(ctrlX - 2, ctrlY + 1, tipX - 1, tipY + 1);
@@ -2209,7 +2261,7 @@ function a09(pg) {
       pg.text(pg.L("DRY SUN", "SOL SECO"), 394, 122, { align: "center", size: 10, color: pal.sienna });
     } else {
       drops.forEach((d) => {
-        if (dt > 0 && !pg.reducedMotion()) {
+        if (dt > 0 && !(pg.reducedMotion && pg.reducedMotion())) {
           d.y += 170 * dt;
           if (d.y > 346) d.y = 48;
         }
@@ -2222,9 +2274,8 @@ function a09(pg) {
 
     // Right Bilayer Cross-Section + Metrics Card
     pg.roundRect(472, 44, 256, 306, 10, pal.card, pal.ruleStrong, 1.5);
-    pg.text(pg.L("HYGROMORPHIC BILAYER", "BIMATERIAL HIGROSCÓPICO"), 600, 72, { align: "center", size: 12, color: pal.ink });
+    pg.text(pg.L("BEECH BILAYER (MODEL)", "BICAPA DE HAYA (MODELO)"), 600, 72, { align: "center", size: 12, color: pal.ink });
 
-    // Magnified single bilayer schematic
     const mx = 524;
     const my = 152;
     const mTipX = mx + 44 + curlAmt * 72;
@@ -2246,16 +2297,21 @@ function a09(pg) {
     c2d.stroke();
     c2d.restore();
 
-    pg.text(pg.L("Active layer (swells)", "Capa activa (se hincha)"), 600, 198, { align: "center", size: 10, color: pal.sienna });
-    pg.text(pg.L("Passive grain backing", "Base pasiva rígida"), 600, 214, { align: "center", size: 10, color: pal.slate });
+    pg.text(pg.L("Active beech ply (swells)", "Capa activa de haya (se hincha)"), 600, 198, { align: "center", size: 10, color: pal.sienna });
+    pg.text(pg.L("Passive lengthwise backing", "Base longitudinal pasiva"), 600, 214, { align: "center", size: 10, color: pal.slate });
 
     pg.line(492, 232, 708, 232, pal.rule, 1);
-    pg.text(pg.L(`Humidity: ${Math.round(currentRh)}% RH`, `Humedad: ${Math.round(currentRh)}% HR`), 500, 258, { readout: true, size: 12, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Fin Opening: ${openDeg.toFixed(0)}°`, `Apertura: ${openDeg.toFixed(0)}°`), 500, 282, { readout: true, size: 12, font: "mono", color: pal.verdigris });
-    pg.text(pg.L("Motor Power: 0 W", "Consumo Motor: 0 W"), 500, 306, { size: 12, font: "mono", color: pal.slate });
+    pg.text(pg.L(`Humidity: ${Math.round(currentRh)}% RH`, `Humedad: ${Math.round(currentRh)}% HR`), 500, 256, { readout: true, size: 12, font: "mono", color: pal.ink });
+    pg.text(
+      pg.L(`κ = ${kappa.toFixed(2)} m⁻¹ · Fin: ${openDeg.toFixed(0)}°`, `κ = ${kappa.toFixed(2)} m⁻¹ · Apertura: ${openDeg.toFixed(0)}°`),
+      500,
+      280,
+      { readout: true, size: 12, font: "mono", color: pal.verdigris }
+    );
+    pg.text(pg.L("Motor Power: 0 W", "Consumo Motor: 0 W"), 500, 304, { size: 12, font: "mono", color: pal.slate });
 
     pg.pill(
-      openDeg > 25 ? pg.L("CURLED OPEN · DAYLIGHT", "ABIERTA · LUZ NATURAL") : pg.L("SEALED SHUT · RAIN SHIELD", "CERRADA · ESCUDO LLUVIA"),
+      openDeg > 25 ? pg.L("CURLED OPEN · DAYLIGHT", "ABIERTA · LUZ NATURAL") : pg.L("CURLED SHUT · RAIN SHIELD", "CERRADA · ESCUDO LLUVIA"),
       600,
       332,
       {
