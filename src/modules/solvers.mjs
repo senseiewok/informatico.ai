@@ -3758,13 +3758,23 @@ export function initPlateSolvers(scope = document) {
       }
 
       if (slug === "m13") {
-        // Folio M.13: Shannon Zero-Error Capacity & Lovasz Theta Sandwich on Odd Cycles C_n.
+        // Folio M.13: Shannon Zero-Error Capacity & Lovasz Theta Sandwich on Odd Cycles C_n
+        // (parity with skills/math/m13/verify_m13_shannon_capacity.py).
+        const docLang = ((document.documentElement && document.documentElement.getAttribute("lang")) || "").toLowerCase();
+        const isEs = docLang.startsWith("es");
         const rawN = Math.round(v0);
         const n = rawN >= 5 ? (rawN % 2 === 1 ? rawN : rawN + 1) : 5;
         const k = Math.max(1, Math.min(5, Math.round(v1)));
         if (pLabel) pLabel.textContent = `n = ${n}`;
         if (cLabel) cLabel.textContent = `k = ${k}`;
-        if (inlineP) inlineP.textContent = `n = ${n}`;
+        if (inlineP) {
+          inlineP.textContent = `n = ${n}`;
+          inlineP.setAttribute("aria-valuenow", String(n));
+          inlineP.setAttribute(
+            "aria-valuetext",
+            isEs ? `Longitud del ciclo impar n igual a ${n}` : `Odd cycle length n equal to ${n}`
+          );
+        }
         const alpha = Math.floor((n - 1) / 2);
         const cosPiN = Math.cos(Math.PI / n);
         const theta = (n * cosPiN) / (1.0 + cosPiN);
@@ -3782,24 +3792,29 @@ export function initPlateSolvers(scope = document) {
           rate = k === 1 ? alpha : Math.pow(Math.pow(c2, Math.floor(k / 2)) * Math.pow(alpha, k % 2), 1.0 / k);
         }
         const gap = Math.max(0.0, theta - rate);
-        if (barrierOut) {
-          barrierOut.textContent = n === 5
-            ? `${theta.toFixed(6)} (closed Θ(C_5) = √5)`
-            : `${theta.toFixed(6)} (upper bound ϑ(C_${n}))`;
+        const r0 = n === 5
+          ? (isEs ? `${theta.toFixed(6)} (cerrado Θ(C_5) = √5)` : `${theta.toFixed(6)} (closed Θ(C_5) = √5)`)
+          : (isEs ? `${theta.toFixed(6)} (cota superior ϑ(C_${n}))` : `${theta.toFixed(6)} (upper bound ϑ(C_${n}))`);
+        const r1 = isEs
+          ? `${rate.toFixed(6)} en n = ${n}, k = ${k}`
+          : `${rate.toFixed(6)} at n = ${n}, k = ${k}`;
+        const r2 = `${alpha} ≤ ${theta.toFixed(4)} ≤ ${alphaStar.toFixed(3)} ≤ ${chiBar}`;
+        let r3 = "";
+        if (n === 5) {
+          r3 = gap < 1e-6
+            ? (isEs ? `${gap.toFixed(6)} (CERRADO EN C_5)` : `${gap.toFixed(6)} (CLOSED ON C_5)`)
+            : k === 1
+              ? (isEs ? `${gap.toFixed(6)} (USO SIMPLE k = 1)` : `${gap.toFixed(6)} (SINGLE USE k = 1)`)
+              : (isEs
+                ? `${gap.toFixed(6)} (BLOQUE IMPAR k = ${k}; k PAR CIERRA LA BRECHA)`
+                : `${gap.toFixed(6)} (ODD BLOCK k = ${k}; EVEN k CLOSES GAP)`);
+        } else {
+          r3 = isEs ? `${gap.toFixed(6)} (BRECHA ABIERTA)` : `${gap.toFixed(6)} (OPEN GAP)`;
         }
-        if (fluxOut) fluxOut.textContent = `${rate.toFixed(6)} at n = ${n}, k = ${k}`;
-        if (ethOut) ethOut.textContent = `${alpha} ≤ ${theta.toFixed(4)} ≤ ${alphaStar.toFixed(3)} ≤ ${chiBar}`;
-        if (qedOut) {
-          if (n === 5) {
-            qedOut.textContent = gap < 1e-6
-              ? `${gap.toFixed(6)} (CLOSED ON C_5)`
-              : k === 1
-                ? `${gap.toFixed(6)} (SINGLE USE k = 1)`
-                : `${gap.toFixed(6)} (ODD BLOCK k = ${k}; EVEN k CLOSES GAP)`;
-          } else {
-            qedOut.textContent = `${gap.toFixed(6)} (OPEN GAP)`;
-          }
-        }
+        if (barrierOut) barrierOut.textContent = r0;
+        if (fluxOut) fluxOut.textContent = r1;
+        if (ethOut) ethOut.textContent = r2;
+        if (qedOut) qedOut.textContent = r3;
         const m13Dot = document.getElementById("tp-svg-math-point");
         if (m13Dot) {
           const pts = [[62, 152], [136, 126], [210, 98], [284, 72], [344, 50]];
@@ -3807,6 +3822,7 @@ export function initPlateSolvers(scope = document) {
           m13Dot.setAttribute("cx", String(pts[step][0]));
           m13Dot.setAttribute("cy", String(pts[step][1]));
         }
+        syncSvgStageTelemetry("m13", `C_${n}, k = ${k} · ϑ = ${theta.toFixed(4)} · ${r1}`);
         return;
       }
 
