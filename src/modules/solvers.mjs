@@ -4166,6 +4166,8 @@ export function initPlateSolvers(scope = document) {
       if (slug === "m11") {
         // Folio M.11: Euclidean delta-tube direction scaling (unit cylinder diameter delta in [0.005, 0.100])
         // and Riemann zeta zero-density exponents c(sigma)*(1 - sigma) (o(1) omitted) for sigma in [0.52, 0.98].
+        const langAttr = (document.documentElement && document.documentElement.getAttribute("lang")) || "en";
+        const isEs = langAttr.toLowerCase().startsWith("es");
         const dRaw = parseFloat(mathPrimeInput.value);
         const sRaw = parseFloat(mathClauseInput.value);
         const dMilli = Number.isFinite(dRaw) ? Math.max(5, Math.min(100, Math.round(dRaw * 1000))) : 20;
@@ -4191,15 +4193,21 @@ export function initPlateSolvers(scope = document) {
         const eBest = Math.min(eIng, eGm);
         const regime = sCent < 70 ? "Ingham < GM" : sCent === 70 ? "Ingham = GM" : "GM < Ingham";
 
-        const r0Text = `δ = ${dStr}: ⌊1/δ²⌋ = ${fmtComma(dirScale)} dirs · 2D slab πδ = ${slabVol.toFixed(4)} · dim_H = 3 (preprint)`;
+        const r0Text = isEs
+          ? `δ = ${dStr}: ⌊1/δ²⌋ = ${fmtComma(dirScale)} dirs · placa 2D πδ = ${slabVol.toFixed(4)} · dim_H = 3 (preprint)`
+          : `δ = ${dStr}: ⌊1/δ²⌋ = ${fmtComma(dirScale)} dirs · 2D slab πδ = ${slabVol.toFixed(4)} · dim_H = 3 (preprint)`;
         const r1Text = `σ = ${sStr}: GM ${eGm.toFixed(4)} · Ingham ${eIng.toFixed(4)} · Huxley ${eHux.toFixed(4)} (${regime})`;
         if (barrierOut) barrierOut.textContent = r0Text;
         if (fluxOut) fluxOut.textContent = r1Text;
         if (ethOut) {
-          ethOut.textContent = "Fixed Text · length x^(17/30+o(1)), 17/30 ≈ 0.5667 (Guth–Maynard abstract)";
+          ethOut.textContent = isEs
+            ? "Texto fijo · longitud x^(17/30+o(1)), 17/30 ≈ 0.5667 (resumen de Guth–Maynard)"
+            : "Fixed Text · length x^(17/30+o(1)), 17/30 ≈ 0.5667 (Guth–Maynard abstract)";
         }
         if (qedOut) {
-          qedOut.textContent = "Fixed Text · Not listed in anthropics/formal-math README (read 2026-11-14)";
+          qedOut.textContent = isEs
+            ? "Texto fijo · No listado en el README de anthropics/formal-math (leído 2026-11-14)"
+            : "Fixed Text · Not listed in anthropics/formal-math README (read 2026-11-14)";
         }
         if (qedBox) qedBox.setAttribute("data-alert", "false");
 
@@ -4230,7 +4238,9 @@ export function initPlateSolvers(scope = document) {
         }
         const expText = document.getElementById("tp-m11-exp-text");
         if (expText) {
-          expText.textContent = `σ = ${sStr} · Envelope min(Ingham, GM) = ${eBest.toFixed(4)} (${regime}) · Illustration, not data`;
+          expText.textContent = isEs
+            ? `σ = ${sStr} · Envolvente min(Ingham, GM) = ${eBest.toFixed(4)} (${regime}) · Ilustración, no datos`
+            : `σ = ${sStr} · Envelope min(Ingham, GM) = ${eBest.toFixed(4)} (${regime}) · Illustration, not data`;
         }
         syncSvgStageTelemetry("m11", `${r0Text} · ${r1Text}`);
         return;
@@ -4238,10 +4248,23 @@ export function initPlateSolvers(scope = document) {
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
+    const refreshBilingualMath = () => {
+      const active = getActiveSlug() || "m01";
+      if (active === "m09" || active === "m11") updateMath();
+    };
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-      window.addEventListener("tp-lang-change", () => {
-        const active = getActiveSlug() || "m01";
-        if (active === "m09") updateMath();
+      window.addEventListener("tp-lang-change", refreshBilingualMath);
+    }
+    if (
+      typeof MutationObserver === "function" &&
+      document.documentElement &&
+      document.documentElement.nodeType === 1 &&
+      (!document.documentElement.dataset || document.documentElement.dataset.tpMathLangObserved !== "true")
+    ) {
+      if (document.documentElement.dataset) document.documentElement.dataset.tpMathLangObserved = "true";
+      new MutationObserver(refreshBilingualMath).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"],
       });
     }
     if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m09" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();

@@ -477,6 +477,17 @@ CHECKERS: dict[str, dict] = {
             ("width of the shape halfway", "1.15", "default_summary.sigma_midpoint", "{:.2f}"),
         ],
     },
+    "skills/math/m11/verify_m11_kakeya_zero_density.py": {
+        "title": 'The 3D Kakeya Preprint of Wang and Zahl and the Guth–Maynard Zero-Density Estimate',
+        "page": "math/m11/",
+        "expected": [
+            ("Guth–Maynard zero-density exponent at σ = 0.75", "0.5769", "default_state.e_gm", "{:.4f}"),
+            ("Ingham & Huxley zero-density exponent at σ = 0.75", "0.6000", "default_state.e_ingham", "{:.4f}"),
+            ("Ingham–Guth–Maynard crossover exponent at σ = 0.70", "0.6923", "crossover_070.e_gm", "{:.4f}"),
+            ("direction count scale at δ = 0.020", "2,500", "default_state.dir_scale", "{:,}"),
+            ("planar unit-slab volume πδ at δ = 0.020", "0.0628", "default_state.slab_vol", "{:.4f}"),
+        ],
+    },
     "skills/math/m13/verify_m13_shannon_capacity.py": {
         "title": 'Shannon Zero-Error Graph Capacity, Lovász Theta Sandwich & the Open Seven-Cycle Gap',
         "page": "math/m13/",

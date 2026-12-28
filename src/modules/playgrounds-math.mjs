@@ -1402,7 +1402,7 @@ function m10(pg) {
 // =========================================================================
 function m11(pg) {
   let shape = "deltoid";
-  let angle = 0.4;
+  let angle = (24 * Math.PI) / 180;
   let trails = [];
 
   pg.addToggleGroup({
@@ -1435,23 +1435,38 @@ function m11(pg) {
     },
   });
 
+  const SQRT3_HALF = Math.sqrt(3) * 0.5;
+  const TRI_NORMALS = [
+    [0, 1],
+    [-SQRT3_HALF, -0.5],
+    [SQRT3_HALF, -0.5],
+  ];
+
   function needleEndpoints(th) {
     const cx = 310;
     const cy = 205;
     const half = 95;
+    const ux = Math.cos(th);
+    const uy = Math.sin(th);
     if (shape === "disk") {
-      return [cx - half * Math.cos(th), cy - half * Math.sin(th), cx + half * Math.cos(th), cy + half * Math.sin(th)];
+      return [cx - half * ux, cy - half * uy, cx + half * ux, cy + half * uy];
     }
     if (shape === "triangle") {
-      const ox = 28 * Math.cos(2 * th);
-      const oy = 28 * Math.sin(2 * th);
-      return [cx + ox - half * Math.cos(th), cy + oy - half * Math.sin(th), cx + ox + half * Math.cos(th), cy + oy + half * Math.sin(th)];
+      // Smooth Chebyshev-center rotation inside a height-2*half equilateral triangle (Pal 1921)
+      let mx = cx;
+      let my = cy;
+      for (const [vx, vy] of TRI_NORMALS) {
+        const proj = Math.abs(ux * vx + uy * vy);
+        mx -= (2 / 3) * half * proj * vx;
+        my -= (2 / 3) * half * proj * vy;
+      }
+      return [mx - half * ux, my - half * uy, mx + half * ux, my + half * uy];
     }
-    // 3-cusp deltoid sliding center along hypocycloid
-    const shift = 46;
-    const mx = cx + shift * Math.cos(2 * th);
-    const my = cy - shift * Math.sin(2 * th);
-    return [mx - half * Math.cos(th), my - half * Math.sin(th), mx + half * Math.cos(th), my + half * Math.sin(th)];
+    // 3-cusp Steiner deltoid: tangent chords P_+ = D(-th), P_- = D(pi - th) have exact length 4a = 2*half
+    const a = half * 0.5;
+    const mx = cx + a * Math.cos(2 * th);
+    const my = cy - a * Math.sin(2 * th);
+    return [mx - half * ux, my - half * uy, mx + half * ux, my + half * uy];
   }
 
   function syncInsight() {
@@ -1463,6 +1478,20 @@ function m11(pg) {
     );
   }
   syncInsight();
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+      const snappedDeg = (Math.round(((angle * 180) / Math.PI) / 3) * 3 + 360) % 360;
+      const nextDeg = (snappedDeg + (ev.key === "ArrowRight" ? 6 : 354)) % 360;
+      angle = (nextDeg * Math.PI) / 180;
+      trails.push(angle);
+      if (trails.length > 120) trails.shift();
+      aSlider.setValue(nextDeg);
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
 
   pg.onPointer({
     down: rotateTo,
@@ -1494,12 +1523,11 @@ function m11(pg) {
     if (shape === "disk") {
       pg.c2d.arc(cx, cy, half, 0, Math.PI * 2);
     } else if (shape === "triangle") {
-      // Equilateral triangle boundary sized to height = 2*half
-      const hTri = half * 2;
-      const side = (2 * hTri) / Math.sqrt(3);
-      pg.c2d.moveTo(cx, cy - half * 1.15);
-      pg.c2d.lineTo(cx + side * 0.56, cy + half * 0.85);
-      pg.c2d.lineTo(cx - side * 0.56, cy + half * 0.85);
+      // Exact equilateral triangle of altitude H = 2*half centered at centroid (cx, cy)
+      const halfBase = (2 * half) / Math.sqrt(3);
+      pg.c2d.moveTo(cx, cy - (4 / 3) * half);
+      pg.c2d.lineTo(cx + halfBase, cy + (2 / 3) * half);
+      pg.c2d.lineTo(cx - halfBase, cy + (2 / 3) * half);
       pg.c2d.closePath();
     } else {
       // 3-cusp deltoid hypocycloid envelope for unit segment (a = half/2 = 47.5)
