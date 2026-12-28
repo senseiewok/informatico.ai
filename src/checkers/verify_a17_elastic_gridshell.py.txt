@@ -41,9 +41,27 @@ import contextlib
 import io
 import json
 import math
+import re
 import sys
+import tempfile
+from html.parser import HTMLParser
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
 
 # ---- from skills/architecture/a17/verify_a17_elastic_gridshell.py ----
+
+_UP = Path((_HOME / "skills/architecture/a17/verify_a17_elastic_gridshell.py")).resolve().parents
+
+ROOT = _UP[min(3, len(_UP) - 1)]
+
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no site pages to compare with
+
+PAGES = (
+    ROOT / "src" / "architecture" / "a17" / "index.html",
+    ROOT / "src" / "es-mx" / "architecture" / "a17" / "index.html",
+)
+
+SOLVERS_MJS = ROOT / "src" / "modules" / "solvers.mjs"
 
 VALID_DEFECTS = ("", "crown-only-forming", "rigid-steiner-lock", "unlocked-slip")
 
@@ -534,6 +552,65 @@ def format_readouts(res: dict[str, float | bool | str]) -> tuple[str, str, str, 
     return r0, r1, r2, r3
 
 
+class _ReadoutStripParser(HTMLParser):
+    """Extract text inside .tp-readout-strip .tp-readout-v without regex tag filters."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.strip_depth = 0
+        self.val_depth = 0
+        self.buf: list[str] = []
+        self.values: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        classes = set((dict(attrs).get("class") or "").split())
+        if self.strip_depth > 0:
+            self.strip_depth += 1
+        elif "tp-readout-strip" in classes:
+            self.strip_depth = 1
+        if self.strip_depth > 0:
+            if self.val_depth > 0:
+                self.val_depth += 1
+            elif "tp-readout-v" in classes:
+                self.val_depth = 1
+                self.buf = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.val_depth > 0:
+            self.val_depth -= 1
+            if self.val_depth == 0:
+                self.values.append(" ".join("".join(self.buf).split()))
+        if self.strip_depth > 0:
+            self.strip_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self.val_depth > 0:
+            self.buf.append(data)
+
+
+def check_html_and_solver_parity(ref: dict[str, float | bool | str]) -> list[str]:
+    errs: list[str] = []
+    expected = list(format_readouts(ref))
+    for page in PAGES:
+        if not page.is_file():
+            errs.append(f"Missing built HTML page: {page.relative_to(ROOT).as_posix()}")
+            continue
+        parser = _ReadoutStripParser()
+        parser.feed(page.read_text(encoding="utf-8"))
+        if parser.values != expected:
+            errs.append(
+                f"{page.relative_to(ROOT).as_posix()} readout mismatch: got {parser.values!r}, expected {expected!r}"
+            )
+    if SOLVERS_MJS.is_file():
+        js_txt = SOLVERS_MJS.read_text(encoding="utf-8")
+        m_kg = re.search(r"A17_MAX_KAPPA_G\s*=\s*([0-9.eE+-]+)", js_txt)
+        if not m_kg or abs(float(m_kg.group(1)) - REF_MAX_KAPPA_G_M_INV) > 1e-14:
+            errs.append(f"solvers.mjs A17_MAX_KAPPA_G missing or drifted from {REF_MAX_KAPPA_G_M_INV:.17f}")
+    else:
+        errs.append("Missing src/modules/solvers.mjs")
+    return errs
+
+
 def run_checks(planted_defect: str = "") -> dict[str, object]:
     if isinstance(planted_defect, bool) or not isinstance(planted_defect, str) or planted_defect not in VALID_DEFECTS:
         raise ValueError(f"planted_defect must be one of {VALID_DEFECTS!r}")
@@ -589,7 +666,9 @@ def run_checks(planted_defect: str = "") -> dict[str, object]:
     if abs(float(unlocked["sf_buckling"]) - 1.59) > 0.01 or bool(unlocked["within_buckling"]):
         failures.append(f"Unlocked K_ser = 0 should fail buckling at SF = 1.59, got {unlocked['sf_buckling']:.4f}")
 
-    # 5. HTML & JS parity when pages exist (skipped cleanly only if planted_defect is active? No: run always!).
+    # 5. HTML & JS parity when pages exist (skipped when planted_defect alters ref readouts).
+    if IN_REPO and not planted_defect:
+        failures.extend(check_html_and_solver_parity(ref))
 
     return {
         "status": "FAIL" if failures else "PASS",

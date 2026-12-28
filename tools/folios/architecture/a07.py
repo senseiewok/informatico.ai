@@ -81,8 +81,8 @@ FOLIO = {
         'reflectance R_∞ = 1 / (1 + K/S + √((K/S)² + 2 K/S)) = 0.3889 (0.389 rounded).',
         'Stage 3 (Collapsed Radiosity Series, cf. Goral et al. 1984, DOI 10.1145/800031.808601): With '
         'assumed return F_12 = 0.61, 1 / (1 − R_∞ F_12) − 1 gives +31.1% (illustrative model).',
-        'Stage 4 (Direct Beam Tilt & Parallax): Collimated rays at θ_sun = 42.0° give vertical-to-horizontal '
-        'irradiance ratio cot θ_sun = 1.11; Torres de Satélite rise to ~52 m (DOI 10.1111/j.1531-314X.2008.00234.x).',
+        'Stage 4 (Direct Beam Tilt & Parallax): Section-plane rays at θ_sun = 42.0° give vertical-to-horizontal '
+        'ratio cot θ_sun = 1.11; Torres de Satélite rise to ~52 m (DOI 10.1111/j.1531-314X.2008.00234.x).',
     ],
     'readouts': [
         {'label': 'Kubelka–Munk Reflectance (R_∞, Model)', 'value': '0.389 (at K/S = 0.48, model)'},
@@ -208,17 +208,17 @@ LONGFORM_DATA = {
      "1953 manifesto framed 'emotional architecture', shaped his palette and spatial work. Across Casa "
      'Estudio (1948), Torres de Satélite (1957–58, with Goeritz), Cuadra San Cristóbal (1966–68), and '
      'Casa Gilardi (1975–1977), Barragán paired large Rosa Mexicano, cobalt, and ochre planes. At Black '
-     'Mountain College and Yale, Josef Albers (1963) showed through classroom exercises that apparent '
+     'Mountain College and Yale, Josef Albers (1963) showed in class that apparent '
      'hue and lightness depend on surrounding surfaces.'
      '\n\n'
      "Sources for this account: Zanco (2001) for Barragán's training, houses, and palette; Barragán "
      '(1980) for the speech; Pelletier (2008, DOI 10.1111/j.1531-314X.2008.00234.x) for Goeritz and '
      'Torres de Satélite. The dominant wavelengths assigned here (about 615 nm, 465 nm, and 582 nm) '
      'are illustrative model choices, not yet measured in the buildings. In physical rendering, '
-     'diffuse inter-reflection follows Kubelka–Munk two-flux scattering (Kubelka 1948, DOI '
-     '10.1364/JOSA.38.000448; Kubelka 1954, DOI 10.1364/JOSA.44.000330) coupled to the Fredholm '
-     'radiosity integral B(x, λ) = E(x, λ) + ρ(x, λ) ∫ B(y, λ) F(x, y) dA_y (Goral et al. 1984, DOI '
-     '10.1145/800031.808601; Cohen & Greenberg 1985, DOI 10.1145/325165.325171).'
+     'diffuse inter-reflection pairs Kubelka–Munk two-flux scattering (Kubelka 1948, DOI '
+     '10.1364/JOSA.38.000448; Kubelka 1954, DOI 10.1364/JOSA.44.000330) with Fredholm enclosure '
+     'radiosity (Goral et al. 1984, DOI 10.1145/800031.808601; Cohen & Greenberg 1985, DOI '
+     '10.1145/325165.325171).'
  ),
     'act1_stakes': (
         'Carbonated aerial and hydraulic lime mortars form porous calcite (Cultrone et al. 2005, DOI '
@@ -290,7 +290,7 @@ LONGFORM_DATA = {
         'B(x, λ) = E(x, λ) + ρ(x, λ) ∫ B(y, λ) F(x, y) dA_y (Goral et al. 1984, DOI 10.1145/800031.808601), '
         'two-surface round-trip attenuation scales as ρ_1 ρ_2 F_12 F_21; collapsing the partner return into one '
         'assumed scalar F_12 = 0.61 (idealizing water as Lambertian) yields 1 / (1 − R_∞ F_12) = 1.3111 (+31.1%). '
-        'For collimated rays aligned with the wall normal, vertical-to-horizontal direct irradiance equals '
+        'For collimated rays in the wall-normal vertical plane, vertical-to-horizontal irradiance equals '
         'cot θ_sun (1.11 at 42.0°), while 615/465/582 nm and Readout 4 are fixed model text.'
     ),
     'act2_deepening': (
@@ -324,7 +324,7 @@ LONGFORM_DATA = {
         'mortar mix and makes no claim about health or clinical outcomes.'
     ),
     'cf_bridge': (
-        'Cross-pillar optics thread linking architectural diffuse scattering (Barragán 1980; Albers 1963; Coelho '
+        'Cross-pillar optics thread linking architectural color and space (Barragán 1980; Albers 1963; Coelho '
         '2015, DOI 10.4000/ambiances.606) with Folio P.08 thin-film interference and Folio M.08 MacAdam color-matching '
         'ellipses (DOI 10.1364/JOSA.32.000247; Scite index, Nicholson et al. 2021, DOI 10.1162/qss_a_00146). '
         'It makes no health claim.'
@@ -340,7 +340,8 @@ LONGFORM_DATA = {
         'Albers, J. (1963). Interaction of Color. Yale University Press, New Haven.',
         'Zanco, F. (Ed.). (2001). Luis Barragán: The Quiet Revolution. Barragan Foundation / Vitra Design Museum.',
         'Goral, C. M., Torrance, K. E., Greenberg, D. P., & Battaile, B. (1984). Modeling the interaction of light '
-        'between diffuse surfaces. Proc. SIGGRAPH 84. DOI: 10.1145/800031.808601.',
+        'between diffuse surfaces. Proceedings of the 11th annual conference on Computer graphics and interactive '
+        'techniques, 213–222. DOI: 10.1145/800031.808601.',
         'Cohen, M. F., & Greenberg, D. P. (1985). The hemi-cube. ACM SIGGRAPH Computer Graphics. '
         'DOI: 10.1145/325165.325171.',
         'Cultrone, G., Sebastián, E., & Ortega Huertas, M. (2005). Forced and natural carbonation of lime-based '
@@ -451,6 +452,11 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — Un muro rojo que sale de una albe
      'obra ni un método de diseño arquitectónico.'
  ),
     'deep_es': '',
+    'bridge_es': (
+        'Hilo óptico entre pilares que vincula color y espacio arquitectónico (Barragán 1980; Albers 1963; Coelho '
+        '2015) con interferencia en P.08 y elipses de MacAdam en M.08 (MacAdam 1942; índice Scite, Nicholson et al. '
+        '2021). No afirma efectos sobre la salud.'
+    ),
     'act1_dropcap_es': (
      'Un muro rojo, separado de los demás, sale del agua de una alberca interior, frente a muros '
      'azules. Es la Casa Gilardi, en la colonia San Miguel Chapultepec de la Ciudad de México, una casa '
@@ -469,18 +475,17 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — Un muro rojo que sale de una albe
      'paleta y en su trabajo con el espacio. En la Casa Estudio (1948), las Torres de Satélite '
      '(1957–58, con Goeritz), la Cuadra San Cristóbal (1966–68) y la Casa Gilardi (1975–1977), Barragán '
      'combinó grandes planos en Rosa Mexicano, cobalto y ocre. En el Black Mountain College y en Yale, '
-     'Josef Albers (1963) demostró mediante ejercicios de clase que el tono y la luminosidad aparentes '
-     'dependen de las superficies circundantes.'
+     'Josef Albers (1963) mostró en clase que el tono y la luminosidad aparentes '
+     'dependen de las superficies vecinas.'
      '\n\n'
-     'Fuentes de este relato: Zanco (2001) para la formación, las casas y la paleta de Barragán; '
-     'Barragán (1980) para el discurso; Pelletier (2008, DOI 10.1111/j.1531-314X.2008.00234.x) para '
-     'Goeritz y las Torres de Satélite. Las longitudes de onda dominantes asignadas aquí '
-     '(aproximadamente 615 nm, 465 nm y 582 nm) son elecciones ilustrativas del modelo, no mediciones '
-     'reales de los edificios. En el renderizado físico, la interreflexión difusa sigue la dispersión '
-     'de dos flujos de Kubelka–Munk (Kubelka 1948, DOI 10.1364/JOSA.38.000448; Kubelka 1954, DOI '
-     '10.1364/JOSA.44.000330) vinculada a la integral de radiosidad de Fredholm B(x, λ) = E(x, λ) + '
-     'ρ(x, λ) ∫ B(y, λ) F(x, y) dA_y (Goral et al. 1984, DOI 10.1145/800031.808601; Cohen & Greenberg '
-     '1985, DOI 10.1145/325165.325171).'
+     'Fuentes: Zanco (2001) sobre formación, casas y paleta de Barragán; '
+     'Barragán (1980) sobre el discurso; Pelletier (2008, DOI 10.1111/j.1531-314X.2008.00234.x) sobre '
+     'Goeritz y Torres de Satélite. Las longitudes de onda aquí '
+     '(~615 nm, 465 nm y 582 nm) son elecciones ilustrativas del modelo, no mediciones '
+     'en obra. En renderizado físico, la interreflexión difusa une dispersión '
+     'de Kubelka–Munk (Kubelka 1948, DOI 10.1364/JOSA.38.000448; Kubelka 1954, DOI '
+     '10.1364/JOSA.44.000330) y radiosidad de Fredholm (Goral et al. 1984, DOI 10.1145/800031.808601; '
+     'Cohen & Greenberg 1985, DOI 10.1145/325165.325171).'
  ),
     'act1_stakes_es': (
         'Los morteros de cal aérea e hidráulica carbonatan en calcita porosa (Cultrone et al. 2005, DOI '
@@ -512,9 +517,10 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — Un muro rojo que sale de una albe
         'calcita dispersa luz con coeficiente S y el pigmento absorbe con coeficiente K. Para una capa mate '
         'ópticamente gruesa, Kubelka (1948, DOI 10.1364/JOSA.38.000448) da R_∞ = 1 / (1 + K/S + √((K/S)² + 2 K/S)), '
         'es decir 0.3889 (0.389 redondeado) en K/S = 0.48. En radiosidad difusa B(x, λ) = E(x, λ) + ρ(x, λ) ∫ '
-        'B(y, λ) F(x, y) dA_y (Goral et al. 1984, DOI 10.1145/800031.808601), al concentrar el retorno en '
-        'F_12 = 0.61 supuesto se obtiene 1 / (1 − R_∞ F_12) = 1.3111 (+31.1%). Para rayos colimados frente al '
-        'muro, la razón directa muro/alberca vale cot θ_sun (1.11 a 42.0°), y 615/465/582 nm con la Lectura 4 son fijos.'
+        'B(y, λ) F(x, y) dA_y (Goral et al. 1984, DOI 10.1145/800031.808601), la ida y vuelta escala como '
+        'ρ_1 ρ_2 F_12 F_21; al concentrar el retorno en F_12 = 0.61 supuesto (idealizando el agua como lambertiana) '
+        'da 1 / (1 − R_∞ F_12) = 1.3111 (+31.1%). En el plano normal al muro, la razón muro/alberca vale '
+        'cot θ_sun (1.11 a 42.0°), y 615/465/582 nm con la Lectura 4 son fijos.'
     ),
     'act2_deepening_es': (
         'Entre 380 y 780 nm (Ruppertsberg & Bloj 2008, DOI 10.3758/BRM.40.1.304), bajar θ_sun eleva cot θ_sun '
@@ -535,15 +541,15 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — Un muro rojo que sale de una albe
         'Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124). Este folio explicativo no especifica '
         'mezclas de obra ni afirma efectos clínicos o de salud.'
     ),
-    'disc_body_es': 'Al combinar la ley de dispersión de dos flujos de Paul Kubelka (1948, DOI 10.1364/JOSA.38.000448), la radiosidad difusa (Goral et al. 1984, DOI 10.1145/800031.808601) y la Interacción del Color de Josef Albers (1963), este folio modela cómo los muros mate en habitaciones como Casa Gilardi inter-reflejan la luz: R_∞ = 0.389 con K/S = 0.48 y una ganancia por rebote ilustrativa de +31.1% con F_12 = 0.61. No se midió ningún edificio.',
+    'disc_body_es': 'Combinando dispersión de Kubelka (1948, DOI 10.1364/JOSA.38.000448), radiosidad difusa (Goral et al. 1984, DOI 10.1145/800031.808601) e Interacción del Color de Albers (1963), este folio modela muros mate como en Casa Gilardi: R_∞ = 0.389 en K/S = 0.48 y rebote ilustrativo de +31.1% con F_12 = 0.61. No se midió ningún edificio.',
     'steps_es': [
-        'Etapa 1 (Filtrado Espectral del Pasillo, λ ≈ 582 nm): En Casa Gilardi (1975–1977; Zanco 2001), la luz natural que pasa por los vidrios amarillos pierde la luz azul de onda corta; aproximadamente 582 nm es una longitud de onda dominante ilustrativa.',
+        'Etapa 1 (Filtrado del pasillo, λ ≈ 582 nm): En Casa Gilardi (1975–1977; Zanco 2001), la luz tras vidrios amarillos pierde onda corta azul; ~582 nm es una longitud dominante ilustrativa.',
         'Etapa 2 (Reflectancia Kubelka–Munk, DOI 10.1364/JOSA.38.000448): En K/S = 0.48, la capa mate gruesa da '
         'R_∞ = 1 / (1 + K/S + √((K/S)² + 2 K/S)) = 0.3889 (0.389 redondeado).',
         'Etapa 3 (Serie de radiosidad, cf. Goral et al. 1984, DOI 10.1145/800031.808601): Con F_12 = 0.61 '
         'supuesto, 1 / (1 − R_∞ F_12) − 1 da +31.1% (modelo ilustrativo).',
-        'Etapa 4 (Inclinación solar y paralaje): A θ_sun = 42.0°, la razón directa muro/alberca vale cot θ_sun '
-        '= 1.11; Torres de Satélite alcanza ~52 m (DOI 10.1111/j.1531-314X.2008.00234.x).',
+        'Etapa 4 (Inclinación solar y paralaje): En el plano normal a θ_sun = 42.0°, la razón muro/alberca vale '
+        'cot θ_sun = 1.11; Torres de Satélite alcanza ~52 m (DOI 10.1111/j.1531-314X.2008.00234.x).',
     ],
     'rules_es': [
         'Alcance explicativo — explicación óptica, no especificación de estuco ni método de diseño arquitectónico; '
@@ -551,15 +557,15 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — Un muro rojo que sale de una albe
         'Reflectancia Kubelka–Munk — calcula R_inf = 1 / (1 + x + sqrt(x^2 + 2x)) para x = K/S > 0 (Kubelka '
         '1948, DOI 10.1364/JOSA.38.000448), dando 0.389 en K/S = 0.48.',
         'Radiosidad simplificada y texto fijo — 1 / (1 - R_inf * F_12) - 1 (+31.1% en F_12 = 0.61) idealiza '
-        'planos mate (cf. Goral et al. 1984, DOI 10.1145/800031.808601); cot(theta_sun) inclina el haz y la '
-        'Lectura 4 es texto fijo.',
+        'planos mate (cf. Goral et al. 1984, DOI 10.1145/800031.808601); cot(theta_sun) inclina el haz y 615/465 nm '
+        'con la Lectura 4 son texto fijo.',
     ],
     'walkthrough_es': [
         'Experimento 1 (Elevación solar θ_sun): Recorre θ_sun de 18.0° (cot θ_sun = 3.08) a 68.0° (cot θ_sun = '
         '0.40) para inclinar el haz SVG sobre el muro Rosa Mexicano y la alberca.',
         'Experimento 2 (Relación Kubelka–Munk K/S): Cambia K/S de 0.12 (R_∞ = 0.616, rebote +60.1%) a 1.40 '
         '(R_∞ = 0.218, rebote +15.4%) según Kubelka (1948, DOI 10.1364/JOSA.38.000448).',
-        'Experimento 3 (Secuencia de Cuatro Etapas): Sigue la secuencia de filtrado del pasillo, dispersión de Kubelka–Munk, rebote de radiosidad (Goral et al. 1984, DOI 10.1145/800031.808601) y el paralaje de las Torres de Satélite (Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x).',
+        'Experimento 3 (Cuatro Etapas): Sigue filtrado del pasillo, dispersión Kubelka–Munk, rebote de radiosidad (Goral et al. 1984, DOI 10.1145/800031.808601) y paralaje en Torres de Satélite (Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x).',
     ],
     'distill_diagram_es': {
         'analogy_title': 'Flor Amarilla y Patio Mate',

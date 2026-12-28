@@ -173,11 +173,11 @@ class M09SolverAndGroundingParityTests(unittest.TestCase):
         es_counter.feed(es_txt)
         en_words = sum(len(p.split()) for p in en_counter.p_texts)
         es_words = sum(len(p.split()) for p in es_counter.p_texts)
-        # Strictly shorter than pre-improve baselines (4,696 EN / 5,086 ES) while >= 2,350 (Law 21)
+        # Strictly shorter than post-quiz-removal origin/main baselines (2,520 EN / 2,818 ES) while >= 2,350 (Law 21)
         self.assertGreaterEqual(en_words, 2350)  # lowered 2026-12-26: the quizzes and shared filler these pages were first counted with are gone
-        self.assertLess(en_words, 4696)
+        self.assertLess(en_words, 2520)
         self.assertGreaterEqual(es_words, 2550)
-        self.assertLess(es_words, 5086)
+        self.assertLess(es_words, 2818)
         self.assertGreaterEqual(len(en_counter.p_texts), 45)
         self.assertGreaterEqual(len(es_counter.p_texts), 45)
 
@@ -262,7 +262,7 @@ class M09SolverAndGroundingParityTests(unittest.TestCase):
         grid = [
             (round(k * 0.05, 2), round(0.01 + ((k * 7) % 50) * 0.01, 2))
             for k in range(21)
-        ] + [(0.50, 0.05), (0.85, 0.30), (0.15, 0.02), (0.15, 0.03), (0.504, 0.046), (1.00, 0.50)]
+        ] + [(0.50, 0.05), (0.85, 0.30), (0.15, 0.02), (0.15, 0.03), (0.504, 0.046), (0.145, 0.145), (0.285, 0.285), (1.00, 0.50)]
         js_harness = f"""
 import {{ initPlateSolvers }} from {json.dumps(SOLVERS_JS.as_uri())};
 

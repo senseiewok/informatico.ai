@@ -453,9 +453,15 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     # 50-step Sinkhorn sweep across epsilon in [0.01, 0.50] + regime-label bias consistency
     prev_cost = 1.0 / 30.0
     prev_iters = 10_000
+    st_001: dict[str, Any] | None = None
+    st_050: dict[str, Any] | None = None
     for k in range(1, 51):
         eps = round(k * 0.01, 2)
         st_k = evaluate_m09_state(0.50, eps, planted_defect=planted_defect)
+        if k == 1:
+            st_001 = st_k
+        elif k == 50:
+            st_050 = st_k
         if st_k["sinkhorn_marginal_error"] >= 1.0e-12:
             errs.append(f"Sinkhorn failed convergence at eps={eps:.2f}: err={st_k['sinkhorn_marginal_error']:.2e}")
             break
@@ -474,8 +480,21 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         prev_cost = st_k["sinkhorn_transport_cost"]
         prev_iters = st_k["sinkhorn_iterations"]
 
+    if abs(st0["sinkhorn_lp_cost"] - 1.0 / 30.0) > 1.0e-12:
+        errs.append(f"expected exact 4-bin LP cost 1/30, got {st0['sinkhorn_lp_cost']}")
     if st0["sinkhorn_iterations"] != 96:
         errs.append(f"expected 96 Sinkhorn steps at default eps=0.05, got {st0['sinkhorn_iterations']}")
+    if round_half_up(st0["sinkhorn_transport_cost"], 4) != "0.0362":
+        errs.append(f"expected default Sinkhorn cost 0.0362, got {st0['sinkhorn_transport_cost']:.6f}")
+    if round_half_up(st0["sinkhorn_bias"], 4) != "0.0029":
+        errs.append(f"expected default Sinkhorn bias +0.0029, got {st0['sinkhorn_bias']:.6f}")
+    if st_001 is not None and st_001["sinkhorn_iterations"] != 145:
+        errs.append(f"expected 145 Sinkhorn steps at eps=0.01, got {st_001['sinkhorn_iterations']}")
+    if st_050 is not None:
+        if st_050["sinkhorn_iterations"] != 13:
+            errs.append(f"expected 13 Sinkhorn steps at eps=0.50, got {st_050['sinkhorn_iterations']}")
+        if round_half_up(st_050["sinkhorn_bias"], 4) != "0.1021":
+            errs.append(f"expected +0.1021 Sinkhorn bias at eps=0.50, got {st_050['sinkhorn_bias']:.6f}")
 
     return {
         "status": "PASS" if not errs else "FAIL",

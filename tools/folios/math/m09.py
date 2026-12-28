@@ -76,8 +76,8 @@ FOLIO = {'folio_id': 'M.09',
            'Stage 3 (Benamou–Brenier Geodesic, DOI 10.1007/s002110050002): Minimizing ½∬ ρ|v|² dx '
            'dt = ½W_2² under ∂_t ρ + ∇·(ρv) = 0 gives v = ∇ψ and ∂_t ψ + ½|∇ψ|² = 0 (DOI '
            '10.1006/aima.1997.1634).',
-           'Stage 4 (Log-Sinkhorn Scaling, arXiv:1306.0895): Penalty ε KL(π || μ_0⊗μ_1) on the '
-           '4-bin [0, 1] grid (LP cost 1/30) converges in 96 steps at ε = 0.05 with bias +0.0029.'],
+           'Stage 4 (Log-Sinkhorn, arXiv:1306.0895; Peyré & Cuturi 2019): Penalty ε KL(π || μ_0⊗μ_1) '
+           'on 4 bins in [0, 1] (LP cost 1/30) converges in 96 steps at ε = 0.05 with bias +0.0029.'],
  'readouts': [{'label': 'Squared Wasserstein Distance (W_2², model)',
                'value': 'W_2²(0→0.50) = 1.20 (full W_2² = 4.82, model)'},
               {'label': 'McCann Geodesic State (m_t, σ_t, model)',
@@ -119,10 +119,10 @@ FOLIO = {'folio_id': 'M.09',
                      'Phi (DOI 10.1002/cpa.3160440402), and interpolate both mean m_t = (1-t)m_0 + '
                      't m_1 and spread along 1D McCann paths (DOI 10.1006/aima.1997.1634; DOI '
                      '10.1016/j.exmath.2018.01.002).',
-                     'Under the stated assumptions, stabilize Sinkhorn updates in the log domain '
-                     'for small epsilon > 0, check L1 marginal error against 1e-12 with its '
-                     'O(epsilon) bias caveat, and keep simulated 4-bin counts distinct from '
-                     'high-D data (arXiv:1306.0895).']},
+                     'Stabilize Sinkhorn updates in the log domain for small epsilon > 0, check L1 '
+                     'marginal error against 1e-12 with its O(epsilon) bias caveat, and keep '
+                     'simulated 4-bin counts distinct from high-D data (arXiv:1306.0895; Peyré & '
+                     'Cuturi 2019).']},
  'revisions': [{'edition': 'REV 1.1',
                 'date': '2026-11-14',
                 'summary': 'REV 1.1 (Redated 2026-11-14): Grounding revision. W_2² = 4.82, σ_t = '
@@ -199,8 +199,8 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
                 'al. (2023, arXiv:2210.02747) paired displacement paths with simulation-free Flow '
                 'Matching on ImageNet. Schiebinger et al. (2019, DOI 10.1016/j.cell.2019.01.006) '
                 'used optimal transport on 315,000 single-cell profiles over 18 days to estimate '
-                'reprogramming trajectories; how far such models might help in other tissues is '
-                'untested and not verified here.',
+                'reprogramming trajectories; how far such models help in other tissues is '
+                'untested here.',
  'pullquote': '"Benamou and Brenier recast quadratic Wasserstein-2 mass transfer as a pressureless '
               'fluid flow whose particles move along straight characteristics guided by a '
               'Hamilton–Jacobi potential."',
@@ -239,16 +239,16 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
                    'vanishes on Lebesgue-null sets (Brenier 1991, DOI 10.1002/cpa.3160440402), '
                    'with det(D²Φ) = f / (g ∘ ∇Φ) for smooth positive densities. On our simulated '
                    '4-bin grid x_i = i/3 (μ_0 = [0.15, 0.35, 0.35, 0.15], μ_1 = [0.10, 0.25, 0.40, '
-                   '0.25], LP cost 1/30, approximately 0.0333), log-Sinkhorn (arXiv:1306.0895) at '
-                   'tolerance 10⁻¹² takes 96 steps at ε = 0.05 (cost 0.0362, bias +0.0029), '
-                   'suggesting faster convergence with larger ε.',
+                   '0.25], LP cost 1/30 ≈ 0.0333), log-Sinkhorn (arXiv:1306.0895; Peyré & Cuturi '
+                   '2019) at tolerance 10⁻¹² takes 96 steps at ε = 0.05 (cost 0.0362, bias '
+                   '+0.0029), suggesting faster convergence at larger ε.',
  'act2_analogy': 'Everyday analogy: Raking fallen leaves across a yard into a compost bin shows '
                  'coordinated transport. A blower scatters dry leaves into wide clouds. When rakes '
                  'advance together, each leaf travels a straight lane with minimal effort. Where '
                  'the analogy stops: leaves are rigid solids pushed by hand, whereas '
                  'Benamou–Brenier transport evolves a pressureless density and Sinkhorn '
                  'regularization blurs mass across neighbors.',
- 'act2_plain_primer': 'Two sliders drive the simulated model below under the stated assumptions. '
+ 'act2_plain_primer': 'Two sliders drive the simulated model below. '
                       'McCann Geodesic Transport Time sweeps transport time from 0.00 to 1.00 '
                       'between the two reference bell curves, updating the sub-arc squared '
                       'distance, mean, spread, and moving wave packet. Sinkhorn Entropic '
@@ -267,11 +267,11 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
                      'threshold_title': 'Displacement Geodesic vs. Mixture Spread',
                      'threshold_pass': '1D Gaussian displacement path keeps symmetric Gaussian '
                                        'spread σ_0.5 = 1.15',
-                     'threshold_fail': 'Linear mixture ½μ_0 + ½μ_1 inflates spread to σ_mix = '
+                     'threshold_fail': 'Linear mixture ½μ_0 + ½μ_1 inflates spread to σ_mix ≈ '
                                        '1.59 (two peaks when far apart)'},
- 'walkthrough': ['Experiment 1 (Transport Time Slider): Sweep t_geo across 0.00–1.00 to move '
-                 '(m_t, σ_t) from (−1.05, 0.83) through (0.00, 1.15) to (1.05, 1.47) with '
-                 'W_2²(0→t) = t²·4.82.',
+ 'walkthrough': ['Experiment 1 (Transport Time Slider): Sweep t_geo over 0–1 to move (m_t, σ_t) '
+                 'from (−1.05, 0.83) through (0.00, 1.15) to (1.05, 1.47) with W_2²(0→t) = '
+                 '4.8196·t².',
                  'Experiment 2 (Entropic Regularization Slider): Vary eps_reg from 0.01 to 0.50 '
                  'to watch simulated 4-bin log-Sinkhorn drop from 145 to 13 steps while bias '
                  'rises from <10⁻⁴ (for ε ≤ 0.02) to +0.1021.',
@@ -282,8 +282,7 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
                   'simulation-free Flow Matching for continuous normalizing flows. In civil '
                   'engineering, Monge’s 1781 cut-and-fill problem motivated computational '
                   'transport (Peyré & Cuturi 2019, DOI 10.1561/2200000073), though real grading '
-                  'involves soil swell and haul-grade caveats that could shift costs and are not '
-                  'modeled here.',
+                  'involves soil swell and haul-grade caveats not modeled here.',
  'act4_deepening': 'Schiebinger et al. (2019, DOI 10.1016/j.cell.2019.01.006) used Waddington-OT '
                    'to estimate couplings across reprogramming snapshots over 18 days. '
                    'Unregularized Wasserstein estimation faces steep high-dimensional sample '
@@ -409,23 +408,23 @@ ES_TRANSLATION = {'act1_title_es': (
             'trayectorias de McCann (DOI 10.1006/aima.1997.1634; Otto 2001, DOI '
             '10.1081/PDE-100002243). Con Bures–Wasserstein (Bhatia et al. 2019, DOI '
             '10.1016/j.exmath.2018.01.002), para N(−1.05, 0.83²) y N(1.05, 1.47²) resulta W_2² = '
-            '4.8196 (≈ 4.82) y σ_0.5 = 1.15 frente a σ_mix = 1.59 en la mezcla lineal; en la '
-            'malla de 4 nodos en [0, 1], Sinkhorn en dominio logarítmico (arXiv:1306.0895) '
-            'converge en 96 pasos para ε = 0.05 con sesgo +0.0029.',
+            '4.8196 (≈ 4.82) y σ_0.5 = 1.15 frente a σ_mix ≈ 1.59 en la mezcla lineal; en 4 '
+            'nodos en [0, 1], Sinkhorn logarítmico (arXiv:1306.0895; Peyré & Cuturi 2019) '
+            'converge en 96 pasos en ε = 0.05 con sesgo +0.0029.',
  'bridge_es': 'Pregunta hipotética, no un resultado: Montoro et al. (2018, DOI '
               '10.1038/s41586-018-0393-7) y Plasschaert et al. (2018, DOI '
               '10.1038/s41586-018-0394-6) describieron ionocitos ricos en CFTR, y métodos como '
               'Waddington-OT (DOI 10.1016/j.cell.2019.01.006) podrían explorarse en series '
-              'temporales aéreas, lo cual no ha sido probado ni verificado aquí ni constituye '
+              'temporales de vías aéreas, algo no probado ni verificado aquí ni que constituye '
               'orientación clínica.',
  'act1_dropcap_es': 'En 1781, el matemático francés Gaspard Monge presentó en París una memoria sobre cortes y rellenos para trasladar tierra excavada hacia trincheras distantes. Los trabajadores debían cargar cada palada con el mínimo esfuerzo total. Cruzar los caminos de las carretas desperdiciaba energía, mientras que dividir una carga entre fosas distintas rompía una asignación uno a uno. Durante dos siglos, las rejillas grandes estancaron las búsquedas combinatorias y los primeros programas lineales. En 1942, Leonid Kantorovich flexibilizó los mapas rígidos mediante acoplamientos conjuntos que minimizan el costo esperado, y en 1991 Yann Brenier vinculó los mapas cuadráticos con potenciales convexos. En 2000, Jean-David Benamou y Yann Brenier reformularon el transporte óptimo cuadrático como el flujo suave de un fluido sin presión de mínima energía cinética. Esa imagen convirtió un problema de movimiento de tierras en una geometría clara de densidades en movimiento.',
- 'act1_body_es': 'El mapa uno a uno de Monge puede fallar cuando un átomo discreto se divide entre dos destinos; Leonid Kantorovich relajó el transporte en 1942 a un programa lineal sobre acoplamientos conjuntos (Peyré & Cuturi 2019, DOI 10.1561/2200000073). Yann Brenier (1991, DOI 10.1002/cpa.3160440402) dio una factorización polar que vincula el transporte cuadrático con gradientes convexos y la ecuación de Monge–Ampère. Robert J. McCann (1997, DOI 10.1006/aima.1997.1634) introdujo la interpolación de desplazamiento en medidas de probabilidad euclidianas, estableciendo convexidad de desplazamiento para energías de gases interactuantes. Jean-David Benamou y Yann Brenier (2000, DOI 10.1007/s002110050002) plantearon la transferencia cuadrática en mecánica de fluidos con un método lagrangiano aumentado.',
+ 'act1_body_es': 'El mapa uno a uno de Monge puede fallar cuando un átomo discreto se divide entre dos destinos; Leonid Kantorovich relajó el transporte en 1942 a un programa lineal sobre acoplamientos conjuntos (Peyré & Cuturi 2019, DOI 10.1561/2200000073). Yann Brenier (1991, DOI 10.1002/cpa.3160440402) vinculó el transporte cuadrático con gradientes convexos y la ecuación de Monge–Ampère. Robert J. McCann (1997, DOI 10.1006/aima.1997.1634) introdujo la interpolación de desplazamiento en medidas euclidianas, dando convexidad de desplazamiento en energías de gases. Jean-David Benamou y Yann Brenier (2000, DOI 10.1007/s002110050002) plantearon la transferencia cuadrática en mecánica de fluidos con un método lagrangiano aumentado.',
  'act1_stakes_es': 'Los solucionadores generales de programación lineal se vuelven costosos cuando los histogramas discretos superan unos cientos de celdas. Marco Cuturi (2013, arXiv:1306.0895) añadió una penalización entrópica resuelta con escalado de Sinkhorn–Knopp a cambio de un sesgo entrópico. Lipman et al. (2023, arXiv:2210.02747) combinaron trayectorias de desplazamiento con Flow Matching sin simulación en ImageNet. Schiebinger et al. (2019, DOI 10.1016/j.cell.2019.01.006) aplicaron transporte óptimo a 315,000 perfiles unicelulares durante 18 días; su desempeño en otros tejidos no ha sido probado ni verificado aquí.',
  'pullquote_es': '"Benamou y Brenier reformularon la transferencia de masa cuadrática de Wasserstein-2 como un flujo de fluido sin presión cuyas partículas se mueven a lo largo de características rectas guiadas por un potencial de Hamilton–Jacobi."',
  'act2_analogy_es': 'Rastrillar hojas secas de un jardín hacia una composta cerca de la barda muestra la diferencia entre movimiento disperso y transporte coordinado. Un soplador dispersa las hojas en nubes anchas. Cuando una fila de rastrillos avanza junta, cada hoja viaja por un carril recto hacia el contenedor con mínimo esfuerzo perdido. Dónde termina la analogía: las hojas son sólidos rígidos discretos empujados a mano, mientras que el transporte de Benamou–Brenier evoluciona una densidad continua sin presión y la regularización de Sinkhorn reparte masa entre destinos vecinos.',
  'act2_plain_primer_es': 'Dos deslizadores controlan el modelo abajo. McCann Geodesic Transport Time recorre el tiempo de transporte de 0.00 a 1.00 entre las dos curvas de referencia, actualizando la distancia cuadrada recorrida, la media, la dispersión y el paquete de onda. Sinkhorn Entropic Regularization recorre el suavizado de 0.01 a 0.50 en la malla de cuatro nodos sobre el intervalo unitario, recalculando los pasos en dominio logarítmico (145 a 13 pasos) y el sesgo entrópico.',
- 'act2_intuition_es': 'Felix Otto (2001, DOI 10.1081/PDE-100002243) introdujo un cálculo riemanniano formal sobre densidades con tangentes v = ∇ψ. Para matrices definidas positivas Σ_0 y Σ_1, Bhatia, Jain y Lim (2019, DOI 10.1016/j.exmath.2018.01.002) estudian d_BW(Σ_0, Σ_1) = [Tr Σ_0 + Tr Σ_1 − 2 Tr(Σ_0^(1/2) Σ_1 Σ_0^(1/2))^(1/2)]^(1/2), dando W_2² = ||m_0 − m_1||² + d_BW(Σ_0, Σ_1)² en gaussianas. En 1D, la trayectoria de McCann (1997, DOI 10.1006/aima.1997.1634) conserva ρ_t gaussiana con m_t = (1 − t)m_0 + t m_1 y σ_t = (1 − t)σ_0 + t σ_1. Para N(−1.05, 0.83²) y N(1.05, 1.47²), W_2² = 2.10² + 0.64² = 4.8196 (≈ 4.82) con punto medio m_0.50 = 0.00 y σ_0.50 = 1.15, mientras que la mezcla lineal ½μ_0 + ½μ_1 eleva la dispersión a σ_mix = 1.59 (y solo forma dos picos con mayor separación).',
- 'act2_deepening_es': 'En Benamou y Brenier (2000, DOI 10.1007/s002110050002), W_2²(μ_0, μ_1) = inf ∫_0^1 ∫ ρ|v|² dx dt bajo ∂_t ρ + ∇·(ρv) = 0. Dual a ½|x − y|², la optimalidad da v = ∇ψ y ∂_t ψ + ½|∇ψ|² = 0; en 1D, el potencial centrado ψ(t, x) = ½((σ_1 − σ_0)/σ_t)(x − m_t)² + (m_1 − m_0)(x − m_t) + ½(m_1 − m_0)² t satisface ambas ecuaciones. Los rayos ẋ = ∇ψ producen T(x) = x + ∇ψ_0(x) = ∇Φ(x) cuando μ_0 se anula en conjuntos nulos de Lebesgue (Brenier 1991, DOI 10.1002/cpa.3160440402), con det(D²Φ) = f / (g ∘ ∇Φ) en densidades suaves. En nuestra malla x_i = i/3 (μ_0 = [0.15, 0.35, 0.35, 0.15], μ_1 = [0.10, 0.25, 0.40, 0.25], costo LP 1/30 ≈ 0.0333), Sinkhorn logarítmico (arXiv:1306.0895) con tolerancia 10⁻¹² toma 96 pasos en ε = 0.05 (costo 0.0362, sesgo +0.0029).',
+ 'act2_intuition_es': 'Felix Otto (2001, DOI 10.1081/PDE-100002243) introdujo un cálculo riemanniano formal sobre densidades con tangentes v = ∇ψ. Para matrices definidas positivas Σ_0 y Σ_1, Bhatia, Jain y Lim (2019, DOI 10.1016/j.exmath.2018.01.002) estudian d_BW(Σ_0, Σ_1) = [Tr Σ_0 + Tr Σ_1 − 2 Tr(Σ_0^(1/2) Σ_1 Σ_0^(1/2))^(1/2)]^(1/2), dando W_2² = ||m_0 − m_1||² + d_BW(Σ_0, Σ_1)² en gaussianas. En 1D, la trayectoria de McCann (1997, DOI 10.1006/aima.1997.1634) conserva ρ_t gaussiana con m_t = (1 − t)m_0 + t m_1 y σ_t = (1 − t)σ_0 + t σ_1. Para N(−1.05, 0.83²) y N(1.05, 1.47²), W_2² = 2.10² + 0.64² = 4.8196 (≈ 4.82) con punto medio m_0.50 = 0.00 y σ_0.50 = 1.15, mientras que la mezcla lineal ½μ_0 + ½μ_1 eleva la dispersión a σ_mix ≈ 1.59 (y solo forma dos picos con mayor separación).',
+ 'act2_deepening_es': 'En Benamou y Brenier (2000, DOI 10.1007/s002110050002), W_2²(μ_0, μ_1) = inf ∫_0^1 ∫ ρ|v|² dx dt bajo ∂_t ρ + ∇·(ρv) = 0. Dual a ½|x − y|², la optimalidad da v = ∇ψ y ∂_t ψ + ½|∇ψ|² = 0; en 1D, el potencial centrado ψ(t, x) = ½((σ_1 − σ_0)/σ_t)(x − m_t)² + (m_1 − m_0)(x − m_t) + ½(m_1 − m_0)² t satisface ambas ecuaciones. Los rayos ẋ = ∇ψ producen T(x) = x + ∇ψ_0(x) = ∇Φ(x) cuando μ_0 se anula en nulos de Lebesgue (Brenier 1991, DOI 10.1002/cpa.3160440402), con det(D²Φ) = f / (g ∘ ∇Φ) en densidades suaves. En nuestra malla x_i = i/3 (μ_0 = [0.15, 0.35, 0.35, 0.15], μ_1 = [0.10, 0.25, 0.40, 0.25], costo LP 1/30 ≈ 0.0333), Sinkhorn logarítmico (arXiv:1306.0895; Peyré & Cuturi 2019) a tolerancia 10⁻¹² toma 96 pasos en ε = 0.05 (costo 0.0362, sesgo +0.0029).',
  'act4_human_ai_es': 'Lipman et al. (2023, arXiv:2210.02747) conectan la interpolación de desplazamiento con Flow Matching sin simulación. En ingeniería civil, el problema de corte y relleno de Monge de 1781 motivó el transporte computacional (Peyré & Cuturi 2019, DOI 10.1561/2200000073), aunque la nivelación real incluye factores de expansión y pendiente no modelados aquí.',
  'act4_deepening_es': 'Schiebinger et al. (2019, DOI 10.1016/j.cell.2019.01.006) usaron Waddington-OT para acoplar instantáneas de reprogramación durante 18 días. La estimación de Wasserstein sin regularizar enfrenta costos muestrales altos en muchas dimensiones, y extender el transporte dinámico a grupos curvos como SE(3) sigue abierto.',
  'disc_body_es': 'Vincula la factorización polar de Brenier (DOI 10.1002/cpa.3160440402) y la interpolación de McCann (DOI 10.1006/aima.1997.1634) con la formulación fluida de Benamou & Brenier (DOI 10.1007/s002110050002), el cálculo de Otto (DOI 10.1081/PDE-100002243) y el escalado de Sinkhorn (arXiv:1306.0895; DOI 10.1561/2200000073). Los valores provienen del modelo.',
@@ -433,15 +432,15 @@ ES_TRANSLATION = {'act1_title_es': (
      'Etapa 1 (Acoplamientos de Kantorovich): Relaja los mapas de Monge T_# μ_0 = μ_1 en un programa lineal sobre acoplamientos π ∈ Π(μ_0, μ_1) cuando la masa discreta se divide (DOI 10.1561/2200000073).',
      'Etapa 2 (Factorización Polar de Brenier, DOI 10.1002/cpa.3160440402): Cuando μ_0, μ_1 ∈ P_2(ℝ^d) y μ_0 desaparece en conjuntos nulos de Lebesgue, T(x) = ∇Φ(x) = x + ∇ψ_0(x) para Φ convexo.',
      'Etapa 3 (Geodésica de Benamou–Brenier, DOI 10.1007/s002110050002): Minimizar ½∬ ρ|v|² dx dt = ½W_2² bajo ∂_t ρ + ∇·(ρv) = 0 resulta en v = ∇ψ y ∂_t ψ + ½|∇ψ|² = 0 (DOI 10.1006/aima.1997.1634).',
-     'Etapa 4 (Escalado Log-Sinkhorn, arXiv:1306.0895): La penalización ε KL(π || μ_0⊗μ_1) en la malla de 4 nodos en [0, 1] (costo LP 1/30) converge en 96 pasos en ε = 0.05 con sesgo +0.0029.',
+     'Etapa 4 (Log-Sinkhorn, arXiv:1306.0895; Peyré & Cuturi 2019): La penalización ε KL(π || μ_0⊗μ_1) en 4 nodos en [0, 1] (costo LP 1/30) converge en 96 pasos en ε = 0.05 con sesgo +0.0029.',
  ],
  'rules_es': [
      'Relaciona W_2^2(mu_0, mu_1) = inf int_0^1 int rho |v|^2 dx dt bajo d_t rho + nabla.(rho v) = 0 con la acción cinética (1/2) W_2^2 = inf int_0^1 int (1/2) rho |v|^2 dx dt, dando v = nabla psi y d_t psi + (1/2)|nabla psi|^2 = 0 (DOI 10.1007/s002110050002).',
      'Revisa que mu_0 se anule en conjuntos nulos de Lebesgue antes de afirmar T = nabla Phi (DOI 10.1002/cpa.3160440402), e interpola media m_t = (1-t)m_0 + t m_1 y dispersión en trayectorias 1D de McCann (DOI 10.1006/aima.1997.1634; DOI 10.1016/j.exmath.2018.01.002).',
-     'Bajo los supuestos establecidos, estabiliza Sinkhorn en dominio logarítmico para epsilon > 0 pequeño, verifica el error marginal L1 frente a 1e-12 con su sesgo O(epsilon), y distingue conteos simulados de 4 nodos de datos reales (arXiv:1306.0895).',
+     'Estabiliza Sinkhorn en dominio logarítmico para epsilon > 0 pequeño, verifica el error marginal L1 frente a 1e-12 con su sesgo O(epsilon), y distingue conteos simulados de 4 nodos de datos reales (arXiv:1306.0895; Peyré & Cuturi 2019).',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Deslizador de Tiempo de Transporte): Recorre t_geo entre 0.00–1.00 para llevar (m_t, σ_t) de (−1.05, 0.83) por (0.00, 1.15) hasta (1.05, 1.47) con W_2²(0→t) = t²·4.82.',
+     'Experimento 1 (Deslizador de Tiempo de Transporte): Recorre t_geo en 0–1 para llevar (m_t, σ_t) de (−1.05, 0.83) por (0.00, 1.15) hasta (1.05, 1.47) con W_2²(0→t) = 4.8196·t².',
      'Experimento 2 (Deslizador de Regularización Entrópica): Varía eps_reg de 0.01 a 0.50 para ver cómo log-Sinkhorn de 4 nodos baja de 145 a 13 pasos mientras el sesgo sube de <10⁻⁴ (para ε ≤ 0.02) a +0.1021.',
      'Experimento 3 (Selector de Cuatro Etapas): Avanza por las Etapas 1–4 para revisar acoplamientos de Kantorovich, mapas de Brenier, geodésicas de Benamou–Brenier y escalado de Sinkhorn.',
  ],
@@ -454,7 +453,7 @@ ES_TRANSLATION = {'act1_title_es': (
      'force_b_sub': 'Suaviza los acoplamientos π_ij = u_i K_ij v_j para el escalado de matrices con un sesgo de O(ε)',
      'threshold_title': 'Geodésica de Desplazamiento frente a Mezcla Lineal',
      'threshold_pass': 'La trayectoria gaussiana 1D mantiene una dispersión gaussiana simétrica σ_0.5 = 1.15',
-     'threshold_fail': 'La mezcla lineal ½μ_0 + ½μ_1 eleva la dispersión a σ_mix = 1.59 (dos picos con mayor separación)',
+     'threshold_fail': 'La mezcla lineal ½μ_0 + ½μ_1 eleva la dispersión a σ_mix ≈ 1.59 (dos picos con mayor separación)',
  },
  'sidenote_1_es': {
      'kicker': 'NOTA M.09-A · CÁLCULO DE OTTO (2001) Y SALVAGUARDA DE MONGE–AMPÈRE',

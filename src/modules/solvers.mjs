@@ -337,7 +337,7 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
       // (never on a plain chart: moving a plotted curve off its axes would misstate it).
       if (!isTwoPanelCf && !isPlainChart) {
         primaryDynamicCurves = Array.from(svg.querySelectorAll("path, polyline")).filter((el) => {
-          if (el.getAttribute("data-custom-curve") === "1" || svg.querySelector("#tp-p02-wave-path")) return false;
+          if (el.getAttribute("data-custom-curve") === "1" || folioId === "A.03" || svg.querySelector("#tp-p02-wave-path")) return false;
           const stroke = el.getAttribute("stroke") || "";
           return stroke.includes("var(--tp-") && !el.closest(".tp-svg-live-layer");
         });
@@ -1497,13 +1497,23 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a03") {
+        const doc = scope?.ownerDocument || document;
+        const isEs = ((doc?.documentElement?.getAttribute?.("lang") || "").toLowerCase()).startsWith("es");
         const rawH = Number.parseFloat(archSpanInput.value);
         const rawDt = Number.parseFloat(archLoadInput.value);
         const H = Number.isFinite(rawH) ? Math.max(0.0, rawH) : 9.0;
         const dT = Number.isFinite(rawDt) ? Math.max(0.0, rawDt) : 11.2;
-        if (riseLabel) riseLabel.textContent = `${H.toFixed(1)} m`;
+        const hStr = H.toFixed(1);
+        if (riseLabel) riseLabel.textContent = `${hStr} m`;
         if (loadLabel) loadLabel.textContent = `${dT.toFixed(1)} K`;
-        if (inlineRise) inlineRise.textContent = `H = ${H.toFixed(1)} m`;
+        if (inlineRise) {
+          inlineRise.textContent = `H = ${hStr} m`;
+          inlineRise.setAttribute("aria-valuenow", hStr);
+          inlineRise.setAttribute(
+            "aria-valuetext",
+            isEs ? `Altura de cavidad de doble piel H = ${hStr} m` : `Double-Skin Cavity Stack Height H = ${hStr} m`
+          );
+        }
         const rho0 = 1.2;
         const g = 9.81;
         const tExt = 303.0;
@@ -1516,8 +1526,17 @@ export function initPlateSolvers(scope = document) {
         const ach = (24.21 * (vel / vRef)).toFixed(2);
         if (thrustOut) thrustOut.textContent = `${dp.toFixed(2)} Pa`;
         if (kernOut) kernOut.textContent = `${vel.toFixed(2)} m/s (${flow} m³/h·m)`;
-        if (outR2) outR2.textContent = `0.11 (assumed; EN ISO 52022-3 method)`;
-        if (statusOut) statusOut.textContent = `${ach} ACH · 285 EML (illustrative)`;
+        if (outR2) {
+          outR2.textContent = isEs
+            ? "0.11 (supuesto; método EN ISO 52022-3)"
+            : "0.11 (assumed; EN ISO 52022-3 method)";
+        }
+        if (statusOut) {
+          statusOut.textContent = isEs
+            ? `${ach} ACH · 285 EML (ilustrativo)`
+            : `${ach} ACH · 285 EML (illustrative)`;
+        }
+        if (thrustOut) syncSvgStageTelemetry("a03", thrustOut.textContent);
         return;
       }
       if (slug === "a04") {
@@ -2872,13 +2891,14 @@ export function initPlateSolvers(scope = document) {
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       window.addEventListener("tp-lang-change", () => {
         const active = getActiveSlug() || "a01";
-        if (active === "a05" || active === "a07" || active === "a13" || active === "a18" || active === "a19") updateArch();
+        if (active === "a03" || active === "a05" || active === "a07" || active === "a13" || active === "a18" || active === "a19") updateArch();
       });
     }
     const initArchSlug = getActiveSlug() || "a01";
     if (
       initArchSlug === "a01" ||
       initArchSlug === "a02" ||
+      initArchSlug === "a03" ||
       initArchSlug === "a04" ||
       initArchSlug === "a05" ||
       initArchSlug === "a06" ||
@@ -3486,14 +3506,14 @@ export function initPlateSolvers(scope = document) {
       if (slug === "m09") {
         // Folio M.09: 1D Gaussian Bures-Wasserstein McCann geodesic & 4-bin [0,1] log-domain Sinkhorn scaling
         // (parity with skills/math/m09/verify_m09_wasserstein_sinkhorn.py).
-        const tGeo = Math.max(0.0, Math.min(1.0, Math.round((Number.isFinite(p0) ? p0 : 0.5) * 100) / 100));
-        const epsReg = Math.max(0.01, Math.min(0.5, Math.round((Number.isFinite(p1) ? p1 : 0.05) * 100) / 100));
         const fmtHalfUp = (val, dec) => {
           const factor = Math.pow(10, dec);
           const absScaled = Math.floor(Math.abs(val) * factor + 0.5 + 1e-12) / factor;
           const signed = val < 0 && absScaled > 0 ? -absScaled : absScaled;
           return signed.toFixed(dec);
         };
+        const tGeo = Math.max(0.0, Math.min(1.0, Number(fmtHalfUp(Number.isFinite(p0) ? p0 : 0.5, 2))));
+        const epsReg = Math.max(0.01, Math.min(0.5, Number(fmtHalfUp(Number.isFinite(p1) ? p1 : 0.05, 2))));
         const docLang = ((document.documentElement && document.documentElement.getAttribute("lang")) || "").toLowerCase();
         const isEs = docLang.startsWith("es");
 
@@ -4221,7 +4241,7 @@ export function initPlateSolvers(scope = document) {
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       window.addEventListener("tp-lang-change", () => {
         const active = getActiveSlug() || "m01";
-        if (active === "m08" || active === "m09") updateMath();
+        if (active === "m09") updateMath();
       });
     }
     if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m09" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
@@ -5352,7 +5372,15 @@ export function initPlateSolvers(scope = document) {
         const gNa = Number.isFinite(raw1) ? Math.min(3.0, Math.max(0.5, raw1)) : 1.0;
         if (atpOut) atpOut.textContent = `${gCl.toFixed(1)} x`;
         if (vmOut) vmOut.textContent = `${gNa.toFixed(1)} x`;
-        if (inlineAtp) inlineAtp.textContent = `g_Cl = ${gCl.toFixed(1)} x`;
+        if (inlineAtp) {
+          const gClStr = gCl.toFixed(1);
+          inlineAtp.textContent = `g_Cl = ${gClStr} x`;
+          inlineAtp.setAttribute("aria-valuenow", gClStr);
+          inlineAtp.setAttribute(
+            "aria-valuetext",
+            isEs ? `Factor de conductancia CFTR g_Cl = ${gClStr} x` : `CFTR Conductance Factor g_Cl = ${gClStr} x`
+          );
+        }
 
         const rtJMol = 8.314462618 * 310.0;
         const cS = 150.0;
@@ -5592,7 +5620,15 @@ export function initPlateSolvers(scope = document) {
         const sigDef = Number.isFinite(raw1) ? Math.min(0.80, Math.max(0.0, raw1)) : 0.30;
         if (atpOut) atpOut.textContent = `m_T = ${mT.toFixed(2)}`;
         if (vmOut) vmOut.textContent = `σ_def = ${sigDef.toFixed(2)}`;
-        if (inlineAtp) inlineAtp.textContent = `m_T = ${mT.toFixed(2)}`;
+        if (inlineAtp) {
+          const mtStr = mT.toFixed(2);
+          inlineAtp.textContent = `m_T = ${mtStr}`;
+          inlineAtp.setAttribute("aria-valuenow", mtStr);
+          inlineAtp.setAttribute(
+            "aria-valuetext",
+            isEs ? `Parámetro de ruptura de inversión temporal m_T = ${mtStr}` : `Time-reversal breaking parameter m_T = ${mtStr}`
+          );
+        }
         const mP = 0.25;
         const gapClosing = Math.abs(mT - mP) < 1e-12;
         const chern = gapClosing ? null : (mT > mP ? 1 : 0);
@@ -5600,6 +5636,9 @@ export function initPlateSolvers(scope = document) {
         const transPct = chern === 1
           ? Math.max(96.5, 99.9 - 0.4 * sigDef)
           : Math.max(18.0, 92.0 - 85.0 * sigDef);
+        const fmt1 = (v) => (Math.floor(v * 10.0 + 0.5 + 1e-12) / 10.0).toFixed(1);
+        const gapPctStr = fmt1(gapPct);
+        const transPctStr = fmt1(transPct);
         const isAlert = chern !== 1;
         let chernText;
         let verdictText;
@@ -5616,13 +5655,13 @@ export function initPlateSolvers(scope = document) {
         if (effOut) effOut.textContent = chernText;
         if (ratioOut) {
           ratioOut.textContent = isEs
-            ? `${gapPct.toFixed(1)}% (brecha |m_T − m_P|, modelo)`
-            : `${gapPct.toFixed(1)}% (|m_T − m_P| model gap)`;
+            ? `${gapPctStr}% (brecha |m_T − m_P|, modelo)`
+            : `${gapPctStr}% (|m_T − m_P| model gap)`;
         }
         if (outR2) {
           outR2.textContent = isEs
-            ? `${transPct.toFixed(1)}% (modelo ilustrativo)`
-            : `${transPct.toFixed(1)}% (illustrative model)`;
+            ? `${transPctStr}% (modelo ilustrativo)`
+            : `${transPctStr}% (illustrative model)`;
         }
         if (statusOut) statusOut.textContent = verdictText;
         const statusBox = findEl("out-status-box");
@@ -5645,8 +5684,8 @@ export function initPlateSolvers(scope = document) {
         if (transText) {
           const cShort = chern === 1 ? "+1" : (gapClosing ? (isEs ? "indef." : "undef") : "0");
           transText.textContent = isEs
-            ? `Chern C = ${cShort} · Transmisión modelo T = ${transPct.toFixed(1)}%`
-            : `Chern Number C = ${cShort} · Model Forward Transmission T = ${transPct.toFixed(1)}%`;
+            ? `Chern C = ${cShort} · Transmisión modelo T = ${transPctStr}%`
+            : `Chern Number C = ${cShort} · Model Forward Transmission T = ${transPctStr}%`;
         }
         const gapText = findEl("tp-p10-gap-text");
         if (gapText) {
@@ -5656,7 +5695,7 @@ export function initPlateSolvers(scope = document) {
             : (gapClosing
               ? (isEs ? "Brecha modelo (cierre)" : "Model Bandgap (Closing)")
               : (isEs ? "Brecha trivial modelo" : "Model Trivial Bandgap"));
-          gapText.textContent = `${gapLabel} Δω/ω_0 = ${gapPct.toFixed(1)}% (C = ${cShort})`;
+          gapText.textContent = `${gapLabel} Δω/ω_0 = ${gapPctStr}% (C = ${cShort})`;
         }
         if (effOut) syncSvgStageTelemetry("p10", effOut.textContent);
         return;
@@ -5674,7 +5713,14 @@ export function initPlateSolvers(scope = document) {
         const pPhys = Number.isFinite(raw1) ? Math.min(0.015, Math.max(0.0005, raw1)) : 0.001;
         if (atpOut) atpOut.textContent = `d = ${dCode}`;
         if (vmOut) vmOut.textContent = `p = ${pPhys.toFixed(4)}`;
-        if (inlineAtp) inlineAtp.textContent = `d = ${dCode}`;
+        if (inlineAtp) {
+          inlineAtp.textContent = `d = ${dCode}`;
+          inlineAtp.setAttribute("aria-valuenow", String(dCode));
+          inlineAtp.setAttribute(
+            "aria-valuetext",
+            isEs ? `Distancia de código superficial rotado d = ${dCode}` : `Rotated surface-code distance d = ${dCode}`
+          );
+        }
         const pTh = 0.01;
         const expHalf = Math.floor((dCode + 1) / 2);
         const pLogRaw = 0.03 * Math.pow(pPhys / pTh, expHalf);
@@ -5737,7 +5783,7 @@ export function initPlateSolvers(scope = document) {
         }
         const plogText = findEl("tp-p11-plog-text");
         if (plogText) {
-          const pDisp = (!belowTh && !atTh && cappedHalf) ? "0.50 (cap)" : sciStr;
+          const pDisp = (!belowTh && !atTh && cappedHalf) ? (isEs ? "0.50 (tope)" : "0.50 (cap)") : sciStr;
           plogText.textContent = isEs
             ? `p_L = ${pDisp} / ciclo (escala modelo)`
             : `p_L = ${pDisp} per cycle (Model Scaling)`;

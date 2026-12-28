@@ -14,13 +14,13 @@ A plain-text companion to the essay at https://informatico.ai/math/m09/ (`M.09 �
 ## Rules the essay derives
 1. Relate W_2^2(mu_0, mu_1) = inf int_0^1 int rho |v|^2 dx dt under d_t rho + nabla.(rho v) = 0 to kinetic action (1/2) W_2^2 = inf int_0^1 int (1/2) rho |v|^2 dx dt, giving v = nabla psi and d_t psi + (1/2)|nabla psi|^2 = 0 (DOI 10.1007/s002110050002).
 2. Check that mu_0 vanishes on Lebesgue-null sets before asserting T = nabla Phi (DOI 10.1002/cpa.3160440402), and interpolate both mean m_t = (1-t)m_0 + t m_1 and spread along 1D McCann paths (DOI 10.1006/aima.1997.1634; DOI 10.1016/j.exmath.2018.01.002).
-3. Under the stated assumptions, stabilize Sinkhorn updates in the log domain for small epsilon > 0, check L1 marginal error against 1e-12 with its O(epsilon) bias caveat, and keep simulated 4-bin counts distinct from high-D data (arXiv:1306.0895).
+3. Stabilize Sinkhorn updates in the log domain for small epsilon > 0, check L1 marginal error against 1e-12 with its O(epsilon) bias caveat, and keep simulated 4-bin counts distinct from high-D data (arXiv:1306.0895; Peyré & Cuturi 2019).
 
 ## How it works, in four stages
 - Stage 1 (Kantorovich Couplings): Relaxes Monge maps T_# μ_0 = μ_1 into a linear program over couplings π ∈ Π(μ_0, μ_1) when discrete mass splits (DOI 10.1561/2200000073).
 - Stage 2 (Brenier Polar Factorization, DOI 10.1002/cpa.3160440402): When μ_0, μ_1 ∈ P_2(ℝ^d) and μ_0 vanishes on Lebesgue-null sets, T(x) = ∇Φ(x) = x + ∇ψ_0(x) for convex Φ.
 - Stage 3 (Benamou–Brenier Geodesic, DOI 10.1007/s002110050002): Minimizing ½∬ ρ|v|² dx dt = ½W_2² under ∂_t ρ + ∇·(ρv) = 0 gives v = ∇ψ and ∂_t ψ + ½|∇ψ|² = 0 (DOI 10.1006/aima.1997.1634).
-- Stage 4 (Log-Sinkhorn Scaling, arXiv:1306.0895): Penalty ε KL(π || μ_0⊗μ_1) on the 4-bin [0, 1] grid (LP cost 1/30) converges in 96 steps at ε = 0.05 with bias +0.0029.
+- Stage 4 (Log-Sinkhorn, arXiv:1306.0895; Peyré & Cuturi 2019): Penalty ε KL(π || μ_0⊗μ_1) on 4 bins in [0, 1] (LP cost 1/30) converges in 96 steps at ε = 0.05 with bias +0.0029.
 
 ## Reference values stated in the essay
 - **Squared Wasserstein Distance (W_2², model)**: `W_2²(0→0.50) = 1.20 (full W_2² = 4.82, model)`

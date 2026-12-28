@@ -208,12 +208,20 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     # 1. Exact benchmark & algebraic reciprocity checks (1 - R_inf)^2 / (2 R_inf) == K/S
     if abs(d0["r_inf"] - 0.388945464241) > 1e-6:
         errs.append(f"default R_inf mismatch at K/S=0.48: got {d0['r_inf']:.6f}")
-    if abs(d0["bounce_gain_pct"] - 31.1055704) > 1e-3:
-        errs.append(f"default bounce gain mismatch at K/S=0.48: got {d0['bounce_gain_pct']:.4f}%")
+    if abs(d0["bounce_gain_pct"] - 31.10571338) > 1e-6:
+        errs.append(f"default bounce gain mismatch at K/S=0.48: got {d0['bounce_gain_pct']:.6f}%")
     if abs(d0["cot_theta"] - 1.1106125) > 1e-5:
         errs.append(f"default cot(42 deg) mismatch: got {d0['cot_theta']:.6f}")
     if abs(d_low_ks["r_inf"] - 0.6156192) > 1e-5 or abs(d_hi_ks["r_inf"] - 0.2182576) > 1e-5:
         errs.append("walkthrough K/S=0.12 or K/S=1.40 reflectance mismatch")
+    if abs(d_low_ks["cot_theta"] - 3.0776835) > 1e-5 or abs(d_hi_ks["cot_theta"] - 0.4040262) > 1e-5:
+        errs.append("walkthrough theta=18 deg or theta=68 deg cot(theta_sun) mismatch")
+    if abs(d_low_ks["bounce_gain_pct"] - 60.135207) > 1e-4 or abs(d_hi_ks["bounce_gain_pct"] - 15.358498) > 1e-4:
+        errs.append("walkthrough K/S=0.12 or K/S=1.40 bounce gain mismatch")
+    if not (kubelka_munk_r_inf(0.10, planted_defect=planted_defect) > 0.64):
+        errs.append("distill threshold K/S=0.10 did not exceed R_inf > 0.64")
+    if not (kubelka_munk_r_inf(2.0, planted_defect=planted_defect) < 0.172):
+        errs.append("distill threshold K/S=2.0 did not fall below R_inf < 0.172")
 
     for step in range(5, 251, 5):
         x = step / 100.0
@@ -254,11 +262,23 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     if abs(b1_asym - b1_asym_exact) > 1e-12 or not (b1_asym < b1_sym):
         errs.append("asymmetric 2-surface radiosity matrix check failed")
 
-    # 4. Monotonicity across both sliders
+    # 4. Monotonicity across both sliders & default readout/SVG geometry checks
     if not (d_low_ks["r_inf"] > d0["r_inf"] > d_hi_ks["r_inf"]):
         errs.append("R_inf monotonicity in K/S failed")
     if not (d_low_ks["cot_theta"] > d0["cot_theta"] > d_hi_ks["cot_theta"]):
         errs.append("cot(theta_sun) monotonicity failed")
+    expected_ro = (
+        "0.389 (at K/S = 0.48, model)",
+        "+31.1% (assumed F_12 = 0.61, model)",
+        "cot 42.0° = 1.11 (615 · 465 nm fixed)",
+        "LAMBERTIAN MODEL · NOT A DESIGN SPEC (FIXED TEXT)",
+    )
+    if d0["readouts"] != expected_ro:
+        errs.append(f"default readouts mismatch: {d0['readouts']!r}")
+    if d0["sun_shaft_points"] != "185,24 235,24 305,142 255,142":
+        errs.append(f"default sun_shaft_points mismatch: {d0['sun_shaft_points']!r}")
+    if d0["km_curve_d"] != "M 435 147.4 L 488 143.7 L 540 132.8 L 592 120.2 L 645 113.9":
+        errs.append(f"default km_curve_d mismatch: {d0['km_curve_d']!r}")
 
     return {
         "status": "PASS" if not errs else "FAIL",

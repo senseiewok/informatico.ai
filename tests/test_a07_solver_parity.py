@@ -152,7 +152,7 @@ class A07SolverAndGroundingParityTests(unittest.TestCase):
         printed = tuple(r["value"] for r in a07.FOLIO["readouts"])
         self.assertEqual(d0["readouts"], printed)
         self.assertAlmostEqual(d0["r_inf"], 0.38894546, places=6)
-        self.assertAlmostEqual(d0["bounce_gain_pct"], 31.1056, places=3)
+        self.assertAlmostEqual(d0["bounce_gain_pct"], 31.105713, places=5)
         self.assertAlmostEqual(d0["cot_theta"], 1.1106125, places=6)
 
         # Walkthrough points match solver 3-decimal readouts
@@ -418,6 +418,7 @@ console.log(JSON.stringify({{ en: await runLang('en'), es: await runLang('es-MX'
         self.assertIn("Dónde termina la analogía:", es_txt)
         self.assertIn("not an architectural specification or lighting design method", en_txt)
         self.assertIn("no una especificación de obra ni un método de diseño arquitectónico", es_txt)
+        self.assertIn("No afirma efectos sobre la salud.", es_txt)
         self.assertIn("verify_a07_kubelka_munk_radiosity.py", en_txt)
         self.assertIn("verify_a07_kubelka_munk_radiosity.py", es_txt)
         self.assertNotIn("Design Proposal", en_txt)
@@ -429,11 +430,11 @@ console.log(JSON.stringify({{ en: await runLang('en'), es: await runLang('es-MX'
         es_counter.feed(es_txt)
         en_words = sum(len(p.split()) for p in en_counter.p_texts)
         es_words = sum(len(p.split()) for p in es_counter.p_texts)
-        # Strictly shorter than pre-improve baselines (4,344 EN / 4,835 ES) while >= 2,250 (Law 21)
+        # Strictly shorter than post-quiz-removal origin/main baselines (2,469 EN / 2,792 ES) while >= 2,250 (Law 21)
         self.assertGreaterEqual(en_words, 2250)  # lowered 2026-12-26: the quizzes and shared filler these pages were first counted with are gone
-        self.assertLess(en_words, 4344)
+        self.assertLess(en_words, 2469)
         self.assertGreaterEqual(es_words, 2350)
-        self.assertLess(es_words, 4835)
+        self.assertLess(es_words, 2792)
         declared_wc = int(a07.FOLIO["word_count"].split()[0].replace(",", ""))
         self.assertLessEqual(abs(en_words - declared_wc), 80, f"declared {declared_wc} vs actual {en_words}")
         self.assertGreaterEqual(len(en_counter.p_texts), 45)

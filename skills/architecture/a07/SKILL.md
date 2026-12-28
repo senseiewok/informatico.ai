@@ -20,7 +20,7 @@ A plain-text companion to the essay at https://informatico.ai/architecture/a07/ 
 - Stage 1 (Corridor Spectral Filtering, λ ≈ 582 nm): In Casa Gilardi (1975–1977; Zanco 2001), daylight passing yellow glazing loses short-wave blue light; about 582 nm is an illustrative dominant wavelength.
 - Stage 2 (Kubelka–Munk Reflectance, DOI 10.1364/JOSA.38.000448): At K/S = 0.48, thick matte reflectance R_∞ = 1 / (1 + K/S + √((K/S)² + 2 K/S)) = 0.3889 (0.389 rounded).
 - Stage 3 (Collapsed Radiosity Series, cf. Goral et al. 1984, DOI 10.1145/800031.808601): With assumed return F_12 = 0.61, 1 / (1 − R_∞ F_12) − 1 gives +31.1% (illustrative model).
-- Stage 4 (Direct Beam Tilt & Parallax): Collimated rays at θ_sun = 42.0° give vertical-to-horizontal irradiance ratio cot θ_sun = 1.11; Torres de Satélite rise to ~52 m (DOI 10.1111/j.1531-314X.2008.00234.x).
+- Stage 4 (Direct Beam Tilt & Parallax): Section-plane rays at θ_sun = 42.0° give vertical-to-horizontal ratio cot θ_sun = 1.11; Torres de Satélite rise to ~52 m (DOI 10.1111/j.1531-314X.2008.00234.x).
 
 ## Reference values stated in the essay
 - **Kubelka–Munk Reflectance (R_∞, Model)**: `0.389 (at K/S = 0.48, model)`
