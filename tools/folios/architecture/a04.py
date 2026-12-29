@@ -8,23 +8,24 @@ PILLAR = 'architecture'
 
 _SCITE_RECORD = {
     'doi': '10.1016/0020-7683(86)90014-4',
-    'fetched_on': '2026-11-08',
-    'citing_publications': 833,
+    'fetched_on': '2026-12-29',
+    'citing_publications': 874,
     'supporting': 1,
-    'mentioning': 499,
+    'mentioning': 533,
     'contrasting': 0,
     'retracted': False,
     'summary': (
-        'Scite index entry [observed: Scite ML citation classification, accessed 2026-11-08] for '
+        'Scite index entry [observed: Scite ML citation classification, accessed 2026-12-29] for '
         'Pellegrino & Calladine, Matrix analysis of statically and kinematically indeterminate '
-        'frameworks (DOI 10.1016/0020-7683(86)90014-4): 833 citing publications (distinct from '
-        'statement tallies: 1 supporting, 499 mentioning, 0 contrasting) and no retraction notice. '
-        "That paper analyzes pin-jointed framework matrices; it says nothing about gerberettes or this folio's assumed numbers."
+        'frameworks (DOI 10.1016/0020-7683(86)90014-4): 874 citing publications (distinct from '
+        '541 smart-citation statements: 1 supporting, 533 mentioning, 0 contrasting, 7 unclassified) '
+        "and no retraction notice. That paper analyzes pin-jointed framework matrices; it says nothing about gerberettes or this folio's assumed loads."
     ),
 }
 
 FOLIO = {
     'folio_id': 'A.04',
+    'reference_only_verifier': True,
     'slug': 'a04',
     'pillar': 'architecture',
     'category_code': 'A',
@@ -41,23 +42,24 @@ FOLIO = {
     'date_redated': '2026-11-14',
     'current_edition': 'REV 1.3',
     'status_badge': 'HIGH-TECH & ARCHIGRAM · REV 1.3',
-    'primary_kernel': 'tools/folios/architecture/a04.py',
-    'kernel_verdict': 'Not independently verified',
-    'kernel_verdict_es': 'Sin verificación independiente',
+    'primary_kernel': 'skills/architecture/a04/verify_a04_gerberette_exoskeleton.py',
+    'kernel_verdict': 'Checked against stdlib gerberette & 3D bay script',
+    'kernel_verdict_es': 'Comprobado con el script stdlib de gerberette y crujía 3D',
     'governing_law': 'T_tie = V_p · (a / c) · b − 3j + 6 = s − m · τ_pod ≪ τ_frame',
     'governing_law_latex': r"T_{\mathrm{tie}} = V_p \frac{a}{c}, \\ b - 3j + 6 = s - m, \quad \tau_{\mathrm{pod}} \ll \tau_{\mathrm{frame}}",
     'colophon': {
         'identifier': 'A.04 · Archigram to High-Tech Exoskeletons · Teaching Model',
-        'kernels': 'Gerberette Lever T_tie = V_p(a/c) · Maxwell-Calladine Count · Shearing Layers',
+        'kernels': 'Gerberette Lever T_tie = V_p(a/c) · 8-Joint 3D Bay Matrix · Shearing Layers',
         'benchmarks': (
-            'Assumed & illustrative values: T_tie = 4,800 × 1.60 / 6.00 = 1,280.0 kN '
-            '(V_p assumed) · SF = 3.12 illustrative'
+            'Assumed & illustrative estimates: T_tie = 4,800 × 1.60 / 6.00 = 1,280.0 kN '
+            '(V_p assumed) · SF = 3.12 illustrative · about 48 m fixed · 8-joint bay m = 0'
         ),
         'bridge': 'Durable Perimeter Frame + Replaceable Services (Untested Proposal)',
     },
     'sliders': [
         {
             'label': 'Gerberette Cantilever Arm (a)',
+            'label_es': 'Brazo Interior de la Gerberette (a)',
             'min': 0.8,
             'max': 2.6,
             'step': 0.05,
@@ -66,6 +68,7 @@ FOLIO = {
         },
         {
             'label': 'Exterior Tie-Rod Back-Span (c)',
+            'label_es': 'Contra-vano del Tirante Exterior (c)',
             'min': 3.5,
             'max': 8.5,
             'step': 0.1,
@@ -76,31 +79,50 @@ FOLIO = {
     'steps': [
         (
             "Stage 1 (Archigram Plug-In Matrix, 1961–1964): Cook's Plug-In City and Herron's "
-            'Walking City depict a frame carrying replaceable capsules (Beslioglu 2014, DOI '
-            '10.4995/vlc.2014.1829; the 100-year and 15-year lifetimes are fixed illustrative '
-            'values).'
+            'Walking City picture frames that could carry capsules (Beslioglu 2014, DOI '
+            '10.4995/vlc.2014.1829; about 15 yr and 100 yr remain untested illustrative caveats).'
         ),
         (
-            'Stage 2 (Pompidou Gerberette Lever, 1971–1977): Under the stated assumptions '
-            '(V_p = 4,800 kN, a = 1.60 m, c = 6.00 m), T_tie = V_p·(a/c) = 1,280.0 kN and '
-            'C_col = 6,080.0 kN (illustrative values, not real building loads).'
+            'Stage 2 (Pompidou Gerberette Lever, 1971–1977): Under stated assumptions '
+            '(V_p = 4,800 kN, a = 1.60 m, c = 6.00 m), estimated T_tie = V_p·(a/c) = 1,280.0 kN '
+            'and C_col = 6,080.0 kN (untested model estimates, not real loads).'
         ),
         (
-            'Stage 3 (Foster & Rogers Perimeter Structure, 1978–1986): Norman Foster (HSBC Hong '
-            "Kong) hangs floors from masts, and Richard Rogers (Lloyd's) places service towers "
-            'outside main floor plates.'
+            'Stage 3 (3D Bay Matrix & Perimeter Masts, 1978–1986): In an untested 8-joint, 18-bar '
+            'bay, one diagonal per face gives rank 18 (s = 0, m = 0); X-bracing 3 faces gives '
+            'rank 15 (s = 3, m = 3; DOI 10.1016/0020-7683(86)90014-4).'
         ),
         (
-            "Stage 4 (Brand's Shearing Layers): Stewart Brand (1994) separates long-lived frames "
-            'from faster-aging services; placing replaceable service pods outside the frame could '
-            'remain an untested architectural proposal.'
+            "Stage 4 (Brand's Shearing Layers, 1994): Brand separates structure (about 30–300 yr) "
+            'from faster-aging services (about 7–15 yr); outside risers could remain an untested '
+            'proposal, not verified on buildings.'
         ),
     ],
     'readouts': [
-        {'label': 'Exoskeleton Clear Span (Reported)', 'value': 'About 48 m (fixed reference text)'},
-        {'label': 'Gerberette Tie-Rod Tension (Model)', 'value': '1,280.0 kN (SF = 3.12, illustrative)'},
-        {'label': 'Shearing-Layer Ratio (Illustrative)', 'value': 'τ_pod = 15 yr / τ_frame = 100 yr (fixed text)'},
-        {'label': 'Rigidity & Surrogate Tie Check', 'value': 'm = 0 assumed (fixed) · SF ≥ 1.50 (illustrative)'},
+        {
+            'label': 'Exoskeleton Clear Span (Reported)',
+            'label_es': 'Claro Libre del Exoesqueleto (Reportado)',
+            'value': 'About 48 m (fixed reference text)',
+            'value_es': 'Unos 48 m (texto fijo de referencia)',
+        },
+        {
+            'label': 'Gerberette Tie-Rod Tension (Model)',
+            'label_es': 'Tensión en Tirante Gerberette (Modelo)',
+            'value': '1,280.0 kN (SF = 3.12, illustrative)',
+            'value_es': '1,280.0 kN (SF = 3.12, ilustrativo)',
+        },
+        {
+            'label': 'Shearing-Layer Ratio (Illustrative)',
+            'label_es': 'Razón de Capas de Corte (Ilustrativa)',
+            'value': 'τ_pod = 15 yr / τ_frame = 100 yr (fixed text)',
+            'value_es': 'τ_pod = 15 años / τ_frame = 100 años (texto fijo)',
+        },
+        {
+            'label': '3D Bay Matrix & Surrogate Tie Check',
+            'label_es': 'Matriz de Crujía 3D y Tirante Sustituto',
+            'value': 'm = 0 (8-joint bay model) · SF ≥ 1.50 (illustrative)',
+            'value_es': 'm = 0 (modelo de crujía de 8 nudos) · SF ≥ 1.50 (ilustrativo)',
+        },
     ],
     'sidenote_1': {
         'kicker': 'SIDENOTE A.04-A · ARCHIGRAM, POMPIDOU & UNDOCUMENTED LINKS',
@@ -122,26 +144,28 @@ FOLIO = {
         'filename': 'archigram-hightech-exoskeleton-SKILL.md',
         'name': 'archigram-hightech-exoskeleton',
         'description': (
-            'Explanatory architectural and statics reference (not a structural design method) for '
-            'cast-steel gerberette lever equilibrium, the Maxwell-Calladine counting rule, and '
-            'Stewart Brand shearing layers; no number here may be used on a real structure.'
+            'Untested explanatory statics caveat (not a structural design method, not verified '
+            'for construction) estimating gerberette lever balance under stated assumptions, 3D '
+            'bay matrix rank, and about 7-15 yr shearing layers; no number may be used on a real structure.'
         ),
         'rules': [
             (
                 'Explanatory, untested model only, not a structural design method (no number here '
-                'may be used on a real structure): under assumed V_p = 4,800 kN, compute '
-                'T_tie = V_p * (a / c) and C_col = V_p * (1 + a / c), with browser surrogate '
+                'may be used on a real structure): under stated assumptions (V_p = 4,800 kN), '
+                'estimate T_tie = V_p * (a / c) and C_col = V_p * (1 + a / c), with surrogate '
                 'SF = 3.12 * (1,280 / max(100, T_tie)) flagging SF < 1.50 above 2,662.4 kN.'
             ),
             (
-                'State the 3D Maxwell-Calladine count b - 3j + 6 = s - m (Pellegrino & Calladine '
-                '1986, DOI 10.1016/0020-7683(86)90014-4); here m = 0, about 48 m clear span, and '
-                '15 yr / 100 yr lifetimes remain fixed reference text, not verified matrix outputs.'
+                'Check 3D pin-jointed bay rigidity by equilibrium matrix rank, not b - 3j + 6 = s - m '
+                'by itself (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4): in an '
+                'untested 8-joint, 18-bar bay, one diagonal per face gives rank 18 (s = 0, m = 0) '
+                'while 3-face X-bracing gives rank 15 (s = 3, m = 3); about 48 m clear span and '
+                '15 yr / 100 yr lifetimes remain fixed reference text, not verified on the building.'
             ),
             (
                 'Treat separating shorter-lived services (about 7-15 yr in Brand 1994) from '
                 'long-lived structure (about 30-300 yr in Brand 1994; Habraken 2021, DOI '
-                '10.4324/9781003014713) as an untested concept caveat, not a facility code.'
+                '10.4324/9781003014713) as an untested concept caveat that might not fit real codes.'
             ),
         ],
     },
@@ -189,41 +213,21 @@ FOLIO = {
     ],
     'volume': 2,
     'volume_code': 'VOL. 02',
-    'reading_time': '10 MIN READ',
-    'word_count': '2,410 WORDS',
+    'reading_time': '9 MIN READ',
+    'word_count': '2,300 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '10 MIN READ',
+    'reading_time': '9 MIN READ',
     'act1_title': 'Act I — From Plug-In City to the Centre Pompidou',
-    'word_count': '2,410 WORDS',
+    'word_count': '2,300 WORDS',
     'scite': _SCITE_RECORD,
-    'history_lead': (
-        'In London in 1961, Peter Cook, David Greene, and Michael Webb published the first '
-        'broadsheet issue of Archigram, and Warren Chalk, Dennis Crompton, and Ron Herron joined '
-        'the group by 1963. Brick walls stayed rigid while city life kept shifting. In 1964, Cook '
-        'drew Plug-In City and Herron drew Walking City, picturing cranes lifting replaceable '
-        'living capsules onto a durable steel frame. Seven years later in Paris, Renzo Piano, '
-        'Richard Rogers, and engineer Peter Rice won the Centre Pompidou competition. Outside the '
-        'recessed glass facade, cast-steel brackets pivoted on perimeter columns, supporting floor '
-        'trusses on short inner arms while exterior tension rods anchored their outer tips. '
-        'Stairs, water pipes, and air ducts moved onto the building perimeter. This folio is an '
-        'explanation, not a structural design method, and none of its numbers may be used on a '
-        'real structure.'
-    ),
-    'history_body': (
-        "Archigram's 1961–1974 issues pictured durable frames carrying replaceable parts (Cook "
-        'et al. 1999; Beslioglu 2014, DOI 10.4995/vlc.2014.1829); direct teaching links to Foster, '
-        'Rogers, or Kaplický are not yet documented here. At the Centre Pompidou, Rice and Arup '
-        'evolved a friction collar into the cast-steel gerberette, leaving floors of about 48 m '
-        'column-free (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91). Maxwell (1864, DOI '
-        '10.1080/14786446408643668) gave bar-count rules for stiff frames, and Calladine (1978, '
-        'DOI 10.1016/0020-7683(78)90052-5) with Pellegrino & Calladine (1986, DOI '
-        '10.1016/0020-7683(86)90014-4) extended them to b − 3j + 6 = s − m. Readers could '
-        'simulate frames in compas-dev/compas (https://github.com/compas-dev/compas; Akbarzadeh '
-        'et al. 2015, DOI 10.1016/j.cad.2015.01.006); this folio is an untested explanation, not '
-        'a design method, and no number here may be used on a real structure.'
+    'why_it_matters': (
+        'Burying about 15-year pipes inside about 100-year bearing walls may turn repairs into '
+        'demolition. Putting columns, cast-steel levers, and risers outside the glass could keep '
+        'floors open while services stay reachable—an untested explanation, not a structural '
+        'design method.'
     ),
     'pullquote': (
         'Archigram drew replaceable capsules in 1964 (Beslioglu 2014, DOI 10.4995/vlc.2014.1829); '
@@ -262,49 +266,24 @@ LONGFORM_DATA = {
             '(about 30–300 yr) and services (about 7–15 yr; Brand 1994).',
         ),
     ],
-    'intuition_lead': (
-        'Two static relations frame this explanation under the stated assumptions. First, the '
-        'gerberette pivots on an exterior column as a lever (Rice 1994; Hamzeian 2018, DOI '
-        '10.1201/9780429506208-91): assumed V_p = 4,800 kN at arm a and tie back-span c gives '
-        'T_tie = V_p · (a / c) and C_col = V_p · (1 + a / c), or 1,280.0 kN and 6,080.0 kN at '
-        'a = 1.60 m, c = 6.00 m. Over a in [0.80, 2.60] m and c in [3.50, 8.50] m, estimated '
-        'T_tie spans 451.8 to 3,565.7 kN while surrogate SF = 3.12 × (1,280 / max(100, T_tie)) '
-        'flags SF < 1.50 above 2,662.4 kN (a / c > 0.555). Second, b − 3j + 6 = s − m '
-        '(Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4) is not verified by '
-        'matrix calculation here: m = 0, about 48 m span, and 15 yr / 100 yr remain fixed '
-        'reference text.'
-    ),
-    'intuition_body': (
-        'In 3D pin-jointed frames, b − 3j + 6 = s − m relates bar count to self-stress and '
-        'mechanisms (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4). Perimeter '
-        'columns leave interior floors open, as at the Centre Pompidou (Rice 1994), while '
-        'anchoring back-span c shifts bending to exterior tie pull and could leave room for '
-        'replaceable ducts (Brand 1994; Habraken 2021, DOI 10.4324/9781003014713).'
-    ),
     'walkthrough': [
         (
             'Experiment 1 (Step Through Four Stages): Select buttons 1 through 4 in the stage '
             "stepper above to move from Cook's 1964 Plug-In City to the Pompidou gerberette lever, "
-            "exterior masts, and Brand's shearing layers."
+            "an 8-joint 3D braced bay check, and Brand's shearing layers."
         ),
         (
             'Experiment 2 (Sweep Lever Arms & Surrogate Alert): Drag Gerberette Cantilever Arm a '
             '(0.80–2.60 m) and Exterior Tie-Rod Back-Span c (3.50–8.50 m). Estimated T_tie spans '
             '451.8 kN (SF = 8.84) to 3,565.7 kN (SF = 1.12), crossing SF < 1.50 above 2,662.4 kN '
-            '(at a = 1.95 m, c = 3.50 m, T_tie = 2,674.3 kN, SF = 1.49), while about 48 m, '
-            '15 yr / 100 yr, and m = 0 stay fixed text.'
+            '(at a = 1.95 m, c = 3.50 m, T_tie = 2,674.3 kN, SF = 1.49), while about 48 m and '
+            '15 yr / 100 yr stay fixed text.'
         ),
         (
-            'Experiment 3 (Read the Companion Skill): Download archigram-hightech-exoskeleton '
-            'SKILL.md below as an explanatory caveat sheet, not a structural design method.'
+            'Experiment 3 (Run the Stdlib Checker): Download verify_a04_gerberette_exoskeleton.py '
+            'and SKILL.md below; run --planted-defect to watch naive scalar bar counting fail.'
         ),
     ],
-    'human_ai_shift': (
-        "Speculative note: Cook's Plug-In City and Herron's Walking City imagined swappable "
-        'capsules (Beslioglu 2014, DOI 10.4995/vlc.2014.1829). Future teams might pair sensors '
-        'with maintenance logs to plan riser swaps; nothing here is simulated, tested, or '
-        'approved for real buildings.'
-    ),
     'sources': [
         'Maxwell, J. C. (1864). L. On the calculation of the equilibrium and stiffness of frames. The London, '
         'Edinburgh, and Dublin Philosophical Magazine and Journal of Science, 27(182), 294–299. DOI: '
@@ -338,8 +317,13 @@ LONGFORM_DATA = {
         '882–898. DOI: 10.1162/qss_a_00146.',
     ],
     'svg': (
-        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Archigram Plug-In Megastructure to '
-        'British High-Tech Exoskeleton Gerberette & Shearing Layers">\n'
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-labelledby="tp-a04-svg-title" '
+        'aria-label="Archigram Plug-In Megastructure to British High-Tech Exoskeleton Gerberette &amp; Shearing Layers" '
+        'data-aria-en="Archigram Plug-In Megastructure to British High-Tech Exoskeleton Gerberette &amp; Shearing Layers" '
+        'data-aria-es="De la megaestructura Plug-In de Archigram al exoesqueleto High-Tech con gerberette y capas de corte">\n'
+        '            <title id="tp-a04-svg-title" data-en="Perimeter gerberette rocker cantilever, ~48 m clear span, and exterior service pods" '
+        'data-es="Ménsula balancín gerberette perimetral, claro libre de ~48 m y módulos exteriores de servicios">'
+        'Perimeter gerberette rocker cantilever, ~48 m clear span, and exterior service pods</title>\n'
         '            <rect id="tp-a04-bay" x="175" y="34" width="330" height="145" fill="var(--tp-stone)" '
         'stroke="var(--tp-prussian)" stroke-width="2.5"/>\n'
         '            <path id="tp-a04-truss-1" data-custom-curve="1" class="tp-svg-flow-line" d="M 175 82 Q 340 86 505 82" fill="none" '
@@ -361,82 +345,84 @@ LONGFORM_DATA = {
         'fill-opacity="0.26" stroke="var(--tp-verdigris)" stroke-width="2"/>\n'
         '            <rect id="tp-a04-pod-3" x="548" y="142" width="68" height="36" rx="3" fill="var(--tp-verdigris)" '
         'fill-opacity="0.26" stroke="var(--tp-verdigris)" stroke-width="2"/>\n'
-        '            <text x="215" y="62" font-size="11" font-weight="700" fill="var(--tp-prussian)">Column-Free '
+        '            <text x="215" y="62" font-size="11" font-weight="700" fill="var(--tp-prussian)" '
+        'data-en="Column-Free Clear Span (~48 m)" data-es="Claro Libre sin Columnas (~48 m)">Column-Free '
         'Clear Span (~48 m)</text>\n'
-        '            <text x="205" y="110" font-size="10.5" fill="currentColor">Open Interior Space Plan '
+        '            <text x="205" y="110" font-size="10.5" fill="currentColor" '
+        'data-en="Open Interior Space Plan (Brand τ = 3–30 yr)" data-es="Planta Interior Abierta (Brand τ = 3–30 años)">Open Interior Space Plan '
         '(Brand τ = 3–30 yr)</text>\n'
-        '            <text x="205" y="158" font-size="10.5" fill="currentColor">Perimeter Exoskeleton Mast &amp; Truss '
+        '            <text x="205" y="158" font-size="10.5" fill="currentColor" '
+        'data-en="Perimeter Exoskeleton Mast &amp; Truss (Illustrative τ = 100 yr)" data-es="Mástil y Armadura Perimetral (τ ilustrativo = 100 años)">Perimeter Exoskeleton Mast &amp; Truss '
         '(Illustrative τ = 100 yr)</text>\n'
-        '            <text x="22" y="110" font-size="10" fill="var(--tp-minium)">Gerberette + Tie</text>\n'
-        '            <text x="546" y="34" font-size="10" font-weight="700" fill="var(--tp-verdigris)">Service '
-        'Pods</text>\n'
-        '            <text id="tp-a04-svg-label" x="135" y="206" font-size="11" fill="currentColor">Exoskeleton model '
+        '            <text x="22" y="110" font-size="10" fill="var(--tp-minium)" '
+        'data-en="Gerberette + Tie" data-es="Gerberette + Tirante">Gerberette + Tie</text>\n'
+        '            <text x="546" y="34" font-size="10" font-weight="700" fill="var(--tp-verdigris)" '
+        'data-en="Service Pods" data-es="Módulos">Service Pods</text>\n'
+        '            <text id="tp-a04-svg-label" x="135" y="206" font-size="11" fill="currentColor" '
+        'data-en="Exoskeleton model · T_tie = 1,280 kN (assumed V_p = 4,800 kN)" '
+        'data-es="Modelo de exoesqueleto · T_tie = 1,280 kN (V_p supuesto = 4,800 kN)">Exoskeleton model '
         '· T_tie = 1,280 kN (assumed V_p = 4,800 kN)</text>\n'
         '          </svg>'
     ),
     'act1_dropcap': (
         'In London in 1961, Peter Cook, David Greene, and Michael Webb published the first '
-        'broadsheet issue of Archigram, and Warren Chalk, Dennis Crompton, and Ron Herron joined '
-        'the group by 1963. Brick walls stayed rigid while city life kept shifting. In 1964, Cook '
-        'drew Plug-In City and Herron drew Walking City, picturing cranes lifting replaceable '
-        'living capsules onto a durable steel frame. Seven years later in Paris, Renzo Piano, '
-        'Richard Rogers, and engineer Peter Rice won the Centre Pompidou competition. Outside the '
-        'recessed glass facade, cast-steel brackets pivoted on perimeter columns, supporting floor '
-        'trusses on short inner arms while exterior tension rods anchored their outer tips. '
-        'Stairs, water pipes, and air ducts moved onto the building perimeter. This folio is an '
-        'explanation, not a structural design method, and none of its numbers may be used on a '
-        'real structure.'
+        'broadsheet issue of Archigram. Warren Chalk, Dennis Crompton, and Ron Herron joined '
+        'the group by 1963. Brick bearing walls stayed rigid while city life kept shifting. '
+        'In 1964, Cook drew Plug-In City and Herron drew Walking City, picturing cranes lifting '
+        'replaceable living capsules onto a durable steel frame. Seven years later in Paris, '
+        'Renzo Piano, Richard Rogers, and engineer Peter Rice won the Centre Pompidou competition. '
+        'Outside the recessed glass facade, cast-steel brackets pivoted on perimeter columns. '
+        'Floor trusses rested on short inner arms while exterior tension rods anchored the outer '
+        'tips. Stairs, water pipes, and air ducts moved onto the building perimeter, leaving each '
+        'gallery floor wide open. This folio is an explanation, not a structural design method, '
+        'and none of its numbers may be used on a real structure.'
     ),
     'act1_plain_bridge': (
-        'Conventional buildings may resemble a sealed desktop computer whose wires and water '
-        'pipes hide inside load-bearing walls. Aged ducts force repair crews to open partitions. '
-        'Moving columns, braces, and service shafts outside the glass wall turns that layout '
-        'inside out. Heavy steel frames can stand for many decades while pipes and room layouts '
-        'change far sooner. At each floor edge, a pivoted steel bracket balances interior floor '
-        'weight against an outer vertical tension rod. Wide interior halls then stay clear of '
-        'intermediate columns. Galleries, offices, and workrooms could shift layouts without '
-        'cutting primary steel, though real retrofits still face local building constraints. '
-        'Housing studies likewise separate shared supports from changeable interior rooms. Every '
-        'figure here is an untested explanation, not a structural design method, and none may be '
-        'used on a real structure.'
+        'Conventional buildings may resemble a sealed desktop computer whose wires and water pipes '
+        'hide inside load-bearing walls. Aged ducts force repair crews to open interior '
+        'partitions. Moving columns, braces, and service shafts outside the glass wall turns that '
+        'layout inside out. Heavy steel frames could stand for many decades while pipes and room '
+        'layouts change far sooner. At each floor edge, a pivoted steel bracket balances interior '
+        'floor weight against an outer vertical tension rod. Wide interior halls then stay clear '
+        'of intermediate columns. Galleries, offices, and workrooms might shift room partitions '
+        'without cutting primary steel. Real retrofits still face local fire caveats, weather '
+        'joints, and site limits. Housing studies likewise separate shared supports from '
+        'changeable interior rooms. Every figure here is an untested estimate, not a '
+        'structural design method, and none may be used on a real structure.'
     ),
     'act1_body': (
         "Archigram's 1961–1974 issues pictured durable frames carrying replaceable parts (Cook "
-        'et al. 1999; Beslioglu 2014, DOI 10.4995/vlc.2014.1829); direct teaching links to Foster, '
-        'Rogers, or Kaplický are not yet documented here. At the Centre Pompidou, Rice and Arup '
-        'evolved a friction collar into the cast-steel gerberette, leaving floors of about 48 m '
-        'column-free (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91). Maxwell (1864, DOI '
-        '10.1080/14786446408643668) gave bar-count rules for stiff frames, and Calladine (1978, '
-        'DOI 10.1016/0020-7683(78)90052-5) with Pellegrino & Calladine (1986, DOI '
-        '10.1016/0020-7683(86)90014-4) extended them to b − 3j + 6 = s − m; Scite citation '
-        'tallies here use Nicholson et al. (2021, DOI 10.1162/qss_a_00146). Readers could '
-        'simulate frames in compas-dev/compas (https://github.com/compas-dev/compas; Akbarzadeh '
-        'et al. 2015, DOI 10.1016/j.cad.2015.01.006); this folio is an untested explanation, not '
-        'a design method, and no number here may be used on a real structure.'
+        'et al. 1999; Beslioglu 2014, DOI 10.4995/vlc.2014.1829). Direct teaching links to '
+        'Foster, Rogers, or Kaplický are not yet documented here. At the Centre Pompidou, Rice and '
+        'Arup evolved a friction collar into the cast-steel gerberette, leaving floors of about '
+        '48 m column-free (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91). Maxwell '
+        '(1864, DOI 10.1080/14786446408643668) gave bar-count rules for stiff frames. Calladine '
+        '(1978, DOI 10.1016/0020-7683(78)90052-5) and Pellegrino & Calladine (1986, DOI '
+        '10.1016/0020-7683(86)90014-4) extended them to 3D equilibrium matrices; Scite tallies '
+        'use Nicholson et al. (2021, DOI 10.1162/qss_a_00146). Readers could simulate frames in '
+        'compas-dev/compas (https://github.com/compas-dev/compas; Akbarzadeh et al. 2015, DOI '
+        '10.1016/j.cad.2015.01.006).'
     ),
     'act1_stakes': (
-        "Embedding ducts, pipes, and wiring in masonry or concrete ties short-lived utilities to "
-        "long-lived structure. Brand adapted Duffy's shearing layers: structure may endure about "
-        '30 to 300 years, skin about 20 years, services about 7 to 15 years, and space plans '
-        'about 3 to 30 years (Brand 1994), consistent with Habraken on supports and infill '
-        '(Habraken 2021, DOI 10.4324/9781003014713). Without Maxwell–Calladine checks '
-        '(Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4), cantilevers might '
-        'allow unintended mechanisms.'
+        "Embedding pipes and ducts in concrete may tie fast-aging services to long-lived frames. "
+        "Brand adapted Duffy's shearing layers: structure may endure about 30–300 years, skin "
+        'about 20, services about 7–15, and space plans about 3–30, consistent with Habraken '
+        '(Brand 1994; Habraken 2021, DOI 10.4324/9781003014713). Without matrix rank checks '
+        '(DOI 10.1016/0020-7683(86)90014-4), bays might hide sway mechanisms.'
     ),
     'act2_analogy': (
         'On a playground seesaw, an adult sitting close to the pivot balances a child sitting '
-        'farther out. A gerberette bracket uses that lever idea: the floor truss bears on a short '
+        'farther out. A gerberette bracket uses that lever: the floor truss bears on a short '
         'inner arm while an exterior tie rod holds down the outer tip. Where the comparison '
         'stops: a wooden seesaw is one plank on a pin, whereas a cast bracket resists shear and '
-        'torsion and a 3D frame could sway sideways without bracing.'
+        'torsion and a 3D bay could sway without diagonal bracing.'
     ),
     'act2_plain_primer': (
-        'Two sliders drive the lever estimate below under the stated assumptions. Gerberette '
-        'Cantilever Arm sets the inner distance from column pivot to floor bearing, from about '
-        '0.8 to 2.6 meters; lengthening it raises pull on the outer tie. Exterior Tie-Rod '
-        'Back-Span sets the outer distance to the tie rod, from about 3.5 to 8.5 meters; '
-        'widening it lowers tie pull, while clear span, lifetimes, and zero mechanisms remain '
-        'fixed text.'
+        'Under stated assumptions, two sliders drive the untested estimate below. Gerberette '
+        'Cantilever Arm sets inner distance from pivot to floor pin (about 0.80 to 2.60 meters); '
+        'lengthening it raises tie pull. Exterior Tie-Rod Back-Span sets outer distance to the '
+        'tie rod (about 3.50 to 8.50 meters); widening it lowers tie pull, while clear span and '
+        'lifetimes stay fixed.'
     ),
     'distill_diagram': {
         'analogy_title': 'Playground Seesaw Lever Equilibrium',
@@ -450,36 +436,34 @@ LONGFORM_DATA = {
         'threshold_fail': 'Surrogate SF < 1.50 above 2,662.4 kN (untested alert, not a code check)',
     },
     'act2_intuition': (
-        'Two static relations frame this explanation under the stated assumptions. First, the '
-        'gerberette pivots on an exterior column as a lever (Rice 1994; Hamzeian 2018, DOI '
-        '10.1201/9780429506208-91): assumed V_p = 4,800 kN at arm a and tie back-span c gives '
-        'T_tie = V_p · (a / c) and C_col = V_p · (1 + a / c), or 1,280.0 kN and 6,080.0 kN at '
-        'a = 1.60 m, c = 6.00 m. Over a in [0.80, 2.60] m and c in [3.50, 8.50] m, estimated '
-        'T_tie spans 451.8 to 3,565.7 kN while surrogate SF = 3.12 × (1,280 / max(100, T_tie)) '
-        'flags SF < 1.50 above 2,662.4 kN (a / c > 0.555). Second, b − 3j + 6 = s − m '
-        '(Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4) is not verified by '
-        'matrix calculation here: m = 0, about 48 m span, and 15 yr / 100 yr remain fixed '
-        'reference text.'
+        'Under stated assumptions, two static checks frame this untested model. First, the '
+        'gerberette pivots on a column (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91): '
+        'assumed V_p = 4,800 kN estimates T_tie = V_p · (a / c) = 1,280.0 kN and C_col = 6,080.0 kN '
+        'at a = 1.60 m, c = 6.00 m (SF = 3.12). Across [0.80, 2.60] m and [3.50, 8.50] m, '
+        'estimated T_tie spans 451.8 to 3,565.7 kN, crossing SF < 1.50 above 2,662.4 kN. Second, '
+        'in an untested 8-joint, 18-bar bay (DOI 10.1016/0020-7683(86)90014-4), one diagonal per '
+        'face yields rank 18 (s = 0, m = 0), whereas 3-face X-bracing keeps b − 3j + 6 = 0 yet '
+        'drops to rank 15 (s = 3, m = 3). Full Pompidou behavior is not verified or simulated '
+        'here; about 48 m and 15 yr / 100 yr stay fixed.'
     ),
     'act2_deepening': (
-        'Under the stated assumptions, the ratio a / c sets tie tension and column compression '
-        'for fixed V_p. Raising a increases T_tie linearly, whereas widening c lowers tie pull '
-        'and may open an exterior zone for detachable risers (Brand 1994). Pinning trusses at '
-        'gerberette rockers limits column bending (Rice 1994), whereas a tight site restricting '
-        'c raises tie pull and node shear (Hamzeian 2018, DOI 10.1201/9780429506208-91).'
+        'Under stated assumptions, a / c sets tie pull and column compression for fixed V_p. '
+        'Raising a increases T_tie linearly; widening c lowers tie pull and may open an exterior '
+        'zone for risers (Brand 1994). Pinning trusses at rockers could limit column bending '
+        '(Rice 1994), whereas tight sites restricting c might raise node shear (Hamzeian 2018, '
+        'DOI 10.1201/9780429506208-91).'
     ),
     'act4_deepening': (
-        'An untested proposal, not verified in practice: node sensors and crane-path simulations '
-        'could monitor forces during riser swaps. Combining support-and-infill separation '
-        '(Habraken 2021, DOI 10.4324/9781003014713), shearing layers (Brand 1994), and matrix '
-        'checks (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4) might reduce '
-        'retrofit disruption under stated assumptions, with caveats for unmodeled codes and joints.'
+        'Untested proposal, not verified in practice: sensors and simulated crane paths could '
+        'monitor forces during riser swaps. Pairing support-infill caveats (Habraken 2021, DOI '
+        '10.4324/9781003014713), shearing layers (Brand 1994), and matrix rank checks '
+        '(DOI 10.1016/0020-7683(86)90014-4) might ease retrofits under stated assumptions, '
+        'though codes and fatigue are not simulated.'
     ),
     'act4_human_ai': (
-        "Speculative note: Cook's Plug-In City and Herron's Walking City imagined swappable "
-        'capsules (Beslioglu 2014, DOI 10.4995/vlc.2014.1829). Future teams might pair sensors '
-        'with maintenance logs to plan riser swaps; nothing here is simulated, tested, or '
-        'approved for real buildings.'
+        "Speculative caveat: Cook's Plug-In City and Herron's Walking City pictured swappable "
+        'capsules (Beslioglu 2014, DOI 10.4995/vlc.2014.1829). Teams might one day pair sensors '
+        'with logs; nothing here is simulated or approved, and full buildings are not verified.'
     ),
 }
 
@@ -503,9 +487,8 @@ DISPATCH = {
     'body': (
         "Connecting Cook & Herron's Plug-In drawings (Beslioglu 2014, DOI 10.4995/vlc.2014.1829) "
         'with Centre Pompidou gerberettes (Hamzeian 2018, DOI 10.1201/9780429506208-91) and '
-        'Pellegrino–Calladine counting (DOI 10.1016/0020-7683(86)90014-4), this untested '
-        'explanation estimates T_tie = 1,280.0 kN under stated assumptions; no figure belongs on '
-        'a real structure.'
+        'Pellegrino–Calladine matrix rank (DOI 10.1016/0020-7683(86)90014-4), this untested '
+        'model estimates T_tie = 1,280.0 kN under stated assumptions; no figure may be used on a real structure.'
     ),
 }
 
@@ -526,11 +509,10 @@ ES_TRANSLATION = {
     ),
     'act1_title_es': 'Acto I — De Plug-In City al Centre Pompidou',
     'why_es': (
-        'En un sube y baja, un adulto cerca del pivote equilibra a un niño sentado más lejos. '
-        'Una gerberette trabaja con esa palanca: la losa apoya en un brazo corto interior y un '
-        'tirante exterior equilibra la punta. Donde termina la comparación: un sube y baja es '
-        'una tabla sobre un pasador, mientras un nudo fundido resiste cortante y torsión y un '
-        'marco 3D requiere arriostramiento.'
+        'Empotrar tuberías y ductos de 15 años dentro de muros portantes de 100 años convierte el '
+        'mantenimiento en demolición. Colocar columnas, palancas de acero fundido y montantes '
+        'fuera del vidrio deja plantas libres con servicios accesibles: una explicación '
+        'arquitectónica, no un método de diseño estructural.'
     ),
     'plain_es': (
         'Muchos edificios se parecen a una computadora sellada con tuberías dentro de muros '
@@ -540,57 +522,180 @@ ES_TRANSLATION = {
         'cifra aquí debe usarse en una estructura real.'
     ),
     'deep_es': (
-        'En el Centro Pompidou (claros de unos 48 m), el equipo de Rice evolucionó la gerberette '
+        'En el Centro Pompidou (claros de unos 48 m), el equipo de Rice desarrolló la gerberette '
         '(Hamzeian 2018, DOI 10.1201/9780429506208-91). Con V_p = 4,800 kN supuesto, a = 1.60 m y '
-        'c = 6.00 m, T_tie = 1,280.0 kN y C_col = 6,080.0 kN; en a de 0.80 a 2.60 m y c de 3.50 a '
-        '8.50 m, T_tie va de 451.8 a 3,565.7 kN y SF = 3.12 × (1,280 / max(100, T_tie)) alerta '
-        'bajo 1.50 sobre 2,662.4 kN. El claro de ~48 m, 15/100 años y m = 0 (DOI '
-        '10.1016/0020-7683(86)90014-4) son texto fijo, no un método de diseño estructural.'
+        'c = 6.00 m, T_tie = 1,280.0 kN y C_col = 6,080.0 kN (SF = 3.12); en [0.80, 2.60] m y '
+        '[3.50, 8.50] m, T_tie va de 451.8 a 3,565.7 kN con alerta bajo SF = 1.50 sobre 2,662.4 kN. '
+        'En una crujía 3D ilustrativa de 8 nudos y 18 barras (DOI 10.1016/0020-7683(86)90014-4), '
+        'una diagonal por cara da rango 18 (m = 0), mientras ~48 m y 15/100 años son texto fijo.'
     ),
- 'act1_dropcap_es': 'En Londres, en 1961, Peter Cook, David Greene y Michael Webb publicaron el primer número de formato tabloide de Archigram, y Warren Chalk, Dennis Crompton y Ron Herron se unieron al grupo para 1963. Los muros de ladrillo permanecían rígidos mientras la vida urbana seguía cambiando. En 1964, Cook dibujó Plug-In City y Herron dibujó Walking City, imaginando grúas que elevaban cápsulas habitacionales reemplazables sobre una estructura de acero duradera. Siete años después, en París, Renzo Piano, Richard Rogers y el ingeniero Peter Rice ganaron el concurso del Centre Pompidou. Fuera de la fachada de vidrio retranqueada, soportes de acero fundido pivotaban sobre columnas perimetrales, sosteniendo cerchas de piso sobre brazos internos cortos, mientras que tirantes de tensión exteriores anclaban sus extremos externos. Las escaleras, las tuberías de agua y los ductos de aire se trasladaron al perímetro del edificio. Este folio es una explicación, no un método de diseño estructural, y ninguno de sus números puede usarse en una estructura real.',
- 'act1_body_es': 'Los números de Archigram de 1961–1974 mostraron estructuras duraderas que soportaban piezas reemplazables (Cook et al. 1999; Beslioglu 2014, DOI 10.4995/vlc.2014.1829); los vínculos de enseñanza directa con Foster, Rogers o Kaplický aún no están documentados aquí. En el Centre Pompidou, Rice y Arup evolucionaron un collarín de fricción hacia la gerberette de acero fundido, dejando plantas de unos 48 m libres de columnas (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91). Maxwell (1864, DOI 10.1080/14786446408643668) estableció reglas de conteo de barras para marcos rígidos, y Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) junto con Pellegrino & Calladine (1986, DOI 10.1016/0020-7683(86)90014-4) las extendieron a b − 3j + 6 = s − m; los recuentos de citas de Scite aquí utilizan Nicholson et al. (2021, DOI 10.1162/qss_a_00146). Puedes simular marcos en compas-dev/compas (https://github.com/compas-dev/compas; Akbarzadeh et al. 2015, DOI 10.1016/j.cad.2015.01.006); este folio es una explicación no probada, no un método de diseño, y ningún número aquí puede usarse en una estructura real.',
- 'act1_stakes_es': 'Integrar ductos, tuberías y cableado en mampostería o concreto vincula servicios de corta vida útil con una estructura de larga vida. Brand adaptó las capas de corte de Duffy: la estructura puede durar entre 30 y 300 años, la piel unos 20 años, los servicios entre 7 y 15 años, y los planes de espacio entre 3 y 30 años (Brand 1994), lo cual es consistente con lo planteado por Habraken sobre soportes y relleno (Habraken 2021, DOI 10.4324/9781003014713). Sin las verificaciones de Maxwell–Calladine (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4), los voladizos podrían permitir mecanismos no deseados.',
- 'pullquote_es': 'Archigram dibujó cápsulas reemplazables en 1964 (Beslioglu 2014, DOI 10.4995/vlc.2014.1829); en el Centre Pompidou, Piano, Rogers y Rice colocaron las gerberettes y los ductos en el exterior para que los pisos de unos 48 m permanecieran abiertos (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91).',
- 'act2_analogy_es': 'En un subibaja de parque, un adulto sentado cerca del pivote equilibra a un niño sentado más lejos. El soporte gerberette usa esa idea de palanca: la cercha de piso se apoya en un brazo interno corto, mientras que un tirante exterior sujeta el extremo externo. Dónde termina la comparación: un subibaja de madera es una sola tabla sobre un perno, mientras que un soporte fundido resiste el cortante y la torsión, y un marco 3D podría balancearse lateralmente sin arriostramiento.',
- 'act2_plain_primer_es': 'Dos deslizadores controlan la estimación de la palanca a continuación, bajo los supuestos establecidos. El Brazo en Voladizo de la Gerberette ajusta la distancia interna desde el pivote de la columna hasta el apoyo del piso, de unos 0.8 a 2.6 metros; al alargarlo, aumenta la tensión en el tirante externo. El Tramo Posterior del Tirante Exterior ajusta la distancia externa hacia el tirante, de unos 3.5 a 8.5 metros; al ampliarlo, disminuye la tensión del tirante, mientras que el claro, las vidas útiles y la ausencia de mecanismos permanecen como texto fijo.',
- 'act2_intuition_es': 'Dos relaciones estáticas enmarcan esta explicación bajo los supuestos establecidos. Primero, la gerberette pivota sobre una columna exterior como una palanca (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91): se asume V_p = 4,800 kN en el brazo a y un contra-vano del tirante c, lo que resulta en T_tie = V_p · (a / c) y C_col = V_p · (1 + a / c), o 1,280.0 kN y 6,080.0 kN para a = 1.60 m, c = 6.00 m. Para a en [0.80, 2.60] m y c en [3.50, 8.50] m, la T_tie estimada oscila entre 451.8 y 3,565.7 kN, mientras que el SF sustituto = 3.12 × (1,280 / max(100, T_tie)) marca un SF < 1.50 por encima de 2,662.4 kN (a / c > 0.555). Segundo, b − 3j + 6 = s − m (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4) no se verifica mediante cálculo matricial aquí: m = 0, un vano de unos 48 m, y los periodos de 15 años / 100 años permanecen como texto de referencia fijo.',
- 'act2_deepening_es': 'Bajo los supuestos establecidos, la relación a / c define la tensión del tirante y la compresión de la columna para un V_p fijo. Aumentar a incrementa la T_tie de forma lineal, mientras que ampliar c reduce la tracción del tirante y puede abrir una zona exterior para ductos desmontables (Brand 1994). Fijar las cerchas en los apoyos oscilantes de la gerberette limita la flexión de la columna (Rice 1994), mientras que un sitio reducido que limite c aumenta la tracción del tirante y el cortante del nodo (Hamzeian 2018, DOI 10.1201/9780429506208-91).',
- 'act4_human_ai_es': 'Nota especulativa: la Plug-In City de Cook y la Walking City de Herron imaginaron cápsulas intercambiables (Beslioglu 2014, DOI 10.4995/vlc.2014.1829). En el futuro, los equipos podrían combinar sensores con bitácoras de mantenimiento para planear el intercambio de ductos; nada de lo aquí presentado está simulado, probado o aprobado para edificios reales.',
- 'act4_deepening_es': 'Una propuesta no probada, no verificada en la práctica: sensores de nodo y simulaciones de trayectoria de grúa podrían monitorear las fuerzas durante el intercambio de ductos. Combinar la separación entre soporte y relleno (Habraken 2021, DOI 10.4324/9781003014713), las capas de corte (Brand 1994) y las verificaciones matriciales (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4) podría reducir las interrupciones en la remodelación bajo los supuestos establecidos, con salvedades respecto a códigos y juntas no modelados.',
- 'disc_body_es': 'Al conectar los dibujos Plug-In de Cook y Herron (Beslioglu 2014, DOI 10.4995/vlc.2014.1829) con las gerberettes del Centro Pompidou (Hamzeian 2018, DOI 10.1201/9780429506208-91) y el conteo de Pellegrino–Calladine (DOI 10.1016/0020-7683(86)90014-4), esta explicación no probada estima T_tie = 1,280.0 kN bajo los supuestos establecidos; ninguna cifra debe aplicarse a una estructura real.',
- 'steps_es': [
-     'Etapa 1 (Matriz Plug-In de Archigram, 1961–1964): la Plug-In City de Cook y la Walking City de Herron representan una estructura que soporta cápsulas reemplazables (Beslioglu 2014, DOI 10.4995/vlc.2014.1829; las vidas útiles de 100 y 15 años son valores ilustrativos fijos).',
-     'Etapa 2 (Palanca Gerberette de Pompidou, 1971–1977): Bajo los supuestos establecidos (V_p = 4,800 kN, a = 1.60 m, c = 6.00 m), T_tie = V_p·(a/c) = 1,280.0 kN y C_col = 6,080.0 kN (valores ilustrativos, no son cargas de edificios reales).',
-     "Etapa 3 (Estructura Perimetral de Foster & Rogers, 1978–1986): Norman Foster (HSBC Hong Kong) cuelga los pisos de mástiles, y Richard Rogers (Lloyd's) coloca las torres de servicios fuera de las placas principales de los pisos.",
-     'Etapa 4 (Capas de Corte de Brand): Stewart Brand (1994) separa las estructuras de larga vida de los servicios que envejecen más rápido; colocar módulos de servicio reemplazables fuera de la estructura podría seguir siendo una propuesta arquitectónica no probada.',
- ],
- 'rules_es': [
-     'Solo modelo explicativo y no probado, no es un método de diseño estructural (ningún número aquí puede usarse en una estructura real): bajo el supuesto de V_p = 4,800 kN, calcula T_tie = V_p * (a / c) y C_col = V_p * (1 + a / c), con un SF sustituto en el navegador = 3.12 * (1,280 / max(100, T_tie)) que marca SF < 1.50 por encima de 2,662.4 kN.',
-     'Indica el conteo 3D de Maxwell-Calladine b - 3j + 6 = s - m (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4); aquí m = 0, un vano libre de unos 48 m, y las vidas útiles de 15 años / 100 años permanecen como texto de referencia fijo, no como resultados matriciales verificados.',
-     'Trata la separación de los servicios de vida más corta (aprox. 7-15 años en Brand 1994) de la estructura de vida larga (aprox. 30-300 años en Brand 1994; Habraken 2021, DOI 10.4324/9781003014713) como una salvedad de concepto no probado, no como un código de instalaciones.',
- ],
- 'walkthrough_es': [
-     'Experimento 1 (Recorrido por cuatro etapas): Selecciona los botones 1 al 4 en el selector de etapas arriba para pasar de la Plug-In City de 1964 de Cook a la palanca gerberette de Pompidou, los mástiles exteriores y las capas de corte de Brand.',
-     'Experimento 2 (Barrido de brazos de palanca y alerta sustituta): Arrastra el Brazo en Voladizo de la Gerberette a (0.80–2.60 m) y el Contra-vano del Tirante Exterior c (3.50–8.50 m). La T_tie estimada oscila entre 451.8 kN (SF = 8.84) y 3,565.7 kN (SF = 1.12), cruzando el umbral de SF < 1.50 por encima de 2,662.4 kN (en a = 1.95 m, c = 3.50 m, T_tie = 2,674.3 kN, SF = 1.49), mientras que los valores de 48 m, 15 años / 100 años y m = 0 permanecen como texto fijo.',
-     'Experimento 3 (Lee la habilidad complementaria): Descarga el archivo archigram-hightech-exoskeleton SKILL.md aquí abajo como una hoja de salvedades explicativas, no como un método de diseño estructural.',
- ],
- 'distill_diagram_es': {
-     'analogy_title': 'Equilibrio de Palanca de un Subibaja de Parque',
-     'analogy_sub': 'Palanca corta de piso equilibrada por un tirante de tensión exterior largo',
-     'force_a_title': 'Brazo en Voladizo de la Gerberette (a)',
-     'force_a_sub': 'Alarga el brazo de palanca de reacción del piso a través del pivote de la columna',
-     'force_b_title': 'Contra-vano del Tirante Exterior (c)',
-     'force_b_sub': 'Amplía el apalancamiento del tirante externo para reducir la tracción de equilibrio hacia abajo',
-     'threshold_title': 'Relación de Tirante Sustituta (SF >= 1.50, Ilustrativo)',
-     'threshold_pass': 'Tensión del tirante del modelo en o por debajo de 2,662.4 kN (SF ilustrativo >= 1.50)',
-     'threshold_fail': 'SF sustituto < 1.50 por encima de 2,662.4 kN (alerta no probada, no es una verificación de código)',
- },
- 'sidenote_1_es': {
-     'kicker': 'NOTA A.04-A · ARCHIGRAM, POMPIDOU Y VÍNCULOS NO DOCUMENTADOS',
-     'body': 'Las ediciones de Archigram de los años 60 exploraron estructuras plug-in (Cook et al. 1999; Beslioglu 2014, DOI 10.4995/vlc.2014.1829). Este folio no documenta ningún vínculo educativo directo entre Archigram y el Team 4 (Foster y Rogers) o el Future Systems de Jan Kaplický.',
- },
- 'sidenote_2_es': {
-     'kicker': 'NOTA A.04-B · NOTA CONCEPTUAL · CSI 05 12 13 (NO ES UNA ESPECIFICACIÓN)',
-     'body': 'Boceto de concepto no probado, no es una especificación estructural: soportes de acero fundido (f_y ilustrativo = 355 MPa, Charpy 40 J a −20 °C), tirantes exteriores y ductos desmontables. Ningún número aquí puede usarse en una estructura real.',
- },
+    'act1_dropcap_es': (
+        'En Londres, en 1961, Peter Cook, David Greene y Michael Webb publicaron el primer número '
+        'tabloide de Archigram. Warren Chalk, Dennis Crompton y Ron Herron se sumaron para 1963. '
+        'Los muros de ladrillo seguían rígidos mientras la vida urbana cambiaba. En 1964, Cook '
+        'dibujó Plug-In City y Herron dibujó Walking City, con grúas que montaban cápsulas '
+        'reemplazables sobre un bastidor de acero. Siete años después, en París, Renzo Piano, '
+        'Richard Rogers y Peter Rice ganaron el concurso del Centre Pompidou. Fuera del vidrio '
+        'retranqueado, ménsulas de acero fundido pivotaban sobre columnas perimetrales. Las '
+        'armaduras de piso apoyaban en brazos internos cortos y tirantes exteriores anclaban sus '
+        'puntas. Escaleras, tuberías y ductos pasaron al perímetro. Este folio es una explicación, '
+        'no un método de diseño estructural, y ninguna cifra puede usarse en una estructura real.'
+    ),
+    'act1_body_es': (
+        'Los números de Archigram (1961–1974) imaginaron bastidores duraderos con piezas '
+        'reemplazables (Cook et al. 1999; Beslioglu 2014, DOI 10.4995/vlc.2014.1829), sin vínculo '
+        'docente directo documentado aquí con Foster, Rogers o Kaplický. En el Centre Pompidou, '
+        'Rice y Arup pasaron del collarín de fricción a la gerberette fundida, dejando plantas de '
+        'unos 48 m sin columnas (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91). Maxwell '
+        '(1864, DOI 10.1080/14786446408643668), Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) '
+        'y Pellegrino & Calladine (1986, DOI 10.1016/0020-7683(86)90014-4) formularon el análisis '
+        'matricial b − 3j + 6 = s − m; Scite usa Nicholson et al. (2021, DOI 10.1162/qss_a_00146) '
+        'y compas-dev/compas ofrece geometría abierta (Akbarzadeh et al. 2015, DOI '
+        '10.1016/j.cad.2015.01.006).'
+    ),
+    'act1_stakes_es': (
+        'Empotrar ductos y tuberías en concreto ata instalaciones breves a estructuras longevas. '
+        'Brand (1994) distingue estructura (30–300 años), piel (20), servicios (7–15) y espacio '
+        '(3–30), en línea con Habraken (2021, DOI 10.4324/9781003014713). Sin revisar el rango '
+        'matricial (DOI 10.1016/0020-7683(86)90014-4), una crujía puede ocultar mecanismos.'
+    ),
+    'pullquote_es': (
+        'Archigram dibujó cápsulas reemplazables en 1964 (Beslioglu 2014, DOI '
+        '10.4995/vlc.2014.1829); en el Centre Pompidou, Piano, Rogers y Rice sacaron gerberettes '
+        'y ductos al perímetro para abrir pisos de unos 48 m (Rice 1994; Hamzeian 2018, DOI '
+        '10.1201/9780429506208-91).'
+    ),
+    'act2_analogy_es': (
+        'En un subibaja de parque, un adulto cerca del pivote equilibra a un niño sentado más '
+        'lejos. La gerberette aplica esa palanca: la armadura de piso apoya en un brazo interno '
+        'corto y un tirante exterior sujeta la punta externa. Dónde termina la comparación: un '
+        'subibaja es una tabla sobre un pasador, mientras una pieza fundida resiste cortante y '
+        'torsión y una crujía 3D requiere diagonales.'
+    ),
+    'act2_plain_primer_es': (
+        'Dos deslizadores guían el modelo abajo. Brazo Interior de la Gerberette ajusta la '
+        'distancia del pivote al apoyo del piso (0.80 a 2.60 metros); alargarlo sube la tensión '
+        'del tirante. Contra-vano del Tirante Exterior ajusta la distancia exterior (3.50 a 8.50 '
+        'metros); ampliarlo baja la tracción, mientras claro y vidas útiles quedan fijos.'
+    ),
+    'act2_intuition_es': (
+        'Dos relaciones estáticas ordenan este modelo educativo. Primero, la gerberette pivota '
+        'sobre la columna exterior (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91): '
+        'V_p = 4,800 kN supuesto da T_tie = V_p · (a / c) = 1,280.0 kN y C_col = 6,080.0 kN en '
+        'a = 1.60 m, c = 6.00 m (SF = 3.12). En a de 0.80 a 2.60 m y c de 3.50 a 8.50 m, T_tie '
+        'va de 451.8 kN a 3,565.7 kN y cruza SF < 1.50 arriba de 2,662.4 kN. Segundo, en una '
+        'crujía 3D ilustrativa de 8 nudos y 18 barras (DOI 10.1016/0020-7683(86)90014-4), una '
+        'diagonal por cara da rango 18 (s = 0, m = 0), pero concentrar cruces en 3 caras deja '
+        'b − 3j + 6 = 0 con rango 15 (s = 3, m = 3). Esto no modela todo el Pompidou; ~48 m y '
+        '15/100 años quedan fijos.'
+    ),
+    'act2_deepening_es': (
+        'Con V_p fijo, la razón a / c gobierna la tracción del tirante y la compresión de columna. '
+        'Subir a eleva T_tie linealmente; ampliar c reduce la fuerza del tirante y deja espacio '
+        'exterior para montantes desmontables (Brand 1994). Articular la armadura en la gerberette '
+        'acota la flexión en la columna (Rice 1994), mientras un predio estrecho eleva el cortante '
+        'del nudo fundido (Hamzeian 2018, DOI 10.1201/9780429506208-91).'
+    ),
+    'act4_human_ai_es': (
+        'Nota especulativa: Plug-In City de Cook y Walking City de Herron imaginaron cápsulas '
+        'intercambiables (Beslioglu 2014, DOI 10.4995/vlc.2014.1829). Equipos futuros podrían '
+        'unir sensores con bitácoras; nada aquí está probado ni aprobado para obras reales.'
+    ),
+    'act4_deepening_es': (
+        'Propuesta no probada: sensores en nudos podrían vigilar cargas al cambiar montantes. '
+        'Unir soporte y relleno (Habraken 2021, DOI 10.4324/9781003014713), capas de corte '
+        '(Brand 1994) y rango matricial 3D (DOI 10.1016/0020-7683(86)90014-4) deja fuera fatiga '
+        'y normas contra incendio.'
+    ),
+    'disc_body_es': (
+        'Al conectar los dibujos Plug-In de Cook y Herron (Beslioglu 2014, DOI '
+        '10.4995/vlc.2014.1829) con las gerberettes del Centro Pompidou (Hamzeian 2018, DOI '
+        '10.1201/9780429506208-91) y el rango matricial de Pellegrino–Calladine (DOI '
+        '10.1016/0020-7683(86)90014-4), este modelo estima T_tie = 1,280.0 kN y m = 0 en crujía '
+        'de 8 nudos; ninguna cifra aplica a obras reales.'
+    ),
+    'steps_es': [
+        (
+            'Etapa 1 (Matriz Plug-In de Archigram, 1961–1964): Plug-In City de Cook y Walking '
+            'City de Herron muestran un bastidor con cápsulas reemplazables (Beslioglu 2014, DOI '
+            '10.4995/vlc.2014.1829; 15 y 100 años son valores ilustrativos fijos).'
+        ),
+        (
+            'Etapa 2 (Palanca Gerberette de Pompidou, 1971–1977): Con V_p = 4,800 kN supuesto, '
+            'a = 1.60 m y c = 6.00 m, T_tie = V_p·(a/c) = 1,280.0 kN y C_col = 6,080.0 kN '
+            '(valores ilustrativos, no cargas reales).'
+        ),
+        (
+            'Etapa 3 (Matriz de Crujía 3D y Mástiles, 1978–1986): En una crujía 3D de 8 nudos y '
+            '18 barras, una diagonal por cara da rango 18 (s = 0, m = 0), pero arriostrar solo '
+            '3 caras en X baja a rango 15 (s = 3, m = 3; DOI 10.1016/0020-7683(86)90014-4).'
+        ),
+        (
+            'Etapa 4 (Capas de Corte de Brand, 1994): Brand separa estructura longeva y servicios '
+            'de recambio rápido; colgar montantes desmontables al exterior sigue siendo una '
+            'propuesta no probada.'
+        ),
+    ],
+    'rules_es': [
+        (
+            'Modelo explicativo no probado, no un método de diseño estructural (ninguna cifra '
+            'puede usarse en una estructura real): con V_p = 4,800 kN supuesto, calcula '
+            'T_tie = V_p * (a / c) y C_col = V_p * (1 + a / c), con SF sustituto = '
+            '3.12 * (1,280 / max(100, T_tie)) que alerta SF < 1.50 arriba de 2,662.4 kN.'
+        ),
+        (
+            'Comprueba la rigidez de una crujía articulada 3D por rango matricial y no solo con '
+            'b - 3j + 6 = s - m (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4): '
+            'en la crujía ilustrativa de 8 nudos y 18 barras, una diagonal por cara da rango 18 '
+            '(s = 0, m = 0), mientras ~48 m y 15/100 años quedan como texto fijo.'
+        ),
+        (
+            'Trata la separación entre servicios breves (7–15 años en Brand 1994) y estructura '
+            'longeva (30–300 años; Habraken 2021, DOI 10.4324/9781003014713) como concepto '
+            'arquitectónico no probado, no como norma constructiva.'
+        ),
+    ],
+    'walkthrough_es': [
+        (
+            'Experimento 1 (Cuatro etapas): Pulsa los botones 1 a 4 arriba para ir de Plug-In '
+            'City (1964) a la palanca gerberette, la crujía 3D de 8 nudos y las capas de Brand.'
+        ),
+        (
+            'Experimento 2 (Brazos de palanca y alerta): Arrastra a (0.80–2.60 m) y c (3.50–8.50 m). '
+            'T_tie va de 451.8 kN (SF = 8.84) a 3,565.7 kN (SF = 1.12) y cruza SF < 1.50 arriba de '
+            '2,662.4 kN (en a = 1.95 m, c = 3.50 m da 2,674.3 kN, SF = 1.49), mientras ~48 m y '
+            '15/100 años siguen fijos.'
+        ),
+        (
+            'Experimento 3 (Ejecuta el script stdlib): Descarga verify_a04_gerberette_exoskeleton.py '
+            'y SKILL.md abajo; corre --planted-defect para ver fallar el conteo escalar ingenuo.'
+        ),
+    ],
+    'distill_diagram_es': {
+        'analogy_title': 'Equilibrio de Palanca de un Subibaja de Parque',
+        'analogy_sub': 'Palanca corta de piso equilibrada por un tirante de tensión exterior largo',
+        'force_a_title': 'Brazo Interior de la Gerberette (a)',
+        'force_a_sub': 'Alarga el brazo interior de carga respecto al pivote de columna',
+        'force_b_title': 'Contra-vano del Tirante Exterior (c)',
+        'force_b_sub': 'Amplía la palanca externa para reducir la tracción de equilibrio',
+        'threshold_title': 'Relación de Tirante Sustituta (SF >= 1.50, Ilustrativo)',
+        'threshold_pass': 'Tensión del tirante en o bajo 2,662.4 kN (SF ilustrativo >= 1.50)',
+        'threshold_fail': 'SF sustituto < 1.50 sobre 2,662.4 kN (alerta ilustrativa, no de código)',
+    },
+    'sidenote_1_es': {
+        'kicker': 'NOTA A.04-A · ARCHIGRAM, POMPIDOU Y VÍNCULOS NO DOCUMENTADOS',
+        'body': (
+            'Las ediciones de Archigram en los años 60 exploraron marcos plug-in (Cook et al. '
+            '1999; Beslioglu 2014, DOI 10.4995/vlc.2014.1829). Este folio no documenta vínculo '
+            'docente directo entre Archigram y Team 4 (Foster y Rogers) o Future Systems.'
+        ),
+    },
+    'sidenote_2_es': {
+        'kicker': 'NOTA A.04-B · NOTA CONCEPTUAL · CSI 05 12 13 (NO ES ESPECIFICACIÓN)',
+        'body': (
+            'Boceto conceptual no probado, no especificación estructural: ménsulas fundidas '
+            '(f_y ilustrativo = 355 MPa, Charpy 40 J a −20 °C), tirantes exteriores y montantes '
+            'desmontables. Ninguna cifra aquí puede usarse en una estructura real.'
+        ),
+    },
 }

@@ -2622,6 +2622,7 @@
       },
       {
         "folio_id": "A.04",
+        "reference_only_verifier": true,
         "slug": "a04",
         "pillar": "architecture",
         "category_code": "A",
@@ -2631,20 +2632,21 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.3",
         "status_badge": "HIGH-TECH & ARCHIGRAM · REV 1.3",
-        "primary_kernel": "tools/folios/architecture/a04.py",
-        "kernel_verdict": "Not independently verified",
-        "kernel_verdict_es": "Sin verificación independiente",
+        "primary_kernel": "skills/architecture/a04/verify_a04_gerberette_exoskeleton.py",
+        "kernel_verdict": "Checked against stdlib gerberette & 3D bay script",
+        "kernel_verdict_es": "Comprobado con el script stdlib de gerberette y crujía 3D",
         "governing_law": "T_tie = V_p · (a / c) · b − 3j + 6 = s − m · τ_pod ≪ τ_frame",
         "governing_law_latex": "T_{\\mathrm{tie}} = V_p \\frac{a}{c}, \\\\ b - 3j + 6 = s - m, \\quad \\tau_{\\mathrm{pod}} \\ll \\tau_{\\mathrm{frame}}",
         "colophon": {
           "identifier": "A.04 · Archigram to High-Tech Exoskeletons · Teaching Model",
-          "kernels": "Gerberette Lever T_tie = V_p(a/c) · Maxwell-Calladine Count · Shearing Layers",
-          "benchmarks": "Assumed & illustrative values: T_tie = 4,800 × 1.60 / 6.00 = 1,280.0 kN (V_p assumed) · SF = 3.12 illustrative",
+          "kernels": "Gerberette Lever T_tie = V_p(a/c) · 8-Joint 3D Bay Matrix · Shearing Layers",
+          "benchmarks": "Assumed & illustrative estimates: T_tie = 4,800 × 1.60 / 6.00 = 1,280.0 kN (V_p assumed) · SF = 3.12 illustrative · about 48 m fixed · 8-joint bay m = 0",
           "bridge": "Durable Perimeter Frame + Replaceable Services (Untested Proposal)"
         },
         "sliders": [
           {
             "label": "Gerberette Cantilever Arm (a)",
+            "label_es": "Brazo Interior de la Gerberette (a)",
             "min": 0.8,
             "max": 2.6,
             "step": 0.05,
@@ -2653,6 +2655,7 @@
           },
           {
             "label": "Exterior Tie-Rod Back-Span (c)",
+            "label_es": "Contra-vano del Tirante Exterior (c)",
             "min": 3.5,
             "max": 8.5,
             "step": 0.1,
@@ -2661,27 +2664,35 @@
           }
         ],
         "steps": [
-          "Stage 1 (Archigram Plug-In Matrix, 1961–1964): Cook's Plug-In City and Herron's Walking City depict a frame carrying replaceable capsules (Beslioglu 2014, DOI 10.4995/vlc.2014.1829; the 100-year and 15-year lifetimes are fixed illustrative values).",
-          "Stage 2 (Pompidou Gerberette Lever, 1971–1977): Under the stated assumptions (V_p = 4,800 kN, a = 1.60 m, c = 6.00 m), T_tie = V_p·(a/c) = 1,280.0 kN and C_col = 6,080.0 kN (illustrative values, not real building loads).",
-          "Stage 3 (Foster & Rogers Perimeter Structure, 1978–1986): Norman Foster (HSBC Hong Kong) hangs floors from masts, and Richard Rogers (Lloyd's) places service towers outside main floor plates.",
-          "Stage 4 (Brand's Shearing Layers): Stewart Brand (1994) separates long-lived frames from faster-aging services; placing replaceable service pods outside the frame could remain an untested architectural proposal."
+          "Stage 1 (Archigram Plug-In Matrix, 1961–1964): Cook's Plug-In City and Herron's Walking City picture frames that could carry capsules (Beslioglu 2014, DOI 10.4995/vlc.2014.1829; about 15 yr and 100 yr remain untested illustrative caveats).",
+          "Stage 2 (Pompidou Gerberette Lever, 1971–1977): Under stated assumptions (V_p = 4,800 kN, a = 1.60 m, c = 6.00 m), estimated T_tie = V_p·(a/c) = 1,280.0 kN and C_col = 6,080.0 kN (untested model estimates, not real loads).",
+          "Stage 3 (3D Bay Matrix & Perimeter Masts, 1978–1986): In an untested 8-joint, 18-bar bay, one diagonal per face gives rank 18 (s = 0, m = 0); X-bracing 3 faces gives rank 15 (s = 3, m = 3; DOI 10.1016/0020-7683(86)90014-4).",
+          "Stage 4 (Brand's Shearing Layers, 1994): Brand separates structure (about 30–300 yr) from faster-aging services (about 7–15 yr); outside risers could remain an untested proposal, not verified on buildings."
         ],
         "readouts": [
           {
             "label": "Exoskeleton Clear Span (Reported)",
-            "value": "About 48 m (fixed reference text)"
+            "label_es": "Claro Libre del Exoesqueleto (Reportado)",
+            "value": "About 48 m (fixed reference text)",
+            "value_es": "Unos 48 m (texto fijo de referencia)"
           },
           {
             "label": "Gerberette Tie-Rod Tension (Model)",
-            "value": "1,280.0 kN (SF = 3.12, illustrative)"
+            "label_es": "Tensión en Tirante Gerberette (Modelo)",
+            "value": "1,280.0 kN (SF = 3.12, illustrative)",
+            "value_es": "1,280.0 kN (SF = 3.12, ilustrativo)"
           },
           {
             "label": "Shearing-Layer Ratio (Illustrative)",
-            "value": "τ_pod = 15 yr / τ_frame = 100 yr (fixed text)"
+            "label_es": "Razón de Capas de Corte (Ilustrativa)",
+            "value": "τ_pod = 15 yr / τ_frame = 100 yr (fixed text)",
+            "value_es": "τ_pod = 15 años / τ_frame = 100 años (texto fijo)"
           },
           {
-            "label": "Rigidity & Surrogate Tie Check",
-            "value": "m = 0 assumed (fixed) · SF ≥ 1.50 (illustrative)"
+            "label": "3D Bay Matrix & Surrogate Tie Check",
+            "label_es": "Matriz de Crujía 3D y Tirante Sustituto",
+            "value": "m = 0 (8-joint bay model) · SF ≥ 1.50 (illustrative)",
+            "value_es": "m = 0 (modelo de crujía de 8 nudos) · SF ≥ 1.50 (ilustrativo)"
           }
         ],
         "sidenote_1": {
@@ -2695,11 +2706,11 @@
         "skill": {
           "filename": "archigram-hightech-exoskeleton-SKILL.md",
           "name": "archigram-hightech-exoskeleton",
-          "description": "Explanatory architectural and statics reference (not a structural design method) for cast-steel gerberette lever equilibrium, the Maxwell-Calladine counting rule, and Stewart Brand shearing layers; no number here may be used on a real structure.",
+          "description": "Untested explanatory statics caveat (not a structural design method, not verified for construction) estimating gerberette lever balance under stated assumptions, 3D bay matrix rank, and about 7-15 yr shearing layers; no number may be used on a real structure.",
           "rules": [
-            "Explanatory, untested model only, not a structural design method (no number here may be used on a real structure): under assumed V_p = 4,800 kN, compute T_tie = V_p * (a / c) and C_col = V_p * (1 + a / c), with browser surrogate SF = 3.12 * (1,280 / max(100, T_tie)) flagging SF < 1.50 above 2,662.4 kN.",
-            "State the 3D Maxwell-Calladine count b - 3j + 6 = s - m (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4); here m = 0, about 48 m clear span, and 15 yr / 100 yr lifetimes remain fixed reference text, not verified matrix outputs.",
-            "Treat separating shorter-lived services (about 7-15 yr in Brand 1994) from long-lived structure (about 30-300 yr in Brand 1994; Habraken 2021, DOI 10.4324/9781003014713) as an untested concept caveat, not a facility code."
+            "Explanatory, untested model only, not a structural design method (no number here may be used on a real structure): under stated assumptions (V_p = 4,800 kN), estimate T_tie = V_p * (a / c) and C_col = V_p * (1 + a / c), with surrogate SF = 3.12 * (1,280 / max(100, T_tie)) flagging SF < 1.50 above 2,662.4 kN.",
+            "Check 3D pin-jointed bay rigidity by equilibrium matrix rank, not b - 3j + 6 = s - m by itself (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4): in an untested 8-joint, 18-bar bay, one diagonal per face gives rank 18 (s = 0, m = 0) while 3-face X-bracing gives rank 15 (s = 3, m = 3); about 48 m clear span and 15 yr / 100 yr lifetimes remain fixed reference text, not verified on the building.",
+            "Treat separating shorter-lived services (about 7-15 yr in Brand 1994) from long-lived structure (about 30-300 yr in Brand 1994; Habraken 2021, DOI 10.4324/9781003014713) as an untested concept caveat that might not fit real codes."
           ]
         },
         "revisions": [
@@ -2724,17 +2735,17 @@
         ],
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "10 MIN READ",
-        "word_count": "2,410 WORDS",
+        "reading_time": "9 MIN READ",
+        "word_count": "2,300 WORDS",
         "scite": {
           "doi": "10.1016/0020-7683(86)90014-4",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 833,
+          "fetched_on": "2026-12-29",
+          "citing_publications": 874,
           "supporting": 1,
-          "mentioning": 499,
+          "mentioning": 533,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-08] for Pellegrino & Calladine, Matrix analysis of statically and kinematically indeterminate frameworks (DOI 10.1016/0020-7683(86)90014-4): 833 citing publications (distinct from statement tallies: 1 supporting, 499 mentioning, 0 contrasting) and no retraction notice. That paper analyzes pin-jointed framework matrices; it says nothing about gerberettes or this folio's assumed numbers."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-29] for Pellegrino & Calladine, Matrix analysis of statically and kinematically indeterminate frameworks (DOI 10.1016/0020-7683(86)90014-4): 874 citing publications (distinct from 541 smart-citation statements: 1 supporting, 533 mentioning, 0 contrasting, 7 unclassified) and no retraction notice. That paper analyzes pin-jointed framework matrices; it says nothing about gerberettes or this folio's assumed loads."
         },
         "headline": "Why some buildings are built inside out",
         "headline_es": "Por qué algunos edificios llevan el esqueleto por fuera"

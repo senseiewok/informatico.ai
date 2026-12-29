@@ -6020,16 +6020,16 @@
     "year": 2024
   },
   "scite:10.1016/0020-7683(86)90014-4": {
-    "citing_publications": 833,
+    "citing_publications": 874,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-29",
     "found": true,
     "journal": "International Journal of Solids and Structures",
-    "mentioning": 499,
+    "mentioning": 533,
     "retracted": false,
     "supporting": 1,
     "title": "Matrix analysis of statically and kinematically indeterminate frameworks",
-    "total_smart_citations": 507,
+    "total_smart_citations": 541,
     "unclassified": 7,
     "year": 1986
   },

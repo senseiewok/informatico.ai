@@ -16,6 +16,19 @@ CHECKERS: dict[str, dict] = {
             ("worked 4.5 m / 54 m³ room example (ACH)", "24.21", "default_summary.worked_example_54m3_ach", "{:.2f}"),
         ],
     },
+    "skills/architecture/a04/verify_a04_gerberette_exoskeleton.py": {
+        "title": "From Archigram's Plug-In Megastructures to British High-Tech Exoskeletons: Gerberette Cantilevers, Maxwell Space Frames & Shearing-Layer Pods",
+        "page": "architecture/a04/",
+        "expected": [
+            ("gerberette exterior tie-rod tension at a = 1.60 m, c = 6.00 m (kN)", "1,280.0", "default_summary.t_tie_kn", "{:,.1f}"),
+            ("main perimeter column compression at a = 1.60 m, c = 6.00 m (kN)", "6,080.0", "default_summary.c_col_kn", "{:,.1f}"),
+            ("illustrative tie-rod safety-factor surrogate at reference", "3.12", "default_summary.sf_surrogate", "{:.2f}"),
+            ("minimum slider tie-rod tension at a = 0.80 m, c = 8.50 m (kN)", "451.8", "default_summary.t_tie_min_kn", "{:.1f}"),
+            ("maximum slider tie-rod tension at a = 2.60 m, c = 3.50 m (kN)", "3,565.7", "default_summary.t_tie_max_kn", "{:,.1f}"),
+            ("surrogate SF = 1.50 alert crossover tension (kN)", "2,662.4", "default_summary.t_tie_alert_threshold_kn", "{:,.1f}"),
+            ("internal mechanisms in 8-joint, 18-bar 6-face braced bay", "0", "default_summary.braced_bay_mechanisms_m", "{}"),
+        ],
+    },
     "skills/architecture/a05/verify_a05_sabine_eyring_qrd.py": {
         "title": 'Acoustic Sabine–Eyring Reverberation, Diffusive Coffered Vaults, and Speech Intelligibility (STI ≥ 0.68)',
         "page": "architecture/a05/",

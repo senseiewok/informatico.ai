@@ -937,6 +937,9 @@ function a03(pg) {
 // A.04: Pompidou-Style High-Tech Gerberette Cantilever
 // =========================================================================
 function a04(pg) {
+  if (!pg.canvas.hasAttribute("tabindex")) {
+    pg.canvas.setAttribute("tabindex", "0");
+  }
   let loadDist = 0.45; // 0..1 along interior museum floor truss
   let loadKn = 1400;
   let dragging = false;
@@ -970,11 +973,11 @@ function a04(pg) {
   });
 
   function calcForces() {
-    // Seesaw geometry: outer tie at a = 2.0m, inner pin at c = 1.6m
-    // Pin reaction increases as load approaches the pin (1 - loadDist), plus self-weight
+    // Folio A.04 reference seesaw geometry: inner floor-truss arm a = 1.60 m, outer tie back-span c = 6.00 m
+    // Pin reaction increases as load approaches the pin (1 - 0.55 * loadDist), plus self-weight
     const selfPin = 950;
     const vp = selfPin + loadKn * (1.0 - 0.55 * loadDist);
-    const ratioAC = 1.6 / 2.0; // inner arm / outer arm
+    const ratioAC = 1.60 / 6.00; // inner arm a / outer back-span c
     const tieT = vp * ratioAC;
     const colC = vp + tieT;
     return { vp, tieT, colC };
@@ -983,15 +986,15 @@ function a04(pg) {
   function syncInsight() {
     const { vp, tieT, colC } = calcForces();
     pg.setInsight(
-      `Pin load ${Math.round(vp)} kN tilts the gerberette seesaw: outer rod pulls down ${Math.round(tieT)} kN while column pushes up ${Math.round(colC)} kN.`,
-      `La carga de ${Math.round(vp)} kN inclina la ménsula balancín: el tirante exterior jala ${Math.round(tieT)} kN y la columna comprime ${Math.round(colC)} kN.`
+      `Pin load ${Math.round(vp)} kN tilts the gerberette seesaw (a/c = 1.60/6.00): outer rod pulls down ${Math.round(tieT)} kN while column pushes up ${Math.round(colC)} kN.`,
+      `La carga de ${Math.round(vp)} kN inclina la ménsula balancín (a/c = 1.60/6.00): el tirante exterior jala ${Math.round(tieT)} kN y la columna comprime ${Math.round(colC)} kN.`
     );
   }
   syncInsight();
 
-  const xTie = 92;
-  const xCol = 198;
-  const xPin = 282;
+  const xTie = 82;
+  const xCol = 214;
+  const xPin = 274;
   const xRightEnd = 682;
 
   function setDistFromX(px) {
@@ -1041,28 +1044,28 @@ function a04(pg) {
 
     // Ground datum line
     pg.line(42, 344, 718, 344, pal.ruleStrong, 2.2);
-    pg.roundRect(70, 344, 44, 14, 3, pal.deep, pal.ruleStrong, 1.2);
-    pg.roundRect(174, 344, 48, 16, 3, pal.deep, pal.ruleStrong, 1.2);
+    pg.roundRect(60, 344, 44, 14, 3, pal.deep, pal.ruleStrong, 1.2);
+    pg.roundRect(190, 344, 48, 16, 3, pal.deep, pal.ruleStrong, 1.2);
     pg.roundRect(664, 344, 38, 16, 3, pal.deep, pal.ruleStrong, 1.2);
 
     // Exoskeleton vertical zone shading
     c2d.save();
     c2d.fillStyle = pal.dark ? "rgba(138, 200, 255, 0.06)" : "rgba(21, 53, 86, 0.05)";
-    c2d.fillRect(62, 56, 178, 288);
+    c2d.fillRect(54, 56, 202, 288);
     c2d.restore();
-    pg.text(pg.L("EXOSKELETON", "EXOESQUELETO"), 151, 74, { align: "center", size: 10, color: pal.slate });
+    pg.text(pg.L("EXOSKELETON", "EXOESQUELETO"), 155, 74, { align: "center", size: 10, color: pal.slate });
 
-    // Outer tension tie rod (scales glow & arrow with tieT)
-    const tieWidth = 3 + (tieT / 2600) * 4;
+    // Outer tension tie rod (scales glow & arrow with tieT across [306, 865] kN range)
+    const tieWidth = 3 + (tieT / 900) * 4;
     pg.line(xTie, 344, xTie, tiePinY, pal.minium, tieWidth);
-    const arrowLenT = 22 + (tieT / 2600) * 42;
+    const arrowLenT = 22 + (tieT / 900) * 42;
     pg.arrow(xTie - 18, 270 - arrowLenT / 2, xTie - 18, 270 + arrowLenT / 2, pal.minium, 2.6, 8);
     pg.text(`T = ${Math.round(tieT)} kN`, xTie, 368, { align: "center", size: 11, font: "mono", color: pal.minium });
 
-    // Main compression column (thick cast-steel cylinder)
-    const colWidth = 10 + (colC / 5400) * 8;
+    // Main compression column (thick cast-steel cylinder across [1454, 4110] kN range)
+    const colWidth = 10 + (colC / 4200) * 8;
     pg.line(xCol, 344, xCol, 92, pal.prussian, colWidth);
-    const arrowLenC = 24 + (colC / 5400) * 46;
+    const arrowLenC = 24 + (colC / 4200) * 46;
     pg.arrow(xCol + 22, 275 + arrowLenC / 2, xCol + 22, 275 - arrowLenC / 2, pal.prussian, 2.6, 8);
     pg.text(`C = ${Math.round(colC)} kN`, xCol, 368, { align: "center", size: 11, font: "mono", color: pal.prussian });
 

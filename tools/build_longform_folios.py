@@ -543,6 +543,11 @@ def readout_val_lang(ro: dict) -> str:
     return f' data-en="{esc(ro["value"])}" data-es="{esc(ro["value_es"])}"' if ro.get("value_es") else ""
 
 
+def slider_lang(sl: dict) -> str:
+    """Both languages for a slider label that has a Spanish version."""
+    return f' data-en="{esc(sl["label"])}" data-es="{esc(sl["label_es"])}"' if sl.get("label_es") else ""
+
+
 def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = False, es_meta: dict | None = None) -> str:
     """Render the interactive plate (stepper + SVG + sliders + readouts) for any Folio."""
     fid = esc(folio["folio_id"])
@@ -709,14 +714,14 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           <div class="tp-controls-row">
             <div class="tp-control-group">
               <label for="tp-arch-rise">
-                <span>{esc(sl0["label"])}</span>
+                <span{slider_lang(sl0)}>{esc(sl0["label"])}</span>
                 <span id="tp-arch-rise-val">{"4.50 m" if slug == "a01" else esc(_fmt_sl(sl0))}</span>
               </label>
               <input id="tp-arch-rise" data-folio-slider="{esc(slug)}-0" type="range" min="{esc(sl0["min"])}" max="{esc(sl0["max"])}" step="{esc(sl0["step"])}" value="{esc(sl0["value"])}">
             </div>
             <div class="tp-control-group">
               <label for="tp-arch-load">
-                <span>{esc(sl1["label"])}</span>
+                <span{slider_lang(sl1)}>{esc(sl1["label"])}</span>
                 <span id="tp-arch-load-val">{"32 mm" if slug == "a01" else esc(_fmt_sl(sl1))}</span>
               </label>
               <input id="tp-arch-load" data-folio-slider="{esc(slug)}-1" type="range" min="{esc(sl1["min"])}" max="{esc(sl1["max"])}" step="{esc(sl1["step"])}" value="{esc(sl1["value"])}">
@@ -725,19 +730,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
-              <span id="tp-readout-thrust" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
+              <span id="tp-readout-thrust" class="tp-readout-v"{readout_val_lang(readouts[0])}>{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
-              <span id="tp-readout-kern" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
+              <span id="tp-readout-kern" class="tp-readout-v"{readout_val_lang(readouts[1])}>{esc(readouts[1]["value"])}</span>
             </div>
             <div{' id="tp-readout-arch-r2-box" data-alert="false"' if slug == "a01" else ""} class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
-              <span id="tp-readout-arch-r2" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
+              <span id="tp-readout-arch-r2" class="tp-readout-v"{readout_val_lang(readouts[2])}>{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-readout-arch-box" class="tp-readout-box" data-alert="false">
               <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
-              <span id="tp-readout-arch-status" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
+              <span id="tp-readout-arch-status" class="tp-readout-v"{readout_val_lang(readouts[3])}>{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
     elif slug == "e02":
@@ -1069,8 +1074,14 @@ def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict, l
     tf_s1, tf_s2 = esc(decf_title(str(dd.get("threshold_fail", "")))), ""
 
     sliders = folio.get("sliders", [])
-    sl0_lbl = esc(decf_title(sliders[0]["label"].split("(")[0].strip())) if len(sliders) > 0 else ("Control primario" if es else "Primary Control")
-    sl1_lbl = esc(decf_title(sliders[1]["label"].split("(")[0].strip())) if len(sliders) > 1 else ("Control secundario" if es else "Secondary Control")
+    sl0_en = esc(decf_title(sliders[0]["label"].split("(")[0].strip())) if len(sliders) > 0 else "Primary Control"
+    sl1_en = esc(decf_title(sliders[1]["label"].split("(")[0].strip())) if len(sliders) > 1 else "Secondary Control"
+    sl0_es = esc(decf_title((sliders[0].get("label_es") or sliders[0]["label"]).split("(")[0].strip())) if len(sliders) > 0 else "Control primario"
+    sl1_es = esc(decf_title((sliders[1].get("label_es") or sliders[1]["label"]).split("(")[0].strip())) if len(sliders) > 1 else "Control secundario"
+    sl0_lbl = sl0_es if es else sl0_en
+    sl1_lbl = sl1_es if es else sl1_en
+    chip0_lang = f' data-en="Slider 1: {sl0_en}" data-es="Deslizador 1: {sl0_es}"' if len(sliders) > 0 and sliders[0].get("label_es") else ""
+    chip1_lang = f' data-en="Slider 2: {sl1_en}" data-es="Deslizador 2: {sl1_es}"' if len(sliders) > 1 and sliders[1].get("label_es") else ""
     gov_short = esc(decf_title(folio.get("governing_law", "")))
     sl1_pfx = "Deslizador 1" if es else "Slider 1"
     sl2_pfx = "Deslizador 2" if es else "Slider 2"
@@ -1097,8 +1108,8 @@ def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict, l
               <p class="tp-distill-kicker" data-en="1 · EVERYDAY ANALOGY ({esc(fid)})" data-es="1 · ANALOGÍA COTIDIANA ({esc(fid)})">1 · EVERYDAY ANALOGY ({esc(fid)})</p>
               <h4 class="tp-distill-title">{a_title}</h4>
               <p class="tp-distill-text">{a_s1} {a_s2}</p>
-              <p class="tp-distill-chip tp-distill-chip--a">{sl1_pfx}: {sl0_lbl}</p>
-              <p class="tp-distill-chip tp-distill-chip--b">{sl2_pfx}: {sl1_lbl}</p>
+              <p class="tp-distill-chip tp-distill-chip--a"{chip0_lang}>{sl1_pfx}: {sl0_lbl}</p>
+              <p class="tp-distill-chip tp-distill-chip--b"{chip1_lang}>{sl2_pfx}: {sl1_lbl}</p>
             </section>
             <span class="tp-distill-arrow" aria-hidden="true">&#10140;</span>
             <section class="tp-distill-card tp-distill-card--forces">
@@ -1412,7 +1423,11 @@ def render_multi_chapter_monograph_sections(
     for ro in readouts:
         r_lbl = esc(decf_title(ro.get("label", "")))
         r_val = esc(decf(ro.get("value", "")))
-        readout_rows.append(f'<tr><th scope="row">{r_lbl}</th><td><code>{r_val}</code></td>{_readout_source_cell(py_ver_rel)}</tr>')
+        readout_rows.append(
+            f'<tr><th scope="row"{readout_lang(ro)}>{r_lbl}</th>'
+            f'<td><code{readout_val_lang(ro)}>{r_val}</code></td>'
+            f'{_readout_source_cell(py_ver_rel)}</tr>'
+        )
     readouts_table_rows = "\n".join(readout_rows)
     act3_worked_verification_html = f"""
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
@@ -1778,12 +1793,18 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     })
     utopia_companion_html = ""
     if slug == "a04":
+        utopia_cap_inner = (
+            f'<strong>Horizonte especulativo &mdash; Imaginando un exoesqueleto plug-in:</strong> Visualizaci&oacute;n conceptual de c&oacute;mo podr&iacute;an verse <em>Walking City</em> de Ron Herron y <em>Plug-In City</em> de Peter Cook (Beslioglu 2014, <a class="tp-cite-link" href="https://doi.org/10.4995/vlc.2014.1829" target="_blank" rel="noopener noreferrer"><code>DOI 10.4995/vlc.2014.1829</code></a>) como una ret&iacute;cula perimetral expuesta con m&oacute;dulos desmontables.\n'
+            f'            <span class="tp-drawn-note"><strong>Frontera visual:</strong> Impresi&oacute;n art&iacute;stica (auditada sin texto incrustado), no una estructura medida ni de ingenier&iacute;a; el equilibrio de palanca y la matriz 3D de 8 nudos en la L&aacute;mina A.04-A provienen de <code>{esc(folio["primary_kernel"])}</code>.</span>'
+            if es
+            else f'<strong>Speculative Horizon &mdash; Imagining a Plug-In Exoskeleton Frame:</strong> Conceptual visualization imagining what Ron Herron&rsquo;s <em>Walking City</em> and Peter Cook&rsquo;s <em>Plug-In City</em> (Beslioglu 2014, <a class="tp-cite-link" href="https://doi.org/10.4995/vlc.2014.1829" target="_blank" rel="noopener noreferrer"><code>DOI 10.4995/vlc.2014.1829</code></a>) might look like as an exposed perimeter lattice with detachable service modules.\n'
+                 f'            <span class="tp-drawn-note"><strong>Visual Boundary:</strong> Artistic impression only (audited for zero baked-in text), not a measured or engineered structure; the lever balance and 8-joint 3D bay matrix figures in Plate A.04-A below come from <code>{esc(folio["primary_kernel"])}</code>.</span>'
+        )
         utopia_companion_html = f"""
-        <figure class="tp-editorial-figure tp-utopia-companion" data-editorial-plate="utopian-city-future" role="group" aria-label="Conceptual visualization imagining a speculative plug-in megastructure">
+        <figure class="tp-editorial-figure tp-utopia-companion" data-editorial-plate="utopian-city-future" role="group" aria-label="Conceptual visualization imagining a speculative plug-in megastructure" data-aria-en="Conceptual visualization imagining a speculative plug-in megastructure" data-aria-es="Visualización conceptual de una megaestructura plug-in especulativa">
           <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', 'utopian-city-future')}" data-plate-slug="utopian-city-future" width="1280" height="720" alt="{esc(PLATE_ALTS['utopian-city-future'])}" loading="lazy" decoding="async">
           <figcaption class="tp-editorial-caption">
-            <strong>Speculative Horizon &mdash; Imagining a Plug-In Exoskeleton Frame:</strong> Conceptual visualization imagining what Ron Herron&rsquo;s <em>Walking City</em> and Peter Cook&rsquo;s <em>Plug-In City</em> (Beslioglu 2014, <a class="tp-cite-link" href="https://doi.org/10.4995/vlc.2014.1829" target="_blank" rel="noopener noreferrer"><code>DOI 10.4995/vlc.2014.1829</code></a>) might look like as an exposed perimeter lattice with detachable service modules.
-            <span class="tp-drawn-note"><strong>Visual Boundary:</strong> Artistic impression only (audited for zero baked-in text), not a measured or engineered structure; the lever balance and reference figures in Plate A.04-A below come from <code>tools/folios/architecture/a04.py</code>.</span>
+            {utopia_cap_inner}
           </figcaption>
         </figure>"""
 

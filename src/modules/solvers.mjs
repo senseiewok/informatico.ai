@@ -1544,28 +1544,58 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a04") {
+        const doc = scope?.ownerDocument || document;
+        const isEs = ((doc?.documentElement?.getAttribute?.("lang") || "").toLowerCase()).startsWith("es");
         const a = v0;
         const c = v1;
-        if (riseLabel) riseLabel.textContent = `${a.toFixed(2)} m`;
-        if (loadLabel) loadLabel.textContent = `${c.toFixed(2)} m`;
-        if (inlineRise) inlineRise.textContent = `a = ${a.toFixed(2)} m`;
-        const vpReaction = 4800.0;
-        const tieTension = vpReaction * (a / c);
-        const sf = 3.12 * (1280.0 / Math.max(100.0, tieTension));
-        if (thrustOut) thrustOut.textContent = `About 48 m (fixed reference text)`;
-        if (kernOut) kernOut.textContent = `${tieTension.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kN (SF = ${sf.toFixed(2)}, illustrative)`;
-        if (outR2) outR2.textContent = `τ_pod = 15 yr / τ_frame = 100 yr (fixed text)`;
-        if (statusOut) {
-          statusOut.textContent =
-            sf >= 1.5
-              ? `m = 0 assumed (fixed) · SF ≥ 1.50 (illustrative)`
-              : `SF < 1.50 (illustrative tie surrogate; m = 0 assumed)`;
+        const aStr = a.toFixed(2);
+        const cStr = c.toFixed(2);
+        if (riseLabel) riseLabel.textContent = `${aStr} m`;
+        if (loadLabel) loadLabel.textContent = `${cStr} m`;
+        if (inlineRise) {
+          inlineRise.textContent = `a = ${aStr} m`;
+          inlineRise.setAttribute("aria-valuenow", aStr);
+          inlineRise.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Brazo interior de la gerberette a = ${aStr} m`
+              : `Gerberette cantilever arm a = ${aStr} m`
+          );
         }
-        if (statusBox) statusBox.setAttribute("data-alert", sf >= 1.5 ? "false" : "true");
+        const vpReaction = 4800.0;
+        const aMm = Math.round(a * 1000.0);
+        const cMm = Math.round(c * 1000.0);
+        const exactMm = aMm > 0 && cMm > 0 && Math.abs(a * 1000.0 - aMm) < 1e-9 && Math.abs(c * 1000.0 - cMm) < 1e-9;
+        const tieTension = exactMm ? (vpReaction * aMm) / cMm : (vpReaction * a) / c;
+        const sf = 3.12 * (1280.0 / Math.max(100.0, tieTension));
+        const withinSf = sf >= 1.5;
+        const tieStr = tieTension.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        const sfStr = sf.toFixed(2);
+        const r0Txt = isEs
+          ? "Unos 48 m (texto fijo de referencia)"
+          : "About 48 m (fixed reference text)";
+        const r1Txt = isEs
+          ? `${tieStr} kN (SF = ${sfStr}, ilustrativo)`
+          : `${tieStr} kN (SF = ${sfStr}, illustrative)`;
+        const r2Txt = isEs
+          ? "τ_pod = 15 años / τ_frame = 100 años (texto fijo)"
+          : "τ_pod = 15 yr / τ_frame = 100 yr (fixed text)";
+        const r3Txt = withinSf
+          ? (isEs
+              ? "m = 0 (modelo de crujía de 8 nudos) · SF ≥ 1.50 (ilustrativo)"
+              : "m = 0 (8-joint bay model) · SF ≥ 1.50 (illustrative)")
+          : (isEs
+              ? "SF < 1.50 (sustituto ilustrativo; m = 0 en crujía de 8 nudos)"
+              : "SF < 1.50 (illustrative tie surrogate; m = 0 in 8-joint bay)");
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) kernOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (statusOut) statusOut.textContent = r3Txt;
+        if (statusBox) statusBox.setAttribute("data-alert", withinSf ? "false" : "true");
 
-        const a04Truss1 = document.getElementById("tp-a04-truss-1");
-        const a04Truss2 = document.getElementById("tp-a04-truss-2");
-        const a04Label = document.getElementById("tp-a04-svg-label");
+        const a04Truss1 = doc.getElementById("tp-a04-truss-1");
+        const a04Truss2 = doc.getElementById("tp-a04-truss-2");
+        const a04Label = doc.getElementById("tp-a04-svg-label");
         if (a04Truss1) {
           const camberY1 = Math.round(86 - (a - 1.6) * 8.0);
           const camberY2 = Math.round(134 - (a - 1.6) * 8.0);
@@ -1573,8 +1603,12 @@ export function initPlateSolvers(scope = document) {
           if (a04Truss2) a04Truss2.setAttribute("d", `M 175 130 Q 340 ${camberY2} 505 130`);
         }
         if (a04Label) {
-          a04Label.textContent = `Exoskeleton model · T_tie = ${Math.round(tieTension).toLocaleString("en-US")} kN (assumed V_p = 4,800 kN)`;
+          const tieIntStr = Math.round(tieTension).toLocaleString("en-US");
+          a04Label.textContent = isEs
+            ? `Modelo de exoesqueleto · T_tie = ${tieIntStr} kN (V_p supuesto = 4,800 kN)`
+            : `Exoskeleton model · T_tie = ${tieIntStr} kN (assumed V_p = 4,800 kN)`;
         }
+        syncSvgStageTelemetry("a04", r1Txt);
         return;
       }
       if (slug === "a05") {
@@ -3179,7 +3213,7 @@ export function initPlateSolvers(scope = document) {
     archLoadInput.addEventListener("input", updateArch);
     const refreshBilingualArch = () => {
       const active = getActiveSlug() || "a01";
-      if (active === "a03" || active === "a05" || active === "a07" || active === "a09" || active === "a11" || active === "a13" || active === "a18" || active === "a19") {
+      if (active === "a03" || active === "a04" || active === "a05" || active === "a07" || active === "a09" || active === "a11" || active === "a13" || active === "a18" || active === "a19") {
         updateArch();
       }
     };
