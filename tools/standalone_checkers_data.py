@@ -44,6 +44,18 @@ CHECKERS: dict[str, dict] = {
             ("slider tip deflection at L = 425 mm (mm)", "128.2", "default_summary.tip_slider_mm", "{:.1f}"),
         ],
     },
+    "skills/architecture/a11/verify_a11_polyhedral_statics.py": {
+        "title": "3D Polyhedral Graphic Statics & Airy Stress Surfaces: Maxwell–Rankine Reciprocal Polyhedra, Guastavino Tile Vaulting & Zero-Rebar Floors",
+        "page": "architecture/a11/",
+        "expected": [
+            ("3D dual face area / rib axial compression at ζ = 1.15, f/L = 0.16 (kN)", "94.3", "default_summary.n_rib_kn", "{:.1f}"),
+            ("horizontal thrust per rib at ζ = 1.15, f/L = 0.16 (kN)", "89.8", "default_summary.h_rib_kn", "{:.1f}"),
+            ("2D Airy projected compressive resultant H_proj (kN/m)", "44.92", "default_summary.h_proj_kn_m", "{:.2f}"),
+            ("2D Airy Hessian determinant det(H_Φ) ((kN/m)²)", "2018.0", "default_summary.det_h_phi_kn_m_sq", "{:.1f}"),
+            ("lumped roof sky-cooling net flux at T_a (W/m²)", "98.4", "default_summary.q_net_w_m2", "{:.1f}"),
+            ("lumped roof equilibrium drop at h_comb = 13.9 W/(m²·K) (°C)", "-7.08", "default_summary.delta_t_eq_c", "{:.2f}"),
+        ],
+    },
     "skills/architecture/a12/verify_a12_tensegrity_skycooling.py": {
         "title": "Tensegrity Cable-Strut Domes & Radiative Sky-Cooling Envelopes: Pellegrino Equilibrium Nullspaces, Prestress Stiffening & Zero-Energy Cooling",
         "page": "architecture/a12/",

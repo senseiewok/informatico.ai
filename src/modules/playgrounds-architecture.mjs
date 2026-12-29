@@ -2583,12 +2583,17 @@ function a11(pg) {
 
   function syncInsight() {
     const sol = solveVault();
+    const thrustRatio = sol.totalW > 0 ? sol.H / sol.totalW : 0;
     pg.setInsight(
-      `Zero steel rebar: the thin clay vault shifts its compression curve to match the reciprocal force polygon on the right (H = ${(sol.H * 14).toFixed(0)} kN).`,
-      `Sin varillas de acero: la bóveda delgada de ladrillo reacomoda su arco de compresión igual que el polígono de fuerzas a la derecha.`
+      `Illustrative 2D polygon: the curve shifts with the reciprocal force diagram (dimensionless thrust ratio H/W = ${thrustRatio.toFixed(2)} for this one load case).`,
+      `Polígono 2D ilustrativo: la curva se ajusta al diagrama recíproco de fuerzas (razón adimensional de empuje H/W = ${thrustRatio.toFixed(2)} para esta sola carga).`
     );
   }
   syncInsight();
+
+  if (pg.canvas && typeof pg.canvas.setAttribute === "function") {
+    pg.canvas.setAttribute("tabindex", "0");
+  }
 
   pg.onPointer({
     down: (pt) => {
@@ -2687,8 +2692,7 @@ function a11(pg) {
     }
     pg.circle(loadX, accY, 2.5, pal.card, pal.ink, 1);
 
-    // Force pole O shifted left by H * scaleY * dx? Use exact slope parity!
-    // Segment i has dy/dx = -shears[i] / H => slope angle in force diagram matches!
+    // Force pole O: segment i slope dy/dx = -shears[i] / H matches force ray angle
     const poleY = yTop + sol.rLeft * scaleY;
     const poleX = clamp(loadX - sol.H * scaleY, fx + 34, loadX - 38);
 
@@ -2700,7 +2704,7 @@ function a11(pg) {
     pg.line(poleX, poleY, loadX, poleY, pal.slate, 1.2, [4, 4]);
     pg.text("H", (poleX + loadX) / 2, poleY - 6, { align: "center", size: 10, font: "mono", color: pal.slate });
 
-    pg.pill(pg.L("ZERO STEEL REBAR · PURE TILE ARCH", "SIN ACERO · BÓVEDA PURA DE LADRILLO"), pg.W / 2, 374, {
+    pg.pill(pg.L("IDEALIZED COMPRESSION ARCH · ONE LOAD CASE", "ARCO EN COMPRESIÓN IDEALIZADO · UNA CARGA"), pg.W / 2, 374, {
       align: "center",
       fill: pal.verdigris,
       stroke: pal.verdigris,

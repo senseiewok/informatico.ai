@@ -1970,10 +1970,130 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a11") {
-        // The readouts are the folio's illustrative model values; the lab only updates the slider labels.
-        if (riseLabel) riseLabel.textContent = `ζ = ${v0.toFixed(2)}`;
-        if (loadLabel) loadLabel.textContent = `f/L = ${v1.toFixed(2)}`;
-        if (inlineRise) inlineRise.textContent = `ζ = ${v0.toFixed(2)}`;
+        // Folio A.11: 3D 4-rib crown reciprocal pyramid (L=10 m, P_0=100 kN) + 2D parabolic Airy membrane (w_0=10 kN/m^2) + fixed roof-only 8-13 um sky-cooling arithmetic.
+        const doc = scope?.ownerDocument || document;
+        const isEs = ((doc?.documentElement?.getAttribute?.("lang") || "").toLowerCase()).startsWith("es");
+        const rawZeta = Number.parseFloat(archSpanInput.value);
+        const rawRise = Number.parseFloat(archLoadInput.value);
+        const zeta = Number.isFinite(rawZeta)
+          ? Math.min(2.0, Math.max(0.5, Math.round(rawZeta * 20.0) / 20.0))
+          : 1.15;
+        const riseRatio = Number.isFinite(rawRise)
+          ? Math.min(0.30, Math.max(0.08, Math.round(rawRise * 100.0) / 100.0))
+          : 0.16;
+        archSpanInput.value = zeta.toFixed(2);
+        archLoadInput.value = riseRatio.toFixed(2);
+
+        const pLoadKn = zeta * 100.0;
+        const hRibKn = pLoadKn / (8.0 * riseRatio);
+        const vRibKn = 0.25 * pLoadKn;
+        const nRibKn = Math.sqrt(hRibKn * hRibKn + vRibKn * vRibKn);
+
+        const hProjKnM = (zeta * 10.0 * 10.0) / (16.0 * riseRatio);
+        const detHPhi = hProjKnM * hProjKnM;
+
+        const qNet = 134.0 - (1.0 - 0.96) * 890.0;
+        const deltaT = -qNet / 13.9;
+
+        const zetaTxt = zeta.toFixed(2);
+        const riseTxt = riseRatio.toFixed(2);
+        const hProjTxt = hProjKnM.toFixed(2);
+        const detTxt = detHPhi.toFixed(1);
+        const nRibTxt = nRibKn.toFixed(1);
+        const hRibTxt = hRibKn.toFixed(1);
+        const qNetTxt = qNet.toFixed(1);
+        const dtAbsTxt = Math.abs(deltaT).toFixed(2);
+
+        const r0Txt = `−${hProjTxt} kN/m · det(H_Φ) = +${detTxt} (kN/m)²`;
+        const r1Txt = isEs
+          ? `Nervio N = ${nRibTxt} kN · Empuje H = ${hRibTxt} kN (Γ ⊥ Γ*)`
+          : `Rib N = ${nRibTxt} kN · Thrust H = ${hRibTxt} kN (Γ ⊥ Γ*)`;
+        const r2Txt = isEs
+          ? `${qNetTxt} W/m² a T_a · ΔT_eq ≈ −${dtAbsTxt} °C (Cálculo Fijo Azotea)`
+          : `${qNetTxt} W/m² at T_a · ΔT_eq ≈ −${dtAbsTxt} °C (Fixed Roof Calc)`;
+        const r3Txt = isEs
+          ? "MODELO EXPLICATIVO · NO ES MÉTODO DE DISEÑO"
+          : "EXPLANATORY MODEL · NOT A DESIGN METHOD";
+
+        if (riseLabel) riseLabel.textContent = `ζ = ${zetaTxt}`;
+        if (loadLabel) loadLabel.textContent = `f/L = ${riseTxt}`;
+        if (inlineRise) {
+          inlineRise.textContent = `ζ = ${zetaTxt}`;
+          inlineRise.setAttribute("aria-valuenow", zetaTxt);
+          inlineRise.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Escala del poliedro de fuerzas recíprocas igual a ${zetaTxt}`
+              : `Reciprocal force polyhedron scale equals ${zetaTxt}`
+          );
+        }
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) kernOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (statusOut) statusOut.textContent = r3Txt;
+        if (statusBox) statusBox.setAttribute("data-alert", "false");
+
+        const byId = (id) => scope?.querySelector?.("#" + id) || doc?.getElementById?.(id) || null;
+        const formTitle = byId("tp-a11-form-title");
+        const dualTitle = byId("tp-a11-dual-title");
+        const footerTxt = byId("tp-a11-footer-text");
+        const vaultCurve = byId("tp-a11-vault-curve");
+        const innerCurve = byId("tp-a11-inner-curve");
+        const load1 = byId("tp-a11-load-1");
+        const load2 = byId("tp-a11-load-2");
+        const load3 = byId("tp-a11-load-3");
+        const airySvgTxt = byId("tp-a11-airy-text");
+        const dualSvgTxt = byId("tp-a11-dual-text");
+        const dualGroup = byId("tp-a11-dual-group");
+        const ctrlY = 124.0 - ((riseRatio - 0.08) / 0.22) * 96.0;
+        const quadYAt = (t) => (1.0 - t) * (1.0 - t) * 162.0 + 2.0 * (1.0 - t) * t * ctrlY + t * t * 162.0;
+        if (vaultCurve) {
+          vaultCurve.setAttribute("d", `M 52 162 Q 195 ${ctrlY.toFixed(1)} 338 162`);
+        }
+        if (innerCurve) {
+          const innerCtrlY = 132.0 - ((riseRatio - 0.08) / 0.22) * 78.0;
+          innerCurve.setAttribute("d", `M 86 142 Q 195 ${innerCtrlY.toFixed(1)} 304 142`);
+        }
+        const sideY2 = quadYAt((110.0 - 52.0) / 286.0).toFixed(1);
+        const crownY2 = quadYAt(0.5).toFixed(1);
+        if (load1) load1.setAttribute("y2", sideY2);
+        if (load2) load2.setAttribute("y2", crownY2);
+        if (load3) load3.setAttribute("y2", sideY2);
+        if (dualGroup) {
+          const sc = 0.72 + ((zeta - 0.5) / 1.5) * 0.44;
+          dualGroup.setAttribute("transform", `translate(508, 108) scale(${sc.toFixed(2)})`);
+        }
+        if (formTitle) {
+          formTitle.textContent = isEs
+            ? "Diagrama de Forma Γ: Bóveda 4 Nervios y Cáscara Airy 2D (L = 10 m)"
+            : "Form Diagram Γ: 4-Rib Vault & 2D Airy Shell (L = 10 m)";
+        }
+        if (dualTitle) {
+          dualTitle.textContent = isEs
+            ? "Pirámide de Fuerzas Recíprocas 5 Caras Γ* (N_i ∝ A_i*)"
+            : "Reciprocal 5-Face Force Pyramid Γ* (N_i ∝ A_i*)";
+        }
+        if (footerTxt) {
+          footerTxt.textContent = isEs
+            ? "Modelo Explicativo · Γ ⊥ Γ* Verificado · No Es Método de Diseño"
+            : "Explanatory Model · Γ ⊥ Γ* Verified · Not a Design Method";
+        }
+        if (airySvgTxt) {
+          airySvgTxt.textContent = isEs
+            ? `Airy 2D: H_proj = ${hProjTxt} kN/m · det(H_Φ) = +${detTxt} (kN/m)²`
+            : `2D Airy: H_proj = ${hProjTxt} kN/m · det(H_Φ) = +${detTxt} (kN/m)²`;
+        }
+        if (dualSvgTxt) {
+          dualSvgTxt.textContent = isEs
+            ? `Celda 3D Γ*: Nervio N = ${nRibTxt} kN · Empuje H = ${hRibTxt} kN`
+            : `3D Cell Γ*: Rib N = ${nRibTxt} kN · Thrust H = ${hRibTxt} kN`;
+        }
+        syncSvgStageTelemetry(
+          "a11",
+          isEs
+            ? `Nervio 3D: ${nRibTxt} kN · Empuje H: ${hRibTxt} kN · Airy: ${hProjTxt} kN/m`
+            : `3D Rib: ${nRibTxt} kN · Thrust H: ${hRibTxt} kN · Airy: ${hProjTxt} kN/m`
+        );
         return;
       }
       if (slug === "a12") {
@@ -3059,7 +3179,7 @@ export function initPlateSolvers(scope = document) {
     archLoadInput.addEventListener("input", updateArch);
     const refreshBilingualArch = () => {
       const active = getActiveSlug() || "a01";
-      if (active === "a03" || active === "a05" || active === "a07" || active === "a09" || active === "a13" || active === "a18" || active === "a19") {
+      if (active === "a03" || active === "a05" || active === "a07" || active === "a09" || active === "a11" || active === "a13" || active === "a18" || active === "a19") {
         updateArch();
       }
     };
@@ -3093,6 +3213,7 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a08" ||
       initArchSlug === "a09" ||
       initArchSlug === "a10" ||
+      initArchSlug === "a11" ||
       initArchSlug === "a13" ||
       initArchSlug === "a17" ||
       initArchSlug === "a18" ||
