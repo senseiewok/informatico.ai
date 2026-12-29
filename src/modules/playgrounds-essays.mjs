@@ -1604,18 +1604,19 @@ function eCapillaryKelvin(pg) {
       const gap = x - ev;
       pg.setInsight(
         `An open cylinder condensing at ${(x * 100).toFixed(1)}% RH holds water down to RH_evap = ${(ev * 100).toFixed(2)}% (hysteresis gap ${(gap * 100).toFixed(2)}%).`,
-        `Un cilindro abierto que condensa a ${(x * 100).toFixed(1)}% HR retiene agua hasta RH_evap = ${(ev * 100).toFixed(2)}% (brecha de histéresis ${(gap * 100).toFixed(2)}%).`
+        `Un cilindro abierto que condensa a ${(x * 100).toFixed(1)}% RH retiene agua hasta RH_evap = ${(ev * 100).toFixed(2)}% (brecha de histéresis ${(gap * 100).toFixed(2)}%).`
       );
       return;
     }
     const tv = curTime(ctrl);
+    const tStr = Math.abs(tv - 2.18862) < 1e-3 ? `t̃* = ${tv.toFixed(4)}` : `t̃ = ${tv.toFixed(2)}`;
     const hw = solveU(tv);
     const hn = 4.0 * solveU(tv / 64.0);
     const stateEn = Math.abs(hn - hw) < 0.005 ? "level at crossover" : (hn > hw ? "narrow pore leads" : "wide pore leads");
     const stateEs = Math.abs(hn - hw) < 0.005 ? "empatados en el cruce" : (hn > hw ? "gana el poro fino" : "gana el poro ancho");
     pg.setInsight(
-      `At scaled time t̃ = ${tv.toFixed(2)}, wide pore height is ${hw.toFixed(3)} h₀ versus narrow (ρ = 1/4) height ${hn.toFixed(3)} h₀ (${stateEn}).`,
-      `En tiempo t̃ = ${tv.toFixed(2)}, el poro ancho marca ${hw.toFixed(3)} h₀ frente al poro fino (ρ = 1/4) con ${hn.toFixed(3)} h₀ (${stateEs}).`
+      `At scaled time ${tStr}, wide pore height is ${hw.toFixed(3)} h₀ versus narrow (ρ_r = 1/4) height ${hn.toFixed(3)} h₀ (${stateEn}).`,
+      `En tiempo ${tStr}, el poro ancho marca ${hw.toFixed(3)} h₀ frente al poro fino (ρ_r = 1/4) con ${hn.toFixed(3)} h₀ (${stateEs}).`
     );
   }
 
@@ -1640,7 +1641,7 @@ function eCapillaryKelvin(pg) {
         ? pg.L("YOUNG–LAPLACE PULL (1/ρ_r) vs. SPEED (√ρ_r)", "SUCCIÓN (1/ρ_r) vs. RAPIDEZ (√ρ_r)")
         : mode === "cohan"
           ? pg.L("COHAN HYSTERESIS RH_evap = RH_cond²", "HISTÉRESIS DE COHAN RH_evap = RH_cond²")
-          : pg.L("GRAVITY RACE: WIDE (ρ=1) vs. NARROW (ρ=1/4)", "CARRERA: ANCHO (ρ=1) vs. FINO (ρ=1/4)")
+          : pg.L("GRAVITY RACE: WIDE (ρ_w=1) vs. NARROW (ρ_n=1/4)", "CARRERA: ANCHO (ρ_w=1) vs. FINO (ρ_n=1/4)")
     );
     const x0 = 56, x1 = 434, y0 = 96, y1 = 314;
     pg.line(x0, y1, x1, y1, pal.ink, 1.4);
@@ -1686,9 +1687,9 @@ function eCapillaryKelvin(pg) {
       pg.circle(mx, myS, 6.0, pal.prussian, pal.card, 1.5);
 
       drawPanel(pg, 476, 56, 238, 286, pg.L("PULL / SPEED SPLIT", "SUCCIÓN / RAPIDEZ"));
-      pg.text(`${pull.toFixed(2)}×`, 595, 134, { align: "center", size: 30, font: "mono", color: pal.minium });
-      pg.text(`${pg.L("Early speed", "Rapidez inicial")}: ${spd.toFixed(2)}×`, 595, 174, { align: "center", size: 12, font: "mono", color: pal.prussian });
-      pg.text(`${pg.L("Arrive time", "Tiempo llegada")}: ${(1.0 / r).toFixed(2)}×`, 595, 200, { align: "center", size: 11, font: "mono", color: pal.slate });
+      pg.text(`${pull.toFixed(2)}×`, 595, 134, { align: "center", size: 30, font: "mono", color: pal.minium, readout: ["Pull", "Succión"] });
+      pg.text(`${pg.L("Early speed", "Rapidez inicial")}: ${spd.toFixed(2)}×`, 595, 174, { align: "center", size: 12, font: "mono", color: pal.prussian, readout: ["Early speed", "Rapidez inicial"] });
+      pg.text(`${pg.L("Arrive time", "Tiempo llegada")}: ${(1.0 / r).toFixed(2)}×`, 595, 200, { align: "center", size: 11, font: "mono", color: pal.slate, readout: ["Arrive time", "Tiempo llegada"] });
       const isUnit = Math.abs(r - 1.0) <= 0.001;
       const col = isUnit ? pal.prussian : (r < 1.0 ? pal.minium : pal.verdigris);
       pg.pill(
@@ -1728,10 +1729,10 @@ function eCapillaryKelvin(pg) {
       pg.circle(mx, myRev, 4.5, pal.sienna);
       pg.circle(mx, myEv, 6.5, pal.verdigris, pal.card, 1.5);
 
-      drawPanel(pg, 476, 56, 238, 286, pg.L("COHAN EMPTYING RH", "VACIADO COHAN HR"));
-      pg.text(`${(ev * 100).toFixed(1)}%`, 595, 142, { align: "center", size: 32, font: "mono", color: pal.prussian });
-      pg.text(`${pg.L("Condense", "Condensa")}: ${(x * 100).toFixed(1)}%`, 595, 178, { align: "center", size: 11, font: "mono", color: pal.slate });
-      pg.text(`ΔRH = ${(gap * 100).toFixed(1)}%`, 595, 202, { align: "center", size: 12, font: "mono", color: pal.minium });
+      drawPanel(pg, 476, 56, 238, 286, pg.L("COHAN EMPTYING RH", "VACIADO COHAN RH"));
+      pg.text(`${(ev * 100).toFixed(2)}%`, 595, 142, { align: "center", size: 28, font: "mono", color: pal.prussian, readout: ["Emptying RH_evap", "Vaciado RH_evap"] });
+      pg.text(`${pg.L("Condense", "Condensa")}: ${(x * 100).toFixed(1)}%`, 595, 178, { align: "center", size: 11, font: "mono", color: pal.slate, readout: ["Condense RH_cond", "Condensa RH_cond"] });
+      pg.text(`ΔRH = ${(gap * 100).toFixed(2)}%`, 595, 202, { align: "center", size: 12, font: "mono", color: pal.minium, readout: ["Gap ΔRH", "Brecha ΔRH"] });
       pg.pill(
         Math.abs(x - 0.5) < 0.01 ? pg.L("PEAK 25% GAP", "BRECHA MÁX. 25%") : pg.L("SQUARED DRYING LAG", "REZAGO CUADRÁTICO"),
         595,
@@ -1784,13 +1785,13 @@ function eCapillaryKelvin(pg) {
     pg.circle(mx, myN, 6.0, pal.verdigris, pal.card, 1.5);
 
     drawPanel(pg, 476, 56, 238, 286, pg.L("LIVE HEIGHT h / h₀", "ALTURA EN VIVO h / h₀"));
-    pg.text(`W: ${hw.toFixed(3)}`, 595, 134, { align: "center", size: 22, font: "mono", color: pal.prussian });
-    pg.text(`N: ${hn.toFixed(3)}`, 595, 170, { align: "center", size: 22, font: "mono", color: pal.verdigris });
-    pg.text(`N/W = ${(hn / Math.max(hw, 1e-9)).toFixed(2)}×`, 595, 204, { align: "center", size: 12, font: "mono", color: pal.slate });
+    pg.text(`h_w: ${hw.toFixed(3)}`, 595, 134, { align: "center", size: 21, font: "mono", color: pal.prussian, readout: ["Wide h_w/h₀", "Ancho h_w/h₀"] });
+    pg.text(`h_n: ${hn.toFixed(3)}`, 595, 170, { align: "center", size: 21, font: "mono", color: pal.verdigris, readout: ["Narrow h_n/h₀", "Fino h_n/h₀"] });
+    pg.text(`h_n/h_w = ${(hn / Math.max(hw, 1e-9)).toFixed(2)}×`, 595, 204, { align: "center", size: 12, font: "mono", color: pal.slate, readout: ["Ratio h_n/h_w", "Razón h_n/h_w"] });
     const isCross = Math.abs(hn - hw) < 0.005;
     const col = isCross ? pal.minium : (hn > hw ? pal.verdigris : pal.prussian);
     pg.pill(
-      isCross ? pg.L("CROSSOVER t̃* = 2.189", "CRUCE t̃* = 2.189") : (hn > hw ? pg.L("NARROW OVERTAKES", "FINO REBASA") : pg.L("WIDE LEADS EARLY", "ANCHO LIDERA")),
+      isCross ? pg.L("CROSSOVER t̃* = 2.1886", "CRUCE t̃* = 2.1886") : (hn > hw ? pg.L("NARROW OVERTAKES", "FINO REBASA") : pg.L("WIDE LEADS EARLY", "ANCHO LIDERA")),
       595,
       272,
       { align: "center", fill: col, stroke: col, color: pal.card }

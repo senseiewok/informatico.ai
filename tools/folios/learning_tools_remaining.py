@@ -102,9 +102,9 @@ LEARNING_TOOLS_REMAINING["capillary-wicking-kelvin-hysteresis-sieve"] = _mk(
     "capillary-wicking-kelvin-hysteresis-sieve",
     "ES.24",
     [
-        ("ΔP", "Young–Laplace pressure jump", "Salto de presión Young–Laplace", "2 γ cos θ / r across a spherical-cap meniscus; grows as 1/r and flips sign when θ > 90°.", "2 γ cos θ / r en un menisco esférico; crece como 1/r y cambia de signo cuando θ > 90°."),
-        ("L²/t", "Lucas–Washburn rate", "Tasa de Lucas–Washburn", "Proportional to r (not 1/r) because Poiseuille conductance (r²) shrinks faster than Laplace pull (1/r) grows.", "Proporcional a r (no a 1/r) porque la conductancia de Poiseuille (r²) cae más rápido de lo que crece la succión (1/r)."),
-        ("t_g", "Gravity timescale", "Escala gravitacional", "16 η γ cos θ / (ρ² g² r³); dividing radius by 4 lengthens t_g by 64×.", "16 η γ cos θ / (ρ² g² r³); dividir el radio entre 4 alarga t_g por 64×."),
-        ("RH_evap", "Cohan emptying humidity", "Humedad de vaciado de Cohan", "Equals RH_cond² in an idealized smooth open cylinder with zero contact angle and zero adsorbed film.", "Equivale a RH_cond² en un cilindro abierto liso ideal con ángulo de contacto cero y sin película adsorbida."),
+        ("ΔP", "Young–Laplace pressure jump", "Salto de presión Young–Laplace", "Cap pressure jump 2 γ cos θ / r; |ΔP| grows as 1/r and flips sign past 90°.", "Salto en el casquete 2 γ cos θ / r; |ΔP| crece como 1/r y cambia tras 90°."),
+        ("L²/t", "Lucas–Washburn rate", "Tasa de Lucas–Washburn", "Wetting rate (θ < 90°): scales as r since mean-speed mobility (r²) drops faster than 1/r pull.", "Tasa humectable (θ < 90°): crece con r pues la movilidad media (r²) cae más que el jalón 1/r."),
+        ("t_g", "Gravity timescale", "Tiempo gravitacional", "Gravity-slowing time (θ < 90°), 16 η γ cos θ / (ρ² g² r³); r/4 lengthens t_g 64×.", "Tiempo de freno por gravedad (θ < 90°), 16 η γ cos θ / (ρ² g² r³); r/4 alarga t_g 64×."),
+        ("RH_evap", "Cohan emptying humidity", "Humedad de vaciado de Cohan", "Emptying humidity of a smooth open pore (θ = 0, no film): RH_cond², below RH_cond.", "Humedad donde vacía un poro abierto liso (θ = 0, sin película): RH_cond², menor a RH_cond."),
     ],
 )

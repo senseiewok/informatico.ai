@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bilingual (EN / ES-MX) Law 24 playground metadata for Informatico.ai Cross-Scale Essays (16 essays)."""
+"""Bilingual (EN / ES-MX) Law 24 playground metadata for Informatico.ai Cross-Scale Essays (24 essays)."""
 from __future__ import annotations
 
 ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {

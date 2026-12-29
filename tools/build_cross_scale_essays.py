@@ -4032,9 +4032,11 @@ def _format_source_cell(raw_citation: str, year: object) -> str:
     if " — " in raw_citation:
         authors, _, rest = raw_citation.partition(" — ")
         return f"<td>{t(authors)} — <cite>{t(rest)}</cite> ({yr})</td>"
-    m = re.match(r"^(.+?(?:\bet al\.|[A-Z]\.|\))\.)\s+(.+)$", raw_citation)
+    m = re.match(r"^(.+?\((?:\d{4}[a-z]?|[^)]+Collaboration)\)\.)\s+(.+)$", raw_citation)
+    if not m:
+        m = re.match(r"^((?:[\w'’-]+,\s+(?:[A-Z]\.\s*)+(?:,\s*|\s*&\s*)?)+(?:\s*et al\.)?)\s+(.+)$", raw_citation)
     if m:
-        return f"<td>{t(m.group(1))} <cite>{t(m.group(2))}</cite> ({yr})</td>"
+        return f"<td>{t(m.group(1)).rstrip()} <cite>{t(m.group(2))}</cite> ({yr})</td>"
     return f"<td><cite>{t(raw_citation)}</cite> ({yr})</td>"
 
 

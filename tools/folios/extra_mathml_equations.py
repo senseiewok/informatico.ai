@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Verified LaTeX mappings for display equations in Cross-Scale Essays (43) and Time & Gravity (16).
+"""Verified LaTeX mappings for display equations in Cross-Scale Essays (55) and Time & Gravity (18).
 
 Each key matches the exact raw formula string stored in tools/folios/essays/ or
-tools/folios/timegravity/ (plus the shared T.01 geodesic spine equation in build_timegravity.py).
+tools/folios/timegravity/ (plus the three T.01/T.04/T.05 spine equations in build_timegravity.py).
 Multi-clause formulas split cleanly across ``\\`` so flexbox MathML Core clauses wrap without
 horizontal clipping on 375x812 mobile viewports, with zero negative-space ``\\!`` commands.
 """
@@ -31,7 +31,7 @@ EXTRA_EQUATIONS: dict[str, str] = {
     "K (1 − K/2) [1 − 2 R K (1 − K/2)] exp(2 K R)": (
         r"K\left(1-\frac{K}{2}\right)\left[1-2RK\left(1-\frac{K}{2}\right)\right]e^{2KR}"
     ),
-    # ---------------- CROSS-SCALE ESSAYS (43 equations across 17 essays) ----------------
+    # ---------------- CROSS-SCALE ESSAYS (55 equations across 23 equation-bearing essays) ----------------
     "D_p = γ_m M k_B T    ⟺    D_0 = k_B T / (M γ_m) = D_p / (M γ_m)²": (
         r"D_p = \gamma_m M k_B T, \\ \Longleftrightarrow\; D_0 = \frac{k_B T}{M \gamma_m} = \frac{D_p}{(M \gamma_m)^2}"
     ),
@@ -180,7 +180,7 @@ EXTRA_EQUATIONS: dict[str, str] = {
         r"\frac{N_f}{N_{\mathrm{ref},4}} = \frac{1}{s^4}\left(\frac{1}{a_i} - \frac{1}{a_c}\right), \\ Y_{\mathrm{Fed}}(u) = \sqrt{\sec\left(\frac{\pi u}{2}\right)}, \quad u = \frac{2a}{W} \le 0.70"
     ),
 
-    # ---------------- TIME & GRAVITY (16 equations across 14 pages) ----------------
+    # ---------------- TIME & GRAVITY (18 equations across 14 pages) ----------------
     "Δτ = g Δh T/c²,  V = |⟨ψ(τ₁)|ψ(τ₂)⟩| = |cos(ω Δτ/2)|": (
         r"\Delta\tau = \frac{g\, \Delta h\, T}{c^2}, \\ "
         r"V = \left| \langle \psi(\tau_1) | \psi(\tau_2) \rangle \right| = \left| \cos\!\left( \frac{\omega\, \Delta\tau}{2} \right) \right|"

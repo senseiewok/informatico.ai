@@ -23,6 +23,7 @@ from folios.essays.e24_capillary_wicking_kelvin_hysteresis_sieve import (  # noq
     evaluate_two_bubble_inversion,
     evaluate_washburn_zero_gravity,
     evaluate_young_laplace_jurin,
+    extract_number_tokens,
     find_wide_narrow_crossover,
     integrate_tau_simpson,
     integrate_u_rk4_anchored,
@@ -30,6 +31,7 @@ from folios.essays.e24_capillary_wicking_kelvin_hysteresis_sieve import (  # noq
     washburn_gravity_tau,
     water_kelvin_length_nm,
 )
+from folios.learning_tools_remaining import LEARNING_TOOLS_REMAINING  # noqa: E402
 from verify_essay_capillary_kelvin import run_verification  # noqa: E402
 
 
@@ -127,6 +129,11 @@ class ES24VerifierParityTests(unittest.TestCase):
         self.assertIn("sorry", _filter_elan_shim_output("warning: failed to query latest release\nfile.lean:1: warning: uses 'sorry'"))
 
     def test_verifier_catches_mutated_printed_table_cell(self) -> None:
+        for g in LEARNING_TOOLS_REMAINING["capillary-wicking-kelvin-hysteresis-sieve"]["glossary"]:
+            en_t = extract_number_tokens(f"{g['term_en']} {g['plain_en']}")
+            es_t = extract_number_tokens(f"{g['term_es']} {g['plain_es']}")
+            self.assertEqual(en_t, es_t, g["id"])
+            self.assertNotRegex(f"{g['term_es']} {g['plain_es']}", r"\d,\d", g["id"])
         sec_g2 = next(s for s in ESSAY["sections"] if s["id"] == "sec-gate2")
         t2 = next(b for b in sec_g2["blocks"] if b["type"] == "table")
         orig = t2["rows"][0][3]
@@ -184,10 +191,12 @@ class ES24VerifierParityTests(unittest.TestCase):
             "reads": p_en.reads,
             "svg": p_en.svg_attrs,
             "ck": p_en.ck_attrs,
+            "lt": LEARNING_TOOLS_REMAINING["capillary-wicking-kelvin-hysteresis-sieve"],
         })
         js_probe = r"""
 import { initCrossScaleEssays } from "./src/modules/cross-scale-essays.mjs";
 import { PLAYGROUNDS } from "./src/modules/playgrounds-essays.mjs";
+import { initLearningTools } from "./src/modules/learning-tools.mjs";
 
 const SSR = JSON.parse(process.env.ES24_SSR_JSON);
 
@@ -324,49 +333,116 @@ out.es_default = { g1: byRead.g1_gate.textContent, g3: byRead.g3_gate.textConten
 koBtn.fire("click");
 out.es_defect = { g1: byRead.g1_gate.textContent, g2: byRead.g2_gate.textContent, g3: byRead.g3_gate.textContent, state: statusEl.getAttribute("data-state") };
 
-// Test Law 24 playground (including formatValue(v) called BEFORE onInput(v), keyboard ArrowLeft, unit & wide paradox branches)
+// Test Law 24 playground (canvas text/pill/readout parity, formatValue(v) before onInput(v), ArrowLeft, EN + es-MX)
 let rangeCfg = null;
 let toggleCfg = null;
 let drawFn = null;
 let keyFn = null;
 let lastInsight = "";
+let lastInsightEs = "";
+let pgEs = false;
+let paintedTexts = [];
+let paintedPills = [];
+let paintedReadouts = [];
 const fakeC2d = { save() {}, restore() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, setLineDash() {} };
 const pg = {
   c2d: fakeC2d,
-  L: (en, es) => en,
+  L: (en, es) => (pgEs ? es : en),
   pal: { card: "#fff", ink: "#111", slate: "#555", minium: "#c00", prussian: "#036", verdigris: "#064", sienna: "#a50", rule: "#ccc", ruleStrong: "#999" },
-  clear() {}, line() {}, circle() {}, text() {}, pill() {}, rect() {}, roundRect() {},
+  clear() { paintedTexts = []; paintedPills = []; paintedReadouts = []; },
+  line() {}, circle() {}, rect() {}, roundRect() {},
+  text(s, _x, _y, opts = {}) { paintedTexts.push(String(s)); if (opts.readout) paintedReadouts.push(opts.readout); },
+  pill(s) { paintedPills.push(String(s)); },
   addRange(cfg) { rangeCfg = cfg; return { setValue(v) { cfg.value = v; } }; },
   addToggleGroup(cfg) { toggleCfg = cfg; },
-  setInsight(en, es) { lastInsight = en; },
+  setInsight(en, es) { lastInsight = en; lastInsightEs = es; },
   setDraw(fn) { drawFn = fn; },
   onKey(fn) { keyFn = fn; },
 };
 PLAYGROUNDS["capillary-wicking-kelvin-hysteresis-sieve"](pg);
+drawFn();
+out.pg_boot = { fmt: rangeCfg.formatValue(11), insight: lastInsight, insightEs: lastInsightEs, texts: paintedTexts.slice(), pills: paintedPills.slice(), readouts: paintedReadouts.length };
 const fmtBefore = rangeCfg.formatValue(24);
 rangeCfg.onInput(24);
 drawFn();
-out.pg_race_200 = { fmtBefore, insight: lastInsight };
+out.pg_race_200 = { fmtBefore, insight: lastInsight, texts: paintedTexts.slice() };
 const fmtRace2 = rangeCfg.formatValue(10);
 out.pg_race_2 = fmtRace2;
 const keyHandled = keyFn ? keyFn({ key: "ArrowLeft" }) : false;
 out.pg_key_handled = keyHandled;
+out.pg_after_left_fmt = rangeCfg.formatValue(rangeCfg.value);
+pgEs = true;
+rangeCfg.onInput(11);
+drawFn();
+out.pg_race_es = { texts: paintedTexts.slice(), pills: paintedPills.slice(), insightEs: lastInsightEs };
+pgEs = false;
 toggleCfg.onChange("cohan");
+rangeCfg.onInput(0);
+drawFn();
+out.pg_cohan_35 = { texts: paintedTexts.slice(), insight: lastInsight };
 const fmtCohan50 = rangeCfg.formatValue(6);
 rangeCfg.onInput(6);
+pgEs = true;
 drawFn();
-out.pg_cohan_50 = { fmtCohan50, insight: lastInsight };
+out.pg_cohan_50 = { fmtCohan50, insight: lastInsight, insightEs: lastInsightEs, textsEs: paintedTexts.slice(), pillsEs: paintedPills.slice() };
+pgEs = false;
 toggleCfg.onChange("paradox");
 const fmtParadox25 = rangeCfg.formatValue(0);
 rangeCfg.onInput(0);
 drawFn();
-out.pg_paradox_25 = { fmtParadox25, insight: lastInsight };
+out.pg_paradox_25 = { fmtParadox25, insight: lastInsight, texts: paintedTexts.slice() };
 rangeCfg.onInput(15);
 drawFn();
 out.pg_paradox_100 = lastInsight;
 rangeCfg.onInput(24);
 drawFn();
-out.pg_paradox_145 = lastInsight;
+out.pg_paradox_145 = { insight: lastInsight, texts: paintedTexts.slice() };
+
+// Test Law 25 initLearningTools client-side glossary rendering in EN and es-MX
+function makeDomNode(tag) {
+  const attrs = new Map();
+  const listeners = new Map();
+  const node = {
+    tagName: tag.toUpperCase(),
+    className: "",
+    textContent: "",
+    type: "",
+    id: "",
+    dataset: {},
+    isConnected: true,
+    children: [],
+    classList: { add(c) { node.className = `${node.className} ${c}`.trim(); } },
+    get firstChild() { return node.children[0] || null; },
+    appendChild(ch) { node.children.push(ch); return ch; },
+    removeChild(ch) { const idx = node.children.indexOf(ch); if (idx >= 0) node.children.splice(idx, 1); return ch; },
+    setAttribute(k, v) { attrs.set(k, String(v)); },
+    getAttribute(k) { return attrs.has(k) ? attrs.get(k) : null; },
+    addEventListener(ev, fn) { listeners.set(ev, fn); },
+    click() { const fn = listeners.get("click"); if (fn) fn(); },
+    allText() { return [node.textContent, ...node.children.map((c) => c.allText())].join(" ").trim(); },
+  };
+  return node;
+}
+globalThis.document.createElement = makeDomNode;
+globalThis.document.getElementById = () => null;
+const ltScript = makeDomNode("script");
+ltScript.setAttribute("data-learning-tools", "capillary-wicking-kelvin-hysteresis-sieve");
+ltScript.textContent = JSON.stringify(SSR.lt);
+const ltHost = makeDomNode("section");
+const ltScope = {
+  querySelectorAll(sel) { return sel.includes("data-learning-tools") ? [ltScript] : []; },
+  querySelector(sel) { return sel === '[data-lt-gloss="capillary-wicking-kelvin-hysteresis-sieve"]' ? ltHost : null; },
+};
+globalThis.document.documentElement.lang = "en";
+initLearningTools(ltScope);
+const firstBtnEn = ltHost.children[1].children[1];
+firstBtnEn.click();
+out.lt_en = ltHost.allText();
+globalThis.document.documentElement.lang = "es-MX";
+winListeners.forEach(([ev, fn]) => { if (ev === "tp-lang-change") fn(); });
+const secondBtnEs = ltHost.children[1].children[1];
+secondBtnEs.click();
+out.lt_es = ltHost.allText();
 
 console.log(JSON.stringify(out));
 """
@@ -418,16 +494,36 @@ console.log(JSON.stringify(out));
         self.assertIn("DEFECTO 2.00× (real 0.50×)", data["es_defect"]["g2"])
         self.assertIn("DEFECTO rev. 80.0% (real 64.0%)", data["es_defect"]["g3"])
         self.assertEqual(data["es_defect"]["state"], "defect")
+        self.assertEqual(data["pg_boot"]["fmt"], "t̃* = 2.1886")
+        self.assertIn("t̃* = 2.1886", data["pg_boot"]["insight"])
+        self.assertIn("ρ_r = 1/4", data["pg_boot"]["insight"])
+        self.assertIn("CROSSOVER t̃* = 2.1886", data["pg_boot"]["pills"])
+        self.assertEqual(data["pg_boot"]["readouts"], 3)
         self.assertIn("200.00", data["pg_race_200"]["fmtBefore"])
         self.assertIn("3.934", data["pg_race_200"]["insight"])
+        self.assertIn("h_n: 3.934", data["pg_race_200"]["texts"])
         self.assertIn("2.00", data["pg_race_2"])
         self.assertTrue(data["pg_key_handled"])
+        self.assertIn("120.00", data["pg_after_left_fmt"])
+        self.assertIn("h_w: 0.957", data["pg_race_es"]["texts"])
+        self.assertIn("CRUCE t̃* = 2.1886", data["pg_race_es"]["pills"])
+        self.assertIn("ρ_r = 1/4", data["pg_race_es"]["insightEs"])
+        self.assertIn("12.25%", data["pg_cohan_35"]["texts"])
+        self.assertIn("ΔRH = 22.75%", data["pg_cohan_35"]["texts"])
         self.assertIn("50.0%", data["pg_cohan_50"]["fmtCohan50"])
         self.assertIn("25.00%", data["pg_cohan_50"]["insight"])
+        self.assertIn("% RH", data["pg_cohan_50"]["insightEs"])
+        self.assertIn("BRECHA MÁX. 25%", data["pg_cohan_50"]["pillsEs"])
         self.assertIn("0.25", data["pg_paradox_25"]["fmtParadox25"])
         self.assertIn("4.00×", data["pg_paradox_25"]["insight"])
         self.assertIn("reference radius", data["pg_paradox_100"])
-        self.assertIn("speeds up to", data["pg_paradox_145"])
+        self.assertIn("0.69×", data["pg_paradox_145"]["insight"])
+        self.assertIn("1.20×", data["pg_paradox_145"]["insight"])
+        self.assertIn("0.69×", data["pg_paradox_145"]["texts"])
+        self.assertIn("mean-speed mobility (r²)", data["lt_en"])
+        self.assertNotIn("Poiseuille conductance", data["lt_en"])
+        self.assertIn("Tiempo gravitacional", data["lt_es"])
+        self.assertIn("movilidad media (r²)", data["lt_es"])
 
 
 if __name__ == "__main__":

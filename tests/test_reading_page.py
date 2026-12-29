@@ -69,29 +69,43 @@ class ReadingPageTests(unittest.TestCase):
                 continue
             self.assertGreaterEqual(len(entry["glossary"]), 4, slug)
             for word in entry["glossary"]:
+                self.assertTrue(word["term_en"] and word["term_es"], slug)
                 self.assertTrue(word["plain_en"] and word["plain_es"], slug)
+                self.assertNotEqual(word["plain_en"], word["plain_es"], slug)
                 self.assertIsNone(USTED.search(word["term_es"] + " " + word["plain_es"]), f"{slug}: {word['plain_es']}")
-        seen = set()
+        seen_en, seen_es = set(), set()
         for path, text in self.pages.items():
             m = re.search(r'data-learning-tools="([^"]+)">(.*?)</script>', text, re.S)
             if not m:
                 continue
             slug, data = m.group(1), json.loads(m.group(2))
-            seen.add(slug)
+            (seen_es if path.startswith("es-mx/") else seen_en).add(slug)
+            self.assertEqual(data, LEARNING_TOOLS_META[slug], path)
             self.assertEqual(f'data-lt-gloss="{slug}"' in text, slug not in NO_WORD_LIST, path)
             if "folio_id" in data:
                 header = re.sub(r"<[^>]+>", " ", text.split("<main", 1)[1].split("<h1", 1)[0])
                 self.assertEqual(re.findall(r"\b(?:ES|[EAPMTBXG])\.\d\d\b", header)[-1], data["folio_id"], path)
-        self.assertEqual(seen, set(LEARNING_TOOLS_META))
+        self.assertEqual(seen_en, set(LEARNING_TOOLS_META))
+        self.assertEqual(seen_es, set(LEARNING_TOOLS_META))
 
     def test_play_comes_before_proof(self) -> None:
         checked = 0
+        essay_checked = 0
         for slug in LEARNING_TOOLS_META:
             if re.fullmatch(r"[eapmbx]\d\d", slug):
                 for lang in ("", "es-mx/"):
                     self.assertEqual(order_errors(self.pages[f"{lang}{SECTIONS[slug[0]]}/{slug}/index.html"], slug), [], lang + slug)
                     checked += 1
+            elif slug not in NO_WORD_LIST and f"essays/{slug}/index.html" in self.pages:
+                for lang in ("", "es-mx/"):
+                    txt = self.pages[f"{lang}essays/{slug}/index.html"]
+                    pg_i = txt.find(f'data-playground-slug="{slug}"')
+                    gl_i = txt.find(f'data-lt-gloss="{slug}"')
+                    dl_i = txt.find(f'data-deep-lab-slug="{slug}"')
+                    self.assertTrue(0 <= pg_i < gl_i < dl_i, f"{lang}{slug}: {pg_i}, {gl_i}, {dl_i}")
+                    essay_checked += 1
         self.assertEqual(checked, 2 * 83)
+        self.assertGreaterEqual(essay_checked, 2 * 4)
         bad_order = (
             'tp-proof-spine tp-distill-figure data-playground-slug="e01" '
             'data-lt-gloss="e01" id="act3-heading-e01" data-deep-lab-slug="e01"'

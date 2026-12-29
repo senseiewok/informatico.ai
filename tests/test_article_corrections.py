@@ -43,6 +43,21 @@ class ArticleCorrectionTests(unittest.TestCase):
         rule = re.search(r"table\.tp-essay-sources thead \{([^}]*)\}", css)
         self.assertIsNotNone(rule)
         self.assertNotIn("display: none", rule.group(1))
+        cite_rule = re.search(r"\.tp-essay-sources cite \{([^}]*)\}", css)
+        self.assertIsNotNone(cite_rule)
+        self.assertIn("font-style: normal", cite_rule.group(1))
+        for slug, author_outside in (
+            ("derived-not-measured", "<td>Bose, S. et al. <cite>"),
+            ("derived-not-measured", "<td>Lee, J. G., Adelberger, E. G., Cook, T. S., Fleischer, S. M. &amp; Heckel, B. R. <cite>"),
+            ("derived-not-measured", "<td>Aprile, E. et al. (XENONnT Collaboration). <cite>"),
+            ("barriers-pores-clocks", "<td>Zurek, W. H. (2009). <cite>"),
+            ("capillary-wicking-kelvin-hysteresis-sieve", "<td>Washburn, E. W. — <cite>"),
+        ):
+            for lang in ("", "es-mx/"):
+                html_txt = page(f"{lang}essays/{slug}")
+                self.assertIn(author_outside, html_txt)
+                self.assertNotIn("<cite>Bose, S.", html_txt)
+                self.assertNotIn("<cite>&amp; Chen", html_txt)
 
     def test_heat_pump_labels_are_spanish_on_the_spanish_page(self) -> None:
         labels = re.findall(r'class="tp-readout-k"[^>]*>([^<]*)<', page("es-mx/engineering/e18"))
