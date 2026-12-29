@@ -688,7 +688,7 @@ function a03(pg) {
     labelEs: "Intensidad Solar",
     min: 50,
     max: 1000,
-    step: 25,
+    step: 5,
     value: sun,
     formatValue: (v) => `${Math.round(v)} W/m²`,
     onInput: (v) => {
@@ -913,7 +913,7 @@ function a03(pg) {
 
     // Right readout panel
     pg.roundRect(532, 166, 200, 182, 10, pal.card, pal.ruleStrong, 1.4);
-    pg.text(pg.L("STACK DRAFT TELEMETRY", "TELEMETRÍA DE TIRO SOLAR"), 632, 192, { align: "center", size: 11, color: pal.ink });
+    pg.text(pg.L("STACK DRAFT (MODEL)", "TIRO SOLAR (MODELO)"), 632, 192, { align: "center", size: 11, color: pal.ink });
     pg.text(`ΔT: +${dT.toFixed(1)} K`, 550, 222, { size: 12, font: "mono", color: pal.sienna });
     pg.text(`ΔP: ${dp.toFixed(2)} Pa`, 550, 246, { readout: ["Pressure difference ΔP", "Diferencia de presión ΔP"], size: 12, font: "mono", color: pal.ink });
     pg.text(`v: ${vel.toFixed(2)} m/s`, 550, 270, { readout: ["Air speed v", "Velocidad del aire v"], size: 12, font: "mono", color: pal.prussian });
@@ -1398,7 +1398,7 @@ function a05(pg) {
     pg.line(curX, py0, curX, py1, pal.verdigris, 1.5);
 
     pg.text(`T_60: ${rt60.toFixed(2)} s`, gx + 20, gy + 244, { readout: true, size: 12, font: "mono", color: pal.ink });
-    pg.text(`ᾱ = ${m.alpha.toFixed(2)} · STI (lin.) = ${sti.toFixed(2)}`, gx + 20, gy + 266, { readout: true, size: 11, font: "mono", color: pal.slate });
+    pg.text(`ᾱ = ${m.alpha.toFixed(2)} · ${pg.L("STI (lin.)", "STI lineal")} = ${sti.toFixed(2)}`, gx + 20, gy + 266, { readout: true, size: 11, font: "mono", color: pal.slate });
     pg.pill(pg.L(m.en, m.es), gx + gw / 2, gy + 286, {
       align: "center",
       fill: finish === "concrete" ? pal.prussian : finish === "wood" ? pal.sienna : pal.verdigris,
@@ -2123,22 +2123,22 @@ function a09(pg) {
     onInput: (v) => {
       targetRh = clamp(Math.round(v), 25, 95);
       if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
-      modeToggle.setValue(targetRh >= 65 ? "rain" : "dry");
+      modeToggle.setValue(targetRh >= 60 ? "rain" : "dry");
       syncInsight();
     },
   });
 
   function syncInsight() {
     const st = computeBilayer(targetRh);
-    if (st.rh < 55) {
+    if (st.rh < 60) {
       pg.setInsight(
-        `Low humidity (${Math.round(st.rh)}% RH, desorption ΔMC = ${st.dMcDesorp.toFixed(1)}%) dries the active beech ply, curling louvers open (κ = ${st.kappa.toFixed(2)} m⁻¹) with zero motors.`,
-        `La baja humedad (${Math.round(st.rh)}% HR, desorción ΔMC = ${st.dMcDesorp.toFixed(1)}%) seca la capa activa de haya y abre las celosías (κ = ${st.kappa.toFixed(2)} m⁻¹) sin motores.`
+        `Low humidity (${Math.round(st.rh)}% RH, model ΔMC = ${st.dMcDesorp.toFixed(1)}%) dries the active beech ply, curling louvers open (κ = ${st.kappa.toFixed(2)} m⁻¹) with zero motors.`,
+        `La baja humedad (${Math.round(st.rh)}% HR, ΔMC modelo = ${st.dMcDesorp.toFixed(1)}%) seca la capa activa de haya y abre las celosías (κ = ${st.kappa.toFixed(2)} m⁻¹) sin motores.`
       );
     } else {
       pg.setInsight(
-        `High moisture (${Math.round(st.rh)}% RH, desorption ΔMC = ${st.dMcDesorp.toFixed(1)}%) swells the active beech ply toward its wet-bonded state (κ = ${st.kappa.toFixed(2)} m⁻¹), closing the fins.`,
-        `La humedad alta (${Math.round(st.rh)}% HR, desorción ΔMC = ${st.dMcDesorp.toFixed(1)}%) hincha la capa activa de haya hacia su estado plano (κ = ${st.kappa.toFixed(2)} m⁻¹) y cierra las láminas.`
+        `High moisture (${Math.round(st.rh)}% RH, model ΔMC = ${st.dMcDesorp.toFixed(1)}%) swells the active beech ply toward its wet-bonded state (κ = ${st.kappa.toFixed(2)} m⁻¹), closing the fins.`,
+        `La humedad alta (${Math.round(st.rh)}% HR, ΔMC modelo = ${st.dMcDesorp.toFixed(1)}%) hincha la capa activa de haya hacia su estado plano (κ = ${st.kappa.toFixed(2)} m⁻¹) y cierra las láminas.`
       );
     }
   }
@@ -2150,7 +2150,7 @@ function a09(pg) {
         targetRh = clamp(targetRh + 5, 25, 95);
         rhSlider.setValue(targetRh);
         if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
-        modeToggle.setValue(targetRh >= 65 ? "rain" : "dry");
+        modeToggle.setValue(targetRh >= 60 ? "rain" : "dry");
         syncInsight();
         return true;
       }
@@ -2158,7 +2158,7 @@ function a09(pg) {
         targetRh = clamp(targetRh - 5, 25, 95);
         rhSlider.setValue(targetRh);
         if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
-        modeToggle.setValue(targetRh >= 65 ? "rain" : "dry");
+        modeToggle.setValue(targetRh >= 60 ? "rain" : "dry");
         syncInsight();
         return true;
       }
@@ -2256,7 +2256,7 @@ function a09(pg) {
     }
 
     // Weather outside (x = 240..448)
-    if (wetFrac < 0.45) {
+    if (currentRh < 60) {
       pg.circle(394, 86, 20, "#fde047", "#d97706", 2);
       pg.text(pg.L("DRY SUN", "SOL SECO"), 394, 122, { align: "center", size: 10, color: pal.sienna });
     } else {
@@ -2311,12 +2311,12 @@ function a09(pg) {
     pg.text(pg.L("Motor Power: 0 W", "Consumo Motor: 0 W"), 500, 304, { size: 12, font: "mono", color: pal.slate });
 
     pg.pill(
-      openDeg > 25 ? pg.L("CURLED OPEN · DAYLIGHT", "ABIERTA · LUZ NATURAL") : pg.L("CURLED SHUT · RAIN SHIELD", "CERRADA · ESCUDO LLUVIA"),
+      currentRh < 60 ? pg.L("CURLED OPEN · DAYLIGHT", "ABIERTA · LUZ NATURAL") : pg.L("FLAT SHUT · SHADED (MODEL)", "PLANA Y CERRADA (MODELO)"),
       600,
       332,
       {
         align: "center",
-        fill: openDeg > 25 ? pal.verdigris : pal.prussian,
+        fill: currentRh < 60 ? pal.verdigris : pal.prussian,
         stroke: pal.ruleStrong,
         color: pal.card,
       }

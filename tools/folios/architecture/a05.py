@@ -69,33 +69,49 @@ FOLIO = {
         },
     ],
     'steps': [
-        'Stage 1 (Early Window, cf. Bradley 1986, DOI 10.1121/1.393908): Reflections within about 50 ms '
-        'aid speech; C_50 = +4.8 dB is an illustrative linear T_60 estimate.',
-        'Stage 2 (Schroeder Diffusion, DOI 10.1121/1.382601): For prime p and λ_0 = c/f_0, well depths '
-        'd_n = (n² mod p)·λ_0/(2p) scatter reflections.',
-        'Stage 3 (Perforated Veneer, cf. Maa 1998, DOI 10.1121/1.423870): Maa models micro-perforated '
-        'panels; this untested sketch assumes α_bar = 0.44.',
-        'Stage 4 (Eyring Decay, DOI 10.1121/1.1915175): Assuming V = 2,400 m³ and S = 1,075 m², Eyring '
-        'estimates 0.62 s (Sabine 0.82 s); STI = 0.74 is a linear estimate, not MTF (DOI 10.1121/1.384464).',
+        'Stage 1 (Early Window, cf. Bradley 1986, DOI 10.1121/1.393908): Reflections in ~50 ms '
+        'aid speech; C_50 = +4.8 dB is a linear T_60 surrogate.',
+        'Stage 2 (Schroeder QRD, DOI 10.1121/1.382601): Prime p and λ_0 = c/f_0 give depths '
+        'd_n = (n² mod p)·λ_0/(2p) that scatter sound.',
+        'Stage 3 (Perforated Veneer, cf. Maa 1998, DOI 10.1121/1.423870): Maa models MPP panels; '
+        'this untested sketch assumes α_bar = 0.44.',
+        'Stage 4 (Eyring Decay, DOI 10.1121/1.1915175): With V = 2,400 m³, S = 1,075 m², Eyring '
+        'gives 0.62 s (Sabine 0.82 s); STI = 0.74 is linear, not MTF (DOI 10.1121/1.384464).',
     ],
     'readouts': [
-        {'label': 'Eyring Reverberation T_60 (Model)', 'value': '0.62 s (vs 1.85 s illustrative untreated)'},
-        {'label': 'Speech Transmission Index (Linear Surrogate)', 'value': '0.74 (folio target ≥ 0.68)'},
-        {'label': 'Early Clarity Index C_50 (Linear Surrogate)', 'value': '+4.8 dB'},
-        {'label': 'Folio Targets Note (Fixed Text)', 'value': 'FIXED TEXT · ILLUSTRATIVE MODEL ESTIMATES (NOT MEASURED)'},
+        {
+            'label': 'Eyring Decay T_60 (Model)',
+            'label_es': 'T_60 de Eyring (modelo)',
+            'value': '0.62 s (vs 1.85 s illustrative untreated)',
+        },
+        {
+            'label': 'Speech Index STI (Linear Surrogate)',
+            'label_es': 'STI del habla (sustituto lineal)',
+            'value': '0.74 (folio target ≥ 0.68)',
+        },
+        {
+            'label': 'Early Clarity C_50 (Linear Surrogate)',
+            'label_es': 'Claridad C_50 (sustituto lineal)',
+            'value': '+4.8 dB',
+        },
+        {
+            'label': 'Model Note (Fixed Text)',
+            'label_es': 'Nota (texto fijo)',
+            'value': 'FIXED TEXT · ILLUSTRATIVE MODEL ESTIMATES (NOT MEASURED)',
+        },
     ],
     'sidenote_1': {
         'kicker': 'SIDENOTE A.05-A · EYRING VS SABINE',
         'body': (
-            "In absorptive rooms Sabine's formula predicts longer decay than Eyring's "
-            '-S·ln(1 - α_bar) estimate (Eyring 1930, DOI 10.1121/1.1915175) in a diffuse field.'
+            "In absorptive diffuse rooms, Sabine predicts longer decay than Eyring's "
+            '-S·ln(1 - α_bar) law (DOI 10.1121/1.1915175).'
         ),
     },
     'sidenote_2': {
         'kicker': 'SIDENOTE A.05-B · CSI 09 84 00 CONCEPT NOTE (NOT A SPEC)',
         'body': (
-            'Untested concept sketch, not a spec or real design: 0.8 mm perforated oak coffers over '
-            'mineral wool (cf. Maa 1998, DOI 10.1121/1.423870); acoustic and fire ratings are not yet tested.'
+            'Untested concept sketch, not a spec: 0.8 mm perforated oak over '
+            'wool (cf. Maa 1998, DOI 10.1121/1.423870); ratings untested.'
         ),
     },
     'skill': {
@@ -106,15 +122,14 @@ FOLIO = {
             'diffusers, and linear clarity surrogates. Explanation only, not a design method.'
         ),
         'rules': [
-            'Scope caveat (untested, not verified) — explanation only, not an architectural or '
-            'room-acoustics design method; none of its numbers may be used on a real room or structure.',
-            'Eyring decay and linear surrogates — under stated assumptions (V = 2,400 m^3, S = 1,075 m^2, '
-            'alpha_bar = 0.44), Eyring T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (DOI 10.1121/1.1915175) '
-            'estimates 0.62 s (Sabine 0.82 s); STI (0.67 at 0.32 vs 0.69 at 0.34) and C_50 are monotonic '
-            'linear T_60 caveats, not IEC 60268-16 or ISO 3382-1 values.',
-            'Schroeder 1D phase grating and fixed readout — for odd modulus N >= 3, depths d_n = (n^2 mod N) * c / (2 N f_0) '
-            '(DOI 10.1121/1.382601) make harmonic m in 1..N-1 spatially flat if and only if gcd(m, N) = 1 '
-            '(all m = 1..N-1 flat when N is an odd prime; composite odd 9, 15, 21 extinguish 12, 64, 120 orders), and Readout 4 is fixed text.',
+            'Scope — explanation only, not an architectural or room-acoustics design method; none of '
+            'its numbers may be used on a real room or structure.',
+            'Eyring & surrogates — with V = 2,400 m^3, S = 1,075 m^2, alpha_bar = 0.44, Eyring '
+            'T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (DOI 10.1121/1.1915175) gives 0.62 s (Sabine 0.82 s); '
+            'STI (0.67 at 0.32, 0.69 at 0.34) and C_50 are linear caveats, not IEC 60268-16 or ISO 3382-1.',
+            'QRD DFT & fixed readout — Schroeder (DOI 10.1121/1.382601) sets prime-p depths '
+            'd_n = (n^2 mod p) * c / (2 p f_0); for odd N >= 3 in verify_a05_sabine_eyring_qrd.py, '
+            'm in 1..N-1 is flat iff gcd(m, N) = 1 (9, 15, 21 zero 12, 64, 120 orders); Readout 4 is fixed.',
         ],
     },
     'revisions': [
@@ -125,8 +140,8 @@ FOLIO = {
                 'REV 1.2 (Redated 2026-11-14): Grounding revision. Sabine is corrected from 0.73 s to 0.82 s (same room as Eyring 0.62 s), STI 0.74 and C_50 +4.8 dB are labeled illustrative estimates, and earlier ISO 3382 rating and alarm-fatigue claims are withdrawn. Eyring and the 1979 QRD diffuser now cite DOI 10.1121/1.1915175 and DOI 10.1121/1.382601, STI cites IEC 60268-16, NC-28 is aligned, and the midnight scene is replaced by a plain account. A grounding pass on 2026-11-21 added Steeneken and Houtgast 1980, two Bradley 1986 papers, Maa 1998, Busch-Vishniac et al. 2005 and Zhu et al. 2017, and refreshed the Scite note.'
             ),
             'opus': (
-                'Review: references checked by DOI in Crossref and the Scite index; Scite literature suggests '
-                'that Eyring estimates shorter decay than Sabine in absorptive rooms.'
+                'Review: DOIs checked in Crossref and Scite (Eyring < Sabine in absorptive rooms). '
+                'Addendum (2026-12-26): added verify_a05_sabine_eyring_qrd.py, clap-preset parity, and Scite refresh.'
             ),
         },
         {
@@ -200,8 +215,8 @@ LONGFORM_DATA = {
         'DOI 10.1162/qss_a_00146) derived a logarithmic estimate. Schroeder proposed maximum-length '
         '(1975, DOI 10.1121/1.380425) and prime quadratic-residue diffusers (1979, DOI 10.1121/1.382601). '
         'Steeneken and Houtgast defined STI (1980, DOI 10.1121/1.384464; IEC 60268-16), while ISO 3382-1 covers room measurements. '
-        'One could simulate waves in FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, DOI '
-        '10.1145/3524456) or check residues in mathlib4 (DOI 10.1145/3372885.3373824); neither ran here.'
+        'One could simulate waves in FEniCS/dolfinx (DOI 10.1145/3524456) or check residues in '
+        'leanprover-community/mathlib4 (cf. mathlib, DOI 10.1145/3372885.3373824); neither ran here.'
     ),
     'act1_stakes': (
         'Plaster, glass, and terrazzo keep rooms reflective, while hospital noise (Busch-Vishniac et al. '
@@ -216,8 +231,8 @@ LONGFORM_DATA = {
     'chronology': [
         (
             '1895–1900',
-            'Wallace Clement Sabine measures the Fogg lecture room at Harvard, formulates his inverse '
-            'reverberation law, and advises on Boston Symphony Hall (Sabine 1922).',
+            'Wallace Clement Sabine measures the Fogg lecture room at Harvard, formulates his '
+            'inverse reverberation law, and advises on Boston Symphony Hall (Sabine 1922).',
         ),
         (
             '1930',
@@ -244,8 +259,9 @@ LONGFORM_DATA = {
     ),
     'act2_plain_primer': (
         'Mean Acoustic Absorption Coefficient runs from 0.12 to 0.72 in steps of 0.02 around 0.44. '
-        'Raising it shortens estimated Eyring decay time, deepens the schematic 3D wells, and lifts '
-        'two linear clarity estimates (bounded from 0.42 to 0.88, crossing 0.68 between 0.32 and 0.34). '
+        'Raising it shortens estimated Eyring decay time, deepens the schematic 3D wells, lifts the '
+        'linear speech index estimate from 0.42 to 0.81 (clamped at 0.42 and 0.88, crossing 0.68 '
+        'between 0.32 and 0.34), and raises early clarity from −9.4 to +7.0 dB. '
         'Schroeder QRD Prime Modulus steps through odd integers 5 to 23, including composite 9, 15, and 21. '
         'Moving it updates its label and schematic 3D wave amplitude without altering decay time, while '
         'Readout 4 stays fixed text.'
@@ -270,24 +286,26 @@ LONGFORM_DATA = {
         'modeled), not MTF (DOI 10.1121/1.384464) or Bradley (DOI 10.1121/1.393907).'
     ),
     'act2_deepening': (
-        'For odd modulus N ≥ 3 (DOI 10.1121/1.382601), 1D spatial DFT orders at harmonic m in 1..N − 1 keep '
-        'amplitude √N if and only if gcd(m, N) = 1. Odd primes stay flat across all N − 1 harmonics, whereas '
-        'composite odd stops (9, 15, 21) zero 12, 64, and 120 orders (m = 1 stays flat). Maa (1998, DOI '
-        '10.1121/1.423870) analyzed micro-perforated panels; this untested sketch assumes approximately alpha_bar = 0.44.'
+        'Schroeder (1979, DOI 10.1121/1.382601) defined prime quadratic-residue well depths; extending '
+        'them to odd modulus N ≥ 3 in verify_a05_sabine_eyring_qrd.py keeps 1D spatial DFT harmonic '
+        'm in 1..N − 1 at amplitude √N if and only if gcd(m, N) = 1. Odd primes stay flat across '
+        'N − 1 harmonics, whereas composite stops (9, 15, 21) zero 12, 64, and 120 orders (m = 1 flat). '
+        'Maa (1998, DOI 10.1121/1.423870) analyzed micro-perforated panels; this untested sketch assumes '
+        'approximately alpha_bar = 0.44.'
     ),
     'walkthrough': [
         'Experiment 1 (Sabine vs. Eyring): At alpha_bar = 0.44 (V = 2,400 m³, S = 1,075 m²), compare '
         'Eyring 0.62 s (0.6199 s) with Sabine 0.82 s (0.8169 s).',
-        'Experiment 2 (0.32 vs. 0.34 Step & Slider 2): Step alpha_bar from 0.32 (0.93 s, STI 0.67, alert) '
-        'to 0.34 (0.87 s, STI 0.69); move p (5–23) to scale schematic 3D wave amplitude without changing T_60.',
-        'Experiment 3 (Fixed Readout 4 & Noise): Observe that Readout 4 stays fixed text; real rooms also depend '
-        'on noise (Bradley 1986, DOI 10.1121/1.393908).',
+        'Experiment 2 (0.32 to 0.34 & p): Step alpha_bar from 0.32 (0.93 s, STI 0.67, alert) to 0.34 '
+        '(0.87 s, STI 0.69); move p (5–23) to scale 3D wave ripple (T_60 fixed).',
+        'Experiment 3 (Fixed Readout 4): Readout 4 stays fixed; real rooms also depend on noise '
+        '(Bradley 1986, DOI 10.1121/1.393908).',
     ],
     'act4_title': 'Act IV — Wave Solvers, Metasurface Diffusers & Model Limits',
     'act4_human_ai': (
-        'One could simulate waves in FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, DOI 10.1145/3524456) '
-        'or check residues in mathlib4 (DOI 10.1145/3372885.3373824) before ISO 3382-1 tests; neither simulation '
-        'has yet run here.'
+        'One could simulate waves in FEniCS/dolfinx (DOI 10.1145/3524456) or check residues in '
+        'leanprover-community/mathlib4 (cf. mathlib, DOI 10.1145/3372885.3373824) before ISO 3382-1 '
+        'tests; neither simulation has yet run here.'
     ),
     'act4_deepening': (
         'Zhu et al. (2017, DOI 10.1103/PhysRevX.7.021034) reported an ultrathin metasurface diffuser about tenfold '
@@ -314,12 +332,12 @@ LONGFORM_DATA = {
         '118(6), 3629–3645. DOI: 10.1121/1.2118327.',
         'Zhu, Y., Fan, X., Liang, B., Cheng, J., & Jing, Y. (2017). Ultrathin acoustic metasurface-based '
         'Schroeder diffuser. Phys. Rev. X, 7(2), 021034. DOI: 10.1103/PhysRevX.7.021034.',
-        'ISO 3382-1:2009 & IEC 60268-16; named as context only (STI >= 0.68 and NC-28 are folio caveats).',
+        'ISO 3382-1:2009 & IEC 60268-16 (context only; STI >= 0.68 is a folio caveat).',
         'The mathlib Community (2020). The Lean mathematical library. Proc. CPP, 367–381. '
         'DOI: 10.1145/3372885.3373824.',
-        'Scroggs, M. W., Dokken, J. S., Richardson, C. N., & Wells, G. N. (2022). DOF maps on polyhedral meshes '
-        '(FEniCS/dolfinx, https://github.com/FEniCS/dolfinx). ACM Trans. Math. Softw., 48(2), 18:1–18:23. '
-        'DOI: 10.1145/3524456.',
+        'Scroggs, M. W., Dokken, J. S., Richardson, C. N., & Wells, G. N. (2022). Construction of '
+        'arbitrary order finite element degree-of-freedom maps on polygonal and polyhedral cell meshes '
+        '(FEniCS/dolfinx). ACM Trans. Math. Softw., 48(2), 1–23 (Art. 18). DOI: 10.1145/3524456.',
         'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations '
         'and classifies their intent using deep learning (https://scite.ai). Quantitative Science Studies, '
         '2(3), 882–898. DOI: 10.1162/qss_a_00146.',
@@ -333,11 +351,11 @@ LONGFORM_DATA = {
         'stroke-dasharray="5,4"/>\n'
         '            <path id="tp-svg-stage-1" data-custom-curve="1" d="M 60 36 L 365 182" fill="none" stroke="var(--tp-verdigris)" stroke-width="3"/>\n'
         '            <rect x="60" y="36" width="110" height="148" fill="var(--tp-prussian)" fill-opacity="0.12"/>\n'
-        '            <text x="68" y="56" font-size="12" fill="var(--tp-prussian)">Early (0–50 ms)</text>\n'
-        '            <text x="68" y="76" font-size="12" fill="var(--tp-prussian)">C_50 +4.8 dB (illus.)</text>\n'
-        '            <text x="395" y="96" font-size="12" fill="var(--tp-minium)">Untreated ref: 1.85 s</text>\n'
+        '            <text x="68" y="56" font-size="12" fill="var(--tp-prussian)" data-en="Early (0–50 ms)" data-es="Temprano (0–50 ms)">Early (0–50 ms)</text>\n'
+        '            <text x="68" y="76" font-size="12" fill="var(--tp-prussian)" data-en="C_50 window (illus.)" data-es="Ventana C_50 (ilustr.)">C_50 window (illus.)</text>\n'
+        '            <text x="395" y="96" font-size="12" fill="var(--tp-minium)" data-en="Untreated ref: 1.85 s" data-es="Ref. sin tratar: 1.85 s">Untreated ref: 1.85 s</text>\n'
         '            <text id="tp-a05-eyring-label" x="305" y="142" font-size="12" fill="var(--tp-verdigris)">Eyring: 0.62 s · STI 0.74 (illus.)</text>\n'
-        '            <text x="175" y="206" font-size="12" fill="currentColor">Schematic Decay (ms) · Model Only (Not Measured)</text>\n'
+        '            <text x="175" y="206" font-size="12" fill="currentColor" data-en="Schematic Decay · Model Only (Not Measured)" data-es="Caída esquemática · Sólo modelo (no medido)">Schematic Decay · Model Only (Not Measured)</text>\n'
         '          </svg>'
     ),
 }
@@ -407,10 +425,11 @@ ES_TRANSLATION = {
     ),
     'act1_body_es': (
         'Sabine vinculó caída con volumen y absorción; Eyring (1930, DOI 10.1121/1.1915175; Scite, DOI '
-        '10.1162/qss_a_00146) formuló su estimación logarítmica. Schroeder propuso difusores en 1975 (DOI '
-        '10.1121/1.380425) y pozos primos en 1979 (DOI 10.1121/1.382601). Steeneken y Houtgast definieron el STI '
-        '(1980, DOI 10.1121/1.384464; IEC 60268-16), e ISO 3382-1 trata mediciones de sala. FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, '
-        'DOI 10.1145/3524456) o mathlib4 (DOI 10.1145/3372885.3373824) podrían simular ondas o residuos; nada corrió aquí.'
+        '10.1162/qss_a_00146) formuló su estimación logarítmica. Schroeder propuso difusores de longitud '
+        'máxima (1975, DOI 10.1121/1.380425) y de residuo cuadrático primos (1979, DOI 10.1121/1.382601). '
+        'Steeneken y Houtgast definieron el STI (1980, DOI 10.1121/1.384464; IEC 60268-16), e ISO 3382-1 '
+        'trata mediciones de sala. FEniCS/dolfinx (DOI 10.1145/3524456) o leanprover-community/mathlib4 '
+        '(cf. mathlib, DOI 10.1145/3372885.3373824) podrían simular ondas o residuos; nada corrió aquí.'
     ),
     'act1_stakes_es': (
         'Yeso, vidrio y terrazo dejan salas reflectantes, y el ruido hospitalario (Busch-Vishniac et al. 2005, '
@@ -430,11 +449,11 @@ ES_TRANSLATION = {
     ),
     'act2_plain_primer_es': (
         'El Coeficiente de Absorción Acústica Promedio va de 0.12 a 0.72 en pasos de 0.02 desde 0.44. '
-        'Subirlo acorta el tiempo de caída de Eyring, profundiza los pozos 3D esquemáticos y mueve dos '
-        'sustitutos lineales de claridad (acotados de 0.42 a 0.88, cruzando 0.68 entre 0.32 y 0.34). '
-        'El Módulo Primo QRD de Schroeder recorre impares de 5 a 23, incluidos los compuestos 9, 15 y 21. '
-        'Moverlo cambia su etiqueta y la onda esquemática 3D sin alterar el decaimiento, mientras la '
-        'Lectura 4 muestra texto fijo.'
+        'Subirlo acorta la caída de Eyring, profundiza los pozos 3D esquemáticos, eleva el índice '
+        'lineal del habla de 0.42 a 0.81 (acotado entre 0.42 y 0.88, cruzando 0.68 entre 0.32 y '
+        '0.34) y sube la claridad temprana de −9.4 a +7.0 dB. '
+        'El Módulo Primo QRD de Schroeder recorre impares de 5 a 23, incluidos 9, 15 y 21. '
+        'Moverlo cambia su etiqueta y la onda 3D sin alterar la caída; la Lectura 4 es texto fijo.'
     ),
     'act2_intuition_es': (
         'Con V = 2,400 m³, S = 1,075 m² y alpha_bar = 0.44 supuestos, Eyring T_60 = 0.161 · V / [−S · '
@@ -444,51 +463,55 @@ ES_TRANSLATION = {
         '(sin ruido ni sala sorda), no MTF (DOI 10.1121/1.384464) ni Bradley (DOI 10.1121/1.393907).'
     ),
     'act2_deepening_es': (
-        'Con N impar ≥ 3 (DOI 10.1121/1.382601), la DFT espacial 1D en m = 1..N − 1 vale √N si y solo si '
-        'gcd(m, N) = 1: los primos impares son planos en toda la banda y los compuestos 9, 15 y 21 anulan '
-        '12, 64 y 120 órdenes (m = 1 sigue plano). Maa (1998, DOI 10.1121/1.423870) estudió microperforados; '
-        'aquí se supone alpha_bar = 0.44.'
+        'Schroeder (1979, DOI 10.1121/1.382601) definió pozos primos de residuo cuadrático; al extenderlos '
+        'a N impar ≥ 3 en verify_a05_sabine_eyring_qrd.py, la DFT espacial 1D en m = 1..N − 1 vale √N si y '
+        'solo si gcd(m, N) = 1 (compuestos 9, 15 y 21 anulan 12, 64 y 120 órdenes; m = 1 sigue plano). '
+        'Maa (1998, DOI 10.1121/1.423870) estudió microperforados; este bosquejo no probado supone '
+        'aproximadamente alpha_bar = 0.44.'
     ),
     'act4_human_ai_es': (
-        'FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, DOI 10.1145/3524456) podría simular ondas y '
-        'mathlib4 (DOI 10.1145/3372885.3373824) revisar residuos antes de ensayos ISO 3382-1; nada corrió aquí.'
+        'FEniCS/dolfinx (DOI 10.1145/3524456) podría simular ondas y leanprover-community/mathlib4 '
+        '(cf. mathlib, DOI 10.1145/3372885.3373824) revisar residuos antes de ensayos ISO 3382-1; nada '
+        'corrió aquí.'
     ),
     'act4_deepening_es': (
-        'Zhu et al. (2017, DOI 10.1103/PhysRevX.7.021034) reportaron un difusor planar ultradelgado de '
-        'metasuperficie. Si casetones ajustables podrían mover una sala entre 0.5 s y 1.8 s sigue abierto.'
+        'Zhu et al. (2017, DOI 10.1103/PhysRevX.7.021034) reportaron un difusor de metasuperficie unas '
+        'diez veces más delgado que pozos clásicos. Si casetones ajustables podrían mover una sala entre '
+        'cerca de 0.5 s y 1.8 s sigue sin probarse ni verificarse aquí.'
     ),
+    'bridge_es': 'Decaimiento reverberante y dispersión por red de fase',
     'disc_body_es': (
         'Combinando Eyring (DOI 10.1121/1.1915175) con difusores de Schroeder (DOI 10.1121/1.382601), este '
         'folio modela un salón supuesto de 2,400 m³ (T_60 = 0.62 s, STI lineal 0.74) junto a metasuperficies '
         '(Zhu et al. 2017, DOI 10.1103/PhysRevX.7.021034). Explicación, no diseño; nada fue medido.'
     ),
     'steps_es': [
-        'Etapa 1 (Ventana temprana, cf. Bradley 1986, DOI 10.1121/1.393908): Reflejos en ~50 ms apoyan la '
-        'voz; C_50 = +4.8 dB es un sustituto lineal.',
-        'Etapa 2 (Difusión de Schroeder, DOI 10.1121/1.382601): Para primo p y λ_0 = c/f_0, pozos '
-        'd_n = (n² mod p)·λ_0/(2p) dispersan sonido.',
-        'Etapa 3 (Chapa perforada, cf. Maa 1998, DOI 10.1121/1.423870): Maa modela paneles microperforados; '
+        'Etapa 1 (50 ms, cf. Bradley 1986, DOI 10.1121/1.393908): Reflejos en ~50 ms apoyan la '
+        'voz; C_50 = +4.8 dB es lineal.',
+        'Etapa 2 (QRD, DOI 10.1121/1.382601): Para primo p y λ_0 = c/f_0, '
+        'd_n = (n² mod p)·λ_0/(2p) dispersa sonido.',
+        'Etapa 3 (Chapa, cf. Maa 1998, DOI 10.1121/1.423870): Maa modela microperforados; '
         'este bosquejo no probado supone α_bar = 0.44.',
-        'Etapa 4 (Decaimiento de Eyring, DOI 10.1121/1.1915175): Con V = 2,400 m³ y S = 1,075 m² supuestos, '
-        'Eyring da 0.62 s (Sabine 0.82 s); STI = 0.74 es sustituto lineal, no MTF (DOI 10.1121/1.384464).',
+        'Etapa 4 (Eyring, DOI 10.1121/1.1915175): V = 2,400 m³, S = 1,075 m² dan 0.62 s '
+        '(Sabine 0.82 s); STI = 0.74 lineal, no MTF (DOI 10.1121/1.384464).',
     ],
     'rules_es': [
-        'Alcance explicativo (no probado) — explicación didáctica, no método de diseño arquitectónico ni '
-        'acústico; ninguna cifra puede usarse en una sala ni estructura real.',
-        'Eyring y sustitutos lineales — con V = 2,400 m³, S = 1,075 m² y alpha_bar = 0.44 supuestos, '
-        'Eyring (DOI 10.1121/1.1915175) da 0.62 s (Sabine 0.82 s); STI (0.67 en 0.32 vs 0.69 en 0.34) y '
-        'C_50 son sustitutos lineales monótonos, no valores IEC 60268-16 ni ISO 3382-1.',
-        'Red de fase 1D de Schroeder y lectura fija — para N impar ≥ 3 (DOI 10.1121/1.382601), el armónico '
-        'm en 1..N−1 tiene DFT espacial plana si y solo si gcd(m, N) = 1 (toda la banda plana si N es primo '
-        'impar; compuestos 9, 15, 21 anulan 12, 64, 120 órdenes), y la Lectura 4 es fija.',
+        'Alcance — explicación didáctica, no método de diseño arquitectónico ni acústico; '
+        'ninguna cifra puede usarse en una sala ni estructura real.',
+        'Eyring y sustitutos — V = 2,400 m³, S = 1,075 m², alpha_bar = 0.44: '
+        'T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (DOI 10.1121/1.1915175) da 0.62 s (Sabine 0.82 s); '
+        'STI (0.67/0.69 en 0.32/0.34) y C_50 lineales, no IEC 60268-16 ni ISO 3382-1.',
+        'QRD 1D y lectura fija — Schroeder (DOI 10.1121/1.382601) fija d_n = (n^2 mod p) * c / (2 p f_0); '
+        'para N impar ≥ 3 en verify_a05_sabine_eyring_qrd.py, m en 1..N−1 es plano si y solo si '
+        'gcd(m, N) = 1 (9, 15, 21 anulan 12, 64, 120 órdenes); Lectura 4 fija.',
     ],
     'walkthrough_es': [
-        'Experimento 1 (Sabine vs. Eyring): En alpha_bar = 0.44 (V = 2,400 m³, S = 1,075 m²), compara '
-        'Eyring 0.62 s (0.6199 s) frente a Sabine 0.82 s (0.8169 s).',
-        'Experimento 2 (Paso 0.32 a 0.34 y p): Pasa alpha_bar de 0.32 (0.93 s, STI 0.67, alerta) a 0.34 '
-        '(0.87 s, STI 0.69); mueve p (5–23) para escalar la onda esquemática 3D sin cambiar T_60.',
-        'Experimento 3 (Lectura 4 fija y ruido): La Lectura 4 permanece fija; las salas reales dependen '
-        'también del ruido (Bradley 1986, DOI 10.1121/1.393908).',
+        'Experimento 1 (Sabine vs. Eyring): En alpha_bar = 0.44 (2,400 m³, 1,075 m²), '
+        'compara Eyring 0.62 s (0.6199 s) y Sabine 0.82 s (0.8169 s).',
+        'Experimento 2 (0.32 a 0.34 y p): Pasa alpha_bar de 0.32 (0.93 s, STI 0.67, alerta) a 0.34 '
+        '(0.87 s, STI 0.69); p (5–23) escala la onda 3D (T_60 fijo).',
+        'Experimento 3 (Lectura 4): Lectura 4 fija; salas reales dependen del ruido '
+        '(Bradley 1986, DOI 10.1121/1.393908).',
     ],
     'distill_diagram_es': {
         'analogy_title': 'Lupa manchada vs sonido temprano claro',
@@ -504,15 +527,15 @@ ES_TRANSLATION = {
     'sidenote_1_es': {
         'kicker': 'NOTA A.05-A · EYRING VS SABINE',
         'body': (
-            'En salas absorbentes, Sabine predice un decaimiento más largo que la estimación '
-            '-S·ln(1 - α_bar) de Eyring (Eyring 1930, DOI 10.1121/1.1915175) en campo difuso.'
+            'En campo difuso absorbente, Sabine da mayor caída que '
+            '-S·ln(1 - α_bar) de Eyring (DOI 10.1121/1.1915175).'
         ),
     },
     'sidenote_2_es': {
         'kicker': 'NOTA A.05-B · NOTA CONCEPTUAL CSI 09 84 00 (NO ES ESPECIFICACIÓN)',
         'body': (
-            'Bosquejo conceptual no probado, no especificación ni diseño real: casetones de roble '
-            'perforado de 0.8 mm sobre lana mineral (cf. Maa 1998, DOI 10.1121/1.423870), sin ensayo aún.'
+            'Bosquejo no probado, no especificación: roble perforado '
+            'de 0.8 mm sobre lana (cf. Maa 1998, DOI 10.1121/1.423870), sin ensayo.'
         ),
     },
 }

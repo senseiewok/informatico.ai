@@ -41,4 +41,4 @@ python skills/engineering/e04/verify_e04_enthalpy_ntu.py --planted-defect
 - What the essay compares against: Model values: ε_s = 7.5/8.5 = 88.2% · ε_l = 3.85/4.85 = 79.4% · T_frost = −12.5 °C
 
 ## Recent research context
-- **Membrane Enthalpy Cores Transfer Water Vapor Alongside Sensible Heat**: Extending Kays & London's ε-NTU compact exchanger relation (Kays 1960, DOI 10.1115/1.3644004), vapor-permeable membrane cores transfer moisture as well as heat, which experiments report can delay exhaust condensation and frost (Van Vu & Dvořák 2017, DOI 10.1051/epjconf/201714302080). Default model values: ε_s = 88.2%, ε_l = 79.4%, and illustrative frost estimate −12.5 °C (not a design method).
+- **Membrane Enthalpy Cores Transfer Water Vapor Alongside Sensible Heat**: Extending Kays & London's ε-NTU compact exchanger relation (Kays, London & Eckert 1960, DOI 10.1115/1.3644004), vapor-permeable membrane cores transfer moisture alongside heat (ASHRAE 2021; moisture transfer evaluated by Van Vu & Dvořák 2017, DOI 10.1051/epjconf/201714302080). Default model values: ε_s = 88.2%, ε_l = 79.4%, and illustrative frost estimate −12.5 °C (not a design method).

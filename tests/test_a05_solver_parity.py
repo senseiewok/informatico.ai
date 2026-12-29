@@ -412,13 +412,20 @@ class A05SolverAndGroundingParityTests(unittest.TestCase):
             else:
                 self.assertTrue(band["is_prime"])
                 self.assertEqual(band["zero_energy_lobes"], 0)
-                self.assertLess(band["band_max_dft_error"], 1e-11)
+                self.assertLess(band["band_max_dft_error"], 1e-12)
+
+        prime_wells = self.v.evaluate_schroeder_qrd_wells(13)
+        self.assertEqual(len(prime_wells["residues"]), 13)
+        self.assertAlmostEqual(prime_wells["dft_nontrivial_mag"], math.sqrt(13.0), places=12)
+        self.assertLess(prime_wells["max_dft_mag_error"], 1e-12)
 
         normal_rep = self.v.run_verification(planted_defect=False)
         self.assertEqual(normal_rep["status"], "PASS")
         planted_rep = self.v.run_verification(planted_defect=True)
         self.assertEqual(planted_rep["status"], "FAIL")
         self.assertGreaterEqual(len(planted_rep["failures"]), 10)
+        self.assertTrue(any("Eyring" in f for f in planted_rep["failures"]), planted_rep["failures"])
+        self.assertTrue(any("QRD" in f for f in planted_rep["failures"]), planted_rep["failures"])
 
         opt_fail = subprocess.run(
             [sys.executable, "-O", "-X", "utf8", str(VERIFIER_PATH), "--planted-defect"],
@@ -429,7 +436,10 @@ class A05SolverAndGroundingParityTests(unittest.TestCase):
             check=False,
         )
         self.assertNotEqual(opt_fail.returncode, 0)
-        self.assertEqual(json.loads(opt_fail.stdout)["status"], "FAIL")
+        opt_json = json.loads(opt_fail.stdout)
+        self.assertEqual(opt_json["status"], "FAIL")
+        self.assertTrue(any("Eyring" in f for f in opt_json["failures"]))
+        self.assertTrue(any("QRD" in f for f in opt_json["failures"]))
 
         below_32 = evaluate_a05_browser_slider(0.32, 13.0)
         boundary_33 = evaluate_a05_browser_slider(0.33, 13.0)
@@ -555,7 +565,9 @@ class A05SolverAndGroundingParityTests(unittest.TestCase):
 
         found = _find_node_cmd()
         if found is None:
-            self.skipTest("No Node/Electron runtime available for playground parity check")
+            if os.environ.get("INFORMATICO_ALLOW_NO_NODE") == "1":
+                self.skipTest("No Node/Electron runtime available (INFORMATICO_ALLOW_NO_NODE=1)")
+            self.fail("No Node/Electron runtime available for playground parity check")
         cmd_prefix, env = found
         pg_uri = PLAYGROUNDS_ARCH_PATH.resolve().as_uri()
         harness = f"""
@@ -563,6 +575,10 @@ import {{ PLAYGROUNDS }} from {json.dumps(pg_uri)};
 let toggleOpts = null;
 let drawFn = null;
 let onChangeFn = null;
+let keyFn = null;
+let pgEs = false;
+let insightEn = '';
+let insightEs = '';
 const texts = [];
 let playedRt60 = [];
 let btnClick = null;
@@ -575,15 +591,15 @@ const pg = {{
   reducedMotion: () => false,
   requestDraw() {{}},
   clear() {{}},
-  L: (en, _es) => en,
+  L: (en, es) => (pgEs ? es : en),
   text(s) {{ texts.push(String(s)); }},
   roundRect() {{}},
   line() {{}},
   circle() {{}},
   pill() {{}},
-  setInsight() {{}},
+  setInsight(en, es) {{ insightEn = String(en); insightEs = String(es); }},
   onPointer() {{}},
-  onKey() {{}},
+  onKey(fn) {{ keyFn = fn; }},
   addToggleGroup(cfg) {{ toggleOpts = cfg.options; onChangeFn = cfg.onChange; }},
   addButton(cfg) {{ btnClick = cfg.onClick; }},
   startLoop(fn) {{ drawFn = fn; }},
@@ -593,12 +609,27 @@ const out = {{}};
 for (const opt of toggleOpts) {{
   texts.length = 0;
   playedRt60 = [];
+  pgEs = false;
   onChangeFn(opt.id);
   btnClick();
   drawFn(0.016, 0.016);
   const tLine = texts.find((s) => s.startsWith('T_60:'));
   const sLine = texts.find((s) => s.includes('STI (lin.) ='));
-  out[opt.id] = {{ tLine, sLine, played: playedRt60[0] }};
+  texts.length = 0;
+  pgEs = true;
+  drawFn(0.016, 0.032);
+  const sLineEs = texts.find((s) => s.includes('STI lineal ='));
+  keyFn({{ key: 'Enter' }});
+  out[opt.id] = {{
+    tLine,
+    sLine,
+    sLineEs,
+    insightEn,
+    insightEs,
+    labelEs: opt.labelEs,
+    played: playedRt60[0],
+    keyPlayed: playedRt60[1],
+  }};
 }}
 process.stdout.write(JSON.stringify(out));
 """
@@ -621,7 +652,14 @@ process.stdout.write(JSON.stringify(out));
             st = self.v.evaluate_a05_state(alpha_p, 13)
             self.assertEqual(got[preset_id]["tLine"], f"T_60: {exp_t60} s")
             self.assertEqual(got[preset_id]["sLine"], f"ᾱ = {alpha_p:.2f} · STI (lin.) = {exp_sti}")
+            self.assertEqual(got[preset_id]["sLineEs"], f"ᾱ = {alpha_p:.2f} · STI lineal = {exp_sti}")
+            self.assertIn(f"ᾱ = {alpha_p:.2f}", got[preset_id]["labelEs"])
+            for ins in (got[preset_id]["insightEn"], got[preset_id]["insightEs"]):
+                self.assertIn(f"ᾱ = {alpha_p:.2f}", ins)
+                self.assertIn(f"{exp_t60} s", ins)
+                self.assertIn(exp_sti, ins)
             self.assertAlmostEqual(got[preset_id]["played"], st["t60_eyring_s"], places=10)
+            self.assertAlmostEqual(got[preset_id]["keyPlayed"], st["t60_eyring_s"], places=10)
 
     def test_strict_input_validation_and_planted_defects_with_named_errors(self) -> None:
         with self.assertRaisesRegex(ValueError, r"alpha_bar must be a finite real number"):
@@ -665,7 +703,9 @@ process.stdout.write(JSON.stringify(out));
     def test_browser_solvers_mjs_grid_bilingual_lang_toggle_csp_and_fallbacks(self) -> None:
         found = _find_node_cmd()
         if found is None:
-            self.skipTest("No Node/Electron runtime available for solvers.mjs parity check")
+            if os.environ.get("INFORMATICO_ALLOW_NO_NODE") == "1":
+                self.skipTest("No Node/Electron runtime available (INFORMATICO_ALLOW_NO_NODE=1)")
+            self.fail("No Node/Electron runtime available for solvers.mjs parity check")
         cmd_prefix, env = found
         solvers_uri = SOLVERS_MJS_PATH.resolve().as_uri()
         readouts = a05_folio.FOLIO["readouts"]

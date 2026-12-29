@@ -233,22 +233,73 @@ const pgMod = await import({json.dumps(pg_uri)});
 const rangeControls = [];
 const buttons = [];
 let lastInsight = '';
+let lastInsightEs = '';
+let keyFn = null;
+let drawFn = null;
+let pgEs = false;
+const pgTexts = [];
+const pgPills = [];
+const mockGrad = {{ addColorStop() {{}} }};
 const fakePg = {{
+  W: 760,
+  H: 380,
+  pal: {{ card: '#fff', ink: '#111', slate: '#555', ruleStrong: '#222', prussian: '#135', verdigris: '#276', sienna: '#941', minium: '#b32' }},
+  c2d: {{
+    save() {{}}, restore() {{}}, createLinearGradient() {{ return mockGrad; }}, fillRect() {{}},
+    beginPath() {{}}, moveTo() {{}}, lineTo() {{}}, stroke() {{}},
+    set fillStyle(_v) {{}}, set strokeStyle(_v) {{}}, set lineWidth(_v) {{}},
+  }},
+  reducedMotion: () => true,
+  L: (en, es) => (pgEs ? es : en),
+  clear() {{}},
+  roundRect() {{}},
+  line() {{}},
+  circle() {{}},
+  arrow() {{}},
+  text(s) {{ pgTexts.push(String(s)); }},
+  pill(s) {{ pgPills.push(String(s)); }},
   addRange(cfg) {{ rangeControls.push(cfg); return {{ setValue() {{}} }}; }},
   addButton(cfg) {{ buttons.push(cfg); return {{ setPressed() {{}}, setLabels() {{}} }}; }},
-  onKey() {{}},
+  onKey(fn) {{ keyFn = fn; }},
   onPointer() {{}},
   onFrame() {{}},
-  startLoop() {{}},
-  setInsight(en) {{ lastInsight = en; }},
+  startLoop(fn) {{ drawFn = fn; }},
+  setInsight(en, es) {{ lastInsight = en; lastInsightEs = es; }},
 }};
 pgMod.PLAYGROUNDS.a03(fakePg);
-const pgOut = {{ defaultInsight: lastInsight }};
+pgTexts.length = 0;
+pgPills.length = 0;
+pgEs = false;
+drawFn(0, 0);
+const defaultTextsEn = [...pgTexts];
+const defaultPillEn = pgPills[0];
+pgTexts.length = 0;
+pgPills.length = 0;
+pgEs = true;
+drawFn(0, 0);
+const defaultTextsEs = [...pgTexts];
+const pgOut = {{
+  step: rangeControls[0].step,
+  defaultInsight: lastInsight,
+  defaultInsightEs: lastInsightEs,
+  defaultTextsEn,
+  defaultTextsEs,
+  defaultPillEn,
+}};
 rangeControls[0].onInput(50);
 pgOut.lowSunInsight = lastInsight;
+pgOut.lowSunInsightEs = lastInsightEs;
+keyFn({{ key: 'ArrowRight' }});
+pgOut.afterArrowInsight = lastInsight;
 rangeControls[0].onInput(780);
-buttons[0].onClick();
+keyFn({{ key: 't' }});
+pgTexts.length = 0;
+pgPills.length = 0;
+pgEs = false;
+drawFn(0, 0);
 pgOut.closedInsight = lastInsight;
+pgOut.closedInsightEs = lastInsightEs;
+pgOut.closedPillEn = pgPills[0];
 
 console.log(JSON.stringify({{ solverOut, pgOut }}));
 """
@@ -282,13 +333,28 @@ console.log(JSON.stringify({{ solverOut, pgOut }}));
 
         pg_def = vmod.evaluate_a03_playground(780.0, True, True)
         pg_low = vmod.evaluate_a03_playground(50.0, True, True)
+        pg_100 = vmod.evaluate_a03_playground(100.0, True, True)
         pg_shut = vmod.evaluate_a03_playground(780.0, True, False)
+        self.assertEqual(data["pgOut"]["step"], 5)
+        self.assertIn("STACK DRAFT (MODEL)", data["pgOut"]["defaultTextsEn"])
+        self.assertIn("TIRO SOLAR (MODELO)", data["pgOut"]["defaultTextsEs"])
+        self.assertIn(f"ΔP: {pg_def['dp']:.2f} Pa", data["pgOut"]["defaultTextsEn"])
+        self.assertIn(f"v: {pg_def['vel']:.2f} m/s", data["pgOut"]["defaultTextsEn"])
+        self.assertIn(f"{pg_def['ach']:.1f} ACH", data["pgOut"]["defaultTextsEn"])
+        self.assertIn(f"{pg_def['ach']:.1f} ren/h", data["pgOut"]["defaultTextsEs"])
+        self.assertEqual(data["pgOut"]["defaultPillEn"], "SOLAR CHIMNEY ACTIVE")
         self.assertIn(f"+{pg_def['dT']:.1f} K", data["pgOut"]["defaultInsight"])
         self.assertIn(f"{pg_def['ach']:.1f} ACH", data["pgOut"]["defaultInsight"])
+        self.assertIn(f"+{pg_def['dT']:.1f} K", data["pgOut"]["defaultInsightEs"])
+        self.assertIn(f"{pg_def['ach']:.1f} ren/h", data["pgOut"]["defaultInsightEs"])
         self.assertIn(f"+{pg_low['dT']:.1f} K", data["pgOut"]["lowSunInsight"])
         self.assertIn(f"{pg_low['ach']:.1f} ACH", data["pgOut"]["lowSunInsight"])
+        self.assertIn(f"{pg_low['ach']:.1f} ren/h", data["pgOut"]["lowSunInsightEs"])
+        self.assertIn(f"+{pg_100['dT']:.1f} K", data["pgOut"]["afterArrowInsight"])
         self.assertIn(f"+{pg_shut['dT']:.1f} K", data["pgOut"]["closedInsight"])
         self.assertIn("zero upward draft", data["pgOut"]["closedInsight"])
+        self.assertIn("sin tiro natural", data["pgOut"]["closedInsightEs"])
+        self.assertEqual(data["pgOut"]["closedPillEn"], "FLOW BLOCKED")
 
 
 if __name__ == "__main__":

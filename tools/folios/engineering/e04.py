@@ -19,10 +19,10 @@ _SCITE_RECORD = {
     'summary': (
         'Scite index entry [observed: Scite ML citation classification, accessed 2026-12-26; '
         'Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for the Journal of Applied Mechanics '
-        'record of Compact Heat Exchangers by Kays (DOI 10.1115/1.3644004): 2,274 citing '
-        'publications (distinct from 1,267 indexed citation statements: 21 supporting, 1,207 '
-        'mentioning, 0 contrasting, 39 unclassified) and no retraction notice. Counts describe '
-        "that 1960 record, not this folio's teaching model."
+        'record of Compact Heat Exchangers by Kays, London, and Eckert (DOI 10.1115/1.3644004): '
+        '2,274 citing publications (distinct from 1,267 indexed citation statements: 21 supporting, '
+        '1,207 mentioning, 0 contrasting, 39 unclassified) and no retraction notice. Counts '
+        "describe that 1960 record, not this folio's model."
     ),
 }
 
@@ -189,10 +189,9 @@ FOLIO = {
                 'figure was labeled an illustrative linear estimate.'
             ),
             'opus': (
-                'Review: DOIs checked in Crossref and Scite on 2026-11-14 (tallies refreshed '
-                '2026-12-26); subsequent improve pass added verify_e04_enthalpy_ntu.py checking '
-                'the balanced ε-NTU limit, finite-volume BVP, Biot series resistance, and linear '
-                'frost illustration (no hardware test claimed).'
+                'Review (2026-11-14): DOIs checked in Crossref and Scite; no simulation ran in '
+                'REV 1.2. Addendum (2026-12-26): Scite tallies refreshed and '
+                'verify_e04_enthalpy_ntu.py added (no hardware test claimed).'
             ),
         },
         {
@@ -260,11 +259,11 @@ LONGFORM_DATA = {
         'exhalation, though by alternating flow over one wet lining rather than two separated '
         'channels. Building energy recovery ventilators instead separate outgoing and incoming '
         'streams across dense, vapor-permeable polymer membranes (ASHRAE 2021; Zhang 2012). '
-        "Building on Kays and London's effectiveness–NTU method (Kays 1960, DOI "
-        '10.1115/1.3644004; Kays & London 1984) and laminar duct asymptotes, counter-current '
-        'cores transfer sensible heat by conduction while water vapor sorbs into hydrophilic '
-        'polymer domains and diffuses down the vapor-pressure gradient. How much air or '
-        'contaminant crosses a real core is a product property that must be measured, and '
+        "Building on Kays and London's effectiveness–NTU method (Kays & London 1955, 1984; "
+        'Kays, London & Eckert 1960, DOI 10.1115/1.3644004) and laminar duct asymptotes, '
+        'counter-current cores transfer sensible heat by conduction while water vapor sorbs into '
+        'hydrophilic polymer domains and diffuses down the vapor-pressure gradient. How much air '
+        'or contaminant crosses a real core is a product property that must be measured, and '
         'nothing here substitutes for mechanical design.'
     ),
     'act1_stakes': (
@@ -272,11 +271,11 @@ LONGFORM_DATA = {
         'sub-freezing weather, warm humid exhaust air can cool below both its dew point and '
         '0 °C inside the core so condensate freezes and blocks channels (ASHRAE 2021). '
         'Moisture-permeable membranes transfer part of that vapor to the supply stream before '
-        'saturation, which laboratory studies report can delay condensation and frost relative '
-        'to impermeable plates (Van Vu & Dvořák 2017, DOI 10.1051/epjconf/201714302080). In '
-        'warm humid climates, latent transfer similarly reduces incoming moisture loads. '
-        'Practicing engineers pair psychrometric balances with measured membrane data; this '
-        'folio presents an uncalibrated teaching simplification.'
+        'saturation (ASHRAE 2021; Zhang 2012), with membrane moisture transfer evaluated '
+        'experimentally by Van Vu & Dvořák (2017, DOI 10.1051/epjconf/201714302080). In warm '
+        'humid climates, latent transfer similarly reduces incoming moisture loads. Practicing '
+        'engineers pair psychrometric balances with measured membrane data; this folio presents '
+        'an uncalibrated teaching simplification.'
     ),
     'pullquote': (
         '"With two equal streams, parallel flow can recover at most half the heat; counter flow '
@@ -294,8 +293,8 @@ LONGFORM_DATA = {
         ),
         (
             '1960',
-            'A Journal of Applied Mechanics notice (Kays 1960, DOI 10.1115/1.3644004) indexes '
-            'Compact Heat Exchangers in the archival literature.',
+            'A Journal of Applied Mechanics notice (Kays 1960, DOI '
+            '10.1115/1.3644004) indexes Compact Heat Exchangers in the archival literature.',
         ),
         (
             '1984–2017',
@@ -316,21 +315,18 @@ LONGFORM_DATA = {
         'membrane and diffuse across air boundary layers, and liquid condensate can still freeze '
         'inside cold exhaust channels.'
     ),
-    'act2_plain_primer': ('To see how this energy recovery core functions in practice, our model '
-                      'features two primary adjustments that govern the transfer process. The '
-                      'first adjustment is the Sensible Transfer Units dial, which represents the '
-                      'effective surface area and thermal conductivity available for swapping dry '
-                      'heat. Turning this dial up is like lengthening the train platforms and '
-                      'adding more passenger windows, allowing thermal energy to glide '
-                      'effortlessly across the thin membrane dividers until the two streams nearly '
-                      'match temperatures. The second adjustment is the Membrane Moisture NTU '
-                      'dial, which represents the chemical capacity of the specialized membrane to '
-                      'absorb and transport water vapor. Raising this moisture control lets more '
-                      'water vapor dissolve into the membrane and diffuse across '
-                      'to the dry supply stream. Balancing both dials ensures that fresh '
-                      'incoming air receives both the warmth and the gentle humidity needed for '
-                      'healthy indoor spaces, without letting liquid water freeze into damaging '
-                      'ice.'),
+    'act2_plain_primer': (
+        'To explore how this recovery core behaves in the teaching model, two slider adjustments '
+        'govern the balanced transfer process. The first adjustment is the Sensible Transfer Units '
+        'dial, representing the dimensionless thermal conductance available across the divider '
+        'area relative to the airflow rate. Turning this dial up is like lengthening the train '
+        'platforms so more warmth crosses the thin polymer sheets between the opposing streams. '
+        'The second adjustment is the Membrane Moisture NTU dial, representing the dimensionless '
+        'vapor conductance across both air boundary films and the hydrophilic membrane relative to '
+        'dry airflow. Raising this moisture control lets more water vapor sorb into the film and '
+        'diffuse to the dry supply stream, lifting modeled latent recovery and shifting the '
+        'illustrative frost line without guaranteeing frost-free ducts or indoor health outcomes.'
+    ),
     'distill_diagram': {
         'analogy_title': 'Two Passing Trains & Thermos Exchange',
         'analogy_sub': 'Opposing streams transfer warmth and moisture without mixing.',
@@ -350,22 +346,23 @@ LONGFORM_DATA = {
         'NTU_m = ρ_da U_m A / m_dot_da (with dry-air density ρ_da). Taking the C_r -> 1 limit of '
         "Kays and London's counter-current relation "
         '(1 − exp[−NTU(1 − C_r)]) / (1 − C_r exp[−NTU(1 − C_r)]) yields ε = NTU / (1 + NTU) '
-        '(Kays & London 1984; Kays 1960, DOI 10.1115/1.3644004). Parallel flow instead obeys '
-        'ε_par = (1 − exp[−2 NTU]) / 2 < 50%. At defaults NTU_s = 7.5 and NTU_m = 3.85, the '
-        'model gives ε_s = 88.2% and ε_l = 79.4%, while the uncalibrated linear estimate '
-        'T_frost = −3.0 − 9.5 (ε_l / ε_l,ref) with ε_l,ref = 3.85 / 4.85 prints −12.5 °C.'
+        '(Kays & London 1984; Kays, London & Eckert 1960, DOI 10.1115/1.3644004). Parallel flow '
+        'instead obeys ε_par = (1 − exp[−2 NTU]) / 2 < 50%. At defaults NTU_s = 7.5 and '
+        'NTU_m = 3.85, the model gives ε_s = 88.2% and ε_l = 79.4%, while the uncalibrated linear '
+        'estimate T_frost = −3.0 − 9.5 (ε_l / ε_l,ref) with ε_l,ref = 3.85 / 4.85 prints −12.5 °C.'
     ),
     'act2_deepening': (
         'Coupled heat and vapor exchange depends on boundary-layer resistances on both sides of '
-        'the membrane (Zhang 2012). Writing D_w for the sorption-partitioned (air-equivalent) '
-        'vapor diffusivity across thickness δ_m and h_m for each gas-side convective mass-transfer '
-        'coefficient gives 1 / U_m = 2 / h_m + δ_m / D_w = (2 + Bi_m) / h_m, where '
-        'Bi_m = h_m δ_m / D_w. At the illustrative Bi_m = 0.26 (δ_m = 25 μm), membrane diffusion '
-        'contributes 0.26 / 2.26 ≈ 11.5% of total vapor resistance while the two air films '
-        'contribute 88.5%. In real ducts, sorption heat release shifts local wall saturation '
-        'vapor pressure and developing laminar flow departs from the uniform-wall-temperature '
-        'parallel-plate asymptote Nu ≈ 7.54 (Kays & London 1984), effects omitted from this '
-        'algebraic model (Van Vu & Dvořák 2017, DOI 10.1051/epjconf/201714302080).'
+        'the membrane (Zhang 2012; membrane moisture transfer evaluated by Van Vu & Dvořák 2017, '
+        'DOI 10.1051/epjconf/201714302080). Writing D_w for the sorption-partitioned '
+        '(air-equivalent) vapor diffusivity across thickness δ_m and h_m for each gas-side '
+        'convective mass-transfer coefficient gives 1 / U_m = 2 / h_m + δ_m / D_w = (2 + Bi_m) / '
+        'h_m, where Bi_m = h_m δ_m / D_w. At the illustrative Bi_m = 0.26 (δ_m = 25 μm), membrane '
+        'diffusion contributes 0.26 / 2.26 ≈ 11.5% of total vapor resistance while the two air '
+        'films contribute 88.5%. In real ducts, sorption heat shifts local wall saturation vapor '
+        'pressure and developing laminar flow departs from the uniform-wall-temperature '
+        'parallel-plate asymptote Nu ≈ 7.54 (Kays & London 1984; Zhang 2012), effects omitted '
+        'from this algebraic model.'
     ),
     'walkthrough': [
         (
@@ -389,28 +386,32 @@ LONGFORM_DATA = {
         'Offered as an untested modeling proposal rather than installed practice, building '
         'controls might pair temperature and humidity sensors with conjugate effectiveness–NTU '
         'and sorption balances to schedule defrost bypass dampers (ASHRAE 2021; Zhang 2012). '
-        'Readers interested in resolving two-dimensional conjugate channel partial differential '
-        'equations can inspect the open-source Dedalus spectral solver (Burns et al. 2020, '
-        'https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068). '
-        'Dedalus was not run here, ventilation codes such as ASHRAE 62.1 are outside this page, '
-        'and citation tallies come from Scite (Nicholson et al. 2021, DOI 10.1162/qss_a_00146).'
+        'Readers interested in two-dimensional conjugate channel partial differential equations '
+        'can inspect the open-source Dedalus spectral solver (Burns et al. 2020, '
+        'DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068). Dedalus was not run here, '
+        'ventilation codes such as ASHRAE 62.1 are outside this page, and citation tallies come '
+        'from Scite (Nicholson et al. 2021, DOI 10.1162/qss_a_00146).'
     ),
     'act4_deepening': (
         'Open engineering questions in membrane enthalpy recovery center on measurable transport '
-        'trade-offs rather than algebraic asymptotes (Zhang 2012; Van Vu & Dvořák 2017, DOI '
+        'trade-offs rather than algebraic asymptotes (Zhang 2012; ASHRAE 2021), alongside '
+        'experimental membrane moisture-transfer evaluation (Van Vu & Dvořák 2017, DOI '
         '10.1051/epjconf/201714302080): nonlinear sorption isotherms at high relative humidity, '
         'frost nucleation and defrost pressure penalties in sub-zero exhaust channels, membrane '
-        'aging under cyclic wetting, and verified exhaust-air crossover testing under standards '
-        'such as ASHRAE Handbook — Fundamentals (ASHRAE 2021). Any real building installation '
-        'requires laboratory-tested product ratings and licensed mechanical engineering; this '
-        'folio makes no claim about indoor air quality or health outcomes.'
+        'aging under cyclic wetting, and laboratory exhaust-air crossover testing under ASHRAE '
+        'Handbook — Fundamentals (ASHRAE 2021). Any real building installation requires '
+        'laboratory-tested product ratings and licensed mechanical engineering; this folio makes '
+        'no claim about indoor air quality or health outcomes.'
     ),
     'sources': [
+        'Nusselt, W. (1915). Das Grundgesetz des Wärmeüberganges. Gesundheits-Ingenieur, 38(42), '
+        '477–482.',
+        'Kays, W. M., & London, A. L. (1955). Compact Heat Exchangers (1st ed.). National Press.',
         'Kays, W. M., & London, A. L. (1984). Compact Heat Exchangers (3rd ed.). McGraw-Hill.',
         'Zhang, L. Z. (2012). Conjugate Heat and Mass Transfer in Heat Mass Exchanger Ducts. '
         'Academic Press.',
-        'Kays, W. M. (1960). Compact Heat Exchangers [record of the Kays & London book]. '
-        'Journal of Applied Mechanics, 27(2), 377. DOI: 10.1115/1.3644004.',
+        'Kays, W. M., London, A. L., & Eckert, E. R. G. (1960). Compact Heat Exchangers [book '
+        'review]. Journal of Applied Mechanics, 27(2), 377. DOI: 10.1115/1.3644004.',
         'Van Vu, N., & Dvořák, V. (2017). Evaluating the moisture transfer of membranes for '
         'total heat exchanger. EPJ Web of Conferences, 143, 02080. DOI: '
         '10.1051/epjconf/201714302080.',
@@ -418,8 +419,8 @@ LONGFORM_DATA = {
         'Recovery.',
         'Burns, K. J., Vasil, G. M., Oishi, J. S., Lecoanet, D., & Brown, B. P. (2020). '
         'Dedalus: A flexible framework for numerical simulations with spectral methods '
-        '(DedalusProject/dedalus, https://github.com/DedalusProject/dedalus). Physical Review '
-        'Research, 2(2), 023068. DOI: 10.1103/PhysRevResearch.2.023068.',
+        '(DedalusProject/dedalus). Physical Review Research, 2(2), 023068. DOI: '
+        '10.1103/PhysRevResearch.2.023068.',
         'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
         'context of citations and classifies their intent using deep learning '
         '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
@@ -500,11 +501,11 @@ DISPATCH = {
     'kicker': 'THERMODYNAMICS TEACHING DISPATCH · COUNTER-CURRENT MEMBRANE ENTHALPY CORES',
     'headline': 'Membrane Enthalpy Cores Transfer Water Vapor Alongside Sensible Heat',
     'body': (
-        "Extending Kays & London's ε-NTU compact exchanger relation (Kays 1960, DOI "
-        '10.1115/1.3644004), vapor-permeable membrane cores transfer moisture as well as heat, '
-        'which experiments report can delay exhaust condensation and frost (Van Vu & Dvořák '
-        '2017, DOI 10.1051/epjconf/201714302080). Default model values: ε_s = 88.2%, ε_l = 79.4%, '
-        'and illustrative frost estimate −12.5 °C (not a design method).'
+        "Extending Kays & London's ε-NTU compact exchanger relation (Kays, London & Eckert 1960, "
+        'DOI 10.1115/1.3644004), vapor-permeable membrane cores transfer moisture alongside heat '
+        '(ASHRAE 2021; moisture transfer evaluated by Van Vu & Dvořák 2017, DOI '
+        '10.1051/epjconf/201714302080). Default model values: ε_s = 88.2%, ε_l = 79.4%, and '
+        'illustrative frost estimate −12.5 °C (not a design method).'
     ),
 }
 
@@ -544,13 +545,13 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — Dos corrientes de aire que fluyen
         'ventilación, y ninguna cifra puede usarse en una instalación real.'
     ),
     'deep_es': (
-        'Bajo flujo balanceado (C_r = 1), el método efectividad–NTU (Kays 1960, DOI '
-        '10.1115/1.3644004; Kays y London 1984) da ε = NTU / (1 + NTU), superando el tope del '
+        'Bajo flujo balanceado (C_r = 1), el método efectividad–NTU (Kays, London y Eckert 1960, '
+        'DOI 10.1115/1.3644004; Kays y London 1984) da ε = NTU / (1 + NTU), superando el tope del '
         '50% del flujo paralelo. En NTU_s = 7.5 y NTU_m = 3.85 resultan ε_s = 88.2% y '
-        'ε_l = 79.4%, con resistencia en serie 1/U_m = (2 + Bi_m)/h_m (Zhang 2012). En climas '
-        'gélidos el condensado puede congelarse (Van Vu y Dvořák 2017, DOI '
-        '10.1051/epjconf/201714302080); el valor −12.5 °C aquí es una estimación lineal '
-        'ilustrativa verificada por verify_e04_enthalpy_ntu.py, no un cálculo psicrométrico.'
+        'ε_l = 79.4%, con resistencia en serie 1/U_m = (2 + Bi_m)/h_m (Zhang 2012; transferencia '
+        'de humedad evaluada por Van Vu y Dvořák 2017, DOI 10.1051/epjconf/201714302080). En '
+        'climas gélidos el condensado puede congelarse (ASHRAE 2021); −12.5 °C es una estimación '
+        'lineal ilustrativa comprobada por verify_e04_enthalpy_ntu.py, no psicrométrica.'
     ),
     'act1_dropcap_es': (
         'En 1915, el ingeniero alemán Wilhelm Nusselt aplicó el análisis adimensional de '
@@ -569,21 +570,21 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — Dos corrientes de aire que fluyen
         'pero mediante flujo alternante sobre una sola mucosa húmeda y no con dos canales '
         'separados. Los recuperadores de entalpía en edificios separan ambas corrientes con '
         'membranas poliméricas densas permeables al vapor (ASHRAE 2021; Zhang 2012). A partir '
-        'del formalismo efectividad–NTU de Kays y London (Kays 1960, DOI 10.1115/1.3644004; Kays '
-        'y London 1984), el calor sensible cruza por conducción mientras el vapor se disuelve en '
-        'dominios hidrofílicos y difunde por gradiente de presión de vapor. El cruce residual de '
-        'aire u olores depende de cada producto y debe medirse; nada aquí sustituye el diseño '
-        'mecánico.'
+        'del formalismo efectividad–NTU de Kays y London (Kays y London 1955, 1984; Kays, London '
+        'y Eckert 1960, DOI 10.1115/1.3644004), el calor sensible cruza por conducción mientras '
+        'el vapor se disuelve en dominios hidrofílicos y difunde por gradiente de presión de '
+        'vapor. El cruce residual de aire u olores depende de cada producto y debe medirse; nada '
+        'aquí sustituye el diseño mecánico.'
     ),
     'act1_stakes_es': (
         'Evaluar un ventilador en clima frío sólo con calor sensible omite el cambio de fase. '
         'Bajo cero, el aire húmedo de extracción puede enfriarse debajo de su punto de rocío y '
         'de 0 °C dentro del núcleo, congelando el condensado y tapando canales (ASHRAE 2021). '
         'Las membranas permeables al vapor trasladan parte de esa humedad al suministro antes de '
-        'saturarse, lo que en estudios experimentales puede retrasar la condensación y la '
-        'escarcha frente a placas impermeables (Van Vu y Dvořák 2017, DOI '
-        '10.1051/epjconf/201714302080). En clima cálido y húmedo también modera la carga latente '
-        'entrante. Esta página muestra una simplificación docente no calibrada.'
+        'saturarse (ASHRAE 2021; Zhang 2012), con transferencia de humedad evaluada en '
+        'laboratorio por Van Vu y Dvořák (2017, DOI 10.1051/epjconf/201714302080). En clima '
+        'cálido y húmedo también modera la carga latente entrante. Esta página muestra una '
+        'simplificación docente no calibrada.'
     ),
     'pullquote_es': (
         '"Con dos flujos iguales, el flujo paralelo recupera como máximo la mitad del calor; el '
@@ -598,7 +599,19 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — Dos corrientes de aire que fluyen
         'calor cruza una película sólida y el vapor debe disolverse y difundirse a través de '
         'capas límite donde el condensado aún puede congelarse.'
     ),
-    'act2_plain_primer_es': 'Para ver cómo funciona este núcleo de recuperación de energía en la práctica, nuestro modelo incluye dos ajustes principales que controlan el proceso de transferencia. El primer ajuste es la perilla de Unidades de Transferencia Sensible, que representa el área superficial efectiva y la conductividad térmica disponible para el intercambio de calor seco. Subir esta perilla es como alargar los andenes del tren y añadir más ventanas para los pasajeros, permitiendo que la energía térmica se desplace sin esfuerzo a través de los delgados divisores de la membrana hasta que los dos flujos casi igualen sus temperaturas. El segundo ajuste es la perilla de NTU de Humedad de la Membrana, que representa la capacidad química de la membrana especializada para absorber y transportar vapor de agua. Al subir este control, más vapor de agua se disuelve en la membrana y se difunde hacia el aire seco que entra. Equilibrar ambas perillas asegura que el aire fresco entrante reciba tanto el calor como la humedad suave necesaria para espacios interiores saludables, sin permitir que el agua líquida se congele y forme hielo que dañe el sistema.',
+    'act2_plain_primer_es': (
+        'Para explorar cómo responde este núcleo en el modelo educativo, dos controles gobiernan '
+        'el intercambio bajo flujo balanceado. El primer ajuste es la perilla de Unidades de '
+        'Transferencia Sensible, que representa la conductancia térmica adimensional disponible '
+        'en la superficie divisora frente al caudal de aire. Subir esta perilla equivale a '
+        'alargar los andenes del tren para que pase más calor sensible a través de las láminas '
+        'poliméricas entre ambas corrientes opuestas. El segundo ajuste es la perilla de NTU de '
+        'Humedad de la Membrana, que representa la conductancia adimensional al vapor a través de '
+        'ambas películas límite de aire y de la membrana hidrofílica frente al flujo de aire '
+        'seco. Elevar este control incrementa la recuperación latente modelada y desplaza la '
+        'recta ilustrativa de escarcha, sin garantizar ductos libres de hielo ni resultados de '
+        'salud interior.'
+    ),
     'act2_intuition_es': (
         'En un núcleo de entalpía a contracorriente balanceado (C_r = C_min / C_max = 1), el aire '
         'interior saliente fluye opuesto al exterior entrante a través de membranas hidrofílicas '
@@ -606,54 +619,57 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — Dos corrientes de aire que fluyen
         'NTU_s = U_s A / C_min y el vapor de agua bajo el número adimensional '
         'NTU_m = ρ_da U_m A / m_dot_da (con densidad de aire seco ρ_da). El límite '
         'C_r -> 1 de la ecuación de Kays y London (1 − exp[−NTU(1 − C_r)]) / (1 − C_r exp[−NTU(1 '
-        '− C_r)]) da ε = NTU / (1 + NTU) (Kays y London 1984; Kays 1960, DOI 10.1115/1.3644004), '
-        'mientras el flujo paralelo sigue ε_par = (1 − exp[−2 NTU]) / 2 < 50%. En NTU_s = 7.5 y '
-        'NTU_m = 3.85 resultan ε_s = 88.2%, ε_l = 79.4% y T_frost = −3.0 − 9.5 (ε_l / ε_l,ref) = '
-        '−12.5 °C con ε_l,ref = 3.85 / 4.85.'
+        '− C_r)]) da ε = NTU / (1 + NTU) (Kays y London 1984; Kays, London y Eckert 1960, DOI '
+        '10.1115/1.3644004), mientras el flujo paralelo sigue ε_par = (1 − exp[−2 NTU]) / 2 < 50%. '
+        'En NTU_s = 7.5 y NTU_m = 3.85 resultan ε_s = 88.2%, ε_l = 79.4% y '
+        'T_frost = −3.0 − 9.5 (ε_l / ε_l,ref) = −12.5 °C con ε_l,ref = 3.85 / 4.85.'
     ),
     'act2_deepening_es': (
         'El intercambio acoplado depende de las capas límite convectivas a ambos lados de la '
-        'membrana (Zhang 2012). Con difusividad efectiva equivalente en aire D_w sobre el espesor '
-        'δ_m y coeficiente convectivo h_m en cada cara, la resistencia en serie cumple '
+        'membrana (Zhang 2012; transferencia de humedad evaluada por Van Vu y Dvořák 2017, DOI '
+        '10.1051/epjconf/201714302080). Con difusividad efectiva equivalente en aire D_w sobre el '
+        'espesor δ_m y coeficiente convectivo h_m en cada cara, la resistencia en serie cumple '
         '1 / U_m = 2 / h_m + δ_m / D_w = (2 + Bi_m) / h_m con Bi_m = h_m δ_m / D_w. En el valor '
         'ilustrativo Bi_m = 0.26 (δ_m = 25 μm), la membrana aporta 0.26 / 2.26 ≈ 11.5% de la '
         'resistencia al vapor y las dos películas de aire el 88.5%. En ductos reales el calor de '
         'sorción altera la presión de saturación local y la entrada laminar difiere de Nu ≈ 7.54 '
-        'a temperatura de pared uniforme (Kays y London 1984; Van Vu y Dvořák 2017, DOI '
-        '10.1051/epjconf/201714302080).'
+        'a temperatura de pared uniforme (Kays y London 1984; Zhang 2012), efectos omitidos en '
+        'este modelo algebraico.'
     ),
     'act4_human_ai_es': (
         'Como propuesta de modelado no probada y no como descripción de equipos instalados, un '
         'control podría combinar sensores de temperatura y humedad con balances conjugados '
         'efectividad–NTU para programar compuertas de deshielo (ASHRAE 2021; Zhang 2012). Quienes '
         'deseen resolver ecuaciones diferenciales parciales conjugadas en canales pueden revisar '
-        'el resolvedor espectral abierto Dedalus (Burns et al. 2020, '
-        'https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068). '
-        'Dedalus no se ejecutó aquí, normas como ASHRAE 62.1 quedan fuera de alcance y los '
-        'conteos de citas provienen de Scite (Nicholson et al. 2021, DOI 10.1162/qss_a_00146).'
+        'el resolvedor espectral abierto Dedalus (Burns et al. 2020, DedalusProject/dedalus, DOI '
+        '10.1103/PhysRevResearch.2.023068). Dedalus no se ejecutó aquí, normas como ASHRAE 62.1 '
+        'quedan fuera de alcance y los conteos de citas provienen de Scite (Nicholson et al. '
+        '2021, DOI 10.1162/qss_a_00146).'
     ),
     'act4_deepening_es': (
         'Los problemas abiertos en recuperación de entalpía con membranas se concentran en '
-        'fenómenos medibles (Zhang 2012; Van Vu y Dvořák 2017, DOI '
+        'fenómenos medibles (Zhang 2012; ASHRAE 2021), junto con evaluación experimental de '
+        'transferencia de humedad en membranas (Van Vu y Dvořák 2017, DOI '
         '10.1051/epjconf/201714302080): isotermas de sorción no lineales en alta humedad '
         'relativa, nucleación de escarcha y pérdida de presión por deshielo bajo cero, '
         'envejecimiento bajo ciclos húmedos y medición en laboratorio de transferencia de aire de '
         'extracción según ASHRAE Handbook — Fundamentals (ASHRAE 2021). Toda instalación real '
         'requiere equipos ensayados en laboratorio e ingeniería mecánica con licencia; este folio '
-        'no afirma efectos sobre la salud.'
+        'no afirma efectos sobre la calidad del aire interior ni la salud.'
     ),
     'disc_body_es': (
-        'Extendiendo la relación ε-NTU de Kays y London (Kays 1960, DOI 10.1115/1.3644004), las '
-        'membranas permeables al vapor transfieren humedad además de calor, lo que puede retrasar '
-        'la condensación y la escarcha en frío (Van Vu y Dvořák 2017, DOI '
+        'Extendiendo la relación ε-NTU de Kays y London (Kays, London y Eckert 1960, DOI '
+        '10.1115/1.3644004), las membranas permeables al vapor transfieren humedad además de '
+        'calor (ASHRAE 2021; transferencia de humedad evaluada por Van Vu y Dvořák 2017, DOI '
         '10.1051/epjconf/201714302080). Valores del modelo por defecto: ε_s = 88.2%, ε_l = 79.4% '
         'y escarcha ilustrativa −12.5 °C (no es método de diseño).'
     ),
+    'bridge_es': 'Intercambio a contracorriente ↔ La nariz como intercambiador (analogía)',
     'steps_es': [
         (
             'Etapa 1 (Flujo a contracorriente balanceado, C_r = 1.0): En NTU = 7.5, la '
-            'efectividad sensible alcanza ε_s = 7.5 / 8.5 = 88.2%, frente al tope de 50.0% en '
-            'flujo paralelo.'
+            'efectividad sensible alcanza ε_s = 7.5 / 8.5 = 88.2%, frente al tope inferior a '
+            '50.0% en flujo paralelo.'
         ),
         (
             'Etapa 2 (Permeación de vapor en membrana): El vapor se disuelve y difunde en una '
@@ -674,37 +690,33 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — Dos corrientes de aire que fluyen
     ],
     'rules_es': [
         (
-            'Modelo educativo explicativo, no un método de diseño mecánico, de ventilación ni de '
-            'edificación (ninguna cifra puede usarse en equipos reales): para contraflujo '
-            'balanceado (C_r = 1), calcula epsilon_cc = NTU / (1 + NTU) frente al flujo paralelo '
+            'Modelo educativo explicativo, no método de diseño mecánico ni de ventilación '
+            '(ninguna cifra debe usarse en equipos reales): para contraflujo balanceado '
+            '(C_r = 1), calcula epsilon_cc = NTU / (1 + NTU) frente a '
             'epsilon_par = (1 - exp(-2 * NTU)) / 2.'
         ),
         (
-            'Con difusividad equivalente en aire D_w y dos capas límite 2 / h_m, evalúa la '
-            'resistencia en serie 1 / U_m = 2 / h_m + delta_m / D_w = (2 + Bi_m) / h_m con '
-            'Bi_m = h_m * delta_m / D_w.'
+            'Con difusividad equivalente en aire D_w y capas límite 2 / h_m, evalúa '
+            '1 / U_m = 2 / h_m + delta_m / D_w = (2 + Bi_m) / h_m con Bi_m = h_m * delta_m / D_w.'
         ),
         (
             'Etiqueta T_frost = -3.0 - 9.5 * (epsilon_l / epsilon_l_ref) con '
-            'epsilon_l_ref = 3.85 / 4.85 como ilustración lineal no calibrada, no como '
-            'cálculo psicrométrico ni verificación de código.'
+            'epsilon_l_ref = 3.85 / 4.85 como recta ilustrativa, no psicrométrica.'
         ),
     ],
     'walkthrough_es': [
         (
-            'Experimento 1 (Contracorriente vs. tope paralelo): En el Laboratorio Profundo ajusta '
-            'NTU_s a 4.2. Con C_r = 1.0, la efectividad a contracorriente es 4.2 / 5.2 = 80.8%, '
-            'mientras el flujo paralelo llega a (1 − e^−8.4) / 2 = 50.0%.'
+            'Experimento 1 (Contracorriente vs. paralelo): En el Laboratorio Profundo fija '
+            'NTU_s = 4.2 (C_r = 1.0): contracorriente da 4.2 / 5.2 = 80.8% y paralelo '
+            '(1 − e^−8.4) / 2 = 50.0%.'
         ),
         (
-            'Experimento 2 (Conductancia latente y recta de escarcha): Ajusta NTU_m a 2.83 para '
-            'leer ε_l = 2.83 / 3.83 = 73.9% y ver la estimación lineal moverse de −12.5 °C a '
-            '−11.8 °C.'
+            'Experimento 2 (Humedad y escarcha): Fija NTU_m = 2.83 para leer '
+            'ε_l = 2.83 / 3.83 = 73.9% y mover la recta ilustrativa de −12.5 °C a −11.8 °C.'
         ),
         (
-            'Experimento 3 (Cuatro etapas y verificador): Recorre las Etapas 1–4 y ejecuta '
-            'skills/engineering/e04/verify_e04_enthalpy_ntu.py para comprobar el límite C_r -> 1 '
-            'y el balance de volumen finito de 400 celdas.'
+            'Experimento 3 (Verificador): Recorre las Etapas 1–4 y ejecuta '
+            'skills/engineering/e04/verify_e04_enthalpy_ntu.py (límite C_r -> 1 y 400 celdas).'
         ),
     ],
     'distill_diagram_es': {

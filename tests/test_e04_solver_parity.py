@@ -174,6 +174,9 @@ class E04SolverAndGroundingParityTests(unittest.TestCase):
         self.assertEqual(normal["status"], "PASS")
         planted = self.v.run_verification(planted_defect=True)
         self.assertEqual(planted["status"], "FAIL")
+        failed_names = {c["name"] for c in planted["checks"] if not c["ok"]}
+        self.assertIn("default_benchmarks_and_exact_frost_reference", failed_names)
+        self.assertIn("walkthrough_counter_vs_parallel_and_latent_points", failed_names)
 
         opt_proc = subprocess.run(
             [sys.executable, "-O", "-X", "utf8", str(VERIFIER), "--planted-defect"],
@@ -184,7 +187,12 @@ class E04SolverAndGroundingParityTests(unittest.TestCase):
             check=False,
         )
         self.assertNotEqual(opt_proc.returncode, 0)
-        self.assertEqual(json.loads(opt_proc.stdout)["status"], "FAIL")
+        opt_rep = json.loads(opt_proc.stdout)
+        self.assertEqual(opt_rep["status"], "FAIL")
+        self.assertIn(
+            "default_benchmarks_and_exact_frost_reference",
+            {c["name"] for c in opt_rep["checks"] if not c["ok"]},
+        )
 
     def test_node_js_solver_matches_python_verifier_across_grid_clamps_and_bilingual_toggle(self) -> None:
         js_src = SOLVERS_MJS.read_text(encoding="utf-8")
@@ -197,7 +205,9 @@ class E04SolverAndGroundingParityTests(unittest.TestCase):
 
         found = _find_node_cmd()
         if found is None:
-            self.skipTest("No Node/Electron runtime available")
+            if os.environ.get("INFORMATICO_ALLOW_NO_NODE") == "1":
+                self.skipTest("No Node/Electron runtime available (INFORMATICO_ALLOW_NO_NODE=1)")
+            self.fail("No Node/Electron runtime available for E.04 JS parity test")
         cmd_prefix, env = found
 
         ids = [
@@ -325,6 +335,14 @@ console.log(JSON.stringify(out));
         payload = json.loads(proc.stdout.strip().splitlines()[-1])
 
         ref0 = self.v.evaluate_e04_state(7.5, 3.85)
+        svg_markup = e04_folio.LONGFORM_DATA["svg"]
+        self.assertIn(f'd="{ref0["cc_curve_d"]}"', svg_markup)
+        self.assertIn(f'd="{ref0["par_curve_d"]}"', svg_markup)
+        self.assertIn(f'cx="{ref0["sens_dot_cx"]}" cy="{ref0["sens_dot_cy"]}"', svg_markup)
+        self.assertIn(f'cx="{ref0["lat_dot_cx"]}" cy="{ref0["lat_dot_cy"]}"', svg_markup)
+        self.assertIn(ref0["svg_sens_en"], svg_markup)
+        self.assertIn(ref0["svg_lat_en"], svg_markup)
+        self.assertIn(ref0["svg_status_en"], svg_markup)
         self.assertEqual(tuple(payload["en"]["boot"]["readouts"]), ref0["readouts"])
         self.assertEqual(tuple(payload["es"]["boot"]["readouts"]), ref0["readouts_es"])
         self.assertEqual(tuple(payload["en"]["toggled"]["readouts"]), ref0["readouts_es"])

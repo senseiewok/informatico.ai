@@ -43,7 +43,6 @@ T_FROST_LATENT_SLOPE_C = 9.5
 
 ILLUSTRATIVE_DELTA_M_UM = 25.0
 ILLUSTRATIVE_BI_M = 0.26
-NU_PARALLEL_PLATES_CONST_TW = 7.54
 
 
 def _require_finite_real(value: Any, name: str) -> float:
@@ -344,6 +343,12 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
 
     # 1. Default benchmark state (NTU_s = 7.5, NTU_m = 3.85)
     d0 = evaluate_e04_state(DEFAULT_NTU_S, DEFAULT_NTU_M, planted_defect=planted_defect)
+    exp_ro_es = (
+        "88.2% (NTU = 7.5, modelo)",
+        "79.4% (NTU_m = 3.85, modelo)",
+        "−12.5 °C (estimación lineal ilustrativa; −3.0 °C sólo sensible)",
+        "FLUJO BALANCEADO C_r = 1 · MODELO EDUCATIVO (TEXTO FIJO)",
+    )
     record(
         "default_benchmarks_and_exact_frost_reference",
         abs(d0["eps_s"] - (7.5 / 8.5)) < 1e-12
@@ -351,7 +356,19 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         and abs(d0["t_frost_c"] - (-12.5)) < 1e-12
         and d0["readouts"][0] == "88.2% (NTU = 7.5, model)"
         and d0["readouts"][1] == "79.4% (NTU_m = 3.85, model)"
-        and d0["readouts"][2] == "−12.5 °C (illustrative linear estimate; −3.0 °C sensible-only)",
+        and d0["readouts"][2] == "−12.5 °C (illustrative linear estimate; −3.0 °C sensible-only)"
+        and d0["readouts"][3] == "BALANCED C_r = 1 · TEACHING MODEL (FIXED TEXT)"
+        and d0["readouts_es"] == exp_ro_es
+        and d0["sens_dot_cx"] == "410.0"
+        and d0["sens_dot_cy"] == "50.9"
+        and d0["lat_dot_cx"] == "239.7"
+        and d0["lat_dot_cy"] == "64.3"
+        and d0["cc_curve_d"].startswith("M 60.0 185.0 ")
+        and d0["cc_curve_d"].endswith(" L 620.0 44.7")
+        and d0["cc_curve_d"].count(" L ") == 24
+        and d0["par_curve_d"].startswith("M 60.0 185.0 ")
+        and d0["par_curve_d"].endswith(" L 620.0 109.0")
+        and d0["par_curve_d"].count(" L ") == 24,
         f"eps_s={d0['eps_s']:.6f}, eps_l={d0['eps_l']:.6f}, T_frost={d0['t_frost_c']:.6f} C",
     )
 
@@ -421,8 +438,9 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
 
     # 5. Series mass-transfer Biot resistance identity 1/U_m = 2/h_m + delta_m/D_w = (2 + Bi_m)/h_m
     # Choose h_m = 0.026 m/s, delta_m = 25e-6 m, air-equivalent D_w = 2.5e-6 m^2/s -> Bi_m = 0.26
-    m_base = membrane_series_conductance(0.026, 25.0e-6, 2.5e-6)
-    m_thick = membrane_series_conductance(0.026, 50.0e-6, 2.5e-6)
+    delta_m_ref = ILLUSTRATIVE_DELTA_M_UM * 1.0e-6
+    m_base = membrane_series_conductance(0.026, delta_m_ref, 2.5e-6)
+    m_thick = membrane_series_conductance(0.026, 2.0 * delta_m_ref, 2.5e-6)
     # Check dimensionless NTU_m = rho_da * U_m * A / m_dot_da matches DEFAULT_NTU_M = 3.85
     m_dot_ref = (1.20 * m_base["u_m"] * 20.0) / DEFAULT_NTU_M
     ntu_m_dimless = latent_ntu_dimensionless(m_base["u_m"], 20.0, m_dot_ref, 1.20)

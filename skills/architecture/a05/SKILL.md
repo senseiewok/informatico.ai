@@ -12,21 +12,21 @@ A plain-text companion to the essay at https://informatico.ai/architecture/a05/ 
 `T_60 = 0.161V / [−S ln(1−α)] · STI = 0.74`
 
 ## Rules the essay derives
-1. Scope caveat (untested, not verified) — explanation only, not an architectural or room-acoustics design method; none of its numbers may be used on a real room or structure.
-2. Eyring decay and linear surrogates — under stated assumptions (V = 2,400 m^3, S = 1,075 m^2, alpha_bar = 0.44), Eyring T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (DOI 10.1121/1.1915175) estimates 0.62 s (Sabine 0.82 s); STI (0.67 at 0.32 vs 0.69 at 0.34) and C_50 are monotonic linear T_60 caveats, not IEC 60268-16 or ISO 3382-1 values.
-3. Schroeder 1D phase grating and fixed readout — for odd modulus N >= 3, depths d_n = (n^2 mod N) * c / (2 N f_0) (DOI 10.1121/1.382601) make harmonic m in 1..N-1 spatially flat if and only if gcd(m, N) = 1 (all m = 1..N-1 flat when N is an odd prime; composite odd 9, 15, 21 extinguish 12, 64, 120 orders), and Readout 4 is fixed text.
+1. Scope — explanation only, not an architectural or room-acoustics design method; none of its numbers may be used on a real room or structure.
+2. Eyring & surrogates — with V = 2,400 m^3, S = 1,075 m^2, alpha_bar = 0.44, Eyring T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (DOI 10.1121/1.1915175) gives 0.62 s (Sabine 0.82 s); STI (0.67 at 0.32, 0.69 at 0.34) and C_50 are linear caveats, not IEC 60268-16 or ISO 3382-1.
+3. QRD DFT & fixed readout — Schroeder (DOI 10.1121/1.382601) sets prime-p depths d_n = (n^2 mod p) * c / (2 p f_0); for odd N >= 3 in verify_a05_sabine_eyring_qrd.py, m in 1..N-1 is flat iff gcd(m, N) = 1 (9, 15, 21 zero 12, 64, 120 orders); Readout 4 is fixed.
 
 ## How it works, in four stages
-- Stage 1 (Early Window, cf. Bradley 1986, DOI 10.1121/1.393908): Reflections within about 50 ms aid speech; C_50 = +4.8 dB is an illustrative linear T_60 estimate.
-- Stage 2 (Schroeder Diffusion, DOI 10.1121/1.382601): For prime p and λ_0 = c/f_0, well depths d_n = (n² mod p)·λ_0/(2p) scatter reflections.
-- Stage 3 (Perforated Veneer, cf. Maa 1998, DOI 10.1121/1.423870): Maa models micro-perforated panels; this untested sketch assumes α_bar = 0.44.
-- Stage 4 (Eyring Decay, DOI 10.1121/1.1915175): Assuming V = 2,400 m³ and S = 1,075 m², Eyring estimates 0.62 s (Sabine 0.82 s); STI = 0.74 is a linear estimate, not MTF (DOI 10.1121/1.384464).
+- Stage 1 (Early Window, cf. Bradley 1986, DOI 10.1121/1.393908): Reflections in ~50 ms aid speech; C_50 = +4.8 dB is a linear T_60 surrogate.
+- Stage 2 (Schroeder QRD, DOI 10.1121/1.382601): Prime p and λ_0 = c/f_0 give depths d_n = (n² mod p)·λ_0/(2p) that scatter sound.
+- Stage 3 (Perforated Veneer, cf. Maa 1998, DOI 10.1121/1.423870): Maa models MPP panels; this untested sketch assumes α_bar = 0.44.
+- Stage 4 (Eyring Decay, DOI 10.1121/1.1915175): With V = 2,400 m³, S = 1,075 m², Eyring gives 0.62 s (Sabine 0.82 s); STI = 0.74 is linear, not MTF (DOI 10.1121/1.384464).
 
 ## Reference values stated in the essay
-- **Eyring Reverberation T_60 (Model)**: `0.62 s (vs 1.85 s illustrative untreated)`
-- **Speech Transmission Index (Linear Surrogate)**: `0.74 (folio target ≥ 0.68)`
-- **Early Clarity Index C_50 (Linear Surrogate)**: `+4.8 dB`
-- **Folio Targets Note (Fixed Text)**: `FIXED TEXT · ILLUSTRATIVE MODEL ESTIMATES (NOT MEASURED)`
+- **Eyring Decay T_60 (Model)**: `0.62 s (vs 1.85 s illustrative untreated)`
+- **Speech Index STI (Linear Surrogate)**: `0.74 (folio target ≥ 0.68)`
+- **Early Clarity C_50 (Linear Surrogate)**: `+4.8 dB`
+- **Model Note (Fixed Text)**: `FIXED TEXT · ILLUSTRATIVE MODEL ESTIMATES (NOT MEASURED)`
 
 ## Check it yourself
 This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:

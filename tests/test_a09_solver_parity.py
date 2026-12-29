@@ -412,6 +412,7 @@ let lastInsightEs = "";
 let pgLangEs = false;
 const readoutLines = [];
 const parsedReadouts = [];
+const pillLines = [];
 function parseHostReadouts(str) {{
   const pair = /^([^:=≈]+?)\\s*(?:[:=]|(?=≈))\\s*(.+)$/;
   const out = [];
@@ -440,7 +441,7 @@ const mockPg = {{
   roundRect() {{}},
   line() {{}},
   circle() {{}},
-  pill() {{}},
+  pill(s) {{ pillLines.push(String(s)); }},
   text(s, _x, _y, opts) {{
     if (opts && opts.readout) {{
       readoutLines.push(String(s));
@@ -474,12 +475,26 @@ readoutLines.length = 0;
 parsedReadouts.length = 0;
 keyCb({{ key: "d" }});
 keyCb({{ key: "r" }});
+pillLines.length = 0;
 loopFn(0);
 const pgRainSlider = lastSliderVal;
 const pgRainEn = lastInsightEn;
+const pgRainEs = lastInsightEs;
+const pgRainPillEn = pillLines[0] || "";
 const pgRainReadouts = [...readoutLines];
+keyCb({{ key: "ArrowRight" }});
+const pgAfterArrowRightClamp = lastSliderVal;
+keyCb({{ key: "r" }});
 keyCb({{ key: "ArrowLeft" }});
 const pgAfterArrowLeft = lastSliderVal;
+rangeCb(59);
+pillLines.length = 0;
+loopFn(0);
+const pg59Pill = pillLines[0] || "";
+rangeCb(60);
+pillLines.length = 0;
+loopFn(0);
+const pg60Pill = pillLines[0] || "";
 
 console.log(JSON.stringify({{
   en: runLang("en"),
@@ -496,8 +511,13 @@ console.log(JSON.stringify({{
   pgToggleRainSlider,
   pgRainSlider,
   pgRainEn,
+  pgRainEs,
+  pgRainPillEn,
   pgRainReadouts,
+  pgAfterArrowRightClamp,
   pgAfterArrowLeft,
+  pg59Pill,
+  pg60Pill,
 }}));
 """
         proc = subprocess.run(
@@ -590,7 +610,11 @@ console.log(JSON.stringify({{
         self.assertIn("beech", payload["pgInitEn"].lower())
         self.assertIn("haya", payload["pgInitEs"].lower())
         self.assertNotIn("−", payload["pgInitEn"])
+        self.assertIn("model ΔMC = 6.5%", payload["pgInitEn"])
+        self.assertIn("30% HR", payload["pgInitEs"])
+        self.assertIn("ΔMC modelo = 6.5%", payload["pgInitEs"])
         self.assertIn(f"κ = {pg30['kappa_2dp']:.2f} m⁻¹", payload["pgInitEn"])
+        self.assertIn(f"κ = {pg30['kappa_2dp']:.2f} m⁻¹", payload["pgInitEs"])
         self.assertIn("κ = 1.42 m⁻¹", payload["pg35En"])
         self.assertTrue(any("κ = 1.42 m⁻¹" in s for s in payload["pg35Readouts"]))
         en_labels = {k for k, _ in payload["pg35ParsedEn"]}
@@ -600,7 +624,14 @@ console.log(JSON.stringify({{
         self.assertEqual(payload["pgToggleRainSlider"], 92)
         self.assertEqual(payload["pgRainSlider"], 92)
         self.assertIn(f"κ = {pg92['kappa_2dp']:.2f} m⁻¹", payload["pgRainEn"])
+        self.assertIn("92% HR", payload["pgRainEs"])
+        self.assertIn("ΔMC modelo = 0.3%", payload["pgRainEs"])
+        self.assertIn(f"κ = {pg92['kappa_2dp']:.2f} m⁻¹", payload["pgRainEs"])
+        self.assertEqual(payload["pgRainPillEn"], "FLAT SHUT · SHADED (MODEL)")
+        self.assertEqual(payload["pg59Pill"], "CURLED OPEN · DAYLIGHT")
+        self.assertEqual(payload["pg60Pill"], "FLAT SHUT · SHADED (MODEL)")
         self.assertTrue(any(f"κ = {pg92['kappa_2dp']:.2f} m⁻¹" in s for s in payload["pgRainReadouts"]))
+        self.assertEqual(payload["pgAfterArrowRightClamp"], 95)
         self.assertEqual(payload["pgAfterArrowLeft"], 87)
 
     def test_bilingual_citations_voice_and_shorter_word_count(self) -> None:

@@ -355,10 +355,10 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         errs.append(f"default SVG geometry/label drifted: x_end={d0['x_end']} d={d0['eyring_d']!r}")
     if dz["c50_str"] != "+0.0 dB":
         errs.append(f"negative-zero C_50 normalization failed at alpha=0.2322: got {dz['c50_str']!r}")
-    if d32["sti_str"] != "0.67" or d32["meets_sti"]:
-        errs.append(f"alpha=0.32 threshold check failed: sti={d32['sti_str']} meets_sti={d32['meets_sti']}")
-    if d34["sti_str"] != "0.69" or not d34["meets_sti"]:
-        errs.append(f"alpha=0.34 threshold check failed: sti={d34['sti_str']} meets_sti={d34['meets_sti']}")
+    if d32["t60_str"] != "0.93" or d32["sti_str"] != "0.67" or d32["meets_sti"]:
+        errs.append(f"alpha=0.32 threshold check failed: t60={d32['t60_str']} sti={d32['sti_str']} meets_sti={d32['meets_sti']}")
+    if d34["t60_str"] != "0.87" or d34["sti_str"] != "0.69" or not d34["meets_sti"]:
+        errs.append(f"alpha=0.34 threshold check failed: t60={d34['t60_str']} sti={d34['sti_str']} meets_sti={d34['meets_sti']}")
 
     # Strict Sabine > Eyring log inequality, x_end monotonicity & 1.85 s crossing across slider domain + low-alpha limit
     prev_x_end: int | None = None
@@ -405,10 +405,10 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     composite_zero_summary: dict[str, int] = {}
     for mod_n in range(P_MIN, P_MAX + 1, 2):
         qrd = evaluate_schroeder_qrd_band(mod_n, planted_defect=planted_defect)
-        if qrd["parseval_max_error"] > 1e-10:
+        if qrd["parseval_max_error"] > 1e-11:
             errs.append(f"Parseval conservation failed at N={mod_n}: err={qrd['parseval_max_error']:.2e}")
         # At fundamental m=1 on its own, gcd(2*1, N) == 1 holds for EVERY odd N (prime or composite).
-        if qrd["m1_max_dft_error"] > 1e-10:
+        if qrd["m1_max_dft_error"] > 1e-12:
             errs.append(f"m=1 spatial DFT flatness failed at odd N={mod_n}: err={qrd['m1_max_dft_error']:.4f}")
         expected_non_flat = [m for m in range(1, mod_n) if math.gcd(m, mod_n) > 1]
         if qrd["non_flat_harmonics"] != expected_non_flat:
@@ -417,7 +417,7 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
                 f"got {qrd['non_flat_harmonics']} vs gcd>1 {expected_non_flat}"
             )
         if is_odd_prime(mod_n):
-            if qrd["band_max_dft_error"] > 1e-10 or qrd["band_max_offpeak_autocorr"] > 1e-10 or qrd["zero_energy_lobes"] != 0:
+            if qrd["band_max_dft_error"] > 1e-12 or qrd["band_max_offpeak_autocorr"] > 1e-11 or qrd["zero_energy_lobes"] != 0:
                 errs.append(f"prime QRD wideband flatness failed at p={mod_n}")
         else:
             composite_zero_summary[str(mod_n)] = int(qrd["zero_energy_lobes"])
