@@ -506,6 +506,18 @@ CHECKERS: dict[str, dict] = {
             ("negativity", "0.078", "verified_benchmarks.bmv_negativity", "{:.3f}"),
         ],
     },
+    "skills/math/m01/verify_m01_modularity_genus.py": {
+        "title": "Modularity Lifting, Spectral Zero-Density Barriers, and #3-SAT Sparsification",
+        "page": "math/m01/",
+        "expected": [
+            ("subgroup index μ(2) at Ribet target level N = 2", "3", "level_2.mu", "{}"),
+            ("cusp count ν_∞(2) at level N = 2", "2", "level_2.nu_inf", "{}"),
+            ("weight-2 cusp-space dimension dim S₂(Γ₀(2))", "0", "level_2.dim", "{}"),
+            ("first modular level with nonzero dim S₂(Γ₀(N))", "11", "first_nonzero_level", "{}"),
+            ("ramified cusp count ν_∞(12) at non-squarefree level N = 12", "6", "level_12.nu_inf", "{}"),
+            ("weight-2 cusp-space dimension dim S₂(Γ₀(12))", "0", "level_12.dim", "{}"),
+        ],
+    },
     "skills/math/m08/verify_m08_riemannian_color_geodesic.py": {
         "title": 'Riemannian Differential Geometry of Color Perception: Helmholtz–Schrödinger Geodesics, MacAdam Metric Tensors & Grassmann Spectral Hilbert Projections',
         "page": "math/m08/",

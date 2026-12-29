@@ -538,6 +538,11 @@ def readout_lang(ro: dict) -> str:
     return f' data-en="{esc(ro["label"])}" data-es="{esc(ro["label_es"])}"' if ro.get("label_es") else ""
 
 
+def readout_val_lang(ro: dict) -> str:
+    """Both languages for a readout value that has a Spanish version."""
+    return f' data-en="{esc(ro["value"])}" data-es="{esc(ro["value_es"])}"' if ro.get("value_es") else ""
+
+
 def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = False, es_meta: dict | None = None) -> str:
     """Render the interactive plate (stepper + SVG + sliders + readouts) for any Folio."""
     fid = esc(folio["folio_id"])
@@ -558,7 +563,7 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
     stepper_html = "\n            ".join(step_btns)
 
     # Default SVG if not in lf (m01, a01, e01 have canonical interactive SVGs)
-    if slug == "m01":
+    if slug == "m01" and not lf.get("svg"):
         svg_html = """<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-labelledby="tp-math-svg-title">
             <title id="tp-math-svg-title">Five-stage Lean 4 Fermat's Last Theorem activation barrier profile and Taylor-Wiles bridge reduction (illustration, not data)</title>
             <text x="60" y="20" font-size="10" fill="currentColor" fill-opacity="0.7">Illustration, not data</text>
@@ -648,19 +653,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
-              <span id="tp-readout-barrier" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
+              <span id="tp-readout-barrier" class="tp-readout-v"{readout_val_lang(readouts[0])}>{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
-              <span id="tp-readout-flux" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
+              <span id="tp-readout-flux" class="tp-readout-v"{readout_val_lang(readouts[1])}>{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
-              <span id="tp-readout-eth" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
+              <span id="tp-readout-eth" class="tp-readout-v"{readout_val_lang(readouts[2])}>{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-readout-qed-box" class="tp-readout-box" data-alert="false">
               <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
-              <span id="tp-readout-qed" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
+              <span id="tp-readout-qed" class="tp-readout-v"{readout_val_lang(readouts[3])}>{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
     elif pillar == "physics":

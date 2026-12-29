@@ -37,9 +37,9 @@ FOLIO = {
     'date_redated': '2026-11-14',
     'current_edition': 'REV 1.5',
     'status_badge': 'REDATED REV 1.5',
-    'primary_kernel': 'tools/folios/math/m01.py',
-    'kernel_verdict': 'Not independently verified',
-    'kernel_verdict_es': 'Sin verificación independiente',
+    'primary_kernel': 'skills/math/m01/verify_m01_modularity_genus.py',
+    'kernel_verdict': 'Checked against stdlib Fermat exponent & Shimura genus script',
+    'kernel_verdict_es': 'Comprobado con el script stdlib de exponentes de Fermat y género de Shimura',
     'colophon': {
         'identifier': 'M.01 · Modularity & Counting',
         'kernels': 'FLT · Taylor-Wiles R=T · #3-SAT sparsification',
@@ -71,42 +71,49 @@ FOLIO = {
         (
             'Stage 1 (Frey Curve & Semistability): For odd prime p ≥ 5 with primitive '
             'a^p + b^p = c^p normalized so 2 | b and a ≡ -1 (mod 4), Frey\'s semistable '
-            'elliptic curve E/Q has minimal discriminant Δ_E = 2^(-8)(abc)^(2p); Fermat '
-            'descent handles d = 4 and classical cubic descent handles p = 3.'
+            'curve E/Q has minimal discriminant Δ_E = 2^(-8)(abc)^(2p). Fermat descent '
+            'covers d = 4 and Euler\'s cubic descent covers p = 3.'
         ),
         (
-            "Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p Galois "
-            'representation ρ_{E,p} is modular, then it arises at level N = 2. Modularity itself '
-            'comes from Wiles and Taylor-Wiles (Stage 3).'
+            "Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p "
+            'representation ρ_{E,p} is modular, it arises at level N = 2. Modularity comes '
+            'from Wiles and Taylor–Wiles (Stage 3).'
         ),
         (
-            'Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary sets of primes Q_N make '
-            "comparing R and T tractable. The p = 3 <-> p = 5 switch is Wiles's own argument "
-            '(Wiles 1995), not part of the Taylor-Wiles paper. The diagram draws barrier heights '
-            '8.39 and 3.59 as illustrative model values, not quantities in the papers.'
+            'Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary primes Q_N balance '
+            "generators and relations across R and T. The p = 3 <-> p = 5 switch is Wiles's "
+            'argument (Wiles 1995). Barrier heights 8.39 and 3.59 are illustrative model '
+            'values, not paper quantities.'
         ),
         (
-            'Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into weight-2 cusp forms '
-            'S_2(Γ_0(2)), where Shimura\'s genus formula gives dim S_2(Γ_0(2)) = 0 (while '
-            'nonzero forms first appear at N = 11).'
+            'Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into S_2(Γ_0(2)), where '
+            "Shimura's genus formula gives dim S_2(Γ_0(2)) = 0; nonzero forms start at N = 11."
         ),
     ],
     'readouts': [
         {
             'label': 'Exponent Reduction & Frey Curve',
+            'label_es': 'Reducción del Exponente y Curva de Frey',
             'value': 'p = 5 (odd prime ≥ 5): Frey Δ_E = 2⁻⁸(abc)¹⁰ · Ribet level N = 2',
+            'value_es': 'p = 5 (primo impar ≥ 5): Frey Δ_E = 2⁻⁸(abc)¹⁰ · nivel de Ribet N = 2',
         },
         {
             'label': 'Weight-2 Cusp Space dim S₂(Γ₀(N))',
+            'label_es': 'Espacio Cuspidal de Peso 2 dim S₂(Γ₀(N))',
             'value': 'dim S₂(Γ₀(2)) = 0 (μ = 3, ν₂ = 1, ν₃ = 0, ν_∞ = 2; zero cusp space)',
+            'value_es': 'dim S₂(Γ₀(2)) = 0 (μ = 3, ν₂ = 1, ν₃ = 0, ν_∞ = 2; espacio cuspidal nulo)',
         },
         {
             'label': '#3-SAT Claim in formal-math/eth (Fixed Text)',
+            'label_es': 'Afirmación #3-SAT en formal-math/eth (Texto fijo)',
             'value': 'Fixed Text · 2^o(n) stated by its README (not checked here)',
+            'value_es': 'Texto fijo · 2^o(n) según su README (no revisado aquí)',
         },
         {
             'label': 'Lean 4 Repository Statement (Fixed Text)',
+            'label_es': 'Declaración del Repositorio Lean 4 (Texto fijo)',
             'value': 'Fixed Text · 29,511 theorems per README (not built here)',
+            'value_es': 'Texto fijo · 29,511 teoremas según su README (no compilado aquí)',
         },
     ],
     'sidenote_1': {
@@ -273,10 +280,9 @@ LONGFORM_DATA = {
     'reading_time': '12 MIN READ',
     'word_count': '3,100 WORDS',
     'why_it_matters': (
-        'In this folio\'s metaphor, Taylor–Wiles patching acts like temporary algebraic '
-        'scaffolding across a deformation gap, while Shimura\'s genus formula shows why '
-        'level two holds zero weight-two cusp forms; diagram barrier figures are '
-        'illustrative model values.'
+        'Linking whole-number powers to modular forms turned a 358-year margin note into '
+        'a finite check at level two, where Shimura\'s genus formula counts zero '
+        'weight-two cusp forms.'
     ),
     'act1_title': (
         'Act I — A note in the margin of Diophantus'
@@ -309,32 +315,27 @@ LONGFORM_DATA = {
         'numbers may require bridges across distant branches of mathematics.'
     ),
     'act1_body': (
-        'The impasse broke when mathematicians linked integer equations to elliptic '
-        'curves and modular forms. In the mid-1980s Gerhard Frey observed that a '
-        'hypothetical counterexample at an odd prime power would define a semistable '
-        'elliptic curve too unusual to be modular. After Ken Ribet showed the '
-        'level-lowering statement known as the epsilon conjecture in 1986 (published in '
-        '1990), Andrew Wiles worked for about seven years on the Taniyama–Shimura '
-        'modularity conjecture for semistable elliptic curves. A gap emerged in 1993; '
-        'Wiles and Richard Taylor repaired it in September 1994, and both papers appeared '
-        'in 1995 (Annals of Mathematics, DOI 10.2307/2118559 and DOI 10.2307/2118560). '
-        'In 2026 a public repository, https://github.com/anthropics/fermats-last-theorem, '
-        'published Lean 4 sources whose README reports a machine-checked proof of the '
-        'theorem across 29,511 theorem pages, with parts derived from the Imperial '
-        'College London formalization project led by Kevin Buzzard '
-        '(https://github.com/ImperialCollegeLondon/FLT). Those are the repository\'s own '
-        'statements; this site has not built or checked that repository.'
+        'The impasse broke when integer equations were linked to elliptic curves and '
+        'modular forms. In the mid-1980s Gerhard Frey noted that an odd-prime '
+        'counterexample would define a semistable elliptic curve too unusual to be '
+        'modular. Ken Ribet established the level-lowering epsilon conjecture in 1986 '
+        '(published 1990), and Andrew Wiles worked about seven years on semistable '
+        'Taniyama–Shimura modularity. After a 1993 Euler-system gap, Wiles and Richard '
+        'Taylor completed the argument in September 1994, publishing both papers in 1995 '
+        '(DOI 10.2307/2118559; DOI 10.2307/2118560). In 2026 the public repository '
+        'https://github.com/anthropics/fermats-last-theorem posted Lean 4 sources whose '
+        'README states 29,511 theorem pages drawing partly on Kevin Buzzard\'s '
+        'Imperial College London project (https://github.com/ImperialCollegeLondon/FLT); '
+        'that external build is not yet checked and remains not verified here.'
     ),
     'act1_stakes': (
-        'Checking a proof of more than a hundred pages by machine matters for a practical '
-        'reason. Human refereeing can miss subtle missteps buried in long calculations; '
-        "Wiles's 1993 announcement had such a gap in its Euler-system bound, and repairing "
-        'it took about a year. A proof assistant such as Lean 4 checks each step in a '
-        'small kernel where no lemma can be skipped. What a kernel cannot decide is '
-        'whether the formal theorem statement matches what a human reader intended, or '
-        'whether a helper definition is named fairly. The Fermat repository README notes '
-        'that limitation directly. A claim that a repository compiles without gaps also '
-        'rests on running the build, which remains not verified on this site.'
+        'Checking a hundred-page deduction by machine addresses a real refereeing risk. '
+        "Wiles's 1993 manuscript had a subtle Euler-system gap that took about a year to "
+        'repair. Lean 4 checks every step inside a small type-checking kernel where no '
+        'lemma can be skipped, yet a kernel cannot judge whether a top-level theorem '
+        'statement matches what a human reader meant. The Fermat repository README notes '
+        'that caveat directly, and checking whether the code builds without gaps '
+        'requires running the build, which remains not verified on this site.'
     ),
     'pullquote': (
         'What took humanity 358 years to bridge by hand was not a lack of calculation, '
@@ -411,28 +412,26 @@ LONGFORM_DATA = {
         'threshold_fail': 'Exponent two admits three-four-five triples; level eleven admits a cusp form',
     },
     'act2_intuition': (
-        'In complexity theory, brute-force search across exponential branches is framed by '
-        'the Exponential Time Hypothesis for #3-SAT. Stage A of this folio draws proof steps '
-        'as passes with barrier heights 8.39 and 3.59: an illustrative metaphor with '
-        'arbitrary units that appears in neither Wiles (1995, DOI 10.2307/2118559) nor '
-        'Taylor & Wiles (1995, DOI 10.2307/2118560). In the algebra, under Frey\'s '
-        'normalization gcd(a,b,c) = 1, 2 | b, and a ≡ -1 (mod 4) for odd prime p ≥ 5, '
-        'Taylor–Wiles patching (R_Q = T_Q) introduces auxiliary primes Q_N so deformation '
-        'rings and Hecke algebras become free modules of equal rank, forcing the Frey '
-        'representation into S_2(Gamma_0(2)), a space of dimension zero.'
+        'In complexity theory, worst-case #3-SAT search is framed by the Exponential '
+        'Time Hypothesis. Stage A draws proof steps with barrier heights 8.39 and 3.59 '
+        'as an illustrative metaphor absent from Wiles (1995, DOI 10.2307/2118559) and '
+        'Taylor & Wiles (1995, DOI 10.2307/2118560). Under Frey\'s normalization '
+        'gcd(a,b,c) = 1, 2 | b, and a ≡ -1 (mod 4) for odd prime p ≥ 5, Taylor–Wiles '
+        'patching (R_Q = T_Q) adds auxiliary primes Q_N so deformation rings and Hecke '
+        'algebras become free modules of equal rank, forcing the Frey representation '
+        'into S_2(Gamma_0(2)), a space of dimension zero.'
     ),
     'act2_deepening': (
         'At the algebraic core, R = T links Galois deformations to modular forms. The '
-        'deformation ring R classifies lifts of a residual mod-p Galois representation '
-        'over complete local rings, while the Hecke algebra T is generated by the Hecke '
-        'operators acting on a space of modular forms. Auxiliary primes Q_N with '
-        'prescribed Frobenius congruences balance generators and relations across R_Q and '
-        'T_Q in the projective limit. '
-        "The p = 3 <-> p = 5 switch is Wiles's own argument (Wiles 1995), handling cases "
-        'where the mod-3 representation is reducible. On the modular side, Shimura\'s genus '
-        'formula computes dim S_2(Gamma_0(N)) from index mu(N), elliptic counts nu_2(N) '
-        'and nu_3(N), and cusp count nu_inf(N): the space vanishes for N = 2 through 10, '
-        'reaches 1 at N = 11, and returns to 0 at N = 12, 13, 16, 18, and 25.'
+        'ring R classifies lifts of a mod-p Galois representation over complete local '
+        'rings, while T is generated by Hecke operators on modular forms. Auxiliary '
+        'primes Q_N balance generators and relations across R_Q and T_Q in the '
+        "projective limit, and Wiles's p = 3 <-> p = 5 switch (Wiles 1995) covers "
+        'reducible mod-3 cases. On the modular side, Shimura\'s genus formula computes '
+        'dim S_2(Gamma_0(N)) from index mu(N), elliptic counts nu_2(N) and nu_3(N), and '
+        'cusp count nu_inf(N): the space is 0 for N = 2 through 10, reaches 1 at N = 11, '
+        'and returns to 0 at N = 12 (where ramified cusps raise nu_inf(12) from 4 to 6), '
+        '13, 16, 18, and 25.'
     ),
     'walkthrough': [
         (
@@ -451,30 +450,26 @@ LONGFORM_DATA = {
         ),
     ],
     'act4_human_ai': (
-        'Before machine-checked proof assistants, a hundred-page argument could only be '
-        'checked by a small group of specialists over months of refereeing. With Lean 4, a '
-        'mathematician can lay out a dependency blueprint while people or AI tools fill in '
-        'individual lemmas against the kernel. The README of anthropics/fermats-last-theorem '
-        'states that its Lean files were written by AI agents building on human open-source '
-        'Lean, checking that the target theorem uses only the three standard Lean axioms and '
-        'no sorry. The companion anthropics/formal-math repository includes an eth folder '
-        'whose README states a deterministic 2^o(n) algorithm for #3-SAT, which would refute '
-        'the Exponential Time Hypothesis, and credits that work to "Claude". The hypothesis '
-        'is usually credited to Impagliazzo and Paturi (2001); the sparsification lemma of '
-        'Impagliazzo, Paturi & Zane (2001, DOI 10.1006/jcss.2001.1774) is a companion '
-        'reduction. This site has not built either repository and does not vouch for '
-        'unreviewed claims.'
+        'Before proof assistants, a hundred-page argument could only be checked over '
+        'months of specialist refereeing. In Lean 4, mathematicians lay out a dependency '
+        'blueprint while contributors or AI tools fill in lemmas against the kernel. The '
+        'anthropics/fermats-last-theorem README states that AI agents wrote Lean files '
+        'on top of human open-source Lean using only the three standard Lean axioms and '
+        'no sorry. Companion repository anthropics/formal-math includes an eth folder '
+        'whose README states a deterministic 2^o(n) #3-SAT algorithm, which would refute '
+        'the Exponential Time Hypothesis, credited to "Claude". That hypothesis stems '
+        'from Impagliazzo and Paturi (2001), paired with the sparsification lemma of '
+        'Impagliazzo, Paturi & Zane (2001, DOI 10.1006/jcss.2001.1774). Neither external '
+        'repository is built here yet, and this site does not vouch for unreviewed claims.'
     ),
     'act4_deepening': (
-        'Formalization projects divide work between human blueprint design and automated '
-        'tactic search. Human mathematicians choose the definitions, intermediate lemmas, '
-        'and reductions that give a development mathematical meaning, while tactic engines '
-        'and language models search routine algebraic steps. Within that workflow, the '
-        'theorem prover acts as a strict mechanical checker: candidate steps are rejected '
-        'unless their terms type-check in the kernel. Because the checker is software too, '
-        'the Fermat repository README notes the 2026 kernel soundness fixes and forbids '
-        'native_decide. Similar human-and-prover blueprints may help organize parts of the '
-        'Langlands program, provided independent readers audit every top-level definition.'
+        'Formalization separates human blueprint design from automated tactic search. '
+        'Mathematicians choose definitions and intermediate reductions, while tactic '
+        'engines search routine algebraic steps that the kernel accepts only if they '
+        'type-check. Because the checker is software, the Fermat repository README notes '
+        '2026 kernel soundness fixes and forbids native_decide. Similar blueprints may '
+        'help organize parts of the Langlands program when independent readers audit '
+        'every top-level definition.'
     ),
     'cf_bridge': (
         'This bridge is an analogy and nothing more. In Cystic Fibrosis, deleting '
@@ -538,23 +533,37 @@ LONGFORM_DATA = {
         ),
     ],
     'svg': (
-        '<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-label="Five-stage '
-        'Fermat modularity barrier diagram (illustration, not data)">\n'
+        '<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" '
+        'aria-labelledby="tp-math-svg-title">\n'
+        '            <title id="tp-math-svg-title" '
+        'data-en="Five-stage Fermat modularity barrier diagram and level-two cusp-space closure (illustration, not data)" '
+        'data-es="Diagrama de cinco etapas de modularidad de Fermat y cierre cuspidal en nivel dos (ilustración, no datos)">'
+        'Five-stage Fermat modularity barrier diagram and level-two cusp-space closure (illustration, not data)</title>\n'
+        '            <text id="tp-m01-svg-note" x="60" y="20" font-size="10" '
+        'fill="currentColor" fill-opacity="0.7" '
+        'data-en="Illustration, not data" data-es="Ilustración, no datos">Illustration, not data</text>\n'
         '            <line x1="50" y1="190" x2="640" y2="190" stroke="currentColor" '
         'stroke-opacity="0.3"/>\n'
         '            <polyline points="70,155 190,120 320,95 460,42 590,170" fill="none" '
         'stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5,4"/>\n'
         '            <polyline points="70,155 190,120 320,108 460,115 590,175" fill="none" '
         'stroke="var(--tp-prussian)" stroke-width="3"/>\n'
-        '            <circle cx="70" cy="155" r="7" fill="var(--tp-prussian)"/><circle cx="190" '
-        'cy="120" r="7" fill="var(--tp-prussian)"/>\n'
-        '            <circle cx="320" cy="108" r="7" fill="var(--tp-verdigris)"/><circle cx="460" '
-        'cy="115" r="8" fill="var(--tp-minium)"/>\n'
-        '            <circle cx="590" cy="175" r="7" fill="var(--tp-verdigris)"/>\n'
-        '            <text x="410" y="32" font-size="11" fill="var(--tp-minium)">Unbridged '
-        'peak: 8.39 (model value)</text>\n'
-        '            <text x="395" y="142" font-size="11" fill="var(--tp-prussian)">Bridged '
-        'peak: 3.59 (model value)</text>\n'
+        '            <circle id="tp-svg-stage-1" cx="70" cy="155" r="7" fill="var(--tp-prussian)"/>\n'
+        '            <circle id="tp-svg-stage-2" cx="190" cy="120" r="7" fill="var(--tp-prussian)"/>\n'
+        '            <circle id="tp-svg-stage-3" cx="320" cy="108" r="7" fill="var(--tp-verdigris)"/>\n'
+        '            <circle id="tp-svg-stage-4" cx="460" cy="115" r="8" fill="var(--tp-minium)"/>\n'
+        '            <circle id="tp-svg-stage-5" cx="590" cy="175" r="7" fill="var(--tp-verdigris)"/>\n'
+        '            <text x="50" y="210" font-size="10.5" fill="currentColor">1. Frey Δ_E</text>\n'
+        '            <text x="160" y="210" font-size="10.5" fill="currentColor">2. Ribet (N=2)</text>\n'
+        '            <text x="285" y="210" font-size="10.5" fill="currentColor">3. Wiles 3↔5</text>\n'
+        '            <text x="412" y="210" font-size="10.5" fill="currentColor">4. Taylor–Wiles</text>\n'
+        '            <text x="548" y="210" font-size="10.5" fill="currentColor">5. dim S₂=0</text>\n'
+        '            <text id="tp-m01-peak-unbridged" x="410" y="32" font-size="11" '
+        'fill="var(--tp-minium)" data-en="Unbridged peak: 8.39 (model value)" '
+        'data-es="Pico sin puente: 8.39 (valor ilustrativo)">Unbridged peak: 8.39 (model value)</text>\n'
+        '            <text id="tp-m01-peak-bridged" x="395" y="142" font-size="11" '
+        'fill="var(--tp-prussian)" data-en="Bridged peak: 3.59 (model value)" '
+        'data-es="Pico con puente: 3.59 (valor ilustrativo)">Bridged peak: 3.59 (model value)</text>\n'
         '          </svg>'
     ),
     'scite': dict(_SCITE),
@@ -562,9 +571,8 @@ LONGFORM_DATA = {
 
 PLATE_CAPTION = {
     'alt': (
-        'Conceptual visualization imagining what a modular elliptic curve torus bridging '
-        'to a Galois representation lattice across a potential saddle would look like '
-        '(artistic impression, not a formal diagram)'
+        'Circular hyperbolic tiling in red, blue and gold on handmade paper, beside an '
+        'ink bottle and dip pen.'
     ),
     'caption': (
         'Conceptual Vision Plate M.01-V (Imagining What It Would Look Like) · Artistic '
@@ -604,10 +612,9 @@ ES_TRANSLATION = {
         'con canales iónicos son una analogía de este folio.'
     ),
     'why_es': (
-        'En la metáfora de este folio, el parchado de Taylor–Wiles actúa como un andamio '
-        'algebraico temporal sobre una brecha de deformación, mientras la fórmula de '
-        'género de Shimura muestra por qué el nivel dos no admite formas cuspidales de '
-        'peso dos; las cifras de barrera del diagrama son valores ilustrativos.'
+        'Conectar potencias enteras con formas modulares convirtió una nota marginal de '
+        '358 años en una revisión finita en el nivel dos, donde la fórmula de Shimura '
+        'cuenta cero formas cuspidales de peso dos.'
     ),
     'bridge_es': (
         'Es solo una analogía: Fiedorczuk y Chen (2022, DOI 10.1126/science.ade2216; PDB '
@@ -651,16 +658,16 @@ ES_TRANSLATION = {
         'Acto I — Una nota al margen de Diofanto'
     ),
  'act1_dropcap_es': 'Hacia 1637, Pierre de Fermat anotó en latín al margen de la Arithmetica de Diofanto que ningún cubo ni potencia superior se divide en dos potencias iguales. Afirmó tener una demostración maravillosa que no cabía en el margen. Su hijo Samuel publicó la edición en 1670, y el enunciado resistió más de tres siglos y medio sin demostración general.',
- 'act1_body_es': 'El avance llegó al vincular ecuaciones enteras con curvas elípticas y formas modulares. En los 80, Gerhard Frey notó que un contraejemplo en una potencia prima impar definiría una curva elíptica semiestable demasiado inusual para ser modular. Tras la prueba de Ken Ribet de la conjetura épsilon (1986, publicada en 1990), Andrew Wiles trabajó siete años en la modularidad de Taniyama-Shimura para curvas semiestables. Un vacío en 1993 fue corregido por Wiles y Richard Taylor en 1994; ambos artículos salieron en 1995 (Annals of Mathematics, DOI 10.2307/2118559 y DOI 10.2307/2118560). En 2026, https://github.com/anthropics/fermats-last-theorem publicó fuentes Lean 4 (29,511 páginas), usando partes del proyecto del Imperial College London de Kevin Buzzard (https://github.com/ImperialCollegeLondon/FLT). Son declaraciones del repositorio; este sitio no ha compilado ni verificado el código.',
- 'act1_stakes_es': 'Verificar por máquina una prueba de más de cien páginas importa porque la revisión humana puede omitir errores sutiles. El anuncio de Wiles en 1993 tuvo un vacío en su límite del sistema de Euler que tomó un año corregir. Lean 4 valida cada paso en un núcleo pequeño sin omitir lemas, pero no decide si el enunciado formal refleja la intención del autor (como advierte el README de Fermat). Comprobar que compila sin vacíos exige correr la compilación, algo no verificado aquí.',
+ 'act1_body_es': 'El avance llegó al vincular ecuaciones enteras con curvas elípticas y formas modulares. En los 80, Gerhard Frey notó que un contraejemplo primo impar definiría una curva elíptica semiestable demasiado inusual para ser modular. Ken Ribet estableció la conjetura épsilon (1986, publicada en 1990) y Andrew Wiles trabajó siete años en la modularidad semiestable de Taniyama–Shimura. Tras el vacío de 1993 en el sistema de Euler, Wiles y Richard Taylor cerraron el argumento en 1994 y publicaron ambos artículos en 1995 (DOI 10.2307/2118559; DOI 10.2307/2118560). En 2026, https://github.com/anthropics/fermats-last-theorem publicó fuentes en Lean 4 (29,511 páginas de teoremas) apoyadas en parte en el proyecto de Kevin Buzzard en Imperial College London (https://github.com/ImperialCollegeLondon/FLT); este sitio no ha compilado ese repositorio.',
+ 'act1_stakes_es': 'Revisar por máquina una deducción de cien páginas atiende un riesgo real de arbitraje. El manuscrito de Wiles de 1993 tuvo un vacío en su sistema de Euler que tomó un año reparar. Lean 4 revisa cada paso en un núcleo pequeño sin omitir lemas, pero no decide si el enunciado formal refleja la intención humana. Comprobar que compila sin vacíos exige ejecutar la compilación, algo no realizado aquí.',
  'pullquote_es': 'Resolver a mano lo que tomó 358 años no fue cuestión de cálculo, sino de hallar el vínculo oculto entre las deformaciones locales de Galois y las formas modulares globales.',
  'act2_analogy_es': 'Para cruzar un desfiladero con piedra tallada, no puedes izar una viga plana sin que se fracture por su peso. En su lugar, usas cimbras de madera temporales que sostienen cada anillo de piedras hasta que la clave central bloquea el arco en compresión. Una vez en equilibrio, retiras las cimbras y el arco se sostiene solo. Aquí termina la analogía: la cimbra soporta gravedad física, mientras que los primos auxiliares de Taylor-Wiles añaden variables algebraicas temporales a los anillos de deformación sin ejercer fuerza física.',
  'act2_plain_primer_es': 'Dos deslizadores interactivos trazan los pasos de esta reducción. El primero, Exponente de Fermat, avanza por potencias enteras del dos al once. En el dos, los cuadrados de triángulos rectángulos encajan; las cuartas potencias caen en el descenso infinito de Fermat, los cubos en el de Euler de 1770 (con enteros de Eisenstein), los compuestos se reducen a un primo menor o a cuatro, y los primos impares desde el cinco permiten la curva semiestable de Frey. El segundo, Nivel Modular, varía la congruencia del dos al treinta y siete y cuenta formas cuspidales de peso dos mediante la fórmula de Shimura: cero en el nivel dos y uno en el nivel once.',
- 'act2_intuition_es': 'En teoría de la complejidad, la búsqueda por fuerza bruta en ramas exponenciales se enmarca en la Hipótesis del Tiempo Exponencial para #3-SAT. La Etapa A de este folio presenta los pasos de la prueba como pases con barreras de 8.39 y 3.59: una metáfora ilustrativa con unidades arbitrarias que no aparece en Wiles (1995, DOI 10.2307/2118559) ni en Taylor & Wiles (1995, DOI 10.2307/2118560). En álgebra, bajo la normalización de Frey gcd(a,b,c) = 1, 2 | b, y a ≡ -1 (mod 4) para un primo impar p ≥ 5, el parcheo de Taylor–Wiles (R_Q = T_Q) introduce primos auxiliares Q_N para que los anillos de deformación y las álgebras de Hecke sean módulos libres de rango igual, forzando la representación de Frey hacia S_2(Gamma_0(2)), un espacio de dimensión cero.',
- 'act2_deepening_es': 'En el núcleo algebraico, R = T vincula deformaciones de Galois con formas modulares. El anillo de deformación R clasifica elevaciones de una representación de Galois residual mod-p sobre anillos locales completos, mientras que el álgebra de Hecke T se genera con operadores de Hecke sobre formas modulares. Los primos auxiliares Q_N con congruencias de Frobenius prescritas equilibran generadores y relaciones vía R_Q y T_Q en el límite proyectivo. El cambio p = 3 <-> p = 5 es un argumento de Wiles (1995) para casos donde la representación mod-3 es reducible. En el lado modular, la fórmula de Shimura calcula dim S_2(Gamma_0(N)) usando el índice mu(N), conteos elípticos nu_2(N), nu_3(N) y de cúspides nu_inf(N): el espacio es nulo de N = 2 a 10, es 1 en N = 11 y vuelve a 0 en N = 12, 13, 16, 18 y 25.',
- 'act4_human_ai_es': 'Antes de los asistentes verificados por computadora, un argumento de cien páginas requería meses de arbitraje por pocos especialistas. Con Lean 4, puedes trazar un plano de dependencias mientras personas o IA completan lemas contra el núcleo (kernel). El README de anthropics/fermats-last-theorem indica que sus archivos fueron escritos por agentes de IA basados en Lean de código abierto, verificando que el teorema use solo los tres axiomas estándar de Lean y ningún sorry. El repositorio anthropics/formal-math incluye una carpeta eth cuyo README menciona un algoritmo determinista 2^o(n) para #3-SAT que refutaría la Hipótesis del Tiempo Exponencial, atribuyendo el trabajo a "Claude". La hipótesis es de Impagliazzo y Paturi (2001); el lema de dispersión de Impagliazzo, Paturi & Zane (2001, DOI 10.1006/jcss.2001.1774) es una reducción complementaria. No hemos construido los repositorios ni respaldamos estas afirmaciones.',
- 'act4_deepening_es': 'Los proyectos de formalización dividen el trabajo entre el diseño humano y la búsqueda automatizada de tácticas. Los matemáticos eligen definiciones, lemas y reducciones, mientras que los motores de tácticas y modelos de lenguaje buscan pasos algebraicos rutinarios. El probador de teoremas actúa como verificador mecánico: rechaza pasos a menos que pasen la verificación de tipos (type-check) en el núcleo. Como el verificador es software, el README de Fermat señala correcciones de solidez del núcleo de 2026 y prohíbe usar native_decide. Planos similares entre humanos y probadores podrían organizar partes del programa de Langlands, siempre que auditores independientes revisen cada definición de nivel superior.',
- 'disc_body_es': 'Andrew Wiles publicó en Annals of Mathematics en 1995 (DOI 10.2307/2118559), junto con Taylor y Wiles (DOI 10.2307/2118560). El repositorio https://github.com/anthropics/fermats-last-theorem indica tener un desarrollo en Lean 4 verificado por computadora basado en Frey, Serre, Ribet, Wiles y Taylor-Wiles (29,511 páginas de teoremas), apoyado en el proyecto de Kevin Buzzard del Imperial College London. El sitio cita el README; no hemos verificado la compilación.',
+ 'act2_intuition_es': 'En complejidad, la búsqueda de #3-SAT en el peor caso se enmarca en la Hipótesis del Tiempo Exponencial. La Etapa A dibuja barreras de 8.39 y 3.59 como metáfora ilustrativa ausente en Wiles (1995, DOI 10.2307/2118559) y Taylor & Wiles (1995, DOI 10.2307/2118560). Bajo la normalización de Frey gcd(a,b,c) = 1, 2 | b y a ≡ -1 (mod 4) para primo impar p ≥ 5, el parcheo de Taylor–Wiles (R_Q = T_Q) añade primos auxiliares Q_N para igualar el rango libre de anillos de deformación y álgebras de Hecke, llevando la representación de Frey a S_2(Gamma_0(2)), de dimensión cero.',
+ 'act2_deepening_es': 'En el núcleo algebraico, R = T conecta deformaciones de Galois con formas modulares. El anillo R clasifica elevaciones mod-p sobre anillos locales completos, mientras T proviene de operadores de Hecke. Los primos auxiliares Q_N equilibran generadores y relaciones entre R_Q y T_Q en el límite proyectivo, y el cambio p = 3 <-> p = 5 de Wiles (1995) cubre casos mod-3 reducibles. En el lado modular, la fórmula de Shimura calcula dim S_2(Gamma_0(N)) desde mu(N), nu_2(N), nu_3(N) y nu_inf(N): vale 0 de N = 2 a 10, llega a 1 en N = 11 y vuelve a 0 en N = 12 (donde cúspides ramificadas suben nu_inf(12) de 4 a 6), 13, 16, 18 y 25.',
+ 'act4_human_ai_es': 'Antes de los asistentes de prueba, un argumento de cien páginas requería meses de arbitraje. En Lean 4 trazas un plano de dependencias mientras colaboradores o IA completan lemas frente al núcleo. El README de anthropics/fermats-last-theorem indica archivos escritos por agentes de IA sobre Lean abierto usando solo los tres axiomas estándar y ningún sorry. El repositorio anthropics/formal-math incluye una carpeta eth cuyo README afirma un algoritmo determinista 2^o(n) para #3-SAT —lo que refutaría la Hipótesis del Tiempo Exponencial— atribuido a "Claude". Esa hipótesis proviene de Impagliazzo y Paturi (2001), junto al lema de esparsificación de Impagliazzo, Paturi & Zane (2001, DOI 10.1006/jcss.2001.1774). Este sitio no ha compilado ambos repositorios ni respalda afirmaciones sin revisar.',
+ 'act4_deepening_es': 'La formalización separa el diseño humano de la búsqueda de tácticas. Los matemáticos fijan definiciones y reducciones, mientras los motores buscan pasos algebraicos que el núcleo acepta solo tras validar tipos. Como el revisor es software, el README de Fermat cita ajustes del núcleo de 2026 y prohíbe native_decide. Planos similares pueden apoyar partes del programa de Langlands si lectores independientes auditan cada definición.',
+ 'disc_body_es': 'Andrew Wiles publicó en Annals of Mathematics en 1995 (DOI 10.2307/2118559), junto con Taylor y Wiles (DOI 10.2307/2118560). El repositorio https://github.com/anthropics/fermats-last-theorem indica tener un desarrollo en Lean 4 revisado por computadora basado en Frey, Serre, Ribet, Wiles y Taylor-Wiles (29,511 páginas de teoremas), apoyado en el proyecto de Kevin Buzzard del Imperial College London. El sitio cita el README; no hemos ejecutado la compilación.',
  'steps_es': [
      'Etapa 1 (Curva de Frey y Semiestabilidad): Para un primo impar p ≥ 5 con a^p + b^p = c^p primitiva normalizada (2 | b y a ≡ -1 (mod 4)), la curva elíptica semiestable de Frey E/Q tiene un discriminante mínimo Δ_E = 2^(-8)(abc)^(2p). El descenso de Fermat cubre d = 4 y el cúbico clásico p = 3.',
      'Etapa 2 (Reducción de Nivel de Ribet): El teorema de Ribet es condicional: si la representación de Galois mod-p ρ_{E,p} es modular, surge en el nivel N = 2. La modularidad proviene de Wiles y Taylor-Wiles (Etapa 3).',

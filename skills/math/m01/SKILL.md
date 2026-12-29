@@ -17,10 +17,10 @@ A plain-text companion to the essay at https://informatico.ai/math/m01/ (`M.01 �
 3. Treat s_3 in the Impagliazzo-Paturi-Zane sparsification bound 2^(s_3 * n) as a worst-case constant; the random 3-SAT threshold alpha_c = 4.26 plays no role in ETH.
 
 ## How it works, in four stages
-- Stage 1 (Frey Curve & Semistability): For odd prime p ≥ 5 with primitive a^p + b^p = c^p normalized so 2 | b and a ≡ -1 (mod 4), Frey's semistable elliptic curve E/Q has minimal discriminant Δ_E = 2^(-8)(abc)^(2p); Fermat descent handles d = 4 and classical cubic descent handles p = 3.
-- Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p Galois representation ρ_{E,p} is modular, then it arises at level N = 2. Modularity itself comes from Wiles and Taylor-Wiles (Stage 3).
-- Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary sets of primes Q_N make comparing R and T tractable. The p = 3 <-> p = 5 switch is Wiles's own argument (Wiles 1995), not part of the Taylor-Wiles paper. The diagram draws barrier heights 8.39 and 3.59 as illustrative model values, not quantities in the papers.
-- Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into weight-2 cusp forms S_2(Γ_0(2)), where Shimura's genus formula gives dim S_2(Γ_0(2)) = 0 (while nonzero forms first appear at N = 11).
+- Stage 1 (Frey Curve & Semistability): For odd prime p ≥ 5 with primitive a^p + b^p = c^p normalized so 2 | b and a ≡ -1 (mod 4), Frey's semistable curve E/Q has minimal discriminant Δ_E = 2^(-8)(abc)^(2p). Fermat descent covers d = 4 and Euler's cubic descent covers p = 3.
+- Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p representation ρ_{E,p} is modular, it arises at level N = 2. Modularity comes from Wiles and Taylor–Wiles (Stage 3).
+- Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary primes Q_N balance generators and relations across R and T. The p = 3 <-> p = 5 switch is Wiles's argument (Wiles 1995). Barrier heights 8.39 and 3.59 are illustrative model values, not paper quantities.
+- Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into S_2(Γ_0(2)), where Shimura's genus formula gives dim S_2(Γ_0(2)) = 0; nonzero forms start at N = 11.
 
 ## Reference values stated in the essay
 - **Exponent Reduction & Frey Curve**: `p = 5 (odd prime ≥ 5): Frey Δ_E = 2⁻⁸(abc)¹⁰ · Ribet level N = 2`
@@ -28,8 +28,13 @@ A plain-text companion to the essay at https://informatico.ai/math/m01/ (`M.01 �
 - **#3-SAT Claim in formal-math/eth (Fixed Text)**: `Fixed Text · 2^o(n) stated by its README (not checked here)`
 - **Lean 4 Repository Statement (Fixed Text)**: `Fixed Text · 29,511 theorems per README (not built here)`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/math/m01/verify_m01_modularity_genus.py
+python skills/math/m01/verify_m01_modularity_genus.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.2307/2118559 (Scite report: https://scite.ai/reports/10.2307/2118559)

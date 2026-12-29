@@ -3276,28 +3276,48 @@ export function initPlateSolvers(scope = document) {
 
       if (slug === "m01") {
         // Folio M.01: Exact Fermat exponent classification (p in [2, 11]) & Shimura genus dim S_2(Gamma_0(N)) (N in [2, 37]).
+        const isEs = (document.documentElement?.getAttribute("lang") || "").toLowerCase().startsWith("es");
         const pRaw = parseFloat(mathPrimeInput.value);
         const nRaw = parseFloat(mathClauseInput.value);
         const pVal = Number.isFinite(pRaw) ? Math.max(2, Math.min(11, Math.round(pRaw))) : 5;
         const nVal = Number.isFinite(nRaw) ? Math.max(2, Math.min(37, Math.round(nRaw))) : 2;
         if (pLabel) pLabel.textContent = `p = ${pVal}`;
         if (cLabel) cLabel.textContent = `N = ${nVal}`;
-        if (inlineP) inlineP.textContent = `p = ${pVal}`;
+        if (inlineP) {
+          inlineP.textContent = `p = ${pVal}`;
+          if (inlineP.getAttribute("role") === "slider") {
+            inlineP.setAttribute("aria-valuenow", String(pVal));
+            inlineP.setAttribute(
+              "aria-valuetext",
+              isEs ? `Exponente de Fermat p = ${pVal}` : `Fermat exponent p = ${pVal}`
+            );
+          }
+        }
 
         const supDigits = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
         const toSup = (num) => String(num).split("").map((ch) => supDigits[ch] || ch).join("");
 
         let expSummary = "";
         if (pVal === 2) {
-          expSummary = "p = 2: 3² + 4² = 5² exists (Pythagorean; Fermat claim starts at p ≥ 3)";
+          expSummary = isEs
+            ? "p = 2: existe 3² + 4² = 5² (pitagórico; Fermat inicia en p ≥ 3)"
+            : "p = 2: 3² + 4² = 5² exists (Pythagorean; Fermat claim starts at p ≥ 3)";
         } else if (pVal === 3) {
-          expSummary = "p = 3: Euler 1770 descent (16 ∤ 2³ blocks Frey 2⁻⁸ scaling; prime p ≥ 5 needed)";
+          expSummary = isEs
+            ? "p = 3: descenso de Euler 1770 (16 ∤ 2³ impide escala 2⁻⁸ de Frey; requiere p ≥ 5)"
+            : "p = 3: Euler 1770 descent (16 ∤ 2³ blocks Frey 2⁻⁸ scaling; prime p ≥ 5 needed)";
         } else if (pVal === 5 || pVal === 7 || pVal === 11) {
-          expSummary = `p = ${pVal} (odd prime ≥ 5): Frey Δ_E = 2⁻⁸(abc)${toSup(2 * pVal)} · Ribet level N = 2`;
+          expSummary = isEs
+            ? `p = ${pVal} (primo impar ≥ 5): Frey Δ_E = 2⁻⁸(abc)${toSup(2 * pVal)} · nivel de Ribet N = 2`
+            : `p = ${pVal} (odd prime ≥ 5): Frey Δ_E = 2⁻⁸(abc)${toSup(2 * pVal)} · Ribet level N = 2`;
         } else if (pVal === 4) {
-          expSummary = "p = 4: Fermat infinite descent on x⁴ + y⁴ = z² (base case d = 4)";
+          expSummary = isEs
+            ? "p = 4: descenso infinito de Fermat en x⁴ + y⁴ = z² (caso base d = 4)"
+            : "p = 4: Fermat infinite descent on x⁴ + y⁴ = z² (base case d = 4)";
         } else if (pVal % 4 === 0) {
-          expSummary = `p = ${pVal}: reduces via (a${toSup(pVal / 4)})⁴ to d = 4 (Fermat infinite descent)`;
+          expSummary = isEs
+            ? `p = ${pVal}: se reduce vía (a${toSup(pVal / 4)})⁴ a d = 4 (descenso infinito de Fermat)`
+            : `p = ${pVal}: reduces via (a${toSup(pVal / 4)})⁴ to d = 4 (Fermat infinite descent)`;
         } else {
           let oddPrime = pVal;
           for (const q of [3, 5, 7, 11]) {
@@ -3307,8 +3327,13 @@ export function initPlateSolvers(scope = document) {
             }
           }
           const kQuot = pVal / oddPrime;
-          const tail = oddPrime === 3 ? "Euler 1770 case" : "Frey–Ribet–Wiles case";
-          expSummary = `p = ${pVal}: reduces via (a${toSup(kQuot)})${toSup(oddPrime)} to odd prime q = ${oddPrime} (${tail})`;
+          if (isEs) {
+            const tailEs = oddPrime === 3 ? "caso Euler 1770" : "caso Frey–Ribet–Wiles";
+            expSummary = `p = ${pVal}: se reduce vía (a${toSup(kQuot)})${toSup(oddPrime)} al primo impar q = ${oddPrime} (${tailEs})`;
+          } else {
+            const tail = oddPrime === 3 ? "Euler 1770 case" : "Frey–Ribet–Wiles case";
+            expSummary = `p = ${pVal}: reduces via (a${toSup(kQuot)})${toSup(oddPrime)} to odd prime q = ${oddPrime} (${tail})`;
+          }
         }
 
         const gcdInt = (a, b) => {
@@ -3376,7 +3401,9 @@ export function initPlateSolvers(scope = document) {
           }
         }
         const dimS2 = Math.floor((12 + mu - 3 * nu2 - 4 * nu3 - 6 * nuInf) / 12);
-        const cuspNote = dimS2 === 0 ? "zero cusp space" : "nonzero cusp forms";
+        const cuspNote = isEs
+          ? (dimS2 === 0 ? "espacio cuspidal nulo" : "formas cuspidales no nulas")
+          : (dimS2 === 0 ? "zero cusp space" : "nonzero cusp forms");
 
         if (barrierOut) {
           barrierOut.textContent = expSummary;
@@ -3385,10 +3412,14 @@ export function initPlateSolvers(scope = document) {
           fluxOut.textContent = `dim S₂(Γ₀(${nVal})) = ${dimS2} (μ = ${mu}, ν₂ = ${nu2}, ν₃ = ${nu3}, ν_∞ = ${nuInf}; ${cuspNote})`;
         }
         if (ethOut) {
-          ethOut.textContent = "Fixed Text · 2^o(n) stated by its README (not checked here)";
+          ethOut.textContent = isEs
+            ? "Texto fijo · 2^o(n) según su README (no revisado aquí)"
+            : "Fixed Text · 2^o(n) stated by its README (not checked here)";
         }
         if (qedOut) {
-          qedOut.textContent = "Fixed Text · 29,511 theorems per README (not built here)";
+          qedOut.textContent = isEs
+            ? "Texto fijo · 29,511 teoremas según su README (no compilado aquí)"
+            : "Fixed Text · 29,511 theorems per README (not built here)";
         }
         if (qedBox) qedBox.setAttribute("data-alert", "false");
         const stage5Dot = document.getElementById("tp-svg-stage-5");
@@ -3400,6 +3431,26 @@ export function initPlateSolvers(scope = document) {
           const closesAtZero = pVal >= 3 && dimS2 === 0;
           stage5Dot.setAttribute("fill", closesAtZero ? "var(--tp-verdigris)" : "var(--tp-minium)");
           stage5Dot.setAttribute("r", dimS2 === 0 ? "7" : "9");
+        }
+        const svgTitle = document.getElementById("tp-math-svg-title");
+        const svgNote = document.getElementById("tp-m01-svg-note");
+        const peakUnbridged = document.getElementById("tp-m01-peak-unbridged");
+        const peakBridged = document.getElementById("tp-m01-peak-bridged");
+        if (svgTitle) {
+          svgTitle.textContent = isEs
+            ? "Diagrama de cinco etapas de modularidad de Fermat y cierre cuspidal en nivel dos (ilustración, no datos)"
+            : "Five-stage Fermat modularity barrier diagram and level-two cusp-space closure (illustration, not data)";
+        }
+        if (svgNote) svgNote.textContent = isEs ? "Ilustración, no datos" : "Illustration, not data";
+        if (peakUnbridged) {
+          peakUnbridged.textContent = isEs
+            ? "Pico sin puente: 8.39 (valor ilustrativo)"
+            : "Unbridged peak: 8.39 (model value)";
+        }
+        if (peakBridged) {
+          peakBridged.textContent = isEs
+            ? "Pico con puente: 3.59 (valor ilustrativo)"
+            : "Bridged peak: 3.59 (model value)";
         }
         syncSvgStageTelemetry("m01", `${expSummary} · dim S₂(Γ₀(${nVal})) = ${dimS2}`);
         return;

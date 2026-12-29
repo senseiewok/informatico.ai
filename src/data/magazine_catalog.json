@@ -6149,9 +6149,9 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.5",
         "status_badge": "REDATED REV 1.5",
-        "primary_kernel": "tools/folios/math/m01.py",
-        "kernel_verdict": "Not independently verified",
-        "kernel_verdict_es": "Sin verificación independiente",
+        "primary_kernel": "skills/math/m01/verify_m01_modularity_genus.py",
+        "kernel_verdict": "Checked against stdlib Fermat exponent & Shimura genus script",
+        "kernel_verdict_es": "Comprobado con el script stdlib de exponentes de Fermat y género de Shimura",
         "colophon": {
           "identifier": "M.01 · Modularity & Counting",
           "kernels": "FLT · Taylor-Wiles R=T · #3-SAT sparsification",
@@ -6177,27 +6177,35 @@
           }
         ],
         "steps": [
-          "Stage 1 (Frey Curve & Semistability): For odd prime p ≥ 5 with primitive a^p + b^p = c^p normalized so 2 | b and a ≡ -1 (mod 4), Frey's semistable elliptic curve E/Q has minimal discriminant Δ_E = 2^(-8)(abc)^(2p); Fermat descent handles d = 4 and classical cubic descent handles p = 3.",
-          "Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p Galois representation ρ_{E,p} is modular, then it arises at level N = 2. Modularity itself comes from Wiles and Taylor-Wiles (Stage 3).",
-          "Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary sets of primes Q_N make comparing R and T tractable. The p = 3 <-> p = 5 switch is Wiles's own argument (Wiles 1995), not part of the Taylor-Wiles paper. The diagram draws barrier heights 8.39 and 3.59 as illustrative model values, not quantities in the papers.",
-          "Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into weight-2 cusp forms S_2(Γ_0(2)), where Shimura's genus formula gives dim S_2(Γ_0(2)) = 0 (while nonzero forms first appear at N = 11)."
+          "Stage 1 (Frey Curve & Semistability): For odd prime p ≥ 5 with primitive a^p + b^p = c^p normalized so 2 | b and a ≡ -1 (mod 4), Frey's semistable curve E/Q has minimal discriminant Δ_E = 2^(-8)(abc)^(2p). Fermat descent covers d = 4 and Euler's cubic descent covers p = 3.",
+          "Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p representation ρ_{E,p} is modular, it arises at level N = 2. Modularity comes from Wiles and Taylor–Wiles (Stage 3).",
+          "Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary primes Q_N balance generators and relations across R and T. The p = 3 <-> p = 5 switch is Wiles's argument (Wiles 1995). Barrier heights 8.39 and 3.59 are illustrative model values, not paper quantities.",
+          "Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into S_2(Γ_0(2)), where Shimura's genus formula gives dim S_2(Γ_0(2)) = 0; nonzero forms start at N = 11."
         ],
         "readouts": [
           {
             "label": "Exponent Reduction & Frey Curve",
-            "value": "p = 5 (odd prime ≥ 5): Frey Δ_E = 2⁻⁸(abc)¹⁰ · Ribet level N = 2"
+            "label_es": "Reducción del Exponente y Curva de Frey",
+            "value": "p = 5 (odd prime ≥ 5): Frey Δ_E = 2⁻⁸(abc)¹⁰ · Ribet level N = 2",
+            "value_es": "p = 5 (primo impar ≥ 5): Frey Δ_E = 2⁻⁸(abc)¹⁰ · nivel de Ribet N = 2"
           },
           {
             "label": "Weight-2 Cusp Space dim S₂(Γ₀(N))",
-            "value": "dim S₂(Γ₀(2)) = 0 (μ = 3, ν₂ = 1, ν₃ = 0, ν_∞ = 2; zero cusp space)"
+            "label_es": "Espacio Cuspidal de Peso 2 dim S₂(Γ₀(N))",
+            "value": "dim S₂(Γ₀(2)) = 0 (μ = 3, ν₂ = 1, ν₃ = 0, ν_∞ = 2; zero cusp space)",
+            "value_es": "dim S₂(Γ₀(2)) = 0 (μ = 3, ν₂ = 1, ν₃ = 0, ν_∞ = 2; espacio cuspidal nulo)"
           },
           {
             "label": "#3-SAT Claim in formal-math/eth (Fixed Text)",
-            "value": "Fixed Text · 2^o(n) stated by its README (not checked here)"
+            "label_es": "Afirmación #3-SAT en formal-math/eth (Texto fijo)",
+            "value": "Fixed Text · 2^o(n) stated by its README (not checked here)",
+            "value_es": "Texto fijo · 2^o(n) según su README (no revisado aquí)"
           },
           {
             "label": "Lean 4 Repository Statement (Fixed Text)",
-            "value": "Fixed Text · 29,511 theorems per README (not built here)"
+            "label_es": "Declaración del Repositorio Lean 4 (Texto fijo)",
+            "value": "Fixed Text · 29,511 theorems per README (not built here)",
+            "value_es": "Texto fijo · 29,511 teoremas según su README (no compilado aquí)"
           }
         ],
         "sidenote_1": {
