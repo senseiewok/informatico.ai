@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
+from html.parser import HTMLParser
 import json
 import math
 import shutil
@@ -14,7 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "skills" / "essays" / "capillary-wicking-kelvin-hysteresis-sieve"))
 
+import build_cross_scale_essays  # noqa: E402
 from folios.essays.e24_capillary_wicking_kelvin_hysteresis_sieve import (  # noqa: E402
+    ESSAY,
     _filter_elan_shim_output,
     evaluate_cohan_hysteresis,
     evaluate_two_bubble_inversion,
@@ -123,20 +126,77 @@ class ES24VerifierParityTests(unittest.TestCase):
             evaluate_cohan_hysteresis(0)
         self.assertIn("sorry", _filter_elan_shim_output("warning: failed to query latest release\nfile.lean:1: warning: uses 'sorry'"))
 
+    def test_verifier_catches_mutated_printed_table_cell(self) -> None:
+        sec_g2 = next(s for s in ESSAY["sections"] if s["id"] == "sec-gate2")
+        t2 = next(b for b in sec_g2["blocks"] if b["type"] == "table")
+        orig = t2["rows"][0][3]
+        t2["rows"][0][3] = ("0.9999", "0.9999")
+        try:
+            with self.assertRaisesRegex(AssertionError, r"Table 2 row 0 ratio mismatch"):
+                run_verification(planted_defect=False)
+        finally:
+            t2["rows"][0][3] = orig
+
     def test_node_esm_observatory_and_playground_parity_and_strict_csp(self) -> None:
         node_bin = shutil.which("node")
         if not node_bin:
             self.skipTest("node executable not available")
+
+        class _InstParser(HTMLParser):
+            def __init__(self) -> None:
+                super().__init__()
+                self.inputs: dict[str, dict[str, str]] = {}
+                self.reads: dict[str, dict[str, str]] = {}
+                self.svg_attrs: dict[str, str] = {}
+                self.ck_attrs: dict[str, dict[str, str]] = {}
+                self._active_read: str | None = None
+
+            def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+                amap = {k: (v if v is not None else "") for k, v in attrs}
+                if tag == "svg" and "tp-essay-svg" in amap.get("class", ""):
+                    self.svg_attrs = amap
+                if "data-cs-input" in amap:
+                    self.inputs[amap["data-cs-input"]] = amap
+                if "data-cs-read" in amap:
+                    rn = amap["data-cs-read"]
+                    self.reads[rn] = dict(amap, text="")
+                    self._active_read = rn
+                for k in amap:
+                    if k.startswith("data-ck-"):
+                        self.ck_attrs[f"[{k}]"] = amap
+
+            def handle_data(self, data: str) -> None:
+                if self._active_read is not None:
+                    self.reads[self._active_read]["text"] += data
+
+            def handle_endtag(self, tag: str) -> None:
+                self._active_read = None
+
+        p_en = _InstParser()
+        p_en.feed(build_cross_scale_essays.render_instrument(ESSAY, is_es=False))
+        p_es = _InstParser()
+        p_es.feed(build_cross_scale_essays.render_instrument(ESSAY, is_es=True))
+        self.assertEqual(set(p_en.inputs), {"pore_r", "cos_th", "log_t", "rh_cond"})
+        self.assertEqual(p_es.svg_attrs.get("aria-label"), p_es.svg_attrs.get("data-aria-es"))
+
+        ssr_payload = json.dumps({
+            "inputs": p_en.inputs,
+            "reads": p_en.reads,
+            "svg": p_en.svg_attrs,
+            "ck": p_en.ck_attrs,
+        })
         js_probe = r"""
 import { initCrossScaleEssays } from "./src/modules/cross-scale-essays.mjs";
 import { PLAYGROUNDS } from "./src/modules/playgrounds-essays.mjs";
 
-function makeEl(attrs = {}, initVal = "") {
+const SSR = JSON.parse(process.env.ES24_SSR_JSON);
+
+function makeEl(attrs = {}, initVal = "", initText = "") {
   const map = new Map(Object.entries(attrs));
   const listeners = new Map();
   const el = {
     value: initVal,
-    textContent: "",
+    textContent: initText,
     getAttribute: (k) => (map.has(k) ? map.get(k) : null),
     setAttribute: (k, v) => { map.set(k, String(v)); },
     hasAttribute: (k) => map.has(k),
@@ -147,29 +207,16 @@ function makeEl(attrs = {}, initVal = "") {
   return el;
 }
 
-const poreInput = makeEl({ "data-cs-input": "pore_r" }, "0.25");
-const cosInput = makeEl({ "data-cs-input": "cos_th" }, "1.00");
-const logtInput = makeEl({ "data-cs-input": "log_t" }, "0.34");
-const rhInput = makeEl({ "data-cs-input": "rh_cond" }, "0.80");
+const svgRoot = makeEl(SSR.svg);
+const poreInput = makeEl(SSR.inputs.pore_r, SSR.inputs.pore_r.value);
+const cosInput = makeEl(SSR.inputs.cos_th, SSR.inputs.cos_th.value);
+const logtInput = makeEl(SSR.inputs.log_t, SSR.inputs.log_t.value);
+const rhInput = makeEl(SSR.inputs.rh_cond, SSR.inputs.rh_cond.value);
 const koBtn = makeEl({ "data-cs-knockout": "" });
 const statusEl = makeEl({ "data-cs-status": "" });
-const svgEls = {
-  "[data-ck-wide-ceiling]": makeEl(),
-  "[data-ck-wide-curve]": makeEl(),
-  "[data-ck-time-line]": makeEl(),
-  "[data-ck-narrow-curve]": makeEl(),
-  "[data-ck-wide-dot]": makeEl(),
-  "[data-ck-narrow-dot]": makeEl(),
-  "[data-ck-pull-curve]": makeEl(),
-  "[data-ck-spd-curve]": makeEl(),
-  "[data-ck-pull-dot]": makeEl(),
-  "[data-ck-spd-dot]": makeEl(),
-  "[data-ck-cohan-curve]": makeEl(),
-  "[data-ck-gap-line]": makeEl(),
-  "[data-ck-cohan-dot]": makeEl(),
-};
-const readNames = ["pore_r", "cos_th", "log_t", "rh_cond", "race_svg", "ps_svg", "cohan_svg", "g1_gate", "g2_gate", "g3_gate"];
-const readEls = readNames.map((n) => makeEl({ "data-cs-read": n }));
+const svgEls = Object.fromEntries(Object.entries(SSR.ck).map(([sel, attrs]) => [sel, makeEl(attrs)]));
+const readNames = Object.keys(SSR.reads);
+const readEls = readNames.map((n) => makeEl(SSR.reads[n], "", SSR.reads[n].text));
 const byRead = Object.fromEntries(readNames.map((n, i) => [n, readEls[i]]));
 
 const instRoot = {
@@ -178,6 +225,7 @@ const instRoot = {
   setAttribute(k, v) { this.attrs.set(k, String(v)); },
   hasAttribute(k) { return this.attrs.has(k); },
   querySelector(sel) {
+    if (sel === ".tp-essay-svg") return svgRoot;
     if (sel === '[data-cs-input="pore_r"]') return poreInput;
     if (sel === '[data-cs-input="cos_th"]') return cosInput;
     if (sel === '[data-cs-input="log_t"]') return logtInput;
@@ -200,9 +248,26 @@ globalThis.document = {
 };
 
 initCrossScaleEssays(globalThis.document);
+const bootReads = Object.fromEntries(readNames.map((n) => [n, byRead[n].textContent]));
 const out = {
-  en_default: { g1: byRead.g1_gate.textContent, g2: byRead.g2_gate.textContent, g3: byRead.g3_gate.textContent, cohan: byRead.cohan_svg.textContent },
+  boot_reads: bootReads,
+  en_default: {
+    g1: byRead.g1_gate.textContent,
+    g2: byRead.g2_gate.textContent,
+    g3: byRead.g3_gate.textContent,
+    race: byRead.race_svg.textContent,
+    cohan: byRead.cohan_svg.textContent,
+    wideDotCy: svgEls["[data-ck-wide-dot]"].getAttribute("cy"),
+    narrowDotCy: svgEls["[data-ck-narrow-dot]"].getAttribute("cy"),
+  },
 };
+
+// Empty-string clampNum fallback test
+cosInput.value = "   ";
+rhInput.value = "";
+cosInput.fire("input");
+out.empty_fallback = { cos: byRead.cos_th.textContent, rh: byRead.rh_cond.textContent, g2: byRead.g2_gate.textContent };
+rhInput.value = "0.80";
 
 // Test neutral wetting (c = 0.00) and hydrophobic mode (c = -0.50) + wideCurve/pullCurve reactivity
 cosInput.value = "0.00";
@@ -230,11 +295,31 @@ out.en_hydrophobic_defect = {
 };
 koBtn.fire("click");
 
-// Test Spanish toggle + defect toggle
+// Non-default pore_r=1.00 (unit pore EQUAL + agrees at rho=1), log_t=0.60, rh_cond=0.50
 cosInput.value = "1.00";
-cosInput.fire("input");
+poreInput.value = "1.00";
+logtInput.value = "0.60";
+rhInput.value = "0.50";
+poreInput.fire("input");
+koBtn.fire("click");
+out.en_unit_defect = {
+  race: byRead.race_svg.textContent,
+  g1: byRead.g1_gate.textContent,
+  g2: byRead.g2_gate.textContent,
+  g3: byRead.g3_gate.textContent,
+  status: statusEl.textContent,
+};
+koBtn.fire("click");
+poreInput.value = "0.25";
+logtInput.value = "0.34";
+rhInput.value = "0.80";
+poreInput.fire("input");
+
+// Test Spanish toggle + SVG aria-label sync + defect toggle
 globalThis.document.documentElement.lang = "es-MX";
 winListeners.forEach(([ev, fn]) => { if (ev === "tp-lang-change") fn(); });
+out.es_boot_reads = Object.fromEntries(readNames.map((n) => [n, byRead[n].textContent]));
+out.es_svg_aria = svgRoot.getAttribute("aria-label");
 out.es_default = { g1: byRead.g1_gate.textContent, g3: byRead.g3_gate.textContent };
 koBtn.fire("click");
 out.es_defect = { g1: byRead.g1_gate.textContent, g2: byRead.g2_gate.textContent, g3: byRead.g3_gate.textContent, state: statusEl.getAttribute("data-state") };
@@ -285,9 +370,11 @@ out.pg_paradox_145 = lastInsight;
 
 console.log(JSON.stringify(out));
 """
+        env = dict(subprocess.os.environ, ES24_SSR_JSON=ssr_payload)
         res = subprocess.run(
             [node_bin, "--input-type=module", "-e", js_probe],
             cwd=str(ROOT),
+            env=env,
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -295,20 +382,41 @@ console.log(JSON.stringify(out));
         )
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         data = json.loads(res.stdout)
+        for rn, info in p_en.reads.items():
+            self.assertEqual(data["boot_reads"][rn], info["data-en"], f"SSR EN drift on {rn}")
+            self.assertEqual(data["es_boot_reads"][rn], info["data-es"], f"SSR es-MX drift on {rn}")
+        self.assertEqual(data["es_svg_aria"], p_en.svg_attrs["data-aria-es"])
         self.assertIn("4.00× suction", data["en_default"]["g1"])
-        self.assertIn("0.50× speed", data["en_default"]["g2"])
+        self.assertEqual(data["en_default"]["g2"], "0.50× speed · h_n/h_w = 1.00")
         self.assertIn("64.0%", data["en_default"]["g3"])
+        self.assertEqual(data["en_default"]["race"], "h_w=0.957 h_n=0.957 (t̃=2.19 CROSS)")
+        self.assertEqual(data["en_default"]["cohan"], "RH: 80%→64% (Δ=16%)")
+        self.assertEqual(data["en_default"]["wideDotCy"], "204.5")
+        self.assertEqual(data["en_default"]["narrowDotCy"], "204.5")
+        self.assertIn("1.00 (wetting)", data["empty_fallback"]["cos"])
+        self.assertIn("80% (r ≈ 2.42 nm)", data["empty_fallback"]["rh"])
+        self.assertIn("h_n/h_w = 1.00", data["empty_fallback"]["g2"])
         self.assertIn("neutral", data["en_neutral"]["g1"])
         self.assertIn("flat meniscus", data["en_neutral"]["race"])
         self.assertEqual(data["en_neutral"]["wideCeilY"], "250.0")
         self.assertIn("-2.00× hydrophobic barrier", data["en_hydrophobic"]["g1"])
         self.assertIn("Gate 2 inactive", data["en_hydrophobic"]["g2"])
         self.assertNotIn("crossover", data["en_hydrophobic"]["logt"])
+        self.assertIn("304.0,91.6", data["en_hydrophobic"]["pullPts"])
         self.assertIn("DEFECT", data["en_hydrophobic_defect"]["g1"])
-        self.assertNotIn("0.00× speed instead of 0.00×", data["en_hydrophobic_defect"]["status"])
+        self.assertEqual(data["en_hydrophobic_defect"]["ps"], "DEF: ΔP=-0.50 (true -2.00)")
+        self.assertNotIn("0.00× speed vs. 0.00×", data["en_hydrophobic_defect"]["status"])
+        self.assertIn("Gate 2 inactive", data["en_hydrophobic_defect"]["status"])
+        self.assertEqual(data["en_unit_defect"]["race"], "h_w=0.993 h_n=0.993 (t̃=3.98 EQUAL)")
+        self.assertIn("agrees at ρ=1", data["en_unit_defect"]["g1"])
+        self.assertIn("agrees at ρ=1", data["en_unit_defect"]["g2"])
+        self.assertIn("DEFECT rev. 50.0% (true 25.0%)", data["en_unit_defect"]["g3"])
+        self.assertIn("agree at unit radius", data["en_unit_defect"]["status"])
         self.assertIn("4.00× succión", data["es_default"]["g1"])
         self.assertIn("64.0%", data["es_default"]["g3"])
-        self.assertIn("DEFECTO", data["es_defect"]["g1"])
+        self.assertIn("DEFECTO 1.00× (oculta 4.00×)", data["es_defect"]["g1"])
+        self.assertIn("DEFECTO 2.00× (real 0.50×)", data["es_defect"]["g2"])
+        self.assertIn("DEFECTO rev. 80.0% (real 64.0%)", data["es_defect"]["g3"])
         self.assertEqual(data["es_defect"]["state"], "defect")
         self.assertIn("200.00", data["pg_race_200"]["fmtBefore"])
         self.assertIn("3.934", data["pg_race_200"]["insight"])

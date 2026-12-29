@@ -101,7 +101,70 @@ def _check_bilingual_parity() -> dict[str, int]:
                     _pair(en_row, es_row, f"section.{sec['id']}.table.row")
     for sn in ESSAY["sidenotes"]:
         _pair(sn["en"], sn["es"], f"sidenote.{sn['label_en']}")
+    for src in ESSAY["sources"]:
+        _pair(src["role_en"], src["role_es"], f"source.{src['id']}.role")
     return {"checked_blocks": checked_blocks}
+
+
+def _check_printed_essay_values() -> None:
+    """Assert printed Table 1-3 cells and Section III prose benchmarks in ESSAY against live solvers."""
+    sec_by_id = {sec["id"]: sec for sec in ESSAY["sections"]}
+
+    # Table 1 (Gate 1 Young-Laplace & planted defect)
+    t1 = next(b for b in sec_by_id["sec-gate1"]["blocks"] if b["type"] == "table")
+    g1_specs = (
+        (Fraction(1, 1), Fraction(1, 1)),
+        (Fraction(1, 2), Fraction(1, 1)),
+        (Fraction(1, 4), Fraction(1, 1)),
+        (Fraction(1, 4), Fraction(1, 2)),
+        (Fraction(1, 4), Fraction(-1, 2)),
+    )
+    _require(len(t1["rows"]) == len(g1_specs), "Table 1 row count mismatch")
+    for idx, ((rho_f, cos_f), row) in enumerate(zip(g1_specs, t1["rows"])):
+        clean = evaluate_young_laplace_jurin(rho_f, cos_f, planted_defect=False)
+        bad = evaluate_young_laplace_jurin(rho_f, cos_f, planted_defect=True)
+        exp_clean = f"{clean['pressure_ratio_exact']} ({float(clean['pressure_ratio']):.2f}×)".replace("-", "−")
+        exp_bad_prefix = f"{float(bad['reported_pressure_ratio']):.2f}×".replace("-", "−")
+        _require(row[2][0] == exp_clean and row[2][1] == exp_clean, f"Table 1 row {idx} exact cell mismatch: {row[2]}")
+        _require(row[4][0].startswith(exp_bad_prefix) and row[4][1].startswith(exp_bad_prefix),
+                 f"Table 1 row {idx} planted-defect cell mismatch: {row[4]}")
+
+    # Section III prose benchmark at t_tilde = 2.00 + Table 2 (Gate 2 gravity race)
+    g2_paras = [b for b in sec_by_id["sec-gate2"]["blocks"] if b["type"] == "p"]
+    hw_2 = f"{solve_washburn_gravity_u(2.0):.4f}"
+    hn_2 = f"{4.0 * solve_washburn_gravity_u(2.0 / 64.0):.4f}"
+    _require(hw_2 in g2_paras[1]["en"] and hn_2 in g2_paras[1]["en"],
+             f"Section III EN prose missing t_tilde=2.00 benchmarks ({hw_2}, {hn_2})")
+    _require(hw_2 in g2_paras[1]["es"] and hn_2 in g2_paras[1]["es"],
+             f"Section III es-MX prose missing t_tilde=2.00 benchmarks ({hw_2}, {hn_2})")
+
+    t2 = next(b for b in sec_by_id["sec-gate2"]["blocks"] if b["type"] == "table")
+    cross = find_wide_narrow_crossover(0.25)
+    t2_times = (0.10, 0.50, 1.00, cross["t_cross"], 4.00, 10.00, 50.00, 200.00)
+    _require(len(t2["rows"]) == len(t2_times), "Table 2 row count mismatch")
+    for idx, (tv, row) in enumerate(zip(t2_times, t2["rows"])):
+        hw = solve_washburn_gravity_u(tv)
+        hn = 4.0 * solve_washburn_gravity_u(tv / 64.0)
+        rat = hn / hw
+        _require(row[0][0].startswith(f"{tv:.4f}") and row[0][1].startswith(f"{tv:.4f}"), f"Table 2 row {idx} time mismatch")
+        _require(row[1][0] == f"{hw:.4f}" and row[1][1] == f"{hw:.4f}", f"Table 2 row {idx} h_w mismatch")
+        _require(row[2][0] == f"{hn:.4f}" and row[2][1] == f"{hn:.4f}", f"Table 2 row {idx} h_n mismatch")
+        _require(row[3][0] == f"{rat:.4f}" and row[3][1] == f"{rat:.4f}", f"Table 2 row {idx} ratio mismatch")
+
+    # Table 3 (Gate 3 Cohan hysteresis & continuum water scale)
+    t3 = next(b for b in sec_by_id["sec-gate3"]["blocks"] if b["type"] == "table")
+    t3_specs = (Fraction(9, 10), Fraction(4, 5), Fraction(3, 5), Fraction(1, 2))
+    _require(len(t3["rows"]) == len(t3_specs), "Table 3 row count mismatch")
+    for idx, (xf, row) in enumerate(zip(t3_specs, t3["rows"])):
+        cr = evaluate_cohan_hysteresis(xf, planted_defect=False)
+        ev_str = f"{cr['rh_evap_exact']} ({round(float(cr['rh_evap']) * 100)}%)"
+        gap_pct = f"{cr['gap_exact']} ({round(float(cr['gap']) * 100)}%"
+        rk_str = f"{float(cr['r_over_rk']):.4f}"
+        rnm_prefix = f"{float(cr['continuum_r_nm_293k']):.2f} nm"
+        _require(row[1][0] == ev_str and row[1][1] == ev_str, f"Table 3 row {idx} RH_evap mismatch")
+        _require(row[2][0].startswith(gap_pct) and row[2][1].startswith(gap_pct), f"Table 3 row {idx} gap mismatch")
+        _require(row[3][0] == rk_str and row[3][1] == rk_str, f"Table 3 row {idx} r/r_K mismatch")
+        _require(row[4][0].startswith(rnm_prefix) and row[4][1].startswith(rnm_prefix), f"Table 3 row {idx} r_nm mismatch")
 
 
 def _check_cached_dois() -> int:
@@ -174,40 +237,44 @@ def run_verification(
     _require(cross["residual"] < 1e-12, f"Crossover residual too large: {cross['residual']}")
 
     expected_race = (
-        (0.10, 0.3832, 0.2195),
-        (0.50, 0.6983, 0.4794),
-        (1.00, 0.8414, 0.6661),
-        (4.00, 0.9932, 1.2527),
-        (10.00, 1.0000, 1.8403),
-        (50.00, 1.0000, 3.1712),
-        (200.00, 1.0000, 3.9343),
+        (0.10, 0.3832, 0.2195, 0.5727),
+        (0.50, 0.6983, 0.4794, 0.6865),
+        (1.00, 0.8414, 0.6661, 0.7916),
+        (2.00, 0.9475, 0.9185, 0.9693),
+        (4.00, 0.9932, 1.2527, 1.2612),
+        (10.00, 1.0000, 1.8403, 1.8403),
+        (50.00, 1.0000, 3.1712, 3.1712),
+        (200.00, 1.0000, 3.9343, 3.9343),
     )
-    for t_val, hw_exp, hn_exp in expected_race:
+    for t_val, hw_exp, hn_exp, rat_exp in expected_race:
         hw = solve_washburn_gravity_u(t_val)
         hn = 4.0 * solve_washburn_gravity_u(t_val / 64.0)
         _require(abs(hw - hw_exp) < 1e-4, f"Wide pore h_w({t_val}) mismatch: {hw} vs {hw_exp}")
         _require(abs(hn - hn_exp) < 1e-4, f"Narrow pore h_n({t_val}) mismatch: {hn} vs {hn_exp}")
+        _require(abs((hn / hw) - rat_exp) < 1e-4, f"Race ratio h_n/h_w({t_val}) mismatch: {hn / hw} vs {rat_exp}")
 
     # 3. Gate 3: Kelvin continuum water length & Cohan open-cylinder hysteresis
     rk_nm = water_kelvin_length_nm()
     _require(abs(rk_nm - 1.078238) < 1e-4, f"Water Kelvin length mismatch: {rk_nm}")
     expected_cohan = (
-        (Fraction(9, 10), "81/100", "9/100", 5.12),
-        (Fraction(4, 5), "16/25", "4/25", 2.42),
-        (Fraction(3, 5), "9/25", "6/25", 1.06),
-        (Fraction(1, 2), "1/4", "1/4", 0.78),
+        (Fraction(9, 10), "81/100", "9/100", 4.7456, 5.12),
+        (Fraction(4, 5), "16/25", "4/25", 2.2407, 2.42),
+        (Fraction(3, 5), "9/25", "6/25", 0.9788, 1.06),
+        (Fraction(1, 2), "1/4", "1/4", 0.7213, 0.78),
     )
-    for x_val, evap_exp, gap_exp, r_nm_exp in expected_cohan:
+    for x_val, evap_exp, gap_exp, r_rk_exp, r_nm_exp in expected_cohan:
         c_res = evaluate_cohan_hysteresis(x_val, planted_defect=d3)
         _require(c_res["rh_evap_exact"] == evap_exp, f"Cohan RH_evap({x_val}) mismatch")
         _require(c_res["gap_exact"] == gap_exp, f"Cohan gap({x_val}) mismatch")
+        _require(abs(float(c_res["r_over_rk"]) - r_rk_exp) < 1e-4, f"Cohan r/r_K({x_val}) mismatch")
         _require(abs(float(c_res["continuum_r_nm_293k"]) - r_nm_exp) < 0.01, f"Continuum r_nm({x_val}) mismatch")
         _require(bool(c_res["has_hysteresis_gap"]) and abs(float(c_res["reported_gap"]) - float(c_res["gap"])) < 1e-12,
                  "gate3_cohan_hysteresis failed: reversible defect erased squared hysteresis gap")
 
     if IN_REPO:
-        # 4. Bilingual parity & cached DOIs
+        # 4. Bilingual parity, printed table/prose benchmarks & cached DOIs
         bilingual = _check_bilingual_parity()
+        _check_printed_essay_values()
         doi_count = _check_cached_dois()
 
     # 5. Lean 4 companion

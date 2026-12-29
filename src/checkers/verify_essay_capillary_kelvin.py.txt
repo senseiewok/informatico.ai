@@ -499,33 +499,36 @@ def run_verification(
     _require(cross["residual"] < 1e-12, f"Crossover residual too large: {cross['residual']}")
 
     expected_race = (
-        (0.10, 0.3832, 0.2195),
-        (0.50, 0.6983, 0.4794),
-        (1.00, 0.8414, 0.6661),
-        (4.00, 0.9932, 1.2527),
-        (10.00, 1.0000, 1.8403),
-        (50.00, 1.0000, 3.1712),
-        (200.00, 1.0000, 3.9343),
+        (0.10, 0.3832, 0.2195, 0.5727),
+        (0.50, 0.6983, 0.4794, 0.6865),
+        (1.00, 0.8414, 0.6661, 0.7916),
+        (2.00, 0.9475, 0.9185, 0.9693),
+        (4.00, 0.9932, 1.2527, 1.2612),
+        (10.00, 1.0000, 1.8403, 1.8403),
+        (50.00, 1.0000, 3.1712, 3.1712),
+        (200.00, 1.0000, 3.9343, 3.9343),
     )
-    for t_val, hw_exp, hn_exp in expected_race:
+    for t_val, hw_exp, hn_exp, rat_exp in expected_race:
         hw = solve_washburn_gravity_u(t_val)
         hn = 4.0 * solve_washburn_gravity_u(t_val / 64.0)
         _require(abs(hw - hw_exp) < 1e-4, f"Wide pore h_w({t_val}) mismatch: {hw} vs {hw_exp}")
         _require(abs(hn - hn_exp) < 1e-4, f"Narrow pore h_n({t_val}) mismatch: {hn} vs {hn_exp}")
+        _require(abs((hn / hw) - rat_exp) < 1e-4, f"Race ratio h_n/h_w({t_val}) mismatch: {hn / hw} vs {rat_exp}")
 
     # 3. Gate 3: Kelvin continuum water length & Cohan open-cylinder hysteresis
     rk_nm = water_kelvin_length_nm()
     _require(abs(rk_nm - 1.078238) < 1e-4, f"Water Kelvin length mismatch: {rk_nm}")
     expected_cohan = (
-        (Fraction(9, 10), "81/100", "9/100", 5.12),
-        (Fraction(4, 5), "16/25", "4/25", 2.42),
-        (Fraction(3, 5), "9/25", "6/25", 1.06),
-        (Fraction(1, 2), "1/4", "1/4", 0.78),
+        (Fraction(9, 10), "81/100", "9/100", 4.7456, 5.12),
+        (Fraction(4, 5), "16/25", "4/25", 2.2407, 2.42),
+        (Fraction(3, 5), "9/25", "6/25", 0.9788, 1.06),
+        (Fraction(1, 2), "1/4", "1/4", 0.7213, 0.78),
     )
-    for x_val, evap_exp, gap_exp, r_nm_exp in expected_cohan:
+    for x_val, evap_exp, gap_exp, r_rk_exp, r_nm_exp in expected_cohan:
         c_res = evaluate_cohan_hysteresis(x_val, planted_defect=d3)
         _require(c_res["rh_evap_exact"] == evap_exp, f"Cohan RH_evap({x_val}) mismatch")
         _require(c_res["gap_exact"] == gap_exp, f"Cohan gap({x_val}) mismatch")
+        _require(abs(float(c_res["r_over_rk"]) - r_rk_exp) < 1e-4, f"Cohan r/r_K({x_val}) mismatch")
         _require(abs(float(c_res["continuum_r_nm_293k"]) - r_nm_exp) < 0.01, f"Continuum r_nm({x_val}) mismatch")
         _require(bool(c_res["has_hysteresis_gap"]) and abs(float(c_res["reported_gap"]) - float(c_res["gap"])) < 1e-12,
                  "gate3_cohan_hysteresis failed: reversible defect erased squared hysteresis gap")

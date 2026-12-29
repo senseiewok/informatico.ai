@@ -11,6 +11,7 @@ import hashlib
 import html
 import json
 import math
+import re
 import struct
 import sys
 import zlib
@@ -1835,7 +1836,7 @@ def generate_essay_plates() -> dict[str, str]:
     _fill_rect(b24, w, h, 36, 36, 582, 594, vellum)
     _fill_rect(b24, w, h, 618, 36, 1164, 304, vellum)
     _fill_rect(b24, w, h, 618, 326, 1164, 594, vellum)
-    # Left Zone: Wide (rho_w = 1, blue) vs. Quarter-Radius (rho_n = 1/4, green) gravity-restrained race on log10(t_tilde) in [-1.5, 2.3]
+    # Left Zone: Wide (rho_w = 1, blue) vs. Quarter-Radius (rho_n = 1/4, green) gravity-restrained race on log10(t_tilde) in [-1.5, 2.35]
     # Plus two-tube glass capillary inset at upper-left showing wide low meniscus vs. narrow high meniscus
     lx0, lx1, ly0, ly1 = 76.0, 548.0, 76.0, 556.0
     for gx in range(135, 550, 78):
@@ -3558,7 +3559,7 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <div class="tp-essay-obs-grid">
         <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
           <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
-          <text x="24" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="1 · Gravity Race: Wide (ρ=1) vs. Narrow (ρ_n)" data-es="1 · Carrera con Gravedad: Ancho (ρ=1) vs. Fino">1 · Gravity Race: Wide (ρ=1) vs. Narrow (ρ_n)</text>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="11" font-weight="700" data-en="1 · Gravity Race: ρ=1 vs. Narrow ρ_r" data-es="1 · Carrera: Ancho ρ=1 vs. Fino ρ_r">1 · Gravity Race: ρ=1 vs. Narrow ρ_r</text>
           <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
           <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
           <line data-ck-wide-ceiling x1="32" y1="{250.0 - (1.0 / 4.25) * 202.0:.1f}" x2="260" y2="{250.0 - (1.0 / 4.25) * 202.0:.1f}" stroke="var(--tp-prussian)" stroke-width="1.1" stroke-dasharray="4 3"/>
@@ -3567,26 +3568,26 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
           <polyline data-ck-narrow-curve points="{n_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.6"/>
           <circle data-ck-wide-dot cx="{r_dot_x:.1f}" cy="{w_dot_y:.1f}" r="5.0" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
           <circle data-ck-narrow-dot cx="{r_dot_x:.1f}" cy="{n_dot_y:.1f}" r="5.4" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
-          <text data-cs-read="race_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="9.5" data-en="h_w=0.957 h_n=0.957 (t̃=2.19 CROSS)" data-es="h_w=0.957 h_n=0.957 (t̃=2.19 CRUCE)">h_w=0.957 h_n=0.957 (t̃=2.19 CROSS)</text>
+          <text data-cs-read="race_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="10" data-en="h_w=0.957 h_n=0.957 (t̃=2.19 CROSS)" data-es="h_w=0.957 h_n=0.957 (t̃=2.19 CRUCE)">h_w=0.957 h_n=0.957 (t̃=2.19 CROSS)</text>
 
           <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
-          <text x="304" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="2 · Pull (1/ρ_r) vs. Early Speed (√ρ_r)" data-es="2 · Succión (1/ρ_r) vs. Rapidez (√ρ_r)">2 · Pull (1/ρ_r) vs. Early Speed (√ρ_r)</text>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="11" font-weight="700" data-en="2 · Pull (1/ρ_r) vs. Speed (√ρ_r)" data-es="2 · Succión (1/ρ_r) vs. Rapidez (√ρ_r)">2 · Pull (1/ρ_r) vs. Speed (√ρ_r)</text>
           <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
           <polyline data-ck-pull-curve points="{pull_poly}" fill="none" stroke="var(--tp-minium)" stroke-width="2.4"/>
           <polyline data-ck-spd-curve points="{spd_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.4"/>
           <circle data-ck-pull-dot cx="{p_dot_x:.1f}" cy="{p_dot_y:.1f}" r="4.8" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.4"/>
           <circle data-ck-spd-dot cx="{p_dot_x:.1f}" cy="{s_dot_y:.1f}" r="4.8" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.4"/>
-          <text data-cs-read="ps_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="9.5" data-en="ΔP=4.00× · v=0.50× (ρ=0.25)" data-es="ΔP=4.00× · v=0.50× (ρ=0.25)">ΔP=4.00× · v=0.50× (ρ=0.25)</text>
+          <text data-cs-read="ps_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="10" data-en="ΔP=4.00× · v=0.50× (ρ=0.25)" data-es="ΔP=4.00× · v=0.50× (ρ=0.25)">ΔP=4.00× · v=0.50× (ρ=0.25)</text>
 
           <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
-          <text x="304" y="176" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="3 · Open-Cylinder Cohan RH_evap = RH_cond²" data-es="3 · Histéresis Cohan RH_evap = RH_cond²">3 · Open-Cylinder Cohan RH_evap = RH_cond²</text>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="11" font-weight="700" data-en="3 · Open-Pore Cohan: RH_evap = RH_cond²" data-es="3 · Cohan Poro Abierto: RH_evap=RH_cond²">3 · Open-Pore Cohan: RH_evap = RH_cond²</text>
           <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
           <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
           <polyline points="{rv_poly}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 3"/>
           <polyline data-ck-cohan-curve points="{ev_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>
           <line data-ck-gap-line x1="{h_dot_x:.1f}" y1="{h_rev_y:.1f}" x2="{h_dot_x:.1f}" y2="{h_dot_y:.1f}" stroke="var(--tp-minium)" stroke-width="2.4"/>
           <circle data-ck-cohan-dot cx="{h_dot_x:.1f}" cy="{h_dot_y:.1f}" r="5.2" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
-          <text data-cs-read="cohan_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="9.5" data-en="RH: 80%→64% (Δ=16%)" data-es="HR: 80%→64% (Δ=16%)">RH: 80%→64% (Δ=16%)</text>
+          <text data-cs-read="cohan_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="10" data-en="RH: 80%→64% (Δ=16%)" data-es="HR: 80%→64% (Δ=16%)">RH: 80%→64% (Δ=16%)</text>
         </svg>
         <div class="tp-essay-controls">
           <label class="tp-essay-ctrl">
@@ -4025,16 +4026,26 @@ def render_sections(essay: dict) -> str:
     return "\n".join(out)
 
 
+def _format_source_cell(raw_citation: str, year: object) -> str:
+    """Wrap work/venue titles in <cite> (WHATWG §4.5.6), keeping authors, descriptors, and year outside."""
+    yr = t(str(year))
+    if " — " in raw_citation:
+        authors, _, rest = raw_citation.partition(" — ")
+        return f"<td>{t(authors)} — <cite>{t(rest)}</cite> ({yr})</td>"
+    m = re.match(r"^(.+?(?:\bet al\.|[A-Z]\.|\))\.)\s+(.+)$", raw_citation)
+    if m:
+        return f"<td>{t(m.group(1))} <cite>{t(m.group(2))}</cite> ({yr})</td>"
+    return f"<td><cite>{t(raw_citation)}</cite> ({yr})</td>"
+
+
 def render_sources(essay: dict) -> str:
     rows = []
     for s in essay["sources"]:
         doi = s.get("doi") or urlsplit(s["url"]).netloc
         url = f"https://doi.org/{doi}" if s.get("doi") else s["url"]
-        c_en = f"{s['citation']} ({s['year']})"
-        cite = f"<td><cite>{t(c_en)}</cite></td>"
+        cite = _format_source_cell(s["citation"], s["year"])
         if s.get("citation_es"):
-            c_es = f"{s['citation_es']} ({s['year']})"
-            cite = f"<td><cite>{bi('span', c_en, c_es)}</cite></td>"
+            cite = bi("td", f"{s['citation']} ({s['year']})", f"{s['citation_es']} ({s['year']})")
         rows.append(
             f"""              <tr>
                 <th scope="row"><code>{t(s['id'])}</code></th>

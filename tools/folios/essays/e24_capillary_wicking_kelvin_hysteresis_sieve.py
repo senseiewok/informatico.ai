@@ -931,8 +931,8 @@ ESSAY: dict[str, object] = {
                         "and reported experiments supporting the hypothesis that water-stress xylem embolism "
                         "arises when air is aspirated into water-filled vessels through intervessel pit-membrane "
                         "pores at pressure differences exceeding 3 MPa, and Choat et al. (2008) reviewed how "
-                        "bordered pit membranes limit embolism spread while bordered pits account for more than 50% of total "
-                        "xylem hydraulic resistance across species. That air-seeding threshold is a liquid–air "
+                        "pit membranes limit embolism spread while pits account, on average across species, for over 50% of total "
+                        "xylem hydraulic resistance. That air-seeding threshold is a liquid–air "
                         "Young–Laplace pressure barrier (Gate 1), distinct from vapor-phase Cohan condensation "
                         "(Gate 3). On the vapor-condensation side, Fisher, Gamble & Middlehurst (1981) tested "
                         "the Kelvin equation for water, and Yang et al. (2020) investigated water capillary "
@@ -947,8 +947,8 @@ ESSAY: dict[str, object] = {
                         "(Acer saccharum) y reportaron experimentos que respaldan la hipótesis de que la "
                         "embolia del xilema por estrés hídrico ocurre al aspirar aire hacia vasos llenos de agua "
                         "a través de poros en membranas de punteaduras cuando la diferencia de presión supera "
-                        "3 MPa, y Choat et al. (2008) revisaron cómo esas membranas de punteaduras frenan la propagación de "
-                        "embolias mientras las punteaduras areoladas aportan más de 50% de la resistencia hidráulica total del xilema. Ese "
+                        "3 MPa, y Choat et al. (2008) revisaron cómo esas membranas frenan la propagación de "
+                        "embolias mientras las punteaduras aportan, en promedio entre especies, más de 50% de la resistencia hidráulica del xilema. Ese "
                         "umbral de entrada de aire es una barrera de presión líquido–aire de Young–Laplace "
                         "(Compuerta 1), distinta de la condensación en fase vapor de Cohan (Compuerta 3). En el "
                         "lado del vapor, Fisher, Gamble y Middlehurst (1981) examinaron la ecuación de Kelvin "
@@ -985,14 +985,14 @@ ESSAY: dict[str, object] = {
             "label_es": "Nota al Margen 2 · Por Qué Invertimos z = −ln(1 − u) y No RK4 en u = 0",
             "en": (
                 "Because Washburn neglects initial inertia (Bosanquet 1923), du/dτ = (1 − u)/u diverges "
-                "as 1/√(2τ) at τ = 0, and 1 − u underflows IEEE-754 float64 when τ > 35. Substituting "
+                "as 1/√(2τ) at τ = 0, and u rounds to 1 in IEEE-754 float64 for τ ≥ 37. Substituting "
                 "z = −ln(1 − u) turns τ(u) into τ = z + expm1(−z) with smooth positive slope u, bracketed "
                 "in (τ, τ + 1) for every τ > 0 and cross-checked against smooth Simpson dτ/du = u/(1 − u) "
                 "and RK4 anchored at u₀ = 0.05."
             ),
             "es": (
                 "Como Washburn omite la inercia inicial (Bosanquet 1923), du/dτ = (1 − u)/u diverge como "
-                "1/√(2τ) en τ = 0, y 1 − u sufre subdesbordamiento en IEEE-754 float64 cuando τ > 35. Sustituir "
+                "1/√(2τ) en τ = 0, y u se redondea a 1 en IEEE-754 float64 para τ ≥ 37. Sustituir "
                 "z = −ln(1 − u) convierte τ(u) en τ = z + expm1(−z) con pendiente suave positiva u, "
                 "acotada en (τ, τ + 1) para todo τ > 0 y cruzada con Simpson en dτ/du = u/(1 − u) y RK4 "
                 "anclado en u₀ = 0.05."
@@ -1062,7 +1062,7 @@ ESSAY: dict[str, object] = {
             "doi": "10.1103/physrev.17.273",
             "year": 1921,
             "role_en": "Viscous Poiseuille-Laplace penetration rate dl/dt = P(r² + 4εr)/(8ηl) and √(γrt cos θ / 2η) law.",
-            "role_es": "Tasa de penetración viscosa Poiseuille-Laplace y ley √(γrt cos θ / 2η) en capilares cilíndricos.",
+            "role_es": "Tasa viscosa Poiseuille-Laplace dl/dt = P(r² + 4εr)/(8ηl) y ley √(γrt cos θ / 2η).",
         },
         {
             "id": "ES24-BOSANQUET1923",

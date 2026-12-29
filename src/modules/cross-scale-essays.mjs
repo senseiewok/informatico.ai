@@ -4693,6 +4693,7 @@ function initFractureFatigueSieve(root) {
 }
 
 function initCapillaryKelvinSieve(root) {
+  const svgEl = root.querySelector(".tp-essay-svg");
   const poreInput = root.querySelector('[data-cs-input="pore_r"]');
   const cosInput = root.querySelector('[data-cs-input="cos_th"]');
   const logtInput = root.querySelector('[data-cs-input="log_t"]');
@@ -4719,9 +4720,10 @@ function initCapillaryKelvinSieve(root) {
   const RK_WATER_NM = 1.078238;
 
   function clampNum(raw, lo, hi, fallback) {
-    const v = Number(raw);
-    if (!Number.isFinite(v)) return fallback;
-    return Math.min(hi, Math.max(lo, v));
+    const s = raw == null ? "" : String(raw).trim();
+    if (!s) return fallback;
+    const v = Number(s);
+    return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
   }
 
   function solveWashburnU(tau) {
@@ -4743,12 +4745,17 @@ function initCapillaryKelvinSieve(root) {
   }
 
   function render() {
-    const isEs = document.documentElement.lang.toLowerCase().startsWith("es");
+    const isEs = lang() === "es";
+    if (svgEl) {
+      const aria = svgEl.getAttribute(isEs ? "data-aria-es" : "data-aria-en");
+      if (aria) svgEl.setAttribute("aria-label", aria);
+    }
     const rhoR = clampNum(poreInput?.value, 0.25, 1.00, 0.25);
     const cosTh = clampNum(cosInput?.value, -0.50, 1.00, 1.00);
     const logT = clampNum(logtInput?.value, -1.50, 2.30, 0.34);
     const rhCond = clampNum(rhInput?.value, 0.20, 0.95, 0.80);
     const tTilde = Math.pow(10.0, logT);
+    const unitPore = Math.abs(rhoR - 1.0) < 1e-6;
 
     // Gate 1: Young-Laplace pressure & Jurin height
     const dpExact = cosTh / rhoR;
@@ -4898,7 +4905,9 @@ function initCapillaryKelvinSieve(root) {
       } else if (hydrophobic) {
         reads.race_svg.textContent = isEs ? "c<0: barrera hidrofóbica" : "c<0: hydrophobic barrier";
       } else {
-        const leader = Math.abs(hn - hw) < 0.02 ? (isEs ? "CRUCE" : "CROSS") : (hn > hw ? (isEs ? "FINO" : "NARROW") : (isEs ? "ANCHO" : "WIDE"));
+        const leader = unitPore
+          ? (isEs ? "IGUAL" : "EQUAL")
+          : (Math.abs(hn - hw) < 0.02 * cosTh ? (isEs ? "CRUCE" : "CROSS") : (hn > hw ? (isEs ? "FINO" : "NARROW") : (isEs ? "ANCHO" : "WIDE")));
         reads.race_svg.textContent = `h_w=${hw.toFixed(3)} h_n=${hn.toFixed(3)} (t̃=${tTilde.toFixed(2)} ${leader})`;
       }
     }
@@ -4921,9 +4930,9 @@ function initCapillaryKelvinSieve(root) {
       if (neutral) {
         reads.g1_gate.textContent = isEs ? "0.00× neutro (menisco plano, θ = 90°)" : "0.00× neutral (flat meniscus, θ = 90°)";
       } else if (knockout) {
-        reads.g1_gate.textContent = isEs
-          ? `DEFECTO ${dpShown.toFixed(2)}× (oculta ${dpExact.toFixed(2)}×)`
-          : `DEFECT ${dpShown.toFixed(2)}× (hides ${dpExact.toFixed(2)}×)`;
+        reads.g1_gate.textContent = unitPore
+          ? (isEs ? `DEFECTO ${dpShown.toFixed(2)}× (coincide en ρ=1)` : `DEFECT ${dpShown.toFixed(2)}× (agrees at ρ=1)`)
+          : (isEs ? `DEFECTO ${dpShown.toFixed(2)}× (oculta ${dpExact.toFixed(2)}×)` : `DEFECT ${dpShown.toFixed(2)}× (hides ${dpExact.toFixed(2)}×)`);
       } else if (hydrophobic) {
         reads.g1_gate.textContent = isEs ? `${dpExact.toFixed(2)}× barrera hidrofóbica` : `${dpExact.toFixed(2)}× hydrophobic barrier`;
       } else {
@@ -4936,7 +4945,9 @@ function initCapillaryKelvinSieve(root) {
       } else {
         const rat = hw > 1e-9 ? hn / hw : 0.0;
         reads.g2_gate.textContent = knockout
-          ? (isEs ? `DEFECTO ${speedShown.toFixed(2)}× (real ${speedExact.toFixed(2)}×)` : `DEFECT ${speedShown.toFixed(2)}× (true ${speedExact.toFixed(2)}×)`)
+          ? (unitPore
+              ? (isEs ? `DEFECTO ${speedShown.toFixed(2)}× (coincide en ρ=1)` : `DEFECT ${speedShown.toFixed(2)}× (agrees at ρ=1)`)
+              : (isEs ? `DEFECTO ${speedShown.toFixed(2)}× (real ${speedExact.toFixed(2)}×)` : `DEFECT ${speedShown.toFixed(2)}× (true ${speedExact.toFixed(2)}×)`))
           : (isEs ? `${speedExact.toFixed(2)}× rapidez · h_n/h_w = ${rat.toFixed(2)}` : `${speedExact.toFixed(2)}× speed · h_n/h_w = ${rat.toFixed(2)}`);
       }
     }
@@ -4949,9 +4960,13 @@ function initCapillaryKelvinSieve(root) {
     if (statusEl) {
       if (knockout) {
         statusEl.textContent = wetting
-          ? (isEs
-              ? `Defecto sembrado activo: omite 1/r en ΔP (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×), afirma rapidez ${speedNaive.toFixed(2)}× vs. ${speedExact.toFixed(2)}× y borra la brecha de Cohan de ${((rhCond - rhEvapExact) * 100).toFixed(1)}%.`
-              : `Planted naive defect active: drops 1/r pull (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×), claims ${speedNaive.toFixed(2)}× speed vs. ${speedExact.toFixed(2)}×, and erases the ${((rhCond - rhEvapExact) * 100).toFixed(1)}% Cohan gap.`)
+          ? (unitPore
+              ? (isEs
+                  ? `Defecto sembrado activo (ρ_r = 1.00): sin 1/r coincide aquí con el poro base (${dpExact.toFixed(2)}×, ${speedExact.toFixed(2)}×), pero borra la brecha de Cohan de ${((rhCond - rhEvapExact) * 100).toFixed(1)}%.`
+                  : `Planted naive defect active (ρ_r = 1.00): flat pull and 1/r speed agree at unit radius (${dpExact.toFixed(2)}×, ${speedExact.toFixed(2)}×), while erasing the ${((rhCond - rhEvapExact) * 100).toFixed(1)}% Cohan gap.`)
+              : (isEs
+                  ? `Defecto sembrado activo: omite 1/r en ΔP (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×), afirma rapidez ${speedNaive.toFixed(2)}× vs. ${speedExact.toFixed(2)}× y borra la brecha de Cohan de ${((rhCond - rhEvapExact) * 100).toFixed(1)}%.`
+                  : `Planted naive defect active: drops 1/r pull (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×), claims ${speedNaive.toFixed(2)}× speed vs. ${speedExact.toFixed(2)}×, and erases the ${((rhCond - rhEvapExact) * 100).toFixed(1)}% Cohan gap.`))
           : (isEs
               ? `Defecto sembrado activo (cos θ = ${cosTh.toFixed(2)} ≤ 0): omite 1/r en ΔP (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×) y borra la brecha de Cohan de ${((rhCond - rhEvapExact) * 100).toFixed(1)}%; Compuerta 2 inactiva.`
               : `Planted naive defect active (cos θ = ${cosTh.toFixed(2)} ≤ 0): drops 1/r in ΔP (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×) and erases the ${((rhCond - rhEvapExact) * 100).toFixed(1)}% Cohan gap; Gate 2 inactive.`);
