@@ -2920,7 +2920,7 @@
       "short_en": "Ringdown",
       "short_es": "Eco Kerr",
       "summary_en": "Models Kerr black-hole quasinormal ringdown modes tied to gravitational-wave merger observations (GW150914, Abbott et al. 2016).",
-      "summary_es": "Modela los modos cuasinormales de un agujero negro de Kerr ligados a observaciones de ondas gravitacionales (GW150914).",
+      "summary_es": "Modela modos cuasinormales de un agujero negro de Kerr ligados a ondas gravitacionales (GW150914, Abbott et al. 2016).",
       "href": "timegravity/t09/",
       "primary_doi": "10.1103/PhysRevLett.116.061102",
       "source_ref": "Abbott et al. (2016) · PRL · GW150914",
@@ -3252,7 +3252,7 @@
       "to": "m19",
       "edge_type": "TRANSFERS_METHOD",
       "note_en": "High-dimensional lattice geometry (E_8, Leech) anchors geometric intuition for Module-LWE trapdoors.",
-      "note_es": "La geometría de retículos de alta dimensión sustenta las bases geométricas de Module-LWE.",
+      "note_es": "La geometría de retículos (E_8, Leech) sustenta la intuición geométrica de Module-LWE.",
       "citation_ref": "DOI 10.1145/1568318.1568324"
     },
     {

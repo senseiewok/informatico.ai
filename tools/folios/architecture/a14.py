@@ -232,34 +232,30 @@ LONGFORM_DATA = {
     ),
     'act1_body': (
         'Between 1950 and 1968, Candela and Cubiertas Ala built more than 800 thin concrete shells, '
-        'chiefly in Mexico. Later writers analyzed the shells as structural art and examined how Candela '
-        'united economy, efficiency, and sculptural form. The hypar has a second property, and it does '
-        'the structural work: the surface arches upward along one diagonal and sags along the other. In '
-        'the model on this page, the arching diagonal is squeezed and the sagging one is pulled, and that '
-        "balance is how a sheet of concrete 40 mm thick carries the roof's weight."
+        'chiefly in Mexico (Cassinello, Schlaich, and Torroja 2010, DOI 10.3989/ic.10.040), later analyzed '
+        'as structural art by Billington and Garlock (2010, DOI 10.1061/(asce)st.1943-541x.0000144; Garlock & '
+        'Billington 2011, DOI 10.2749/101686611x13049248220564). Unlike Heinz Isler\'s synclastic domes in '
+        'Folio A.13, an anticlastic hypar arches upward along one diagonal and sags along the other: in this '
+        'page\'s model, the arching diagonal carries compression and the sagging one tension, balancing a '
+        '40 mm concrete sheet in shear.'
         '\n\n'
-        'The count of more than 800 shells, in Mexico and abroad, is chronicled by Cassinello, Schlaich, '
-        'and Torroja (2010, DOI 10.3989/ic.10.040); the structural-art analysis is by Billington and '
-        'Garlock (2010, DOI 10.1061/(asce)st.1943-541x.0000144; Garlock & Billington 2011, DOI '
-        '10.2749/101686611x13049248220564). In two 1960 ACI Journal papers—General Formulas for Membrane '
+        'In two 1960 ACI Journal papers—General Formulas for Membrane '
         'Stresses in Hyperbolic Paraboloidical Shells (DOI 10.14359/8024) and Hyperbolic Paraboloidal '
         'Umbrella Shells under Vertical Loads (DOI 10.14359/8026), Candela presented equilibrium formulas '
-        "grounded in Adolf Pucher's 1934 projected stress method (cited here via Candela 1960). Unlike "
-        "Heinz Isler's synclastic shells in Folio A.13, anticlastic hypars arch upward along one diagonal "
-        "and sag along the other. Recent studies re-evaluate Candela's 8-sided and hexagonal umbrellas "
+        "grounded in Adolf Pucher's 1934 projected stress method (cited here via Candela 1960). "
+        "Recent studies re-evaluate Candela's 8-sided and hexagonal umbrellas "
         '(Wang et al. 2020, DOI 10.1016/j.engstruct.2020.111156; 2022, DOI '
         '10.1016/j.engstruct.2022.114577) alongside nonlinear shell mechanics (Ramm & Mehlhorn 1991, DOI '
-        '10.1016/0141-0296(91)90050-M). Because this run read bibliographic records and abstracts rather '
+        '10.1016/0141-0296(91)90050-M). Because only bibliographic records and abstracts were read rather '
         'than full subscription texts, those papers are cited for their subjects; the idealized model and '
         "numbers below are this folio's own."
     ),
     'act1_stakes': (
-        'Flat reinforced-concrete roof slabs carry gravity loads by bending, pulling bottom concrete into tension where '
-        'cracking demands deep sections and dense steel. A 200 mm solid slab spends much of its cement supporting its own '
-        'dead weight. Redirecting gravity into in-plane membrane shear lets a 40.0 mm shell field use 80.0% less concrete '
-        'volume across the quadrant field than a 200 mm slab—before counting the central stem, valley ribs, and foundation—while '
-        'shedding heavy seasonal rain without ponding. Knowing both the reach and the limits of Pucher\'s shear formula keeps '
-        'material-frugal shell analysis honest.'
+        'Flat reinforced-concrete slabs carry gravity by bending, pulling bottom concrete into tension where '
+        'cracking demands deep sections and dense steel. Redirecting gravity into in-plane membrane shear lets '
+        'a 40.0 mm shell field use 80.0% less concrete volume across the quadrant than a 200 mm slab—before '
+        'the central stem, valley ribs, and foundation—while draining seasonal rain without ponding. Knowing '
+        'both the reach and the limits of Pucher\'s shear formula keeps shell analysis honest.'
     ),
     'pullquote': (
         '"Twist a square frame along its corners and straight timber boards weave a doubly curved roof—sending gravity along 45-degree '
@@ -285,17 +281,17 @@ LONGFORM_DATA = {
     ],
     'act2_title': 'Act II — Cross-Field Intuition: The Saddle Twist and 45-Degree Arch-Tie Paths',
     'act2_analogy': (
-        'A hyperbolic paraboloid quadrant acts like a woven saddle stretched between diagonal arches and suspension cables: '
-        'along one 45-degree diagonal it arches upward in compression like a stone vault, while along the perpendicular diagonal '
-        'it sags downward in tension like a hanging rope, keeping the interior membrane balanced in pure shear.'
+        'A hypar quadrant acts like a woven saddle between crossed arches and cables: one 45-degree diagonal arches upward in '
+        'compression like a stone vault while the perpendicular diagonal sags in tension like a rope, balancing interior load in '
+        'pure shear. Where this picture stops: a real concrete umbrella is one continuous shell whose cantilevered free edges, '
+        'valley ribs, and creep depart from pure interior shear.'
     ),
     'act2_plain_primer': (
-        'Use the two interactive sliders below to test how geometry controls force inside this idealized 40.0 mm concrete hypar model. '
-        'The first slider adjusts Hypar Quadrant Semi-Span (a = b) from 6.0 m to 18.0 m (tripling the full umbrella width from 12 m to '
-        '36 m). Watch how membrane shear force climbs with the square of semi-span because both the twist distance and the roof area '
-        'grow together. The second slider adjusts Hypar Corner Rise (h) from 1.0 m to 6.0 m. Making the shell flatter (smaller h) '
-        'forces shear and principal stresses sharply upward, whereas raising the corners reduces membrane stress proportionally. All '
-        'numbers displayed are idealized analytical model values, not field measurements or a structural code check.'
+        'Use the two sliders below to test how geometry controls force in this idealized 40.0 mm hypar model. '
+        'The first sets Hypar Quadrant Semi-Span (a = b) from 6.0 m to 18.0 m (umbrella width 12 m to 36 m): membrane shear '
+        'climbs with the square of semi-span as twist length and roof area grow together. The second sets Hypar Corner Rise (h) '
+        'from 1.0 m to 6.0 m: flattening the rise drives shear and principal stresses sharply upward, whereas raising the corners '
+        'lowers them inversely. All figures are idealized model values, not field measurements or code checks.'
     ),
     'distill_diagram': {
         'analogy_title': 'The Twisted Saddle & 45-Degree Arch-Tie Network',
@@ -349,11 +345,11 @@ LONGFORM_DATA = {
     ],
     'act4_title': 'Act IV — From Straight Timber Boards to Multi-Sided Umbrella Shells & Nonlinear Limits',
     'act4_human_ai': (
-        'Candela\'s straight-board formwork trick made custom concrete shells economical when skilled labor was affordable and timber '
-        'planks could be stripped and reused across dozens of repetitive umbrella bays (Tang 2015, DOI 10.1260/0266-3511.30.1.1; '
-        'Garlock & Billington 2011, DOI 10.2749/101686611x13049248220564). Today, designers can pair straight-ruled parametric '
+        'Candela\'s straight-board formwork made thin concrete shells economical because straight planks could be '
+        'stripped and reused across repetitive umbrella bays (Tang 2015, DOI 10.1260/0266-3511.30.1.1; '
+        'Garlock & Billington 2011, DOI 10.2749/101686611x13049248220564). Today, designers can pair ruled-surface '
         'geometry scripts—such as open-source COMPAS (https://github.com/compas-dev/compas, an available tool, '
-        'not run here)—with reusable gridshell or modular scaffolding systems.'
+        'not run here)—with reusable gridshell or modular scaffolding.'
     ),
     'act4_deepening': (
         'Where Pucher\'s hand formula gave Candela rapid preliminary sizing, modern finite-element evaluations of his 8-sided and '
@@ -456,12 +452,13 @@ ES_TRANSLATION = {
         'Continúa A.01 y A.13: equilibrio idealizado de membrana de Pucher frente a flexión de borde libre y nervaduras reales.'
     ),
     'plain_es': (
-        'Imagina torcer un marco cuadrado levantando dos esquinas opuestas y bajando las otras dos. Aunque la superficie se curva '
-        'como silla de montar, si apoyas lápices rectos de un borde al opuesto, cada lápiz toca la superficie sin doblarse. '
+        'Imagina torcer un marco cuadrado levantando dos esquinas opuestas y bajando las otras dos: al apoyar lápices rectos '
+        'de borde a borde, cada lápiz toca la silla sin doblarse. '
         'Ese principio geométrico permitió que las cuadrillas de Félix Candela en México armaran cimbras con tablas comunes de pino '
-        'rectas para colar cascarones de concreto de apenas 40 mm de espesor. Al reunir cuatro cuadrantes en un paraguas invertido '
-        'sobre una columna hueca, la lluvia escurre al bajante central. Esta página explica un modelo simplificado, no un método de '
-        'diseño, y ninguno de sus números debe usarse en una estructura real.'
+        'rectas para colar cascarones de concreto de apenas 40 mm de espesor. '
+        'Al reunir cuatro cuadrantes en un paraguas invertido, los valles encauzan la lluvia por el fuste hueco sin encharcarse. '
+        'La condición es directa: si el alabeo es muy plano o las esquinas vuelan sin nervaduras, las fuerzas suben y vuelve la flexión. '
+        'Esta página explica un modelo simplificado, no un método de diseño, y ninguno de sus números debe usarse en una estructura real.'
     ),
     'deep_es': (
         'En el plano analítico, este folio evalúa un cuadrante de paraboloide hiperbólico z(x, y) = (h / (a b)) x y con a = b = 12.0 m, '
@@ -489,35 +486,31 @@ ES_TRANSLATION = {
  ),
  'act1_body_es': (
      'Entre 1950 y 1968, Candela y Cubiertas Ala construyeron más de 800 cascarones delgados de '
-     'concreto, sobre todo en México. Quienes los estudiaron después los analizan como arte '
-     'estructural y examinan cómo Candela unió economía, eficiencia y forma escultórica. El hypar '
-     'tiene una segunda propiedad, y es la que hace el trabajo estructural: la superficie se arquea '
-     'hacia arriba en una diagonal y cuelga en la otra. En el modelo de esta página, la diagonal que '
-     'se arquea trabaja en compresión y la que cuelga en tensión, y con ese equilibrio una lámina de '
-     'concreto de 40 mm de espesor carga el peso del techo.'
+     'concreto, sobre todo en México (Cassinello, Schlaich y Torroja 2010, DOI 10.3989/ic.10.040), '
+     'analizados después como arte estructural por Billington y Garlock (2010, DOI '
+     '10.1061/(asce)st.1943-541x.0000144; Garlock & Billington 2011, DOI '
+     '10.2749/101686611x13049248220564). A diferencia de los domos sinclásticos de Heinz Isler en A.13, '
+     'el hypar anticlástico se arquea hacia arriba en una diagonal y cuelga en la otra: en este modelo, '
+     'la diagonal arqueada trabaja en compresión y la colgante en tensión, equilibrando en cortante una '
+     'lámina de 40 mm.'
      '\n\n'
-     'El conteo de más de 800 cascarones, en México y el extranjero, lo relatan Cassinello, Schlaich y '
-     'Torroja (2010, DOI 10.3989/ic.10.040); el análisis como arte estructural es de Billington y '
-     'Garlock (2010, DOI 10.1061/(asce)st.1943-541x.0000144; Garlock & Billington 2011, DOI '
-     '10.2749/101686611x13049248220564). En dos artículos de 1960 en ACI Journal —General Formulas for '
+     'En dos artículos de 1960 en ACI Journal —General Formulas for '
      'Membrane Stresses in Hyperbolic Paraboloidical Shells (DOI 10.14359/8024) e Hyperbolic '
-     'Paraboloidal Umbrella Shells under Vertical Loads (DOI 10.14359/8026) — Candela expuso fórmulas '
+     'Paraboloidal Umbrella Shells under Vertical Loads (DOI 10.14359/8026)— Candela expuso fórmulas '
      'de equilibrio basadas en los esfuerzos proyectados de Adolf Pucher de 1934 (citado aquí vía '
-     'Candela 1960). A diferencia de las cáscaras sinclásticas de Heinz Isler en A.13, los hypars '
-     'anticlásticos se arquean hacia arriba en una diagonal y cuelgan en la otra. Estudios recientes '
-     'reevalúan sus paraguas de 8 lados y hexagonales (Wang et al. 2020, DOI '
+     'Candela 1960). Estudios recientes reevalúan sus paraguas de 8 lados y hexagonales (Wang et al. 2020, DOI '
      '10.1016/j.engstruct.2020.111156; 2022, DOI 10.1016/j.engstruct.2022.114577) junto con mecánica '
-     'no lineal (Ramm & Mehlhorn 1991, DOI 10.1016/0141-0296(91)90050-M). Como esta revisión leyó '
+     'no lineal (Ramm & Mehlhorn 1991, DOI 10.1016/0141-0296(91)90050-M). Como solo se leyeron '
      'registros bibliográficos y resúmenes sin textos completos por suscripción, esas obras se citan '
      'por su tema; el modelo idealizado y las cifras siguientes son propios de este folio.'
  ),
- 'act1_stakes_es': 'Las losas planas de concreto reforzado resisten la gravedad por flexión, poniendo la cara inferior en tensión y exigiendo peraltes altos y acero denso. Una losa maciza de 200 mm gasta gran parte de su cemento en sostener su propio peso. Redirigir la gravedad hacia cortante de membrana permite que un campo de 40.0 mm use 80.0% menos volumen de concreto en el cuadrante que una losa de 200 mm —antes de contar fuste, nervaduras y cimentación— mientras desaloja lluvias intensas sin encharcarse. Conocer el alcance y los límites de la fórmula de Pucher mantiene honesto el análisis de cascarones.',
+ 'act1_stakes_es': 'Las losas planas de concreto reforzado resisten la gravedad por flexión, poniendo la cara inferior en tensión y exigiendo peraltes altos y acero denso. Redirigir la gravedad hacia cortante de membrana permite que un campo de 40.0 mm use 80.0% menos volumen de concreto en el cuadrante que una losa de 200 mm —antes de contar fuste, nervaduras y cimentación— mientras desaloja lluvias intensas sin encharcarse. Conocer el alcance y los límites de la fórmula de Pucher mantiene honesto el análisis de cascarones.',
  'pullquote_es': '"Tuerce un marco cuadrado por sus esquinas y las tablas de madera rectas tejen un techo doblemente curvo, enviando la gravedad a través de arcos de 45 grados y la lluvia por el tallo central".',
- 'act2_analogy_es': 'Un cuadrante de paraboloide hiperbólico actúa como una silla de montar tejida y estirada entre arcos diagonales y cables de suspensión: a lo largo de una diagonal de 45 grados se arquea hacia arriba en compresión como una bóveda de piedra, mientras que a lo largo de la diagonal perpendicular se hunde hacia abajo en tensión como una cuerda colgante, manteniendo la membrana interior equilibrada en cortante puro.',
- 'act2_plain_primer_es': 'Usa los dos deslizadores interactivos de abajo para probar cómo la geometría controla la fuerza dentro de este modelo idealizado de hypar de concreto de 40.0 mm. El primer deslizador ajusta el Semiclaro del Cuadrante del Hypar (a = b) de 6.0 m a 18.0 m (triplicando el ancho total del paraguas de 12 m a 36 m). Fíjate cómo la fuerza de cortante de membrana aumenta con el cuadrado del semiclaro, ya que tanto la distancia de torsión como el área del techo crecen simultáneamente. El segundo deslizador ajusta la Elevación de la Esquina del Hypar (h) de 1.0 m a 6.0 m. Hacer que el cascarón sea más plano (h más pequeña) dispara los esfuerzos principales y el cortante hacia arriba, mientras que elevar las esquinas reduce el esfuerzo de membrana proporcionalmente. Todos los números mostrados son valores de modelo analítico idealizados, no mediciones de campo ni una verificación de código estructural.',
+ 'act2_analogy_es': 'Un cuadrante hypar actúa como silla tejida entre arcos y cables: una diagonal a 45 grados sube en compresión como bóveda de piedra y la perpendicular cuelga en tensión como cuerda, equilibrando el interior en cortante puro. Dónde se detiene esta imagen: un paraguas real es una lámina continua de concreto cuyos bordes libres en voladizo, nervaduras de valle y fluencia lenta se apartan del cortante puro.',
+ 'act2_plain_primer_es': 'Usa los dos deslizadores de abajo para probar este modelo idealizado de hypar de 40.0 mm. El primero ajusta el Semiclaro del Cuadrante (a = b) de 6.0 m a 18.0 m (ancho total de 12 m a 36 m): el cortante de membrana sube con el cuadrado del semiclaro al crecer juntos distancia y área. El segundo ajusta la Elevación de Esquina (h) de 1.0 m a 6.0 m: aplanar el cascarón dispara el cortante y los esfuerzos principales, mientras elevar las esquinas los reduce en proporción inversa. Todas las cifras son valores analíticos idealizados, no mediciones ni revisión normativa.',
  'act2_intuition_es': 'Imagina un cuadrante de una sombrilla simétrica que abarca x en [0, a] y y en [0, b] con a = b = 12.0 m y una elevación de esquina h = 4.0 m, lo que da una huella total de la sombrilla de cuatro cuadrantes de 24.0 m por 24.0 m (576 m²). La superficie de elevación z(x, y) = (h / (a b)) x y define el parámetro de torsión geométrica c = (a b) / h = 36.0 m. Con un espesor del campo del cascarón t = 40.0 mm y una densidad del concreto ρ = 2,400 kg/m³, el peso propio es de 0.941 kN/m²; al sumar una carga viva o de cubierta superpuesta de 0.80 kN/m², se produce una carga de servicio total proyectada en planta q_0 = 1.741 kN/m². Fíjate en la simplificación explícita del modelo: proyectar el peso propio uniformemente sobre el plano horizontal omite el factor de pendiente √(1 + (h x / a b)² + (h y / a b)²) que incrementa ligeramente el peso propio cerca de las esquinas pronunciadas.',
  'act2_deepening_es': 'Al diferenciar z(x, y) = (h / (a b)) x y obtienes ∂²z/∂x² = 0, ∂²z/∂y² = 0 y una curvatura de torsión mixta ∂²z/∂x∂y = h / (a b) = 1 / c. En la ecuación de equilibrio de membrana proyectada de Adolf Pucher de 1934 para una carga vertical descendente q_0 —la cual establece que N_x(∂²z/∂x²) + 2 N_xy(∂²z/∂x∂y) + N_y(∂²z/∂y²) = +q_0 cuando las cargas externas horizontales desaparecen— ambos términos de curvatura normal se anulan. Cuando los elementos perimetrales absorben el cortante tangencial de los bordes, la membrana interior se estabiliza en N_x = N_y = 0, M_x = M_y = 0 y un cortante uniforme N_xy = +(q_0 a b) / (2 h) = +31.35 kN/m. A lo largo de las bisectrices de 45 grados, el círculo de Mohr convierte el cortante puro en tensión principal σ_1 = +N_xy / t = +0.784 MPa y compresión principal σ_2 = -N_xy / t = -0.784 MPa. Frente a un límite compresivo permisible ilustrativo de 0.45 f_ck = 15.75 MPa (para f_ck = 35 MPa), λ_comp = 20.1, mientras que un campo de cascarón de 40 mm ahorra un 80.0% de volumen frente a una losa de 200 mm y canaliza una lluvia de 50 mm/h a 8.0 L/s (28.8 m³/h) hacia la columna central. Hipótesis (modelo analítico de Nivel T2): la geometría de silla de montar de reglas rectas mantiene la compresión de la membrana interior muy por debajo del aplastamiento con un espesor de 40 mm; este modelo se refuta para un paraguas en voladizo donde predominan las condiciones de borde libre, la concentración en las costillas del valle, las cargas asimétricas de viento o nieve, la fluencia del concreto o el pandeo por salto (referencias temáticas: Ramm & Mehlhorn 1991, DOI 10.1016/0141-0296(91)90050-M; Wang et al. 2020, DOI 10.1016/j.engstruct.2020.111156).',
- 'act4_human_ai_es': 'El truco del cimbrado de tablas rectas de Candela hizo que los cascarones de concreto personalizados fueran económicos cuando la mano de obra calificada era asequible y los tablones de madera podían retirarse y reutilizarse en docenas de crujías de sombrillas repetitivas (Tang 2015, DOI 10.1260/0266-3511.30.1.1; Garlock & Billington 2011, DOI 10.2749/101686611x13049248220564). Hoy en día, los diseñadores pueden combinar scripts de geometría paramétrica de reglas rectas —por ejemplo, en la herramienta de código abierto COMPAS (https://github.com/compas-dev/compas, mencionada como una herramienta disponible, no ejecutada para este folio)— con sistemas de gridshell reutilizables o andamiajes modulares.',
+ 'act4_human_ai_es': 'El cimbrado de tablas rectas de Candela abarató los cascarones de concreto al retirar y reutilizar tablones rectos en crujías repetitivas (Tang 2015, DOI 10.1260/0266-3511.30.1.1; Garlock & Billington 2011, DOI 10.2749/101686611x13049248220564). Hoy pueden combinarse scripts de superficies regladas —como la biblioteca abierta COMPAS (https://github.com/compas-dev/compas, herramienta disponible, no ejecutada aquí)— con cimbras reutilizables o andamiaje modular.',
  'act4_deepening_es': 'Mientras que la fórmula manual de Pucher permitió a Candela realizar un dimensionamiento preliminar rápido, las evaluaciones modernas de elementos finitos de sus sombrillas hexagonales y de 8 lados (Wang et al. 2020, DOI 10.1016/j.engstruct.2020.111156; Wang et al. 2022, DOI 10.1016/j.engstruct.2022.114577), junto con el análisis no lineal de cascarones de concreto (Ramm & Mehlhorn 1991, DOI 10.1016/0141-0296(91)90050-M), examinan costillas de soporte realistas, agrietamiento, fluencia y el comportamiento del borde en voladizo que las ecuaciones de membrana de proyección plana omiten. Las preguntas abiertas de ingeniería arquitectónica incluyen cómo el cimbrado automatizado de superficies regladas de madera o acero y las mezclas de concreto reciclado con bajo contenido de clínker pueden revivir los techos de sombrilla delgados para la captación de agua pluvial urbana y patios cívicos sombreados sin sacrificar la seguridad ante el pandeo o la fluencia.',
  'disc_body_es': 'Al combinar las formulaciones de cascarones ACI de 1960 de Félix Candela (DOI 10.14359/8024, 10.14359/8026) con evaluaciones estructurales contemporáneas de sombrillas hexagonales y de 8 lados (Wang et al. 2020, DOI 10.1016/j.engstruct.2020.111156; 2022, DOI 10.1016/j.engstruct.2022.114577), este folio analiza un cuadrante hypar de 40 mm (a = b = 12.0 m, h = 4.0 m) donde el cortante del modelo es de 31.35 kN/m (σ_2 = -0.784 MPa, λ_comp = 20.1). Solo valores de modelo, no mediciones de campo.',
  'steps_es': [

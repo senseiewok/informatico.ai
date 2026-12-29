@@ -287,9 +287,8 @@ LONGFORM_DATA = {
         'A.13 Isler Shell Buckling & A.16 Dynamic Relaxation'
     ),
     'why_it_matters': (
-        'Just as two stacked paperback books bend effortlessly while their edges slide and stiffen sharply once '
-        'binder clips clamp them together, a double-layer timber gridshell needs free sliding to survive erection '
-        'and bolted shear blocks to resist winter buckling afterward.'
+        'A double-layer timber gridshell needs slotted crossings that slide freely so thin laths bend into a dome '
+        'without snapping, then bolted shear blocks afterward so the curved ribs resist buckling under roof loads.'
     ),
     'scite': dict(_SCITE),
     'act1_title': 'Act I — Thin strips that bend, thick beams that snap',
@@ -305,15 +304,14 @@ LONGFORM_DATA = {
         'used on a real structure.'
     ),
     'act1_plain_bridge': (
-        'In plain words, start on flat ground with a square lattice of thin wooden strips. Two matching layers sit '
-        'stacked on top of each other. Round bolts pin the crossings so square openings can tilt into diamonds like '
-        'garden trellis scissors. Slotted outer holes let the upper strip slide lengthwise over the lower strip '
-        'while crews lift the mat upward. Because each thin strip bends around its own center during lifting, '
-        'bending stress stays gentle enough for clear timber. Thin wood strips bend into a smooth dome while '
-        'sliding freely, then stiffen once wooden blocks clamp the stacked layers together. Clamping those blocks '
-        'between crossings forces both layers to push and pull as one deeper rib. Real roofs still face long-term '
-        'sag, knot defects, and drifting snow. Every figure here comes from an educational model rather than a '
-        'structural design procedure, so none may be applied to real construction.'
+        'In plain words, start on flat ground with a square lattice of thin wooden strips in two stacked layers. '
+        'Round bolts pin the crossings so square openings tilt into diamonds like garden trellis scissors, while '
+        'slotted outer holes let the upper strip slide over the lower strip during lifting. '
+        'Because each strip bends around its own center while lifting, fiber stress stays gentle. '
+        'Thin wood strips bend into a smooth dome while sliding freely, then stiffen once wooden blocks clamp the stacked layers together. '
+        'Clamping blocks between crossings makes both layers push and pull as one deeper rib, though creep, knots, '
+        'and snow drift remain open. Every figure here comes from an educational model, not a design procedure, '
+        'so none may be used on a real structure.'
     ),
     'act1_body': (
         'Structural mechanics literature approaches elastic timber gridshells across four linked problems whose '
@@ -333,12 +331,11 @@ LONGFORM_DATA = {
         'their subjects; all derivations, solvers, and model values below are this folio\'s own.'
     ),
     'act1_stakes': (
-        'Two idealization traps skew quick gridshell estimates when either stage is oversimplified. During '
-        'forming, checking only crown arch curvature overlooks lateral geodesic bending along the perimeter, which '
-        'adds nearly seven megapascals of edge stress in our twenty-meter spherical dome and peaks '
-        'at the orthogonal mid-edge rather than the scissored corner. After erection, assuming bolted wood blocks '
-        'fuse both plies into one monolith overstates rib stiffness, whereas leaving slots unlocked lets twin '
-        'layers slide independently so modeled buckling drops below an illustrative three-fold margin.'
+        'Two idealization traps skew quick gridshell estimates. During forming, checking only crown arch curvature '
+        'overlooks lateral geodesic bending along the perimeter, which adds nearly seven megapascals of edge stress '
+        'in our twenty-meter spherical dome and peaks at the orthogonal mid-edge rather than the scissored corner. '
+        'After erection, treating bolted wood blocks as a rigid monolith overstates rib stiffness, whereas leaving '
+        'slots unlocked lets twin layers slide so modeled buckling drops below an illustrative three-fold margin.'
     ),
     'pullquote': (
         '"Thin laths survive erection only while twin layers slide apart; the dome survives winter loads only '
@@ -594,24 +591,21 @@ ES_TRANSLATION = {
         'con dos solucionadores independientes mientras los límites reales de la madera siguen abiertos.'
     ),
     'why_es': (
-        'Como dos libros de bolsillo apilados que se doblan con facilidad mientras sus hojas deslizan y se vuelven '
-        'rígidos al sujetar sus bordes con broches, una retícula de madera de doble capa necesita deslizar al '
-        'elevarse y trabarse después.'
+        'Una retícula de madera de doble capa necesita cruces ranurados que deslicen para curvar listones delgados '
+        'sin quebrarlos durante el izaje, y bloques de cortante atornillados después para resistir el pandeo.'
     ),
     'bridge_es': (
         'Continúa A.02, A.09, A.13 y A.16: una explicación de un modelo esférico idealizado, no es un método de '
         'diseño estructural.'
     ),
     'plain_es': (
-        'En palabras sencillas, imagina tender sobre suelo plano una malla cuadrada de tiras delgadas de madera '
-        'con dos capas apiladas. Pernos redondos articulan los cruces para que los cuadros giren como tijeras y se '
-        'vuelvan rombos, mientras ranuras alargadas dejan deslizar una capa sobre la otra al empujar la malla '
-        'hacia arriba. Como cada tira delgada se flexiona alrededor de su propio eje durante el izaje, el esfuerzo '
-        'en la fibra se mantiene moderado. Las tiras delgadas de madera se curvan en un domo suave mientras '
-        'deslizan libremente y luego se rigidizan cuando los bloques de madera traban las capas apiladas. Aun así, '
-        'la fluencia lenta por humedad, los nudos y la nieve asimétrica siguen abiertos. Esta página explica un '
-        'modelo educativo simplificado, no es un método de diseño, y ninguno de sus números debe usarse en una '
-        'estructura real.'
+        'En palabras sencillas, empieza sobre suelo plano con una malla cuadrada de tiras delgadas de madera en dos '
+        'capas apiladas. Pernos redondos articulan los cruces para que los cuadros giren como tijeras en rombos, y '
+        'ranuras exteriores dejan deslizar una capa sobre otra durante el izaje con esfuerzo moderado. '
+        'Las tiras delgadas de madera se curvan en un domo suave mientras deslizan libremente y luego se rigidizan cuando los bloques de madera traban las capas apiladas. '
+        'Atornillar bloques entre cruces hace que ambas capas trabajen como una costilla más profunda, aunque la '
+        'fluencia por humedad, los nudos y la nieve asimétrica siguen abiertos. Esta página explica un modelo '
+        'educativo, no un método de diseño, y ninguno de sus números debe usarse en una estructura real.'
     ),
     'deep_es': (
         'Los seis referentes bibliográficos—Girhammar (2009, DOI 10.1016/j.ijmecsci.2009.05.003), Lienhard et al. '
@@ -637,7 +631,7 @@ ES_TRANSLATION = {
  'act1_body_es': 'La literatura de mecánica estructural aborda los gridshells elásticos de madera en cuatro problemas cuyo linaje bibliográfico delimita nuestro alcance: Ulf Arne Girhammar (2009, International Journal of Mechanical Sciences, DOI 10.1016/j.ijmecsci.2009.05.003; índice Scite al 2026-12-01: 118 publicaciones, 3 de apoyo, 73 menciones y 0 contrastantes [observado: clasificación Scite ML, 2026-12-01]) analizó vigas compuestas con deslizamiento parcial; Julian Lienhard, Holger Alpermann, Christoph Gengnagel y Jan Knippers (2013, International Journal of Space Structures, DOI 10.1260/0266-3511.28.3-4.187) revisaron la flexión activa como autoformación; Lina Bouhaya, Olivier Baverel y Jean-François Caron (2014, Structural and Multidisciplinary Optimization, DOI 10.1007/s00158-014-1088-9) estudiaron la orientación de barras; Ian Liddell (2015, Case Studies in Structural Engineering, DOI 10.1016/j.csse.2015.08.001) documentó a Frei Otto y las retículas; Philippe Grönquist et al. (2020, Royal Society Open Science, DOI 10.1098/rsos.192210) estudiaron retículas higromórficas; y Michał Golański et al. (2026, Materials, DOI 10.3390/ma19020341) compararon cascarones delgados de madera. Como esta revisión leyó registros bibliográficos y conteos de Scite sin textos completos por suscripción, esas seis obras se citan por su tema; las derivaciones, solucionadores y valores siguientes son propios de este folio.',
  'act1_stakes_es': 'Dos idealizaciones sesgan las estimaciones rápidas cuando se simplifica cualquiera de las etapas. Al formar el domo, revisar solo la curvatura vertical en la corona omite la flexión geodésica lateral en el perímetro, que suma casi siete megapascales en la fibra de borde de nuestro domo esférico de veinte metros y alcanza su máximo a mitad del borde ortogonal y no en la esquina en tijera. Tras el montaje, suponer que los bloques atornillados fusionan ambas capas en un monolito sobreestima la rigidez compuesta, mientras que dejar las ranuras sueltas permite que deslicen por separado y baja el pandeo modelado por debajo del margen ilustrativo de tres veces.',
  'pullquote_es': '"Los listones delgados sobreviven al montaje solo mientras las capas gemelas se deslizan; el domo sobrevive a las cargas invernales solo después de que los bloques de cortante bloquean ese deslizamiento".',
- 'act2_analogy_es': 'Sostén dos libros delgados de bolsillo apilados sin apretar en tus manos y dóblalos hacia arriba en un arco suave. Sus portadas y páginas se deslizan libremente una sobre otra en los extremos, por lo que doblar el par requiere apenas más esfuerzo que doblar un libro a la vez. Ahora mantén esa forma curva, sujeta pinzas fuertes a lo largo de ambos bordes largos para que las portadas ya no puedan deslizarse y presiona hacia abajo en la corona del arco: la pila sujeta de repente reacciona como una tabla gruesa porque los libros superior e inferior deben estirarse y comprimirse a lo largo de todo el espesor de la pila. Aquí es donde termina esta analogía de escritorio: las páginas de los libros de bolsillo se tocan continuamente a través de hojas planas, mientras que un gridshell de madera de doble capa cruza cuatro capas de listones entrelazados en nodos empernados discretos que se desplazan en forma de diamantes a través de un domo de doble curvatura y aun así ceden ligeramente en cada bloque de madera.',
+ 'act2_analogy_es': 'Sostén dos libros delgados de bolsillo apilados sin apretar y dóblalos en un arco suave. Sus portadas y páginas deslizan en los extremos, así que doblar el par cuesta apenas más que doblar uno solo. Ahora sujeta pinzas en ambos bordes largos para impedir ese deslizamiento y presiona la corona: la pila responde como una tabla gruesa porque los libros superior e inferior trabajan a todo el peralte. Dónde termina esta imagen: las hojas planas se tocan de forma continua, mientras que una retícula de doble capa cruza cuatro capas de listones en nudos discretos que giran en rombos sobre un domo y aún ceden un poco en cada bloque.',
  'act2_plain_primer_es': 'Prueba ambos deslizadores juntos en la mesa de trabajo interactiva de abajo. Primero está la Rigidez de Deslizamiento del Bloque de Cortante, que va desde cero para ranuras desbloqueadas que se deslizan libremente, hasta veinte kilonewtons por milímetro para bloques sujetos con rigidez espaciados a un metro. Le sigue la Profundidad del Listón Simple, que abarca de treinta a setenta y cinco milímetros en el domo de radio fijo de veinte metros. La lectura uno muestra el ángulo de tijera fijo de la esquina de la red de compás, mientras que la lectura dos sigue el esfuerzo de formado biaxial máximo durante el levantamiento desacoplado frente a un límite de madera a corto plazo asumido. Fíjate en las lecturas tres y cuatro conforme la rigidez de sujeción eleva la rigidez de la costilla compuesta y cruza el margen de pandeo ilustrativo, mientras que listones muy gruesos causan sobreesfuerzo al formar.',
  'act2_intuition_es': 'Pasa de la intuición física a las cuatro ecuaciones acopladas en una esfera idealizada de radio R = 20.0 m, tejida con listones continuos con un espaciamiento de cuerda de cruce a = 0.50 m a través de un cuadrante n_half = 20 (suma de cuerdas del meridiano L_eff = 10.0 m, semiarco geodésico s_max = 2 n_half R arcsin(a / [2 R]) = 10.00026 m, luz meridiana horizontal 19.18 m, elevación de la corona 2.448 m, caída de la esquina 5.169 m). Debido a que los pernos centrales fijan el espaciamiento del arco a lo largo de ambas familias de listones (u, v) ∈ [−s_max, s_max]², la ecuación intrínseca de Gauss para una red de Chebyshev en una superficie de curvatura gaussiana constante K = 1 / R² rige el ángulo de cruce γ(u, v) mediante la EDP de seno-Gordon hiperbólico ∂²γ/(∂u ∂v) = −(1 / R²) sin γ con meridianos centrales ortogonales γ(u, 0) = γ(0, v) = π/2. La construcción de la red de compás de cuerda igual en 3D mediante reflexiones esféricas de Householder sin cancelación reduce γ de 90.00° en la corona a γ_corner = 75.7237° en (s_max, s_max) (distorsión por cortante de 14.28°, muy por encima del límite de colisión asumido de 45.0°), lo cual coincide con una integración predictor-corrector de 200 × 200 de ∂²γ/(∂u ∂v) = −(1 / R²) sin γ (75.7248°) con un error de 0.0012°. Durante el montaje desacoplado de listones de b × d = 50.0 × 40.0 mm con un módulo asumido E_0 = 11.0 GPa, la curvatura normal κ_n = 1 / R = 0.05000 m⁻¹ induce σ_crown = E_0 d / (2 R) = 11.00 MPa, mientras que la curvatura geodésica tangencial |κ_g| = |∂γ/∂u| alcanza su punto máximo en el punto medio del perímetro ortogonal (0, s_max) en |κ_g|_max = 0.025002 m⁻¹, sumando σ_geod,max = E_0 b |κ_g|_max / 2 = 6.88 MPa, por lo que σ_biax,max = 17.88 MPa ≤ 0.65 f_mk = 20.80 MPa (f_mk asumido = 32.0 MPa, utilización 0.859; el esfuerzo biaxial en la esquina es de 17.80 MPa).',
  'act2_deepening_es': "Una vez que la cáscara alcanza su perfil esférico, se empernan bloques de cortante de madera entre capas paralelas con un espaciamiento s_b = 1.0 m a través del tejido de cuatro capas [u_1, v_1, u_2, v_2]. Debido a que la capa transversal v_1 de espesor d queda emparedada entre u_1 y u_2, los dos listones u paralelos tienen una separación normal de centro a centro d_c = 2 d = 80.0 mm, otorgando a cada capa un semibrazo de Steiner simétrico a_sym = d = 40.0 mm medido desde el centroide del par. Con un área de capa simple A_1 = b d = 2.00 × 10⁻³ m², segundo momento I_1 = b d³ / 12 = 2.667 × 10⁻⁷ m⁴ y una rigidez promediada del ensamblaje de bloques entre listones k = K_ser / s_b, el equilibrio del deslizamiento axial u_s''(x) a través de la longitud de onda de pandeo de medio seno L_eff = 10.0 m produce un factor de referencia de capa simple γ_1 = (K_ser L_eff²) / (K_ser L_eff² + π² E_0 A_1 s_b) = 0.7343 para K_ser = 6.0 kN/mm y una eficiencia de Steiner simétrica de dos capas γ_eff = 2 γ_1 / (1 + γ_1) = 0.8468. La rigidez a la flexión efectiva de la costilla aumenta 11.16× desde el estado desacoplado (EI)_0 = 2 E_0 I_1 = 5.867 kN·m² hacia el techo monolítico rígido (EI)_rigid = 2 E_0 (I_1 + A_1 d²) = 76.267 kN·m², situándose en (EI)_eff = 2 E_0 (I_1 + γ_eff A_1 d²) = 65.480 kN·m², lo que coincide con una solución de BVP tridiagonal de 600 intervalos (65.4801 kN·m²) con un error relativo de 3.2 × 10⁻⁷. Al sustituir la rigidez de membrana B_m = 2 E_0 A_1 / a = 88.00 MN/m y la rigidez flexural promediada D_eff = (EI)_eff / a = 130.96 kN·m en la relación de cáscara idealizada con arriostramiento diagonal p_cr^act = γ_kd (4 / R²) √(B_m D_eff) con un factor de reducción por imperfecciones asumido γ_kd = 0.25, se obtiene p_cr^act = 8.49 kN/m² y SF = p_cr^act / q_serv = 5.30 ≥ 3.00 para q_serv asumido = 1.60 kN/m², mientras que dejar K_ser = 0 reduce D_eff a 11.73 kN·m, p_cr^act a 2.54 kN/m² y SF a 1.59 < 3.00.",
