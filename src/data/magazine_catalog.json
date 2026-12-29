@@ -6801,68 +6801,76 @@
         "kernel_verdict_es": "Sin verificación independiente",
         "colophon": {
           "identifier": "M.06 · Fine-Grained Complexity & PRM",
-          "kernels": "Williams APSP · 3SUM · Step-Level PRM",
-          "benchmarks": "SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050)",
+          "kernels": "Williams APSP · Razborov F₂ Toy OR · Step-Level PRM",
+          "benchmarks": "SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050) · 5-city A→C→D→E = 8 min",
           "bridge": "Search pruning ↔ screening many candidates (analogy only)"
         },
         "sliders": [
           {
-            "label": "Polynomial Block Degree Parameter (d_poly)",
-            "min": 2,
-            "max": 11,
+            "label": "Razborov F₂ Parity Trials (Toy B=10 OR Block)",
+            "min": 1,
+            "max": 10,
             "step": 1,
             "value": 5,
-            "unit": "d_poly = "
+            "unit": "r = "
           },
           {
-            "label": "Constraint Clause Density (α = m / n)",
-            "min": 2.5,
-            "max": 6.0,
-            "step": 0.02,
-            "value": 4.26,
-            "unit": "α = "
+            "label": "Independent Reasoning Chain Length (Steps)",
+            "min": 5,
+            "max": 40,
+            "step": 1,
+            "value": 20,
+            "unit": "L = "
           }
         ],
         "steps": [
-          "Stage 1 (Min-Plus Distance Product): Formulates All-Pairs Shortest Paths as (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}) over n = 4,096 vertices.",
-          "Stage 2 (Razborov-Smolensky Polynomial Batching): Williams uses Razborov-Smolensky polynomials over F_2 to reduce a min-plus product to a relatively small number of rectangular matrix products (SIAM J. Comput. 2018, abstract).",
-          "Stage 3 (Step-Level Scoring): A process reward model scores each step of a solution. Lightman et al. report that process supervision significantly outperformed outcome supervision on problems from the MATH dataset (arXiv:2305.20050).",
-          "Stage 4 (Illustrative Numbers): The figures on this page are illustrative. A cubic count at n = 4,096 is 4,096³ = 6.87 × 10^10 operations. In the folio's own model, with assumed per-step probabilities, a 20-step chain whose validity is the product of per-step probabilities gives 0.9566^20 ≈ 41.2% and 0.99723^20 ≈ 94.6%. None of these is a measured result, and Lightman et al. make no such claim."
+          "Stage 1 (Min-Plus Semiring & Missing Inverse): Formulates All-Pairs Shortest Paths as (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}). Because min has no additive inverse (min(a, x) = b has no solution when b > a), ring matrix-multiplication identities do not apply directly; on the 5-city map, direct A→E takes 15 min whereas 3-hop A→C→D→E takes 8 min.",
+          "Stage 2 (Razborov–Smolensky Polynomials over F₂): Williams (SIAM J. Comput. 2018, DOI 10.1137/15M1024524, abstract) uses Razborov–Smolensky polynomials over F₂ to reduce min-plus blocks to rectangular matrix products. In our B = 10 toy block, r = 5 random F₂ parity checks give degree ≤ 5 (637 of 1,023 non-constant F₂ terms) and nonzero miss 2⁻⁵ = 3.125% under the stated assumptions.",
+          "Stage 3 (Step-Level Process Scoring): A process reward model scores each step of a solution. Lightman et al. report that process supervision outperformed outcome supervision on problems from the MATH dataset (arXiv:2305.20050).",
+          "Stage 4 (Toy Chain Arithmetic): At n = 4,096, a naive cubic loop does 4,096³ = 6.87 × 10^10 operations. In this folio's independent-step model with assumed per-step probabilities 0.99723 and 0.9566, an L = 20 chain holds at 0.99723²⁰ ≈ 94.6% versus 0.9566²⁰ ≈ 41.2% (not measured values from Lightman et al.)."
         ],
         "readouts": [
           {
-            "label": "Naive Cubic Count at n = 4,096",
-            "value": "4,096³ = 6.87 × 10^10 operations (arithmetic)"
+            "label": "Razborov F₂ Toy OR Miss 2⁻ʳ (B=10 model)",
+            "label_es": "Fallo OR en F₂ de Razborov 2⁻ʳ (modelo B=10)",
+            "value": "2⁻⁵ = 3.125% miss · 637 / 1,023 B=10 F₂ terms",
+            "value_es": "2⁻⁵ = 3.125% fallo · 637 / 1,023 términos F₂ (B=10)"
           },
           {
-            "label": "20-Step Chain Validity (assumed model values)",
-            "value": "94.6% vs 41.2% (from assumed per-step probabilities 0.99723 and 0.9566)"
+            "label": "L-Step Chain Survival (assumed model)",
+            "label_es": "Supervivencia de cadena L (modelo supuesto)",
+            "value": "94.6% vs 41.2% (0.99723²⁰ vs 0.9566²⁰, assumed)",
+            "value_es": "94.6% vs 41.2% (0.99723²⁰ vs 0.9566²⁰, supuesto)"
           },
           {
-            "label": "ETH Status (see M.01)",
-            "value": "formal-math eth README states it refutes ETH (not checked here)"
+            "label": "5-City Min-Plus Closure D⁽⁴⁾ (Fixed Text)",
+            "label_es": "Cierre Min-Plus de 5 ciudades D⁽⁴⁾ (Texto fijo)",
+            "value": "Fixed Text · A→E direct 15 min → A→C→D→E 8 min (D⁽⁴⁾)",
+            "value_es": "Texto fijo · A→E directo 15 min → A→C→D→E 8 min (D⁽⁴⁾)"
           },
           {
-            "label": "Verification Status",
-            "value": "nothing verified by this site"
+            "label": "3SUM / APSP Preprint Status (Fixed Text)",
+            "label_es": "Estado del preprint 3SUM / APSP (Texto fijo)",
+            "value": "Fixed Text · arXiv:2610.06783 reported, not checked here",
+            "value_es": "Texto fijo · arXiv:2610.06783 reportado, no revisado aquí"
           }
         ],
         "sidenote_1": {
           "kicker": "SIDENOTE M.06-A · SIAM DOI 10.1137/15M1024524",
-          "body": "Williams's abstract describes a randomized algorithm that computes the min-plus product, and so APSP, in time n^3/2^(Ω(log n)^(1/2)) on the real RAM, where earlier algorithms took O(n^3/log^c n) for c ≤ 2. It uses Razborov-Smolensky polynomials to reduce the product to rectangular matrix products over F_2; a deterministic version runs in n^3/2^(log^δ n) for some δ > 0."
+          "body": "Williams's abstract describes a randomized algorithm that computes the min-plus product, and so APSP, in time n^3/2^(Ω(log n)^(1/2)) on the real RAM, where earlier algorithms took O(n^3/log^c n) for c ≤ 2, using Razborov–Smolensky polynomials and rectangular matrix products over F_2; a deterministic version runs in n^3/2^(log^δ n) for some δ > 0."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.06-B · A LOOSE ANALOGY",
-          "body": "The folio compares pruning a search early with screening many candidate sequences. This is an analogy only. Nothing here was run on a genome, and nothing here is a method for designing guide RNAs."
+          "body": "Comparing early search pruning with screening candidate sequences is an analogy only. Nothing here ran on a genome, and nothing here designs guide RNAs."
         },
         "skill": {
           "filename": "fine-grained-prm-SKILL.md",
           "name": "fine-grained-prm",
-          "description": "AI-agnostic skill for fine-grained complexity reductions (3SUM/APSP/OV) and step-level process reward verification.",
+          "description": "AI-agnostic skill for tropical min-plus shortest-path semirings, Razborov-Smolensky F_2 OR-polynomial approximations, fine-grained complexity conjectures, and step-level chain-reliability models.",
           "rules": [
-            "Do not present the n^3/2^(Ω(√log n)) APSP bound as a practical speedup: it is an asymptotic result with an unspecified constant, and no speedup at a given n follows from it.",
-            "Check each intermediate reasoning step with an exact checker where one exists, and say when a step score is only a model estimate.",
-            "State fine-grained hypotheses (3SUM, APSP, SETH, ETH) as conjectures, and report a claim that refutes one as the claim of its source, not as established."
+            "Do not present the n^3/2^(Ω(√log n)) APSP bound as a practical speedup: it is an asymptotic result with an unspecified constant, and no speedup at a fixed n follows from it.",
+            "In the Razborov F_2 randomized OR model P_r(x) = 1 - prod_{t=1}^r (1 + <a_t, x>) mod 2, keep P_r(0) = 0, nonzero miss 2^(-r), and multilinear degree <= r separate from Williams's full circuit reduction.",
+            "State fine-grained hypotheses (3SUM, APSP, SETH, ETH) as conjectures, label independent chain products p^L as model estimates under the stated assumptions, and report external claims not yet verified here as statements of their sources."
           ]
         },
         "revisions": [
@@ -6889,17 +6897,19 @@
         "governing_law_latex": "O\\left(\\frac{n^3}{2^{\\Omega(\\sqrt{\\log n})}}\\right)\\;\\text{APSP (randomized)}, \\\\ \\text{Step-Level PRM}",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "11 MIN READ",
-        "word_count": "2,850 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "3,520 WORDS",
         "scite": {
           "doi": "10.1137/15M1024524",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 148,
+          "fetched_on": "2026-12-29",
+          "citing_publications": 187,
+          "total_smart_citations": 115,
           "supporting": 0,
-          "mentioning": 100,
+          "mentioning": 115,
           "contrasting": 0,
+          "unclassified": 0,
           "retracted": false,
-          "summary": "Scite index entry for Williams 2018 (DOI 10.1137/15M1024524), checked 2026-11-08: 148 citing publications (0 supporting, 100 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite index entry for Williams 2018 (DOI 10.1137/15M1024524), checked 2026-12-29 [observed: Scite ML citation classification, accessed 2026-12-29]: 187 citing publications and 115 classified citation statements (0 supporting, 115 mentioning, 0 contrasting, 0 unclassified) with no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "The shortest route between every pair of towns",
         "headline_es": "La ruta más corta entre cada par de ciudades"

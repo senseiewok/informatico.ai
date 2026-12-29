@@ -9136,16 +9136,17 @@
     "year": 2003
   },
   "scite:10.1137/15m1024524": {
-    "citing_publications": 148,
+    "citing_publications": 187,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-29",
     "found": true,
     "journal": "Siam Journal on Computing",
-    "mentioning": 100,
+    "mentioning": 115,
     "retracted": false,
     "supporting": 0,
     "title": "Faster All-Pairs Shortest Paths via Circuit Complexity",
-    "total_smart_citations": 100,
+    "total_smart_citations": 115,
     "unclassified": 0,
     "year": 2018
   },

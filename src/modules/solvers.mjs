@@ -3248,7 +3248,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m10: [" nm", "σ = "], m12: ["moves = ", "kernels = "], m19: ["k = ", "η = "] };
+      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m07: [" kW", " modes"], m10: [" nm", "σ = "], m12: ["moves = ", "kernels = "], m19: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -3271,6 +3271,113 @@ export function initPlateSolvers(scope = document) {
           if (pkText) pkText.textContent = `PMP Co-State Taper (P_k = ${t0} \u2192 Convex-Loss Arc)`;
           if (modesText) modesText.textContent = `${modesInt} Modes`;
         }
+        return;
+      }
+
+      if (slug === "m06") {
+        // Folio M.06: Razborov F_2 parity trials r in [1, 10] (B=10 toy OR block) & independent chain length L in [5, 40].
+        const isEs = (document.documentElement?.getAttribute("lang") || "").toLowerCase().startsWith("es");
+        const rRaw = parseFloat(mathPrimeInput.value);
+        const lRaw = parseFloat(mathClauseInput.value);
+        const rVal = Number.isFinite(rRaw) ? Math.max(1, Math.min(10, Math.round(rRaw))) : 5;
+        const lVal = Number.isFinite(lRaw) ? Math.max(5, Math.min(40, Math.round(lRaw))) : 20;
+        if (pLabel) pLabel.textContent = `r = ${rVal}`;
+        if (cLabel) cLabel.textContent = `L = ${lVal}`;
+        if (inlineP) {
+          inlineP.textContent = `r = ${rVal}`;
+          if (inlineP.getAttribute("role") === "slider") {
+            inlineP.setAttribute("aria-valuenow", String(rVal));
+            inlineP.setAttribute(
+              "aria-valuetext",
+              isEs
+                ? `Pruebas de paridad F2 de Razborov r = ${rVal}`
+                : `Razborov F2 parity trials r = ${rVal}`
+            );
+          }
+        }
+
+        const supDigits = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+        const toSup = (num) => String(num).split("").map((ch) => supDigits[ch] || ch).join("");
+        const comb10 = [1, 10, 45, 120, 210, 252, 210, 120, 45, 10, 1];
+        let spanB10 = 0;
+        for (let s = 1; s <= rVal; s += 1) spanB10 += comb10[s];
+        const spanFmt = spanB10 >= 1000 ? `${Math.floor(spanB10 / 1000)},${String(spanB10 % 1000).padStart(3, "0")}` : String(spanB10);
+
+        const missPct = (100 / Math.pow(2, rVal)).toFixed(3);
+        const highRaw = 100 * Math.pow(0.99723, lVal);
+        const lowRaw = 100 * Math.pow(0.9566, lVal);
+        const highStr = highRaw.toFixed(1);
+        const lowStr = lowRaw.toFixed(1);
+        const supR = toSup(rVal);
+        const supL = toSup(lVal);
+
+        const r0Text = isEs
+          ? `2⁻${supR} = ${missPct}% fallo · ${spanFmt} / 1,023 términos F₂ (B=10)`
+          : `2⁻${supR} = ${missPct}% miss · ${spanFmt} / 1,023 B=10 F₂ terms`;
+        const r1Text = isEs
+          ? `${highStr}% vs ${lowStr}% (0.99723${supL} vs 0.9566${supL}, supuesto)`
+          : `${highStr}% vs ${lowStr}% (0.99723${supL} vs 0.9566${supL}, assumed)`;
+        const r2Text = isEs
+          ? "Texto fijo · A→E directo 15 min → A→C→D→E 8 min (D⁽⁴⁾)"
+          : "Fixed Text · A→E direct 15 min → A→C→D→E 8 min (D⁽⁴⁾)";
+        const r3Text = isEs
+          ? "Texto fijo · arXiv:2610.06783 reportado, no revisado aquí"
+          : "Fixed Text · arXiv:2610.06783 reported, not checked here";
+
+        if (barrierOut) barrierOut.textContent = r0Text;
+        if (fluxOut) fluxOut.textContent = r1Text;
+        if (ethOut) ethOut.textContent = r2Text;
+        if (qedOut) qedOut.textContent = r3Text;
+        if (qedBox) qedBox.setAttribute("data-alert", "false");
+
+        const tFrac = (lVal - 5) / 35;
+        const markerCx = (115 + tFrac * 465).toFixed(1);
+        const highCy = (185 - (highRaw / 100) * 140).toFixed(1);
+        const lowCy = (185 - (lowRaw / 100) * 140).toFixed(1);
+
+        const svgStage = document.getElementById("tp-m06-svg-stage");
+        const highDot = document.getElementById("tp-m06-high-dot");
+        const lowDot = document.getElementById("tp-m06-low-dot");
+        const svgNote = document.getElementById("tp-m06-svg-note");
+        const svgHigh = document.getElementById("tp-m06-svg-high");
+        const svgLow = document.getElementById("tp-m06-svg-low");
+        const svgFoot = document.getElementById("tp-m06-svg-foot");
+        if (svgStage) {
+          svgStage.setAttribute(
+            "aria-label",
+            isEs
+              ? "Decaimiento de fallo por paridad F2 de Razborov y curvas de supervivencia de cadena independiente (ilustración, no datos)"
+              : "Razborov F2 parity miss decay and independent step-chain survival curves (illustration, not data)"
+          );
+        }
+        if (highDot) {
+          highDot.setAttribute("cx", markerCx);
+          highDot.setAttribute("cy", highCy);
+        }
+        if (lowDot) {
+          lowDot.setAttribute("cx", markerCx);
+          lowDot.setAttribute("cy", lowCy);
+        }
+        if (svgNote) svgNote.textContent = isEs ? "Ilustración, no datos" : "Illustration, not data";
+        if (svgHigh) {
+          svgHigh.textContent = isEs
+            ? `Supuesto 0.99723^L: ${highStr}% en L = ${lVal}`
+            : `Assumed 0.99723^L: ${highStr}% at L = ${lVal}`;
+        }
+        if (svgLow) {
+          svgLow.textContent = isEs
+            ? `Supuesto 0.9566^L: ${lowStr}% en L = ${lVal}`
+            : `Assumed 0.9566^L: ${lowStr}% at L = ${lVal}`;
+        }
+        if (svgFoot) {
+          svgFoot.textContent = isEs
+            ? `Razborov F₂ r = ${rVal} (2⁻${supR} = ${missPct}% fallo · ${spanFmt} / 1,023 términos B=10) · 5 ciudades D⁽⁴⁾ = 8 min`
+            : `Razborov F₂ r = ${rVal} (2⁻${supR} = ${missPct}% miss · ${spanFmt} / 1,023 B=10 terms) · 5-city D⁽⁴⁾ = 8 min`;
+        }
+        const badgeMsg = isEs
+          ? `r = ${rVal} (2⁻${supR} = ${missPct}% fallo) · L = ${lVal} (${highStr}% vs ${lowStr}%)`
+          : `r = ${rVal} (2⁻${supR} = ${missPct}% miss) · L = ${lVal} (${highStr}% vs ${lowStr}%)`;
+        syncSvgStageTelemetry("m06", badgeMsg);
         return;
       }
 
@@ -4626,7 +4733,7 @@ export function initPlateSolvers(scope = document) {
     mathClauseInput.addEventListener("input", updateMath);
     const refreshBilingualMath = () => {
       const active = getActiveSlug() || "m01";
-      if (active === "m09" || active === "m11") updateMath();
+      if (active === "m01" || active === "m06" || active === "m09" || active === "m11") updateMath();
     };
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       window.addEventListener("tp-lang-change", refreshBilingualMath);
@@ -4643,7 +4750,7 @@ export function initPlateSolvers(scope = document) {
         attributeFilter: ["lang"],
       });
     }
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m09" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m06" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m09" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)

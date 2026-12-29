@@ -276,10 +276,14 @@
   </nav>
 <div id="tp-folio-mount" data-folio-id="M.06" data-folio-slug="m06" data-plate-prefix="../../../plates/">
     <section class="tp-hero">
-      <p class="tp-kicker"><span data-en="Mathematics" data-es="Matemáticas">Matemáticas</span> · M.06 · <span data-en="11 min read" data-es="11 min de lectura">11 min de lectura</span></p>
+      <p class="tp-kicker"><span data-en="Mathematics" data-es="Matemáticas">Matemáticas</span> · M.06 · <span data-en="10 min read" data-es="10 min de lectura">10 min de lectura</span></p>
       <p class="tp-headline-eyebrow" data-en="The shortest route between every pair of towns" data-es="La ruta más corta entre cada par de ciudades">La ruta más corta entre cada par de ciudades</p>
       <h1 class="tp-h1" data-en="Fine-Grained Complexity of 3SUM and All-Pairs Shortest Paths, and Step-Level Process Supervision (PRM800K)" data-es="Complejidad de Grano Fino de 3SUM y de los Caminos Más Cortos entre Todos los Pares, y Supervisión de Procesos Paso a Paso (PRM800K)">Complejidad de Grano Fino de 3SUM y de los Caminos Más Cortos entre Todos los Pares, y Supervisión de Procesos Paso a Paso (PRM800K)</h1>
       <p class="tp-standfirst" data-en="Checking connections one by one gets very slow, because the work grows roughly with the cube of the number of towns." data-es="Revisar conexiones una por una se vuelve lentísimo, porque el trabajo crece más o menos con el cubo del número de ciudades.">Revisar conexiones una por una se vuelve lentísimo, porque el trabajo crece más o menos con el cubo del número de ciudades.</p>
+      <div class="tp-why-matters-lead" role="note" aria-label="Why this story matters in everyday life">
+        <span class="tp-why-kicker" data-en="Why it matters" data-es="Por qué importa">Por qué importa</span>
+        <p data-en="A direct 15-minute highway can lose to an 8-minute three-town detour, yet checking every intermediate stop across thousands of junctions grows with the cube of the network unless comparison blocks compress into finite-field algebra." data-es="Una autopista directa de 15 minutos puede perder frente a un desvío de 8 minutos por tres pueblos, pero revisar cada parada intermedia en miles de cruces crece con el cubo de la red salvo que los bloques de comparación se compriman con álgebra sobre campos finitos.">Una autopista directa de 15 minutos puede perder frente a un desvío de 8 minutos por tres pueblos, pero revisar cada parada intermedia en miles de cruces crece con el cubo de la red salvo que los bloques de comparación se compriman con álgebra sobre campos finitos.</p>
+      </div>
     </section>
 
     <figure class="tp-editorial-figure" data-lead-figure data-editorial-plate="m06" role="group" aria-label="Lead illustration for Folio M.06">
@@ -305,7 +309,7 @@
       <a class="tp-act-pill" href="#act5-heading-m06" data-en="V · Sources" data-es="V · Fuentes">V · Fuentes</a>
       <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-m06" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Crucigrama</a>
     </nav>
-    <tp-article-audio class="tp-article-audio" data-folio="M.06" data-reading-time="11 MIN READ" data-audio-src="../../../audio/m06-en.mp3" data-audio-src-es="../../../audio/m06-es.mp3"></tp-article-audio>
+    <tp-article-audio class="tp-article-audio" data-folio="M.06" data-reading-time="10 MIN READ" data-audio-src="../../../audio/m06-en.mp3" data-audio-src-es="../../../audio/m06-es.mp3"></tp-article-audio>
     <div class="tp-lt-depth-host" data-lt-depth="m06"></div>
 
     <details class="tp-es-dossier" lang="es-MX" data-no-auto-open="true">
@@ -313,9 +317,9 @@
         <span><strong>Sinopsis Ejecutiva en Español · Folio M.06</strong></span>
       </summary>
       <div class="tp-es-body">
-        <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>Complejidad de Grano Fino de 3SUM y de los Caminos Más Cortos entre Todos los Pares, y Supervisión de Procesos Paso a Paso (PRM800K)</em> — El algoritmo de Ryan Williams, basado en complejidad de circuitos, para Caminos Más Cortos entre Todos los Pares (APSP), lo que afirma el README de un repositorio sobre una mejora polinomial para APSP y 3SUM, y el artículo de supervisión por pasos de OpenAI. Las comparaciones con la búsqueda de pruebas o la genómica son analogías de este folio. <strong>Por qué importa en la vida real:</strong> En vez de verificar uno por uno todos los vuelos de conexión entre 4,000 aeropuertos (O(n³)), agrupas los centros regionales en paquetes algebraicos y descartas rutas dominadas en bloque.</p>
-        <p><strong>En Palabras Sencillas (Explicaci&oacute;n Accesible):</strong> Esta investigación trata de la ruta más corta entre cada par de ciudades en una red grande de caminos. Revisar cada conexión posible una por una toma un número de pasos que crece aproximadamente con el cubo del número de ciudades, y eso se vuelve un problema en redes grandes. Durante mucho tiempo nadie supo cómo hacerlo sustancialmente mejor que con un ahorro modesto. Williams mostró cómo ahorrar un factor que crece lentamente con el tamaño de la red, y el README de un repositorio reciente afirma una mejora polinomial mucho mayor, que este sitio no ha revisado. Este folio no afirma nada sobre aplicaciones de navegación, logística ni genética.</p>
-        <p><strong>Mecanismo T&eacute;cnico, Fuerzas en Competencia y Umbral Cr&iacute;tico:</strong> La idea se comprende con dos ejemplos ilustrativos. El algoritmo aleatorizado de Ryan Williams para APSP corre en tiempo n^3 / 2^(Ω(√log n)); es un enunciado asintótico con una constante no especificada, así que no dice cuál es la aceleración con n = 4,096. Por otro lado, si cada uno de 20 pasos es válido con probabilidad p, la cadena completa es válida con probabilidad p^20: con p = 0.9566 resulta cerca de 41.2 %, y con p = 0.99723, cerca de 94.6 %. Son valores del modelo, no mediciones. El README del proyecto 3sum-apsp afirma un ahorro polinomial para APSP, lo que contradiría la conjetura de APSP; este sitio no ha revisado esa afirmación. El resumen del preprint de Alman y Vassilevska Williams da una cota de O(n^2.9995) para APSP, y un preprint posterior de Chan, Itakura, Ma y Yu (arXiv:2610.42012) dice que esos algoritmos fueron encontrados por Anthropic, según lo reportado por Alman y Vassilevska Williams. Los deslizadores son controles ilustrativos y no parámetros del algoritmo de Williams.</p>
+        <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>Complejidad de Grano Fino de 3SUM y de los Caminos Más Cortos entre Todos los Pares, y Supervisión de Procesos Paso a Paso (PRM800K)</em> — El algoritmo de Ryan Williams, basado en complejidad de circuitos, para Caminos Más Cortos entre Todos los Pares (APSP), lo que afirma el README de un repositorio sobre una mejora polinomial para APSP y 3SUM, y el artículo de supervisión por pasos de OpenAI. Las comparaciones con la búsqueda de pruebas o la genómica son analogías de este folio. <strong>Por qué importa en la vida real:</strong> Una autopista directa de 15 minutos puede perder frente a un desvío de 8 minutos por tres pueblos, pero revisar cada parada intermedia en miles de cruces crece con el cubo de la red salvo que los bloques de comparación se compriman con álgebra sobre campos finitos.</p>
+        <p><strong>En Palabras Sencillas (Explicaci&oacute;n Accesible):</strong> Esta investigación trata de la ruta más corta entre cada par de ciudades en una red grande de caminos. Revisar cada parada intermedia una por una toma un número de pasos que crece aproximadamente con el cubo del número de ciudades, lo que frena el cálculo en redes grandes. Los atajos matriciales habituales fallan aquí porque elegir el menor de dos tiempos de viaje no puede deshacerse con una resta. En 2018, Ryan Williams mostró cómo polinomios aleatorios de paridad recortan un factor lento a ese tiempo cúbico. Una nota reciente en un repositorio público afirma un ahorro polinomial mucho mayor, que este sitio reporta sin haber revisado sus archivos formales. Junto a las rutas mínimas, mostramos un modelo sencillo de confiabilidad paso a paso inspirado en la supervisión de procesos. Este folio no afirma nada sobre navegación, logística ni genética.</p>
+        <p><strong>Mecanismo T&eacute;cnico, Fuerzas en Competencia y Umbral Cr&iacute;tico:</strong> En el semianillo min-plus (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}), min carece de inverso aditivo (min(3, x) = 7 no tiene solución); en nuestro mapa de 5 ciudades, A→E directo tarda 15 min y el desvío de tres tramos A→C→D→E baja a 8 min en D⁽⁴⁾. El algoritmo aleatorizado de Williams (DOI 10.1137/15M1024524) corre en n^3 / 2^(Ω(√log n)) con constante asintótica no especificada. En nuestro bloque de juguete B = 10 sobre F₂, r = 5 pruebas de paridad dan fallo 2⁻⁵ = 3.125% (637 de 1,023 términos F₂ no constantes), y en una cadena independiente de L = 20 pasos las probabilidades supuestas 0.99723 y 0.9566 dan 94.6% frente a 41.2%. El preprint de Alman y Vassilevska Williams da O(n^2.9995) para APSP, y Chan, Itakura, Ma y Yu (arXiv:2610.42012) citan ese hallazgo como atribuido a Anthropic; este sitio no lo ha revisado.</p>
         
         <p><em>Investigación científica y educativa abierta, no es asesoría profesional.</em></p>
       </div>
@@ -324,16 +328,16 @@
       <div class="tp-prose">
         
         <h2 id="act1-heading-m06" data-en="Act I — Twenty steps and one long chain" data-es="Acto I — Veinte pasos y una cadena larga">Acto I — Veinte pasos y una cadena larga</h2>
-        <p class="tp-dropcap">Toma un argumento de 20 pasos y supón que cada paso es válido con probabilidad 0.9566. En el modelo de esta página, que supone pasos independientes, la cadena completa se sostiene apenas cerca del 41.2% de las veces. ¿Qué tan confiable tiene que ser cada paso para que puedas fiarte de una cadena larga? Sube cada paso a 0.99723 y los mismos 20 pasos se sostienen cerca del 94.6% de las veces. Son valores del modelo, con probabilidades supuestas, no mediciones de nada. La página pone esa cuenta junto a una afirmación que reporta pero no ha revisado: una forma más rápida de hallar la ruta más corta entre cada par de ciudades en una red grande de caminos. El vínculo entre las dos es solo una analogía. En ambas, una cadena larga vale lo que valen sus pasos.</p>
+        <p class="tp-dropcap">Toma una cadena de veinte pasos de razonamiento y supón que cada paso acierta de forma independiente noventa y cinco punto sesenta y seis por ciento de las veces. Al multiplicar esa tasa veinte veces en nuestro modelo sencillo, la cadena completa sobrevive apenas cerca del cuarenta y uno por ciento de las veces. Si cada paso sube a noventa y nueve punto setecientos veintitrés por ciento, los veinte pasos sobreviven casi noventa y cinco por ciento de las veces. Son cifras calculadas con tasas supuestas, no mediciones experimentales, pero muestran por qué una cadena larga cae rápido sin revisión intermedia. Junto a esa cuenta aparece un problema clásico de cómputo: hallar la ruta más rápida entre todos los pares de pueblos cuando un desvío vence a la carretera directa. El puente entre ambos temas aquí es solo una analogía.</p>
         <div class="tp-plain-bridge-box" role="note" aria-label="In plain words">
           <span class="tp-plain-bridge-kicker" data-en="In plain words" data-es="En palabras sencillas">En palabras sencillas</span>
-          <p data-en="This research is about the shortest route between every pair of towns in a large road network. Checking every possible connection one by one takes a number of steps that grows roughly with the cube of the number of towns, which becomes a problem for big networks. For a long time nobody knew how to do substantially better than a modest saving. Williams showed how to save a factor that grows slowly with the size of the network, and a recent repository README states a much larger polynomial improvement, which this site has not checked. This folio makes no claim about navigation apps, logistics or genetics." data-es="Esta investigación trata de la ruta más corta entre cada par de ciudades en una red grande de caminos. Revisar cada conexión posible una por una toma un número de pasos que crece aproximadamente con el cubo del número de ciudades, y eso se vuelve un problema en redes grandes. Durante mucho tiempo nadie supo cómo hacerlo sustancialmente mejor que con un ahorro modesto. Williams mostró cómo ahorrar un factor que crece lentamente con el tamaño de la red, y el README de un repositorio reciente afirma una mejora polinomial mucho mayor, que este sitio no ha revisado. Este folio no afirma nada sobre aplicaciones de navegación, logística ni genética.">Esta investigación trata de la ruta más corta entre cada par de ciudades en una red grande de caminos. Revisar cada conexión posible una por una toma un número de pasos que crece aproximadamente con el cubo del número de ciudades, y eso se vuelve un problema en redes grandes. Durante mucho tiempo nadie supo cómo hacerlo sustancialmente mejor que con un ahorro modesto. Williams mostró cómo ahorrar un factor que crece lentamente con el tamaño de la red, y el README de un repositorio reciente afirma una mejora polinomial mucho mayor, que este sitio no ha revisado. Este folio no afirma nada sobre aplicaciones de navegación, logística ni genética.</p>
+          <p data-en="This research is about the shortest route between every pair of towns in a large road network. Checking every possible intermediate stop one by one takes a number of steps that grows roughly with the cube of the number of towns. For big networks, that cubic growth becomes a stubborn wall. Standard fast matrix shortcuts fail here because taking the smaller of two travel times cannot be undone by subtraction. In 2018, Ryan Williams showed how random parity polynomials trim a slow-growing factor from that cubic time. A recent repository project note states a much larger polynomial saving, which this site reports without having checked its formal files. Alongside shortest paths, we show a simple step-by-step reliability model inspired by process supervision in artificial intelligence. Nothing on this page makes claims about navigation apps, logistics, or genetics." data-es="Esta investigación trata de la ruta más corta entre cada par de ciudades en una red grande de caminos. Revisar cada parada intermedia una por una toma un número de pasos que crece aproximadamente con el cubo del número de ciudades, lo que frena el cálculo en redes grandes. Los atajos matriciales habituales fallan aquí porque elegir el menor de dos tiempos de viaje no puede deshacerse con una resta. En 2018, Ryan Williams mostró cómo polinomios aleatorios de paridad recortan un factor lento a ese tiempo cúbico. Una nota reciente en un repositorio público afirma un ahorro polinomial mucho mayor, que este sitio reporta sin haber revisado sus archivos formales. Junto a las rutas mínimas, mostramos un modelo sencillo de confiabilidad paso a paso inspirado en la supervisión de procesos. Este folio no afirma nada sobre navegación, logística ni genética.">Esta investigación trata de la ruta más corta entre cada par de ciudades en una red grande de caminos. Revisar cada parada intermedia una por una toma un número de pasos que crece aproximadamente con el cubo del número de ciudades, lo que frena el cálculo en redes grandes. Los atajos matriciales habituales fallan aquí porque elegir el menor de dos tiempos de viaje no puede deshacerse con una resta. En 2018, Ryan Williams mostró cómo polinomios aleatorios de paridad recortan un factor lento a ese tiempo cúbico. Una nota reciente en un repositorio público afirma un ahorro polinomial mucho mayor, que este sitio reporta sin haber revisado sus archivos formales. Junto a las rutas mínimas, mostramos un modelo sencillo de confiabilidad paso a paso inspirado en la supervisión de procesos. Este folio no afirma nada sobre navegación, logística ni genética.</p>
         </div>
         
-        <p>El problema de las rutas tiene una historia larga. A principios de los años 70, Stephen Cook y Richard Karp mostraron cómo distinguir los problemas que se resuelven en tiempo polinomial de los NP-completos, que según se cree requieren mucho más. El tiempo polinomial no siempre alcanza: un algoritmo de tiempo cúbico en un grafo con n nodos necesita cerca de n^3 pasos. La complejidad de grano fino pregunta qué exponentes polinomiales se pueden mejorar. Sus conjeturas centrales tratan de 3SUM, de los Caminos más Cortos entre Todos los Pares (APSP) y de la Hipótesis del Tiempo Exponencial Fuerte. En 2010, Virginia Vassilevska Williams y Ryan Williams mostraron que APSP es equivalente subcúbico a varios otros problemas. En 2018, Ryan Williams publicó un algoritmo que le recorta al tiempo cúbico de APSP un factor que crece lentamente con el tamaño de la red.</p>
-        <p>El artículo de Ryan Williams en el SIAM Journal on Computing (2018, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1137/15M1024524" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1137/15M1024524" title="DOI 10.1137/15M1024524">DOI&nbsp;&#8599;</a>) presenta un algoritmo aleatorizado para el producto min-plus, y por lo tanto para APSP, que se ejecuta en un tiempo n^3/2^(Ω(√log n)) en la RAM real, mientras que los algoritmos anteriores requerían O(n^3/log^c n) para c ≤ 2. Este aplica polinomios de Razborov-Smolensky para reducir el producto min-plus a un número relativamente pequeño de productos de matrices rectangulares sobre F_2, cada uno computado mediante un método de Coppersmith. El README del repositorio <a class="tp-cite-link" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">anthropics/formal-math</a> enumera un proyecto 3sum-apsp cuyo resultado declarado, debido a Alman y Vassilevska Williams (<a class="tp-cite-link" href="https://arxiv.org/abs/2610.06783" target="_blank" rel="noopener noreferrer">arXiv:2610.06783</a>), es que 3SUM puede resolverse en O(n^1.9992) pasos y APSP en O(n^2.99942) pasos en enteros de tamaño polinomial; el resumen del propio preprint indica O(n^1.9992) para 3SUM y O(n^2.9995) para APSP. Un preprint posterior de Chan, Itakura, Ma y Yu (<a class="tp-cite-link" href="https://arxiv.org/abs/2610.42012" target="_blank" rel="noopener noreferrer">arXiv:2610.42012</a>) afirma que estos algoritmos &quot;fueron encontrados por Anthropic, según lo reportado por Alman y Vassilevska Williams (2026)&quot;. Ambas son declaraciones reportadas: este sitio no ha construido el proyecto ni ha verificado las pruebas. Por separado, Lightman et al. (<a class="tp-cite-link" href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">arXiv:2305.20050</a>) comparan la supervisión de resultados, que recompensa solo la respuesta final, con la supervisión de procesos, que recompensa cada paso, para modelos que resuelven problemas del conjunto de datos MATH.</p>
-        <p>La complejidad de grano fino vincula el exponente exacto de muchos problemas con unas pocas conjeturas. Vassilevska Williams y Williams demostraron que APSP es equivalente subcúbico a varios otros problemas (<a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1145/3186893" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1145/3186893" title="DOI 10.1145/3186893">DOI&nbsp;&#8599;</a>), y Gajentaan y Overmars demostraron que muchos problemas en geometría computacional son 3SUM-hard, lo que significa que un algoritmo verdaderamente subcuadrático para cualquiera de ellos daría lugar a uno para 3SUM (<a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1016/0925-7721(95)00022-2" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1016/0925-7721(95)00022-2" title="DOI 10.1016/0925-7721(95)00022-2">DOI&nbsp;&#8599;</a>). Una afirmación que refute una de estas hipótesis es un planteamiento muy ambicioso y requiere una revisión experta independiente. El folio presenta esto junto a la supervisión de procesos solo como una analogía: en ambos casos, una cadena larga es tan buena como sus pasos.</p>
-        <blockquote class="tp-pullquote"><p>En el modelo de esta página, 20 pasos que son válidos cada uno con probabilidad 0.9566 forman una cadena que se sostiene cerca del 41.2% de las veces.</p></blockquote>
+        <p>A inicios de los años 70, Stephen Cook y Richard Karp separaron los problemas de tiempo polinomial de los NP-completos. Dentro del tiempo polinomial, la complejidad de grano fino pregunta si exponentes como n^3 en Caminos Más Cortos entre Todos los Pares (APSP) o n^2 en 3SUM admiten rebajas. En 2010, Virginia Vassilevska Williams y Ryan Williams mostraron equivalencias subcúbicas alrededor de APSP y detección de triángulos (<a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1145/3186893" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1145/3186893" title="DOI 10.1145/3186893">DOI&nbsp;&#8599;</a>).</p>
+        <p>El artículo de Ryan Williams en SIAM Journal on Computing (2018, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1137/15M1024524" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1137/15M1024524" title="DOI 10.1137/15M1024524">DOI&nbsp;&#8599;</a>) presenta un algoritmo aleatorizado para el producto min-plus en tiempo n^3/2^(Ω(√log n)) sobre la RAM real, mejorando O(n^3/log^c n) para c ≤ 2 con polinomios de Razborov–Smolensky y productos matriciales rectangulares sobre F_2. El README de <a class="tp-cite-link" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">anthropics/formal-math</a> lista un proyecto 3sum-apsp de Alman y Vassilevska Williams (<a class="tp-cite-link" href="https://arxiv.org/abs/2610.06783" target="_blank" rel="noopener noreferrer">arXiv:2610.06783</a>) con cotas O(n^1.9992) para 3SUM y O(n^2.99942) para APSP (O(n^2.9995) en el resumen del preprint). Un preprint de Chan, Itakura, Ma y Yu (<a class="tp-cite-link" href="https://arxiv.org/abs/2610.42012" target="_blank" rel="noopener noreferrer">arXiv:2610.42012</a>) señala que esos algoritmos fueron hallados por Anthropic según Alman y Vassilevska Williams (2026); este sitio no compiló ni revisó esas pruebas. Por separado, Lightman et al. (<a class="tp-cite-link" href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">arXiv:2305.20050</a>) comparan supervisión paso a paso frente a supervisión del resultado final en MATH.</p>
+        <p>Gajentaan y Overmars mostraron que muchos problemas geométricos son 3SUM-hard (<a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1016/0925-7721(95)00022-2" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1016/0925-7721(95)00022-2" title="DOI 10.1016/0925-7721(95)00022-2">DOI&nbsp;&#8599;</a>), y Vassilevska Williams y Williams enlazaron problemas de grafos con APSP (<a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1145/3186893" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1145/3186893" title="DOI 10.1145/3186893">DOI&nbsp;&#8599;</a>). Rebajar esos exponentes exige revisión experta independiente. La supervisión de procesos aparece aquí como analogía sobre revisar pasos intermedios.</p>
+        <blockquote class="tp-pullquote"><p>En el modelo de esta página, 20 pasos independientes con validez supuesta de 0.9566 se sostienen cerca del 41.2% de las veces, frente a 94.6% con 0.99723.</p></blockquote>
         <div class="tp-depth-deep-block" data-depth-tier="deep">
         <span id="ch-i-1-m06"></span>
         
@@ -351,51 +355,51 @@
               <tr><th scope="row">1995</th><td>Gajentaan y Overmars introducen la dureza 3SUM en geometría computacional (<a class="tp-cite-link" href="https://doi.org/10.1016/0925-7721(95)00022-2" target="_blank" rel="noopener noreferrer">DOI 10.1016/0925-7721(95)00022-2</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1016/0925-7721(95)00022-2" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1016/0925-7721(95)00022-2">[Scite &#8599;]</a>).</td></tr>
 <tr><th scope="row">2010</th><td>Virginia Vassilevska Williams y Ryan Williams muestran equivalencias subcúbicas en torno a APSP y la detección de triángulos (versión en revista: <a class="tp-cite-link" href="https://doi.org/10.1145/3186893" target="_blank" rel="noopener noreferrer">DOI 10.1145/3186893</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1145/3186893" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1145/3186893">[Scite &#8599;]</a>).</td></tr>
 <tr><th scope="row">2018</th><td>Ryan Williams da un algoritmo aleatorizado O(n^3 / 2^{Omega(sqrt(log n))}) para APSP con polinomios de Razborov–Smolensky (<a class="tp-cite-link" href="https://doi.org/10.1137/15M1024524" target="_blank" rel="noopener noreferrer">DOI 10.1137/15M1024524</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1137/15M1024524" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1137/15M1024524">[Scite &#8599;]</a>).</td></tr>
-<tr><th scope="row">2023</th><td>Lightman et al. reportan que la supervisión del proceso supera de forma significativa a la supervisión del resultado en problemas de MATH (<a class="tp-cite-link" href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">arXiv:2305.20050</a>).</td></tr>
+<tr><th scope="row">2023</th><td>Lightman et al. report that process supervision outperforms outcome supervision on MATH problems (<a class="tp-cite-link" href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">arXiv:2305.20050</a>).</td></tr>
 <tr><th scope="row">2026</th><td>Alman y Vassilevska Williams (<a class="tp-cite-link" href="https://arxiv.org/abs/2610.06783" target="_blank" rel="noopener noreferrer">arXiv:2610.06783</a>) dan O(n^1.9992) para 3SUM y O(n^2.9995) para APSP en su resumen; el README de formal-math indica O(n^2.99942) para APSP. Chan, Itakura, Ma y Yu (<a class="tp-cite-link" href="https://arxiv.org/abs/2610.42012" target="_blank" rel="noopener noreferrer">arXiv:2610.42012</a>) dicen que los algoritmos fueron &quot;encontrados por Anthropic&quot;. Este sitio no lo ha verificado.</td></tr>
             </tbody>
           </table>
         </div>
         </div>
 
-        <h2 id="act2-heading-m06" data-en="Act II — How It Actually Works: Razborov–Smolensky Polynomials + Step-Level PRM" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante (M.06)">Acto II — Cómo funciona: de la intuición a la ley gobernante (M.06)</h2>
+        <h2 id="act2-heading-m06" data-en="Act II — Min-Plus Algebra, Razborov F₂ Parity Trials &amp; Chain Survival" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante (M.06)">Acto II — Cómo funciona: de la intuición a la ley gobernante (M.06)</h2>
         <div class="tp-analogy-box" role="region" aria-label="Intuición cotidiana y guía de deslizadores" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
           <span class="tp-plain-bridge-kicker" data-en="Everyday Analogy &amp; Interactive Controls Primer" data-es="Analog&iacute;a Cotidiana y Gu&iacute;a de Controles">Analogía Cotidiana y Guía de Controles</span>
-          <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Analogía cotidiana:</strong> Imagina que planeas vuelos de conexión entre cuatro mil aeropuertos regionales durante una tormenta en temporada vacacional. Si inspeccionas cada combinación de escalas una por una, tendrías que evaluar miles de millones de posibilidades y tu computadora se trabaría. En su lugar, un coordinador de viajes experimentado agrupa los aeropuertos vecinos en hubs regionales. Al revisar los patrones climáticos de corredores regionales completos a la vez, descartas miles de rutas de conexión retrasadas en una sola pasada, encontrando el itinerario más rápido sin saturarte.</p>
-          <p><strong data-en="How the Two Sliders Work in Plain Words:" data-es="C&oacute;mo funcionan los dos deslizadores en palabras simples:">Cómo funcionan los dos deslizadores en palabras simples:</strong> Para ver cómo funciona este atajo de procesamiento por lotes en la práctica, puedes explorar dos perillas de control intuitivas. La primera perilla controla el tamaño de agrupación, decidiendo cuántas ciudades regionales o pasos lógicos se agrupan en cada paquete algebraico. Si mantienes el parámetro de agrupación en cero, la computadora revisa cada conexión individualmente, forzando el cálculo a un avance lento y tedioso. Pero a medida que subes la perilla de agrupación, la computadora traduce múltiples comparaciones en polinomios algebraicos, evaluando cientos de rutas en paralelo. La segunda perilla mide la densidad de restricciones, rastreando cuántas reglas superpuestas o límites de programación se amontonan en la red. Cuando las restricciones son dispersas, las rutas permanecen abiertas y flexibles. Sin embargo, a medida que el hacinamiento de restricciones se acerca al límite crítico, los puntos de conflicto se multiplican rápidamente. Las dos perillas impulsan una ilustración con números asumidos; no son mediciones de ningún algoritmo.</p>
+          <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Analogía cotidiana:</strong> Un despachador ferroviario que compara cuatro mil estaciones puede agrupar diez corredores de transbordo en tarjetas perforadas y revisar la paridad par o impar del lote en una pasada en vez de cronometrar cada par por separado. Donde termina la analogía: un mazo de tarjetas revisa un horario fijo, mientras que los polinomios de Razborov–Smolensky aproximan una compuerta OR de forma probabilística sobre el campo de dos elementos para agrupar bloques matriciales.</p>
+          <p><strong data-en="How the Two Sliders Work in Plain Words:" data-es="C&oacute;mo funcionan los dos deslizadores en palabras simples:">Cómo funcionan los dos deslizadores en palabras simples:</strong> En el Deep Lab de abajo, dos deslizadores controlan nuestros modelos finitos de enseñanza. El primero ajusta las Pruebas de Paridad F₂ de Razborov de 1 a 10 (por defecto r = 5) sobre un bloque OR de juguete de 10 entradas, reduciendo a la mitad el fallo no nulo 2⁻ʳ en cada paso (3.125% en r = 5, cubriendo 637 de 1,023 términos F₂ no constantes). El segundo ajusta la Longitud de Cadena Independiente de 5 a 40 pasos (por defecto L = 20), comparando las tasas supuestas 0.99723^L y 0.9566^L (94.6% frente a 41.2% en L = 20). Ningún deslizador ejecuta la reducción completa de Williams; las tarjetas 3 y 4 son texto fijo de referencia.</p>
         </div>
                 <figure class="tp-distill-figure" role="group" aria-label="Lámina M.06-D · Puente de intuición visual" data-aria-en="Plate M.06-D Visual Intuition Bridge" data-aria-es="Lámina M.06-D · Puente de intuición visual">
           <div class="tp-distill-grid">
             <section class="tp-distill-card tp-distill-card--analogy">
               <p class="tp-distill-kicker" data-en="1 · EVERYDAY ANALOGY (M.06)" data-es="1 · ANALOGÍA COTIDIANA (M.06)">1 · ANALOGÍA COTIDIANA (M.06)</p>
-              <h4 class="tp-distill-title">Enrutamiento de centros de aeropuertos regionales</h4>
-              <p class="tp-distill-text">El procesamiento por lotes de centros regionales elimina las escalas dominadas en una sola pasada </p>
-              <p class="tp-distill-chip tp-distill-chip--a">Deslizador 1: Polynomial Block Degree Parameter</p>
-              <p class="tp-distill-chip tp-distill-chip--b">Deslizador 2: Constraint Clause Density</p>
+              <h4 class="tp-distill-title">Tarjetas de corredor por paridad</h4>
+              <p class="tp-distill-text">Las pruebas par-impar sobre F₂ recuperan la cancelación ausente en min-plus </p>
+              <p class="tp-distill-chip tp-distill-chip--a">Deslizador 1: Razborov F₂ Parity Trials</p>
+              <p class="tp-distill-chip tp-distill-chip--b">Deslizador 2: Independent Reasoning Chain Length</p>
             </section>
             <span class="tp-distill-arrow" aria-hidden="true">&#10140;</span>
             <section class="tp-distill-card tp-distill-card--forces">
               <p class="tp-distill-kicker" data-en="2 · TWO COMPETING FORCES" data-es="2 · DOS FUERZAS EN COMPETENCIA">2 · DOS FUERZAS EN COMPETENCIA</p>
               <div class="tp-distill-sub tp-distill-sub--a">
-                <h4 class="tp-distill-title">&#9650; Grado de bloque polinomial (d_poly)</h4>
-                <p class="tp-distill-text">Comprime bloques de comparación en sistemas polinomiales de grado bajo </p>
+                <h4 class="tp-distill-title">&#9650; Pruebas de paridad F₂ de Razborov (r)</h4>
+                <p class="tp-distill-text">Reduce a la mitad el fallo OR no nulo 2⁻ʳ y acota el grado ≤ r en B=10 entradas </p>
               </div>
               <div class="tp-distill-sub tp-distill-sub--bad">
-                <h4 class="tp-distill-title">&#9660; Densidad de cláusulas de restricción (alpha)</h4>
-                <p class="tp-distill-text">Relación de hacinamiento de cláusulas que impulsa las transiciones de dureza de grano fino </p>
+                <h4 class="tp-distill-title">&#9660; Longitud de cadena (L pasos)</h4>
+                <p class="tp-distill-text">Acumula errores exponencialmente en L pasos independientes (p^L) </p>
               </div>
             </section>
             <span class="tp-distill-arrow" aria-hidden="true">&#10140;</span>
             <section class="tp-distill-card tp-distill-card--threshold">
               <p class="tp-distill-kicker" data-en="3 · CRITICAL TIPPING POINT" data-es="3 · UMBRAL CRÍTICO DE FASE">3 · UMBRAL CRÍTICO DE FASE</p>
-              <h4 class="tp-distill-title">Barrera de complejidad de circuitos sub-cúbica</h4>
+              <h4 class="tp-distill-title">Referencias del bloque y la cadena de juguete</h4>
               <div class="tp-distill-sub tp-distill-sub--ok">
                 <p class="tp-distill-kicker" data-en="&#10003; STABLE / NOMINAL REGIME" data-es="&#10003; RÉGIMEN ESTABLE / NOMINAL">✓ RÉGIMEN ESTABLE / NOMINAL</p>
-                <p class="tp-distill-text">Ilustrativo: validez de 20 pasos modelada al 94.6% a partir de una probabilidad asumida por paso </p>
+                <p class="tp-distill-text">Valores por defecto r = 5 (fallo 3.125%, 637/1,023 términos) y L = 20 (94.6% vs 41.2%) </p>
               </div>
               <div class="tp-distill-sub tp-distill-sub--bad">
                 <p class="tp-distill-kicker" data-en="&#9888; CRITICAL BREAKDOWN REGIME" data-es="&#9888; RÉGIMEN DE RUPTURA CRÍTICA">⚠ RÉGIMEN DE RUPTURA CRÍTICA</p>
-                <p class="tp-distill-text">La búsqueda cúbica ingenua requiere 4,096^3 = 6.87e10 operaciones </p>
+                <p class="tp-distill-text">Sin inverso en min-plus (min(3,x)=7 sin solución); n=4,096³ toma 6.87×10¹⁰ ops </p>
               </div>
             </section>
           </div>
@@ -415,10 +419,10 @@
         </section>
         <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="m06" aria-label="Glosario de ideas clave" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
         <p>
-          El algoritmo clásico de Floyd–Warshall evalúa el producto de distancia min-plus (A * B)_{ij} = min_k (A_{ik} + B_{kj}) a través de n vértices, utilizando aproximadamente n^3 comparaciones. Ryan Williams aplicó polinomios de Razborov–Smolensky para reducir el producto min-plus a un número relativamente pequeño de productos de matrices rectangulares sobre F_2 (SIAM Journal on Computing, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1137/15M1024524" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1137/15M1024524" title="DOI 10.1137/15M1024524">DOI&nbsp;&#8599;</a>), lo que resulta en un tiempo de ejecución de n^3/2^(Ω(√log n)). Esta es una afirmación asintótica con una constante no especificada, por lo que no indica cuál es la aceleración cuando n = 4,096. Por otro lado, el razonamiento de múltiples pasos tiene un problema análogo: si cada uno de los 20 pasos es válido independientemente con una probabilidad p, toda la cadena es válida con una probabilidad p^20. Con p = 0.9566, esto es aproximadamente 41.2%, y con p = 0.99723 es aproximadamente 94.6%. Estos son los dos números que muestra la página; provienen de las probabilidades asumidas por paso y no son mediciones de ningún modelo supervisado por resultado o supervisado por proceso. <span data-en="Drag this number:" data-es="Arrastra este número:">Arrastra este número:</span> <span id="tp-inline-prime" class="tp-scrub">d_poly = 5</span>
+          ¿Por qué los algoritmos matriciales de anillos como el de Strassen no se aplican directo a rutas mínimas? En el semianillo tropical min-plus (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}), min carece de inverso aditivo: min(3, x) = 7 no tiene solución. En nuestro mapa de 5 ciudades, A→E directo toma 15 min y D⁽²⁾ conserva 15 min, mientras que D⁽⁴⁾ halla el desvío de tres tramos A→C→D→E en 8 min. Williams (<a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1137/15M1024524" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1137/15M1024524" title="DOI 10.1137/15M1024524">DOI&nbsp;&#8599;</a>) lleva bloques min-plus a circuitos booleanos y usa polinomios de Razborov–Smolensky sobre F₂, donde 1 + 1 = 0 devuelve la cancelación. En nuestro bloque OR de juguete B = 10, r pruebas independientes fallan con probabilidad 2⁻ʳ (3.125% en r = 5, con 637 de 1,023 términos F₂ no constantes). Por separado, con pasos independientes, L = 20 da 0.99723²⁰ ≈ 94.6% frente a 0.9566²⁰ ≈ 41.2%. <span data-en="Drag this number:" data-es="Arrastra este número:">Arrastra este número:</span> <span id="tp-inline-prime" class="tp-scrub">r = 5</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1" aria-describedby="tp-eq-gloss-m06">O(n³ / 2^(Ω(√log n))) APSP (randomized) · Step-Level PRM</button><span id="tp-eq-gloss-m06" class="tp-eq-gloss" data-en=" — in plain words: fine-grained reductions link sub-cubic shortest-path algorithms to 3SUM hardness, paired with step-level process reward models that score intermediate reasoning" data-es=" — en palabras simples: las reducciones de grano fino enlazan algoritmos subcúbicos de caminos mínimos con la dificultad de 3SUM, junto a modelos de recompensa paso a paso para el razonamiento"> — en palabras simples: las reducciones de grano fino enlazan algoritmos subcúbicos de caminos mínimos con la dificultad de 3SUM, junto a modelos de recompensa paso a paso para el razonamiento</span>.
         </p>
-        <p>Las reducciones de grano fino vinculan tres conjeturas: la hipótesis 3SUM, la conjetura de caminos más cortos entre todos los pares (APSP) y la Hipótesis del Tiempo Exponencial Fuerte (SETH). Bajo esas conjeturas, se creía que computar el producto de matrices min-plus requería aproximadamente n^3 operaciones, salvo factores sub-polinomiales. Williams no contradice esa creencia, ya que su ahorro es un factor de 2^(Ω(√log n)), que es menor que cualquier polinomio en n. El README del proyecto 3sum-apsp menciona un ahorro polinomial para APSP, lo que contradiría la conjetura APSP; este sitio no ha verificado esa afirmación. Los deslizadores de la página son controles ilustrativos: no son parámetros del algoritmo de Williams y no modelan el umbral de satisfacibilidad.</p>
+        <p>Las reducciones de grano fino enlazan 3SUM, APSP y la Hipótesis del Tiempo Exponencial Fuerte. El ahorro 2^(Ω(√log n)) de Williams es subpolinomial, deja intacto el exponente cúbico 3 y no fija una aceleración concreta en n = 4,096. Incluso en r = 10, donde los polinomios de grado ≤ 10 cubren los 1,023 términos no constantes de B = 10, un sorteo aleatorio de 10 pruebas aún deja un fallo no nulo 2⁻¹⁰ ≈ 0.098%. En cambio, el README de 3sum-apsp afirma una rebaja polinomial del exponente de APSP, no revisada aquí.</p>
         <div class="tp-depth-fold-banner"><button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">Show formal proof &amp; technical section &darr;</button></div>
         <div class="tp-depth-deep-block" data-depth-tier="deep">
         
@@ -429,7 +433,7 @@
               <span class="tp-kicker" data-en="CANONICAL GOVERNING OPERATOR &middot; FOLIO M.06" data-es="OPERADOR GOBERNANTE CAN&Oacute;NICO &middot; FOLIO M.06">OPERADOR GOBERNANTE CANÓNICO · FOLIO M.06</span>
               <p class="tp-theorem-eq tp-theorem-eq--mathml"><math display="block"><mrow><mi>O</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mfrac><mrow><msup><mi>n</mi><mn>3</mn></msup></mrow><mrow><msup><mn>2</mn><mrow><mi>Ω</mi><mo stretchy="false">(</mo><msqrt><mrow><mi>log</mi><mi>n</mi></mrow></msqrt><mo stretchy="false">)</mo></mrow></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mtext>APSP (randomized)</mtext><mo>,</mo></mrow></math> <math display="block"><mrow><mtext>Step-Level PRM</mtext></mrow></math></p>
               <p class="tp-theorem-gloss" data-en="In plain words: fine-grained reductions link sub-cubic shortest-path algorithms to 3SUM hardness, paired with step-level process reward models that score intermediate reasoning." data-es="En palabras simples: las reducciones de grano fino enlazan algoritmos subcúbicos de caminos mínimos con la dificultad de 3SUM, junto a modelos de recompensa paso a paso para el razonamiento.">En palabras simples: las reducciones de grano fino enlazan algoritmos subcúbicos de caminos mínimos con la dificultad de 3SUM, junto a modelos de recompensa paso a paso para el razonamiento.</p>
-              <p class="tp-theorem-meta"><strong>N&uacute;cleos:</strong> Williams APSP · 3SUM · Step-Level PRM &middot; <strong>Referencias:</strong> SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050) &middot; <strong>Ancla primaria:</strong> <code>DOI 10.1137/15M1024524</code></p>
+              <p class="tp-theorem-meta"><strong>N&uacute;cleos:</strong> Williams APSP · Razborov F₂ Toy OR · Step-Level PRM &middot; <strong>Referencias:</strong> SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050) · 5-city A→C→D→E = 8 min &middot; <strong>Ancla primaria:</strong> <code>DOI 10.1137/15M1024524</code></p>
             </div>
             
             
@@ -440,36 +444,36 @@
             
           <div class="tp-proof-stage-block">
             <h4><span data-en="Stage 1 Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa 1">Derivación y Transición de Estado · Etapa 1</span></h4>
-            <p>Etapa 1 (Producto de distancia Min-Plus): Formula los caminos más cortos entre todos los pares como (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}) sobre n = 4,096 vértices.</p>
+            <p>Etapa 1 (Semianillo Min-Plus y falta de inverso): Formula APSP como (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}). Como min carece de inverso aditivo (min(a, x) = b no tiene solución si b &gt; a), las identidades matriciales con resta no aplican directo; en las 5 ciudades, A→E directo toma 15 min y el desvío de 3 tramos A→C→D→E baja a 8 min.</p>
           </div>
           <div class="tp-proof-stage-block">
             <h4><span data-en="Stage 2 Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa 2">Derivación y Transición de Estado · Etapa 2</span></h4>
-            <p>Etapa 2 (Agrupación de polinomios de Razborov-Smolensky): Williams usa polinomios de Razborov-Smolensky sobre F_2 para reducir un producto min-plus a un número relativamente pequeño de productos de matrices rectangulares (SIAM J. Comput. 2018, abstract).</p>
+            <p>Etapa 2 (Polinomios de Razborov–Smolensky sobre F₂): Williams (SIAM J. Comput. 2018, <a class="tp-cite-link" href="https://doi.org/10.1137/15M1024524" target="_blank" rel="noopener noreferrer">DOI 10.1137/15M1024524</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1137/15M1024524" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1137/15M1024524">[Scite &#8599;]</a>, resumen) usa polinomios sobre F₂ para reducir bloques min-plus a productos matriciales rectangulares. En nuestro bloque B = 10, r = 5 pruebas de paridad dan grado ≤ 5 (637 de 1,023 términos F₂ no constantes) y fallo no nulo 2⁻⁵ = 3.125%.</p>
           </div>
           <div class="tp-proof-stage-block">
             <h4><span data-en="Stage 3 Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa 3">Derivación y Transición de Estado · Etapa 3</span></h4>
-            <p>Etapa 3 (Calificación a nivel de paso): Un modelo de recompensa de proceso califica cada paso de una solución. Lightman et al. reportan que la supervisión de proceso superó significativamente a la supervisión de resultado en problemas del conjunto de datos MATH (<a class="tp-cite-link" href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">arXiv:2305.20050</a>).</p>
+            <p>Etapa 3 (Calificación paso a paso): Un modelo de recompensa de proceso califica cada paso intermedio. Lightman et al. reportan que la supervisión de proceso superó a la de resultado final en problemas de MATH (<a class="tp-cite-link" href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">arXiv:2305.20050</a>).</p>
           </div>
           <div class="tp-proof-stage-block">
             <h4><span data-en="Stage 4 Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa 4">Derivación y Transición de Estado · Etapa 4</span></h4>
-            <p>Etapa 4 (Cifras ilustrativas): Las cifras de esta página son ilustrativas. Un conteo cúbico en n = 4,096 es 4,096³ = 6.87 × 10^10 operaciones. En el modelo propio del folio, con probabilidades asumidas por paso, una cadena de 20 pasos cuya validez es el producto de las probabilidades por paso da 0.9566^20 ≈ 41.2% y 0.99723^20 ≈ 94.6%. Ninguno de estos es un resultado medido, y Lightman et al. no hacen tal afirmación.</p>
+            <p>Etapa 4 (Aritmética de cadena de juguete): En n = 4,096, un ciclo cúbico hace 4,096³ = 6.87 × 10^10 operaciones. En nuestro modelo independiente con tasas supuestas 0.99723 y 0.9566, una cadena de L = 20 pasos da 0.99723²⁰ ≈ 94.6% frente a 0.9566²⁰ ≈ 41.2% (no son mediciones de Lightman et al.).</p>
           </div>
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-3-m06">
             <h3 data-en="&sect; II.3 &middot; Deterministic Verification Invariants, Dimensional Scaling &amp; Stability Bounds" data-es="&sect; II.3 &middot; Invariantes de Verificaci&oacute;n Determinista, Escalamiento Dimensional y Cotas de Estabilidad">§ II.3 · Invariantes de Verificación Determinista, Escalamiento Dimensional y Cotas de Estabilidad</h3>
             <p>
-              El Folio <strong>M.06</strong> formula tres reglas con las que cualquier lector puede comprobar sus cifras. Están listadas en texto plano en <code>fine-grained-prm-SKILL.md</code>. Ningún script de este repositorio las ejecuta todavía:
+              Cada afirmación cuantitativa del Folio <strong>M.06</strong> está ligada a tres reglas de falsación descritas en <code>fine-grained-prm-SKILL.md</code> y ejecutadas por <code>skills/math/m06/verify_m06_minplus_razborov_prm.py</code>:
             </p>
             <ol class="tp-invariant-list">
           <li>
-            <strong>Invariante M.06-R1:</strong> No presentes el límite de APSP n^3/2^(Ω(√log n)) como una aceleración práctica: es un resultado asintótico con una constante no especificada, y no se deriva de él ninguna aceleración para un n determinado.
+            <strong>Invariante M.06-R1:</strong> No presentes la cota n^3/2^(Ω(√log n)) de APSP como aceleración práctica: es asintótica con constante no especificada y no fija ganancia en un n dado.
           </li>
           <li>
-            <strong>Invariante M.06-R2:</strong> Revisa cada paso de razonamiento intermedio con un verificador exacto donde exista, y aclara cuando la calificación de un paso sea solo una estimación del modelo.
+            <strong>Invariante M.06-R2:</strong> En el modelo OR aleatorio sobre F₂ P_r(x) = 1 - prod_{t=1}^r (1 + &lt;a_t, x&gt;) mod 2, mantén P_r(0) = 0, fallo no nulo 2^(-r) y grado multilineal &lt;= r separados de la reducción completa de circuitos de Williams.
           </li>
           <li>
-            <strong>Invariante M.06-R3:</strong> Plantea las hipótesis de grano fino (3SUM, APSP, SETH, ETH) como conjeturas, y reporta cualquier afirmación que refute una de ellas como la afirmación de su fuente, no como algo establecido.
+            <strong>Invariante M.06-R3:</strong> Presenta las hipótesis de grano fino (3SUM, APSP, SETH, ETH) como conjeturas, etiqueta p^L con sus probabilidades supuestas y reporta afirmaciones de repositorios externos como declaraciones de su fuente.
           </li>
             </ol>
             
@@ -479,10 +483,10 @@
             <h3 data-en="&sect; II.4 &middot; Counterfactual Axiom-Knockout &amp; Singular Boundary Anatomy" data-es="&sect; II.4 &middot; An&aacute;lisis Contrafactual de Supresi&oacute;n de Axiomas y Anatom&iacute;a de Frontera Singular">§ II.4 · Análisis Contrafactual de Supresión de Axiomas y Anatomía de Frontera Singular</h3>
             <div class="tp-counterfactual-proof" role="region" aria-label="Análisis contrafactual de supresión de axiomas" data-aria-en="Counterfactual Axiom-Knockout Analysis" data-aria-es="Análisis contrafactual de supresión de axiomas">
               <p>
-                <strong>SIDENOTE M.06-A · SIAM DOI 10.1137/15M1024524:</strong> El abstract de Williams describe un algoritmo aleatorizado que computa el producto min-plus, y por lo tanto APSP, en un tiempo n^3/2^(Ω(log n)^(1/2)) en la RAM real, donde algoritmos anteriores tomaban O(n^3/log^c n) para c ≤ 2. Utiliza polinomios de Razborov-Smolensky para reducir el producto a productos de matrices rectangulares sobre F_2; una versión determinista se ejecuta en n^3/2^(log^δ n) para algún δ &gt; 0.
+                <strong>SIDENOTE M.06-A · SIAM DOI 10.1137/15M1024524:</strong> El resumen de Williams describe un algoritmo aleatorizado que calcula el producto min-plus, y con ello APSP, en tiempo n^3/2^(Ω(log n)^(1/2)) sobre la RAM real, mejorando O(n^3/log^c n) para c ≤ 2 mediante polinomios de Razborov–Smolensky y productos matriciales rectangulares sobre F_2; una versión determinista corre en n^3/2^(log^δ n) para algún δ &gt; 0.
               </p>
               <p>
-                <strong>SIDENOTE M.06-B · A LOOSE ANALOGY:</strong> El folio compara la poda temprana de una búsqueda con el filtrado de muchas secuencias candidatas. Esto es solo una analogía. Nada de lo aquí presentado se ejecutó en un genoma, y nada de esto es un método para diseñar ARN guía.
+                <strong>SIDENOTE M.06-B · A LOOSE ANALOGY:</strong> Comparar la poda temprana de búsqueda con filtrar secuencias candidatas es solo una analogía. Nada aquí se corrió en un genoma ni diseña ARN guía.
               </p>
               
             </div>
@@ -494,8 +498,9 @@
         <div class="tp-walkthrough-box" role="region" aria-label="Guided experiments">
           <h3 data-en="&sect; III.1 &middot; Three Guided Experiments to Try" data-es="&sect; III.1 &middot; Tres Experimentos Guiados para Probar">§ III.1 · Tres Experimentos Guiados para Probar</h3>
           <ol>
-            <li>Experimento 1 (Validez de la cadena): Con probabilidades asumidas por paso de 0.9566 y 0.99723, una cadena de 20 pasos es válida con una probabilidad de aproximadamente 41.2% y 94.6% respectivamente. Estos son valores del modelo, no mediciones.</li>
-<li>Experimento 2 (Deslizadores): Arrastra el deslizador de complejidad alpha para ver cómo cambia la ilustración; no es una medición de ningún algoritmo.</li>
+            <li>Experimento 1 (Desvío en 5 ciudades y falta de inverso): En el simulador de arriba, compara A→E directo (15 min) con el desvío de 3 tramos A→C→D→E (8 min en D⁽⁴⁾).</li>
+<li>Experimento 2 (Pruebas de paridad F₂ r): Abre el Deep Lab y mueve r de 1 a 10 (por defecto 5: fallo no nulo 3.125%, 637 de 1,023 términos F₂ no constantes en B = 10).</li>
+<li>Experimento 3 (Longitud de cadena L y tarjetas fijas): Recorre L de 5 a 40 pasos (por defecto 20: 94.6% vs 41.2% con 0.99723^L y 0.9566^L supuestos); las tarjetas 3–4 quedan fijas.</li>
           </ol>
         </div>
 
@@ -507,37 +512,38 @@
           <div class="tp-deep-lab-body">
             <div class="tp-plate" role="region" aria-label="Interactive Plate M.06">
           <div class="tp-plate-head">
-            <span>Plate M.06-A &amp; M.06-B · Williams APSP · 3SUM · Step-Level PRM</span>
+            <span>Plate M.06-A &amp; M.06-B · Williams APSP · Razborov F₂ Toy OR · Step-Level PRM</span>
             <div class="tp-plate-head-actions">
               <span>Source Module: tools/folios/math/m06.py</span>
               <button type="button" class="tp-fullscreen-btn tp-layout-toggle-btn" data-plate-layout-toggle="true" aria-pressed="true" title="Toggle Side-by-Side Split Workbench vs. Stacked Cinema" data-en="Split Workbench ◫" data-es="Vista dividida ◫">Vista dividida ◫</button>
             </div>
           </div>
           <div class="tp-stepper" role="group" aria-label="4-Stage Interactive Derivation Stepper">
-            <button type="button" class="tp-step-btn" aria-pressed="true" data-step-target="tp-m06-stage-caption" data-step-desc="Etapa 1 (Producto de distancia Min-Plus): Formula los caminos más cortos entre todos los pares como (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}) sobre n = 4,096 vértices.">1 (Producto de distancia Min-Plus)</button>
-            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-m06-stage-caption" data-step-desc="Etapa 2 (Agrupación de polinomios de Razborov-Smolensky): Williams usa polinomios de Razborov-Smolensky sobre F_2 para reducir un producto min-plus a un número relativamente pequeño de productos de matrices rectangulares (SIAM J. Comput. 2018, abstract).">2 (Agrupación de polinomios de Razborov-Smolensky)</button>
-            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-m06-stage-caption" data-step-desc="Etapa 3 (Calificación a nivel de paso): Un modelo de recompensa de proceso califica cada paso de una solución. Lightman et al. reportan que la supervisión de proceso superó significativamente a la supervisión de resultado en problemas del conjunto de datos MATH (arXiv:2305.20050).">3 (Calificación a nivel de paso)</button>
-            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-m06-stage-caption" data-step-desc="Etapa 4 (Cifras ilustrativas): Las cifras de esta página son ilustrativas. Un conteo cúbico en n = 4,096 es 4,096³ = 6.87 × 10^10 operaciones. En el modelo propio del folio, con probabilidades asumidas por paso, una cadena de 20 pasos cuya validez es el producto de las probabilidades por paso da 0.9566^20 ≈ 41.2% y 0.99723^20 ≈ 94.6%. Ninguno de estos es un resultado medido, y Lightman et al. no hacen tal afirmación.">4 (Cifras ilustrativas)</button>
+            <button type="button" class="tp-step-btn" aria-pressed="true" data-step-target="tp-m06-stage-caption" data-step-desc="Etapa 1 (Semianillo Min-Plus y falta de inverso): Formula APSP como (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}). Como min carece de inverso aditivo (min(a, x) = b no tiene solución si b &gt; a), las identidades matriciales con resta no aplican directo; en las 5 ciudades, A→E directo toma 15 min y el desvío de 3 tramos A→C→D→E baja a 8 min.">1 (Semianillo Min-Plus y falta de inverso)</button>
+            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-m06-stage-caption" data-step-desc="Etapa 2 (Polinomios de Razborov–Smolensky sobre F₂): Williams (SIAM J. Comput. 2018, DOI 10.1137/15M1024524, resumen) usa polinomios sobre F₂ para reducir bloques min-plus a productos matriciales rectangulares. En nuestro bloque B = 10, r = 5 pruebas de paridad dan grado ≤ 5 (637 de 1,023 términos F₂ no constantes) y fallo no nulo 2⁻⁵ = 3.125%.">2 (Polinomios de Razborov–Smolensky sobre F₂)</button>
+            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-m06-stage-caption" data-step-desc="Etapa 3 (Calificación paso a paso): Un modelo de recompensa de proceso califica cada paso intermedio. Lightman et al. reportan que la supervisión de proceso superó a la de resultado final en problemas de MATH (arXiv:2305.20050).">3 (Calificación paso a paso)</button>
+            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-m06-stage-caption" data-step-desc="Etapa 4 (Aritmética de cadena de juguete): En n = 4,096, un ciclo cúbico hace 4,096³ = 6.87 × 10^10 operaciones. En nuestro modelo independiente con tasas supuestas 0.99723 y 0.9566, una cadena de L = 20 pasos da 0.99723²⁰ ≈ 94.6% frente a 0.9566²⁰ ≈ 41.2% (no son mediciones de Lightman et al.).">4 (Aritmética de cadena de juguete)</button>
           </div>
-          <p id="tp-m06-stage-caption" class="tp-spec-meta">Etapa 1 (Producto de distancia Min-Plus): Formula los caminos más cortos entre todos los pares como (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}) sobre n = 4,096 vértices.</p>
+          <p id="tp-m06-stage-caption" class="tp-spec-meta">Etapa 1 (Semianillo Min-Plus y falta de inverso): Formula APSP como (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}). Como min carece de inverso aditivo (min(a, x) = b no tiene solución si b &gt; a), las identidades matriciales con resta no aplican directo; en las 5 ciudades, A→E directo toma 15 min y el desvío de 3 tramos A→C→D→E baja a 8 min.</p>
           <div class="tp-plate-split-workbench" data-layout-mode="split">
             <div class="tp-plate-col-svg">
               
           <div class="tp-svg-wrap" role="region" aria-label="2D Interactive Mechanism &amp; Governing Curve (M.06)">
             <div class="tp-plate-head">
               <span>Plate M.06-A · 2D Interactive Mechanism &amp; Governing Curve</span>
-              <span class="tp-plate-live-badge" role="status" aria-live="polite" aria-atomic="true" data-svg-live-telemetry="true">[LIVE M.06] Naive Cubic Count at n = 4,096: 4,096³ = 6.87 × 10^10 operations (arithmetic)</span>
+              <span class="tp-plate-live-badge" role="status" aria-live="polite" aria-atomic="true" data-svg-live-telemetry="true">[LIVE M.06] Razborov F₂ Toy OR Miss 2⁻ʳ (B=10 model): 2⁻⁵ = 3.125% miss · 637 / 1,023 B=10 F₂ terms</span>
             </div>
-            <svg class="tp-svg-stage" data-plain-chart="1" viewBox="0 0 680 220" role="img" aria-label="Sub-cubic APSP circuit reduction and step-level PRM tree pruning (illustration, not data)">
-            <text x="70" y="18" font-size="10" fill="currentColor" fill-opacity="0.7">Illustration, not data</text>
+            <svg id="tp-m06-svg-stage" class="tp-svg-stage" data-plain-chart="1" viewBox="0 0 680 220" role="img" aria-label="Decaimiento de fallo por paridad F2 de Razborov y curvas de supervivencia de cadena independiente (ilustración, no datos)" data-aria-en="Razborov F2 parity miss decay and independent step-chain survival curves (illustration, not data)" data-aria-es="Decaimiento de fallo por paridad F2 de Razborov y curvas de supervivencia de cadena independiente (ilustración, no datos)">
+            <text id="tp-m06-svg-note" x="70" y="18" font-size="10" fill="currentColor" fill-opacity="0.7" data-en="Illustration, not data" data-es="Ilustración, no datos">Ilustración, no datos</text>
             <line x1="60" y1="185" x2="620" y2="185" stroke="currentColor" stroke-opacity="0.4"/>
             <line x1="60" y1="25" x2="60" y2="185" stroke="currentColor" stroke-opacity="0.4"/>
-            <path d="M 60 185 Q 240 165 440 28" fill="none" stroke="var(--tp-minium)" stroke-width="2.5" stroke-dasharray="5,4"/>
-            <path d="M 60 185 Q 280 172 580 92" fill="none" stroke="var(--tp-verdigris)" stroke-width="3"/>
-            <circle cx="480" cy="116" r="6" fill="var(--tp-verdigris)"/>
-            <text x="275" y="42" font-size="11" fill="var(--tp-minium)">Naive Floyd-Warshall O(n^3) + Outcome-Only Search</text>
-            <text x="315" y="84" font-size="11" fill="var(--tp-verdigris)">Williams Sub-Cubic APSP + Step-Level PRM (illustrative)</text>
-            <text x="210" y="204" font-size="11" fill="currentColor">Graph / Proof Horizon n (up to 4,096 Nodes · 94.6% modeled)</text>
+            <path id="tp-svg-stage-1" d="M 115.0 46.9 L 181.4 48.8 L 247.9 50.7 L 314.3 52.6 L 380.7 54.4 L 447.1 56.2 L 513.6 58.0 L 580.0 59.7" fill="none" stroke="var(--tp-verdigris)" stroke-width="3"/>
+            <path id="tp-m06-low-curve" d="M 115.0 72.9 L 141.6 82.4 L 181.4 95.2 L 208.0 102.8 L 247.9 113.0 L 274.4 119.2 L 314.3 127.4 L 380.7 138.8 L 447.1 148.0 L 513.6 155.4 L 580.0 161.3" fill="none" stroke="var(--tp-minium)" stroke-width="2.5" stroke-dasharray="5,4"/>
+            <circle id="tp-m06-high-dot" cx="314.3" cy="52.6" r="6" fill="var(--tp-verdigris)"/>
+            <circle id="tp-m06-low-dot" cx="314.3" cy="127.4" r="5.5" fill="var(--tp-minium)"/>
+            <text id="tp-m06-svg-high" x="235" y="40" font-size="11" fill="var(--tp-verdigris)" data-en="Assumed 0.99723^L: 94.6% at L = 20" data-es="Supuesto 0.99723^L: 94.6% en L = 20">Supuesto 0.99723^L: 94.6% en L = 20</text>
+            <text id="tp-m06-svg-low" x="235" y="114" font-size="11" fill="var(--tp-minium)" data-en="Assumed 0.9566^L: 41.2% at L = 20" data-es="Supuesto 0.9566^L: 41.2% en L = 20">Supuesto 0.9566^L: 41.2% en L = 20</text>
+            <text id="tp-m06-svg-foot" x="125" y="204" font-size="11" fill="currentColor" data-en="Razborov F₂ r = 5 (2⁻⁵ = 3.125% miss · 637 / 1,023 B=10 terms) · 5-city D⁽⁴⁾ = 8 min" data-es="Razborov F₂ r = 5 (2⁻⁵ = 3.125% fallo · 637 / 1,023 términos B=10) · 5 ciudades D⁽⁴⁾ = 8 min">Razborov F₂ r = 5 (2⁻⁵ = 3.125% fallo · 637 / 1,023 términos B=10) · 5 ciudades D⁽⁴⁾ = 8 min</text>
           </svg>
             <div class="tp-stage-axis-hud">
               <span><strong>Governing Law (M.06):</strong> <code>O(n³ / 2^(Ω(√log n))) APSP (randomized) · Step-Level PRM</code></span>
@@ -560,35 +566,35 @@
           <div class="tp-controls-row">
             <div class="tp-control-group">
               <label for="tp-math-prime">
-                <span>Polynomial Block Degree Parameter (d_poly)</span>
-                <span id="tp-math-prime-val">d_poly = 5</span>
+                <span>Razborov F₂ Parity Trials (Toy B=10 OR Block)</span>
+                <span id="tp-math-prime-val">r = 5</span>
               </label>
-              <input id="tp-math-prime" data-folio-slider="m06-0" type="range" min="2" max="11" step="1" value="5">
+              <input id="tp-math-prime" data-folio-slider="m06-0" type="range" min="1" max="10" step="1" value="5">
             </div>
             <div class="tp-control-group">
               <label for="tp-math-clause">
-                <span>Constraint Clause Density (α = m / n)</span>
-                <span id="tp-math-clause-val">α = 4.26</span>
+                <span>Independent Reasoning Chain Length (Steps)</span>
+                <span id="tp-math-clause-val">L = 20</span>
               </label>
-              <input id="tp-math-clause" data-folio-slider="m06-1" type="range" min="2.5" max="6.0" step="0.02" value="4.26">
+              <input id="tp-math-clause" data-folio-slider="m06-1" type="range" min="5" max="40" step="1" value="20">
             </div>
           </div>
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
-              <span class="tp-readout-k">Naive Cubic Count at n = 4,096</span>
-              <span id="tp-readout-barrier" class="tp-readout-v">4,096³ = 6.87 × 10^10 operations (arithmetic)</span>
+              <span class="tp-readout-k" data-en="Razborov F₂ Toy OR Miss 2⁻ʳ (B=10 model)" data-es="Fallo OR en F₂ de Razborov 2⁻ʳ (modelo B=10)">Fallo OR en F₂ de Razborov 2⁻ʳ (modelo B=10)</span>
+              <span id="tp-readout-barrier" class="tp-readout-v" data-en="2⁻⁵ = 3.125% miss · 637 / 1,023 B=10 F₂ terms" data-es="2⁻⁵ = 3.125% fallo · 637 / 1,023 términos F₂ (B=10)">2⁻⁵ = 3.125% fallo · 637 / 1,023 términos F₂ (B=10)</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">20-Step Chain Validity (assumed model values)</span>
-              <span id="tp-readout-flux" class="tp-readout-v">94.6% vs 41.2% (from assumed per-step probabilities 0.99723 and 0.9566)</span>
+              <span class="tp-readout-k" data-en="L-Step Chain Survival (assumed model)" data-es="Supervivencia de cadena L (modelo supuesto)">Supervivencia de cadena L (modelo supuesto)</span>
+              <span id="tp-readout-flux" class="tp-readout-v" data-en="94.6% vs 41.2% (0.99723²⁰ vs 0.9566²⁰, assumed)" data-es="94.6% vs 41.2% (0.99723²⁰ vs 0.9566²⁰, supuesto)">94.6% vs 41.2% (0.99723²⁰ vs 0.9566²⁰, supuesto)</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">ETH Status (see M.01)</span>
-              <span id="tp-readout-eth" class="tp-readout-v">formal-math eth README states it refutes ETH (not checked here)</span>
+              <span class="tp-readout-k" data-en="5-City Min-Plus Closure D⁽⁴⁾ (Fixed Text)" data-es="Cierre Min-Plus de 5 ciudades D⁽⁴⁾ (Texto fijo)">Cierre Min-Plus de 5 ciudades D⁽⁴⁾ (Texto fijo)</span>
+              <span id="tp-readout-eth" class="tp-readout-v" data-en="Fixed Text · A→E direct 15 min → A→C→D→E 8 min (D⁽⁴⁾)" data-es="Texto fijo · A→E directo 15 min → A→C→D→E 8 min (D⁽⁴⁾)">Texto fijo · A→E directo 15 min → A→C→D→E 8 min (D⁽⁴⁾)</span>
             </div>
             <div id="tp-readout-qed-box" class="tp-readout-box" data-alert="false">
-              <span class="tp-readout-k">Verification Status</span>
-              <span id="tp-readout-qed" class="tp-readout-v">nothing verified by this site</span>
+              <span class="tp-readout-k" data-en="3SUM / APSP Preprint Status (Fixed Text)" data-es="Estado del preprint 3SUM / APSP (Texto fijo)">Estado del preprint 3SUM / APSP (Texto fijo)</span>
+              <span id="tp-readout-qed" class="tp-readout-v" data-en="Fixed Text · arXiv:2610.06783 reported, not checked here" data-es="Texto fijo · arXiv:2610.06783 reportado, no revisado aquí">Texto fijo · arXiv:2610.06783 reportado, no revisado aquí</span>
             </div>
           </div>
         </div>
@@ -609,32 +615,32 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Naive Cubic Count at n = 4,096</th><td><code>4,096³ = 6.87 × 10^10 operations (arithmetic)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
-<tr><th scope="row">20-Step Chain Validity (assumed model values)</th><td><code>94.6% vs 41.2% (from assumed per-step probabilities 0.99723 and 0.9566)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
-<tr><th scope="row">ETH Status (see M.01)</th><td><code>formal-math eth README states it refutes ETH (not checked here)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
-<tr><th scope="row">Verification Status</th><td><code>nothing verified by this site</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
+                <tr><th scope="row">Razborov F₂ Toy OR Miss 2⁻ʳ (B=10 model)</th><td><code>2⁻⁵ = 3.125% miss · 637 / 1,023 B=10 F₂ terms</code></td><td><code>skills/math/m06/verify_m06_minplus_razborov_prm.py</code> &middot; <span data-en="recomputed" data-es="recalculado">recalculado</span></td></tr>
+<tr><th scope="row">L-Step Chain Survival (assumed model)</th><td><code>94.6% vs 41.2% (0.99723²⁰ vs 0.9566²⁰, assumed)</code></td><td><code>skills/math/m06/verify_m06_minplus_razborov_prm.py</code> &middot; <span data-en="recomputed" data-es="recalculado">recalculado</span></td></tr>
+<tr><th scope="row">5-City Min-Plus Closure D⁽⁴⁾ (Fixed Text)</th><td><code>Fixed Text · A→E direct 15 min → A→C→D→E 8 min (D⁽⁴⁾)</code></td><td><code>skills/math/m06/verify_m06_minplus_razborov_prm.py</code> &middot; <span data-en="recomputed" data-es="recalculado">recalculado</span></td></tr>
+<tr><th scope="row">3SUM / APSP Preprint Status (Fixed Text)</th><td><code>Fixed Text · arXiv:2610.06783 reported, not checked here</code></td><td><code>skills/math/m06/verify_m06_minplus_razborov_prm.py</code> &middot; <span data-en="recomputed" data-es="recalculado">recalculado</span></td></tr>
               </tbody>
             </table>
           </div>
           <p>
-            Los valores anteriores corresponden a las cifras de referencia del ensayo. Todavía no existe un script en este repositorio que los recalcule desde la ley gobernante.
+            Ejecutar <code>python skills/math/m06/verify_m06_minplus_razborov_prm.py</code> desde la raíz del repositorio recalcula estos valores, y su modo de defecto plantado debe fallar.
           </p>
         </section>
         </div>
 
-        <h2 id="act4-heading-m06" data-en="Act IV — Human + AI Co-Design &amp; the Structural &amp; Civil Engineering Specification Bridge" data-es="Acto IV — Potencial humano + IA y transferencia entre escalas (M.06)">Acto IV — Potencial humano + IA y transferencia entre escalas (M.06)</h2>
-        <p>Los modelos que proponen pasos de prueba pueden calificarse paso a paso, y un asistente de pruebas como Lean 4 verifica los pasos que recibe. El folio tampoco se ejecutó y no afirma que la calificación a nivel de paso evite errores en la práctica; Lightman et al. reportan una mejora en un benchmark de matemáticas, nada más. Mathlib (<a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1145/3372885.3373824" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1145/3372885.3373824" title="DOI 10.1145/3372885.3373824">DOI&nbsp;&#8599;</a>) es la biblioteca comunitaria en la que se basan los proyectos de Lean, y el README de <a class="tp-cite-link" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">anthropics/formal-math</a> enumera un proyecto 3sum-apsp cuya afirmación este sitio no ha verificado.</p>
-        <p>En sistemas que combinan un modelo de lenguaje con un asistente de pruebas, se podrían calificar las deducciones intermedias del modelo antes de expandir la búsqueda. Esa es una posibilidad, no la descripción de un sistema que el folio haya probado. Si expertos verificaran la afirmación del README sobre un ahorro polinomial para APSP, sería un resultado importante; eso no es algo que este sitio pueda evaluar.</p>
+        <h2 id="act4-heading-m06" data-en="Act IV — Step Checking, Formal Libraries &amp; Analogy Limits" data-es="Acto IV — Potencial humano + IA y transferencia entre escalas (M.06)">Acto IV — Potencial humano + IA y transferencia entre escalas (M.06)</h2>
+        <p>Los modelos que proponen pasos de demostración pueden evaluarse paso a paso mientras Lean 4 revisa términos formales en su núcleo. Este folio no ejecutó un modelo de recompensa ni el proyecto 3sum-apsp en Lean; Lightman et al. reportan mejoras en el conjunto MATH. Mathlib (<a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1145/3372885.3373824" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1145/3372885.3373824" title="DOI 10.1145/3372885.3373824">DOI&nbsp;&#8599;</a>) aporta definiciones compartidas.</p>
+        <p>Unir calificación por pasos con un núcleo formal podría podar ramas fallidas temprano en una búsqueda, aunque este folio no evalúa tal sistema. Valorar la rebaja polinomial reportada en <a class="tp-cite-link" href="https://arxiv.org/abs/2610.06783" target="_blank" rel="noopener noreferrer">arXiv:2610.06783</a> requiere arbitraje experto independiente.</p>
         <div class="tp-discovery-news-box" role="region" aria-label="Where this leads">
           <span class="tp-kicker" data-en="Where this leads" data-es="Hacia dónde lleva esto">Hacia dónde lleva esto</span>
           <h3>Williams&#x27;s APSP Algorithm, a Repository&#x27;s Statement on 3SUM and APSP, and Step-Level Process Supervision</h3>
-          <p>El algoritmo aleatorizado de caminos más cortos entre todos los pares de Ryan Williams se ejecuta en un tiempo n^3 / 2^(Ω(√log n)) (SIAM J. Comput. <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1137/15M1024524" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1137/15M1024524" title="DOI 10.1137/15M1024524">DOI&nbsp;&#8599;</a>). El README de <a class="tp-cite-link" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">anthropics/formal-math</a> enumera un proyecto 3sum-apsp cuyo resultado declarado, por Alman y Vassilevska Williams (<a class="tp-cite-link" href="https://arxiv.org/abs/2610.06783" target="_blank" rel="noopener noreferrer">arXiv:2610.06783</a>), es un ahorro polinomial para 3SUM y APSP. Lightman et al. (PRM800K, <a class="tp-cite-link" href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">arXiv:2305.20050</a>) reportan que la supervisión de proceso a nivel de paso superó a la supervisión de resultado en problemas de MATH. Este sitio reporta estos resultados y no ha verificado el repositorio ni el preprint.</p>
+          <p>El algoritmo aleatorizado de caminos más cortos entre todos los pares de Ryan Williams corre en tiempo n^3 / 2^(Ω(√log n)) (SIAM J. Comput. <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1137/15M1024524" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1137/15M1024524" title="DOI 10.1137/15M1024524">DOI&nbsp;&#8599;</a>). El README de <a class="tp-cite-link" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">anthropics/formal-math</a> lista un proyecto 3sum-apsp de Alman y Vassilevska Williams (<a class="tp-cite-link" href="https://arxiv.org/abs/2610.06783" target="_blank" rel="noopener noreferrer">arXiv:2610.06783</a>) con ahorro polinomial para 3SUM y APSP. Lightman et al. (PRM800K, <a class="tp-cite-link" href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">arXiv:2305.20050</a>) reportan que la supervisión paso a paso superó a la de resultado final en MATH. Este sitio reporta esos textos sin haber revisado el repositorio ni el preprint.</p>
         </div>
         
         <section class="tp-transfer-chapter" id="ch-iv-3-m06" aria-labelledby="ch-iv-3-heading-m06">
           <h3 id="ch-iv-3-heading-m06" data-en="&sect; IV.3 &middot; Cross-Disciplinary Continuum &amp; Systems Transfer" data-es="&sect; IV.3 &middot; Transferencia Interdisciplinaria de Sistemas y Continuo">§ IV.3 · Transferencia Interdisciplinaria de Sistemas y Continuo</h3>
           <p>
-              <strong>Search pruning ↔ screening many candidates (analogy only):</strong> Es solo una analogía de este folio: existe un estudio de edición prime para variantes de CFTR que causan fibrosis quística en organoides humanos y células de las vías respiratorias (Cell Reports Medicine, <a class="tp-cite-link" href="https://doi.org/10.1016/j.xcrm.2024.101544" target="_blank" rel="noopener noreferrer">DOI 10.1016/j.xcrm.2024.101544</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1016/j.xcrm.2024.101544" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1016/j.xcrm.2024.101544">[Scite &#8599;]</a>). El folio toma prestada únicamente la imagen general de examinar muchos candidatos y podar pronto. No afirma nada sobre cómo se diseñan las guías ni sobre ninguna velocidad, y nada de esto es consejo médico.
+              <strong>Search pruning ↔ screening many candidates (analogy only):</strong> Es solo una analogía de este folio: Bulcaen et al. (2024, Cell Reports Medicine, <a class="tp-cite-link" href="https://doi.org/10.1016/j.xcrm.2024.101544" target="_blank" rel="noopener noreferrer">DOI 10.1016/j.xcrm.2024.101544</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1016/j.xcrm.2024.101544" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1016/j.xcrm.2024.101544">[Scite &#8599;]</a>) estudian edición prime para variantes de CFTR que causan fibrosis quística en organoides humanos y células de las vías respiratorias. El folio toma únicamente la imagen general de filtrar muchos candidatos temprano; no afirma nada sobre diseño de guías ni atención clínica, y nada aquí es consejo médico.
             </p>
         </section>
     <nav class="tp-next" aria-label="Sigue leyendo" data-aria-en="Keep reading" data-aria-es="Sigue leyendo">
@@ -666,13 +672,13 @@
       </div>
 
       <aside class="tp-rail" aria-label="Folio M.06 margin notes">
-        <div class="tp-rail-note"><div class="tp-sidenote"><span class="tp-sidenote-id">SIDENOTE M.06-A · SIAM DOI 10.1137/15M1024524</span>El abstract de Williams describe un algoritmo aleatorizado que computa el producto min-plus, y por lo tanto APSP, en un tiempo n^3/2^(Ω(log n)^(1/2)) en la RAM real, donde algoritmos anteriores tomaban O(n^3/log^c n) para c ≤ 2. Utiliza polinomios de Razborov-Smolensky para reducir el producto a productos de matrices rectangulares sobre F_2; una versión determinista se ejecuta en n^3/2^(log^δ n) para algún δ &gt; 0.</div></div>
-        <div class="tp-rail-note"><div class="tp-sidenote"><span class="tp-sidenote-id">SIDENOTE M.06-B · A LOOSE ANALOGY</span>El folio compara la poda temprana de una búsqueda con el filtrado de muchas secuencias candidatas. Esto es solo una analogía. Nada de lo aquí presentado se ejecutó en un genoma, y nada de esto es un método para diseñar ARN guía.</div></div>
+        <div class="tp-rail-note"><div class="tp-sidenote"><span class="tp-sidenote-id">SIDENOTE M.06-A · SIAM DOI 10.1137/15M1024524</span>El resumen de Williams describe un algoritmo aleatorizado que calcula el producto min-plus, y con ello APSP, en tiempo n^3/2^(Ω(log n)^(1/2)) sobre la RAM real, mejorando O(n^3/log^c n) para c ≤ 2 mediante polinomios de Razborov–Smolensky y productos matriciales rectangulares sobre F_2; una versión determinista corre en n^3/2^(log^δ n) para algún δ &gt; 0.</div></div>
+        <div class="tp-rail-note"><div class="tp-sidenote"><span class="tp-sidenote-id">SIDENOTE M.06-B · A LOOSE ANALOGY</span>Comparar la poda temprana de búsqueda con filtrar secuencias candidatas es solo una analogía. Nada aquí se corrió en un genoma ni diseña ARN guía.</div></div>
         <div class="tp-rail-note"><div class="tp-spec-plate">
           <span class="tp-spec-tag" data-en="Governing law" data-es="Ley gobernante">Ley gobernante</span>
           <h3 class="tp-spec-title">O(n³ / 2^(Ω(√log n))) APSP (randomized) · Step-Level PRM</h3>
           <p class="tp-spec-gloss" data-en="In plain words: fine-grained reductions link sub-cubic shortest-path algorithms to 3SUM hardness, paired with step-level process reward models that score intermediate reasoning." data-es="En palabras simples: las reducciones de grano fino enlazan algoritmos subcúbicos de caminos mínimos con la dificultad de 3SUM, junto a modelos de recompensa paso a paso para el razonamiento.">En palabras simples: las reducciones de grano fino enlazan algoritmos subcúbicos de caminos mínimos con la dificultad de 3SUM, junto a modelos de recompensa paso a paso para el razonamiento.</p>
-          <p class="tp-spec-meta">SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050)</p>
+          <p class="tp-spec-meta">SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050) · 5-city A→C→D→E = 8 min</p>
         </div></div>
       </aside>
     </section>
@@ -749,8 +755,8 @@
         <p class="tp-method-subtitle" data-en="Ryan Williams&#x27;s circuit-complexity algorithm for All-Pairs Shortest Paths, a repository README&#x27;s statement of a polynomial improvement for APSP and 3SUM, and OpenAI&#x27;s step-level process-supervision paper. Comparisons with proof search or genomics are this folio&#x27;s own analogies." data-es="El algoritmo de Ryan Williams, basado en complejidad de circuitos, para Caminos Más Cortos entre Todos los Pares (APSP), lo que afirma el README de un repositorio sobre una mejora polinomial para APSP y 3SUM, y el artículo de supervisión por pasos de OpenAI. Las comparaciones con la búsqueda de pruebas o la genómica son analogías de este folio.">El algoritmo de Ryan Williams, basado en complejidad de circuitos, para Caminos Más Cortos entre Todos los Pares (APSP), lo que afirma el README de un repositorio sobre una mejora polinomial para APSP y 3SUM, y el artículo de supervisión por pasos de OpenAI. Las comparaciones con la búsqueda de pruebas o la genómica son analogías de este folio.</p>
         <div class="tp-colophon-grid" role="region" aria-label="Metadatos del Folio M.06" data-aria-en="Folio M.06 metadata" data-aria-es="Metadatos del Folio M.06">
           <div class="tp-colophon-cell"><span class="tp-colophon-label">Folio</span><span class="tp-colophon-val">M.06 · Fine-Grained Complexity &amp; PRM · VOL. 03</span></div>
-          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Kernels" data-es="Núcleos">Núcleos</span><span class="tp-colophon-val">Williams APSP · 3SUM · Step-Level PRM</span></div>
-          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Benchmarks" data-es="Referencias">Referencias</span><span class="tp-colophon-val">SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050)</span></div>
+          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Kernels" data-es="Núcleos">Núcleos</span><span class="tp-colophon-val">Williams APSP · Razborov F₂ Toy OR · Step-Level PRM</span></div>
+          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Benchmarks" data-es="Referencias">Referencias</span><span class="tp-colophon-val">SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050) · 5-city A→C→D→E = 8 min</span></div>
           <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Lab kernel" data-es="Núcleo de laboratorio">Núcleo de laboratorio</span><span class="tp-colophon-val"><code>tools/folios/math/m06.py</code></span></div>
           <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Edition" data-es="Edición">Edición</span><span class="tp-colophon-val">REV 1.2 · 2026-11-14</span></div>
         </div>
@@ -759,27 +765,28 @@
           <h3 data-en="Citation check" data-es="Verificación de citas">Verificación de citas</h3>
           <p>
             <strong data-en="Anchor paper:" data-es="Artículo ancla:">Artículo ancla:</strong> <a class="tp-cite-link" href="https://doi.org/10.1137/15M1024524" target="_blank" rel="noopener noreferrer"><code>10.1137/15M1024524</code></a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1137/15M1024524" target="_blank" rel="noopener noreferrer">[Inspect Scite Report &#8599;]</a> ·
-            <strong data-en="Registry &amp; Scite verification:" data-es="Verificación en Crossref y Scite:">Verificación en Crossref y Scite:</strong> <code>Crossref + Scite Smart Citations verified (data/folio-citations.cache.json · fetched 2026-11-08 · 148 citing · 0 supporting · 100 mentioning · 0 retractions)</code>
+            <strong data-en="Registry &amp; Scite verification:" data-es="Verificación en Crossref y Scite:">Verificación en Crossref y Scite:</strong> <code>Crossref + Scite Smart Citations verified (data/folio-citations.cache.json · fetched 2026-12-29 · 187 citing · 0 supporting · 115 mentioning · 0 retractions)</code>
           </p>
-          <p>Scite index entry for Williams 2018 (DOI 10.1137/15M1024524), checked 2026-11-08: 148 citing publications (0 supporting, 100 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio.</p>
+          <p>Scite index entry for Williams 2018 (DOI 10.1137/15M1024524), checked 2026-12-29 [observed: Scite ML citation classification, accessed 2026-12-29]: 187 citing publications and 115 classified citation statements (0 supporting, 115 mentioning, 0 contrasting, 0 unclassified) with no retraction notice. These counts describe that one paper, not this folio.</p>
         </div>
 
-        <section class="tp-skill-box" aria-label="Compañero SKILL.md descargable">
+        <section class="tp-skill-box" aria-label="Compañero SKILL.md descargable y verificador en Python">
           <div class="tp-skill-header">
-            <span class="tp-skill-kicker">Compa&ntilde;ero SKILL.md &middot; texto plano</span>
+            <span class="tp-skill-kicker">Compa&ntilde;ero SKILL.md y verificador en Python</span>
             <span class="tp-skill-compat" data-en="Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3" data-es="Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3">Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
           </div>
-          <p class="tp-skill-desc">Entrega a cualquier agente de IA o flujo de ingeniería las ecuaciones gobernantes del Folio M.06 en texto plano: un archivo portátil <code>SKILL.md</code> o el estado actual del panel en JSON. Sus valores de referencia provienen del ensayo y aún no los recalcula un script en este repositorio.</p>
+          <p class="tp-skill-desc">Entrega a cualquier agente de IA o flujo de ingeniería las ecuaciones gobernantes del Folio M.06: un archivo portátil <code>SKILL.md</code>, un verificador en Python sin dependencias (<code>verify_m06_minplus_razborov_prm.py</code>) o la telemetría en vivo en JSON. El verificador es un solo archivo y corre por sí mismo: <code>python verify_m06_minplus_razborov_prm.py</code>.</p>
           <div class="tp-skill-actions">
             <button class="tp-skill-btn" type="button" data-skill-download="fine-grained-prm-SKILL.md" data-en="Download SKILL.md (fine-grained-prm-SKILL.md)" data-es="Descargar SKILL.md (fine-grained-prm-SKILL.md)">Descargar SKILL.md (fine-grained-prm-SKILL.md)</button>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copiar SKILL.md</button>
+            <a class="tp-skill-btn tp-skill-btn-secondary" href="../../../checkers/verify_m06_minplus_razborov_prm.py.txt" download="verify_m06_minplus_razborov_prm.py" data-en="Download Python Verifier (verify_m06_minplus_razborov_prm.py)" data-es="Descargar verificador en Python (verify_m06_minplus_razborov_prm.py)">Descargar verificador en Python (verify_m06_minplus_razborov_prm.py)</a>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-telemetry-copy="M.06" data-en="Copy Live Telemetry JSON" data-es="Copiar telemetría JSON en vivo">Copiar telemetría JSON en vivo</button>
           </div>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Mostrar el código fuente de SKILL.md</summary>
             <pre class="tp-skill-pre"><code data-skill-source>---
 name: fine-grained-prm
-description: AI-agnostic skill for fine-grained complexity reductions (3SUM/APSP/OV) and step-level process reward verification.
+description: AI-agnostic skill for tropical min-plus shortest-path semirings, Razborov-Smolensky F_2 OR-polynomial approximations, fine-grained complexity conjectures, and step-level chain-reliability models.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
@@ -791,28 +798,33 @@ A plain-text companion to the essay at https://informatico.ai/math/m06/ (`M.06 �
 `O(n³ / 2^(Ω(√log n))) APSP (randomized) · Step-Level PRM`
 
 ## Rules the essay derives
-1. Do not present the n^3/2^(Ω(√log n)) APSP bound as a practical speedup: it is an asymptotic result with an unspecified constant, and no speedup at a given n follows from it.
-2. Check each intermediate reasoning step with an exact checker where one exists, and say when a step score is only a model estimate.
-3. State fine-grained hypotheses (3SUM, APSP, SETH, ETH) as conjectures, and report a claim that refutes one as the claim of its source, not as established.
+1. Do not present the n^3/2^(Ω(√log n)) APSP bound as a practical speedup: it is an asymptotic result with an unspecified constant, and no speedup at a fixed n follows from it.
+2. In the Razborov F_2 randomized OR model P_r(x) = 1 - prod_{t=1}^r (1 + &lt;a_t, x&gt;) mod 2, keep P_r(0) = 0, nonzero miss 2^(-r), and multilinear degree &lt;= r separate from Williams&#x27;s full circuit reduction.
+3. State fine-grained hypotheses (3SUM, APSP, SETH, ETH) as conjectures, label independent chain products p^L as model estimates under the stated assumptions, and report external claims not yet verified here as statements of their sources.
 
 ## How it works, in four stages
-- Stage 1 (Min-Plus Distance Product): Formulates All-Pairs Shortest Paths as (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}) over n = 4,096 vertices.
-- Stage 2 (Razborov-Smolensky Polynomial Batching): Williams uses Razborov-Smolensky polynomials over F_2 to reduce a min-plus product to a relatively small number of rectangular matrix products (SIAM J. Comput. 2018, abstract).
-- Stage 3 (Step-Level Scoring): A process reward model scores each step of a solution. Lightman et al. report that process supervision significantly outperformed outcome supervision on problems from the MATH dataset (arXiv:2305.20050).
-- Stage 4 (Illustrative Numbers): The figures on this page are illustrative. A cubic count at n = 4,096 is 4,096³ = 6.87 × 10^10 operations. In the folio&#x27;s own model, with assumed per-step probabilities, a 20-step chain whose validity is the product of per-step probabilities gives 0.9566^20 ≈ 41.2% and 0.99723^20 ≈ 94.6%. None of these is a measured result, and Lightman et al. make no such claim.
+- Stage 1 (Min-Plus Semiring &amp; Missing Inverse): Formulates All-Pairs Shortest Paths as (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}). Because min has no additive inverse (min(a, x) = b has no solution when b &gt; a), ring matrix-multiplication identities do not apply directly; on the 5-city map, direct A→E takes 15 min whereas 3-hop A→C→D→E takes 8 min.
+- Stage 2 (Razborov–Smolensky Polynomials over F₂): Williams (SIAM J. Comput. 2018, DOI 10.1137/15M1024524, abstract) uses Razborov–Smolensky polynomials over F₂ to reduce min-plus blocks to rectangular matrix products. In our B = 10 toy block, r = 5 random F₂ parity checks give degree ≤ 5 (637 of 1,023 non-constant F₂ terms) and nonzero miss 2⁻⁵ = 3.125% under the stated assumptions.
+- Stage 3 (Step-Level Process Scoring): A process reward model scores each step of a solution. Lightman et al. report that process supervision outperformed outcome supervision on problems from the MATH dataset (arXiv:2305.20050).
+- Stage 4 (Toy Chain Arithmetic): At n = 4,096, a naive cubic loop does 4,096³ = 6.87 × 10^10 operations. In this folio&#x27;s independent-step model with assumed per-step probabilities 0.99723 and 0.9566, an L = 20 chain holds at 0.99723²⁰ ≈ 94.6% versus 0.9566²⁰ ≈ 41.2% (not measured values from Lightman et al.).
 
 ## Reference values stated in the essay
-- **Naive Cubic Count at n = 4,096**: `4,096³ = 6.87 × 10^10 operations (arithmetic)`
-- **20-Step Chain Validity (assumed model values)**: `94.6% vs 41.2% (from assumed per-step probabilities 0.99723 and 0.9566)`
-- **ETH Status (see M.01)**: `formal-math eth README states it refutes ETH (not checked here)`
-- **Verification Status**: `nothing verified by this site`
+- **Razborov F₂ Toy OR Miss 2⁻ʳ (B=10 model)**: `2⁻⁵ = 3.125% miss · 637 / 1,023 B=10 F₂ terms`
+- **L-Step Chain Survival (assumed model)**: `94.6% vs 41.2% (0.99723²⁰ vs 0.9566²⁰, assumed)`
+- **5-City Min-Plus Closure D⁽⁴⁾ (Fixed Text)**: `Fixed Text · A→E direct 15 min → A→C→D→E 8 min (D⁽⁴⁾)`
+- **3SUM / APSP Preprint Status (Fixed Text)**: `Fixed Text · arXiv:2610.06783 reported, not checked here`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay&#x27;s claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/math/m06/verify_m06_minplus_razborov_prm.py
+python skills/math/m06/verify_m06_minplus_razborov_prm.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.1137/15M1024524 (Scite report: https://scite.ai/reports/10.1137/15M1024524)
-- What the essay compares against: SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050)
+- What the essay compares against: SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050) · 5-city A→C→D→E = 8 min
 
 ## Recent research context
 - **Williams&#x27;s APSP Algorithm, a Repository&#x27;s Statement on 3SUM and APSP, and Step-Level Process Supervision**: Ryan Williams&#x27;s randomized All-Pairs Shortest Paths algorithm runs in time n^3 / 2^(Ω(√log n)) (SIAM J. Comput. DOI 10.1137/15M1024524). The README of anthropics/formal-math lists a 3sum-apsp project whose stated result, by Alman and Vassilevska Williams (arXiv:2610.06783), is a polynomial saving for 3SUM and APSP. Lightman et al. (PRM800K, arXiv:2305.20050) report that step-level process supervision outperformed outcome supervision on MATH problems. This site reports these results and has not checked the repository or the preprint.

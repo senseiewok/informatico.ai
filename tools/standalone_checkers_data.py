@@ -518,6 +518,17 @@ CHECKERS: dict[str, dict] = {
             ("weight-2 cusp-space dimension dim S₂(Γ₀(12))", "0", "level_12.dim", "{}"),
         ],
     },
+    "skills/math/m06/verify_m06_minplus_razborov_prm.py": {
+        "title": "Fine-Grained Complexity of 3SUM and All-Pairs Shortest Paths, and Step-Level Process Supervision (PRM800K)",
+        "page": "math/m06/",
+        "expected": [
+            ("Razborov F₂ nonzero miss probability at r = 5 (%)", "3.125", "default_slider.miss_pct", "{:.3f}"),
+            ("degree-≤5 non-constant F₂ terms on B = 10 wires", "637", "default_slider.monomial_span_b10", "{}"),
+            ("5-city shortest route A → C → D → E (min)", "8", "five_city_apsp.a_to_e_shortest_min", "{}"),
+            ("modeled 20-step chain survival at p = 0.99723 (%)", "94.6", "default_slider.chain_high_pct", "{:.1f}"),
+            ("modeled 20-step chain survival at p = 0.9566 (%)", "41.2", "default_slider.chain_low_pct", "{:.1f}"),
+        ],
+    },
     "skills/math/m08/verify_m08_riemannian_color_geodesic.py": {
         "title": 'Riemannian Differential Geometry of Color Perception: Helmholtz–Schrödinger Geodesics, MacAdam Metric Tensors & Grassmann Spectral Hilbert Projections',
         "page": "math/m08/",
