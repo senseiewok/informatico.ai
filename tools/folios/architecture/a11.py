@@ -374,7 +374,7 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
         '            <text id="tp-a11-dual-text" x="386" y="178" font-size="9.5" fill="var(--tp-prussian)">3D Cell Γ*: '
         'Rib N = 94.3 kN · Thrust H = 89.8 kN</text>\n'
         '            <text id="tp-a11-footer-text" x="44" y="206" font-size="10" '
-        'fill="var(--tp-verdigris)">Explanatory Model · Γ ⊥ Γ* Verified · Not a Design Method</text>\n'
+        'fill="var(--tp-verdigris)">Explanatory Model · Γ ⊥ Γ* Dual · Not a Design Method</text>\n'
         '          </svg>'}
 
 PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a dry-stacked limestone and Guastavino tile '

@@ -4026,6 +4026,36 @@ def render_sections(essay: dict) -> str:
     return "\n".join(out)
 
 
+_SINGLE_AUTHOR_RX = re.compile(r"[\w'’-]+,[ \t]+[A-Z]\.(?:[ \t]*[A-Z]\.)*")
+_AUTHOR_SEP_RX = re.compile(r",[ \t]*(?:&[ \t]+)?|[ \t]+&[ \t]+")
+_ET_AL_RX = re.compile(r"[ \t]+et al\.")
+
+
+def _split_author_prefix(raw_citation: str) -> tuple[str, str] | None:
+    """Split a leading author list from the title in strictly linear time (no nested quantifiers)."""
+    m = _SINGLE_AUTHOR_RX.match(raw_citation)
+    if not m:
+        return None
+    pos = m.end()
+    while True:
+        sep = _AUTHOR_SEP_RX.match(raw_citation, pos)
+        if not sep:
+            break
+        nxt = _SINGLE_AUTHOR_RX.match(raw_citation, sep.end())
+        if not nxt:
+            break
+        pos = nxt.end()
+    et_al = _ET_AL_RX.match(raw_citation, pos)
+    if et_al:
+        pos = et_al.end()
+    if pos >= len(raw_citation) or not raw_citation[pos].isspace():
+        return None
+    rest = raw_citation[pos:].lstrip()
+    if not rest:
+        return None
+    return raw_citation[:pos], rest
+
+
 def _format_source_cell(raw_citation: str, year: object) -> str:
     """Wrap work/venue titles in <cite> (WHATWG §4.5.6), keeping authors, descriptors, and year outside."""
     yr = t(str(year))
@@ -4033,10 +4063,12 @@ def _format_source_cell(raw_citation: str, year: object) -> str:
         authors, _, rest = raw_citation.partition(" — ")
         return f"<td>{t(authors)} — <cite>{t(rest)}</cite> ({yr})</td>"
     m = re.match(r"^(.+?\((?:\d{4}[a-z]?|[^)]+Collaboration)\)\.)\s+(.+)$", raw_citation)
-    if not m:
-        m = re.match(r"^((?:[\w'’-]+,\s+(?:[A-Z]\.\s*)+(?:,\s*|\s*&\s*)?)+(?:\s*et al\.)?)\s+(.+)$", raw_citation)
     if m:
         return f"<td>{t(m.group(1)).rstrip()} <cite>{t(m.group(2))}</cite> ({yr})</td>"
+    split = _split_author_prefix(raw_citation)
+    if split:
+        authors, rest = split
+        return f"<td>{t(authors).rstrip()} <cite>{t(rest)}</cite> ({yr})</td>"
     return f"<td><cite>{t(raw_citation)}</cite> ({yr})</td>"
 
 

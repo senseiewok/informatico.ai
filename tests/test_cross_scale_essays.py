@@ -216,6 +216,27 @@ class CrossScaleEssaysTests(unittest.TestCase):
         )
         self.assertIn("warning: declaration uses 'sorry'", _filter_elan_shim_output(spoofed))
 
+    def test_format_source_cell_linear_time_and_citation_shapes(self) -> None:
+        import time
+
+        self.assertEqual(
+            cse._format_source_cell("Bose, S. et al. Spin Entanglement Witness.", 2017),
+            "<td>Bose, S. et al. <cite>Spin Entanglement Witness.</cite> (2017)</td>",
+        )
+        self.assertEqual(
+            cse._format_source_cell(
+                "Lee, J. G., Adelberger, E. G. & Heckel, B. R. New Test.", 2020
+            ),
+            "<td>Lee, J. G., Adelberger, E. G. &amp; Heckel, B. R. <cite>New Test.</cite> (2020)</td>",
+        )
+        # Adversarial input from CodeQL py/redos alert must complete in linear time.
+        hostile = "', A." + " &', A." * 5000
+        t0 = time.perf_counter()
+        out = cse._format_source_cell(hostile, 2026)
+        elapsed = time.perf_counter() - t0
+        self.assertLess(elapsed, 0.5, f"_format_source_cell took {elapsed:.3f}s on adversarial input")
+        self.assertIn("(2026)", out)
+
 
 if __name__ == "__main__":
     unittest.main()

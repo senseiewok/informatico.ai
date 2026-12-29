@@ -2075,8 +2075,8 @@ export function initPlateSolvers(scope = document) {
         }
         if (footerTxt) {
           footerTxt.textContent = isEs
-            ? "Modelo Explicativo · Γ ⊥ Γ* Verificado · No Es Método de Diseño"
-            : "Explanatory Model · Γ ⊥ Γ* Verified · Not a Design Method";
+            ? "Modelo Explicativo · Dual Γ ⊥ Γ* · No Es Método de Diseño"
+            : "Explanatory Model · Γ ⊥ Γ* Dual · Not a Design Method";
         }
         if (airySvgTxt) {
           airySvgTxt.textContent = isEs
