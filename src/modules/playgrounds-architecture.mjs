@@ -2713,6 +2713,9 @@ function a11(pg) {
 // A.12: Snip-a-Cable Tensegrity Dome
 // =========================================================================
 function a12(pg) {
+  if (pg.canvas && typeof pg.canvas.hasAttribute === "function" && !pg.canvas.hasAttribute("tabindex")) {
+    pg.canvas.setAttribute("tabindex", "0");
+  }
   let prestress = 75; // 15..120 kN
   const N = 6;
   // 18 clickable cables: 0..5 top ring, 6..11 outer suspension, 12..17 lower brace
@@ -2878,6 +2881,7 @@ function a12(pg) {
       if (isCut) {
         const mx = (c.p1.x + c.p2.x) / 2;
         const my = (c.p1.y + c.p2.y) / 2 + 12;
+        if (focused && c.id === cursorCable) pg.circle(mx, my, 10, "none", pal.ink, 2);
         pg.line(c.p1.x, c.p1.y, mx - 5, my, pal.minium, 1.6, [4, 4]);
         pg.line(c.p2.x, c.p2.y, mx + 5, my, pal.minium, 1.6, [4, 4]);
         pg.text("✂", mx, my + 2, { align: "center", baseline: "middle", size: 11, color: pal.minium });
@@ -2898,7 +2902,7 @@ function a12(pg) {
 
     // Right status readout panel
     pg.roundRect(508, 60, 220, 270, 10, pal.card, pal.ruleStrong, 1.5);
-    pg.text(pg.L("TENSEGRITY STATE", "ESTADO TENSEGRITY"), 618, 86, { align: "center", size: 12, color: pal.ink });
+    pg.text(pg.L("TENSEGRITY STATE", "ESTADO DE TENSEGRIDAD"), 618, 86, { align: "center", size: 12, color: pal.ink });
     pg.line(528, 122, 566, 122, pal.sienna, 6);
     pg.text(pg.L("Compression Struts (6)", "Barras Compresión (6)"), 576, 126, { size: 11, color: pal.ink });
     pg.line(528, 152, 566, 152, pal.prussian, 2);

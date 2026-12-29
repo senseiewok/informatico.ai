@@ -3608,18 +3608,18 @@
         ],
         "lineage_mode": "SYNTHESIS · Synthesizes A.04 Lightweight Exoskeletons, A.08 Radiative Sky-Cooling & A.10 Deployable Skins",
         "title": "Tensegrity Cable-Strut Domes & Radiative Sky-Cooling Envelopes: Pellegrino Equilibrium Nullspaces, Prestress Stiffening & Zero-Energy Cooling",
-        "subtitle": "Synthesizing Folios A.04, A.08, and A.10: an explanatory model—not a structural design method—pairing floating-compression tensegrity frameworks from Snelson, Fuller, Calladine, and Pellegrino with an untested exterior 8–13 μm radiative sky-cooling calculation.",
+        "subtitle": "Synthesizing Folios A.04, A.08, and A.10: an explanatory model—not a structural design method—pairing a 3-strut Snelson tensegrity prism equilibrium solver with a separate exterior 8–13 μm sky-cooling calculation.",
         "date_published": "2026-11-07",
-        "date_redated": "2026-11-14",
-        "current_edition": "REV 1.1",
-        "status_badge": "TENSEGRITY & SKY-COOL · REV 1.1",
-        "primary_kernel": "tools/tectonic_verify.py",
+        "date_redated": "2026-12-29",
+        "current_edition": "REV 1.2",
+        "status_badge": "TENSEGRITY & SKY-COOL · REV 1.2",
+        "primary_kernel": "skills/architecture/a12/verify_a12_tensegrity_skycooling.py",
         "governing_law": "A t = f · K_T = K_E + K_G(t_0) ≻ 0 · q_net(T_a) = q_sky_net(T_a) − (1 − R_solar) I_sun",
         "governing_law_latex": "A t = f, \\quad K_T = K_E + K_G(t_0) \\succ 0, \\\\ q_{\\mathrm{net}}(T_a) = q_{\\mathrm{sky,net}}(T_a) - (1 - R_{\\mathrm{solar}}) I_{\\mathrm{sun}}",
         "colophon": {
           "identifier": "A.12 · Tensegrity Frameworks & Exterior 8–13 μm Sky-Cooling Pairing",
-          "kernels": "Pellegrino–Calladine Equilibrium Subspaces (s ≥ 1, m ≥ 0) · Prestress Stiffness K_G(t_0) · Exterior 8–13 μm Arithmetic",
-          "benchmarks": "Fixed illustrative values: t_0 = 185 kN · q_net(T_a) = 98.4 W/m² ⇒ ΔT ≈ −5.2 °C (assumed 128.4 W/m², 18.9 W/(m²·K))",
+          "kernels": "Pellegrino–Calladine 3-Strut Prism (s = 1, m = 1) · Tangent K_G(t_0) · Linear 8–13 μm Sky-Cooling Model",
+          "benchmarks": "3-strut prism (R = 3 m, H = 4 m, t_0 = 185 kN): uᵀK_Gu = +130.9 kN/m free-free (+65.5 pinned), strut −303.6 kN, ring +129.3 kN · q_net(T_a, 0.96) = 98.4 W/m² ⇒ ΔT ≈ −5.2 °C",
           "bridge": "Synthesizes A.04/A.08/A.10 · Analogy: cellular tensegrity hypothesis (Ingber 1993) ↔ prestressed cable nets"
         },
         "sliders": [
@@ -3641,23 +3641,23 @@
           }
         ],
         "steps": [
-          "Stage 1 (Snelson–Fuller Floating Compression): Isolated compression struts sit suspended without touching one another inside a continuous tensioned cable network (Calladine 1978, DOI 10.1016/0020-7683(78)90052-5).",
-          "Stage 2 (Pellegrino–Calladine Equilibrium Matrix Subspaces): Row-echelon subspace analysis of equilibrium matrix A (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4) separates s = dim ker(A) self-stress states from m = dim ker(Aᵀ) mechanisms.",
-          "Stage 3 (Prestress Stiffening & Safety Boundary): In an idealized pin-jointed model, cable prestress t_0 makes K_G(t_0) positive on mechanism modes. Explanation only, not a design method; no figure here (185 kN, +42.8 kN/m, 12.4 kg/m² for 120 m) may be used on a real structure.",
-          "Stage 4 (Separate Sky-Cooling Arithmetic, Continuing A.08): Assuming R_solar = 0.97 under I_sun = 1,000 W/m² (after Raman et al. 2014, DOI 10.1038/nature13883) absorbs 30 W/m². With fixed lumped sky exchange 128.4 W/m² at air temperature and assumed h_comb = 18.9 W/(m²·K), q_net(T_a) = 98.4 W/m² and ΔT ≈ −5.2 °C."
+          "Stage 1 (3-Strut Prism): Three disjoint struts (1.089 m clearance) float inside nine cables at R = 3 m, H = 4 m, θ = 30° (Calladine 1978, DOI 10.1016/0020-7683(78)90052-5).",
+          "Stage 2 (Subspaces): With j = 6, b = 12, b − 3j + 6 = 0; 18 × 12 matrix A (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4) has rank 11, s = 1, m = 1.",
+          "Stage 3 (Geometric Stiffness): Summing all 12 members at t_0 = 185 kN gives uᵀK_Gu = +130.9 kN/m free-free (+65.5 pinned), strut −303.6 kN, ring +129.3 kN. Explanation only, not a design method.",
+          "Stage 4 (Sky-Cooling Arithmetic): With R_solar = 0.97 (Raman et al. 2014, DOI 10.1038/nature13883), I_sun = 1,000 W/m² (30.0 W/m² absorbed), q_sky = 133.75 ε W/m², and fixed h_comb = 18.9 W/(m²·K), ε = 0.96 gives q_net = 98.4 W/m² and ΔT ≈ −5.2 °C."
         ],
         "readouts": [
           {
-            "label": "Tangent Stiffness λ_min(K_E + K_G)",
-            "value": "+42.8 kN/m (Fixed Illustrative Text, No Solver)"
+            "label": "Mechanism Stiffness uᵀ K_G(t_0) u",
+            "value": "+130.9 kN/m (3-Strut Prism, Free-Free)"
           },
           {
-            "label": "Structural Steel Aerial Mass",
-            "value": "12.4 kg/m² for 120 m Span (Fixed Illustrative Text)"
+            "label": "Equilibrium Forces (A t_0 = 0)",
+            "value": "Strut −303.6 kN · Ring +129.3 kN (s=1, m=1)"
           },
           {
             "label": "Net Daytime Sky-Cooling Flux",
-            "value": "98.4 W/m² at Air Temp · ΔT ≈ −5.2 °C (Fixed Text)"
+            "value": "98.4 W/m² at T_a · ΔT ≈ −5.2 °C (Model)"
           },
           {
             "label": "A.12 Model Boundary",
@@ -3666,46 +3666,52 @@
         ],
         "spec_plate": {
           "division": "EXPLANATORY PAIRING · CSI 05 16 00 / 13 31 23 (NOT A DESIGN SPEC)",
-          "title": "Illustrative Pairing: Prestressed Cable-Strut Canopy & Exterior 8–13 μm Sky-Cooling Coating",
-          "body": "Explanatory pairing only, not a design method or tested assembly: a prestressed cable-strut framework paired conceptually with an exterior radiative-cooling coating (Raman et al. 2014 tested seven HfO₂/SiO₂ layers on a silver mirror atop silicon; Mandal et al. 2018 tested porous P(VdF-HFP) polymer films, distinct from architectural PTFE fabric). None of these untested numbers may be used on a real structure; no COMPAS or NREL/EnergyPlus model ran.",
-          "meta": "Pellegrino & Calladine 1986 (DOI 10.1016/0020-7683(86)90014-4) · Raman et al. 2014 (DOI 10.1038/nature13883) · Mandal et al. 2018 (DOI 10.1126/science.aat9513) · ASCE 19 sets none of this folio's values"
+          "title": "Illustrative Pairing: 3-Strut Prism & 8–13 μm Sky-Cooling Arithmetic",
+          "body": "Explanatory pairing only, not a design method: a 3-strut tensegrity solver paired conceptually with linear exterior roof-cooling arithmetic (Raman et al. 2014 HfO₂/SiO₂ mirror; Mandal et al. 2018 porous P(VdF-HFP) films). Not for real structures.",
+          "meta": "Pellegrino & Calladine 1986 · Raman et al. 2014 · Mandal et al. 2018 · verify_a12_tensegrity_skycooling.py"
         },
         "sidenote_1": {
-          "kicker": "SIDENOTE A.12-A · CROSS-FIELD ANALOGY · BICYCLE WHEELS, LIVING CELLS & SAHARAN SILVER ANTS",
-          "body": "A bicycle wheel resists load because its thin spokes start in tension inside a rigid rim. Donald Ingber proposed that living cells use a tensegrity-like balance in their cytoskeleton (1993, DOI 10.1242/jcs.104.3.613). Separately, Saharan silver ants carry triangular hairs that raise solar reflection and mid-infrared thermal emission (Shi et al. 2015, DOI 10.1126/science.aab3564). Pairing tensegrity mechanics with radiative-cooling coatings here is an untested conceptual synthesis."
+          "kicker": "SIDENOTE A.12-A · ANALOGIES · SPOKED WHEELS, CELLS & SILVER ANTS",
+          "body": "Pretensioned bicycle spokes carry load by relieving tension inside a stiff rim. Ingber (1993, DOI 10.1242/jcs.104.3.613) proposed a tensegrity-like cytoskeleton model, while Saharan silver ant hairs boost solar reflection and mid-IR emission (Shi et al. 2015, DOI 10.1126/science.aab3564)."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE A.12-B · OPEN-SOURCE TOOLS & THERMAL SAFETY BOUNDARY",
-          "body": "Open tools such as compas-dev/compas (for framework equilibrium) and NREL/EnergyPlus (for building heat balance) could test parts of this pairing, though this folio ran neither. A cooler roof membrane is not a heat-safety measure, does not replace mechanical cooling, and gives no guidance for protecting people during heatwaves."
+          "kicker": "SIDENOTE A.12-B · OPEN TOOLS & THERMAL BOUNDARY",
+          "body": "compas-dev/compas and NREL/EnergyPlus can model statics and heat balance separately; neither ran here. A cool roof surface does not replace ventilation or offer heatwave safety guidance."
         },
         "skill": {
           "filename": "tensegrity-nullspace-skycooling-SKILL.md",
           "name": "tensegrity-nullspace-skycooling",
-          "description": "Explanatory companion for Pellegrino-Calladine tensegrity equilibrium matrix subspaces (s = dim ker(A), m = dim ker(A^T)), geometric prestress stiffening K_G(t_0), and exterior 8-13 um sky-cooling arithmetic. Explanation only, not a design method; no folio number may be used on a real structure.",
+          "description": "Explanatory companion for Pellegrino-Calladine 3-strut tensegrity prism subspaces (s=1, m=1), tangent prestress stiffness K_G(t_0), and linear exterior 8-13 um sky-cooling arithmetic. Explanation only, not a design method; no folio number may be used on a real structure.",
           "rules": [
-            "Explanation only, not a structural or thermal design method: none of this folio's untested numbers (185 kN, +42.8 kN/m, 12.4 kg/m^2, 98.4 W/m^2, -5.2 C) may be used on a real structure; analyze the four subspaces of equilibrium matrix A (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4).",
-            "In an idealized pin-jointed frame, check u^T * K_G(t_0) * u > 0 on mechanism modes u in ker(A^T); this omits strut buckling, cable slackening, wind flutter, ponding, and support movement.",
-            "Separate radiative arithmetic from statics: in q_net(T_a) = q_sky_net(T_a) - (1 - R_solar) * I_sun, state every assumed constant (R_solar = 0.97, I_sun = 1,000 W/m^2, sky exchange 128.4 W/m^2, h_comb = 18.9 W/(m^2*K)) as model values."
+            "Explanation only, not a structural or thermal design method: none of this folio's numbers (185 kN, +130.9 kN/m, +65.5 kN/m, -303.6 kN, +129.3 kN, 98.4 W/m^2, -5.2 C) may be used on a real structure.",
+            "Verify 3-strut prism equilibrium subspaces A t = 0 and geometric stiffness u^T K_G(t_0) u > 0 summing all 12 members (positive cable terms and negative strut terms; Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4); state free-free vs pinned-base normalization and note that strut buckling, cable slackening, wind, and ponding are omitted.",
+            "Keep sky-cooling arithmetic separate from statics: q_net(T_a, eps) = 133.75*eps - 30.0 W/m^2 and Delta T = -q_net / 18.9 scale an assumed constant linearly at fixed R_solar = 0.97, I_sun = 1,000 W/m^2, and h_comb = 18.9 W/(m^2*K); they are not a Planck spectral integral."
           ]
         },
         "revisions": [
           {
+            "edition": "REV 1.2",
+            "date": "2026-12-29",
+            "summary": "REV 1.2 (2026-12-29): Replaced uncomputed placeholders (+42.8 kN/m, 12.4 kg/m²) with a live 3-strut Snelson prism solver (R = 3 m, H = 4 m, θ = 30°, s = 1, m = 1) and linear 8–13 μm sliders in solvers.mjs, backed by verify_a12_tensegrity_skycooling.py. Shortened EN/ES-MX prose and fixed Spanish terminology.",
+            "opus": "Two independent reviewers read the plan and diff; matrix, closed-form, planted-defect, and Python-vs-Node parity ran via unittest."
+          },
+          {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The opening scene of Snelson and Fuller was dramatized and is replaced by a plain account, and the 2026 chronology entry that presented this canopy as a built project is withdrawn. Unsourced figures (85% less steel, 80% of capacity spent on self-weight, a bicycle wheel carrying 100 times its weight, a World Economic Forum ranking) and public-health and zero-energy claims are removed; the 98.4 W/m² and −5.2 °C values now state the assumptions they follow from, and the stiffness and mass readouts are labeled illustrative.",
-            "opus": "Review: references checked by DOI in Crossref and Scite; central claims checked against the Scite index; arithmetic recomputed from the stated balance."
+            "summary": "REV 1.1 (2026-11-14): Grounding pass removing dramatized scenes, unbuilt canopy claims, and unsourced mass/energy figures.",
+            "opus": "DOIs checked in Crossref and Scite; cooling arithmetic recomputed."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-07",
-            "summary": "REV 1.0 (Published 2026-11-07): Volume VI Architecture synthesis monograph pairing Pellegrino & Calladine tensegrity matrix mechanics (DOI 10.1016/0020-7683(86)90014-4) with Raman et al. daytime radiative sky cooling (DOI 10.1038/nature13883).",
-            "opus": "Initial arithmetic check of the Calladine count b - 3j + 6 = s - m and prestress stiffness relation. Earlier \"verified\" wording for the radiative balance was withdrawn in REV 1.1 because no Planck calculation ran and the cooling figures are model values."
+            "summary": "REV 1.0 (2026-11-07): Initial synthesis pairing Pellegrino & Calladine (1986) with Raman et al. (2014).",
+            "opus": "Initial check of Calladine count b - 3j + 6 = s - m."
           }
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "12 MIN READ",
-        "word_count": "2,910 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,550 WORDS",
         "scite": {
           "doi": "10.1126/science.aat9513",
           "fetched_on": "2026-11-21",

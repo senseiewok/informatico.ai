@@ -1977,10 +1977,101 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a12") {
-        // The readouts are the folio's illustrative model values; the lab only updates the slider labels.
-        if (riseLabel) riseLabel.textContent = `${v0.toFixed(0)} kN`;
-        if (loadLabel) loadLabel.textContent = `ε = ${v1.toFixed(2)}`;
-        if (inlineRise) inlineRise.textContent = `t_0 = ${v0.toFixed(0)} kN`;
+        // Folio A.12: 3-strut Snelson tensegrity prism (R=3 m, H=4 m, twist=30 deg) + linear 8-13 um sky-cooling arithmetic.
+        const doc = scope?.ownerDocument || document;
+        const isEs = ((doc?.documentElement?.getAttribute?.("lang") || "").toLowerCase()).startsWith("es");
+        const rawT0 = Number.parseFloat(archSpanInput.value);
+        const rawEps = Number.parseFloat(archLoadInput.value);
+        const t0Kn = Number.isFinite(rawT0)
+          ? Math.min(320.0, Math.max(40.0, Math.round(rawT0 / 5.0) * 5.0))
+          : 185.0;
+        const eps = Number.isFinite(rawEps)
+          ? Math.min(0.99, Math.max(0.70, Math.round(rawEps * 100.0) / 100.0))
+          : 0.96;
+        archSpanInput.value = t0Kn.toFixed(0);
+        archLoadInput.value = eps.toFixed(2);
+
+        const R = 3.0;
+        const H = 4.0;
+        const sqrt3 = Math.sqrt(3.0);
+        const lSaddle = Math.sqrt(H * H + (2.0 - sqrt3) * R * R);
+        const lStrut = Math.sqrt(H * H + (2.0 + sqrt3) * R * R);
+        const qV = t0Kn / lSaddle;
+        const tRing = qV * R;
+        const tStrutAbs = qV * lStrut;
+        const kMech = ((8.0 * sqrt3 * H * H) / (4.0 * H * H + R * R)) * qV;
+
+        const qNet = eps * 133.75 - 30.0;
+        const deltaT = -qNet / 18.9;
+        const dtSign = deltaT < 0 ? "−" : "+";
+        const dtAbsTxt = Math.abs(deltaT).toFixed(1);
+        const stiffTxt = kMech.toFixed(1);
+        const strutTxt = tStrutAbs.toFixed(1);
+        const ringTxt = tRing.toFixed(1);
+        const qNetTxt = qNet.toFixed(1);
+        const t0Txt = t0Kn.toFixed(0);
+        const epsTxt = eps.toFixed(2);
+
+        const r0Txt = isEs
+          ? `+${stiffTxt} kN/m (Prisma 3 Puntales, Libre)`
+          : `+${stiffTxt} kN/m (3-Strut Prism, Free-Free)`;
+        const r1Txt = isEs
+          ? `Puntal −${strutTxt} kN · Aro +${ringTxt} kN (s=1, m=1)`
+          : `Strut −${strutTxt} kN · Ring +${ringTxt} kN (s=1, m=1)`;
+        const r2Txt = isEs
+          ? `${qNetTxt} W/m² a T_a · ΔT ≈ ${dtSign}${dtAbsTxt} °C (Modelo)`
+          : `${qNetTxt} W/m² at T_a · ΔT ≈ ${dtSign}${dtAbsTxt} °C (Model)`;
+        const r3Txt = isEs
+          ? "MODELO EXPLICATIVO · NO ES MÉTODO DE DISEÑO"
+          : "EXPLANATORY MODEL · NOT A DESIGN METHOD";
+
+        if (riseLabel) riseLabel.textContent = `${t0Txt} kN`;
+        if (loadLabel) loadLabel.textContent = `ε = ${epsTxt}`;
+        if (inlineRise) {
+          inlineRise.textContent = `t_0 = ${t0Txt} kN`;
+          inlineRise.setAttribute("aria-valuenow", t0Txt);
+          inlineRise.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Pretensado de cable diagonal igual a ${t0Txt} kilonewtons`
+              : `Saddle cable prestress equals ${t0Txt} kilonewtons`
+          );
+        }
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) kernOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (statusOut) statusOut.textContent = r3Txt;
+        if (statusBox) statusBox.setAttribute("data-alert", "false");
+
+        const byId = (id) => scope?.querySelector?.("#" + id) || doc?.getElementById?.(id) || null;
+        const stiffSvgTxt = byId("tp-a12-stiff-text");
+        const coolSvgTxt = byId("tp-a12-cool-text");
+        const cableNet = byId("tp-a12-cable-net");
+        const irRay = byId("tp-a12-ir-ray");
+        if (stiffSvgTxt) {
+          stiffSvgTxt.textContent = isEs
+            ? `Prisma 3 puntales: uᵀK_Gu = +${stiffTxt} kN/m · Puntal −${strutTxt} kN`
+            : `3-Strut Prism: uᵀK_Gu = +${stiffTxt} kN/m · Strut −${strutTxt} kN`;
+        }
+        if (coolSvgTxt) {
+          coolSvgTxt.textContent = isEs
+            ? `Modelo (ε=${epsTxt}): q_net(T_a) = ${qNetTxt} W/m² · ΔT ≈ ${dtSign}${dtAbsTxt} °C`
+            : `Model (ε=${epsTxt}): q_net(T_a) = ${qNetTxt} W/m² · ΔT ≈ ${dtSign}${dtAbsTxt} °C`;
+        }
+        if (cableNet) {
+          const cableW = 1.2 + ((t0Kn - 40.0) / 280.0) * 1.8;
+          cableNet.setAttribute("stroke-width", cableW.toFixed(2));
+        }
+        if (irRay) {
+          const rayW = 1.8 + ((eps - 0.70) / 0.29) * 2.0;
+          irRay.setAttribute("stroke-width", rayW.toFixed(2));
+        }
+        syncSvgStageTelemetry(
+          "a12",
+          isEs
+            ? `Rigidez mecanismo: +${stiffTxt} kN/m · Flujo neto: ${qNetTxt} W/m²`
+            : `Mechanism stiffness: +${stiffTxt} kN/m · Net flux: ${qNetTxt} W/m²`
+        );
         return;
       }
       if (slug === "a13") {
