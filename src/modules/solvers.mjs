@@ -5054,23 +5054,120 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "e08") {
-        // Folio E.08: Peck trough. V_s = V_L π D² / 4, S_max = V_s / (√(2π) i), i = K z_0 = 0.50 × 24 m = 12.0 m,
-        // D = 9.8 m, β_max ≈ 0.606 S_max / i. Face pressure does not enter this law; the verdict assumes face balance.
-        const pFace = v0;
-        const vlPct = v1;
-        if (phiLabel) phiLabel.textContent = `${pFace.toFixed(1)} kPa`;
-        if (radLabel) radLabel.textContent = `${vlPct.toFixed(2)}%`;
-        if (inlinePhi) inlinePhi.textContent = `P_face = ${pFace.toFixed(1)} kPa`;
+        // Folio E.08 illustrative Peck-Mair Gaussian surface settlement trough & EPB-TBM teaching model
+        // (parity with skills/engineering/e08/verify_e08_peck_mair_tbm.py; explanatory model, not a design method).
+        const pFace = Number.isFinite(p0) ? Math.min(360.0, Math.max(80.0, p0)) : 210.0;
+        const vlPct = Number.isFinite(p1) ? Math.min(2.50, Math.max(0.20, p1)) : 0.75;
+        const doc = scope?.ownerDocument || document;
+        const langAttr = (doc?.documentElement?.getAttribute?.("lang") || "en").toLowerCase();
+        const isEs = langAttr.startsWith("es");
+        const pfStr = pFace.toFixed(1);
+        const vlStr = vlPct.toFixed(2);
+        if (phiLabel) phiLabel.textContent = `${pfStr} kPa`;
+        if (radLabel) radLabel.textContent = `${vlStr}%`;
+        if (inlinePhi) {
+          inlinePhi.textContent = `P_face = ${pfStr} kPa`;
+          inlinePhi.setAttribute("aria-valuenow", pfStr);
+          inlinePhi.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Presión supuesta de soporte del frente P_face igual a ${pfStr} kilopascales`
+              : `Assumed TBM face support pressure P_face equals ${pfStr} kilopascals`
+          );
+        }
         const dTun = 9.8;
         const iTrough = 12.0;
-        const vs = (vlPct / 100.0) * Math.PI * dTun * dTun / 4.0;
+        const vs = (vlPct / 100.0) * (Math.PI * dTun * dTun) / 4.0;
         const sMax = vs / (Math.sqrt(2.0 * Math.PI) * iTrough);
-        const invBeta = iTrough / (0.606 * sMax);
+        const sMaxMm = sMax * 1000.0;
+        const invBeta = iTrough / (Math.exp(-0.5) * sMax);
         const inside = invBeta >= 500.0;
-        if (deffOut) deffOut.textContent = `${(sMax * 1000.0).toFixed(1)} mm (at V_L = ${vlPct.toFixed(2)}%)`;
-        if (outR2) outR2.textContent = `1 / ${(Math.round(invBeta / 10.0) * 10).toLocaleString("en-US")} (${inside ? "<" : ">"} 1/500 model limit)`;
-        if (percOut) percOut.textContent = inside ? "WITHIN MODEL WINDOW (ASSUMED FACE BALANCE)" : "OUTSIDE MODEL WINDOW (β > 1/500)";
+
+        const round10 = Math.round(invBeta / 10.0) * 10;
+        let denomStr = round10.toLocaleString("en-US");
+        if (round10 === 500 || (inside && round10 < 500) || (!inside && round10 > 500)) {
+          const round1 = Math.round(invBeta);
+          if (round1 !== 500 && !((inside && round1 < 500) || (!inside && round1 > 500))) {
+            denomStr = round1.toLocaleString("en-US");
+          } else if (inside && invBeta === 500.0) {
+            denomStr = "500";
+          } else {
+            denomStr = invBeta.toFixed(6);
+            for (let digits = 1; digits <= 6; digits += 1) {
+              const cand = invBeta.toFixed(digits);
+              const fnum = Number(cand);
+              if ((inside && fnum > 500.0) || (!inside && fnum < 500.0)) {
+                denomStr = cand;
+                break;
+              }
+            }
+          }
+        }
+        const sMaxStr = sMaxMm.toFixed(1);
+        const cmpSym = inside ? "≤" : ">";
+
+        const r0Txt = isEs
+          ? "12.0 m (K = 0.50, z_0 = 24.0 m, arcilla sup.)"
+          : "12.0 m (K = 0.50, z_0 = 24.0 m, surface clay)";
+        const r1Txt = isEs
+          ? `${sMaxStr} mm (en V_L = ${vlStr}%, ilustrativo)`
+          : `${sMaxStr} mm (at V_L = ${vlStr}%, illustrative)`;
+        const r2Txt = isEs
+          ? `1 / ${denomStr} (${cmpSym} 1/500 límite del modelo)`
+          : `1 / ${denomStr} (${cmpSym} 1/500 model limit)`;
+        const r3Txt = isEs
+          ? (inside ? "DENTRO DEL MODELO (FRENTE SUPUESTO)" : "FUERA DEL MODELO (β_max > 1/500, ILUSTRATIVO)")
+          : (inside ? "WITHIN MODEL WINDOW (ASSUMED FACE BALANCE)" : "OUTSIDE MODEL WINDOW (β_max > 1/500, ILLUSTRATIVE)");
+
+        if (kappaOut) kappaOut.textContent = r0Txt;
+        if (deffOut) deffOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (percOut) percOut.textContent = r3Txt;
         if (percBox) percBox.setAttribute("data-alert", inside ? "false" : "true");
+
+        const mapX = (yVal) => 340.0 + 7.5 * Math.min(36.0, Math.max(-36.0, yVal));
+        const mapY = (sMm) => 42.0 + Math.min(72.0, Math.max(0.0, sMm) * 1.15);
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+
+        const troughPath = findEl("tp-e08-trough-path");
+        if (troughPath) {
+          const pts = [];
+          for (let idx = 0; idx <= 24; idx += 1) {
+            const ySample = -36.0 + 3.0 * idx;
+            const sSampleMm = sMaxMm * Math.exp(-0.5 * (ySample / iTrough) * (ySample / iTrough));
+            const cmd = idx === 0 ? "M" : "L";
+            pts.push(`${cmd} ${mapX(ySample).toFixed(1)} ${mapY(sSampleMm).toFixed(1)}`);
+          }
+          troughPath.setAttribute("d", pts.join(" "));
+        }
+        const centerDot = findEl("tp-e08-center-dot");
+        if (centerDot) {
+          centerDot.setAttribute("cy", mapY(sMaxMm).toFixed(1));
+        }
+        const smaxTxt = findEl("tp-e08-smax-text");
+        if (smaxTxt) {
+          smaxTxt.textContent = isEs
+            ? `Modelo: S_max = ${sMaxStr} mm · β_max = 1 / ${denomStr} (V_L = ${vlStr}%, i = 12.0 m)`
+            : `Model: S_max = ${sMaxStr} mm · β_max = 1 / ${denomStr} (V_L = ${vlStr}%, i = 12.0 m)`;
+        }
+        const tbmTxt = findEl("tp-e08-tbm-text");
+        if (tbmTxt) {
+          tbmTxt.textContent = isEs
+            ? `P_face supuesta = ${pfStr} kPa (no acoplada) · D = 9.8 m, z_0 = 24.0 m · Propuesta GNN (no probada)`
+            : `Assumed P_face = ${pfStr} kPa (uncoupled) · D = 9.8 m, z_0 = 24.0 m · GNN proposal (untested)`;
+        }
+        const svgTitle = findEl("tp-e08-svg-title");
+        if (svgTitle) {
+          svgTitle.textContent = isEs
+            ? "Cubeta gaussiana superficial ilustrativa de Peck–Mair S(y) = S_max exp(−y² / 2i²) entre −36 y +36 m sobre un modelo de túnel EPB de 9.8 m a z_0 = 24.0 m"
+            : "Illustrative Peck–Mair Gaussian surface settlement trough S(y) = S_max exp(−y² / 2i²) across −36 to +36 m above a 9.8 m EPB tunnel model at z_0 = 24.0 m";
+        }
+        syncSvgStageTelemetry(
+          "e08",
+          isEs
+            ? `Asentamiento máximo (S_max): ${r1Txt}`
+            : `Centerline Settlement (S_max): ${r1Txt}`
+        );
         return;
       }
       if (slug === "e09") {
@@ -5863,7 +5960,7 @@ export function initPlateSolvers(scope = document) {
     engRadiusInput.addEventListener("input", updateEng);
     const refreshBilingualEng = () => {
       const active = getActiveSlug() || "e01";
-      if (active === "e04" || active === "e09" || active === "e18") updateEng();
+      if (active === "e04" || active === "e08" || active === "e09" || active === "e18") updateEng();
     };
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       const prevFn = ENG_LANG_LISTENERS.get(window);
@@ -5884,7 +5981,7 @@ export function initPlateSolvers(scope = document) {
       ENG_LANG_OBSERVERS.set(engDocEl, obs);
     }
     const initEngSlug = getActiveSlug() || "e01";
-    if (["e01", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e04" || initEngSlug === "e07" || initEngSlug === "e09") updateEng();
+    if (["e01", "e08", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e04" || initEngSlug === "e07" || initEngSlug === "e09") updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)

@@ -155,6 +155,17 @@ CHECKERS: dict[str, dict] = {
             ("illustrative frost estimate (°C)", "-12.5", "default_summary.t_frost_illustrative_c", "{:.1f}"),
         ],
     },
+    "skills/engineering/e08/verify_e08_peck_mair_tbm.py": {
+        "title": "Earth-Pressure-Balance Tunnel Boring Machines (EPB-TBM), Peck–Mair Gaussian Settlement Troughs & GNN Subsurface Digital Twins",
+        "page": "engineering/e08/",
+        "expected": [
+            ("surface trough inflection width at K = 0.50, z_0 = 24.0 m (m)", "12.0", "default_summary.inflection_i_m", "{:.1f}"),
+            ("undrained trough volume per meter at V_L = 0.75% (m³/m)", "0.566", "default_summary.trough_volume_m3_per_m", "{:.3f}"),
+            ("centerline maximum settlement at V_L = 0.75% (mm)", "18.8", "default_summary.s_max_mm", "{:.1f}"),
+            ("rounded inverse peak slope at V_L = 0.75%", "1,050", "default_summary.inv_beta_rounded_10", "{:,}"),
+            ("1/500 model slope crossover volume loss (%)", "1.58", "default_summary.vl_crit_pct", "{:.2f}"),
+        ],
+    },
     "skills/engineering/e09/verify_e09_washburn_calcite.py": {
         "title": "Autogenous Bacterial & Crystalline Self-Healing Concrete: Lucas–Washburn Capillary Imbibition, Fickian–Michaelis–Menten Calcite Precipitation & Ultrasonic Coda-Wave Digital Twins",
         "page": "engineering/e09/",

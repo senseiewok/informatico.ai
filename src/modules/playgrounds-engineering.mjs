@@ -1826,24 +1826,30 @@ function e08(pg) {
   let spin = 0;
 
   function stats() {
-    const vl = faceMode === "balanced" ? 0.6 : 3.6;
-    const sMaxMm = vl * 12.5; // ~7.5 mm balanced vs ~45 mm too low
-    const sMaxPx = vl * 6.5; // exaggerated visual street dip
-    const slopeInv = Math.round(12000 / Math.max(1, sMaxMm));
+    const vl = faceMode === "balanced" ? 0.75 : 2.00;
+    const dTun = 9.8;
+    const iTrough = 12.0;
+    const vs = (vl / 100.0) * (Math.PI * dTun * dTun) / 4.0;
+    const sMaxM = vs / (Math.sqrt(2.0 * Math.PI) * iTrough);
+    const sMaxMm = sMaxM * 1000.0; // 18.8 mm at 0.75% vs 50.2 mm at 2.00%
+    const sMaxPx = vl * 11.5; // exaggerated longitudinal centerline elevation dip
+    const invBeta = iTrough / (Math.exp(-0.5) * sMaxM);
+    const slopeInv = Math.round(invBeta / 10.0) * 10; // 1,050 vs 390
     return { vl, sMaxMm, sMaxPx, slopeInv };
   }
 
   function syncInsight() {
     const st = stats();
+    const slopeTxt = st.slopeInv.toLocaleString("en-US");
     if (faceMode === "balanced") {
       pg.setInsight(
-        `Balanced face pressure holds soil loss to ${st.vl}%: peak street dip is only ${st.sMaxMm.toFixed(1)} mm (slope 1/${st.slopeInv}), leaving homes undisturbed above.`,
-        `La presión equilibrada limita la pérdida de suelo al ${st.vl}%: el hundimiento máximo de la calle es solo ${st.sMaxMm.toFixed(1)} mm y las casas quedan firmes.`
+        `Assumed balanced pressure (V_L = ${st.vl.toFixed(2)}%): schematic trailing dip reaches ${st.sMaxMm.toFixed(1)} mm behind the shield (transverse Peck–Mair slope 1/${slopeTxt} ≤ 1/500 model limit).`,
+        `Presión equilibrada supuesta (V_L = ${st.vl.toFixed(2)}%): el descenso esquemático llega a ${st.sMaxMm.toFixed(1)} mm tras el escudo (pendiente transversal 1/${slopeTxt} ≤ 1/500 del modelo).`
       );
     } else {
       pg.setInsight(
-        `Face pressure too low! Soil caves inward (${st.vl}% volume loss), carving a ${st.sMaxMm.toFixed(0)} mm Peck-Mair Gaussian dip across the street and tilting homes overhead.`,
-        `¡Presión muy baja! El suelo cede hacia el escudo (${st.vl}% de pérdida), abriendo una cubeta gaussiana de ${st.sMaxMm.toFixed(0)} mm que inclina las casas arriba.`
+        `Low face pressure (V_L = ${st.vl.toFixed(2)}%): schematic trailing dip reaches ${st.sMaxMm.toFixed(1)} mm behind the shield and transverse Peck–Mair slope steepens to 1/${slopeTxt} (> 1/500 model limit).`,
+        `Presión baja (V_L = ${st.vl.toFixed(2)}%): el descenso esquemático llega a ${st.sMaxMm.toFixed(1)} mm tras el escudo y la pendiente transversal sube a 1/${slopeTxt} (> 1/500 del modelo).`
       );
     }
   }
@@ -2011,8 +2017,9 @@ function e08(pg) {
     }
 
     // Footer status strip
+    const slopeLabel = st.slopeInv.toLocaleString("en-US");
     pg.pill(
-      pg.L(`PEAK DIP: ${st.sMaxMm.toFixed(1)} mm (SLOPE 1/${st.slopeInv})`, `HUNDIMIENTO MÁX: ${st.sMaxMm.toFixed(1)} mm (PEND. 1/${st.slopeInv})`),
+      pg.L(`PEAK DIP: ${st.sMaxMm.toFixed(1)} mm (SLOPE 1/${slopeLabel})`, `DESCENSO MÁX: ${st.sMaxMm.toFixed(1)} mm (PEND. 1/${slopeLabel})`),
       220,
       374,
       {
@@ -2024,7 +2031,9 @@ function e08(pg) {
       }
     );
     pg.pill(
-      faceMode === "balanced" ? pg.L("FACE BALANCED · SAFE", "FRENTE EQUILIBRADO") : pg.L("GROUND LOSS · TROUGH DEEPENING", "PÉRDIDA DE SUELO · ASENTAMIENTO"),
+      faceMode === "balanced"
+        ? pg.L("WITHIN MODEL (β ≤ 1/500)", "DENTRO DEL MODELO (β ≤ 1/500)")
+        : pg.L("OUTSIDE MODEL (β > 1/500)", "FUERA DEL MODELO (β > 1/500)"),
       560,
       374,
       {

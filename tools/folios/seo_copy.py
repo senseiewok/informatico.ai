@@ -60,9 +60,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "e08": (
         "EPB Tunnel Boring Machines and Settlement Troughs",
-        "How the Peck–Mair Gaussian settlement trough describes ground movement above city tunnels, and how a graph network twin of the subsurface might be tried.",
+        "How the Peck–Mair Gaussian settlement trough models ground movement above city tunnels, with a graph-twin proposal; an explanation, not a design method.",
         "Tuneladoras EPB y Cubetas de Asentamiento",
-        "Cómo la cubeta gaussiana de Peck y Mair describe el movimiento del suelo sobre túneles urbanos, y cómo podría probarse un gemelo con redes de grafos.",
+        "Cómo la cubeta gaussiana de Peck y Mair modela el asentamiento sobre túneles urbanos y una propuesta con redes de grafos; explicación, no método de diseño.",
     ),
     "e09": (
         "Self-Healing Concrete: Bacterial and Crystalline",
