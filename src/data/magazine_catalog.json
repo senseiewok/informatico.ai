@@ -5327,21 +5327,21 @@
         "category_code": "P",
         "colophon": {
           "benchmarks": "Model reference: −C_p,peak = 2.84 (at U/U_∞ = 1.96) · −C_L = 3.38 · −38% Drag (assumed Straight/X-Mode)",
-          "bridge": "F1 Lamb–Oseen Vortex Sealing ↔ M.07 FNO Surrogates & Bronchial Dean Vortices",
+          "bridge": "F1 Floor-Edge Vortices ↔ M.07 Surrogates & Curved-Duct Vortices (Analogy)",
           "identifier": "P.07 · Formula 1 Ground-Effect & 2026 Active Aero · FIA Art. 3",
           "kernels": "Venturi Bernoulli–Euler Suction · Lamb–Oseen Vortex · Hopf Porpoising"
         },
-        "current_edition": "REV 1.0",
+        "current_edition": "REV 1.1",
         "date_published": "2026-11-02",
-        "date_redated": "2026-11-02",
+        "date_redated": "2026-12-30",
         "folio_id": "P.07",
         "governing_law": "C_p = 1 − (U/U_∞)² · Γ_v = ∮ u·dl · m z̈ + c_a(z) ż + k_s z = −½ρU²A C_L(z, δ_wing)",
         "governing_law_latex": "C_p = 1 - \\left(\\frac{U}{U_\\infty}\\right)^2, \\quad \\Gamma_v = \\oint \\mathbf{u} \\cdot d\\mathbf{l}, \\\\ m\\ddot{z} + c_a(z)\\dot{z} + k_s z = -\\frac{1}{2}\\rho U^2 A C_L(z, \\delta_{\\mathrm{wing}})",
         "kernel_verdict": "Partial: 1 of 4 readouts recomputed",
         "kernel_verdict_es": "Parcial: 1 de 4 lecturas recalculadas",
         "pillar": "physics",
-        "primary_kernel": "tools/physics_kernel.py",
-        "reading_time": "12 MIN READ",
+        "primary_kernel": "tools/folios/physics/p07.py",
+        "reading_time": "11 MIN READ",
         "readouts": [
           {
             "label": "Underfloor Suction Peak (−C_p)",
@@ -5361,6 +5361,12 @@
           }
         ],
         "revisions": [
+          {
+            "date": "2026-12-30",
+            "edition": "REV 1.1",
+            "opus": "Offline citation, voice, claim-strength, and grounding checks ran after edits; two reviewers read the diff.",
+            "summary": "REV 1.1 (Redated 2026-12-30): Grounded clarity and 5-Pace voice pass. Fixed the broken primary_kernel path, added vehicle non-design boundaries across Act I, the Spanish summary, and skill rules, and cleared the Spanish safety overclaim. Removed Act I duplicate prose and pre-figure equations, stated fixed-readout slider behavior in the primer, added missing inline DOIs to sources, and shortened both languages."
+          },
           {
             "date": "2026-11-02",
             "edition": "REV 1.0",
@@ -5387,10 +5393,11 @@
           "kicker": "SIDENOTE P.07-B · SPECIFICATION PLATE · HOPF BIFURCATION OF PORPOISING"
         },
         "skill": {
-          "description": "AI-agnostic fluid-dynamics and motorsport physics skill for Formula 1 ground-effect Venturi aerodynamics, Lamb-Oseen vortex sealing, 2026 Active Aero X/Z-modes, and porpoising Hopf bifurcation stability.",
+          "description": "AI-agnostic fluid-dynamics and motorsport physics skill for Formula 1 ground-effect Venturi aerodynamics, Lamb-Oseen vortex sealing, 2026 Active Aero X/Z-modes, and porpoising Hopf bifurcation stability. Explanation, not a design method; none of its numbers may be used on a real vehicle.",
           "filename": "f1-ground-effect-active-aero-SKILL.md",
           "name": "f1-ground-effect-active-aero",
           "rules": [
+            "Explanation, not a design method: none of this folio's assumed numbers (-C_L = 3.38, Gamma_v = 4.65 m^2/s, h_crit = 19 mm, or -38% drag) may be used on a real vehicle.",
             "Compute underfloor pressure coefficient C_p = 1 - (U_local / U_inf)^2 and Lamb-Oseen azimuthal vortex velocity u_theta(r) = (Gamma_v / (2*pi*r)) * (1 - exp(-r^2 / r_c^2)).",
             "Model ground-effect downforce -C_L(h_ride, delta_wing) with peak suction at h_opt ~ 22-26 mm and sharp Stratford boundary-layer stall for h_ride < h_crit = 19 mm.",
             "Evaluate aero-elastic heave stability from m * z_ddot + c_a(z) * z_dot + k_s * z = -0.5 * rho * U^2 * A * C_L(z, delta_wing); porpoising limit cycles occur when c_a(z) < 0."
@@ -5421,7 +5428,7 @@
           "meta": "Illustrative specification; not wind-tunnel verified or calibrated",
           "title": "Formula 1 Autoclaved Carbon-Prepreg Venturi Floor & Dual-Element Active Wing Actuator"
         },
-        "status_badge": "F1 FLUID PHYSICS · REV 1.0",
+        "status_badge": "F1 FLUID PHYSICS · REV 1.1",
         "steps": [
           "Stage 1 (Front-Wing Outwash & Tire Squirt Control): Counter-rotating wingtip and floor-strake vortices deflect turbulent front-tire wake outboard, feeding clean total pressure into the floor.",
           "Stage 2 (Underfloor Venturi Throat Acceleration, h_ride = 26 mm model): Assumed throat flow of 1.96 U_∞ gives inviscid suction −C_p = 2.84 alongside an illustrative model downforce −C_L = 3.38.",
@@ -5432,7 +5439,7 @@
         "title": "Formula 1 Ground-Effect Venturi Aerodynamics, 2026 Active X/Z-Mode Wings, Outwash Vortex Sealing & Porpoising Limit Cycles",
         "volume": 4,
         "volume_code": "VOL. 04",
-        "word_count": "2,990 WORDS",
+        "word_count": "2,720 WORDS",
         "headline": "Why race cars stick to the road",
         "headline_es": "Por qué un auto de carreras se pega al suelo"
       },
