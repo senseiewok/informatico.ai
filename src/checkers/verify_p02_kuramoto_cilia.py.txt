@@ -285,9 +285,9 @@ PAGE = 'https://informatico.ai/physics/p02/'
 NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
 # (what it is, the number printed in the article, where the checker reports it, how it is written)
 EXPECTED = [
-    ('order parameter r', '0.879', 'default_summary.kuramoto_r', '{:.3f}'),
-    ('shared beat (Hz)', '11.74', 'default_summary.f_coll_hz', '{:.2f}'),
-    ('speed of the wave (µm/s)', '281.8', 'default_summary.v_wave_um_s', '{:.1f}'),
+    ('modeled order parameter r', '0.879', 'default_summary.kuramoto_r', '{:.3f}'),
+    ('modeled shared beat (Hz)', '11.74', 'default_summary.f_coll_hz', '{:.2f}'),
+    ('modeled wave speed at assumed 24 µm (µm/s)', '281.8', 'default_summary.v_wave_um_s', '{:.1f}'),
 ]
 
 def _value(result, path):

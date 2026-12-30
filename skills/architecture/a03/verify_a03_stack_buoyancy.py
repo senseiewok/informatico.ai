@@ -5,7 +5,7 @@ Checks:
 1. Ideal-gas Boussinesq hydrostatic stack pressure dp = rho_0 * g * H * (dT / T_ext)
    and Bernoulli damper discharge balance v = sqrt(2 * dp / (zeta_tot * rho_0)) at the
    folio baseline (rho_0 = 1.2 kg/m^3, g = 9.81 m/s^2, H = 9.0 m, dT = 11.2 K,
-   T_ext = 303.0 K, zeta_tot = 9.3, A = 0.047 m^2/m -> dp = 3.916238 Pa [3.92 Pa],
+   T_ext = 303.0 K, zeta_tot = 9.3, A = 0.047 m^2/m -> dp = 3.916230 Pa [3.92 Pa],
    v = 0.837755 m/s [0.84 m/s], Q_m = 141.75 m^3/h*m [142 m^3/h*m]), plus exact
    mass-flux identity rho_0 * A * v == A * sqrt(2 * rho_0 * dp / zeta_tot) to < 1e-12
    and zero-buoyancy boundary (dT = 0 -> dp = 0, v = 0, Q_m = 0).
@@ -206,11 +206,13 @@ def evaluate_a03_browser_slider(
     stack_height_m: float = H_REF_M,
     delta_t_k: float = DT_REF_K,
     *,
+    lang: str = "en",
     planted_defect: bool = False,
 ) -> dict[str, Any]:
     """Mirror src/modules/solvers.mjs a03 Deep Lab physical stack-draft calculation."""
     h_m = _require_nonnegative(stack_height_m, "stack_height_m")
     dt_k = _require_nonnegative(delta_t_k, "delta_t_k")
+    is_es = str(lang).lower().startswith("es")
     phys = evaluate_stack_draft_physical(
         stack_height_m=h_m,
         delta_t_k=dt_k,
@@ -221,18 +223,33 @@ def evaluate_a03_browser_slider(
     vel = phys["velocity_unrounded_m_s"]
     flow = int(phys["flow_rounded_int_m3_h_m"])
     ach = ACH_WORKED_REF * (vel / v_ref) if v_ref > 0.0 else 0.0
+    h_fixed = _js_to_fixed(h_m, 1)
+    ach_fixed = _js_to_fixed(ach, 2)
     return {
-        "h_label": f"{_js_to_fixed(h_m, 1)} m",
+        "h_label": f"{h_fixed} m",
         "dt_label": f"{_js_to_fixed(dt_k, 1)} K",
-        "inline_h": f"H = {_js_to_fixed(h_m, 1)} m",
+        "inline_h": f"H = {h_fixed} m",
+        "aria_h": (
+            f"Altura de cavidad de doble piel H = {h_fixed} m"
+            if is_es
+            else f"Double-Skin Cavity Stack Height H = {h_fixed} m"
+        ),
         "dp_pa": dp,
         "vel_m_s": vel,
         "flow_m3_h_m": flow,
         "ach_hr": ach,
         "r0": f"{_js_to_fixed(dp, 2)} Pa",
         "r1": f"{_js_to_fixed(vel, 2)} m/s ({flow} m³/h·m)",
-        "r2": "0.11 (assumed; EN ISO 52022-3 method)",
-        "r3": f"{_js_to_fixed(ach, 2)} ACH · 285 EML (illustrative)",
+        "r2": (
+            "0.11 (supuesto; método EN ISO 52022-3)"
+            if is_es
+            else "0.11 (assumed; EN ISO 52022-3 method)"
+        ),
+        "r3": (
+            f"{ach_fixed} ACH · 285 EML (ilustrativo)"
+            if is_es
+            else f"{ach_fixed} ACH · 285 EML (illustrative)"
+        ),
     }
 
 
@@ -326,15 +343,18 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     if abs(w204["ach_hr"] - 6.41) > 1e-9:
         errs.append(f"4.5 m / 204 m^3 worked example mismatch: {w204}")
 
-    # 4. Browser Deep Lab baseline readouts & Layer 1 playground state checks
-    b0 = evaluate_a03_browser_slider(H_REF_M, DT_REF_K, planted_defect=planted_defect)
+    # 4. Browser Deep Lab baseline readouts (EN + es-MX) & Layer 1 playground state checks
+    b0 = evaluate_a03_browser_slider(H_REF_M, DT_REF_K, lang="en", planted_defect=planted_defect)
+    b0_es = evaluate_a03_browser_slider(H_REF_M, DT_REF_K, lang="es-MX", planted_defect=planted_defect)
     if (
         b0["r0"] != "3.92 Pa"
         or b0["r1"] != "0.84 m/s (142 m³/h·m)"
         or b0["r2"] != "0.11 (assumed; EN ISO 52022-3 method)"
         or b0["r3"] != "24.21 ACH · 285 EML (illustrative)"
+        or b0_es["r2"] != "0.11 (supuesto; método EN ISO 52022-3)"
+        or b0_es["r3"] != "24.21 ACH · 285 EML (ilustrativo)"
     ):
-        errs.append(f"browser Deep Lab baseline readout mismatch: {b0}")
+        errs.append(f"browser Deep Lab baseline readout mismatch: en={b0}, es={b0_es}")
 
     pg_open = evaluate_a03_playground(PLAYGROUND_DEFAULT_SUN_W_M2, True, True, planted_defect=planted_defect)
     pg_shut = evaluate_a03_playground(PLAYGROUND_DEFAULT_SUN_W_M2, False, True, planted_defect=planted_defect)

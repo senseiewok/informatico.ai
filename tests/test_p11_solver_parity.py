@@ -115,11 +115,11 @@ class P11SolverAndGroundingParityTests(unittest.TestCase):
             self.v.build_rotated_surface_code(4)
         with self.assertRaisesRegex(ValueError, "d must be an odd integer"):
             self.v.evaluate_p11_model(6, 0.001)
-        with self.assertRaisesRegex(ValueError, "p_phys must be finite and within"):
+        with self.assertRaisesRegex(ValueError, "p_phys must be within"):
             self.v.evaluate_p11_model(27, 0.0)
-        with self.assertRaisesRegex(ValueError, "p_phys must be finite and within"):
+        with self.assertRaisesRegex(ValueError, "p_phys must be within"):
             self.v.evaluate_p11_model(27, 0.02)
-        with self.assertRaisesRegex(ValueError, "p_phys must be finite and within"):
+        with self.assertRaisesRegex(ValueError, "p_phys must be finite:"):
             self.v.evaluate_p11_model(27, float("nan"))
         with self.assertRaisesRegex(ValueError, "p_th must be finite and in"):
             self.v.evaluate_p11_model(27, 0.001, p_th=1.0)
@@ -130,6 +130,14 @@ class P11SolverAndGroundingParityTests(unittest.TestCase):
         self.assertEqual(normal["status"], "PASS")
         planted = self.v.run_verification(planted_defect=True)
         self.assertEqual(planted["status"], "FAIL")
+        expected_planted = {
+            "rotated_stabilizer_gf2_commutation_and_rank": False,
+            "minimum_logical_distance_coset_and_bfs": False,
+            "default_benchmark_readouts": False,
+            "four_regime_threshold_crossover": False,
+            "tile_accounting_and_input_guards": True,
+        }
+        self.assertEqual({c["name"]: c["ok"] for c in planted["checks"]}, expected_planted)
 
         opt_fail = subprocess.run(
             [sys.executable, "-O", "-X", "utf8", str(VERIFIER), "--planted-defect"],
@@ -140,7 +148,9 @@ class P11SolverAndGroundingParityTests(unittest.TestCase):
             check=False,
         )
         self.assertNotEqual(opt_fail.returncode, 0)
-        self.assertEqual(json.loads(opt_fail.stdout)["status"], "FAIL")
+        opt_payload = json.loads(opt_fail.stdout)
+        self.assertEqual(opt_payload["status"], "FAIL")
+        self.assertEqual({c["name"]: c["ok"] for c in opt_payload["checks"]}, expected_planted)
 
     def test_node_js_solver_matches_python_verifier_across_points(self) -> None:
         node = shutil.which("node")

@@ -337,10 +337,10 @@ def evaluate_p11_model(
     """Evaluate Folio P.11 threshold scaling and exact EN/ES-MX slider readouts."""
     d_code = _validate_odd_d(d_code, min_d=D_MIN, max_d=D_MAX)
     if isinstance(p_phys, bool) or not isinstance(p_phys, (int, float)) or not math.isfinite(p_phys):
-        raise ValueError(f"p_phys must be finite and within [{P_PHYS_MIN}, {P_PHYS_MAX}]: {p_phys!r}")
+        raise ValueError(f"p_phys must be finite: {p_phys!r}")
     p_phys = float(p_phys)
     if p_phys < P_PHYS_MIN - 1e-15 or p_phys > P_PHYS_MAX + 1e-15:
-        raise ValueError(f"p_phys must be finite and within [{P_PHYS_MIN}, {P_PHYS_MAX}]: {p_phys!r}")
+        raise ValueError(f"p_phys must be within [{P_PHYS_MIN}, {P_PHYS_MAX}]: {p_phys!r}")
     if isinstance(p_th, bool) or not isinstance(p_th, (int, float)) or not math.isfinite(p_th) or not (0.0 < p_th < 1.0):
         raise ValueError(f"p_th must be finite and in (0, 1): {p_th!r}")
     p_th = float(p_th)
@@ -550,22 +550,24 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
 
     # 5. Illustrative tile footprint & negative-input guards
     fp = estimate_femoco_footprint(27, 114, 180)
+    bad_cases = (
+        (build_rotated_surface_code, (4,), "d must be an odd integer"),
+        (evaluate_p11_model, (6, 0.001), "d must be an odd integer"),
+        (evaluate_p11_model, (27, 0.0), "p_phys must be within"),
+        (evaluate_p11_model, (27, 0.02), "p_phys must be within"),
+        (evaluate_p11_model, (27, float("nan")), "p_phys must be finite:"),
+    )
     rejected = 0
-    for fn, bad_args in (
-        (build_rotated_surface_code, (4,)),
-        (evaluate_p11_model, (6, 0.001)),
-        (evaluate_p11_model, (27, 0.0)),
-        (evaluate_p11_model, (27, 0.02)),
-        (evaluate_p11_model, (27, float("nan"))),
-    ):
+    for fn, bad_args, expected_msg in bad_cases:
         try:
             fn(*bad_args)
-        except ValueError:
-            rejected += 1
+        except ValueError as exc:
+            if expected_msg in str(exc):
+                rejected += 1
     record(
         "tile_accounting_and_input_guards",
-        fp["total_logical_tiles"] == 294 and fp["total_physical_qubits"] == 428652 and rejected == 5,
-        f"tiles={fp['total_logical_tiles']}, Q_phys={fp['total_physical_qubits']}, rejected={rejected}/5",
+        fp["total_logical_tiles"] == 294 and fp["total_physical_qubits"] == 428652 and rejected == len(bad_cases),
+        f"tiles={fp['total_logical_tiles']}, Q_phys={fp['total_physical_qubits']}, rejected={rejected}/{len(bad_cases)}",
     )
 
     all_ok = all(c["ok"] for c in checks)

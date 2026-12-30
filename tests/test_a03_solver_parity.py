@@ -87,7 +87,7 @@ class A03SolverAndSafetyBoundaryTests(unittest.TestCase):
 
         col = vmod.integrate_hydrostatic_column()
         self.assertAlmostEqual(col["dp_boussinesq_pa"], phys["dp_unrounded_pa"], places=12)
-        self.assertAlmostEqual(col["dp_ideal_gas_pa"], 3.7766311, places=6)
+        self.assertAlmostEqual(col["dp_ideal_gas_pa"], 3.7766314, places=6)
         self.assertLess(col["dp_ideal_gas_pa"], col["dp_boussinesq_pa"])
 
         phys_h6 = vmod.evaluate_stack_draft_physical(stack_height_m=6.0)
@@ -122,7 +122,7 @@ class A03SolverAndSafetyBoundaryTests(unittest.TestCase):
         self.assertIn("verify_a03_stack_buoyancy.py", skill_txt)
         self.assertNotIn("tectonic_verify.py", skill_txt)
 
-        ref_slider = vmod.evaluate_a03_browser_slider(9.0, 11.2)
+        ref_slider = vmod.evaluate_a03_browser_slider(9.0, 11.2, lang="en")
         expected_readouts = (ref_slider["r0"], ref_slider["r1"], ref_slider["r2"], ref_slider["r3"])
         for page, lang in PAGES:
             self.assertTrue(page.is_file(), f"Missing built HTML page: {page}")
@@ -189,45 +189,50 @@ class El {{
   setAttribute(k, v) {{ this.attrs[k] = String(v); }}
   getAttribute(k) {{ return this.attrs[k] ?? null; }}
 }}
-const nodes = {{
-  'tp-arch-rise': new El('tp-arch-rise', '9.0'),
-  'tp-arch-load': new El('tp-arch-load', '11.2'),
-  'tp-arch-rise-val': new El('tp-arch-rise-val'),
-  'tp-arch-load-val': new El('tp-arch-load-val'),
-  'tp-inline-rise': new El('tp-inline-rise'),
-  'tp-readout-thrust': new El('tp-readout-thrust'),
-  'tp-readout-kern': new El('tp-readout-kern'),
-  'tp-readout-arch-r2': new El('tp-readout-arch-r2'),
-  'tp-readout-arch-box': new El('tp-readout-arch-box'),
-  'tp-readout-arch-status': new El('tp-readout-arch-status'),
-}};
-globalThis.window = {{ location: {{ pathname: '/architecture/a03/' }}, addEventListener() {{}} }};
-globalThis.document = {{
-  documentElement: {{ dataset: {{}}, getAttribute: () => 'en' }},
-  body: {{ dataset: {{}}, getAttribute: (k) => (k === 'data-folio-slug' ? 'a03' : null) }},
-  addEventListener() {{}},
-  getElementById: (id) => nodes[id] || null,
-  querySelector: (sel) => (sel === '[data-folio-slug]' ? {{ getAttribute: () => 'a03' }} : null),
-  querySelectorAll: () => [],
-}};
-const {{ initPlateSolvers }} = await import({json.dumps(solvers_uri)});
-initPlateSolvers();
-const cases = {json.dumps(cases)};
-const solverOut = {{}};
-for (const [h, dt] of cases) {{
-  nodes['tp-arch-rise'].value = String(h);
-  nodes['tp-arch-load'].value = String(dt);
-  nodes['tp-arch-rise'].listeners['input']();
-  solverOut[`${{h}}_${{dt}}`] = {{
-    hLabel: nodes['tp-arch-rise-val'].textContent,
-    dtLabel: nodes['tp-arch-load-val'].textContent,
-    inlineH: nodes['tp-inline-rise'].textContent,
-    r0: nodes['tp-readout-thrust'].textContent,
-    r1: nodes['tp-readout-kern'].textContent,
-    r2: nodes['tp-readout-arch-r2'].textContent,
-    r3: nodes['tp-readout-arch-status'].textContent,
+async function runSolverLang(lang) {{
+  const nodes = {{
+    'tp-arch-rise': new El('tp-arch-rise', '9.0'),
+    'tp-arch-load': new El('tp-arch-load', '11.2'),
+    'tp-arch-rise-val': new El('tp-arch-rise-val'),
+    'tp-arch-load-val': new El('tp-arch-load-val'),
+    'tp-inline-rise': new El('tp-inline-rise'),
+    'tp-readout-thrust': new El('tp-readout-thrust'),
+    'tp-readout-kern': new El('tp-readout-kern'),
+    'tp-readout-arch-r2': new El('tp-readout-arch-r2'),
+    'tp-readout-arch-box': new El('tp-readout-arch-box'),
+    'tp-readout-arch-status': new El('tp-readout-arch-status'),
   }};
+  globalThis.window = {{ location: {{ pathname: '/architecture/a03/' }}, addEventListener() {{}} }};
+  globalThis.document = {{
+    documentElement: {{ dataset: {{}}, getAttribute: (k) => (k === 'lang' ? lang : null) }},
+    body: {{ dataset: {{}}, getAttribute: (k) => (k === 'data-folio-slug' ? 'a03' : null) }},
+    addEventListener() {{}},
+    getElementById: (id) => nodes[id] || null,
+    querySelector: (sel) => (sel === '[data-folio-slug]' ? {{ getAttribute: () => 'a03' }} : null),
+    querySelectorAll: () => [],
+  }};
+  const {{ initPlateSolvers }} = await import({json.dumps(solvers_uri)});
+  initPlateSolvers(globalThis.document);
+  const out = {{}};
+  for (const [h, dt] of {json.dumps(cases)}) {{
+    nodes['tp-arch-rise'].value = String(h);
+    nodes['tp-arch-load'].value = String(dt);
+    nodes['tp-arch-rise'].listeners['input']();
+    out[`${{h}}_${{dt}}`] = {{
+      hLabel: nodes['tp-arch-rise-val'].textContent,
+      dtLabel: nodes['tp-arch-load-val'].textContent,
+      inlineH: nodes['tp-inline-rise'].textContent,
+      ariaH: nodes['tp-inline-rise'].getAttribute('aria-valuetext'),
+      r0: nodes['tp-readout-thrust'].textContent,
+      r1: nodes['tp-readout-kern'].textContent,
+      r2: nodes['tp-readout-arch-r2'].textContent,
+      r3: nodes['tp-readout-arch-status'].textContent,
+    }};
+  }}
+  return out;
 }}
+const solverOut = await runSolverLang('en');
+const solverOutEs = await runSolverLang('es-MX');
 
 const pgMod = await import({json.dumps(pg_uri)});
 const rangeControls = [];
@@ -301,7 +306,7 @@ pgOut.closedInsight = lastInsight;
 pgOut.closedInsightEs = lastInsightEs;
 pgOut.closedPillEn = pgPills[0];
 
-console.log(JSON.stringify({{ solverOut, pgOut }}));
+console.log(JSON.stringify({{ solverOut, solverOutEs, pgOut }}));
 """
         res = subprocess.run(
             [*cmd_prefix, "--input-type=module", "-e", harness],
@@ -314,22 +319,35 @@ console.log(JSON.stringify({{ solverOut, pgOut }}));
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         data = json.loads(res.stdout)
         js_map = data["solverOut"]
+        js_map_es = data["solverOutEs"]
 
         folio_ro = [r["value"] for r in a03_folio.FOLIO["readouts"]]
+        ref_es = vmod.evaluate_a03_browser_slider(9.0, 11.2, lang="es-MX")
+        folio_ro_es = [ref_es["r0"], ref_es["r1"], ref_es["r2"], ref_es["r3"]]
         def_js = js_map["9_11.2"]
+        def_js_es = js_map_es["9_11.2"]
         self.assertEqual([def_js["r0"], def_js["r1"], def_js["r2"], def_js["r3"]], folio_ro)
+        self.assertEqual([def_js_es["r0"], def_js_es["r1"], def_js_es["r2"], def_js_es["r3"]], folio_ro_es)
 
         for h, dt in cases:
-            py_ev = vmod.evaluate_a03_browser_slider(h, dt)
+            py_ev = vmod.evaluate_a03_browser_slider(h, dt, lang="en")
+            py_ev_es = vmod.evaluate_a03_browser_slider(h, dt, lang="es-MX")
             key = f"{int(h) if float(h).is_integer() else h}_{int(dt) if float(dt).is_integer() else dt}"
             got = js_map[key]
+            got_es = js_map_es[key]
             self.assertEqual(got["hLabel"], py_ev["h_label"])
             self.assertEqual(got["dtLabel"], py_ev["dt_label"])
             self.assertEqual(got["inlineH"], py_ev["inline_h"])
+            self.assertEqual(got["ariaH"], py_ev["aria_h"])
             self.assertEqual(got["r0"], py_ev["r0"])
             self.assertEqual(got["r1"], py_ev["r1"])
             self.assertEqual(got["r2"], py_ev["r2"])
             self.assertEqual(got["r3"], py_ev["r3"])
+            self.assertEqual(got_es["ariaH"], py_ev_es["aria_h"])
+            self.assertEqual(got_es["r0"], py_ev_es["r0"])
+            self.assertEqual(got_es["r1"], py_ev_es["r1"])
+            self.assertEqual(got_es["r2"], py_ev_es["r2"])
+            self.assertEqual(got_es["r3"], py_ev_es["r3"])
 
         pg_def = vmod.evaluate_a03_playground(780.0, True, True)
         pg_low = vmod.evaluate_a03_playground(50.0, True, True)

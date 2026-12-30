@@ -658,7 +658,7 @@ EXPECTED = [
     ('pinned-base mechanism prestress stiffness at 185 kN (kN/m)', '65.5', 'default_summary.k_mech_pinned_kn_m', '{:.1f}'),
     ('compression strut axial force at 185 kN (kN)', '-303.6', 'default_summary.t_strut_kn', '{:.1f}'),
     ('horizontal ring cable tension at 185 kN (kN)', '129.3', 'default_summary.t_ring_kn', '{:.1f}'),
-    ('net daytime sky-cooling flux at air temperature (W/m²)', '98.4', 'default_summary.q_net_w_m2', '{:.1f}'),
+    ('modeled net daytime sky-cooling flux at air temperature (W/m²)', '98.4', 'default_summary.q_net_w_m2', '{:.1f}'),
     ('estimated surface drop at h_comb = 18.9 W/(m²·K) (°C)', '-5.2', 'default_summary.delta_t_eq_c', '{:.1f}'),
 ]
 

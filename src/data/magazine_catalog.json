@@ -2495,7 +2495,6 @@
       },
       {
         "folio_id": "A.03",
-        "reference_only_verifier": true,
         "slug": "a03",
         "pillar": "architecture",
         "category_code": "A",
@@ -2569,26 +2568,26 @@
           {
             "edition": "REV 1.3",
             "date": "2026-11-14",
-            "summary": "REV 1.3 (Redated 2026-11-14): Grounding revision. No design was certified and no pathogen clearance measured; earlier claims of protected sleep and immunity are withdrawn. Circadian light sentences cite Berson et al. (2002; DOI 10.1126/science.1067262) and Brown et al. (2022; DOI 10.1371/journal.pbio.3001571). Stack draft assumptions (T_ext = 303 K, ζ_tot = 9.3), browser readout rescaling versus fixed text, the offline stdlib verifier, and the non-design-method boundary are stated explicitly.",
-            "opus": "Review: Crossref metadata checked for all six DOIs; Scite index checked for Nabil & Mardaljevic (2006; DOI 10.1016/j.enbuild.2006.03.013). Brown et al. (2022) recommends at least 250 lux melanopic EDI indoors during daytime for healthy adults."
+            "summary": "REV 1.3 (Redated 2026-11-14): Grounding revision. No design was certified and no pathogen clearance measured; earlier sleep and immunity claims are withdrawn. Circadian light cites Berson et al. (2002; DOI 10.1126/science.1067262) and Brown et al. (2022; DOI 10.1371/journal.pbio.3001571). Stack draft assumptions (T_ext = 303 K, ζ_tot = 9.3), rescaled versus fixed readouts, and the non-design-method boundary are stated explicitly.",
+            "opus": "Review (2026-11-14): Crossref checked for all six DOIs; Scite checked for Nabil & Mardaljevic (2006; DOI 10.1016/j.enbuild.2006.03.013). Addendum (2026-12-27): verify_a03_stack_buoyancy.py and zero-buoyancy JS solver parity added."
           },
           {
             "edition": "REV 1.2",
             "date": "2026-11-02",
             "summary": "REV 1.2 (Redated 2026-11-02): Added a double-skin facade cavity buoyancy model with illustrative air-change and solar factor values.",
-            "opus": "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording (and its Δp = 4.2 Pa, which the formula does not give) is withdrawn in REV 1.3."
+            "opus": "Earlier verified wording (and Δp = 4.2 Pa, not given by the formula) withdrawn in REV 1.3."
           },
           {
             "edition": "REV 1.1",
             "date": "2026-11-01",
             "summary": "REV 1.1 (Redated 2026-11-01): Added CSI 08 44 13 acoustic labyrinth sill detail and EnergyPlus BSDF optical matrix parameters.",
-            "opus": "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' ζ_tot = 6.85 is withdrawn in REV 1.3; v = 0.84 m/s needs ζ_tot = 9.3."
+            "opus": "Earlier verified ζ_tot = 6.85 withdrawn in REV 1.3; v = 0.84 m/s uses ζ_tot = 9.3."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-10-30",
             "summary": "REV 1.0 (Published 2026-10-30): Initial thermosiphon double-skin facade stack ventilation monograph.",
-            "opus": "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording is withdrawn in REV 1.3."
+            "opus": "Earlier verified wording withdrawn in REV 1.3."
           }
         ],
         "reading_time": "10 MIN READ",
@@ -5723,7 +5722,7 @@
           {
             "date": "2026-11-03",
             "edition": "REV 1.0",
-            "opus": "Updated with stdlib verifier skills/physics/p10/verify_p10_haldane_chern.py (two-valley Berry quadrature + discrete Haldane FHS lattice Chern check) and bilingual JS solver parity tests.",
+            "opus": "Review (2026-11-03): Haldane & Raghu (2008) DOI checked in Crossref. Addendum (2026-12-27): unverified biosensor specs withdrawn, slider curves labeled illustrative, and verify_p10_haldane_chern.py + bilingual JS parity tests added.",
             "summary": "REV 1.0 (Published 2026-11-03): Volume V topological wave-physics monograph synthesizing Folios E.03, A.05, A.08 & P.08 via Haldane & Raghu's photonic Chern insulators (DOI 10.1103/PhysRevLett.100.013904)."
           }
         ],
@@ -5769,7 +5768,7 @@
             "max": 0.8,
             "min": 0.0,
             "step": 0.05,
-            "unit": "σ = ",
+            "unit": "σ_def = ",
             "value": 0.3
           }
         ],
@@ -5893,7 +5892,7 @@
             "edition": "REV 1.0",
             "date": "2026-11-07",
             "summary": "REV 1.0 (Published 2026-11-07): Volume VI Quantum Physics & WEF Grand Challenge flagship continuing Folios P.05 (DOI 10.1103/revmodphys.35.724) and P.10 (DOI 10.1103/PhysRevLett.100.013904) via quantumlib/Stim and pyscf/pyscf.",
-            "opus": "Updated with stdlib verifier skills/physics/p11/verify_p11_surface_code_femoco.py (GF(2) rotated stabilizer commutation, rank d² − 1, BFS/coset distance d, and four-regime threshold parity) and bilingual JS solver tests."
+            "opus": "Review (2026-11-07): DOIs checked in Crossref. Addendum (2026-12-27): verify_p11_surface_code_femoco.py (GF(2) rotated stabilizer rank/distance & 4-regime threshold parity), p_phys max 0.015, and bilingual JS tests added."
           }
         ],
         "volume": 6,

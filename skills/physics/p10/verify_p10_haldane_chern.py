@@ -436,22 +436,26 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     )
 
     # 7. Negative-input and m_P = 0 boundary guards
+    bad_cases = (
+        (evaluate_p10_model, (0.0, 0.30), "m_t must be finite and within"),
+        (evaluate_p10_model, (float("nan"), 0.30), "m_t must be finite and within"),
+        (evaluate_p10_model, (0.55, -0.1), "sigma_def must be finite and within"),
+        (analytical_valley_chern, (0.25, 0.25), "Bulk bandgap closes"),
+        (numeric_valley_berry_flux, (0.25, 0.25), "Bulk bandgap closes"),
+        (fhs_lattice_chern, (0.25, 0.25), "Bulk bandgap closes"),
+    )
     rejected = 0
-    for fn, args in (
-        (evaluate_p10_model, (0.0, 0.30)),
-        (evaluate_p10_model, (0.55, -0.1)),
-        (analytical_valley_chern, (0.25, 0.25)),
-        (fhs_lattice_chern, (0.25, 0.25)),
-    ):
+    for fn, args, expected_msg in bad_cases:
         try:
             fn(*args)
-        except ValueError:
-            rejected += 1
+        except ValueError as exc:
+            if expected_msg in str(exc):
+                rejected += 1
     c_zero_mp = analytical_valley_chern(0.55, 0.0, planted_defect=planted_defect)
     record(
         "invalid_input_and_zero_mp_guards",
-        rejected == 4 and c_zero_mp == 1,
-        f"rejected={rejected}/4, C(m_T=0.55, m_P=0.0)={c_zero_mp}",
+        rejected == len(bad_cases) and c_zero_mp == 1,
+        f"rejected={rejected}/{len(bad_cases)}, C(m_T=0.55, m_P=0.0)={c_zero_mp}",
     )
 
     all_ok = all(c["ok"] for c in checks)

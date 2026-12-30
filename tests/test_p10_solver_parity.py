@@ -130,6 +130,17 @@ class P10SolverAndGroundingParityTests(unittest.TestCase):
         self.assertEqual(normal["status"], "PASS")
         planted = self.v.run_verification(planted_defect=True)
         self.assertEqual(planted["status"], "FAIL")
+        by_name = {c["name"]: c["ok"] for c in planted["checks"]}
+        for must_fail in (
+            "topological_chern_quad_and_fhs",
+            "default_slider_readouts",
+            "trivial_phase_quad_fhs_and_disorder",
+            "time_reversal_sign_flip",
+            "high_disorder_contrast",
+            "invalid_input_and_zero_mp_guards",
+        ):
+            self.assertFalse(by_name[must_fail], must_fail)
+        self.assertTrue(by_name["gap_closing_boundary"])
 
         opt_fail = subprocess.run(
             [sys.executable, "-O", "-X", "utf8", str(VERIFIER), "--planted-defect"],

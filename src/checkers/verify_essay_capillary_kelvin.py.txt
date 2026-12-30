@@ -586,7 +586,7 @@ PAGE = 'https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/
 NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
 # (what it is, the number printed in the article, where the checker reports it, how it is written)
 EXPECTED = [
-    ('squared early distance in a pore a quarter as wide', '1/4', 'gate2_quarter_l2', '{}'),
+    ('meniscus height h*/h₀ when the narrow tube catches up', '0.9570', 'gate2_crossover_h', '{:.4f}'),
     ('scaled time when the narrow tube takes the lead', '2.1886', 'gate2_crossover_t', '{:.4f}'),
     ('water length of the Kelvin formula (nm)', '1.0782', 'gate3_water_rk_nm', '{:.4f}'),
 ]

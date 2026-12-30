@@ -623,8 +623,8 @@ PAGE = 'https://informatico.ai/architecture/a04/'
 NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
 # (what it is, the number printed in the article, where the checker reports it, how it is written)
 EXPECTED = [
-    ('gerberette exterior tie-rod tension at a = 1.60 m, c = 6.00 m (kN)', '1,280.0', 'default_summary.t_tie_kn', '{:,.1f}'),
-    ('main perimeter column compression at a = 1.60 m, c = 6.00 m (kN)', '6,080.0', 'default_summary.c_col_kn', '{:,.1f}'),
+    ('modeled gerberette exterior tie-rod tension at a = 1.60 m, c = 6.00 m (kN)', '1,280.0', 'default_summary.t_tie_kn', '{:,.1f}'),
+    ('modeled main perimeter column compression at a = 1.60 m, c = 6.00 m (kN)', '6,080.0', 'default_summary.c_col_kn', '{:,.1f}'),
     ('illustrative tie-rod safety-factor surrogate at reference', '3.12', 'default_summary.sf_surrogate', '{:.2f}'),
     ('minimum slider tie-rod tension at a = 0.80 m, c = 8.50 m (kN)', '451.8', 'default_summary.t_tie_min_kn', '{:.1f}'),
     ('maximum slider tie-rod tension at a = 2.60 m, c = 3.50 m (kN)', '3,565.7', 'default_summary.t_tie_max_kn', '{:,.1f}'),

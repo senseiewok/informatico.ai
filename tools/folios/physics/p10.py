@@ -32,9 +32,10 @@ FOLIO = {'category_code': 'P',
               {'label': 'Bulk-Boundary Verdict', 'value': 'EDGE MODE EXPECTED (C ≠ 0, MODEL)'}],
  'revisions': [{'date': '2026-11-03',
                 'edition': 'REV 1.0',
-                'opus': 'Updated with stdlib verifier skills/physics/p10/verify_p10_haldane_chern.py '
-                        '(two-valley Berry quadrature + discrete Haldane FHS lattice Chern check) '
-                        'and bilingual JS solver parity tests.',
+                'opus': 'Review (2026-11-03): Haldane & Raghu (2008) DOI checked in Crossref. '
+                        'Addendum (2026-12-27): unverified biosensor specs withdrawn, slider '
+                        'curves labeled illustrative, and verify_p10_haldane_chern.py + bilingual '
+                        'JS parity tests added.',
                 'summary': 'REV 1.0 (Published 2026-11-03): Volume V topological wave-physics '
                            'monograph synthesizing Folios E.03, A.05, A.08 & P.08 via Haldane & '
                            "Raghu's photonic Chern insulators (DOI "
@@ -85,7 +86,7 @@ FOLIO = {'category_code': 'P',
               'max': 0.8,
               'min': 0.0,
               'step': 0.05,
-              'unit': 'σ = ',
+              'unit': 'σ_def = ',
               'value': 0.3}],
  'slug': 'p10',
  'spec_plate': {'body': 'Explanatory teaching model, not a tested device: conceptual topological '
@@ -136,10 +137,10 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                       "that 2008 paper, not this folio's illustrative slider model."},
  'act1_title': 'Act I — Synthesizing E.03, A.05, A.08 & P.08: How Berry Curvature Creates '
                'One-Way Light & Sound Highways',
- 'act1_dropcap': 'In March 2005, Princeton physicists F. Duncan M. Haldane and Srinivas Raghu asked '
+ 'act1_dropcap': 'In 2008, Princeton physicists F. Duncan M. Haldane and Srinivas Raghu posed '
                  'a startling question about light. For decades, physicists treated one-way '
                  'boundary currents as a fragile quantum effect reserved for cold electrons inside '
-                 'strong magnetic fields. Haldane and Raghu tested whether ordinary light waves '
+                 'strong magnetic fields. Haldane and Raghu asked whether ordinary light waves '
                  'moving through a regular grid of transparent rods could share that same '
                  'topological protection. Back in 1988, Haldane had studied a honeycomb lattice '
                  'where breaking time-reversal symmetry gave energy bands an integer winding '
@@ -231,12 +232,10 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                   'room-acoustics diffusers, and Folio P.08\'s Bragg photonics, researchers are '
                   'exploring laboratory prototypes of topological acoustic waveguides and '
                   'disorder-tolerant photonic resonators (Ozawa et al., 2019).',
- 'cf_bridge': 'Standalone Wave-Physics Flagship & Triad Synthesis (E.03 + A.05 + P.08 -> P.10): '
-              'Written for optical physicists, metamaterial engineers, and photonics researchers. '
-              'Open research question: whether low-loss topological optical cavities can one day '
-              'reduce sidewall-roughness scatter in compact microfluidic particle sensors remains '
-              'untested at optical wavelengths due to material absorption and weak magnetic '
-              'response (Ozawa et al., 2019).',
+ 'cf_bridge': 'Wave-Physics Triad Synthesis (E.03 + A.05 + P.08 -> P.10): '
+              'Scaling topological cavities to optical wavelengths remains limited by material '
+              'absorption and weak magneto-optical response (Ozawa et al., 2019); whether such '
+              'cavities could aid compact microfluidic sensors is an open question.',
  'sources': ['Haldane, F. D. M., & Raghu, S. (2008). Possible realization of directional optical '
              'waveguides in photonic crystals with broken time-reversal symmetry. Physical Review '
              'Letters, 100(1), 013904. DOI: 10.1103/PhysRevLett.100.013904.',
@@ -279,7 +278,7 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
         '            <circle cx="255" cy="115" r="8" fill="var(--tp-prussian)" '
         'fill-opacity="0.3"/>\n'
         '            <text x="55" y="26" font-size="10.5" font-weight="600" '
-        'fill="currentColor">Chiral Edge Highway Bypassing Defect (C = +1)</text>\n'
+        'fill="currentColor">Chiral Edge Routing Around Defect (Schematic)</text>\n'
         '            <text id="tp-p10-svg-trans-text" x="55" y="206" font-size="10" '
         'fill="var(--tp-verdigris)">Chern Number C = +1 · Model Forward Transmission T = 99.8%</text>\n'
         '            <line x1="350" y1="24" x2="350" y2="195" stroke="currentColor" '
@@ -359,14 +358,12 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                    'outperform conventional low-loss waveguides once material absorption and '
                    'out-of-plane scattering are included remains an open experimental question.'}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a honeycomb topological photonic Chern insulator '
-        'crystal routing a glowing unidirectional chiral light wave seamlessly around a sharp '
-        '90-degree structural defect without backscattering would look like (artistic impression, '
-        'not a measured structure)',
- 'caption': 'Conceptual Vision Plate P.10-V (Imagining What It Would Look Like) · Artistic '
-            'wave-physics visualization (synthesizing Folios E.03, A.05, A.08 & P.08) imagining a '
-            'Haldane–Raghu topological photonic honeycomb lattice where quantized Berry curvature '
-            '(C = +1) guides a chiral edge wave around a 90° obstacle.'}
+PLATE_CAPTION = {'alt': 'Conceptual visualization imagining a honeycomb photonic Chern insulator '
+        'routing a unidirectional chiral light wave around a 90-degree defect '
+        '(artistic impression, not a measured structure)',
+ 'caption': 'Conceptual Vision Plate P.10-V · Artistic impression (synthesizing Folios E.03, A.05, '
+            'A.08 & P.08) imagining a Haldane–Raghu photonic honeycomb lattice routing a chiral '
+            'edge wave (C = +1) around a 90° obstacle.'}
 
 DISPATCH = {'kicker': 'FRONTIER WAVE PHYSICS DISPATCH · SYNTHESIZING E.03, A.05, A.08 & P.08 · TOPOLOGICAL '
            'PHOTONICS',
@@ -387,9 +384,9 @@ ES_TRANSLATION = {'title_es': 'Fotónica Topológica, Aislantes de Chern Fotóni
  'why_es': 'Una guía óptica normal es como un camino de doble sentido donde una roca obliga a dar '
            'vuelta atrás; una guía topológica de Chern es como una autopista dividida de un solo '
            'sentido donde la luz rodea obstáculos dentro de su brecha de banda.',
- 'bridge_es': 'Pregunta abierta de investigación: si las cavidades fotónicas topológicas de bajas '
-              'pérdidas podrán reducir la dispersión por rugosidad en sensores microfluídicos '
-              'sigue abierto a frecuencias ópticas por la absorción del material (Ozawa et al., 2019).',
+ 'bridge_es': 'Escalar cavidades topológicas a frecuencias ópticas sigue limitado por la absorción '
+              'del material y la débil respuesta magnetoóptica (Ozawa et al., 2019); si tales '
+              'cavidades podrían servir en sensores microfluídicos es una pregunta abierta.',
  'plain_es': 'En palabras sencillas, la luz dentro de una fibra normal se comporta como autos en '
              'una carretera angosta de doble sentido. Si cae una roca en un carril, los autos '
              'frenan y dan vuelta atrás. En circuitos ópticos comunes, un rasguño diminuto, una '
@@ -410,7 +407,7 @@ ES_TRANSLATION = {'title_es': 'Fotónica Topológica, Aislantes de Chern Fotóni
             'plaquetas FHS en verify_p10_haldane_chern.py). El segundo control σ_def rige las '
             'curvas ilustrativas de transmisión directa (99.9 − 0.4 σ_def para C = +1; '
             '92.0 − 85.0 σ_def para C = 0 y en el cierre de brecha), no mediciones de laboratorio.',
- 'act1_dropcap_es': 'En marzo de 2005, los físicos de Princeton F. Duncan M. Haldane y Srinivas '
+ 'act1_dropcap_es': 'En 2008, los físicos de Princeton F. Duncan M. Haldane y Srinivas '
                     'Raghu plantearon una pregunta inesperada sobre la luz. Durante décadas, los '
                     'físicos trataron las corrientes de borde unidireccionales como un efecto '
                     'cuántico delicado reservado a electrones fríos bajo campos magnéticos '
@@ -507,11 +504,10 @@ ES_TRANSLATION = {'title_es': 'Fotónica Topológica, Aislantes de Chern Fotóni
                       'signo en toda la brecha, así que no hay modo de borde en sentido opuesto '
                       'para retrodispersión elástica. Esa protección topológica aún requiere una '
                       'brecha abierta y baja absorción material.',
- 'act4_human_ai_es': 'Conectando los metamateriales acústicos del Folio E.03, los difusores '
-                     'acústicos del Folio A.05 y la fotónica de Bragg del Folio P.08, los '
-                     'investigadores exploran prototipos de laboratorio de guías acústicas '
-                     'topológicas y resonadores fotónicos tolerantes al desorden (Ozawa et al., '
-                     '2019).',
+ 'act4_human_ai_es': 'Uniendo los metamateriales acústicos del Folio E.03, los difusores '
+                     'del Folio A.05 y la fotónica de Bragg del Folio P.08, se exploran '
+                     'prototipos de guías acústicas topológicas y resonadores tolerantes al '
+                     'desorden (Ozawa et al., 2019).',
  'act4_deepening_es': 'La investigación reciente en fotónica aplica diseño inverso y optimización '
                       'topológica para buscar geometrías dieléctricas que ensanchen las brechas '
                       'topológicas reduciendo el sesgo magnético (Ozawa et al., 2019). El reto '
@@ -560,9 +556,9 @@ ES_TRANSLATION = {'title_es': 'Fotónica Topológica, Aislantes de Chern Fotóni
      'curvas ilustrativas del folio, la fase trivial (C = 0) baja de 92.0% a 24.0% (caída de 68.0 '
      'puntos, o 76.0% de pérdida respecto a 100%, en σ_def = 0.80), mientras la curva C = +1 sigue '
      'entre 99.9% y 99.6% (99.8% en σ_def = 0.30).',
-     'Experimento 3 (Flujo de Berry y comprobación de red): Recorre las etapas 1 a 4 para revisar '
+     'Experimento 3 (Flujo de Berry y red FHS): Recorre las etapas 1 a 4 para revisar '
      'la apertura de Dirac, la inversión de masa, el número de Chern FHS y la frontera entre el '
-     'invariante topológico entero y las curvas ilustrativas del deslizador.',
+     'invariante entero y las curvas ilustrativas.',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Desvío en autopista dividida de un solo sentido',

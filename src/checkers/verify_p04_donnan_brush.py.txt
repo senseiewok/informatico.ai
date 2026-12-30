@@ -371,8 +371,8 @@ PAGE = 'https://informatico.ai/physics/p04/'
 NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
 # (what it is, the number printed in the article, where the checker reports it, how it is written)
 EXPECTED = [
-    ('starting brush pressure (Pa)', '303.1', 'default_state.pi_brush0_pa', '{:.1f}'),
-    ('starting mucus pressure (Pa)', '200.0', 'default_state.pi_muc_pa', '{:.1f}'),
+    ('modeled starting brush pressure (Pa)', '303.1', 'default_state.pi_brush0_pa', '{:.1f}'),
+    ('assumed starting mucus pressure (Pa)', '200.0', 'default_state.pi_muc_pa', '{:.1f}'),
 ]
 
 def _value(result, path):

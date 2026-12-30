@@ -104,10 +104,9 @@ FOLIO = {'folio_id': 'P.11',
                            'Challenge flagship continuing Folios P.05 (DOI '
                            '10.1103/revmodphys.35.724) and P.10 (DOI '
                            '10.1103/PhysRevLett.100.013904) via quantumlib/Stim and pyscf/pyscf.',
-                'opus': 'Updated with stdlib verifier '
-                        'skills/physics/p11/verify_p11_surface_code_femoco.py (GF(2) rotated '
-                        'stabilizer commutation, rank d² − 1, BFS/coset distance d, and four-regime '
-                        'threshold parity) and bilingual JS solver tests.'}],
+                'opus': 'Review (2026-11-07): DOIs checked in Crossref. Addendum (2026-12-27): '
+                        'verify_p11_surface_code_femoco.py (GF(2) rotated stabilizer rank/distance '
+                        '& 4-regime threshold parity), p_phys max 0.015, and bilingual JS tests added.'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
  'reading_time': '11 MIN READ',
@@ -144,18 +143,17 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                       "2012 paper, not this folio's illustrative 1% slider model."},
  'act1_title': 'Act I — Cool Fact & Human Story: Half the Nitrogen in Your Body Came From a 450 °C '
                'Factory—Yet a Soil Bacterium Makes It at Room Temperature',
- 'act1_dropcap': 'In 1909, German chemists Fritz Haber and Carl Bosch turned thin air into liquid '
-                 'ammonia inside a steel pressure vessel on a laboratory bench in Karlsruhe. Their '
-                 'industrial process still requires temperatures of about four hundred and fifty '
-                 'degrees Celsius and crushing pressures of approximately two hundred atmospheres. '
-                 'Today that high-heat reaction feeds nearly half of humanity through synthetic '
-                 'crop fertilizer. Running those furnaces also burns fossil fuel and emits about '
-                 'two percent of global carbon dioxide every year. Yet in damp garden soil outside '
-                 'any window, root bacteria fix nitrogen gently at room temperature and ordinary '
-                 'air pressure. They rely on an iron-molybdenum enzyme cluster whose shared '
-                 'electrons move in tight step as nitrogen binds. Simulating all of those '
-                 'entangled electron states at once rapidly outgrows the memory of classical '
-                 'supercomputers.',
+ 'act1_dropcap': 'In 1909, Fritz Haber and Robert Le Rossignol turned nitrogen and hydrogen into '
+                 'liquid ammonia inside a steel pressure vessel on a Karlsruhe bench, and Carl '
+                 'Bosch soon scaled the reactor into industry. That process still demands about '
+                 'four hundred and fifty degrees Celsius and roughly two hundred atmospheres. '
+                 'Today synthetic fertilizer from those reactors feeds nearly half of humanity, '
+                 'while firing the furnaces burns fossil fuel and releases heavy carbon dioxide '
+                 'emissions every year. Yet in damp garden soil outside any window, root bacteria '
+                 'fix nitrogen gently at room temperature and ordinary air pressure. They rely on '
+                 'an iron-molybdenum enzyme cluster whose shared electrons move in tight step as '
+                 'nitrogen binds. Simulating all of those entangled electron states at once '
+                 'rapidly outgrows the memory of classical supercomputers.',
  'act1_body': 'Inside that biological cluster, seven iron atoms and one molybdenum atom share '
               'dozens of strongly correlated electrons across sulfur bridges. Representing the '
               'full active-space quantum state across fifty-four to seventy-six spatial orbitals '
@@ -200,8 +198,9 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                    'correction radius t = (d − 1)/2 = 13 '
                    '(skills/physics/p11/verify_p11_surface_code_femoco.py). A bare rotated patch '
                    'uses d² + (d² − 1) = 2d² − 1 = 1,457 physical qubits; the slider prints the '
-                   'rounded asymptotic tile unit 2d² = 1,458 (adding one routing/corner slot, so '
-                   '294 data plus distillation tiles total 428,652 qubits). For per-round logical '
+                   'rounded asymptotic tile unit 2d² = 1,458 (adding one routing/corner slot; an '
+                   'illustrative 114-data + 180-factory = 294-tile layout totals 428,652 qubits). '
+                   'For per-round logical '
                    'error, this folio uses an illustrative 1% classroom threshold p_th = 0.01 in '
                    'p_L = 0.03 (p_phys / p_th)^((d+1)/2) (whereas Fowler et al. 2012, DOI '
                    '10.1103/PhysRevA.86.032324, report a circuit-level threshold near p_th = '
@@ -314,7 +313,7 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
         '            <circle id="tp-p11-op-dot" cx="518.3" cy="126" r="5.5" '
         'fill="var(--tp-verdigris)"/>\n'
         '            <text x="366" y="54" font-size="9" fill="var(--tp-minium)">Haber–Bosch (450 '
-        '°C, 200 bar, 1.8% Global CO2)</text>\n'
+        '°C, 200 bar, Fossil-Fuel Heat)</text>\n'
         '            <text x="366" y="112" font-size="9.5" '
         'fill="var(--tp-verdigris)">Biological Nitrogenase Path (Ambient Soil)</text>\n'
         '            <text x="354" y="179" font-size="9.5" fill="var(--tp-prussian)">Fixed QPE '
@@ -383,7 +382,7 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                    'trained on Stim circuit shots track syndrome streams toward superconducting '
                    'cycle times, while hardware groups test logical memory below threshold '
                    '(Google Quantum AI and Collaborators, 2025). On the chemistry side, classical '
-                   'tensor-network and selected-configuration benchmarks (Zhai et al., 2026) push '
+                   'coupled-cluster and tensor-network benchmarks (Zhai et al., 2026) push '
                    'static FeMoCo cluster energies to chemical accuracy, and compact active-space '
                    'encodings such as Reiher et al. (2017) keep logical data qubits in the '
                    'hundreds alongside distillation factories. As Reiher et al. (2017) caution, '
@@ -391,12 +390,11 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                    'unrealistic today, though sharper electronic-structure tools could clarify '
                    'how iron-sulfur sites bind and reduce dinitrogen.'}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a fault-tolerant topological surface-code quantum '
-        'processor braided with luminous stabilizer parity checks decoding the iron-molybdenum '
-        'nitrogenase enzyme cofactor would look like (artistic impression, not a measured '
-        'structure)',
+PLATE_CAPTION = {'alt': 'Conceptual visualization imagining a topological surface-code quantum '
+        'processor with stabilizer parity checks beside the iron-molybdenum '
+        'nitrogenase cofactor (artistic impression, not a measured structure)',
  'caption': 'Conceptual Vision Plate P.11-V · Artistic impression (continuing Folios P.05 & P.10) '
-            'imagining a surface-code processor beside the FeMoCo nitrogenase cofactor.'}
+            'imagining a surface-code processor beside the FeMoCo cofactor.'}
 
 DISPATCH = {'kicker': 'FRONTIER QUANTUM ERROR CORRECTION & CATALYSIS DISPATCH · QUANTUMLIB/STIM & PYSCF',
  'headline': 'Below-Threshold Surface-Code Stabilizers & Open-Source Quantum Chemistry Frame FeMoCo Resource Estimates',
@@ -414,9 +412,9 @@ ES_TRANSLATION = {'title_es': 'Computación Cuántica Tolerante a Fallos y Fijac
  'subtitle_es': 'Continuando los Folios P.05 y P.10: cómo los códigos de superficie en Stim, el '
                 'trenzado no abeliano y la simulación cuántica en PySCF podrían orientar algún '
                 'día la búsqueda de fertilizantes a temperatura ambiente.',
- 'why_es': 'La mitad del nitrógeno en tu ADN viene de fábricas a 450 °C que emiten el 1.8% del CO2 '
-           'mundial, pero una bacteria del suelo lo fija a temperatura ambiente; la corrección '
-           'de errores cuánticos actúa como quien dirige un coro y detecta desafinaciones sin '
+ 'why_es': 'Gran parte del nitrógeno en tu ADN viene de fábricas a 450 °C alimentadas por '
+           'combustibles fósiles, pero una bacteria del suelo lo fija a temperatura ambiente; '
+           'el código de superficie actúa como quien dirige un coro y detecta desafinaciones sin '
            'colapsar la nota.',
  'bridge_es': 'Los estabilizadores conmutativos [A_s, B_p] = 0 suprimen exponencialmente el error '
               'lógico bajo el umbral modelo del 1%; las cifras para FeMoCo son metas de recursos.',
@@ -437,17 +435,17 @@ ES_TRANSLATION = {'title_es': 'Computación Cuántica Tolerante a Fallos y Fijac
             'físico p_phys desde 0.0005 hasta 0.0150, cruzando p_th = 0.0100 donde la supresión '
             'exponencial se invierte en amplificación de errores; la tercera lectura (≤ 1.0 '
             'kcal/mol) es una meta fija de recursos para FeMoCo aún no ejecutada.',
- 'act1_dropcap_es': 'En 1909, los químicos alemanes Fritz Haber y Carl Bosch convirtieron el '
-                    'nitrógeno del aire en amoniaco líquido dentro de un reactor de acero a alta '
-                    'presión. Su proceso industrial todavía exige temperaturas cercanas a '
-                    'cuatrocientos cincuenta grados Celsius y presiones de unas doscientas '
-                    'atmósferas. Hoy esa reacción alimenta a casi la mitad de la humanidad, pero '
-                    'mantener esos hornos quema combustibles fósiles y emite cerca del dos por '
-                    'ciento del dióxido de carbono mundial. Mientras tanto, en la tierra húmeda '
-                    'de cualquier jardín, bacterias simbióticas fijan nitrógeno a temperatura '
-                    'ambiente y presión atmosférica normal mediante un cúmulo enzimático de '
-                    'hierro y molibdeno cuyos electrones se mueven de forma fuertemente '
-                    'acoplada, desbordando la memoria de las supercomputadoras clásicas.',
+ 'act1_dropcap_es': 'En 1909, Fritz Haber y Robert Le Rossignol convirtieron nitrógeno e '
+                    'hidrógeno en amoniaco líquido en una mesa de laboratorio en Karlsruhe, y '
+                    'Carl Bosch pronto llevó ese reactor a escala industrial. El proceso aún '
+                    'exige cerca de cuatrocientos cincuenta grados Celsius y unas doscientas '
+                    'atmósferas. Hoy ese fertilizante sintético alimenta a casi la mitad de la '
+                    'humanidad, pero mantener esos hornos quema combustibles fósiles y libera '
+                    'cuantioso dióxido de carbono. Mientras tanto, en la tierra húmeda de '
+                    'cualquier jardín, bacterias simbióticas fijan nitrógeno a temperatura '
+                    'ambiente y presión normal mediante un cúmulo enzimático de hierro y '
+                    'molibdeno cuyos electrones se mueven acoplados, desbordando la memoria de '
+                    'las supercomputadoras clásicas.',
  'act1_body_es': 'Dentro de ese cofactor biológico, siete átomos de hierro y uno de molibdeno '
                  'comparten docenas de electrones correlacionados a través de puentes de azufre. '
                  'Representar de golpe el estado cuántico completo de cincuenta y cuatro a setenta '
@@ -505,8 +503,9 @@ ES_TRANSLATION = {'title_es': 'Computación Cuántica Tolerante a Fallos y Fijac
                       'qubit lógico de peso mínimo d y radio de corrección t = (d − 1)/2 = 13 '
                       '(skills/physics/p11/verify_p11_surface_code_femoco.py). El parche desnudo '
                       'suma 2d² − 1 = 1,457 qubits físicos; el deslizador imprime la celda '
-                      'asintótica 2d² = 1,458 (con una ranura de ruteo, dando 428,652 qubits en '
-                      '294 celdas de datos y destilación). La ley p_L = 0.03 (p_phys / p_th)^((d+1)/2) '
+                      'asintótica 2d² = 1,458 (con una ranura de ruteo; un esquema ilustrativo '
+                      'supuesto de 114 + 180 = 294 celdas suma 428,652 qubits). La ley '
+                      'p_L = 0.03 (p_phys / p_th)^((d+1)/2) '
                       'usa un umbral didáctico p_th = 0.01 (Fowler et al. 2012, DOI '
                       '10.1103/PhysRevA.86.032324, reportan p_th ≈ 0.57%) con tope físico en 0.50 '
                       'sobre p_th. La lectura 3 (≤ 1.0 kcal/mol) es texto fijo que indica la meta '
@@ -524,18 +523,17 @@ ES_TRANSLATION = {'title_es': 'Computación Cuántica Tolerante a Fallos y Fijac
                       'hasta (d − 1)/2 fallas son corregibles y (d + 1)/2 fallas alineadas pueden '
                       'completar un cruce lógico, mientras las factorías de estados mágicos aportan '
                       'las compuertas T no Clifford de las estimaciones químicas.',
- 'act4_human_ai_es': 'Simuladores abiertos de estabilizadores (https://github.com/quantumlib/Stim), '
-                     'SDKs de circuitos (https://github.com/Qiskit/qiskit, '
-                     'https://github.com/PennyLaneAI/pennylane) y motores de estructura '
-                     'electrónica (https://github.com/pyscf/pyscf) permiten auditar en una '
-                     'computadora común tanto Hamiltonianos de espacio activo como presupuestos '
-                     'de corrección de errores.',
+ 'act4_human_ai_es': 'Simuladores abiertos (https://github.com/quantumlib/Stim), '
+                     'SDKs (https://github.com/Qiskit/qiskit, '
+                     'https://github.com/PennyLaneAI/pennylane) y motores cuánticos '
+                     '(https://github.com/pyscf/pyscf) permiten auditar en una laptop '
+                     'Hamiltonianos activos y presupuestos de síndrome.',
  'act4_deepening_es': 'Investigaciones recientes acotan ambos lados de esa brecha de recursos. En '
                       'decodificación, algoritmos rápidos entrenados con millones de muestras de '
                       'Stim procesan síndromes cerca del ritmo de reloj superconductor, mientras '
                       'experimentos prueban memorias lógicas bajo el umbral (Google Quantum AI y '
-                      'colaboradores, 2025). En química cuántica, métodos clásicos de redes '
-                      'tensoriales y configuraciones seleccionadas (Zhai et al., 2026) alcanzan '
+                      'colaboradores, 2025). En química cuántica, métodos clásicos de cúmulos '
+                      'acoplados y redes tensoriales (Zhai et al., 2026) alcanzan '
                       'precisión química en la energía basal de un modelo del FeMoCo, y espacios '
                       'activos compactos como el de cincuenta y cuatro orbitales de Reiher et al. '
                       '(2017) mantienen los qubits lógicos de datos en cientos junto a factorías '
@@ -555,7 +553,7 @@ ES_TRANSLATION = {'title_es': 'Computación Cuántica Tolerante a Fallos y Fijac
      '1,457; celda 2d² = 1,458) en torno a 1 qubit lógico.',
      'Etapa 3 (Supresión exponencial bajo p_th = 1%): Con la ley ilustrativa p_L = 0.03 '
      '(p / p_th)^((d+1)/2) (Fowler et al. 2012 reportan 0.57%), p = 0.001 en d = 27 da p_L = '
-     '3.0 × 10⁻¹⁶/ciclo; sobre p_th = 0.01 crecer d amplifica el error.',
+     '3.0 × 10⁻¹⁶/ciclo; sobre p_th = 0.01 crecer d puede amplificar el error.',
      'Etapa 4 (Meta propuesta de recursos QPE para FeMoCo): Los estudios de recursos estiman cómo '
      'celdas lógicas y factorías T junto a PySCF apuntarían a ≤ 1.0 kcal/mol (lectura fija de meta; '
      'simulación no ejecutada).',
@@ -565,7 +563,8 @@ ES_TRANSLATION = {'title_es': 'Computación Cuántica Tolerante a Fallos y Fijac
      '(d² − 1)/2 estabilizadores Z conmutan por pares ([A_s, B_p] = 0) con rango GF(2) igual a '
      'd² − 1, codificando k = 1 qubit lógico de distancia d.',
      'Evaluar p_L = min(0.5, 0.03 * (p_phys / p_th)^((d + 1) // 2)) con p_th = 0.01 didáctico '
-     '(indicando el umbral 0.57% de Fowler et al. 2012) y exigir p_L < 1e-12 para circuitos QPE.',
+     '(indicando el umbral 0.57% de Fowler et al. 2012) y exigir p_L < 1e-12 para circuitos QPE '
+     'que algún día se intenten.',
      'Indicar que 2d² (1,458 en d = 27) es la celda unitaria asintótica junto al parche rotado '
      'desnudo 2d² − 1 (1,457), y que ≤ 1.0 kcal/mol es una lectura fija de meta no ejecutada.',
  ],
@@ -577,9 +576,9 @@ ES_TRANSLATION = {'title_es': 'Computación Cuántica Tolerante a Fallos y Fijac
      'p_th = 0.0100 hasta 0.0150. En p = 0.0100, p_L queda en 3.0 × 10⁻² para todo d; sobre 0.0100, '
      'subir d amplifica el error hacia el tope 0.50.',
      'Experimento 3 (Reto 3×3 y frontera de meta fija): En la cuadrícula jugable 3×3 de arriba, '
-     'elige Error X y pulsa Corregir, luego compara un error aislado con la diagonal de 3 qubits '
-     '(q1, q5, q9) que produce un fallo lógico silencioso, y nota que la Lectura 3 (≤ 1.0 kcal/mol) '
-     'es una etiqueta fija de meta.',
+     'elige Error X y pulsa Corregir Error, luego compara un error aislado con la diagonal de 3 '
+     'qubits (q1, q5, q9) que produce un fallo lógico silencioso, y nota que la Lectura 3 '
+     '(≤ 1.0 kcal/mol) es una meta fija aún no simulada.',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Dirección coral que escucha la afinación vecina',
@@ -600,8 +599,8 @@ ES_TRANSLATION = {'title_es': 'Computación Cuántica Tolerante a Fallos y Fijac
  },
  'sidenote_2_es': {
      'kicker': 'NOTA LATERAL P.11-B · ECOSISTEMA ABIERTO · STIM Y PYSCF',
-     'body': 'Cualquier grupo puede ensayar millones de rondas de estabilizadores con '
-             'quantumlib/Stim de Craig Gidney y armar integrales de espacio activo en pyscf/pyscf '
-             'en una laptop común.',
+     'body': 'Los grupos ensayan rondas de estabilizadores en laptops con quantumlib/Stim de '
+             'Craig Gidney y arman integrales de espacio activo en pyscf/pyscf antes de que '
+             'exista una máquina tolerante a fallos.',
  },
 }

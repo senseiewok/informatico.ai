@@ -8,7 +8,6 @@ PILLAR = 'architecture'
 
 FOLIO = {
     'folio_id': 'A.03',
-    'reference_only_verifier': True,
     'slug': 'a03',
     'pillar': 'architecture',
     'category_code': 'A',
@@ -101,15 +100,15 @@ FOLIO = {
             'date': '2026-11-14',
             'summary': (
                 'REV 1.3 (Redated 2026-11-14): Grounding revision. No design was certified and no pathogen clearance '
-                'measured; earlier claims of protected sleep and immunity are withdrawn. Circadian light sentences cite '
+                'measured; earlier sleep and immunity claims are withdrawn. Circadian light cites '
                 'Berson et al. (2002; DOI 10.1126/science.1067262) and Brown et al. (2022; DOI 10.1371/journal.pbio.3001571). '
-                'Stack draft assumptions (T_ext = 303 K, ζ_tot = 9.3), browser readout rescaling versus fixed text, '
-                'the offline stdlib verifier, and the non-design-method boundary are stated explicitly.'
+                'Stack draft assumptions (T_ext = 303 K, ζ_tot = 9.3), rescaled versus fixed readouts, '
+                'and the non-design-method boundary are stated explicitly.'
             ),
             'opus': (
-                'Review: Crossref metadata checked for all six DOIs; Scite index checked for Nabil & Mardaljevic '
-                '(2006; DOI 10.1016/j.enbuild.2006.03.013). Brown et al. (2022) recommends at least 250 lux melanopic '
-                'EDI indoors during daytime for healthy adults.'
+                'Review (2026-11-14): Crossref checked for all six DOIs; Scite checked for Nabil & Mardaljevic '
+                '(2006; DOI 10.1016/j.enbuild.2006.03.013). Addendum (2026-12-27): '
+                'verify_a03_stack_buoyancy.py and zero-buoyancy JS solver parity added.'
             ),
         },
         {
@@ -119,10 +118,7 @@ FOLIO = {
                 'REV 1.2 (Redated 2026-11-02): Added a double-skin facade cavity buoyancy model with illustrative '
                 'air-change and solar factor values.'
             ),
-            'opus': (
-                "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording "
-                '(and its Δp = 4.2 Pa, which the formula does not give) is withdrawn in REV 1.3.'
-            ),
+            'opus': 'Earlier verified wording (and Δp = 4.2 Pa, not given by the formula) withdrawn in REV 1.3.',
         },
         {
             'edition': 'REV 1.1',
@@ -131,16 +127,13 @@ FOLIO = {
                 'REV 1.1 (Redated 2026-11-01): Added CSI 08 44 13 acoustic labyrinth sill detail and EnergyPlus BSDF '
                 'optical matrix parameters.'
             ),
-            'opus': (
-                "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' ζ_tot = 6.85 "
-                'is withdrawn in REV 1.3; v = 0.84 m/s needs ζ_tot = 9.3.'
-            ),
+            'opus': 'Earlier verified ζ_tot = 6.85 withdrawn in REV 1.3; v = 0.84 m/s uses ζ_tot = 9.3.',
         },
         {
             'edition': 'REV 1.0',
             'date': '2026-10-30',
             'summary': 'REV 1.0 (Published 2026-10-30): Initial thermosiphon double-skin facade stack ventilation monograph.',
-            'opus': "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording is withdrawn in REV 1.3.",
+            'opus': 'Earlier verified wording withdrawn in REV 1.3.',
         },
     ],
     'reading_time': '10 MIN READ',
@@ -208,11 +201,11 @@ _ACT1_BODY = (
     'Saelens, Roels, and Hens compare multiple-skin facade strategies (Building and Environment, '
     'DOI 10.1016/j.buildenv.2006.06.024). Nabil and Mardaljevic proposed Useful Daylight Illuminance '
     'to measure how often indoor light stays in a useful band (Energy and Buildings, '
-    'DOI 10.1016/j.enbuild.2006.03.013). Separately, Berson, Dunn, and Takao showed that retinal '
-    'ganglion cells set the circadian clock (Science, DOI 10.1126/science.1067262). Brown et al. '
+    'DOI 10.1016/j.enbuild.2006.03.013). Separately, Berson, Dunn, and Takao showed that intrinsically '
+    'photosensitive retinal ganglion cells set the circadian clock (Science, DOI 10.1126/science.1067262). Brown et al. '
     '(2022; PLOS Biology, DOI 10.1371/journal.pbio.3001571) recommended at least 250 lux melanopic '
-    'EDI at eye level indoors during daytime for healthy adults. A reader could simulate cavity '
-    'convection with DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, '
+    'EDI at eye level indoors during daytime for healthy adults. Cavity convection can be modeled '
+    'with DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, '
     'DOI 10.1103/PhysRevResearch.2.023068); this folio did not.'
 )
 
@@ -272,8 +265,8 @@ LONGFORM_DATA = {
     ],
     'intuition_lead': _ACT2_INTUITION,
     'intuition_body': (
-        'All four baseline numbers and the 4.5 m worked example are recomputed offline by '
-        'skills/architecture/a03/verify_a03_stack_buoyancy.py; R_w = 46 dB remains an unmeasured sill target.'
+        'The 3.92 Pa, 0.84 m/s, 142 m³/h·m, and 4.5 m ACH model figures are recomputed by '
+        'skills/architecture/a03/verify_a03_stack_buoyancy.py; g_tot = 0.11, 285 EML, and R_w = 46 dB stay fixed or unmeasured.'
     ),
     'walkthrough': [
         (
@@ -359,15 +352,15 @@ LONGFORM_DATA = {
     'act2_intuition': _ACT2_INTUITION,
     'act2_deepening': (
         'Hydrostatic stack pressure grows linearly with H and Delta T, while volumetric flow '
-        'Q = C_d * A * sqrt(2 * Delta P / rho) grows only with the square root of pressure. '
-        'Faster airflow could also shorten contact time at the blinds—a feedback loop this model does not simulate. '
-        'Micro-perforated louvers are conceptual only and are not simulated. At the proposed 1:5 acoustic '
-        'sill, lined baffles might attenuate street noise (46 dB is an untested target); their extra resistance slows '
-        'cavity speed without changing hydrostatic stack pressure.'
+        'Q = C_d * A * sqrt(2 * Delta P / rho) scales with the square root of pressure. '
+        'Faster flow could shorten blind contact time—a loop not modeled here. '
+        'Micro-perforated louvers are conceptual only. At the proposed 1:5 acoustic '
+        'sill, baffles might damp street noise (46 dB is an untested target); their resistance slows '
+        'cavity speed without altering hydrostatic stack pressure.'
     ),
     'act4_deepening': (
-        'A proposal, not a description of current practice: weather forecasts could adjust louver angles '
-        'ahead of solar peaks, and light sensors could balance daylight against glare. Whether dry-air '
+        'A proposal, not current practice: weather forecasts could adjust louver angles '
+        'before solar peaks, and sensors could balance daylight against glare. Whether dry-air '
         'closed cavities limit condensation and dust in humid climates remains untested here.'
     ),
     'act4_human_ai': (
@@ -465,10 +458,10 @@ ES_TRANSLATION = {
         'Saelens, Roels y Hens comparan estrategias de fachadas de pieles múltiples (Building and Environment, '
         'DOI 10.1016/j.buildenv.2006.06.024). Nabil y Mardaljevic propusieron la Iluminancia de Luz Natural Útil '
         '(Energy and Buildings, DOI 10.1016/j.enbuild.2006.03.013). Por separado, Berson, Dunn y Takao mostraron '
-        'que las células ganglionares de la retina regulan el reloj circadiano (Science, '
+        'que las células ganglionares de la retina intrínsecamente fotosensibles regulan el reloj circadiano (Science, '
         'DOI 10.1126/science.1067262). Brown et al. (2022; PLOS Biology, DOI 10.1371/journal.pbio.3001571) '
-        'recomendaron al menos 250 lux de EDI melanópico de día en interiores para adultos sanos. Puedes simular '
-        'la convección con DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, '
+        'recomendaron al menos 250 lux de EDI melanópico a la altura de los ojos de día en interiores para adultos sanos. '
+        'La convección puede modelarse con DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, '
         'DOI 10.1103/PhysRevResearch.2.023068); este folio no lo hizo.'
     ),
     'act1_stakes_es': (
@@ -510,21 +503,21 @@ ES_TRANSLATION = {
         'dispositivo ni afirma eliminación de patógenos.'
     ),
     'act2_deepening_es': (
-        'La presión hidrostática crece de forma lineal con H y Delta T, pero el flujo volumétrico '
-        'Q = C_d * A * sqrt(2 * Delta P / rho) crece solo con la raíz cuadrada de la presión. Un flujo más rápido '
-        'también puede acortar el contacto con las persianas, un lazo que este modelo omite. Las celosías '
-        'microperforadas son solo conceptuales. En el zócalo acústico 1:5 propuesto, 46 dB es una meta no medida; '
-        'su resistencia extra frena la velocidad sin cambiar la presión hidrostática.'
+        'La presión hidrostática crece linealmente con H y Delta T, pero el flujo '
+        'Q = C_d * A * sqrt(2 * Delta P / rho) crece con su raíz cuadrada. Un flujo rápido '
+        'podría acortar el contacto con las persianas (lazo omitido). Las celosías '
+        'microperforadas son conceptuales. En el zócalo acústico 1:5 propuesto, 46 dB es una meta no medida; '
+        'su resistencia frena la velocidad sin cambiar la presión hidrostática.'
     ),
     'act4_human_ai_es': (
-        'Si estudias la convección de la cavidad con cargas energéticas del edificio, puedes combinar '
+        'Para estudiar convección y cargas del edificio se puede combinar '
         'DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068) '
-        'y NREL/EnergyPlus. Este folio nombra ambas herramientas como opciones; no simuló ninguna.'
+        'y NREL/EnergyPlus; este folio no simuló ninguno.'
     ),
     'act4_deepening_es': (
-        'Una propuesta, no una descripción de la práctica actual: los pronósticos del clima podrían ajustar las '
-        'celosías antes de los picos solares, y los sensores de luz equilibrar claridad y deslumbramiento. Falta '
-        'probar si las cavidades cerradas con aire seco limitan la condensación y el polvo en climas húmedos.'
+        'Propuesta, no práctica actual: el pronóstico del clima podría ajustar celosías '
+        'antes de picos solares y sensores equilibrar luz y deslumbramiento. Falta '
+        'probar si las cavidades cerradas con aire seco limitan condensación y polvo en climas húmedos.'
     ),
     'disc_body_es': (
         'Junto a Saelens, Roels y Hens sobre fachadas de piel múltiple (DOI 10.1016/j.buildenv.2006.06.024), '
@@ -543,7 +536,7 @@ ES_TRANSLATION = {
         'Es solo un modelo explicativo no probado, no un método de diseño de fachadas: ninguno de estos números debe usarse para diseñar o dimensionar un edificio real.',
         'Estima el tiro hidrostático delta_p_stack = rho_0 * g * H * (T_cav - T_ext) / T_ext (base: rho_0 = 1.2 kg/m^3, T_ext = 303 K, zeta_tot = 9.3, A = 0.047 m^2/m). La velocidad es v = sqrt(2 * delta_p_stack / (zeta_tot * rho_0)) y el flujo másico m_dot = rho_0 * A * v = A * sqrt(2 * rho_0 * delta_p_stack / zeta_tot), con v = 0 si Delta T = 0.',
         'La transmitancia solar g_tot sigue EN ISO 52022-3 (meta ilustrativa g_tot <= 0.15 sobre 500 W/m^2, no requisito normativo). En el navegador, g_tot = 0.11 y 285 EML son texto fijo y 24.21 ACH se reescala con v / v_ref.',
-        'Este folio asume una profundidad de cavidad D >= 500 mm para mantenimiento (parámetro supuesto, no requisito normativo), o módulos de Fachada de Cavidad Cerrada (CCF) sellados con aire seco.',
+        'Este folio asume una profundidad de cavidad D >= 500 mm para mantenimiento (parámetro supuesto y no probado, no requisito normativo), o módulos de Fachada de Cavidad Cerrada (CCF) sellados con aire seco.',
     ],
     'walkthrough_es': [
         'Experimento 1 (Sigue las 4 etapas): Haz clic en las Etapas 1 -> 4 aquí abajo para seguir el calentamiento de la persiana, la presión hidrostática, las pérdidas de Bernoulli y el zócalo acústico 1:5 propuesto.',
@@ -563,7 +556,7 @@ ES_TRANSLATION = {
     },
     'sidenote_1_es': {
         'kicker': 'NOTA A.03-A · PARADOJA DEL POSICIONAMIENTO DE LA PERSIANA',
-        'body': 'Una persiana cerca del vidrio interior pasa más calor hacia adentro; acercarla a la piel exterior deja salir más calor con el aire ascendente. Saelens, Roels y Hens comparan fachadas de piel múltiple (DOI 10.1016/j.buildenv.2006.06.024). El tercio exterior aquí es un supuesto.',
+        'body': 'Una persiana cerca del vidrio interior puede pasar más calor hacia adentro; acercarla al vidrio exterior podría dejar salir más calor con el aire ascendente. Saelens, Roels y Hens comparan fachadas de piel múltiple (DOI 10.1016/j.buildenv.2006.06.024). El tercio exterior aquí es un supuesto.',
     },
     'sidenote_2_es': {
         'kicker': 'NOTA A.03-B · ENSAMBLE ILUSTRATIVO Y LÍMITE DE SEGURIDAD',
