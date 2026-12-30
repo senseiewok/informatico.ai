@@ -5202,21 +5202,21 @@
         "category_code": "P",
         "colophon": {
           "benchmarks": "de Gennes 1971 · Doi-Edwards 1978 · DOI 10.1039/F29787401818",
-          "bridge": "Tube Reptation ↔ 4.5 kb CFTR mRNA & Prime-Editor Delivery",
+          "bridge": "Tube Reptation ↔ 4.5 kb CFTR mRNA (Teaching Model)",
           "identifier": "P.06 · Polymer & Statistical Physics",
           "kernels": "τ_d ~ N³ · D_rep ~ N⁻² · a_tube = 85 nm"
         },
-        "current_edition": "REV 1.1",
+        "current_edition": "REV 1.2",
         "date_published": "2026-11-01",
-        "date_redated": "2026-11-02",
+        "date_redated": "2026-12-30",
         "folio_id": "P.06",
         "governing_law": "τ_d = L_tube² / (π² D_curv) ~ N³ · D_rep ~ N⁻²",
         "governing_law_latex": "\\tau_d = \\frac{L_{\\mathrm{tube}}^2}{\\pi^2 D_{\\mathrm{curv}}} \\sim N^3, \\quad D_{\\mathrm{rep}} \\sim N^{-2}",
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "pillar": "physics",
-        "primary_kernel": "tools/physics_kernel.py",
-        "reading_time": "11 MIN READ",
+        "primary_kernel": "tools/folios/physics/p06.py",
+        "reading_time": "10 MIN READ",
         "readouts": [
           {
             "label": "Reptation Coupling Efficiency",
@@ -5237,15 +5237,21 @@
         ],
         "revisions": [
           {
+            "date": "2026-12-30",
+            "edition": "REV 1.2",
+            "opus": "Two reviewers checked the plan and diff; prose shortened, 5-Pace voice warnings cleared, and ungrounded Spanish clinical trial names removed.",
+            "summary": "REV 1.2 (Redated 2026-12-30): Grounded clarity and 5-Pace voice pass. Fixed broken primary_kernel path, removed ungrounded spec_plate validation wording and Spanish trial claims, added analogy limits, expanded RNA in the plain bridge, removed pre-figure equations, and shortened English and Mexican Spanish prose."
+          },
+          {
             "date": "2026-11-02",
             "edition": "REV 1.1",
             "opus": "Revision note: Checked Doi-Edwards odd-mode Fourier sum psi(0) = 1.0 and Milner-McLeish contour-length fluctuation exponent 3.4; cleanroom plate is an illustrative concept, not verified containment.",
-            "summary": "REV 1.1 (Redated 2026-11-02): Verified de Gennes polymer reptation (D_rep ~ N^-2, tau_d ~ N^3) and Doi-Edwards topological tube disengagement dynamics for 4.5 kb CFTR mRNA and prime-editing ribonucleoprotein polyplex mucosal transit."
+            "summary": "REV 1.1 (Redated 2026-11-02): Reviewed de Gennes polymer reptation (D_rep ~ N^-2, tau_d ~ N^3) and Doi-Edwards topological tube disengagement dynamics with an explanatory bridge to 4.5 kb CFTR mRNA polyplexes."
           },
           {
             "date": "2026-11-01",
             "edition": "REV 1.0",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified Doi-Edwards odd-mode Fourier series sum_{p odd} 8/(p^2 pi^2) = 1 at t=0 and N^-2 diffusivity scaling.",
+            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Reviewed Doi-Edwards odd-mode Fourier series sum_{p odd} 8/(p^2 pi^2) = 1 at t=0 and N^-2 diffusivity scaling.",
             "summary": "REV 1.0 (Published 2026-11-01): Initial 5-Act monograph on de Gennes polymer reptation, Doi-Edwards tube theory, and large genetic cargo delivery in CF."
           }
         ],
@@ -5264,7 +5270,7 @@
           "kicker": "SIDENOTE P.06-A · CONTOUR-LENGTH FLUCTUATIONS (N^3.4)"
         },
         "sidenote_2": {
-          "body": "Flexible poly(beta-amino ester) and polysarcosine mRNA polyplexes leverage aspect-ratio reptation to traverse mucin pores that trap rigid spheres.",
+          "body": "Inhaled nanoformulated poly(beta-amino ester) mRNA polyplexes were tested for lung-epithelium protein production (Patel et al. 2019); this folio treats tube reptation as a separate teaching model.",
           "kicker": "SIDENOTE P.06-B · INHALED mRNA POLYPLEXES (DOI 10.1002/adma.201805116)"
         },
         "skill": {
@@ -5297,23 +5303,23 @@
         ],
         "slug": "p06",
         "spec_plate": {
-          "body": "De Gennes topological tube model and Doi-Edwards viscoelastic relaxation cell validating 4.5 kb CFTR mRNA and prime-editing polyplex mucosal penetration.",
-          "division": "CSI MASTERFORMAT 11 53 43 / 23 41 33",
-          "meta": "de Gennes 1971 · Doi-Edwards 1978 · DOI 10.1039/F29787401818 · NSF/ANSI 49",
-          "title": "Polymer Reptation Microfluidic Array & Gene Cargo Cleanroom Loop"
+          "body": "Illustrative polymer-physics concept, not a containment spec or delivery validation: summarizes de Gennes tube confinement and Doi–Edwards relaxation alongside kilobase mRNA polyplex literature (Patel et al. 2019).",
+          "division": "CONCEPT NOTE · ILLUSTRATIVE POLYMER REPTATION BENCH (NOT A SPEC)",
+          "meta": "Explanatory concept note · de Gennes 1971 · Doi–Edwards 1978 · DOI 10.1039/F29787401818 · no lab containment or clinical testing stands behind this page",
+          "title": "Polymer Reptation Microfluidic Concept Note"
         },
-        "status_badge": "REDATED REV 1.1",
+        "status_badge": "REDATED REV 1.2",
         "steps": [
-          "Stage 1 (Topological Tube Confinement a_tube): Entangled mucin fibers restrict transverse polymer fluctuations to a virtual tube of diameter a_tube = 85 nm.",
+          "Stage 1 (Topological Tube Confinement a_tube): Entangled polymer obstacles restrict transverse chain fluctuations to a virtual tube of assumed diameter a_tube = 85 nm.",
           "Stage 2 (Curvilinear Rouse Diffusion D_curv ~ N⁻¹): The chain diffuses back and forth along its own primitive path of contour length L_tube = N b² / a_tube.",
           "Stage 3 (Tube Disengagement τ_d ~ N³): Complete memory relaxation occurs when the chain slithers out of its original tube in time τ_d = L_tube² / (π² D_curv).",
-          "Stage 4 (Biased Mucosal Penetration): Weak electro-osmotic alignment tilts the leading chain end, accelerating 4.5 kb CFTR mRNA polyplex transport across airway mucus."
+          "Stage 4 (Biased-Reptation Concept): In biased-reptation models, weak electro-osmotic alignment tilts the leading chain end; this page shows fixed reference readouts rather than simulating 4.5 kb CFTR mRNA transit in airway mucus."
         ],
-        "subtitle": "How Pierre-Gilles de Gennes's topological tube model and Doi–Edwards viscoelastic relaxation govern the slithering transport of 4.5 kb CFTR mRNA and prime-editing polyplexes through entangled hydrogels.",
+        "subtitle": "How Pierre-Gilles de Gennes's topological tube model and Doi–Edwards viscoelastic relaxation describe slithering polymer transport, with an explanatory teaching bridge to 4.5 kb CFTR mRNA polyplexes.",
         "title": "de Gennes Polymer Reptation (D_rep ~ N⁻²), Doi–Edwards Tube Relaxation, and Kilobase Genetic Cargo Transport",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "word_count": "2,850 WORDS",
+        "word_count": "2,400 WORDS",
         "headline": "The garden hose that glides through bamboo",
         "headline_es": "La manguera que se desliza entre los bambúes"
       },

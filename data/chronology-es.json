@@ -271,7 +271,7 @@
   "Per-Olov Löwdin examines DNA base-pair protons (DOI 10.1103/RevModPhys.35.724); Klinman & Kohen review enzyme isotope effects (DOI 10.1146/annurev-biochem-051710-133623).": "Per-Olov Löwdin examina los protones de los pares de bases del ADN (DOI 10.1103/RevModPhys.35.724); Klinman y Kohen revisan los efectos isotópicos en enzimas (DOI 10.1146/annurev-biochem-051710-133623)."
  },
  "p06": {
-  "Pierre-Gilles de Gennes introduces the reptation model (tau_d ~ N^3, D_rep ~ N^{-2}) for entangled macromolecules.": "Pierre-Gilles de Gennes introduce el modelo de reptación (tau_d ~ N^3, D_rep ~ N^{-2}) para macromoléculas enredadas.",
+  "Pierre-Gilles de Gennes introduces the reptation model for entangled macromolecules moving among fixed obstacles.": "Pierre-Gilles de Gennes introduce el modelo de reptación para macromoléculas enredadas que se mueven entre obstáculos fijos.",
   "Masao Doi & Sam Edwards formulate the tube-theory stress relaxation modulus G(t) of entangled networks.": "Masao Doi y Sam Edwards formulan el módulo de relajación de esfuerzos G(t) de la teoría del tubo para redes enredadas.",
   "Lerman & Frisch (DOI 10.1002/bip.360210511) and Lumpkin & Zimm (DOI 10.1002/bip.360211116) apply reptation to DNA migration in gels.": "Lerman y Frisch (DOI 10.1002/bip.360210511) y Lumpkin y Zimm (DOI 10.1002/bip.360211116) aplican la reptación a la migración de ADN en geles.",
   "Milner & McLeish add contour-length fluctuations to reptation theory for melts of linear polymers (DOI 10.1103/PhysRevLett.81.725).": "Milner y McLeish agregan las fluctuaciones de la longitud de contorno a la teoría de la reptación para fundidos de polímeros lineales (DOI 10.1103/PhysRevLett.81.725)."

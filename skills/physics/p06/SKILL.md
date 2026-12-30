@@ -6,7 +6,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ---
 # de Gennes Polymer Reptation (D_rep ~ N⁻²), Doi–Edwards Tube Relaxation, and Kilobase Genetic Cargo Transport (Folio P.06)
 
-A plain-text companion to the essay at https://informatico.ai/physics/p06/ (`P.06 · Polymer & Statistical Physics`, `REV 1.1`, redated `2026-11-02`).
+A plain-text companion to the essay at https://informatico.ai/physics/p06/ (`P.06 · Polymer & Statistical Physics`, `REV 1.2`, redated `2026-12-30`).
 
 ## The governing relation
 `τ_d = L_tube² / (π² D_curv) ~ N³ · D_rep ~ N⁻²`
@@ -17,10 +17,10 @@ A plain-text companion to the essay at https://informatico.ai/physics/p06/ (`P.0
 3. Include biased-reptation stretching when external electric or pressure fields satisfy Pe_tube > 1.
 
 ## How it works, in four stages
-- Stage 1 (Topological Tube Confinement a_tube): Entangled mucin fibers restrict transverse polymer fluctuations to a virtual tube of diameter a_tube = 85 nm.
+- Stage 1 (Topological Tube Confinement a_tube): Entangled polymer obstacles restrict transverse chain fluctuations to a virtual tube of assumed diameter a_tube = 85 nm.
 - Stage 2 (Curvilinear Rouse Diffusion D_curv ~ N⁻¹): The chain diffuses back and forth along its own primitive path of contour length L_tube = N b² / a_tube.
 - Stage 3 (Tube Disengagement τ_d ~ N³): Complete memory relaxation occurs when the chain slithers out of its original tube in time τ_d = L_tube² / (π² D_curv).
-- Stage 4 (Biased Mucosal Penetration): Weak electro-osmotic alignment tilts the leading chain end, accelerating 4.5 kb CFTR mRNA polyplex transport across airway mucus.
+- Stage 4 (Biased-Reptation Concept): In biased-reptation models, weak electro-osmotic alignment tilts the leading chain end; this page shows fixed reference readouts rather than simulating 4.5 kb CFTR mRNA transit in airway mucus.
 
 ## Reference values stated in the essay
 - **Reptation Coupling Efficiency**: `0.88 (assumed reference, not computed)`
