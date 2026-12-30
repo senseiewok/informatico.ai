@@ -362,46 +362,82 @@ function runLang(lang) {{
 }}
 
 let toggleCb = null;
+let toggleOpts = [];
 let drawFn = null;
 let rangeInputCb = null;
 let lastSliderVal = 24;
 let lastInsightEn = '';
+let lastInsightEs = '';
 let keyCb = null;
 let ptrCfg = null;
+let pgLangEs = false;
+let capturePoly = false;
+const polyPts = [];
+const textCalls = [];
 const drawnLines = [];
 const mockPg = {{
   W: 760,
   H: 400,
   pal: {{ dark: false, card: '#fff', ink: '#111', slate: '#555', ruleStrong: '#333', minium: '#b0301e', verdigris: '#185c4b', prussian: '#153556' }},
   c2d: {{
-    save() {{}}, restore() {{}}, beginPath() {{}}, moveTo() {{}}, lineTo() {{}}, arc() {{}}, closePath() {{}}, stroke() {{}}, setLineDash() {{}},
+    save() {{}}, restore() {{}}, beginPath() {{ if (capturePoly) polyPts.length = 0; }},
+    moveTo(x, y) {{ if (capturePoly) polyPts.push([x, y]); }},
+    lineTo(x, y) {{ if (capturePoly) polyPts.push([x, y]); }},
+    arc() {{}}, closePath() {{}}, stroke() {{}}, setLineDash() {{}},
   }},
-  addToggleGroup(cfg) {{ toggleCb = cfg.onChange; return {{ setValue() {{}} }}; }},
-  addRange(cfg) {{ rangeInputCb = cfg.onInput; return {{ setValue(v) {{ lastSliderVal = v; }} }}; }},
-  setInsight(en) {{ lastInsightEn = en; }},
+  addToggleGroup(cfg) {{ toggleCb = cfg.onChange; toggleOpts = cfg.options || []; return {{ setValue() {{}} }}; }},
+  addRange(cfg) {{
+    rangeInputCb = cfg.onInput;
+    const st = cfg.step || 1;
+    const mn = cfg.min || 0;
+    return {{ setValue(v) {{ lastSliderVal = mn + Math.round((v - mn) / st) * st; }} }};
+  }},
+  setInsight(en, es) {{ lastInsightEn = en; lastInsightEs = es || ''; }},
   onKey(fn) {{ keyCb = fn; }},
   onPointer(cfg) {{ ptrCfg = cfg; }},
   setDraw(fn) {{ drawFn = fn; }},
   clear() {{}},
-  text() {{}},
+  text(s) {{ textCalls.push(String(s)); }},
   roundRect() {{}},
   circle() {{}},
   line(x1, y1, x2, y2, col, lw) {{ if (lw > 4) drawnLines.push([x1, y1, x2, y2]); }},
-  L(en) {{ return en; }},
+  L(en, es) {{ return pgLangEs ? (es || en) : en; }},
 }};
 PLAYGROUNDS.m11(mockPg);
 const initInsightEn = lastInsightEn;
-// Drag pointer to 47 deg (non-multiple of step=3), then press ArrowRight: slider and insight must agree on a multiple of 3
+const initInsightEs = lastInsightEs;
+const deltoidOpt = toggleOpts.find((o) => o.id === 'deltoid') || {{}};
+const deltoidLabelEs = deltoidOpt.labelEs || '';
+textCalls.length = 0;
+drawFn();
+const enTexts = [...textCalls];
+pgLangEs = true;
+textCalls.length = 0;
+drawFn();
+const esTexts = [...textCalls];
+pgLangEs = false;
+// Drag pointer to 47 deg: slider and insight must both agree on 47 deg before ArrowRight snaps to 54 deg
 const rad47 = (47 * Math.PI) / 180;
 ptrCfg.down({{ x: 310 + 90 * Math.cos(rad47), y: 205 + 90 * Math.sin(rad47) }});
+const afterDragSlider = lastSliderVal;
+const afterDragInsightEn = lastInsightEn;
+const afterDragInsightEs = lastInsightEs;
 keyCb({{ key: 'ArrowRight' }});
 const afterKeySlider = lastSliderVal;
 const afterKeyInsight = lastInsightEn;
+rangeInputCb(0);
+keyCb({{ key: 'ArrowLeft' }});
+const afterWrapLeftSlider = lastSliderVal;
+const nonArrowRet = keyCb({{ key: 'x' }});
 
 const cx = 310, cy = 205, half = 95, a = 47.5;
 const normals = [[0, 1], [-Math.sqrt(3)/2, -0.5], [Math.sqrt(3)/2, -0.5]];
 let maxTriExcessPx = -1e9;
 toggleCb('triangle');
+capturePoly = true;
+drawFn();
+const triVerts = polyPts.map((p) => [p[0], p[1]]);
+capturePoly = false;
 for (let deg = 0; deg < 360; deg += 3) {{
   drawnLines.length = 0;
   rangeInputCb(deg);
@@ -435,9 +471,19 @@ const out = {{
   es: runLang('es-MX'),
   maxTriExcessPx,
   maxDeltoidErrPx,
+  triVerts,
   initInsightEn,
+  initInsightEs,
+  deltoidLabelEs,
+  enTexts,
+  esTexts,
+  afterDragSlider,
+  afterDragInsightEn,
+  afterDragInsightEs,
   afterKeySlider,
   afterKeyInsight,
+  afterWrapLeftSlider,
+  nonArrowRet,
   roundProbes,
 }};
 console.log(JSON.stringify(out));
@@ -454,10 +500,31 @@ console.log(JSON.stringify(out));
         payload = json.loads(proc.stdout)
         self.assertLessEqual(payload["maxTriExcessPx"], 1e-9)
         self.assertLessEqual(payload["maxDeltoidErrPx"], 1e-9)
+        expected_tri = [
+            (310.0, 205.0 - (4.0 / 3.0) * 95.0),
+            (310.0 + (190.0 / math.sqrt(3.0)), 205.0 + (2.0 / 3.0) * 95.0),
+            (310.0 - (190.0 / math.sqrt(3.0)), 205.0 + (2.0 / 3.0) * 95.0),
+        ]
+        self.assertEqual(len(payload["triVerts"]), 3)
+        for (gx, gy), (ex, ey) in zip(payload["triVerts"], expected_tri):
+            self.assertAlmostEqual(gx, ex, places=9)
+            self.assertAlmostEqual(gy, ey, places=9)
         self.assertIn("Angle 24°", payload["initInsightEn"])
+        self.assertIn("Shape area ≈ 0.393", payload["initInsightEn"])
+        self.assertIn("Área de la figura ≈ 0.393", payload["initInsightEs"])
+        self.assertEqual(payload["deltoidLabelEs"], "Deltoide 3 cúspides (π/8)")
+        self.assertIn("SHAPE AREA", payload["enTexts"])
+        self.assertIn("0.393", payload["enTexts"])
+        self.assertIn("ÁREA DE FIGURA", payload["esTexts"])
+        self.assertIn("Kakeya 3D: dim = 3", payload["esTexts"])
+        self.assertEqual(payload["afterDragSlider"], 47)
+        self.assertIn("Angle 47°", payload["afterDragInsightEn"])
+        self.assertIn("Ángulo 47°", payload["afterDragInsightEs"])
         self.assertEqual(payload["afterKeySlider"] % 3, 0)
         self.assertEqual(payload["afterKeySlider"], 54)
         self.assertIn(f"Angle {payload['afterKeySlider']}°", payload["afterKeyInsight"])
+        self.assertEqual(payload["afterWrapLeftSlider"], 354)
+        self.assertFalse(payload["nonArrowRet"])
 
         probe_vals = [math.nextafter(0.5, 0.0), 0.5, -0.5, math.nextafter(-0.5, -1.0), -2.5, float(2**52 + 1)]
         self.assertEqual([self.v._js_round(x) for x in probe_vals], payload["roundProbes"])

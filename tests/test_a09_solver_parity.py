@@ -216,7 +216,10 @@ class A09SolverAndGroundingParityTests(unittest.TestCase):
         self.assertEqual(rep_ok["status"], "PASS")
         rep_bad = self.v.run_verification(planted_defect=True)
         self.assertEqual(rep_bad["status"], "FAIL")
-        self.assertGreaterEqual(len(rep_bad["failures"]), 4)
+        self.assertGreaterEqual(len(rep_bad["failures"]), 6)
+        self.assertTrue(any("lower 12.0% vent clamp" in f for f in rep_bad["failures"]))
+        self.assertTrue(any("playground 30% RH" in f for f in rep_bad["failures"]))
+        self.assertTrue(any("playground 92% RH" in f for f in rep_bad["failures"]))
 
         opt_fail = subprocess.run(
             [sys.executable, "-O", "-X", "utf8", str(VERIFIER), "--planted-defect"],
@@ -432,7 +435,7 @@ const mockPg = {{
     save() {{}}, restore() {{}}, beginPath() {{}}, moveTo() {{}}, quadraticCurveTo() {{}}, lineTo() {{}}, closePath() {{}}, fill() {{}}, stroke() {{}},
   }},
   reducedMotion: () => true,
-  addToggleGroup(cfg) {{ toggleCb = cfg.onChange; return {{ setValue() {{}} }}; }},
+  addToggleGroup(cfg) {{ let tv = cfg.value || ""; toggleCb = cfg.onChange; return {{ setValue(v) {{ tv = String(v); mockPg._lastToggle = tv; }} }}; }},
   addRange(cfg) {{ rangeCb = cfg.onInput; rangeFmt = cfg.formatValue; return {{ setValue(v) {{ lastSliderVal = v; }} }}; }},
   setInsight(en, es) {{ lastInsightEn = en; lastInsightEs = es; }},
   onKey(fn) {{ keyCb = fn; }},
@@ -491,10 +494,19 @@ rangeCb(59);
 pillLines.length = 0;
 loopFn(0);
 const pg59Pill = pillLines[0] || "";
+const pg59Toggle = mockPg._lastToggle || "";
+const pg59En = lastInsightEn;
 rangeCb(60);
 pillLines.length = 0;
 loopFn(0);
 const pg60Pill = pillLines[0] || "";
+const pg60Toggle = mockPg._lastToggle || "";
+const pg60En = lastInsightEn;
+pgLangEs = true;
+pillLines.length = 0;
+loopFn(0);
+const pg60PillEs = pillLines[0] || "";
+pgLangEs = false;
 
 console.log(JSON.stringify({{
   en: runLang("en"),
@@ -517,7 +529,12 @@ console.log(JSON.stringify({{
   pgAfterArrowRightClamp,
   pgAfterArrowLeft,
   pg59Pill,
+  pg59Toggle,
+  pg59En,
   pg60Pill,
+  pg60Toggle,
+  pg60En,
+  pg60PillEs,
 }}));
 """
         proc = subprocess.run(
@@ -610,6 +627,8 @@ console.log(JSON.stringify({{
         self.assertIn("beech", payload["pgInitEn"].lower())
         self.assertIn("haya", payload["pgInitEs"].lower())
         self.assertNotIn("−", payload["pgInitEn"])
+        self.assertNotIn("-", payload["pgInitEn"])
+        self.assertRegex(payload["pgInitEn"], r"model ΔMC = \d+\.\d+%")
         self.assertIn("model ΔMC = 6.5%", payload["pgInitEn"])
         self.assertIn("30% HR", payload["pgInitEs"])
         self.assertIn("ΔMC modelo = 6.5%", payload["pgInitEs"])
@@ -629,7 +648,11 @@ console.log(JSON.stringify({{
         self.assertIn(f"κ = {pg92['kappa_2dp']:.2f} m⁻¹", payload["pgRainEs"])
         self.assertEqual(payload["pgRainPillEn"], "FLAT SHUT · SHADED (MODEL)")
         self.assertEqual(payload["pg59Pill"], "CURLED OPEN · DAYLIGHT")
+        self.assertEqual(payload["pg59Toggle"], "dry")
         self.assertEqual(payload["pg60Pill"], "FLAT SHUT · SHADED (MODEL)")
+        self.assertEqual(payload["pg60Toggle"], "rain")
+        self.assertNotEqual(payload["pg59En"], payload["pg60En"])
+        self.assertEqual(payload["pg60PillEs"], "PLANA Y CERRADA (MODELO)")
         self.assertTrue(any(f"κ = {pg92['kappa_2dp']:.2f} m⁻¹" in s for s in payload["pgRainReadouts"]))
         self.assertEqual(payload["pgAfterArrowRightClamp"], 95)
         self.assertEqual(payload["pgAfterArrowLeft"], 87)
@@ -663,6 +686,12 @@ console.log(JSON.stringify({{
 
         en_txt = EN_HTML.read_text(encoding="utf-8")
         es_txt = ES_HTML.read_text(encoding="utf-8")
+        self.assertIn("not a design method", a09.LONGFORM_DATA["act1_dropcap"].lower())
+        self.assertNotIn("Ukrainian-born", a09.LONGFORM_DATA["act1_dropcap"])
+        self.assertIn("cellulose fiber orientation", a09.LONGFORM_DATA["act1_body"])
+        self.assertIn("Dónde termina la analogía:", a09.ES_TRANSLATION["act2_analogy_es"])
+        self.assertIn("A.02 + E.04 + A.08 → A.09", a09.ES_TRANSLATION["bridge_es"])
+        self.assertIn("podrían", a09.ES_TRANSLATION["act4_deepening_es"])
         self.assertIn("not a design method", en_txt.lower())
         self.assertIn("no como método de diseño", es_txt.lower())
         self.assertIn("Where the analogy stops:", en_txt)

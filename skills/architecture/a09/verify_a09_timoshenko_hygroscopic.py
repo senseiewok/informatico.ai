@@ -6,7 +6,7 @@ Checks:
    strip-curvature algebra at the folio's assumed beech parameters (alpha_T = 0.0032/%MC,
    alpha_L = 0.00012/%MC, Delta_MC = 6.0%, h = 6.0 mm, m = h_1/h_2 = 2, n = E_1/E_2 = 10.6):
    differential misfit strain Delta_epsilon = 231/12500 = 0.01848, geometry factor
-   f(2, 53/5) = 3180/6881 = 0.462142..., unrounded curvature kappa = 48972/34405 =
+   f(2, 53/5) = 3180/6881 = 0.462142..., unrounded curvature kappa = 6996/4915 =
    1.423398 m^-1 (1.42 m^-1 rounded), and equal-ply limit f(1, 1) = 3/2 -> kappa =
    231/50 = 4.62 m^-1 exact.
 2. Exact Sum-of-Squares rational identity proving Sidenote A.09-A (peak curvature per
@@ -358,8 +358,8 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         errs.append(f"exact misfit strain mismatch: got {delta_eps_exact}, expected 231/12500")
 
     kappa_exact = (f_ref * delta_eps_exact) / H_REF_M_EXACT
-    if kappa_exact != Fraction(48972, 34405):
-        errs.append(f"exact baseline curvature mismatch: got {kappa_exact}, expected 48972/34405")
+    if kappa_exact != Fraction(6996, 4915):
+        errs.append(f"exact baseline curvature mismatch: got {kappa_exact}, expected 6996/4915")
 
     kappa_eq_exact = (f_eq * delta_eps_exact) / H_REF_M_EXACT
     if kappa_eq_exact != Fraction(231, 50):
@@ -423,17 +423,24 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         errs.append(f"browser Deep Lab ES-MX baseline readout mismatch: {b_def['readouts_es']}")
 
     b_cap = evaluate_a09_browser_slider(12.0, 6.0, strict=True, planted_defect=planted_defect)
+    b_min = evaluate_a09_browser_slider(1.0, 14.0, strict=True, planted_defect=planted_defect)
     b_low = evaluate_a09_browser_slider(3.0, 9.5, strict=True, planted_defect=planted_defect)
     if b_cap["tip_mm"] != 240.0 or b_cap["vent_pct"] != 92.0:
         errs.append(f"upper 240 mm / 92% clamp failed: {b_cap}")
+    if b_min["vent_pct"] != 12.0:
+        errs.append(f"lower 12.0% vent clamp failed: {b_min}")
     if b_low["high_stroke"] or b_low["data_alert"] != "true":
         errs.append(f"low-stroke 0.45 m^-1 threshold failed at (3.0%, 9.5 mm): {b_low}")
 
     pg_dry = evaluate_a09_playground(30.0, planted_defect=planted_defect)
     pg_ref35 = evaluate_a09_playground(35.0, planted_defect=planted_defect)
     pg_rain = evaluate_a09_playground(92.0, planted_defect=planted_defect)
+    if pg_dry["kappa_2dp"] != 1.54 or pg_dry["open_deg_int"] != 58.0:
+        errs.append(f"playground 30% RH preset mismatch: {pg_dry}")
     if pg_ref35["kappa_2dp"] != 1.42:
         errs.append(f"playground 35% RH reference curvature mismatch: {pg_ref35}")
+    if pg_rain["kappa_2dp"] != 0.07 or pg_rain["open_deg_int"] != 7.0:
+        errs.append(f"playground 92% RH preset mismatch: {pg_rain}")
     if not (pg_dry["kappa_m_inv"] > pg_ref35["kappa_m_inv"] > pg_rain["kappa_m_inv"] > 0.0):
         errs.append(f"playground desorption curvature monotonicity failed: dry={pg_dry}, rain={pg_rain}")
 

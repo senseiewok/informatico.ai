@@ -1409,7 +1409,7 @@ function m11(pg) {
     options: [
       { id: "disk", labelEn: "Disk (Area = π/4)", labelEs: "Disco (Área = π/4)" },
       { id: "triangle", labelEn: "Triangle", labelEs: "Triángulo" },
-      { id: "deltoid", labelEn: "3-Cusp Deltoid (π/8)", labelEs: "Deltoide (π/8)" },
+      { id: "deltoid", labelEn: "3-Cusp Deltoid (π/8)", labelEs: "Deltoide 3 cúspides (π/8)" },
     ],
     value: shape,
     onChange: (v) => {
@@ -1424,7 +1424,7 @@ function m11(pg) {
     labelEs: "Ángulo",
     min: 0,
     max: 360,
-    step: 3,
+    step: 1,
     value: 24,
     formatValue: (v) => `${v}°`,
     onInput: (deg) => {
@@ -1452,7 +1452,7 @@ function m11(pg) {
       return [cx - half * ux, cy - half * uy, cx + half * ux, cy + half * uy];
     }
     if (shape === "triangle") {
-      // Smooth Chebyshev-center rotation inside a height-2*half equilateral triangle (Pal 1921)
+      // Continuous Chebyshev-center rotation inside Pal's (1921) height-2*half equilateral triangle
       let mx = cx;
       let my = cy;
       for (const [vx, vy] of TRI_NORMALS) {
@@ -1473,8 +1473,8 @@ function m11(pg) {
     const areaMap = { disk: "0.785", triangle: "0.577", deltoid: "0.393 (half the disk!)" };
     const areaEs = { disk: "0.785", triangle: "0.577", deltoid: "0.393 (¡la mitad del disco!)" };
     pg.setInsight(
-      `Angle ${Math.round((angle * 180) / Math.PI)}° · Swept area ≈ ${areaMap[shape]}. Drag around the needle!`,
-      `Ángulo ${Math.round((angle * 180) / Math.PI)}° · Área barrida ≈ ${areaEs[shape]}. ¡Gira la aguja con el cursor!`
+      `Angle ${Math.round((angle * 180) / Math.PI)}° · Shape area ≈ ${areaMap[shape]}. Drag around the needle!`,
+      `Ángulo ${Math.round((angle * 180) / Math.PI)}° · Área de la figura ≈ ${areaEs[shape]}. ¡Gira la aguja con el cursor!`
     );
   }
   syncInsight();
@@ -1555,11 +1555,11 @@ function m11(pg) {
     pg.circle(x2, y2, 5, pal.minium);
 
     pg.roundRect(535, 90, 185, 220, 12, pal.card, pal.ruleStrong, 1.5);
-    pg.text(pg.L("SWEPT AREA", "ÁREA BARRIDA"), 628, 130, { align: "center", size: 12, color: pal.slate });
+    pg.text(pg.L("SHAPE AREA", "ÁREA DE FIGURA"), 628, 130, { align: "center", size: 12, color: pal.slate });
     const val = shape === "disk" ? "0.785" : shape === "triangle" ? "0.577" : "0.393";
     pg.text(val, 628, 182, { align: "center", size: 34, color: shape === "deltoid" ? pal.verdigris : pal.prussian });
     pg.text(pg.L("Besicovitch: -> 0!", "Besicovitch: -> 0"), 628, 232, { align: "center", size: 12, color: pal.slate });
-    pg.text(pg.L("3D Kakeya dim = 3", "Dimensión 3D = 3"), 628, 258, { align: "center", size: 12, color: pal.ink });
+    pg.text(pg.L("3D Kakeya dim = 3", "Kakeya 3D: dim = 3"), 628, 258, { align: "center", size: 12, color: pal.ink });
   });
 }
 
