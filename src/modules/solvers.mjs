@@ -6114,12 +6114,100 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "p03") {
-        const phiM = v0;
-        const dpNm = v1;
-        if (atpOut) atpOut.textContent = `${phiM.toFixed(1)} %`;
+        // Folio P.03 de Gennes flexible-chain scaling, 4-parameter Carreau (1972, a=2, n=0.30),
+        // Ogston (1958) static void fraction K, and piecewise subdiffusion teaching closure
+        // (checked by skills/physics/p03/verify_p03_mucus_rheology.py; not medical advice).
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
+        const wPct = Number.isFinite(raw0) ? Math.min(10.0, Math.max(1.0, raw0)) : 2.0;
+        const dpNm = Number.isFinite(raw1) ? Math.min(150.0, Math.max(20.0, raw1)) : 65.0;
+        if (atpOut) atpOut.textContent = `${wPct.toFixed(1)} %`;
         if (vmOut) vmOut.textContent = `${dpNm.toFixed(0)} nm`;
-        if (inlineAtp) inlineAtp.textContent = `φ = ${phiM.toFixed(1)}%`;
-        // The readouts on this page are the essay's stated reference values; this lab does not model them, so it only updates the slider labels.
+        if (inlineAtp) {
+          const wStr = wPct.toFixed(1);
+          inlineAtp.textContent = `w = ${wStr}%`;
+          inlineAtp.setAttribute("aria-valuenow", wStr);
+          inlineAtp.setAttribute(
+            "aria-valuetext",
+            isEs ? `Fracción de sólidos de mucina w = ${wStr}%` : `Mucin Solids Fraction w = ${wStr}%`
+          );
+        }
+
+        const xiNm = 140.0 * Math.pow(2.0 / wPct, 0.75);
+        const ratio = dpNm / xiNm;
+        const alpha = dpNm < xiNm
+          ? Math.max(0.10, Math.min(0.95, 1.0 - 0.40 * ratio))
+          : Math.max(0.05, 0.20 * (xiNm / dpNm));
+        const rP = 0.5 * dpNm;
+        const kVoid = Math.exp(-Math.PI * Math.pow(rP / xiNm, 2));
+        const eta0 = 0.01 * Math.exp(0.85 * wPct);
+        const etaInf = 0.001;
+        const lam = 0.05 * Math.pow(wPct, 1.8);
+        const x10 = lam * 10.0;
+        const etaCilia = etaInf + (eta0 - etaInf) * Math.pow(1.0 + x10 * x10, (0.30 - 1.0) / 2.0);
+        const plugSolids = wPct >= 7.0;
+        const caged = dpNm >= xiNm;
+
+        let regime;
+        if (!caged && !plugSolids) {
+          regime = isEs
+            ? "PENETRACIÓN MÓVIL (d_p < ξ, MODELO)"
+            : "MOBILE PENETRATION (d_p < ξ, MODEL)";
+        } else if (!caged && plugSolids) {
+          regime = isEs
+            ? "TAPÓN DENSO, PARTÍCULA PEQUEÑA (w ≥ 7%, d_p < ξ, MODELO)"
+            : "HIGH-SOLIDS PLUG, SMALL PARTICLE (w ≥ 7%, d_p < ξ, MODEL)";
+        } else if (caged && !plugSolids) {
+          regime = isEs
+            ? "ATRAPAMIENTO ESTÉRICO (d_p ≥ ξ, MODELO)"
+            : "STERIC CAGING (d_p ≥ ξ, MODEL)";
+        } else {
+          regime = isEs
+            ? "DETENCIÓN EN TAPÓN DE MOCO (w ≥ 7%, d_p ≥ ξ, MODELO)"
+            : "MUCUS PLUG ARREST (w ≥ 7%, d_p ≥ ξ, MODEL)";
+        }
+
+        if (effOut) {
+          effOut.textContent = isEs
+            ? `${xiNm.toFixed(1)} nm (w = ${wPct.toFixed(1)}%, modelo ξ_0 = 140 nm)`
+            : `${xiNm.toFixed(1)} nm (w = ${wPct.toFixed(1)}%, ξ_0 = 140 nm model)`;
+        }
+        if (ratioOut) {
+          ratioOut.textContent = isEs
+            ? `${alpha.toFixed(3)} (d_p/ξ = ${ratio.toFixed(3)}, K = ${kVoid.toFixed(3)}, modelo)`
+            : `${alpha.toFixed(3)} (d_p/ξ = ${ratio.toFixed(3)}, K = ${kVoid.toFixed(3)}, model)`;
+        }
+        if (outR2) {
+          outR2.textContent = isEs
+            ? `${eta0.toFixed(3)} Pa·s (η(10 s⁻¹) = ${etaCilia.toFixed(3)} Pa·s, modelo)`
+            : `${eta0.toFixed(3)} Pa·s (η(10 s⁻¹) = ${etaCilia.toFixed(3)} Pa·s, model)`;
+        }
+        if (statusOut) statusOut.textContent = regime;
+        const statusBox = findEl("out-status-box");
+        if (statusBox) statusBox.setAttribute("data-alert", caged ? "true" : "false");
+
+        const activeY2 = 180.0 - 145.0 * alpha;
+        const activeLine = findEl("tp-p03-active-line");
+        if (activeLine) {
+          activeLine.setAttribute("y2", activeY2.toFixed(1));
+          activeLine.setAttribute("stroke", caged ? "var(--tp-minium)" : "var(--tp-verdigris)");
+        }
+        const bannerText = findEl("tp-p03-banner-text");
+        if (bannerText) {
+          bannerText.textContent = isEs
+            ? `Modelo · w = ${wPct.toFixed(1)}% · ξ = ${xiNm.toFixed(1)} nm · d_p = ${dpNm.toFixed(0)} nm · α = ${alpha.toFixed(3)}`
+            : `Model · w = ${wPct.toFixed(1)}% · ξ = ${xiNm.toFixed(1)} nm · d_p = ${dpNm.toFixed(0)} nm · α = ${alpha.toFixed(3)}`;
+          bannerText.setAttribute("fill", caged ? "var(--tp-minium)" : "var(--tp-verdigris)");
+        }
+        const subText = findEl("tp-p03-sub-text");
+        if (subText) {
+          subText.textContent = isEs
+            ? `Vacío Ogston K = ${kVoid.toFixed(3)} · η_0 = ${eta0.toFixed(3)} Pa·s · η(10 s⁻¹) = ${etaCilia.toFixed(3)} Pa·s`
+            : `Ogston void K = ${kVoid.toFixed(3)} · η_0 = ${eta0.toFixed(3)} Pa·s · η(10 s⁻¹) = ${etaCilia.toFixed(3)} Pa·s`;
+        }
+        if (effOut) syncSvgStageTelemetry("p03", effOut.textContent);
         return;
       }
       if (slug === "p04") {
@@ -6809,11 +6897,11 @@ export function initPlateSolvers(scope = document) {
     if (typeof MutationObserver === "function" && physLangRoot && typeof physLangRoot.nodeType === "number") {
       new MutationObserver(() => {
         const curPhysSlug = getActiveSlug();
-        if (curPhysSlug === "p01" || curPhysSlug === "p02" || curPhysSlug === "p04" || curPhysSlug === "p10" || curPhysSlug === "p11") updatePhys();
+        if (curPhysSlug === "p01" || curPhysSlug === "p02" || curPhysSlug === "p03" || curPhysSlug === "p04" || curPhysSlug === "p10" || curPhysSlug === "p11") updatePhys();
       }).observe(physLangRoot, { attributes: true, attributeFilter: ["lang"] });
     }
     const initPhysSlug = getActiveSlug() || "p01";
-    if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p04" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p10" || initPhysSlug === "p11" || initPhysSlug === "p13") updatePhys();
+    if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p03" || initPhysSlug === "p04" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p10" || initPhysSlug === "p11" || initPhysSlug === "p13") updatePhys();
   }
 
   // 7. Engineering & Construction E.02: Herschel-Bulkley Concrete Pumping Solver

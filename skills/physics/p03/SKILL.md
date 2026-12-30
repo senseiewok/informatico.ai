@@ -1,6 +1,6 @@
 ---
 name: mucus-soft-matter
-description: AI-agnostic physical skill for complex fluid rheology, Carreau-Yasuda shear thinning, and nanoparticle anomalous subdiffusion in airway mucus.
+description: AI-agnostic soft-matter physics skill for Carreau shear-thinning, de Gennes flexible-chain mesh scaling, Ogston static void fraction, and nanoparticle subdiffusion (not medical advice).
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
@@ -12,27 +12,34 @@ A plain-text companion to the essay at https://informatico.ai/physics/p03/ (`P.0
 `η(γ̇) = η_∞ + (η_0 − η_∞)[1 + (λ γ̇)²]^((n−1)/2) · ξ_mesh ~ w^(−0.75)`
 
 ## Rules the essay derives
-1. Scale mesh pore diameter as xi = 140 * (2.0 / w)^0.75 nm.
-2. Compute subdiffusion exponent alpha(d_p, xi) to verify penetration window.
-3. Trigger mucus plug alert when solids fraction w >= 7.0%.
+1. Scale assumed flexible-chain mesh pore diameter as xi = 140 * (2.0 / w)^0.75 nm for w in [1, 10]%.
+2. Evaluate 4-parameter Carreau viscosity (a = 2, n = 0.30). Verify d(eta)/d(gamma_dot) < 0 and d(tau)/d(gamma_dot) > 0.
+3. Distinguish Ogston static void fraction K = exp(-pi*(r_p/xi)^2) from Ogston-Johnson diffusivity D/D_0 ~ exp(-sqrt(pi)*r_p/xi).
+4. Qualify plug thresholds (w >= 7.0%) with d_p >= xi. Treat outputs as an educational model, not medical advice.
 
 ## How it works, in four stages
-- Stage 1 (Healthy Mesh, 2% solids): Mucin mesh pore size xi ≈ 140 nm allows 65 nm PEGylated LNPs to diffuse nearly freely (model alpha ≈ 0.81).
-- Stage 2 (Shear-Thinning Response): Ciliary shear rates (dot_gamma ~ 10 s^-1) reduce local gel viscosity by an order of magnitude via Carreau-Yasuda dynamics.
-- Stage 3 (Concentration Shock & Plug Formation): In CF sputum (8% solids), the model pore size drops to about 50 nm, sterically locking particles larger than 50 nm.
-- Stage 4 (Subdiffusive Trapping): Particle trajectory collapses to alpha < 0.20, demonstrating the necessity of dense PEGylation and mucolytic co-delivery.
+- Stage 1 (Healthy 2% Reference Mesh): Assumed ξ_0 = 140.0 nm at w = 2.0% keeps a 65 nm bead mobile. Model α = 0.814 and Ogston void K = 0.844.
+- Stage 2 (Carreau Shear-Thinning): Under the 4-parameter Carreau law (a = 2, n = 0.30), 10 s⁻¹ shear cuts viscosity ~38% at 2% solids (0.055 → 0.034 Pa·s). At 8% solids, 10 s⁻¹ drops it ~8.5× (8.98 → 1.06 Pa·s) and 100 s⁻¹ drops it ~42×.
+- Stage 3 (Dehydration & Mesh Shrinkage): Raising solids to 8.0% shrinks model ξ to 49.5 nm via w^(−0.75). That crosses below d_p = 65 nm inside the w ≥ 7% plug zone.
+- Stage 4 (Steric Caging Cutoff): Once d_p ≥ ξ, the piecewise closure drops α to 0.152 for 65 nm beads at 8% solids. A 20 nm bead stays mobile (α = 0.809 at 10% solids).
 
 ## Reference values stated in the essay
-- **Mesh Pore Size**: `140.0 nm (Healthy) vs 49.5 nm (CF)`
-- **Subdiffusion Exponent (alpha)**: `0.814 (65 nm LNP in Healthy)`
-- **Zero-Shear Viscosity**: `0.055 Pa·s (2% solids)`
+- **Mesh Pore Size (ξ_mesh)**: `140.0 nm (w = 2.0%, ξ_0 = 140 nm model)`
+- **Subdiffusion Exponent (α)**: `0.814 (d_p/ξ = 0.464, K = 0.844, model)`
+- **Zero-Shear Viscosity (η_0)**: `0.055 Pa·s (η(10 s⁻¹) = 0.034 Pa·s, model)`
+- **Transport Regime**: `MOBILE PENETRATION (d_p < ξ, MODEL)`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/physics/p03/verify_p03_mucus_rheology.py
+python skills/physics/p03/verify_p03_mucus_rheology.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.1103/PhysRevLett.74.1250 (Scite report: https://scite.ai/reports/10.1103/PhysRevLett.74.1250)
-- What the essay compares against: Multiple-Particle Tracking (MPT) · MUC5AC / MUC5B Hydrogels
+- What the essay compares against: Carreau 1972 · de Gennes 1979 · Mason & Weitz 1995 · Lai et al. 2007/2009
 
 ## Recent research context
-- **Single-Particle Tracking Reveals Anomalous Subdiffusion to Normal Diffusion Crossover in CF Sputum**: Applying Pierre-Gilles de Gennes's polymer correlation scaling and Mason–Weitz generalized Stokes–Einstein microrheology (Phys. Rev. Lett. DOI 10.1103/PhysRevLett.74.1250), multiple-particle tracking (Lai et al. PNAS 2007, DOI 10.1073/pnas.0608611104) showed that large polymeric nanoparticles with a dense PEG coating can move rapidly through fresh undiluted human mucus.
+- **Single-Particle Tracking Connects Polymer Mesh Scaling and Surface Shielding in Human Mucus**: Pairing de Gennes polymer correlation scaling with Mason–Weitz generalized Stokes–Einstein microrheology (Phys. Rev. Lett. DOI 10.1103/PhysRevLett.74.1250), multiple-particle tracking (Lai et al. PNAS 2007, DOI 10.1073/pnas.0608611104) showed that densely PEGylated polymeric nanoparticles diffused rapidly through fresh undiluted human cervicovaginal mucus.

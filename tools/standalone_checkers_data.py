@@ -656,6 +656,16 @@ CHECKERS: dict[str, dict] = {
             ("modeled wave speed at assumed 24 µm (µm/s)", "281.8", "default_summary.v_wave_um_s", "{:.1f}"),
         ],
     },
+    "skills/physics/p03/verify_p03_mucus_rheology.py": {
+        "title": 'Soft Matter Rheology and Anomalous Subdiffusion in Entangled Mucin Hydrogels',
+        "page": "physics/p03/",
+        "expected": [
+            ("modeled pore size at 8% solids (nm)", "49.5", "default_summary.cf_8pct_xi_mesh_nm", "{:.1f}"),
+            ("modeled subdiffusion alpha at 2%, 65 nm", "0.814", "default_summary.alpha_healthy_65nm", "{:.3f}"),
+            ("modeled Ogston void K at 2%, 65 nm", "0.844", "default_summary.ogston_k_healthy_65nm", "{:.3f}"),
+            ("modeled Carreau viscosity at 8%, 10 s^-1 (Pa*s)", "1.06", "default_summary.eta_10s_8pct_pa_s", "{:.2f}"),
+        ],
+    },
     "skills/physics/p04/verify_p04_donnan_brush.py": {
         "title": 'Electrokinetics, Donnan Equilibrium, and Osmotic Compression of the Periciliary Brush',
         "page": "physics/p04/",
