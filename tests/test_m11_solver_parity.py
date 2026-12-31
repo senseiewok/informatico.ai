@@ -177,6 +177,12 @@ class M11SolverAndGroundingParityTests(unittest.TestCase):
         rep_bad = self.v.run_verification(planted_defect=True)
         self.assertEqual(rep_bad["status"], "FAIL")
         self.assertGreaterEqual(len(rep_bad["failures"]), 3)
+        joined_fail = "\n".join(rep_bad["failures"])
+        self.assertIn("Global envelope slope", joined_fail)
+        self.assertIn("Equilateral triangle needle protrusion", joined_fail)
+        self.assertIn("Perron 8-stage sprouting", joined_fail)
+        self.assertNotEqual(rep_bad["default_state"]["e_gm"], rep_ok["default_state"]["e_gm"])
+        self.assertNotEqual(rep_bad["crossover_070"]["e_gm"], rep_ok["crossover_070"]["e_gm"])
 
         opt_fail = subprocess.run(
             [sys.executable, "-O", "-X", "utf8", str(VERIFIER), "--planted-defect"],
@@ -198,15 +204,21 @@ class M11SolverAndGroundingParityTests(unittest.TestCase):
 
         # Descending SVG curve orientation check on Plate M.11-A (exponent higher at sigma=0.50 than sigma=1.00)
         svg = m11.LONGFORM_DATA["svg"]
-        for cid in ("tp-m11-huxley-curve", "tp-m11-gm-curve", "tp-m11-ingham-curve"):
-            m_curve = re.search(rf'id="{cid}"[^>]*\bd="([^"]+)"', svg)
-            self.assertIsNotNone(m_curve, f"missing SVG curve {cid}")
-            ys = [float(pair.group(1)) for pair in re.finditer(r"[ML]\s+[\d.]+\s+([\d.]+)", m_curve.group(1))]
-            self.assertGreaterEqual(len(ys), 2)
-            self.assertLess(ys[0], ys[-1], f"{cid} must descend toward y=166 at sigma=1.00")
-            self.assertEqual(ys[-1], 166.0)
-            for y_prev, y_next in zip(ys, ys[1:]):
-                self.assertLessEqual(y_prev, y_next)
+        expected_y0 = {
+            "tp-m11-huxley-curve": 46.0,
+            "tp-m11-gm-curve": 50.6,
+            "tp-m11-ingham-curve": 66.0,
+        }
+        for cid, y0_exp in expected_y0.items():
+            m_curve = re.search(rf'id="{cid}"[^>]*\bdata-custom-curve="1"[^>]*\bd="([^"]+)"', svg)
+            self.assertIsNotNone(m_curve, f"missing SVG curve or data-custom-curve on {cid}")
+            pts = [(float(pair.group(1)), float(pair.group(2))) for pair in re.finditer(r"[ML]\s+([\d.]+)\s+([\d.]+)", m_curve.group(1))]
+            self.assertGreaterEqual(len(pts), 2)
+            self.assertEqual(pts[0], (366.0, y0_exp))
+            self.assertEqual(pts[-1], (646.0, 166.0))
+            for (x_prev, y_prev), (x_next, y_next) in zip(pts, pts[1:]):
+                self.assertLess(x_prev, x_next)
+                self.assertLess(y_prev, y_next)
 
     def test_node_solvers_mjs_and_playground_kinematics_parity(self) -> None:
         node = shutil.which("node")
@@ -218,14 +230,12 @@ class M11SolverAndGroundingParityTests(unittest.TestCase):
         self.assertNotIn(".innerHTML", m11_block)
         self.assertNotIn(".style.", m11_block)
 
-        cases = [
-            [0.020, 0.75],
-            [0.020, 0.70],
-            [0.100, 0.72],
-            [0.005, 0.52],
-            [0.050, 0.98],
-            [0.015, 0.69],
-            [0.035, 0.71],
+        grid_cases = [
+            [dm / 1000.0, sc / 100.0]
+            for dm in range(5, 101, 5)
+            for sc in range(52, 99)
+        ]
+        cases = grid_cases + [
             [0.001, 0.40],
             [0.250, 0.99],
             ["NaN", "NaN"],
@@ -330,15 +340,21 @@ function runLang(lang) {{
     cx: nodes['tp-m11-sigma-pt'].getAttribute('cx'),
     cy: nodes['tp-m11-sigma-pt'].getAttribute('cy'),
     fill: nodes['tp-m11-sigma-pt'].getAttribute('fill'),
+    alert: nodes['tp-readout-qed-box'].getAttribute('data-alert'),
     telem: liveTelem.textContent,
   }});
   const initSnap = snap();
-  const onInput = nodes['tp-math-prime'].listeners.get('input');
+  const onPrimeInput = nodes['tp-math-prime'].listeners.get('input');
+  const onClauseInput = nodes['tp-math-clause'].listeners.get('input');
+  if (!onPrimeInput || !onClauseInput) throw new Error('missing slider input listener');
   const rows = [];
-  for (const [dv, sv] of {json.dumps(cases)}) {{
+  const caseList = {json.dumps(cases)};
+  for (let idx = 0; idx < caseList.length; idx += 1) {{
+    const [dv, sv] = caseList[idx];
     nodes['tp-math-prime'].value = String(dv);
     nodes['tp-math-clause'].value = String(sv);
-    if (onInput) onInput();
+    if (idx % 2 === 0) onPrimeInput();
+    else onClauseInput();
     rows.push({{
       pLabel: nodes['tp-math-prime-val'].textContent,
       cLabel: nodes['tp-math-clause-val'].textContent,
@@ -554,15 +570,16 @@ console.log(JSON.stringify(out));
             f'>{payload["en"]["initSnap"]["expText"].replace("<", "&lt;")}</text>',
             svg,
         )
-        self.assertIn(f'stroke-width="{d0["svg_tube_w"]}"', svg)
+        for t_idx in range(1, 7):
+            self.assertRegex(svg, rf'id="tp-m11-tube-{t_idx}"[^>]*stroke-width="{re.escape(d0["svg_tube_w"])}"')
         self.assertIn(f'r="{d0["svg_ring_r"]}"', svg)
         self.assertIn(f'cx="{payload["en"]["initSnap"]["cx"]}"', svg)
         self.assertIn(f'cy="{payload["en"]["initSnap"]["cy"]}"', svg)
 
-        py_inputs = [
-            (0.020, 0.75), (0.020, 0.70), (0.100, 0.72), (0.005, 0.52), (0.050, 0.98),
-            (0.015, 0.69), (0.035, 0.71), (0.001, 0.40), (0.250, 0.99), (float("nan"), float("nan")),
+        py_inputs = [(dm / 1000.0, sc / 100.0) for dm in range(5, 101, 5) for sc in range(52, 99)] + [
+            (0.001, 0.40), (0.250, 0.99), (float("nan"), float("nan")),
         ]
+        self.assertEqual(len(payload["en"]["rows"]), 943)
         for (dv, sv), row_en, row_es in zip(py_inputs, payload["en"]["rows"], payload["es"]["rows"]):
             py_res = self.v.evaluate_m11_state(dv, sv)
             self.assertEqual(tuple(row_en["readouts"]), py_res["readouts"])
@@ -580,6 +597,8 @@ console.log(JSON.stringify(out));
             self.assertEqual(row_en["cx"], py_res["svg_sigma_x_str"])
             self.assertEqual(row_en["cy"], py_res["svg_sigma_y_str"])
             self.assertEqual(row_en["fill"], py_res["svg_sigma_fill"])
+            self.assertEqual(row_en["alert"], "false")
+            self.assertEqual(row_es["alert"], "false")
             self.assertIn(py_res["readouts"][0], row_en["telem"])
             self.assertIn(py_res["readouts_es"][0], row_es["telem"])
 
@@ -596,6 +615,10 @@ console.log(JSON.stringify(out));
         self.assertIn(f"scite:{primary_doi}", cache)
         self.assertTrue(cache[f"scite:{primary_doi}"]["found"])
         self.assertFalse(cache[f"scite:{primary_doi}"]["retracted"])
+        self.assertEqual(
+            cache[f"scite:{primary_doi}"]["citing_publications"],
+            m11.FOLIO["scite"]["citing_publications"],
+        )
         for d in (
             "10.4007/annals.2015.182.1.9",
             "10.1112/mtk.70138",

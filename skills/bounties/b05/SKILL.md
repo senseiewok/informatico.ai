@@ -36,7 +36,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ### Verified in Repository Today (T0/T1)
 - Self-contained synthetic STLSQ operator pruning and Pareto MDL harness in bounties/bounty_p2_pysr_pysindy_pde_discovery.py (< 0.05s runtime, with --planted-defect overfit/underfit controls; does not execute Dedalus, PySINDy, PySR, or JAX-MD).
 - Primary literature references checked against Brunton, Proctor & Kutz (2016, DOI 10.1073/pnas.1517384113), de Silva et al. (2020, DOI 10.21105/joss.02104), Burns et al. (2020, DOI 10.1103/PhysRevResearch.2.023068), and Cranmer (2023, arXiv:2305.01582).
-- Mounted live on Informatico.ai's Cover, Physics Hub, and Math Hub via src/modules/physics-discovery-crucible.mjs.
+- Mounted live on Folio B.05 and the Bounties, Physics, and Math Hubs via src/modules/physics-discovery-crucible.mjs.
 
 ### Open Global Prize Horizon (T2/T3)
 - SRBench & PySR / PySINDy Open Research Track (open-source benchmark, no cash prize): Extending automated symbolic discovery to 3D turbulent closure tensors with energy-conserving symmetries checked in Lean 4.

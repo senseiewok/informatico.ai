@@ -206,6 +206,22 @@ class BountyBoundaryTests(unittest.TestCase):
         self.assertEqual(low_noise["pysr_selected_law"], "-u * u_x + 0.10 * u_xx + 0.005 * u^3")
         self.assertEqual(low_noise["verdict"], "FAIL")
 
+        at_00996 = mod.evaluate_pysr_pysindy_discovery(noise_sigma=0.02, stlsq_lambda=0.0996)
+        self.assertEqual(at_00996["active_pde_terms"], ["u*u_x", "u_xx"])
+        self.assertEqual(at_00996["verdict"], "PASS")
+        at_010 = mod.evaluate_pysr_pysindy_discovery(noise_sigma=0.02, stlsq_lambda=0.10)
+        self.assertEqual(at_010["active_pde_terms"], ["u*u_x"])
+        self.assertEqual(at_010["verdict"], "FAIL")
+
+        bad_flag = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--unknown-flag"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertNotEqual(bad_flag.returncode, 0)
+
         normal = subprocess.run(
             [sys.executable, "-X", "utf8", str(script), "--json"],
             capture_output=True,
@@ -237,6 +253,12 @@ class BountyBoundaryTests(unittest.TestCase):
         self.assertEqual(defect_payload["overfit_case"]["active_pde_terms"], ["u*u_x", "u_xx", "u^3"])
         self.assertEqual(defect_payload["underfit_case"]["verdict"], "FAIL")
         self.assertEqual(defect_payload["underfit_case"]["active_pde_terms"], ["u*u_x"])
+        self.assertEqual(defect_payload["low_noise_mdl_case"]["verdict"], "FAIL")
+        self.assertTrue(defect_payload["low_noise_mdl_case"]["exact_support_recovered"])
+        self.assertEqual(
+            defect_payload["low_noise_mdl_case"]["pysr_selected_law"],
+            "-u * u_x + 0.10 * u_xx + 0.005 * u^3",
+        )
 
         for path in (
             SRC / "bounties" / "b05" / "index.html",
@@ -259,6 +281,165 @@ class BountyBoundaryTests(unittest.TestCase):
         self.assertLess(en_words, 5677, f"improve pass must shorten EN <p> words (< 5677, got {en_words})")
         self.assertLess(es_words, 5760, f"improve pass must shorten ES-MX <p> words (< 5760, got {es_words})")
         self.assertNotIn("demuestran el descubrimiento automatizado", es_html)
+        for path in (
+            SRC / "bounties" / "b05" / "index.html",
+            SRC / "es-mx" / "bounties" / "b05" / "index.html",
+            ROOT / "skills" / "bounties" / "b05" / "SKILL.md",
+        ):
+            txt = path.read_text(encoding="utf-8")
+            self.assertNotIn("Cover, Physics Hub", txt, path)
+            self.assertNotIn("la Portada, el Hub", txt, path)
+
+        import shutil
+
+        node = shutil.which("node")
+        if node:
+            mjs_uri = (SRC / "modules" / "physics-discovery-crucible.mjs").resolve().as_uri()
+            node_script = f"""
+import {{ initPhysicsDiscoveryCrucible }} from {json.dumps(mjs_uri)};
+
+function makeNode(tag = "div", initAttrs = {{}}) {{
+  const attrs = new Map(Object.entries(initAttrs).map(([k, v]) => [k, String(v)]));
+  let txt = "";
+  return {{
+    tagName: tag.toUpperCase(),
+    value: initAttrs.value ?? "",
+    dataset: {{}},
+    listeners: new Map(),
+    get textContent() {{ return txt; }},
+    set textContent(v) {{ txt = String(v); }},
+    get innerHTML() {{ throw new Error("CSP innerHTML"); }},
+    set innerHTML(_v) {{ throw new Error("CSP innerHTML"); }},
+    get style() {{ throw new Error("CSP style"); }},
+    set style(_v) {{ throw new Error("CSP style"); }},
+    setAttribute(k, v) {{ attrs.set(k, String(v)); }},
+    getAttribute(k) {{ return attrs.has(k) ? attrs.get(k) : null; }},
+    addEventListener(ev, fn) {{ this.listeners.set(ev, fn); }},
+    removeEventListener() {{}},
+  }};
+}}
+
+let lastObsCb = null;
+globalThis.MutationObserver = class {{
+  constructor(cb) {{ lastObsCb = cb; }}
+  observe() {{}}
+  disconnect() {{}}
+}};
+
+function runWorkbench(lang) {{
+  lastObsCb = null;
+  const winListeners = new Map();
+  globalThis.window = {{
+    addEventListener: (ev, fn) => winListeners.set(ev, fn),
+    removeEventListener: (ev) => winListeners.delete(ev),
+  }};
+  const docEl = makeNode("html", {{ lang }});
+  globalThis.document = {{ documentElement: docEl }};
+
+  const s0 = makeNode("input", {{ min: "0.0", max: "0.25", step: "0.01", value: "0.02" }});
+  const s1 = makeNode("input", {{ min: "0.01", max: "0.20", step: "0.01", value: "0.05" }});
+  const v0 = makeNode("span", {{ "data-unit": "σ = " }});
+  const v1 = makeNode("span", {{ "data-unit": "λ = " }});
+  const r = [0, 1, 2, 3].map(() => makeNode("span"));
+  const box3 = makeNode("div");
+  const lamLine = makeNode("line");
+  const wave = makeNode("path");
+  const badge = makeNode("text");
+  const caption = makeNode("p");
+  const bars = [0, 1, 2, 3].map(() => makeNode("rect"));
+  const barVals = [0, 1, 2, 3].map(() => makeNode("text"));
+  const btnBench = makeNode("button", {{ "data-bounty-mode": "benchmark" }});
+  const btnKnock = makeNode("button", {{ "data-bounty-mode": "knockout" }});
+
+  const selMap = {{
+    '[data-bw-slider="0"]': s0, '[data-bw-slider="1"]': s1,
+    '[data-bw-val="0"]': v0, '[data-bw-val="1"]': v1,
+    '[data-bw-readout="0"]': r[0], '[data-bw-readout="1"]': r[1],
+    '[data-bw-readout="2"]': r[2], '[data-bw-readout="3"]': r[3],
+    '[data-bw-readout-box="3"]': box3,
+    '[data-bw-b05-lambda]': lamLine, '[data-bw-b05-wave]': wave,
+    '[data-bw-b05-badge]': badge, '[data-bw-caption]': caption,
+    '[data-bw-bar="0"]': bars[0], '[data-bw-bar="1"]': bars[1],
+    '[data-bw-bar="2"]': bars[2], '[data-bw-bar="3"]': bars[3],
+    '[data-bw-bar-val="0"]': barVals[0], '[data-bw-bar-val="1"]': barVals[1],
+    '[data-bw-bar-val="2"]': barVals[2], '[data-bw-bar-val="3"]': barVals[3],
+  }};
+  const wb = makeNode("section", {{ "data-bounty-workbench": "b05" }});
+  wb.querySelector = (q) => selMap[q] || null;
+  wb.querySelectorAll = (q) => (q === "[data-bounty-mode]" ? [btnBench, btnKnock] : []);
+  const scope = {{
+    querySelector: () => null,
+    querySelectorAll: (q) => (q === "[data-bounty-workbench]" ? [wb] : []),
+  }};
+  initPhysicsDiscoveryCrucible(scope);
+  const snap = () => ({{
+    out: r.map((x) => x.textContent),
+    alert: box3.getAttribute("data-alert"),
+    ly: lamLine.getAttribute("y1"),
+    badge: badge.textContent,
+    caption: caption.textContent,
+    barFills: bars.map((b) => b.getAttribute("fill")),
+  }});
+  const setSliders = (sv, lv) => {{
+    s0.value = String(sv);
+    s1.value = String(lv);
+    s0.listeners.get("input")();
+    return snap();
+  }};
+  const defSnap = snap();
+  const underSnap = setSliders(0.02, 0.10);
+  btnKnock.listeners.get("click")();
+  const knockSnap = snap();
+  const highPassSnap = setSliders(0.24, 0.08);
+  const lowMdlSnap = setSliders(0.01, 0.05);
+  btnBench.listeners.get("click")();
+  docEl.setAttribute("lang", lang === "en" ? "es-MX" : "en");
+  winListeners.get("tp-lang-change")();
+  const toggled = snap();
+  docEl.setAttribute("lang", lang);
+  lastObsCb();
+  const toggledBack = snap();
+  return {{ defSnap, underSnap, knockSnap, highPassSnap, lowMdlSnap, toggled, toggledBack }};
+}}
+
+console.log(JSON.stringify({{ en: runWorkbench("en"), es: runWorkbench("es-MX") }}));
+"""
+            proc = subprocess.run(
+                [node, "--input-type=module", "-e", node_script],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=20,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+            js_out = json.loads(proc.stdout)
+            self.assertEqual(js_out["en"]["defSnap"]["out"][2], "−1073.45 nats (C_tree = 6)")
+            self.assertEqual(js_out["en"]["defSnap"]["ly"], "216")
+            self.assertEqual(js_out["en"]["defSnap"]["barFills"], ["var(--tp-verdigris)"] * 4)
+            self.assertIn("Target benchmark bounds satisfied", js_out["en"]["defSnap"]["caption"])
+            self.assertIn("Régimen de Referencia (B05)", js_out["es"]["defSnap"]["caption"])
+            self.assertIn("APROBADO", js_out["es"]["defSnap"]["out"][3])
+            self.assertEqual(js_out["en"]["toggled"]["caption"], js_out["es"]["defSnap"]["caption"])
+            self.assertEqual(js_out["en"]["toggledBack"]["caption"], js_out["en"]["defSnap"]["caption"])
+            # Underfit (0.02, 0.10): MDL score depends only on sigma and stays -1073.45 nats (C_tree = 6); ly = 196 at u_xx top
+            self.assertEqual(js_out["en"]["underSnap"]["out"][1], "u_t = −u·u_x + 0.10 u_xx")
+            self.assertEqual(js_out["en"]["underSnap"]["out"][2], "−1073.45 nats (C_tree = 6)")
+            self.assertIn("UNDERFIT", js_out["en"]["underSnap"]["out"][3])
+            self.assertEqual(js_out["en"]["underSnap"]["ly"], "196")
+            # Knockout (0.22, 0.02): MDL stays C_tree = 6 (-599.65 nats), STLSQ flags OVERFIT, Stage 2 bar red
+            self.assertEqual(js_out["en"]["knockSnap"]["out"][2], "−599.65 nats (C_tree = 6)")
+            self.assertIn("OVERFIT", js_out["en"]["knockSnap"]["out"][3])
+            self.assertEqual(js_out["en"]["knockSnap"]["barFills"][1], "var(--tp-minium)")
+            # High-noise passing (0.24, 0.08): all 4 waterfall bars green when pass === true
+            self.assertIn("PASS", js_out["en"]["highPassSnap"]["out"][3])
+            self.assertEqual(js_out["en"]["highPassSnap"]["barFills"], ["var(--tp-verdigris)"] * 4)
+            # Low-noise Pareto loss (0.01, 0.05): synthetic C=11 wins MDL (-1196.60 nats, matching Python low_noise)
+            self.assertEqual(
+                js_out["en"]["lowMdlSnap"]["out"][2],
+                f"−{abs(low_noise['pysr_mdl_score']):.2f} nats (C_tree = 11)",
+            )
+            self.assertIn("PARETO", js_out["en"]["lowMdlSnap"]["out"][3])
 
     def test_b04_matches_verifier_tolerances_and_rejects_planted_defect_and_bad_inputs(self) -> None:
         import importlib.util

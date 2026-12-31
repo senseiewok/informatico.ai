@@ -15,7 +15,7 @@ Checks:
 1. Exact rational (fractions.Fraction) Riemann zeta zero-density exponent algebra (o(1) omitted)
    across sigma in [1/2, 1]:
    - Guth-Maynard (2026): E_GM(sigma) = (30/13)*(1 - sigma), slope 30/13 ~= 2.3077;
-   - Huxley (1972): E_Hux(sigma) = (12/5)*(1 - sigma), slope 12/5 = 2.4000;
+   - Huxley (1971): E_Hux(sigma) = (12/5)*(1 - sigma), slope 12/5 = 2.4000;
    - Ingham (1940): E_Ing(sigma) = 3*(1 - sigma)/(2 - sigma), strictly concave on [1/2, 1]
      with E_Ing''(sigma) = -6 / (2 - sigma)^3 < 0;
    - Exact crossovers: E_Ing(7/10) = E_GM(7/10) = 9/13 ~= 0.6923 < E_Hux(7/10) = 18/25 = 0.7200,
@@ -269,6 +269,7 @@ def evaluate_m11_state(
     sigma_raw: float = DEFAULT_SIGMA,
     *,
     strict: bool = False,
+    planted_defect: bool = False,
 ) -> dict[str, Any]:
     """Replicate src/modules/solvers.mjs ('m11') clamping, rounding, and bilingual readouts."""
     if strict:
@@ -301,7 +302,8 @@ def evaluate_m11_state(
 
     one_minus_s = (100 - s_cent) / 100.0
     two_minus_s = (200 - s_cent) / 100.0
-    e_gm = (30.0 * one_minus_s) / 13.0
+    gm_slope = (12.0 / 5.0) if planted_defect else (30.0 / 13.0)
+    e_gm = gm_slope * one_minus_s
     e_ing = (3.0 * one_minus_s) / two_minus_s
     e_hux = (12.0 * one_minus_s) / 5.0
     e_best = min(e_ing, e_gm)
@@ -417,8 +419,13 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         )
     if domains["max_deltoid_boundary_error"] > 1e-12:
         failures.append(f"Steiner deltoid boundary drift {domains['max_deltoid_boundary_error']:.3e}")
-    if not (domains["deltoid_area"] < domains["equilateral_triangle_area"] < domains["disk_area"]):
-        failures.append("2D Kakeya domain area hierarchy violated")
+    if not (
+        math.isclose(domains["disk_area"], 0.25 * math.pi, rel_tol=0.0, abs_tol=1e-12)
+        and math.isclose(domains["equilateral_triangle_area"], 1.0 / math.sqrt(3.0), rel_tol=0.0, abs_tol=1e-12)
+        and math.isclose(domains["deltoid_area"], 0.125 * math.pi, rel_tol=0.0, abs_tol=1e-12)
+        and (domains["deltoid_area"] < domains["equilateral_triangle_area"] < domains["disk_area"])
+    ):
+        failures.append("2D Kakeya domain area values or hierarchy violated")
 
     perron = evaluate_perron_tree_area_bound(stages_m=8, alpha=0.85, planted_defect=planted_defect)
     if perron["area_ratio_upper_bound"] >= 0.45:
@@ -434,12 +441,39 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
             f"Direction scale mismatch: {(t100['dir_scale'], t020['dir_scale'], t005['dir_scale'])}"
         )
 
-    def_state = evaluate_m11_state(DEFAULT_DELTA, DEFAULT_SIGMA, strict=True)
-    cross_state = evaluate_m11_state(DEFAULT_DELTA, 0.70, strict=True)
-    sub70_state = evaluate_m11_state(DEFAULT_DELTA, 0.65, strict=True)
-    tie_072 = evaluate_m11_state(0.100, 0.72, strict=True)
+    def_state = evaluate_m11_state(DEFAULT_DELTA, DEFAULT_SIGMA, strict=True, planted_defect=planted_defect)
+    cross_state = evaluate_m11_state(DEFAULT_DELTA, 0.70, strict=True, planted_defect=planted_defect)
+    sub70_state = evaluate_m11_state(DEFAULT_DELTA, 0.65, strict=True, planted_defect=planted_defect)
+    tie_072 = evaluate_m11_state(0.100, 0.72, strict=True, planted_defect=planted_defect)
+    w_hi = evaluate_m11_state(0.100, 0.52, strict=True, planted_defect=planted_defect)
+    w_lo = evaluate_m11_state(0.005, 0.98, strict=True, planted_defect=planted_defect)
     if "Ingham 0.6563" not in tie_072["readouts"][1]:
         failures.append(f"Half-up tie at sigma=0.72 failed: {tie_072['readouts'][1]}")
+    exp_def_en = (
+        "δ = 0.020: ⌊1/δ²⌋ = 2,500 dirs · 2D slab πδ = 0.0628 · dim_H = 3 (preprint)",
+        "σ = 0.75: GM 0.5769 · Ingham 0.6000 · Huxley 0.6000 (GM < Ingham)",
+        "Fixed Text · length x^(17/30+o(1)), 17/30 ≈ 0.5667 (Guth–Maynard abstract)",
+        "Fixed Text · Not listed in anthropics/formal-math README (read 2026-11-14)",
+    )
+    exp_def_es = (
+        "δ = 0.020: ⌊1/δ²⌋ = 2,500 dirs · placa 2D πδ = 0.0628 · dim_H = 3 (preprint)",
+        "σ = 0.75: GM 0.5769 · Ingham 0.6000 · Huxley 0.6000 (GM < Ingham)",
+        "Texto fijo · longitud x^(17/30+o(1)), 17/30 ≈ 0.5667 (resumen de Guth–Maynard)",
+        "Texto fijo · No listado en el README de anthropics/formal-math (leído 2026-11-14)",
+    )
+    if def_state["readouts"] != exp_def_en or def_state["readouts_es"] != exp_def_es:
+        failures.append(f"Default M.11 readouts mismatch: {def_state['readouts']}")
+    if _js_fixed(def_state["slab_vol"], 4) != "0.0628":
+        failures.append(f"Default slab_vol mismatch: {def_state['slab_vol']}")
+    if cross_state["readouts"][1] != "σ = 0.70: GM 0.6923 · Ingham 0.6923 · Huxley 0.7200 (Ingham = GM)":
+        failures.append(f"Crossover sigma=0.70 readout mismatch: {cross_state['readouts'][1]}")
+    if (
+        "100 dirs · 2D slab πδ = 0.3142" not in w_hi["readouts"][0]
+        or w_hi["readouts"][1] != "σ = 0.52: GM 1.1077 · Ingham 0.9730 · Huxley 1.1520 (Ingham < GM)"
+        or "40,000 dirs · 2D slab πδ = 0.0157" not in w_lo["readouts"][0]
+        or w_lo["readouts"][1] != "σ = 0.98: GM 0.0462 · Ingham 0.0588 · Huxley 0.0480 (GM < Ingham)"
+    ):
+        failures.append("Walkthrough endpoint readouts mismatch")
     if (
         def_state["svg_tube_w"] != "1.66"
         or def_state["svg_ring_r"] != "10.4"

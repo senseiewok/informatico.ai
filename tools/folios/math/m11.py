@@ -191,7 +191,7 @@ FOLIO = {
         'description': (
             'AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl '
             '3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann '
-            'zero-density estimate vs Ingham (1940) and Huxley (1972), and reading Lean 4 '
+            'zero-density estimate vs Ingham (1940) and Huxley (1971), and reading Lean 4 '
             'repository READMEs.'
         ),
         'rules': [
@@ -292,7 +292,7 @@ LONGFORM_DATA = {
         'Two separate papers appeared between May 2024 and February 2025. Larry Guth and James '
         'Maynard posted large-value estimates for Dirichlet polynomials (arXiv:2405.20552; Annals '
         'of Mathematics, 2026, DOI 10.4007/annals.2026.203.2.6). Their zero-density estimate '
-        'lowers Martin Huxley\'s 12/5 slope (1972, DOI 10.1007/BF01418933) to 30/13 and improves '
+        'lowers Martin Huxley\'s 12/5 slope (1971, DOI 10.1007/BF01418933) to 30/13 and improves '
         'on Albert Ingham\'s 1940 estimate (DOI 10.1093/qmath/os-11.1.201) above abscissa '
         'seven-tenths. That passes the pinch at three-quarters and gives short-interval prime '
         'estimates with exponent 17/30. In February 2025 Hong Wang and Joshua Zahl posted a '
@@ -360,8 +360,8 @@ LONGFORM_DATA = {
         'threshold_fail': 'Ingham tighter for σ < 0.70 · the two estimates are independent',
     },
     'act2_intuition': (
-        'For a unit-length circular cylinder of diameter δ (radius δ/2) in ℝ³, single-tube volume '
-        'is |T| = (π/4)δ² under the stated assumptions. Approximately ⌊1/δ²⌋ δ-separated '
+        'For a unit circular cylinder of diameter δ (radius δ/2) in ℝ³, single-tube volume '
+        'is |T| = (π/4)δ² under the stated assumptions. About ⌊1/δ²⌋ δ-separated '
         'directions fit on the sphere, so nominal tube volumes sum to about π/4 ≈ 0.7854 while a '
         'flat unit-radius slab of thickness δ shrinks as πδ (0.0628 at δ = 0.020). In '
         'arXiv:2502.17655, Wang and Zahl estimate δ-tube unions avoiding convex clustering, which '
@@ -430,8 +430,8 @@ LONGFORM_DATA = {
         'Annals of Mathematics, 203(2), 623–675. DOI: 10.4007/annals.2026.203.2.6. '
         '(Preprint arXiv:2405.20552, 2024.)',
         'Ingham, A. E. (1940). On the estimation of N(σ, T). The Quarterly Journal of '
-        'Mathematics, os-11(1). DOI: 10.1093/qmath/os-11.1.201.',
-        'Huxley, M. N. (1972). On the difference between consecutive primes. Inventiones '
+        'Mathematics, os-11(1), 201–202. DOI: 10.1093/qmath/os-11.1.201.',
+        'Huxley, M. N. (1971). On the difference between consecutive primes. Inventiones '
         'Mathematicae, 15(2), 164–170. DOI: 10.1007/BF01418933.',
         'Conrey, J. B. (1989). More than two fifths of the zeros of the Riemann zeta function '
         'are on the critical line. Journal für die reine und angewandte Mathematik, 399, '
@@ -489,9 +489,9 @@ ES_TRANSLATION = {
         'independientes unidos aquí por analogía.'
     ),
     'why_es': (
-        'Apuntar una aguja en todas las direcciones requiere un volumen casi nulo, pero el preprint de Wang y '
-        'Zahl de 2025, seguido en 2026 por una demostración más corta y arbitrada con Larry Guth, plantea '
-        'dimensión tres; este folio no afirma efectos sobre resonancias magnéticas.'
+        'Apuntar una varilla delgada en cada dirección espacial casi no toma volumen, pero un '
+        'preprint de 2025 y una demostración arbitrada más corta de 2026 plantean dimensión '
+        'tres, junto a una cota más fina de densidad de ceros.'
     ),
     'plain_es': (
         'Girar un palo de escoba dentro de un pasillo estrecho con pequeñas maniobras de '
@@ -520,20 +520,21 @@ ES_TRANSLATION = {
     ),
  'act1_dropcap_es': 'En 1917, Sōichi Kakeya se preguntó qué tan pequeño podía ser un parche plano de terreno y aun así permitir que una aguja unitaria girara completamente. A primera vista, una moneda redonda parecería difícil de superar. Sin embargo, Abram Besicovitch mostró en esa época y en los años 20 que los deslizamientos de ida y vuelta permiten que la aguja recorra cada ángulo dentro de un área arbitrariamente pequeña. En el límite, un conjunto planar que contenga cada dirección puede incluso tener un área cero. Si llevas esa pregunta a una habitación, surge un acertijo más profundo sobre líneas delgadas que apuntan hacia cada punto de una esfera circundante. Incluso cuando un conjunto de agujas tridimensional ocupa un volumen cero, ¿podría su geometría fina aplanarse hacia una hoja, o debe su dimensión seguir siendo tres? Dos estimaciones independientes en 2024 y 2025 estudiaron cómo los tubos direccionales llenan el espacio y cómo las sumas de conteo de primos evitan acumularse al mismo tiempo.',
  'act1_body_es': (
-     'Dos artículos independientes aparecieron en 2024 y 2025. Larry Guth y James Maynard '
-     'publicaron estimaciones de valores grandes para polinomios de Dirichlet (arXiv:2405.20552; '
-     'Annals of Mathematics, 2026, DOI 10.4007/annals.2026.203.2.6). Su cota de densidad de '
-     'ceros baja la pendiente 12/5 de Martin Huxley (1972, DOI 10.1007/BF01418933) a 30/13 y '
-     'mejora la estimación de 1940 de Albert Ingham (DOI 10.1093/qmath/os-11.1.201) por encima '
-     'de siete décimas. Así supera el estrangulamiento en tres cuartos y da estimaciones de '
-     'primos en intervalos cortos con exponente 17/30. En febrero de 2025, Hong Wang y Joshua '
-     'Zahl subieron un preprint (arXiv:2502.17655, no verificado aquí) que deduce dimensión de '
-     'Hausdorff tres para conjuntos de Kakeya en 3D; en 2026 siguió una demostración más corta '
-     'y arbitrada de Guth, Wang y Zahl (DOI 10.1112/mtk.70138, no verificada aquí). Ninguno '
-     'aparece en el README de https://github.com/anthropics/formal-math consultado el '
-     '2026-11-14, que describe zeta23 tras Brian Conrey (1989, DOI 10.1515/crll.1989.399.1).'
+     'Dos artículos independientes aparecieron entre mayo de 2024 y febrero de 2025. Larry Guth '
+     'y James Maynard publicaron estimaciones de valores grandes para polinomios de Dirichlet '
+     '(arXiv:2405.20552; Annals of Mathematics, 2026, DOI 10.4007/annals.2026.203.2.6). Su cota '
+     'de densidad de ceros baja la pendiente 12/5 de Martin Huxley (1971, DOI 10.1007/BF01418933) '
+     'a 30/13 y mejora la cota de 1940 de Albert Ingham (DOI 10.1093/qmath/os-11.1.201) sobre '
+     'siete décimas. Así supera el estrangulamiento en tres cuartos y da estimaciones de primos '
+     'en intervalos cortos con exponente 17/30. En febrero de 2025, Hong Wang y Joshua Zahl '
+     'subieron un preprint (arXiv:2502.17655, no verificado aquí) que deduce dimensión de '
+     'Hausdorff tres para conjuntos de Kakeya en 3D por volumen de tubos; en 2026 siguió una '
+     'demostración arbitrada más corta de Guth, Wang y Zahl (DOI 10.1112/mtk.70138, no verificada '
+     'aquí). Ninguno aparece en el README de https://github.com/anthropics/formal-math consultado '
+     'el 2026-11-14, que describe zeta23 sobre ceros en la recta crítica tras Brian Conrey '
+     '(1989, DOI 10.1515/crll.1989.399.1).'
  ),
- 'act1_stakes_es': 'Ambos artículos establecen estimaciones sobre la concentración mediante herramientas distintas. Acotar los ceros de zeta fuera de la línea crítica implica preguntar qué tan seguido los polinomios de Dirichlet pueden crecer considerablemente; la geometría de Kakeya pregunta cuánto pueden solaparse los tubos delgados sin perder la dimensión. Lean 4 podría verificar tales argumentos en principio, aunque ninguno de los artículos estaba listado en el README de anthropics/formal-math consultado el 2026-11-14.',
+ 'act1_stakes_es': 'Ambos artículos fijan cotas sobre la concentración con herramientas distintas. Acotar los ceros de zeta fuera de la línea crítica pregunta qué tan seguido los polinomios de Dirichlet pueden crecer mucho; la geometría de Kakeya pregunta cuánto pueden solaparse los tubos delgados sin perder dimensión. Lean 4 podría revisar tales argumentos en principio, aunque ninguno aparecía en el README de anthropics/formal-math consultado el 2026-11-14.',
  'pullquote_es': '"Empacar agujas en cada dirección del espacio (Wang–Zahl) y acotar los valores grandes de los polinomios de Dirichlet (Guth–Maynard) son estimaciones independientes vinculadas por un mismo tema: los límites de la concentración".',
  'act2_analogy_es': 'Empuja cientos de varillas delgadas de vidrio transparente a través de una bola de arcilla blanda sobre una mesa de trabajo, de modo que cada varilla apunte en una dirección diferente. Cerca del núcleo, las varillas vecinas se cruzan y comparten espacio. Si intentas presionar ese manojo erizado contra un panel de vidrio delgado sin perder las direcciones, las puntas exteriores se abren nuevamente en tres dimensiones. Dónde termina la analogía: las varillas de vidrio tienen un grosor fijo y se traban, mientras que los conjuntos matemáticos de Kakeya pueden tener un volumen cero bajo los supuestos establecidos.',
  'act2_plain_primer_es': 'Dos deslizadores independientes controlan la consola simulada de abajo, reflejando dos estimaciones separadas en lugar de un sistema acoplado. El Diámetro del Tubo de Kakeya ajusta el ancho del cilindro unitario desde cinco milésimas hasta un décimo, actualizando la escala aproximada del conteo direccional y una comparación de placa plana, mientras mantiene la dimensión tres como texto fijo del preprint. La Abscisa de la Franja Crítica ajusta la posición desde cincuenta y dos centésimas hasta noventa y ocho centésimas, comparando las estimaciones de densidad de ceros de Guth–Maynard, Ingham y Huxley con términos subpolinomiales omitidos y advertencias claras en las Lecturas tres y cuatro.',

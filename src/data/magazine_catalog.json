@@ -7518,7 +7518,7 @@
         "skill": {
           "filename": "kakeya-3d-guth-maynard-zero-density-SKILL.md",
           "name": "kakeya-3d-guth-maynard-zero-density",
-          "description": "AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl 3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann zero-density estimate vs Ingham (1940) and Huxley (1972), and reading Lean 4 repository READMEs.",
+          "description": "AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl 3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann zero-density estimate vs Ingham (1940) and Huxley (1971), and reading Lean 4 repository READMEs.",
           "rules": [
             "Distinguish Kakeya delta-tube volume estimates in R^3 (arXiv:2502.17655, which states dim_H(K) = dim_M(K) = 3) from cylinder scaling |T| = (pi/4) delta^2 under the stated assumptions.",
             "Evaluate zero-density estimates E(sigma) (omitting o(1)): Guth-Maynard (30/13)(1 - sigma) with 30/13 ≈ 2.3077, Huxley (12/5)(1 - sigma) with 12/5 = 2.400, and Ingham 3(1 - sigma)/(2 - sigma), crossing at sigma = 7/10.",
