@@ -283,11 +283,19 @@ for (const lang of ['en', 'es-MX']) {{
   const folioSection = makeEl('tp-folio-a12', 'article', {{ dataset: {{ folioSlug: 'a12' }} }});
   folioSection.setAttribute('data-folio-slug', 'a12');
   const docEl = makeEl('html', 'html');
+  docEl.nodeType = 1;
   docEl.setAttribute('lang', lang);
+  const langListeners = new Set();
+  const activeObservers = new Set();
+  globalThis.MutationObserver = class {{
+    constructor(cb) {{ this.cb = cb; }}
+    observe() {{ activeObservers.add(this); }}
+    disconnect() {{ activeObservers.delete(this); }}
+  }};
   globalThis.window = {{
     location: {{ pathname: '/architecture/a12/' }},
-    addEventListener: () => {{}},
-    removeEventListener: () => {{}},
+    addEventListener: (ev, fn) => {{ if (ev === 'tp-lang-change') langListeners.add(fn); }},
+    removeEventListener: (ev, fn) => {{ if (ev === 'tp-lang-change') langListeners.delete(fn); }},
   }};
   const doc = {{
     documentElement: docEl,
@@ -305,6 +313,29 @@ for (const lang of ['en', 'es-MX']) {{
   }};
   globalThis.document = doc;
   initPlateSolvers(doc);
+  const bootReadouts = [
+    nodes['tp-readout-thrust'].textContent,
+    nodes['tp-readout-kern'].textContent,
+    nodes['tp-readout-arch-r2'].textContent,
+    nodes['tp-readout-arch-status'].textContent,
+  ];
+  const altLang = lang === 'en' ? 'es-MX' : 'en';
+  docEl.setAttribute('lang', altLang);
+  for (const fn of [...langListeners]) fn();
+  const toggledReadouts = [
+    nodes['tp-readout-thrust'].textContent,
+    nodes['tp-readout-kern'].textContent,
+    nodes['tp-readout-arch-r2'].textContent,
+    nodes['tp-readout-arch-status'].textContent,
+  ];
+  docEl.setAttribute('lang', lang);
+  for (const obs of [...activeObservers]) obs.cb();
+  const restoredReadouts = [
+    nodes['tp-readout-thrust'].textContent,
+    nodes['tp-readout-kern'].textContent,
+    nodes['tp-readout-arch-r2'].textContent,
+    nodes['tp-readout-arch-status'].textContent,
+  ];
   const onRise = nodes['tp-arch-rise'].listeners.get('input');
   const onLoad = nodes['tp-arch-load'].listeners.get('input');
   if (!onRise) throw new Error('tp-arch-rise input listener not attached');
@@ -321,6 +352,9 @@ for (const lang of ['en', 'es-MX']) {{
     idx += 1;
     out.push({{
       lang, t0, eps,
+      bootReadouts,
+      toggledReadouts,
+      restoredReadouts,
       rise_lbl: nodes['tp-arch-rise-val'].textContent,
       load_lbl: nodes['tp-arch-load-val'].textContent,
       live_telem: liveTelem.textContent,
@@ -353,7 +387,13 @@ console.log(JSON.stringify(out));
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         rows = json.loads(proc.stdout)
         self.assertEqual(len(rows), 2 * len(cases))
+        ref_boot = self.mod.evaluate_a12_browser_slider(185, 0.96, strict=False)
         for row in rows:
+            want_boot = list(ref_boot["readouts_es"] if row["lang"].startswith("es") else ref_boot["readouts"])
+            want_alt = list(ref_boot["readouts"] if row["lang"].startswith("es") else ref_boot["readouts_es"])
+            self.assertEqual(row["bootReadouts"], want_boot, row)
+            self.assertEqual(row["toggledReadouts"], want_alt, row)
+            self.assertEqual(row["restoredReadouts"], want_boot, row)
             py = self.mod.evaluate_a12_browser_slider(row["t0"], row["eps"], strict=False)
             want = list(py["readouts_es"] if row["lang"].startswith("es") else py["readouts"])
             self.assertEqual(row["readouts"], want, row)

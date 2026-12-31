@@ -19,15 +19,15 @@ _SCITE_RECORD = {
     'summary': (
         'In the Scite index on 2026-11-08 (ML citation classification; Nicholson et al. 2021, '
         'DOI 10.1162/qss_a_00146), Jonkers et al. 2010 (DOI 10.1016/j.ecoleng.2008.12.036) had '
-        '1,593 citing publications (870 classified statements: 17 supporting, 817 mentioning, '
+        '1,593 citing publications (870 indexed statements: 17 supporting, 817 mentioning, '
         '4 contrasting, 32 unclassified) and no retraction notice; those counts describe that '
         'paper, not this untested teaching model.'
     ),
 }
 
 _DROPCAP = (
-    'Two thousand years ago along the Bay of Naples, the Roman architect Vitruvius described '
-    'harbor piers cast with volcanic ash mortar that hardened under seawater instead of washing '
+    'Two thousand years ago, the Roman architect Vitruvius described harbor piers cast with '
+    'volcanic-ash mortar from the Bay of Naples that hardened under seawater instead of washing '
     'away. Modern reinforced concrete carries heavy compression loads across bridges, tunnels, '
     'and marine walls, yet tension opens fine cracks that may let water and road salts reach '
     'steel bars. In 2010 at Delft University of Technology, the microbiologist Hendrik Jonkers '
@@ -67,8 +67,8 @@ FOLIO = {
     ),
     'subtitle': (
         'An explanatory materials model continuing Folios E.01 and E.07, not a structural or '
-        'concrete design method: how Bacillus spores and crystalline admixtures may deposit '
-        'CaCO₃ in narrow cracks; no number here belongs on a real structure.'
+        'concrete design method: how Bacillus spores (via CaCO₃) and crystalline admixtures may '
+        'seal narrow cracks; no number here belongs on a real structure.'
     ),
     'date_published': '2026-11-03',
     'date_redated': '2026-11-14',
@@ -214,14 +214,14 @@ FOLIO = {
             'edition': 'REV 1.1',
             'date': '2026-11-14',
             'summary': (
-                'REV 1.1 (2026-11-14): Withdrew "ACI 224R PASS" and verification wording; '
-                'labeled window, closure, and stiffness figures as model estimates; corrected '
-                'Jonkers et al. (2010) attribution, opening history, and cubic-law arithmetic.'
+                'REV 1.1 (2026-11-14): Withdrew "ACI 224R PASS" and verification wording; labeled '
+                'limit, closure, and stiffness as model values; replaced invented opening scene '
+                'and Vitruvius/tobermorite claim; fixed "999%" error.'
             ),
             'opus': (
-                'Review: DOIs checked in Crossref and Scite (2026-11-14); '
-                'verify_e09_washburn_calcite.py checks Lucas–Washburn RK4, closure ODE, and cubic '
-                'flow (durability not verified).'
+                'Review: DOIs checked in Crossref (2026-11-14) and Scite (2026-11-08), '
+                '(0.018/0.30)^3 = 2.16e-4. 2026-12-28: added verify_e09_washburn_calcite.py, '
+                'closure ODE, and live solver (durability untested).'
             ),
         },
         {
@@ -233,8 +233,8 @@ FOLIO = {
                 '10.1016/j.ecoleng.2008.12.036), and Coda-Wave Interferometry.'
             ),
             'opus': (
-                'Arithmetic check of 1 - (0.018/0.30)^3 = 99.978%; earlier "Verified" label '
-                'withdrawn in REV 1.1.'
+                '2026-11-03 check: 1 - (0.018/0.30)^3 = 99.978% and molar volume balance; '
+                '"Verified" withdrawn in REV 1.1 (model values).'
             ),
         },
     ],
@@ -272,13 +272,12 @@ LONGFORM_DATA = {
     ),
     'act1_stakes': (
         'Replacing damaged concrete carries carbon costs. Global cement calcination emissions, '
-        'excluding kiln fuel, were estimated at about 1.50 gigatons of carbon dioxide (plus or '
-        'minus 0.12 gigatons) in 2018, approximately 4 percent of fossil-fuel emissions (Andrew '
-        '2019, DOI 10.5194/essd-11-1675-2019). Cracks may let chlorides corrode rebar (De Muynck '
-        'et al. 2010, DOI 10.1016/j.ecoleng.2009.02.006), while manual injection needs dry access '
-        '(Van Tittelboom & De Belie 2013, DOI 10.3390/ma6062182). Self-sealing might extend '
-        'repair intervals, though field service life is not yet established and no estimate is '
-        'made here.'
+        'excluding kiln fuel, were estimated at 1.50 ± 0.12 Gt CO₂ in 2018, about 4 percent of '
+        'fossil-fuel emissions (Andrew 2019, DOI 10.5194/essd-11-1675-2019). Cracks may let '
+        'chlorides corrode rebar (De Muynck et al. 2010, DOI 10.1016/j.ecoleng.2009.02.006), '
+        'while manual injection needs dry access (Van Tittelboom & De Belie 2013, DOI '
+        '10.3390/ma6062182). Self-sealing might extend repair intervals, though field service '
+        'life is not yet established and no estimate is made here.'
     ),
     'pullquote': (
         '"In bacterial self-healing concrete, seeping water may wake dormant spores to deposit '
@@ -340,11 +339,11 @@ LONGFORM_DATA = {
         'z_cyl(t) = √(γ w_0 cos θ · t / [4μ]) (Lucas 1918, DOI 10.1007/BF01461107; Washburn '
         '1921, DOI 10.1103/PhysRev.17.273); a planar slit uses 3μ, faster by 2/√3 ≈ 1.1547. At '
         'assumed 20 °C water values (γ = 0.0728 N/m, μ = 1.002 mPa·s, θ = 30°), w_0 = 0.30 mm '
-        'wets 50 mm in 0.53 s. Over T = 28 d, spores form calcite of V_m = 36.93 cm³/mol '
-        '(Jonkers et al. 2010, DOI 10.1016/j.ecoleng.2008.12.036). With areal wall rate '
-        'J_max = δ_b V_max and free wall fraction w(t)/w_0, dw/dt = −(Λ_ref k_heal / [T w_0]) w '
-        'yields w_rem = w_0 exp(−Λ_ref k_heal / w_0) under assumed '
-        'Λ_ref = 0.25 ln(50/3) ≈ 0.7034 mm (caveat: not fitted to data). At 0.30 mm and 1.20×, '
+        'wets 50 mm in 0.53 s. Over T = 28 d, spores form calcite (Jonkers et al. 2010, DOI '
+        '10.1016/j.ecoleng.2008.12.036; molar V_m = 36.93 cm³/mol). Under saturating two-wall '
+        'rate Λ_ref = 2 V_m J_max T (spatial PDE not solved here) and free fraction w(t)/w_0, '
+        'dw/dt = −(Λ_ref k_heal / [T w_0]) w gives w_rem = w_0 exp(−Λ_ref k_heal / w_0) at '
+        'assumed Λ_ref = 0.25 ln(50/3) ≈ 0.7034 mm (not fitted to data). At 0.30 mm and 1.20×, '
         'w_rem = 0.018 mm (94.0%), cutting smooth-plate flow (Witherspoon et al. 1980, DOI '
         '10.1029/WR016i006p01016) to (0.06)³ = 2.16 × 10⁻⁴ (−99.98%), while uncalibrated '
         'S_model = 0.40 + 0.60 η_seal estimates 96.4%.'
@@ -354,11 +353,12 @@ LONGFORM_DATA = {
         'approximately 1 µm, which may harm unprotected spores (Jonkers et al. 2010, DOI '
         '10.1016/j.ecoleng.2008.12.036; Van Tittelboom & De Belie 2013, DOI 10.3390/ma6062182). '
         'Expanded-clay pellets shield spores and lactate until cracking opens them (Wiktor & '
-        'Jonkers 2011, DOI 10.1016/j.cemconcomp.2011.03.012). Precipitation needs oxygen and '
-        'calcium diffusion (De Muynck et al. 2010, DOI 10.1016/j.ecoleng.2009.02.006), so deep '
-        'cracks could stall. Diffuse ultrasound resolves Δv/v ≈ 2 × 10⁻⁵ (Snieder 2006, DOI '
-        '10.1007/s00024-005-0026-6; Larose & Hall 2009, DOI 10.1121/1.3079771), whereas S_model '
-        'is an untested surrogate.'
+        'Jonkers 2011, DOI 10.1016/j.cemconcomp.2011.03.012). Abiotic crystalline admixtures '
+        'react with unhydrated cement (Van Tittelboom & De Belie 2013) and are not modeled '
+        'separately. Precipitation needs oxygen and calcium diffusion (De Muynck et al. 2010, '
+        'DOI 10.1016/j.ecoleng.2009.02.006), so deep cracks could stall. Diffuse ultrasound '
+        'resolves Δv/v ≈ 2 × 10⁻⁵ (Snieder 2006, DOI 10.1007/s00024-005-0026-6; Larose & Hall '
+        '2009, DOI 10.1121/1.3079771), whereas S_model is an untested surrogate.'
     ),
     'walkthrough': [
         (
@@ -531,37 +531,40 @@ ES_TRANSLATION = {
         'en una estructura real.'
     ),
     'why_es': (
-        'Las fisuras de tensión en puentes, túneles y pilas marinas dejan pasar agua y sales '
-        'hacia el acero donde reparar en seco es difícil.'
+        'Las fisuras de tensión en puentes, túneles y pilas marinas pueden dejar pasar agua y '
+        'sales al acero donde reparar en seco es difícil.'
+    ),
+    'bridge_es': (
+        'Monografía independiente de materiales civiles (E.01 -> E.09) sobre transporte capilar '
+        'y mineralización de fisuras.'
     ),
     'plain_es': (
-        'El concreto resiste grandes cargas de compresión en puentes y túneles, pero la flexión '
-        'abre fisuras delgadas. Por esas aberturas entran lluvia y sales que corroen las varillas '
-        'de acero interiores. Inyectar resina a mano resulta costoso y obliga a cerrar carriles '
-        'o trabajar en zonas húmedas. El concreto autocurativo incorpora bacterias latentes '
-        'formadoras de mineral y lactato de calcio como nutriente en la mezcla. Como la pasta '
-        'fresca es muy alcalina, las esporas se resguardan dentro de pequeñas cápsulas porosas '
-        'de arcilla expandida. Esas cápsulas permanecen secas mientras el elemento no se fisura. '
-        'Cuando entra agua en una grieta fina, las esporas pueden germinar y depositar cristales '
-        'de carbonato de calcio en las paredes. En pruebas de inmersión se cerraron fisuras de '
-        'casi medio milímetro, aunque su durabilidad en obra sigue estudiándose. Esta página es '
-        'una explicación educativa, no un método de diseño estructural, y ninguna cifra debe '
-        'aplicarse en concreto real.'
+        'El concreto resiste compresión en puentes y túneles, pero la flexión abre fisuras '
+        'delgadas. Por esas aberturas pueden entrar lluvia y sales hacia las varillas de acero. '
+        'Inyectar resina a mano es costoso y podría cerrar carriles o exigir zonas húmedas. El '
+        'concreto autocurativo incorpora bacterias latentes formadoras de mineral y lactato de '
+        'calcio en la mezcla. Como la pasta fresca es muy alcalina, las esporas se resguardan en '
+        'cápsulas porosas de arcilla expandida que esperan secas mientras la obra no se fisura. '
+        'Cuando entra agua en una grieta fina, las esporas pueden germinar y depositar carbonato '
+        'de calcio en las paredes. En inmersión se cerraron fisuras de casi medio milímetro, '
+        'aunque su durabilidad en obra no está verificada. Esta página es una explicación '
+        'educativa, no un método de diseño estructural, y ninguna cifra debe aplicarse en '
+        'concreto real.'
     ),
     'deep_es': (
         'La succión de Lucas–Washburn (Lucas 1918, DOI 10.1007/BF01461107; Washburn 1921, DOI '
-        '10.1103/PhysRev.17.273) moja la fisura en menos de un segundo, mientras la calcita '
-        'bacteriana en pH 12–13 toma semanas (Jonkers et al. 2010; Wiktor y Jonkers 2011). En '
-        'placas lisas, Q ∝ w³ (Witherspoon et al. 1980, DOI 10.1029/WR016i006p01016): cerrar '
-        '94.0% de 0.30 mm baja el flujo ideal 99.98%. Λ_ref ≈ 0.7034 mm y w_0 ≤ 0.45 mm son '
-        'supuestos ilustrativos cuyas cifras recalcula verify_e09_washburn_calcite.py, no un método de diseño.'
+        '10.1103/PhysRev.17.273) moja la fisura en < 1 s; la calcita bacteriana en pH 12–13 toma '
+        'semanas (Jonkers et al. 2010; Wiktor y Jonkers 2011). En placas lisas, Q ∝ w³ '
+        '(Witherspoon et al. 1980, DOI 10.1029/WR016i006p01016): cerrar 94.0% de 0.30 mm baja el '
+        'flujo 99.98%. Λ_ref ≈ 0.7034 mm y w_0 ≤ 0.45 mm son supuestos que recalcula '
+        'verify_e09_washburn_calcite.py, no un método de diseño.'
     ),
     'act1_dropcap_es': (
-        'Hace dos mil años, en la bahía de Nápoles, el arquitecto romano Vitruvio describió '
-        'muelles construidos con mortero de ceniza volcánica que endurecía bajo el agua marina '
+        'Hace dos mil años, el arquitecto romano Vitruvio describió muelles construidos con '
+        'mortero de ceniza volcánica de la bahía de Nápoles que endurecía bajo el agua marina '
         'sin deslavarse. El concreto reforzado moderno soporta grandes compresiones en puentes, '
-        'túneles y muros costeros, pero la tensión abre fisuras finas que dejan pasar agua y '
-        'sales hacia las barras de acero. En 2010, en la Universidad Tecnológica de Delft, el '
+        'túneles y muros costeros, pero la tensión abre fisuras finas que pueden dejar pasar '
+        'agua y sales hacia el acero. En 2010, en la Universidad Tecnológica de Delft, el '
         'microbiólogo Hendrik Jonkers y su equipo mezclaron esporas bacterianas resistentes a los '
         'álcalis y lactato de calcio en pasta de concreto. El agua infiltrada en una fisura podía '
         'despertar esas esporas para precipitar carbonato de calcio sobre las paredes abiertas. '
@@ -582,12 +585,13 @@ ES_TRANSLATION = {
         'no probada, no un método de diseño.'
     ),
     'act1_stakes_es': (
-        'Sustituir concreto dañado implica emisiones directas: la calcinación global de cemento, '
-        'sin combustible de horno, se estimó en 1.50 gigatoneladas de dióxido de carbono (más o '
-        'menos 0.12) en 2018, cerca del 4 por ciento fósil global (Andrew 2019, DOI '
-        '10.5194/essd-11-1675-2019). Las fisuras dejan pasar cloruros al acero (De Muynck et al. '
-        '2010, DOI 10.1016/j.ecoleng.2009.02.006), y reparar a mano exige acceso seco (Van '
-        'Tittelboom y De Belie 2013, DOI 10.3390/ma6062182). Este folio no estima vida útil.'
+        'Sustituir concreto dañado implica emisiones: la calcinación global de cemento, sin '
+        'combustible de horno, se estimó en 1.50 ± 0.12 Gt de CO₂ en 2018, cerca del 4% de las '
+        'emisiones de combustibles fósiles (Andrew 2019, DOI 10.5194/essd-11-1675-2019). Las '
+        'fisuras pueden dejar pasar cloruros al acero (De Muynck et al. 2010, DOI '
+        '10.1016/j.ecoleng.2009.02.006) y reparar a mano exige acceso seco (Van Tittelboom y De '
+        'Belie 2013, DOI 10.3390/ma6062182). El autosellado podría espaciar reparaciones, sin '
+        'vida útil verificada ni estimada aquí.'
     ),
     'pullquote_es': (
         '"En el concreto bacteriano, el agua infiltrada puede despertar esporas latentes para '
@@ -598,23 +602,24 @@ ES_TRANSLATION = {
         'bordes. El concreto bacteriano usa la humedad de modo análogo cuando el agua capilar '
         'despierta esporas que depositan calcita en las paredes (Jonkers et al. 2010, DOI '
         '10.1016/j.ecoleng.2008.12.036). Dónde termina la analogía: el cemento carece de '
-        'circulación, así que al agotarse el lactato o el oxígeno las grietas anchas no cierran.'
+        'circulación, así que al agotarse el lactato o el oxígeno las grietas anchas podrían no '
+        'cerrar.'
     ),
     'act2_plain_primer_es': (
-        'En este simulador ajustas dos controles. La Apertura Inicial de Fisura '
-        'recorre el ancho inicial de una a ocho décimas de milímetro; las aberturas angostas '
-        'cierran una fracción mayor en veintiocho días en el modelo, mientras las anchas superan '
-        'la reserva supuesta. La Actividad de Esporas y Catalizador escala la tasa simulada '
-        'entre cero punto cuatro y dos punto dos veces el nivel base, mostrando la caída cúbica '
-        'del flujo ideal.'
+        'En este simulador ajustas dos controles. La Apertura Inicial de Fisura recorre el ancho '
+        'de una a ocho décimas de milímetro; las grietas finas cierran más en veintiocho días en '
+        'el modelo y las anchas superan la reserva supuesta. La Actividad de Esporas y '
+        'Catalizador escala la tasa entre cero punto cuatro y dos punto dos veces la base, '
+        'mostrando la caída cúbica del flujo ideal.'
     ),
     'act2_intuition_es': (
         'Tratar w_0 como poro cilíndrico (r_eff = w_0 / 2) da '
         'z_cyl(t) = √(γ w_0 cos θ · t / [4μ]) (Lucas 1918, DOI 10.1007/BF01461107; Washburn '
         '1921, DOI 10.1103/PhysRev.17.273); una ranura plana usa 3μ, 2/√3 ≈ 1.1547 veces mayor. '
         'A 20 °C (γ = 0.0728 N/m, μ = 1.002 mPa·s, θ = 30°), w_0 = 0.30 mm moja 50 mm en '
-        '0.53 s. En T = 28 d se forma calcita de V_m = 36.93 cm³/mol (Jonkers et al. 2010, DOI '
-        '10.1016/j.ecoleng.2008.12.036). Con J_max = δ_b V_max y fracción libre w(t)/w_0, '
+        '0.53 s. En T = 28 d, las esporas forman calcita (Jonkers et al. 2010, DOI '
+        '10.1016/j.ecoleng.2008.12.036; V_m = 36.93 cm³/mol). Con Λ_ref = 2 V_m J_max T '
+        '(EDP espacial no resuelta aquí) y fracción libre w(t)/w_0, '
         'dw/dt = −(Λ_ref k_heal / [T w_0]) w da w_rem = w_0 exp(−Λ_ref k_heal / w_0) con '
         'Λ_ref = 0.25 ln(50/3) ≈ 0.7034 mm (no ajustada a datos). En 0.30 mm y 1.20×, '
         'w_rem = 0.018 mm (94.0%), bajando el flujo cúbico (Witherspoon et al. 1980, DOI '
@@ -622,21 +627,22 @@ ES_TRANSLATION = {
         '0.60 η_seal marca 96.4%.'
     ),
     'act2_deepening_es': (
-        'El poro alcalino (pH 12–13) y el cierre de matriz (< 1 µm) dañan esporas sin cápsula '
+        'El poro alcalino (pH 12–13) y el cierre (< 1 µm) pueden dañar esporas sin cápsula '
         '(Jonkers et al. 2010, DOI 10.1016/j.ecoleng.2008.12.036; Van Tittelboom y De Belie '
-        '2013, DOI 10.3390/ma6062182). La arcilla expandida las protege hasta abrirse la fisura '
-        '(Wiktor y Jonkers 2011, DOI 10.1016/j.cemconcomp.2011.03.012). La reacción depende de '
-        'oxígeno y calcio (De Muynck et al. 2010, DOI 10.1016/j.ecoleng.2009.02.006). La CWI '
-        'resuelve Δv/v ~ 2 × 10⁻⁵ (Snieder 2006, DOI 10.1007/s00024-005-0026-6; Larose y Hall '
-        '2009, DOI 10.1121/1.3079771), pero S_model es sólo ilustrativo.'
+        '2013, DOI 10.3390/ma6062182); la arcilla expandida las protege (Wiktor y Jonkers 2011, '
+        'DOI 10.1016/j.cemconcomp.2011.03.012). Los aditivos cristalinos abióticos reaccionan '
+        'con cemento sin hidratar (Van Tittelboom y De Belie 2013) y no se modelan aparte. La '
+        'reacción requiere oxígeno y calcio (De Muynck et al. 2010, DOI '
+        '10.1016/j.ecoleng.2009.02.006). La CWI resuelve Δv/v ~ 2 × 10⁻⁵ (Snieder 2006, DOI '
+        '10.1007/s00024-005-0026-6; Larose y Hall 2009, DOI 10.1121/1.3079771); S_model es '
+        'sólo ilustrativo.'
     ),
     'act4_human_ai_es': (
-        'Continuando E.01 y E.07, una propuesta no probada podría unir ondas coda (Larose y Hall '
-        '2009, DOI 10.1121/1.3079771) con modelos de reacción-difusión en túneles (E.08) o '
-        'muelles. Puedes explorar ecuaciones acopladas en Dedalus (Burns et al. 2020, '
+        'Continuando E.01 y E.07, una propuesta no probada uniría ondas coda (Larose y Hall '
+        '2009, DOI 10.1121/1.3079771) con reacción-difusión en túneles (E.08) o muelles. '
+        'Ecuaciones acopladas pueden explorarse en Dedalus (Burns et al. 2020, '
         'https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068; no '
-        'ejecutado aquí). Conteos de citas: Scite (Nicholson et al. 2021, DOI '
-        '10.1162/qss_a_00146).'
+        'ejecutado aquí). Citas: Scite (Nicholson et al. 2021, DOI 10.1162/qss_a_00146).'
     ),
     'act4_deepening_es': (
         'Persisten límites de campo omitidos aquí (De Muynck et al. 2010, DOI '
@@ -657,7 +663,7 @@ ES_TRANSLATION = {
             'r_eff = w_0/2 moja 50 mm en 0.53 s (una ranura plana usa 3μ, razón 2/√3 ≈ 1.1547).'
         ),
         (
-            'Etapa 2 (EDO en dos paredes): Con Λ_ref ≈ 0.7034 mm en T = 28 d, '
+            'Etapa 2 (EDO en dos paredes): Con Λ_ref = 0.25 ln(50/3) ≈ 0.7034 mm en T = 28 d, '
             'dw/dt = −(Λ_ref k_heal / [T w_0]) w da w_rem = 0.018 mm (94.0%) en 0.30 mm, 1.20× '
             '(modelo educativo).'
         ),
@@ -666,8 +672,8 @@ ES_TRANSLATION = {
             '(−99.98%; −99.64% y cierre 84.7% en 0.45 mm). Las grietas reales son rugosas.'
         ),
         (
-            'Etapa 4 (Ondas coda y sustituto): Las ondas coda miden Δv/v (Snieder 2006); el '
-            '96.4% proviene del sustituto S_model = 0.40 + 0.60 η_seal, no de una medición.'
+            'Etapa 4 (Ondas coda y sustituto): Las ondas coda podrían rastrear Δv/v (Snieder '
+            '2006); el 96.4% viene de S_model = 0.40 + 0.60 η_seal, no de una medición.'
         ),
     ],
     'rules_es': [
@@ -704,7 +710,7 @@ ES_TRANSLATION = {
     ],
     'distill_diagram_es': {
         'analogy_title': 'Coagulación de un corte y puenteo mineral',
-        'analogy_sub': 'El agua despierta esporas que forman calcita en las paredes.',
+        'analogy_sub': 'El agua puede despertar esporas que formen calcita en las paredes.',
         'force_a_title': 'Apertura inicial (w_0)',
         'force_a_sub': 'Fija rapidez capilar y ancho a puentear.',
         'force_b_title': 'Actividad catalítica (k_heal)',

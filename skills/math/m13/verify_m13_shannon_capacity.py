@@ -100,8 +100,8 @@ def evaluate_odd_cycle_slider(
         raise ValueError("block_k must be an integer")
     if cycle_n < 5 or cycle_n % 2 == 0:
         raise ValueError("cycle_n must be an odd integer >= 5")
-    if block_k < 1 or block_k > 10:
-        raise ValueError("block_k must lie in [1, 10]")
+    if block_k < 1 or block_k > 5:
+        raise ValueError("block_k must lie in [1, 5]")
 
     alpha_single = (cycle_n - 1) // 2
     cos_pi_n = math.cos(math.pi / cycle_n)
@@ -127,7 +127,7 @@ def evaluate_odd_cycle_slider(
             4: 108.0 ** (1.0 / 4.0),
             5: 367.0 ** (1.0 / 5.0),
         }
-        lower_rate = c7_rates.get(block_k, 367.0 ** (1.0 / 5.0))
+        lower_rate = c7_rates[block_k]
         status_label = "OPEN PROBLEM (3.257866 <= Theta(C_7) <= 3.317667)"
     else:
         witness = SQUARE_WITNESSES.get(cycle_n)
@@ -245,14 +245,25 @@ def verify_c7_open_gap() -> dict[str, Any]:
     c7_sq_independent = is_strong_product_independent(7, C7_SQ_WITNESS)
     theta_c7 = (7.0 * math.cos(math.pi / 7.0)) / (1.0 + math.cos(math.pi / 7.0))
     polak_schrijver_lower = 367.0 ** (1.0 / 5.0)
+    sqrt_10_6 = round(math.sqrt(10.0), 6)
+    ps_6 = round(polak_schrijver_lower, 6)
+    th7_6 = round(theta_c7, 6)
+    gap_6 = round(theta_c7 - polak_schrijver_lower, 6)
     return {
         "c7_sq_witness_size": len(C7_SQ_WITNESS),
         "c7_sq_independent": c7_sq_independent,
-        "sqrt_10": round(math.sqrt(10.0), 6),
-        "polak_schrijver_367_fifth_root": round(polak_schrijver_lower, 6),
-        "lovasz_theta_c7": round(theta_c7, 6),
-        "open_gap_width": round(theta_c7 - polak_schrijver_lower, 6),
-        "c7_ok": c7_sq_independent and len(C7_SQ_WITNESS) == 10 and polak_schrijver_lower < theta_c7,
+        "sqrt_10": sqrt_10_6,
+        "polak_schrijver_367_fifth_root": ps_6,
+        "lovasz_theta_c7": th7_6,
+        "open_gap_width": gap_6,
+        "c7_ok": (
+            c7_sq_independent
+            and len(C7_SQ_WITNESS) == 10
+            and sqrt_10_6 == 3.162278
+            and ps_6 == 3.257866
+            and th7_6 == 3.317667
+            and gap_6 == 0.059801
+        ),
     }
 
 
@@ -426,18 +437,22 @@ def verify_haemers_schlafli_separation(planted_defect: bool = False) -> dict[str
 
 
 def _check_bounds_rejections() -> bool:
-    for kw in (
-        dict(cycle_n=4, block_k=2),
-        dict(cycle_n=6, block_k=2),
-        dict(cycle_n=3, block_k=2),
-        dict(cycle_n=5, block_k=0),
-        dict(cycle_n=5, block_k=11),
-    ):
+    cases: tuple[tuple[dict[str, Any], str], ...] = (
+        (dict(cycle_n=True, block_k=2), "cycle_n must be an integer"),
+        (dict(cycle_n=5, block_k=False), "block_k must be an integer"),
+        (dict(cycle_n=4, block_k=2), "odd integer >= 5"),
+        (dict(cycle_n=6, block_k=2), "odd integer >= 5"),
+        (dict(cycle_n=3, block_k=2), "odd integer >= 5"),
+        (dict(cycle_n=5, block_k=0), "block_k must lie in [1, 5]"),
+        (dict(cycle_n=5, block_k=6), "block_k must lie in [1, 5]"),
+    )
+    for kw, expected_msg in cases:
         try:
             evaluate_odd_cycle_slider(**kw)
             return False
-        except ValueError:
-            pass
+        except ValueError as exc:
+            if expected_msg not in str(exc):
+                return False
     return True
 
 
@@ -451,19 +466,40 @@ def run_verification(planted_defect: bool = False) -> dict[str, Any]:
     c7_gap = verify_c7_open_gap()
     haemers = verify_haemers_schlafli_separation(planted_defect=planted_defect)
 
+    expected_k2_table = {
+        5: (2, 2.236068, 2.5, 3, 2.236068),
+        7: (3, 3.317667, 3.5, 4, 3.162278),
+        9: (4, 4.360090, 4.5, 5, 4.242641),
+        11: (5, 5.386303, 5.5, 6, 5.196152),
+        13: (6, 6.404169, 6.5, 7, 6.244998),
+    }
     sandwich_strict = all(
         row["alpha_single"] < row["lovasz_theta"] < row["fractional_alpha_star"] < row["clique_cover_chi_bar"]
+        and (
+            row["alpha_single"],
+            row["lovasz_theta"],
+            row["fractional_alpha_star"],
+            row["clique_cover_chi_bar"],
+            row["best_lower_rate"],
+        )
+        == expected_k2_table[row["cycle_n"]]
         for row in odd_cycle_table
     )
 
     checks = {
         "odd_cycle_strict_sandwich": sandwich_strict,
         "c5_umbrella_and_5_codeword_product": c5_umbrella["umbrella_ok"],
-        "c5_theta_equals_sqrt_5": abs(c5_slider["lovasz_theta"] - math.sqrt(5.0)) < 1e-5
-        and abs(c5_slider["best_lower_rate"] - math.sqrt(5.0)) < 1e-5,
+        "c5_theta_equals_sqrt_5": c5_slider["lovasz_theta"] == 2.236068
+        and c5_slider["best_lower_rate"] == 2.236068
+        and c5_slider["open_gap"] == 0.0,
         "all_odd_cycle_square_witnesses_beat_alpha": square_witnesses["all_square_witnesses_ok"],
         "all_odd_cycle_gram_matrices_psd": all(g["gram_psd_ok"] for g in gram_checks),
-        "c7_open_gap_3_257866_to_3_317667": c7_gap["c7_ok"] and c7_slider["best_lower_rate"] < c7_slider["lovasz_theta"],
+        "c7_open_gap_3_257866_to_3_317667": (
+            c7_gap["c7_ok"]
+            and c7_slider["best_lower_rate"] == 3.257866
+            and c7_slider["lovasz_theta"] == 3.317667
+            and c7_slider["open_gap"] == 0.059801
+        ),
         "haemers_schlafli_srg_27_10_1_5_and_rank_7": haemers["haemers_ok"],
         "invalid_inputs_raise_value_error": _check_bounds_rejections(),
     }

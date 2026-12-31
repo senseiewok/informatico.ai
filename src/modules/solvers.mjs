@@ -9,8 +9,12 @@
 const SVG_NS = "http://www.w3.org/2000/svg";
 const ARCH_LANG_LISTENERS = new WeakMap();
 const ARCH_LANG_OBSERVERS = new WeakMap();
+const MATH_LANG_LISTENERS = new WeakMap();
+const MATH_LANG_OBSERVERS = new WeakMap();
 const ENG_LANG_LISTENERS = new WeakMap();
 const ENG_LANG_OBSERVERS = new WeakMap();
+const PHYS_LANG_LISTENERS = new WeakMap();
+const PHYS_LANG_OBSERVERS = new WeakMap();
 
 function createSvgNode(tag, attrs = {}, text = "") {
   const el = document.createElementNS(SVG_NS, tag);
@@ -3213,7 +3217,7 @@ export function initPlateSolvers(scope = document) {
     archLoadInput.addEventListener("input", updateArch);
     const refreshBilingualArch = () => {
       const active = getActiveSlug() || "a01";
-      if (active === "a03" || active === "a04" || active === "a05" || active === "a07" || active === "a09" || active === "a11" || active === "a13" || active === "a18" || active === "a19") {
+      if (active === "a03" || active === "a04" || active === "a05" || active === "a07" || active === "a09" || active === "a11" || active === "a12" || active === "a13" || active === "a18" || active === "a19") {
         updateArch();
       }
     };
@@ -3248,6 +3252,7 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a09" ||
       initArchSlug === "a10" ||
       initArchSlug === "a11" ||
+      initArchSlug === "a12" ||
       initArchSlug === "a13" ||
       initArchSlug === "a17" ||
       initArchSlug === "a18" ||
@@ -4166,7 +4171,8 @@ export function initPlateSolvers(scope = document) {
       if (slug === "m13") {
         // Folio M.13: Shannon Zero-Error Capacity & Lovasz Theta Sandwich on Odd Cycles C_n
         // (parity with skills/math/m13/verify_m13_shannon_capacity.py).
-        const docLang = ((document.documentElement && document.documentElement.getAttribute("lang")) || "").toLowerCase();
+        const m13Doc = (typeof scope !== "undefined" && scope?.ownerDocument) || document;
+        const docLang = ((m13Doc.documentElement && m13Doc.documentElement.getAttribute("lang")) || "").toLowerCase();
         const isEs = docLang.startsWith("es");
         const rawN = Math.round(v0);
         const n = rawN >= 5 ? (rawN % 2 === 1 ? rawN : rawN + 1) : 5;
@@ -4696,7 +4702,14 @@ export function initPlateSolvers(scope = document) {
 
         if (pLabel) pLabel.textContent = `δ = ${dStr}`;
         if (cLabel) cLabel.textContent = `σ = ${sStr}`;
-        if (inlineP) inlineP.textContent = `δ = ${dStr}`;
+        if (inlineP) {
+          inlineP.textContent = `δ = ${dStr}`;
+          inlineP.setAttribute("aria-valuenow", dStr);
+          inlineP.setAttribute(
+            "aria-valuetext",
+            isEs ? `Ancho del tubo de Kakeya δ = ${dStr}` : `Kakeya tube width δ = ${dStr}`
+          );
+        }
 
         const fmtComma = (num) => Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         const dirScale = Math.floor(1000000 / (dMilli * dMilli));
@@ -4767,22 +4780,25 @@ export function initPlateSolvers(scope = document) {
     mathClauseInput.addEventListener("input", updateMath);
     const refreshBilingualMath = () => {
       const active = getActiveSlug() || "m01";
-      if (active === "m01" || active === "m06" || active === "m09" || active === "m11") updateMath();
+      if (active === "m01" || active === "m06" || active === "m09" || active === "m11" || active === "m13") updateMath();
     };
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      const prevFn = MATH_LANG_LISTENERS.get(window);
+      if (prevFn && typeof window.removeEventListener === "function") {
+        window.removeEventListener("tp-lang-change", prevFn);
+      }
       window.addEventListener("tp-lang-change", refreshBilingualMath);
+      MATH_LANG_LISTENERS.set(window, refreshBilingualMath);
     }
-    if (
-      typeof MutationObserver === "function" &&
-      document.documentElement &&
-      document.documentElement.nodeType === 1 &&
-      (!document.documentElement.dataset || document.documentElement.dataset.tpMathLangObserved !== "true")
-    ) {
-      if (document.documentElement.dataset) document.documentElement.dataset.tpMathLangObserved = "true";
-      new MutationObserver(refreshBilingualMath).observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["lang"],
-      });
+    const mathDocEl = (scope?.ownerDocument || document)?.documentElement;
+    if (typeof MutationObserver === "function" && mathDocEl && mathDocEl.nodeType === 1) {
+      const prevObs = MATH_LANG_OBSERVERS.get(mathDocEl);
+      if (prevObs && typeof prevObs.disconnect === "function") {
+        prevObs.disconnect();
+      }
+      const obs = new MutationObserver(refreshBilingualMath);
+      obs.observe(mathDocEl, { attributes: true, attributeFilter: ["lang"] });
+      MATH_LANG_OBSERVERS.set(mathDocEl, obs);
     }
     if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m06" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m09" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
@@ -5981,7 +5997,7 @@ export function initPlateSolvers(scope = document) {
       ENG_LANG_OBSERVERS.set(engDocEl, obs);
     }
     const initEngSlug = getActiveSlug() || "e01";
-    if (["e01", "e08", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e04" || initEngSlug === "e07" || initEngSlug === "e09") updateEng();
+    if (["e01", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e08" || initEngSlug === "e03" || initEngSlug === "e04" || initEngSlug === "e07" || initEngSlug === "e09") updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)
@@ -6851,9 +6867,17 @@ export function initPlateSolvers(scope = document) {
       }
 
       const modelTag = isEs ? "modelo" : "model";
-      if (atpOut) atpOut.textContent = `${aAtp.toFixed(1)} k_B T`;
+      const aStr = aAtp.toFixed(1);
+      if (atpOut) atpOut.textContent = `${aStr} k_B T`;
       if (vmOut) vmOut.textContent = `${vmMv.toFixed(0)} mV`;
-      if (inlineAtp) inlineAtp.textContent = `A_ATP = ${aAtp.toFixed(1)} k_B T`;
+      if (inlineAtp) {
+        inlineAtp.textContent = `A_ATP = ${aStr} k_B T`;
+        inlineAtp.setAttribute("aria-valuenow", aStr);
+        inlineAtp.setAttribute(
+          "aria-valuetext",
+          isEs ? `Afinidad química A_ATP = ${aStr} k_B T` : `Chemical drive affinity A_ATP = ${aStr} k_B T`
+        );
+      }
 
       if (isEq || rDf === null || qTur === null) {
         if (effOut) effOut.textContent = `${etaC.toFixed(3)} (${isEs ? "equilibrio" : "equilibrium"}, J_prod = ${jProd.toFixed(3)} s⁻¹, ${modelTag})`;
@@ -6893,12 +6917,27 @@ export function initPlateSolvers(scope = document) {
     };
     physAtpInput.addEventListener("input", updatePhys);
     physVmInput.addEventListener("input", updatePhys);
+    const refreshBilingualPhys = () => {
+      const curPhysSlug = getActiveSlug();
+      if (curPhysSlug === "p01" || curPhysSlug === "p02" || curPhysSlug === "p03" || curPhysSlug === "p04" || curPhysSlug === "p10" || curPhysSlug === "p11") updatePhys();
+    };
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      const prevFn = PHYS_LANG_LISTENERS.get(window);
+      if (prevFn && typeof window.removeEventListener === "function") {
+        window.removeEventListener("tp-lang-change", prevFn);
+      }
+      window.addEventListener("tp-lang-change", refreshBilingualPhys);
+      PHYS_LANG_LISTENERS.set(window, refreshBilingualPhys);
+    }
     const physLangRoot = (scope?.ownerDocument || document)?.documentElement;
     if (typeof MutationObserver === "function" && physLangRoot && typeof physLangRoot.nodeType === "number") {
-      new MutationObserver(() => {
-        const curPhysSlug = getActiveSlug();
-        if (curPhysSlug === "p01" || curPhysSlug === "p02" || curPhysSlug === "p03" || curPhysSlug === "p04" || curPhysSlug === "p10" || curPhysSlug === "p11") updatePhys();
-      }).observe(physLangRoot, { attributes: true, attributeFilter: ["lang"] });
+      const prevObs = PHYS_LANG_OBSERVERS.get(physLangRoot);
+      if (prevObs && typeof prevObs.disconnect === "function") {
+        prevObs.disconnect();
+      }
+      const obs = new MutationObserver(refreshBilingualPhys);
+      obs.observe(physLangRoot, { attributes: true, attributeFilter: ["lang"] });
+      PHYS_LANG_OBSERVERS.set(physLangRoot, obs);
     }
     const initPhysSlug = getActiveSlug() || "p01";
     if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p03" || initPhysSlug === "p04" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p10" || initPhysSlug === "p11" || initPhysSlug === "p13") updatePhys();

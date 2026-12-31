@@ -175,24 +175,30 @@ class M13SolverAndGroundingParityTests(unittest.TestCase):
             self.v.evaluate_odd_cycle_slider(cycle_n=4, block_k=2)
         with self.assertRaisesRegex(ValueError, r"odd integer >= 5"):
             self.v.evaluate_odd_cycle_slider(cycle_n=3, block_k=2)
-        with self.assertRaisesRegex(ValueError, r"block_k must lie in \[1, 10\]"):
+        with self.assertRaisesRegex(ValueError, r"block_k must lie in \[1, 5\]"):
             self.v.evaluate_odd_cycle_slider(cycle_n=5, block_k=0)
-        with self.assertRaisesRegex(ValueError, r"block_k must lie in \[1, 10\]"):
-            self.v.evaluate_odd_cycle_slider(cycle_n=5, block_k=11)
+        with self.assertRaisesRegex(ValueError, r"block_k must lie in \[1, 5\]"):
+            self.v.evaluate_odd_cycle_slider(cycle_n=5, block_k=6)
 
     def test_js_python_solver_parity_en_and_es(self) -> None:
-        cases = [(5, 1), (5, 2), (5, 3), (7, 2), (7, 5), (9, 2), (11, 2), (13, 2)]
+        cases = [(5, 1), (5, 2), (5, 3), (7, 2), (7, 5), (9, 2), (9, 3), (11, 2), (13, 2)]
         expected_dots = {5: ("62", "152"), 7: ("136", "126"), 9: ("210", "98"), 11: ("284", "72"), 13: ("344", "50")}
         for n_val, k_val in cases:
             py = self.v.evaluate_odd_cycle_slider(cycle_n=n_val, block_k=k_val)
             en = _eval_js_m13(n_val, k_val, lang="en")
             es = _eval_js_m13(n_val, k_val, lang="es-MX")
 
+            expected_r2 = (
+                f"{py['alpha_single']} ≤ {py['lovasz_theta']:.4f} ≤ "
+                f"{py['fractional_alpha_star']:.3f} ≤ {py['clique_cover_chi_bar']}"
+            )
             self.assertEqual(en["pLabel"], f"n = {n_val}")
             self.assertEqual(en["cLabel"], f"k = {k_val}")
             self.assertEqual(en["ariaValueNow"], str(n_val))
             self.assertIn(f"{py['lovasz_theta']:.6f}", en["r0"])
             self.assertIn(f"{py['best_lower_rate']:.6f}", en["r1"])
+            self.assertEqual(en["r2"], expected_r2)
+            self.assertEqual(es["r2"], expected_r2)
             self.assertIn(f"{py['open_gap']:.6f}", en["r3"])
             self.assertEqual((en["dotCx"], en["dotCy"]), expected_dots[n_val])
             self.assertTrue(en["telemetry"].startswith("m13:"))
@@ -206,6 +212,101 @@ class M13SolverAndGroundingParityTests(unittest.TestCase):
             elif n_val > 5:
                 self.assertIn("BRECHA ABIERTA", es["r3"])
                 self.assertIn("OPEN GAP", en["r3"])
+
+    def test_init_plate_solvers_live_lang_toggle_and_remount_cleanup(self) -> None:
+        node = shutil.which("node")
+        if not node:
+            raise unittest.SkipTest("node not installed")
+        ids = [
+            "tp-math-prime", "tp-math-clause", "tp-math-prime-val", "tp-math-clause-val",
+            "tp-inline-prime", "tp-readout-barrier", "tp-readout-flux", "tp-readout-eth",
+            "tp-readout-qed-box", "tp-readout-qed", "tp-svg-math-point",
+        ]
+        harness = f"""
+class El {{
+  constructor(id, val = '') {{
+    this.id = id;
+    this.value = val;
+    this.textContent = '';
+    this.dataset = {{}};
+    this.attrs = {{}};
+    this.listeners = {{}};
+  }}
+  addEventListener(ev, fn) {{ this.listeners[ev] = fn; }}
+  setAttribute(k, v) {{ this.attrs[k] = String(v); }}
+  getAttribute(k) {{ return this.attrs[k] ?? null; }}
+}}
+const activeObservers = new Set();
+globalThis.MutationObserver = class {{
+  constructor(cb) {{ this.cb = cb; }}
+  observe() {{ activeObservers.add(this); }}
+  disconnect() {{ activeObservers.delete(this); }}
+}};
+const langListeners = new Set();
+globalThis.window = {{
+  location: {{ pathname: '/math/m13/' }},
+  addEventListener(ev, fn) {{ if (ev === 'tp-lang-change') langListeners.add(fn); }},
+  removeEventListener(ev, fn) {{ if (ev === 'tp-lang-change') langListeners.delete(fn); }},
+}};
+const sharedDocEl = new El('html');
+sharedDocEl.nodeType = 1;
+sharedDocEl.setAttribute('lang', 'en');
+const {{ initPlateSolvers }} = await import({json.dumps(SOLVERS_JS.resolve().as_uri())});
+
+// First mount m01 with N = 2, then remount m13 with n = 7, k = 5 on the same window/documentElement
+let slug = 'm01';
+const m01Nodes = Object.fromEntries({json.dumps(ids)}.map((id) => [id, new El(id)]));
+m01Nodes['tp-math-prime'].value = '5';
+m01Nodes['tp-math-clause'].value = '2';
+globalThis.document = {{
+  documentElement: sharedDocEl,
+  body: {{ dataset: {{}}, getAttribute: (k) => (k === 'data-folio-slug' ? slug : null) }},
+  addEventListener() {{}},
+  getElementById: (id) => m01Nodes[id] || null,
+  querySelector: (sel) => (sel === '[data-folio-slug]' ? {{ getAttribute: () => slug }} : null),
+  querySelectorAll: () => [],
+}};
+initPlateSolvers(globalThis.document);
+
+slug = 'm13';
+const nodes = Object.fromEntries({json.dumps(ids)}.map((id) => [id, new El(id)]));
+nodes['tp-math-prime'].value = '7';
+nodes['tp-math-clause'].value = '5';
+globalThis.document = {{
+  documentElement: sharedDocEl,
+  body: {{ dataset: {{}}, getAttribute: (k) => (k === 'data-folio-slug' ? slug : null) }},
+  addEventListener() {{}},
+  getElementById: (id) => nodes[id] || null,
+  querySelector: (sel) => (sel === '[data-folio-slug]' ? {{ getAttribute: () => slug }} : null),
+  querySelectorAll: () => [],
+}};
+initPlateSolvers(globalThis.document);
+const bootEn = [nodes['tp-readout-barrier'].textContent, nodes['tp-readout-flux'].textContent, nodes['tp-readout-qed'].textContent];
+sharedDocEl.setAttribute('lang', 'es-MX');
+for (const obs of [...activeObservers]) obs.cb();
+const toggledEs = [nodes['tp-readout-barrier'].textContent, nodes['tp-readout-flux'].textContent, nodes['tp-readout-qed'].textContent];
+sharedDocEl.setAttribute('lang', 'en');
+for (const fn of [...langListeners]) fn();
+const backEn = [nodes['tp-readout-barrier'].textContent, nodes['tp-readout-flux'].textContent, nodes['tp-readout-qed'].textContent];
+console.log(JSON.stringify({{ bootEn, toggledEs, backEn, listeners: langListeners.size, observers: activeObservers.size }}));
+"""
+        proc = subprocess.run(
+            [node, "--input-type=module", "-e", harness],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        out = json.loads(proc.stdout.strip())
+        self.assertEqual(out["listeners"], 1)
+        self.assertEqual(out["observers"], 1)
+        self.assertIn("upper bound ϑ(C_7)", out["bootEn"][0])
+        self.assertIn("3.257866 at n = 7, k = 5", out["bootEn"][1])
+        self.assertIn("OPEN GAP", out["bootEn"][2])
+        self.assertIn("cota superior ϑ(C_7)", out["toggledEs"][0])
+        self.assertIn("3.257866 en n = 7, k = 5", out["toggledEs"][1])
+        self.assertIn("BRECHA ABIERTA", out["toggledEs"][2])
+        self.assertEqual(out["backEn"], out["bootEn"])
 
 
 if __name__ == "__main__":

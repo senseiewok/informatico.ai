@@ -168,8 +168,24 @@ class E09SolverAndGroundingParityTests(unittest.TestCase):
 
         normal = self.v.run_verification(planted_defect=False)
         self.assertEqual(normal["status"], "PASS")
+        self.assertTrue(all(c["ok"] for c in normal["checks"]))
         planted = self.v.run_verification(planted_defect=True)
         self.assertEqual(planted["status"], "FAIL")
+        failed_names = {c["check"] for c in planted["checks"] if not c["ok"]}
+        passed_names = {c["check"] for c in planted["checks"] if c["ok"]}
+        expected_failed = {
+            "default_benchmark_closure_cubic_flow_and_surrogate",
+            "window_boundary_and_walkthrough_benchmarks",
+            "full_domain_monotonicity_and_cubic_flow_dominance",
+        }
+        expected_passed = {
+            "lucas_washburn_slit_vs_cylindrical_and_rk4_convergence",
+            "closure_ode_rk4_fourth_order_convergence",
+            "boundary_rounding_strict_inequality",
+            "strict_input_domain_validation",
+        }
+        self.assertEqual(failed_names, expected_failed)
+        self.assertEqual(passed_names, expected_passed)
 
         opt_proc = subprocess.run(
             [sys.executable, "-O", "-X", "utf8", str(VERIFIER), "--planted-defect"],
@@ -180,7 +196,12 @@ class E09SolverAndGroundingParityTests(unittest.TestCase):
             check=False,
         )
         self.assertNotEqual(opt_proc.returncode, 0)
-        self.assertEqual(json.loads(opt_proc.stdout)["status"], "FAIL")
+        opt_payload = json.loads(opt_proc.stdout)
+        self.assertEqual(opt_payload["status"], "FAIL")
+        self.assertEqual(
+            {c["check"] for c in opt_payload["checks"] if not c["ok"]},
+            expected_failed,
+        )
 
     def test_node_js_solver_matches_python_verifier_across_grid_clamps_and_bilingual_toggle(self) -> None:
         js_src = SOLVERS_MJS.read_text(encoding="utf-8")
@@ -475,7 +496,13 @@ console.log(JSON.stringify(out));
         self.assertIn('id="tp-e09-heal-curve"', en_txt)
         self.assertIn('id="tp-e09-leak-curve"', en_txt)
         self.assertIn('id="tp-e09-limit-line"', en_txt)
+        ref_svg = self.v.evaluate_e09_state(0.30, 1.20)
+        self.assertIn(f'd="{ref_svg["heal_curve_d"]}"', en_txt)
+        self.assertIn(f'd="{ref_svg["leak_curve_d"]}"', en_txt)
+        self.assertIn(f'cx="{ref_svg["op_dot_cx"]}" cy="{ref_svg["op_dot_cy"]}"', en_txt)
+        self.assertIn(f'x1="{ref_svg["limit_line_x"]}"', en_txt)
         self.assertIn("Cierre de fisura por calcita (modelo, η_seal)", es_txt)
+        self.assertIn("Monografía independiente de materiales civiles", es_txt)
         self.assertNotIn("Igual que una cortadura activa plaquetas", es_txt)
 
         # Both HTMLParser <p> words and test_informatico_public regex words must shrink vs baselines

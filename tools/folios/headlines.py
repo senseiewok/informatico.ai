@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Plain headlines for the 74 essays a first-time reader meets on a card (magazine pass, phase 3, 2026-11-28).
+"""Plain headlines for the 83 essays a first-time reader meets on a card (magazine pass, phase 3, 2026-11-28).
 
-One entry per essay: 60 pillar essays (E, A, P, M), 6 open-problem essays (B) and 8 toolbox guides (X). The
+One entry per essay: 69 pillar essays (E, A, P, M), 6 open-problem essays (B) and 8 toolbox guides (X). The
 classics, the Time & Gravity steps and the cross-scale essays keep their own titles and have no entry here.
 
 Each entry holds four fields:
@@ -322,14 +322,26 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "p06": {
         "headline_en": "The garden hose that glides through bamboo",
         "headline_es": "La manguera que se desliza entre los bambúes",
-        "support_en": "But if you carry a fifty-foot flexible garden hose and pull it along its length, it glides through the exact same bamboo grove with ease.",
-        "support_es": "la manguera se desliza sin esfuerzo entre los mismos bambúes, doblando alrededor de cada obstáculo y siguiendo su propia trayectoria.",
+        "support_en": (
+            "Picture walking into a dense bamboo grove with two tools.",
+            "Now pull a fifty-foot flexible garden hose along its own length, letting it bend around every stalk and follow the trail of its leading end straight through the grove.",
+        ),
+        "support_es": (
+            "Imagina entrar a un bosque tupido de bambú con dos herramientas.",
+            "Ahora jala una manguera de jardín flexible de quince metros a lo largo, dejando que rodee cada tallo y siga el rastro de su punta hasta cruzar el bosque.",
+        ),
     },
     "p07": {
         "headline_en": "Why race cars stick to the road",
         "headline_es": "Por qué un auto de carreras se pega al suelo",
-        "support_en": "Fast-moving air creates low pressure, creating a strong suction that pulls the tires firmly into the asphalt.",
-        "support_es": "Cuando el aire viaja más rápido, su presión cae en picada y crea una poderosa succión que pega las llantas al suelo.",
+        "support_en": (
+            "Think of a modern race car as an upside-down airplane that hugs the highway.",
+            "Fast-moving air creates low pressure, pulling the tires firmly into the asphalt.",
+        ),
+        "support_es": (
+            "Imagina un auto de carreras moderno como un avión que vuela de cabeza sobre el asfalto.",
+            "El aire rápido baja su presión y crea succión que pega las llantas al pavimento.",
+        ),
     },
     "p08": {
         "headline_en": "The color that changes as you walk past",
@@ -449,7 +461,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "When you want zero mistakes, you must skip neighbors and pick letters that do not overlap at the receiver.",
         "support_es": (
             "Imagina un canal ruidoso donde cada letra enviada puede confundirse con sus letras vecinas.",
-            "Si desean transmitir sin un solo error, deben evitar vecinos contiguos.",
+            "Si deseas transmitir sin un solo error, debes evitar vecinos contiguos.",
         ),
     },
     "m14": {

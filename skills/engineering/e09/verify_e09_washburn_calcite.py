@@ -320,27 +320,67 @@ def evaluate_e09_state(
     }
 
 
+def _check_input_rejections() -> bool:
+    cases: tuple[tuple[Any, tuple[Any, ...], dict[str, Any], str], ...] = (
+        (evaluate_e09_state, (True, 1.20), {}, "w0_mm must be a finite real number"),
+        (evaluate_e09_state, (math.nan, 1.20), {}, "w0_mm must be a finite real number"),
+        (evaluate_e09_state, (0.30, math.inf), {}, "k_heal must be a finite real number"),
+        (evaluate_e09_state, (0.05, 1.20), {}, "w0_mm must lie in [0.1, 0.8]"),
+        (evaluate_e09_state, (0.30, 0.30), {}, "k_heal must lie in [0.4, 2.2]"),
+        (lucas_washburn_depth_m, (0.30, 1.0), {"theta_deg": 90.0}, "theta_deg must lie in [0, 90)"),
+        (lucas_washburn_depth_m, (0.30, 1.0), {"geometry": "bad"}, "geometry must be 'cylindrical' or 'planar_slit'"),
+        (lucas_washburn_depth_m, (0.30, -0.1), {}, "t_s must be non-negative"),
+        (integrate_lucas_washburn_rk4, (0.30, 0.0, 1.0, 40), {}, "require 0 < t0_s < t1_s"),
+        (integrate_closure_ode_rk4, (0.30, 1.20), {"steps": 2}, "steps must be an integer >= 4"),
+        (cubic_parallel_plate_flow_ratio, (0.50, 0.30), {}, "require 0 <= w_rem_mm <= w0_mm"),
+    )
+    for fn, pos, kw, expected in cases:
+        try:
+            fn(*pos, **kw)
+            return False
+        except ValueError as exc:
+            if expected not in str(exc):
+                return False
+    return True
+
+
 def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     checks: list[dict[str, Any]] = []
 
     def record(name: str, ok: bool, detail: str) -> None:
         checks.append({"check": name, "ok": bool(ok), "detail": detail})
 
-    # 1. Default benchmark (w_0 = 0.30 mm, k_heal = 1.20x)
+    # 1. Default benchmark (w_0 = 0.30 mm, k_heal = 1.20x), bilingual readouts, and Plate A SVG geometry
     d0 = evaluate_e09_state(DEFAULT_W0_MM, DEFAULT_K_HEAL, planted_defect=planted_defect)
     record(
         "default_benchmark_closure_cubic_flow_and_surrogate",
-        abs(d0["w_rem_mm"] - 0.018) < 1e-12
+        abs(100.0869 / 2.71 - CALCITE_MOLAR_VOL_CM3_MOL) < 0.005
+        and abs(d0["w_rem_mm"] - 0.018) < 1e-12
         and abs(d0["eta_seal"] - 0.94) < 1e-12
         and abs(d0["flow_ratio"] - 2.16e-4) < 1e-15
         and abs(d0["flow_cut_pct"] - 99.9784) < 1e-10
         and abs(d0["stiffness_surrogate_pct"] - 96.4) < 1e-12
         and abs(d0["w_limit_mm"] - 0.45) < 1e-12
         and d0["sealed"] is True
-        and d0["readouts"][0] == "94.0% (w_rem = 0.018 mm, illustrative)"
-        and d0["readouts"][1] == "−99.98% (idealized smooth-plate w³)"
-        and d0["readouts"][2] == "96.4% (uncalibrated linear surrogate)"
-        and d0["readouts"][3] == "WITHIN MODEL WINDOW (w_0 ≤ 0.45 mm, illustrative)",
+        and d0["readouts"]
+        == (
+            "94.0% (w_rem = 0.018 mm, illustrative)",
+            "−99.98% (idealized smooth-plate w³)",
+            "96.4% (uncalibrated linear surrogate)",
+            "WITHIN MODEL WINDOW (w_0 ≤ 0.45 mm, illustrative)",
+        )
+        and d0["readouts_es"]
+        == (
+            "94.0% (w_rem = 0.018 mm, ilustrativo)",
+            "−99.98% (placas lisas ideales w³)",
+            "96.4% (sustituto lineal no calibrado)",
+            "DENTRO DEL MODELO (w_0 ≤ 0.45 mm, ilustrativo)",
+        )
+        and d0["op_dot_cx"] == "220.0"
+        and d0["op_dot_cy"] == "40.9"
+        and d0["limit_line_x"] == "340.0"
+        and d0["heal_curve_d"].startswith("M 60.0 32.0 ")
+        and d0["leak_curve_d"].startswith("M 60.0 180.0 "),
         f"w_rem={d0['w_rem_mm']:.4f} mm, eta={d0['eta_seal']*100:.2f}%, "
         f"flow_ratio={d0['flow_ratio']:.6e} (-{d0['flow_cut_pct']:.4f}%), S_model={d0['stiffness_surrogate_pct']:.2f}%",
     )
@@ -361,8 +401,8 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         "lucas_washburn_slit_vs_cylindrical_and_rk4_convergence",
         abs(ratio_slit_cyl - (2.0 / math.sqrt(3.0))) < 1e-12
         and abs(t_cov_cyl / t_cov_slit - (4.0 / 3.0)) < 1e-12
-        and 0.52 < t_cov_cyl < 0.54
-        and 0.39 < t_cov_slit < 0.41
+        and _js_to_fixed(t_cov_cyl, 2) == "0.53"
+        and _js_to_fixed(t_cov_slit, 2) == "0.40"
         and err_lw_200 < 1e-7
         and abs(rk_slit_200 - z_slit_1s) < 1e-7
         and 14.0 < lw_order < 18.0,
@@ -403,6 +443,7 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         "window_boundary_and_walkthrough_benchmarks",
         d_lim["sealed"] is True
         and abs(d_lim["eta_seal"] - (1.0 - 0.06 ** (2.0 / 3.0))) < 1e-12
+        and _js_to_fixed(d_lim["eta_seal"] * 100.0, 1) == "84.7"
         and abs(d_lim["flow_ratio"] - 0.0036) < 1e-12
         and _js_to_fixed(d_lim["flow_cut_pct"], 2) == "99.64"
         and d_wide["sealed"] is False
@@ -411,8 +452,12 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         and d_low_k["sealed"] is False
         and _js_to_fixed(d_low_k["eta_seal"] * 100.0, 1) == "69.0"
         and _js_to_fixed(d_low_k["flow_cut_pct"], 2) == "97.03"
+        and _js_to_fixed(d_low_k["stiffness_surrogate_pct"], 1) == "81.4"
+        and _js_to_fixed(d_low_k["w_limit_mm"], 2) == "0.19"
         and d_high_k["sealed"] is True
-        and _js_to_fixed(d_high_k["eta_seal"] * 100.0, 1) == "99.1",
+        and _js_to_fixed(d_high_k["eta_seal"] * 100.0, 1) == "99.1"
+        and _js_to_fixed(d_high_k["flow_cut_pct"], 2) == "100.00"
+        and _js_to_fixed(d_high_k["stiffness_surrogate_pct"], 1) == "99.4",
         f"at 0.45mm: eta={d_lim['eta_seal']*100:.2f}%, flow_cut={d_lim['flow_cut_pct']:.2f}%; "
         f"at 0.60mm: eta={d_wide['eta_seal']*100:.2f}%, flow_cut={d_wide['flow_cut_pct']:.2f}%",
     )
@@ -435,6 +480,11 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
         mono_ok,
         f"eta(w_0): {st_w[0]['eta_seal']*100:.1f}%->{st_w[-1]['eta_seal']*100:.1f}%; "
         f"eta(k_heal): {st_k[0]['eta_seal']*100:.1f}%->{st_k[-1]['eta_seal']*100:.1f}%",
+    )
+    record(
+        "strict_input_domain_validation",
+        _check_input_rejections(),
+        "boolean, NaN/Inf, and out-of-range aperture/activity/angle/step inputs rejected",
     )
 
     all_ok = all(c["ok"] for c in checks)

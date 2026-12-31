@@ -25,7 +25,7 @@ A plain-text companion to the essay at https://informatico.ai/math/m13/ (`M.13 �
 
 ## Reference values stated in the essay
 - **Lovász Theta Upper Bound ϑ(C_n)**: `2.236068 (closed Θ(C_5) = √5)`
-- **Best Block-k Rate α(C_n^k)^(1/k)**: `2.236068 at n = 5, k = 2`
+- **Block-k Rate Floor N_k^(1/k)**: `2.236068 at n = 5, k = 2`
 - **Sandwich: α · ϑ · α* · χ̄**: `2 ≤ 2.2361 ≤ 2.500 ≤ 3`
 - **Open Capacity Gap ϑ − Rate**: `0.000000 (CLOSED ON C_5)`
 

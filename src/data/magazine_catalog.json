@@ -1027,7 +1027,7 @@
         ],
         "lineage_mode": "CONTINUATION · Continues E.01 Capillary Percolation & E.07 Bridge Fatigue SHM",
         "title": "Autogenous Bacterial & Crystalline Self-Healing Concrete: Lucas–Washburn Capillary Imbibition, Fickian–Michaelis–Menten Calcite Precipitation & Ultrasonic Coda-Wave Digital Twins",
-        "subtitle": "An explanatory materials model continuing Folios E.01 and E.07, not a structural or concrete design method: how Bacillus spores and crystalline admixtures may deposit CaCO₃ in narrow cracks; no number here belongs on a real structure.",
+        "subtitle": "An explanatory materials model continuing Folios E.01 and E.07, not a structural or concrete design method: how Bacillus spores (via CaCO₃) and crystalline admixtures may seal narrow cracks; no number here belongs on a real structure.",
         "date_published": "2026-11-03",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
@@ -1117,14 +1117,14 @@
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (2026-11-14): Withdrew \"ACI 224R PASS\" and verification wording; labeled window, closure, and stiffness figures as model estimates; corrected Jonkers et al. (2010) attribution, opening history, and cubic-law arithmetic.",
-            "opus": "Review: DOIs checked in Crossref and Scite (2026-11-14); verify_e09_washburn_calcite.py checks Lucas–Washburn RK4, closure ODE, and cubic flow (durability not verified)."
+            "summary": "REV 1.1 (2026-11-14): Withdrew \"ACI 224R PASS\" and verification wording; labeled limit, closure, and stiffness as model values; replaced invented opening scene and Vitruvius/tobermorite claim; fixed \"999%\" error.",
+            "opus": "Review: DOIs checked in Crossref (2026-11-14) and Scite (2026-11-08), (0.018/0.30)^3 = 2.16e-4. 2026-12-28: added verify_e09_washburn_calcite.py, closure ODE, and live solver (durability untested)."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-03",
             "summary": "REV 1.0 (2026-11-03): Volume V monograph continuing E.01 & E.07 on Lucas-Washburn imbibition, Jonkers bacterial CaCO3 (DOI 10.1016/j.ecoleng.2008.12.036), and Coda-Wave Interferometry.",
-            "opus": "Arithmetic check of 1 - (0.018/0.30)^3 = 99.978%; earlier \"Verified\" label withdrawn in REV 1.1."
+            "opus": "2026-11-03 check: 1 - (0.018/0.30)^3 = 99.978% and molar volume balance; \"Verified\" withdrawn in REV 1.1 (model values)."
           }
         ],
         "volume": 5,
@@ -1141,7 +1141,7 @@
           "contrasting": 4,
           "unclassified": 32,
           "retracted": false,
-          "summary": "In the Scite index on 2026-11-08 (ML citation classification; Nicholson et al. 2021, DOI 10.1162/qss_a_00146), Jonkers et al. 2010 (DOI 10.1016/j.ecoleng.2008.12.036) had 1,593 citing publications (870 classified statements: 17 supporting, 817 mentioning, 4 contrasting, 32 unclassified) and no retraction notice; those counts describe that paper, not this untested teaching model."
+          "summary": "In the Scite index on 2026-11-08 (ML citation classification; Nicholson et al. 2021, DOI 10.1162/qss_a_00146), Jonkers et al. 2010 (DOI 10.1016/j.ecoleng.2008.12.036) had 1,593 citing publications (870 indexed statements: 17 supporting, 817 mentioning, 4 contrasting, 32 unclassified) and no retraction notice; those counts describe that paper, not this untested teaching model."
         },
         "headline": "Can dormant bacteria seal cracks in concrete?",
         "headline_es": "¿Pueden unas esporas sellar las fisuras del concreto?"
@@ -7742,7 +7742,7 @@
             "value": "2.236068 (closed Θ(C_5) = √5)"
           },
           {
-            "label": "Best Block-k Rate α(C_n^k)^(1/k)",
+            "label": "Block-k Rate Floor N_k^(1/k)",
             "value": "2.236068 at n = 5, k = 2"
           },
           {
@@ -7783,8 +7783,8 @@
           {
             "edition": "REV 1.0",
             "date": "2026-11-21",
-            "summary": "REV 1.0 (Published 2026-11-21): Volume VII Mathematics monograph continuing Folios M.03 & M.06 across Shannon (1956), Lovász (1979), Haemers (1979), Grötschel–Lovász–Schrijver (1981), Alon (1998), Bohman–Holzman (2003), and Polak–Schrijver (2019).",
-            "opus": "Verification note: all seven primary DOIs were checked against Crossref on 2026-11-21 with zero retraction notices; skills/math/m13/verify_m13_shannon_capacity.py recomputes odd-cycle bounds, the 3D C_5 umbrella, the 10-word C_7^2 packing, Gram PSD spectra, and exact rational rank 7 on the 27-vertex Schläfli complement."
+            "summary": "REV 1.0 (Published 2026-11-21): Volume VII Mathematics monograph continuing Folios M.03 & M.06 across Shannon (1956), Lovász (1979), Haemers (1979), Grötschel–Lovász–Schrijver (1981), Alon (1998), Vesel–Žerovnik (2002), Bohman–Holzman (2003), and Polak–Schrijver (2019).",
+            "opus": "Verification note: all eight primary DOIs checked in Crossref on 2026-11-21 (zero retractions); skills/math/m13/verify_m13_shannon_capacity.py recomputes odd-cycle bounds, 3D C_5 umbrella, 10-word C_7^2 packing, Gram PSD spectra, and exact rational rank 7 on the 27-vertex Schläfli complement."
           }
         ],
         "volume": 7,

@@ -101,7 +101,7 @@ FOLIO = {
     ],
     'readouts': [
         {'label': 'Lovász Theta Upper Bound ϑ(C_n)', 'value': '2.236068 (closed Θ(C_5) = √5)'},
-        {'label': 'Best Block-k Rate α(C_n^k)^(1/k)', 'value': '2.236068 at n = 5, k = 2'},
+        {'label': 'Block-k Rate Floor N_k^(1/k)', 'value': '2.236068 at n = 5, k = 2'},
         {'label': 'Sandwich: α · ϑ · α* · χ̄', 'value': '2 ≤ 2.2361 ≤ 2.500 ≤ 3'},
         {'label': 'Open Capacity Gap ϑ − Rate', 'value': '0.000000 (CLOSED ON C_5)'},
     ],
@@ -171,13 +171,12 @@ FOLIO = {
             'summary': (
                 'REV 1.0 (Published 2026-11-21): Volume VII Mathematics monograph continuing Folios M.03 & M.06 '
                 'across Shannon (1956), Lovász (1979), Haemers (1979), Grötschel–Lovász–Schrijver (1981), Alon (1998), '
-                'Bohman–Holzman (2003), and Polak–Schrijver (2019).'
+                'Vesel–Žerovnik (2002), Bohman–Holzman (2003), and Polak–Schrijver (2019).'
             ),
             'opus': (
-                'Verification note: all seven primary DOIs were checked against Crossref on 2026-11-21 with zero '
-                'retraction notices; skills/math/m13/verify_m13_shannon_capacity.py recomputes odd-cycle bounds, '
-                'the 3D C_5 umbrella, the 10-word C_7^2 packing, Gram PSD spectra, and exact rational rank 7 on the '
-                '27-vertex Schläfli complement.'
+                'Verification note: all eight primary DOIs checked in Crossref on 2026-11-21 (zero retractions); '
+                'skills/math/m13/verify_m13_shannon_capacity.py recomputes odd-cycle bounds, 3D C_5 umbrella, '
+                '10-word C_7^2 packing, Gram PSD spectra, and exact rational rank 7 on the 27-vertex Schläfli complement.'
             ),
         }
     ],
@@ -185,21 +184,7 @@ FOLIO = {
     'volume_code': 'VOL. 07',
     'reading_time': '11 MIN READ',
     'word_count': '2,650 WORDS',
-    'scite': {
-        'doi': '10.1109/TIT.1979.1055985',
-        'fetched_on': '2026-11-21',
-        'citing_publications': 1779,
-        'supporting': 15,
-        'mentioning': 1482,
-        'contrasting': 0,
-        'retracted': False,
-        'summary': (
-            'Scite Smart Citation Index entry for Lovasz 1979, "On the Shannon capacity of a graph" '
-            '(IEEE Transactions on Information Theory, DOI 10.1109/TIT.1979.1055985), fetched 2026-11-21: '
-            '1,779 citing publications (15 supporting, 1,482 mentioning, 0 contrasting) and zero retraction notices. '
-            'These counts describe that foundational paper, not this folio.'
-        ),
-    },
+    'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
@@ -207,21 +192,7 @@ LONGFORM_DATA = {
     'word_count': '2,650 WORDS',
     'parent_folios': ['M.03', 'M.06'],
     'lineage_mode': 'CONTINUATION · Extends M.03 Combinatorial Packing & M.06 Graph Complexity Bounds',
-    'scite': {
-        'doi': '10.1109/TIT.1979.1055985',
-        'fetched_on': '2026-11-21',
-        'citing_publications': 1779,
-        'supporting': 15,
-        'mentioning': 1482,
-        'contrasting': 0,
-        'retracted': False,
-        'summary': (
-            'Scite Smart Citation Index entry for Lovasz 1979, "On the Shannon capacity of a graph" '
-            '(IEEE Transactions on Information Theory, DOI 10.1109/TIT.1979.1055985), fetched 2026-11-21: '
-            '1,779 citing publications (15 supporting, 1,482 mentioning, 0 contrasting) and zero retraction notices. '
-            'These counts describe that foundational paper, not this folio.'
-        ),
-    },
+    'scite': dict(_SCITE),
     'act1_title': (
         'Act I — Five letters that blur into their neighbors'
     ),
@@ -234,7 +205,7 @@ LONGFORM_DATA = {
         'Yet Shannon found five two-letter pairs that never collide under neighbor blur. '
         'That extra fifth message lifted the zero-error rate above two per symbol. '
         'For twenty-three years, nobody knew whether longer blocks could beat the square root of five, '
-        'or how to set an upper ceiling on the ring. '
+        'or how to set a tight ceiling on the ring. '
         'Today that same open gap still blocks mathematicians on a seven-letter ring, where the true limit stays unsolved.'
     ),
     'act1_plain_bridge': (
@@ -310,8 +281,8 @@ LONGFORM_DATA = {
         'The first slider sets Odd Cycle Length from five to thirteen vertices, moving from the solved five-cycle '
         'to the open seven-cycle and longer rings. '
         'It updates the single-letter floor, fractional packing ceiling, clique cover, and Lovász spectral bound together. '
-        'The second slider sets Codeword Block Length from one to five symbols, tracking how longer blocks push '
-        'the zero-error rate per symbol toward the geometric cone ceiling.'
+        'The second slider sets Codeword Block Length from one to five symbols, tracking known rate floors '
+        '(C_n^2 × C_n product floors for n ≥ 9) below the cone ceiling.'
     ),
     'distill_diagram': {
         'analogy_title': 'Five Guests on Two Simultaneous Rounds',
@@ -463,7 +434,7 @@ DISPATCH = {
 
 META_3D = (
     'Odd-Cycle Zero-Error Capacity & Lovász Theta Sandwich Manifold',
-    'X: Odd Cycle Length n · Z: Block Length k · Y: Achievable Rate α(C_n^k)^(1/k) vs ϑ(C_n)',
+    'X: Odd Cycle Length n · Z: Block Length k · Y: Rate Floor N_k^(1/k) vs ϑ(C_n)',
 )
 
 ES_TRANSLATION = {
@@ -480,7 +451,7 @@ ES_TRANSLATION = {
     ),
     'plain_es': (
         'En palabras sencillas, imagina un canal ruidoso donde cada letra enviada puede confundirse con sus letras '
-        'vecinas. Si desean transmitir sin un solo error, deben evitar vecinos contiguos. En un círculo de cinco '
+        'vecinas. Si deseas transmitir sin un solo error, debes evitar vecinos contiguos. En un círculo de cinco '
         'letras, elegir letras sueltas permite apenas dos señales seguras. Al enviar pares de letras como palabras '
         'cortas, aparecen esquinas diagonales en una cuadrícula de veinticinco casillas. Cinco pares codificados '
         'quedan bien separados en lugar de cuatro. Ese quinto par eleva la tasa segura promedio por letra arriba de '
@@ -517,17 +488,17 @@ ES_TRANSLATION = {
      'Agrupar pares de letras parecería dar cuatro pares seguros. '
      'Sin embargo, Shannon halló cinco pares de dos letras que nunca chocan bajo la confusión vecinal. '
      'Ese mensaje extra elevó la tasa sin error por encima de dos por símbolo. '
-     'Durante veintitrés años, nadie supo si bloques más largos superarían la raíz de cinco ni cómo fijar un techo superior. '
+     'Durante veintitrés años, nadie supo si bloques más largos superarían la raíz de cinco ni cómo fijar un techo ajustado. '
      'Hoy esa misma brecha sigue abierta en un anillo de siete letras, cuyo límite exacto permanece sin resolver.'
  ),
  'act1_body_es': 'Shannon planteó este problema en su artículo de 1956 sobre capacidad de error cero (DOI 10.1109/TIT.1956.1056798). Dos símbolos comparten una arista en el grafo de confusibilidad cuando el canal puede llevar ambos a la misma salida. Los bloques sin error de longitud k son conjuntos independientes en el producto fuerte de k veces. Ningún par de palabras elegidas puede diferir solo por vecinos confusibles en cada posición. En el ciclo de cinco, los bloques de dos letras suben el conjunto seguro de dos a cinco. László Lovász (1979, DOI 10.1109/TIT.1979.1055985) construyó un cono ortonormal en espacio euclidiano que coincidió con el código de cinco pares y fijó la capacidad del ciclo de cinco.',
  'act1_stakes_es': 'Lovász preguntó si su techo theta iguala la capacidad de error cero en todo grafo y si la capacidad se multiplica entre grafos separados. Willem Haemers (1979, DOI 10.1109/TIT.1979.1056027) respondió negativamente con una cota de rango matricial sobre las veintisiete rectas de una superficie cúbica. Grötschel, Lovász y Schrijver (1981, DOI 10.1007/BF02579273) mostraron que theta es calculable en tiempo polinomial con el método del elipsoide, mientras la independencia exacta sigue siendo intratable. Bohman y Holzman (2003, DOI 10.1109/TIT.2002.808128) subieron las cotas inferiores en complementos de ciclos impares. Vesel y Žerovnik (2002, DOI 10.1016/S0020-0190(01)00229-0) y Polak y Schrijver (2019, DOI 10.1016/j.ipl.2018.11.006) elevaron la cota inferior del ciclo de siete sin cerrar la brecha hasta theta.',
  'pullquote_es': '"Agrupar en pares dos letras confundibles convierte un anillo de cinco puntos en cinco pares claros; sin embargo, en un anillo de siete puntos, más de sesenta años de combinatoria no han cerrado la brecha entre los códigos conocidos y el cono de Lovász."',
  'act2_analogy_es': 'Imagina cinco invitados en una mesa redonda donde quien habla opaca a sus dos vecinos. En una ronda, a lo sumo dos invitados no contiguos hablan sin choque. Haz dos rondas simultáneas para que cada mensaje sea un par de hablantes. Al escalonar quién habla en la primera y segunda ronda, cinco pares transmiten sin traslape vecinal en ambas rondas. Aquí termina la analogía: los asientos viven en rejillas enteras finitas que crecen exponencialmente con la longitud del bloque. El paraguas de Lovász acomoda vectores en espacio euclidiano continuo y la cota de Haemers cuenta rango lineal sobre un cuerpo.',
- 'act2_plain_primer_es': 'Esta mesa de trabajo expone dos controles discretos del problema de ciclos impares de Shannon. El primer deslizador fija la Longitud del Ciclo Impar de cinco a trece vértices, pasando del ciclo de cinco ya cerrado al ciclo abierto de siete y anillos más largos. Actualiza al instante el piso de una letra, el techo fraccionario, el cubrimiento por clicas y la cota espectral de Lovász. El segundo deslizador fija la Longitud del Bloque de uno a cinco símbolos, mostrando cómo los bloques largos acercan la tasa por símbolo al techo del cono geométrico.',
+ 'act2_plain_primer_es': 'Esta mesa de trabajo expone dos controles discretos del problema de ciclos impares de Shannon. El primer deslizador fija la Longitud del Ciclo Impar de cinco a trece vértices, pasando del ciclo de cinco ya cerrado al ciclo abierto de siete y anillos más largos. Actualiza al instante el piso de una letra, el techo fraccionario, el cubrimiento por clicas y la cota espectral de Lovász. El segundo deslizador fija la Longitud del Bloque de uno a cinco símbolos, siguiendo los pisos conocidos por símbolo (y productos C_n^2 × C_n para n ≥ 9) bajo el cono.',
  'act2_intuition_es': 'Para construir el sándwich α(G) ≤ Θ(G) ≤ ϑ(G) ≤ α*(G) ≤ χ̄(G), asigna a cada vértice i un vector unitario u_i ∈ ℝ^d con u_i · u_j = 0 en cada no arista (i, j). Sobre soportes unitarios c, define ϑ(G) = min_{c, {u_i}} max_i 1 / (c · u_i)². En cualquier conjunto independiente S, la ortogonalidad da ∑_{i ∈ S} (c · u_i)² ≤ ‖c‖² = 1, obligando a ϑ(G) ≥ α(G). Los productos tensoriales u_i ⊗ v_j preservan la ortogonalidad en G ⊠ H, así que ϑ(G ⊠ H) = ϑ(G) ϑ(H) y α(G^k)^(1/k) ≤ ϑ(G) para todo k. En C_5, cinco vectores en ℝ³ con cos²φ = 1/√5 hacen ortogonales a los no vecinos y fijan ϑ(C_5) = √5 ≈ 2.236068.',
  'act2_deepening_es': 'Para ciclos impares C_n (n ≥ 5), Lovász (1979, Teorema 9) obtuvo ϑ(C_n) desde los autovalores λ_m = 2 cos(2πm/n) de A(C_n). Con λ_min = −2 cos(π/n) en un ciclo regular k = 2, resulta ϑ(C_n) = −n λ_min / (2 − λ_min) = n cos(π/n) / [1 + cos(π/n)]. De forma equivalente, M = I + A(C_n) / [2 cos(π/n)] tiene diagonal unitaria, se anula en no aristas y tiene autovalores 1 + cos(2πm/n) / cos(π/n) ≥ 0, dando una factorización de Gram explícita. Haemers (1979) mostró que ϑ(G) no es ajustada en todo grafo. En el grafo de 27 rectas S_bar = SRG(27, 10, 1, 5), los autovalores {10¹, 1²⁰, (−5)⁶} dan ϑ(S_bar) = 9. Sin embargo, B = A(S_bar) − I se ajusta a S_bar con diagonal −1 y rango racional exacto 27 − 20 = 7, obligando a Θ(S_bar) ≤ 7 < 9 y Θ(S ⊠ S_bar) ≥ 27 > 3 × 7 ≥ Θ(S) Θ(S_bar).',
- 'act4_human_ai_es': 'La capacidad de error cero conecta la teoría de la información, la optimización semidefinida y la combinatoria extremal. El cono de Lovász convirtió un límite exponencial en un problema convexo resoluble en tiempo polinomial, guiando jerarquías semidefinidas en optimización y no localidad cuántica. La barrera de rango en 27 vértices de Haemers y la no aditividad de Alon muestran que ninguna relajación única captura toda obstrucción algebraica en códigos de bloques finitos.',
+ 'act4_human_ai_es': 'La capacidad de error cero une teoría de la información, optimización semidefinida y combinatoria extremal. El cono de Lovász volvió polinomial un límite exponencial, guiando jerarquías semidefinidas en optimización y no localidad cuántica. El rango 7 de Haemers y la no aditividad de Alon muestran que ninguna relajación única captura toda obstrucción algebraica en bloques finitos.',
  'act4_deepening_es': 'Bajo el marco Tier T0–T1 de este folio, α(C_5) < ϑ(C_5) = Θ(C_5) = √5, 367^(1/5) ≈ 3.257866 ≤ Θ(C_7) ≤ ϑ(C_7) ≈ 3.317667 y Θ(S_bar) ≤ 7 < 9 = ϑ(S_bar) se apoyan en teoremas publicados y verificación determinista racional y numérica. El valor exacto de Θ(C_7) sigue ABIERTO. Una cota superior algebraica menor que 3.317667 refutaría Θ(C_7) = ϑ(C_7); un conjunto independiente en C_7^k por encima de 3.257866 subiría la cota inferior. El verificador offline aplica un defecto implantado (i, i) en C_5^2 y una arista invertida en S_bar para que los testigos rotos fallen.',
  'disc_body_es': 'Emparejar dos símbolos permite que cinco palabras código libres de error quepan en un ciclo de cinco, cerrando Θ(C_5) = √5 a través del paraguas ortonormal de Lovász de 1979 (DOI 10.1109/TIT.1979.1055985). Sin embargo, la cota de rango 7 de Haemers en el complemento de Schläfli de 27 vértices (DOI 10.1109/TIT.1979.1056027) separa la capacidad de theta, y en C_7 la brecha [3.257866, 3.317667] (Polak & Schrijver 2019, DOI 10.1016/j.ipl.2018.11.006) permanece abierta.',
  'steps_es': [
@@ -554,7 +525,7 @@ ES_TRANSLATION = {
      'force_a_sub': 'Cota inferior combinatoria que asciende mediante códigos de bloque de letras múltiples (367 en C_7^5)',
      'force_b_title': 'Paraguas de Lovász y rango de Haemers',
      'force_b_sub': 'Techo de cono semidefinido continuo vs techo de rango de matriz de campo finito discreto',
-     'threshold_title': 'Cierra el sándwich de capacidad frente a la brecha abierta',
+     'threshold_title': 'Cierre del sándwich de capacidad frente a la brecha abierta',
      'threshold_pass': 'C_5 cerrado: el código inferior √5 coincide con el cono ϑ(C_5) en 2.236068',
      'threshold_fail': 'C_7 abierto: el código inferior 3.257866 permanece estrictamente por debajo del techo del cono 3.317667',
  },
