@@ -6618,35 +6618,84 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "p08") {
-        // Folio P.08 law: 2 d sqrt(n_f^2 - sin^2 θ_i) = m λ, read in second order (m = 2).
-        // The first slider is the viewing angle θ_i, the second the film thickness d.
-        const thetaDeg = Math.min(75.0, Math.max(0.0, v0));
-        const dNm = Math.min(360.0, Math.max(140.0, v1));
-        if (atpOut) atpOut.textContent = `θ_i = ${thetaDeg.toFixed(0)}°`;
-        if (vmOut) vmOut.textContent = `d_film = ${dNm.toFixed(0)} nm`;
-        if (inlineAtp) inlineAtp.textContent = `θ_i = ${thetaDeg.toFixed(0)}°`;
+        // Folio P.08 law: 2 d sqrt(n_f^2 - sin^2 θ_i) = m λ, read in second order (m = 2)
+        // (checked by skills/physics/p08/verify_p08_bragg_brdf.py).
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
+        const thetaDeg = Number.isFinite(raw0) ? Math.min(75.0, Math.max(0.0, raw0)) : 28.0;
+        const dNm = Number.isFinite(raw1) ? Math.min(360.0, Math.max(140.0, raw1)) : 240.0;
+        const round0 = (v) => String(Math.floor(v + 0.5 + 1e-12));
+        const round1Signed = (v) => {
+          const sign = v < 0 ? "-" : "";
+          const mag = Math.floor(Math.abs(v) * 10.0 + 0.5 + 1e-12) / 10.0;
+          return sign + mag.toFixed(1);
+        };
+        const thetaStr = round0(thetaDeg);
+        const dStr = round0(dNm);
+        if (atpOut) atpOut.textContent = `θ_i = ${thetaStr}°`;
+        if (vmOut) vmOut.textContent = `d_film = ${dStr} nm`;
+        if (inlineAtp) {
+          inlineAtp.textContent = `θ_i = ${thetaStr}°`;
+          inlineAtp.setAttribute("aria-valuenow", thetaStr);
+          inlineAtp.setAttribute(
+            "aria-valuetext",
+            isEs ? `Ángulo de visión incidente θ_i = ${thetaStr}°` : `Incident viewing angle θ_i = ${thetaStr}°`
+          );
+        }
         const nFilm = 2.45;
         const order = 2.0;
         const sinTheta = Math.sin((thetaDeg * Math.PI) / 180.0);
         const lam0 = (2.0 * dNm * nFilm) / order;
         const lamTheta = (2.0 * dNm * Math.sqrt(nFilm * nFilm - sinTheta * sinTheta)) / order;
         const dLam = lamTheta - lam0;
-        const dLamStr = Math.abs(dLam) < 0.05 ? "0.0" : dLam.toFixed(1).replace("-", "−");
-        const visible = lam0 >= 380.0 && lam0 <= 780.0;
-        if (effOut) effOut.textContent = `λ_peak = ${lam0.toFixed(0)} nm at 0° (m = 2)`;
-        if (ratioOut) ratioOut.textContent = `Δλ = ${dLamStr} nm (at θ_i = ${thetaDeg.toFixed(0)}°)`;
-        if (statusOut) statusOut.textContent = visible ? "PEAK IN VISIBLE BAND (MODEL)" : "PEAK OUTSIDE VISIBLE BAND (MODEL)";
-        const svgText = document.getElementById("tp-p08-lambda-text");
-        if (svgText) {
-          svgText.textContent = `Constructive Peak λ_peak = ${lam0.toFixed(0)} nm (m = 2) · Flop Shift Δλ = ${dLamStr} nm at ${thetaDeg.toFixed(0)}°`;
+        const lam0Str = round0(lam0);
+        const lamThetaStr = round1Signed(lamTheta);
+        const dLamStr = Math.abs(dLam) < 0.05 ? "0.0" : round1Signed(dLam).replace("-", "−");
+        const visible = lamTheta >= 380.0 && lamTheta <= 780.0;
+        if (effOut) {
+          effOut.textContent = isEs
+            ? `λ_peak = ${lam0Str} nm a 0° (m = 2)`
+            : `λ_peak = ${lam0Str} nm at 0° (m = 2)`;
         }
-        const rayIn = document.getElementById("tp-p08-ray-in");
-        const rayRef1 = document.getElementById("tp-p08-ray-ref1");
-        const rayRef2 = document.getElementById("tp-p08-ray-ref2");
+        if (ratioOut) {
+          ratioOut.textContent = isEs
+            ? `Δλ = ${dLamStr} nm (a θ_i = ${thetaStr}°)`
+            : `Δλ = ${dLamStr} nm (at θ_i = ${thetaStr}°)`;
+        }
+        if (outR2) {
+          outR2.textContent = isEs
+            ? "F ≈ 0.18 (valor ilustrativo fijo) · GGX α_r = 0.04"
+            : "F ≈ 0.18 (fixed illustrative value) · GGX α_r = 0.04";
+        }
+        if (statusOut) {
+          statusOut.textContent = isEs
+            ? (visible ? "PICO EN BANDA VISIBLE (MODELO)" : "PICO FUERA DE BANDA VISIBLE (MODELO)")
+            : (visible ? "PEAK IN VISIBLE BAND (MODEL)" : "PEAK OUTSIDE VISIBLE BAND (MODEL)");
+        }
+        const statusBox = findEl("out-status-box");
+        if (statusBox) statusBox.setAttribute("data-alert", visible ? "false" : "true");
+        const layerText = findEl("tp-p08-layer-text");
+        if (layerText) {
+          layerText.textContent = isEs
+            ? `Capa dieléctrica TiO₂ (n_f = 2.45 · d_film = ${dStr} nm)`
+            : `TiO₂ Dielectric Layer (n_f = 2.45 · d_film = ${dStr} nm)`;
+        }
+        const svgText = findEl("tp-p08-lambda-text");
+        if (svgText) {
+          svgText.textContent = isEs
+            ? `Pico λ(0°) = ${lam0Str} nm → λ(${thetaStr}°) = ${lamThetaStr} nm (m = 2 · Δλ = ${dLamStr} nm)`
+            : `Peak λ(0°) = ${lam0Str} nm → λ(${thetaStr}°) = ${lamThetaStr} nm (m = 2 · Δλ = ${dLamStr} nm)`;
+        }
+        const rayIn = findEl("tp-p08-ray-in");
+        const rayRef1 = findEl("tp-p08-ray-ref1");
+        const rayRef2 = findEl("tp-p08-ray-ref2");
         const dx = 18.0 + 78.0 * sinTheta;
         if (rayIn) rayIn.setAttribute("x1", (155.0 - dx).toFixed(1));
         if (rayRef1) rayRef1.setAttribute("x2", (155.0 + dx).toFixed(1));
         if (rayRef2) rayRef2.setAttribute("x2", (221.0 + dx).toFixed(1));
+        syncSvgStageTelemetry("p08", `λ(${thetaStr}°) = ${lamThetaStr} nm (Δλ = ${dLamStr} nm)`);
         return;
       }
       if (slug === "p09") {
@@ -7110,7 +7159,7 @@ export function initPlateSolvers(scope = document) {
     physVmInput.addEventListener("input", updatePhys);
     const refreshBilingualPhys = () => {
       const curPhysSlug = getActiveSlug();
-      if (curPhysSlug === "p01" || curPhysSlug === "p02" || curPhysSlug === "p03" || curPhysSlug === "p04" || curPhysSlug === "p10" || curPhysSlug === "p11") updatePhys();
+      if (curPhysSlug === "p01" || curPhysSlug === "p02" || curPhysSlug === "p03" || curPhysSlug === "p04" || curPhysSlug === "p08" || curPhysSlug === "p10" || curPhysSlug === "p11") updatePhys();
     };
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       const prevFn = PHYS_LANG_LISTENERS.get(window);

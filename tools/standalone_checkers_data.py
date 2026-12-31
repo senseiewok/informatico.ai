@@ -733,6 +733,17 @@ CHECKERS: dict[str, dict] = {
             ("tunneling correction, deuterium", "1.50", "default_h_310k.kappa_tun_d", "{:.2f}"),
         ],
     },
+    "skills/physics/p08/verify_p08_bragg_brdf.py": {
+        "title": 'Electromagnetic Color Wave Physics: Bragg Thin-Film Interference, Gonioapparent Automotive Pearlescence & Barragán Stucco Optics',
+        "page": "physics/p08/",
+        "expected": [
+            ("second-order peak wavelength at 0°, d = 240 nm (nm)", "588", "default_summary.lam0_nm", "{:.0f}"),
+            ("angular color-flop blue shift at 28° (nm)", "-10.9", "default_summary.delta_lambda_28_nm", "{:.1f}"),
+            ("second-order peak at d = 160 nm (nm)", "392", "default_summary.lam_160_0deg_nm", "{:.0f}"),
+            ("rounded second-order peak at d = 310 nm (nm)", "760", "default_summary.lam_310_0deg_rounded_nm", "{}"),
+            ("normal-incidence air–TiO₂ Fresnel reflectance F_0", "0.18", "default_summary.fresnel_air_tio2_f0", "{:.2f}"),
+        ],
+    },
     "skills/physics/p10/verify_p10_haldane_chern.py": {
         "title": 'Topological Photonics, Haldane–Raghu Photonic Chern Insulators, Berry Curvature & Backscatter-Free Chiral Edge Waveguides',
         "page": "physics/p10/",

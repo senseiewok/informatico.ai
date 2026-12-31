@@ -1674,8 +1674,8 @@ function p08(pg) {
     const domEn = isRed ? "Red reinforces" : isGreen ? "Green reinforces" : "Blue-violet reinforces";
     const domEs = isRed ? "Se refuerza el rojo" : isGreen ? "Se refuerza el verde" : "Se refuerza el azul-violeta";
     syncInsight(
-      `Thickness ${thicknessNm} nm at ${eyeDeg}° → path difference 2nd cos(θ) = ${opt.opd.toFixed(0)} nm (${domEn}).`,
-      `Espesor ${thicknessNm} nm a ${eyeDeg}° → diferencia óptica 2nd cos(θ) = ${opt.opd.toFixed(0)} nm (${domEs}).`
+      `Thickness ${thicknessNm} nm at θ_i = ${eyeDeg}° → path difference 2d√(n² − sin²θ_i) = ${opt.opd.toFixed(0)} nm (${domEn}).`,
+      `Espesor ${thicknessNm} nm a θ_i = ${eyeDeg}° → diferencia de camino 2d√(n² − sin²θ_i) = ${opt.opd.toFixed(0)} nm (${domEs}).`
     );
   }
 

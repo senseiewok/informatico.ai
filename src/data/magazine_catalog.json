@@ -5478,27 +5478,35 @@
         "folio_id": "P.08",
         "governing_law": "Δ_OPD = 2 d √(n_f² − sin²θ_i) = m λ · f_r = k_d(ρ/π) + k_s(D F G) / [4(n·l)(n·v)]",
         "governing_law_latex": "\\Delta_{\\mathrm{OPD}} = 2 d \\sqrt{n_f^2 - \\sin^2\\theta_i} = m\\lambda, \\\\ f_r = k_d \\frac{\\rho}{\\pi} + k_s \\frac{D F G}{4(n\\cdot l)(n\\cdot v)}",
-        "kernel_verdict": "Partial: 2 of 4 readouts recomputed",
-        "kernel_verdict_es": "Parcial: 2 de 4 lecturas recalculadas",
+        "kernel_verdict": "Checked against stdlib Bragg-Snell & GGX script",
+        "kernel_verdict_es": "Comprobado con el script stdlib de Bragg-Snell y GGX",
         "pillar": "physics",
-        "primary_kernel": "tools/physics_kernel.py",
-        "reading_time": "12 MIN READ",
+        "primary_kernel": "skills/physics/p08/verify_p08_bragg_brdf.py",
+        "reading_time": "11 MIN READ",
         "readouts": [
           {
             "label": "Constructive Peak Wavelength",
-            "value": "λ_peak = 588 nm at 0° (m = 2)"
+            "label_es": "Longitud de onda pico constructiva",
+            "value": "λ_peak = 588 nm at 0° (m = 2)",
+            "value_es": "λ_peak = 588 nm a 0° (m = 2)"
           },
           {
             "label": "Angular Color-Flop Blue Shift",
-            "value": "Δλ = −10.9 nm (at θ_i = 28°)"
+            "label_es": "Corrimiento al azul angular (flop)",
+            "value": "Δλ = −10.9 nm (at θ_i = 28°)",
+            "value_es": "Δλ = −10.9 nm (a θ_i = 28°)"
           },
           {
             "label": "Fresnel–Cook Specular Gain",
-            "value": "F ≈ 0.18 (fixed illustrative value) · GGX α_r = 0.04"
+            "label_es": "Ganancia especular de Fresnel–Cook",
+            "value": "F ≈ 0.18 (fixed illustrative value) · GGX α_r = 0.04",
+            "value_es": "F ≈ 0.18 (valor ilustrativo fijo) · GGX α_r = 0.04"
           },
           {
             "label": "Wave Interference Verdict",
-            "value": "PEAK IN VISIBLE BAND (MODEL)"
+            "label_es": "Estado de banda visible (en θ_i)",
+            "value": "PEAK IN VISIBLE BAND (MODEL)",
+            "value_es": "PICO EN BANDA VISIBLE (MODELO)"
           }
         ],
         "revisions": [
@@ -5511,7 +5519,7 @@
           {
             "date": "2026-11-02",
             "edition": "REV 1.0",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified exact Snell-Bragg cos(theta_t) = sqrt(1 - sin^2(theta_i)/n_f^2) blue-shift trajectory across 0-75 deg.",
+            "opus": "Cross-model check: Checked Snell-Bragg cos(theta_t) = sqrt(1 - sin^2(theta_i)/n_f^2) blue-shift trajectory across 0-75 deg.",
             "summary": "REV 1.0 (Published 2026-11-02): Inaugural Volume IV electromagnetic color wave monograph uniting Bragg thin-film interference, Cook-Torrance microfacet BRDFs (DOI 10.1145/357290.357293), automotive pearlescence, and Barragan matte stucco."
           }
         ],
@@ -5523,14 +5531,14 @@
           "mentioning": 405,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 1,524 citing publications (4 supporting, 405 mentioning, 0 contrasting) on Robert Cook & Kenneth Torrance's physical microfacet reflectance model for directional roughness and wavelength-dependent Fresnel color shifts."
+          "summary": "Scite index entry for Cook & Torrance 1982 (DOI 10.1145/357290.357293) [observed: Scite ML citation classification, accessed 2026-11-08]: 0 retractions and 1,524 citing publications (distinct citing papers, not the sum of statement tallies: 4 supporting, 405 mentioning, 0 contrasting). Counts describe that 1982 paper, not this folio."
         },
         "sidenote_1": {
-          "body": "A sports car's compound-curved fender sweeps surface normals n(x) through 90° in a single glance, turning the sin²θ_i term of the interference condition into a living sculpture of shifting wavelengths. A flat 12-meter wall by Luis Barragán has constant surface normal—so it relies on Kubelka–Munk diffuse cavity bounces instead.",
+          "body": "A curved sports-car fender sweeps surface normals n(x) across 90° in one glance, turning sin²θ_i in the interference law into shifting wavelengths. A flat 12-meter wall by Luis Barragán keeps one surface normal and relies on Kubelka–Munk diffuse cavity bounces instead.",
           "kicker": "SIDENOTE P.08-A · WHY CURVED CAR BODIES LOVE GONIOAPPARENT FLOP WHILE WALLS LOVE MATTE"
         },
         "sidenote_2": {
-          "body": "The exact same Bragg–Snell equation Δ_OPD = 2 d √(n² − sin²θ) used to design pearlescent automotive pigments is the kind of relation that thin-film interferometry uses to estimate the thickness of thin transparent layers such as the tear film.",
+          "body": "The Bragg–Snell relation Δ_OPD = 2 d √(n² − sin²θ) used in pearlescent pigment models is the same optical path relation that thin-film interferometry uses to estimate the thickness of transparent layers such as the tear film.",
           "kicker": "SIDENOTE P.08-B · SPECIFICATION PLATE · THIN-FILM INTERFEROMETRY IN BIOPHYSICS"
         },
         "skill": {
@@ -5538,14 +5546,15 @@
           "filename": "color-wave-bragg-brdf-SKILL.md",
           "name": "color-wave-bragg-brdf",
           "rules": [
-            "Calculate thin-film optical path difference Delta_OPD = 2 * d_film * sqrt(n_f^2 - sin^2(theta_i)) and constructive interference peak wavelength lambda_peak(theta_i).",
-            "Compute angular color-flop blue shift Delta_lambda(theta_i) = lambda_peak(theta_i) - lambda_peak(0) as viewing angle theta_i increases from normal (0 deg) to grazing.",
-            "Decompose surface reflectance via Cook-Torrance BRDF f_r = k_d*(rho/pi) + k_s*(D_GGX * F_Schlick * G_Smith) / (4*(n.l)*(n.v)) to contrast specular metallic coats with matte mineral plaster."
+            "Calculate thin-film optical path difference Delta_OPD = 2 * d_film * sqrt(n_f^2 - sin^2(theta_i)) and second-order peak wavelength lambda_peak(theta_i) = Delta_OPD / 2 (checked by skills/physics/p08/verify_p08_bragg_brdf.py).",
+            "Compute angular blue shift Delta_lambda(theta_i) = lambda_peak(theta_i) - lambda_peak(0) and evaluate the [380, 780] nm visible-band status at lambda_peak(theta_i).",
+            "Decompose reflectance via Cook-Torrance BRDF f_r = k_d*(rho/pi) + k_s*(D_GGX * F_Schlick * G_Smith) / (4*(n.l)*(n.v)), keeping normal-incidence air-to-TiO2 Fresnel F_0 ≈ 0.18 labeled as a fixed illustrative readout."
           ]
         },
         "sliders": [
           {
             "label": "Incident Viewing Angle (θ_i)",
+            "label_es": "Ángulo de visión incidente (θ_i)",
             "max": 75.0,
             "min": 0.0,
             "step": 1.0,
@@ -5554,6 +5563,7 @@
           },
           {
             "label": "TiO₂ Nano-Oxide Film Thickness (d_film)",
+            "label_es": "Espesor de película de nano-óxido TiO₂ (d_film)",
             "max": 360.0,
             "min": 140.0,
             "step": 5.0,
@@ -5571,15 +5581,15 @@
         "status_badge": "COLOR WAVE PHYSICS · REV 1.1",
         "steps": [
           "Stage 1 (Maxwell Transverse Electromagnetic Wave Packet): Incident white daylight carries continuous spectral modes λ ∈ [380, 780] nm across the clearcoat dielectric boundary.",
-          "Stage 2 (Bragg–Snell Thin-Film Phase Addition): Inside a 240 nm TiO₂ nanolayer (n_f = 2.45) on mica platelets, optical path difference Δ_OPD = 2 d √(n_f² − sin²θ_i) = m λ selects, in second order (m = 2) at normal incidence, λ_peak = 588 nm.",
-          "Stage 3 (Gonioapparent Automotive Blue-Shift Color Flop): Sweeping viewing angle θ_i from 0° to 65° along a curved car fender shrinks √(n_f² − sin²θ_i), shifting λ_peak blueward by about −42 nm for the 240 nm film.",
-          "Stage 4 (Cook–Torrance Specular vs. Barragán Lambertian Limit): Low microfacet roughness (α_r = 0.04) concentrates metallic car highlights, while Barragán's calcite stucco (α_r = 0.88) scatters hue uniformly."
+          "Stage 2 (Bragg–Snell Thin-Film Phase Addition): Inside a 240 nm TiO₂ nanolayer (n_f = 2.45) on mica platelets, Δ_OPD = 2 d √(n_f² − sin²θ_i) = m λ gives λ_peak = 588 nm at 0° in second order (m = 2).",
+          "Stage 3 (Gonioapparent Automotive Blue-Shift Color Flop): Tilting θ_i from 0° to 65° shrinks √(n_f² − sin²θ_i), shifting λ_peak blueward by about −42 nm (−41.7 nm) for the 240 nm film.",
+          "Stage 4 (Cook–Torrance Specular vs. Barragán Lambertian Limit): Low microfacet roughness (α_r = 0.04) concentrates metallic car highlights, while Barragán's calcite stucco (α_r = 0.88) scatters hue evenly."
         ],
         "subtitle": "How transverse electromagnetic waves across visible wavelengths from 380 to 780 nanometers produce angle-dependent color flop in titanium dioxide and mica automotive pearlescent finishes via Bragg interference, contrasted with angle-invariant serenity in Luis Barragán's mineral lime walls.",
         "title": "Electromagnetic Color Wave Physics: Bragg Thin-Film Interference, Gonioapparent Automotive Pearlescence & Barragán Stucco Optics",
         "volume": 4,
         "volume_code": "VOL. 04",
-        "word_count": "3,110 WORDS",
+        "word_count": "2,650 WORDS",
         "headline": "The color that changes as you walk past",
         "headline_es": "El color que cambia según el ángulo desde donde mires"
       },

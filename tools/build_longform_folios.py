@@ -699,14 +699,14 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           <div class="tp-controls-row">
             <div class="tp-control-group">
               <label for="p-slider-atp">
-                <span>{esc(sl0["label"])}</span>
+                <span{slider_lang(sl0)}>{esc(sl0["label"])}</span>
                 <span id="out-atp">{esc(_fmt_sl(sl0))}</span>
               </label>
               <input id="p-slider-atp" data-folio-slider="{esc(slug)}-0" type="range" min="{esc(sl0["min"])}" max="{esc(sl0["max"])}" step="{esc(sl0["step"])}" value="{esc(sl0["value"])}">
             </div>
             <div class="tp-control-group">
               <label for="p-slider-vm">
-                <span>{esc(sl1["label"])}</span>
+                <span{slider_lang(sl1)}>{esc(sl1["label"])}</span>
                 <span id="out-vm">{esc(_fmt_sl(sl1))}</span>
               </label>
               <input id="p-slider-vm" data-folio-slider="{esc(slug)}-1" type="range" min="{esc(sl1["min"])}" max="{esc(sl1["max"])}" step="{esc(sl1["step"])}" value="{esc(sl1["value"])}">
@@ -715,19 +715,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
-              <span id="out-eff" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
+              <span id="out-eff" class="tp-readout-v"{readout_val_lang(readouts[0])}>{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
-              <span id="out-ratio" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
+              <span id="out-ratio" class="tp-readout-v"{readout_val_lang(readouts[1])}>{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
-              <span id="out-r2" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
+              <span id="out-r2" class="tp-readout-v"{readout_val_lang(readouts[2])}>{esc(readouts[2]["value"])}</span>
             </div>
             <div id="out-status-box" class="tp-readout-box" data-alert="false">
               <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
-              <span id="out-status" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
+              <span id="out-status" class="tp-readout-v"{readout_val_lang(readouts[3])}>{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
     elif pillar == "architecture":
