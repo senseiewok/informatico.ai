@@ -1487,21 +1487,89 @@ export function initPlateSolvers(scope = document) {
       const archPath = document.getElementById("tp-svg-thrust-line");
 
       if (slug === "a02") {
-        const lam = v0;
-        const vlap = v1;
-        if (riseLabel) riseLabel.textContent = `λ = ${lam.toFixed(2)}`;
-        if (loadLabel) loadLabel.textContent = `${vlap.toFixed(1)} kN`;
-        if (inlineRise) inlineRise.textContent = `λ = ${lam.toFixed(2)}`;
+        const doc = scope?.ownerDocument || document;
+        const isEs = ((doc?.documentElement?.getAttribute?.("lang") || "").toLowerCase()).startsWith("es");
+        const rawLam = Number.parseFloat(archSpanInput.value);
+        const rawVlap = Number.parseFloat(archLoadInput.value);
+        const lam = Number.isFinite(rawLam) ? Math.min(0.45, Math.max(0.15, rawLam)) : 0.25;
+        const vlap = Number.isFinite(rawVlap) ? Math.min(32.0, Math.max(0.0, rawVlap)) : 18.4;
+        const lamStr = lam.toFixed(2);
+        const vlapStr = vlap.toFixed(1);
+        if (riseLabel) riseLabel.textContent = `λ = ${lamStr}`;
+        if (loadLabel) loadLabel.textContent = `${vlapStr} kN`;
+        if (inlineRise) {
+          inlineRise.textContent = `λ = ${lamStr}`;
+          if (inlineRise.getAttribute("role") === "slider") {
+            inlineRise.setAttribute("aria-valuenow", lamStr);
+            inlineRise.setAttribute(
+              "aria-valuetext",
+              isEs
+                ? `Relación de enganche recíproco λ = ${lamStr}`
+                : `Reciprocal engagement ratio λ = ${lamStr}`
+            );
+          }
+        }
         const mlap = vlap * (1.493 * lam) * (1.0 - lam);
         const util = (vlap / 18.4) * ((lam * (1.0 - lam)) / 0.1875) * 0.64;
         const utilRoundedStr = util.toFixed(3);
         const within = Number(utilRoundedStr) <= 1.0;
         const sf = 3.74 * (0.64 / Math.max(0.1, util));
-        if (thrustOut) thrustOut.textContent = `${vlap.toFixed(1)} kN`;
-        if (kernOut) kernOut.textContent = `${mlap.toFixed(2)} kN·m`;
-        if (outR2) outR2.textContent = `${utilRoundedStr} ${within ? "≤ 1.000 (illustrative)" : "> 1.000 (illustrative)"}`;
-        if (statusOut) statusOut.textContent = within ? `SF = ${sf.toFixed(2)} (illustrative)` : "SURROGATE > 1.000 (ILLUSTRATIVE MODEL)";
+        const r0Txt = `${vlapStr} kN`;
+        const r1Txt = `${mlap.toFixed(2)} kN·m`;
+        const r2Txt = isEs
+          ? `${utilRoundedStr} ${within ? "≤ 1.000 (ilustrativo)" : "> 1.000 (ilustrativo)"}`
+          : `${utilRoundedStr} ${within ? "≤ 1.000 (illustrative)" : "> 1.000 (illustrative)"}`;
+        const r3Txt = within
+          ? (isEs ? `SF = ${sf.toFixed(2)} (ilustrativo)` : `SF = ${sf.toFixed(2)} (illustrative)`)
+          : (isEs ? "SUSTITUTO > 1.000 (MODELO ILUSTRATIVO)" : "SURROGATE > 1.000 (ILLUSTRATIVE MODEL)");
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) kernOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (statusOut) statusOut.textContent = r3Txt;
         if (statusBox) statusBox.setAttribute("data-alert", within ? "false" : "true");
+
+        const byId = (id) => scope?.querySelector?.("#" + id) || doc?.getElementById?.(id) || null;
+        const lapShift = Math.round(((lam - 0.25) / 0.20) * 16.0);
+        const xLeft = 80 + lapShift;
+        const xRight = 170 - lapShift;
+        const yTop = 50 + lapShift;
+        const yBot = 135 - lapShift;
+        const barTop = byId("tp-a02-bar-top");
+        const barRight = byId("tp-a02-bar-right");
+        const barBottom = byId("tp-a02-bar-bottom");
+        const barLeft = byId("tp-a02-bar-left");
+        const lap1 = byId("tp-a02-lap-1");
+        const lap2 = byId("tp-a02-lap-2");
+        const lap3 = byId("tp-a02-lap-3");
+        const lap4 = byId("tp-a02-lap-4");
+        if (barTop) { barTop.setAttribute("y1", String(yTop)); barTop.setAttribute("y2", String(yTop)); }
+        if (barBottom) { barBottom.setAttribute("y1", String(yBot)); barBottom.setAttribute("y2", String(yBot)); }
+        if (barRight) { barRight.setAttribute("x1", String(xRight)); barRight.setAttribute("x2", String(xRight)); }
+        if (barLeft) { barLeft.setAttribute("x1", String(xLeft)); barLeft.setAttribute("x2", String(xLeft)); }
+        if (lap1) { lap1.setAttribute("cx", String(xRight)); lap1.setAttribute("cy", String(yTop)); }
+        if (lap2) { lap2.setAttribute("cx", String(xRight)); lap2.setAttribute("cy", String(yBot)); }
+        if (lap3) { lap3.setAttribute("cx", String(xLeft)); lap3.setAttribute("cy", String(yBot)); }
+        if (lap4) { lap4.setAttribute("cx", String(xLeft)); lap4.setAttribute("cy", String(yTop)); }
+
+        const momBar = byId("tp-a02-moment-bar");
+        const momLbl = byId("tp-a02-moment-lbl");
+        const pinLbl = byId("tp-a02-pinwheel-lbl");
+        const barH = Math.max(8, Math.min(108, Math.round((mlap / 11.82) * 104.0)));
+        if (momBar) {
+          momBar.setAttribute("y", String(167 - barH));
+          momBar.setAttribute("height", String(barH));
+          momBar.setAttribute("fill", within ? "var(--tp-prussian)" : "var(--tp-minium)");
+        }
+        if (momLbl) {
+          momLbl.setAttribute("y", String(Math.min(150, 160 - barH)));
+          momLbl.textContent = `M_lap: ${r1Txt}`;
+        }
+        if (pinLbl) {
+          pinLbl.textContent = isEs
+            ? `Molinete de 4 vigas (λ = ${lamStr} · V_lap = ${vlapStr} kN)`
+            : `4-Beam Pinwheel (λ = ${lamStr} · V_lap = ${vlapStr} kN)`;
+        }
+        syncSvgStageTelemetry("a02", `M_lap: ${r1Txt}`);
         return;
       }
       if (slug === "a03") {
@@ -3217,7 +3285,7 @@ export function initPlateSolvers(scope = document) {
     archLoadInput.addEventListener("input", updateArch);
     const refreshBilingualArch = () => {
       const active = getActiveSlug() || "a01";
-      if (active === "a03" || active === "a04" || active === "a05" || active === "a07" || active === "a09" || active === "a11" || active === "a12" || active === "a13" || active === "a18" || active === "a19") {
+      if (active === "a02" || active === "a03" || active === "a04" || active === "a05" || active === "a07" || active === "a09" || active === "a11" || active === "a12" || active === "a13" || active === "a18" || active === "a19") {
         updateArch();
       }
     };

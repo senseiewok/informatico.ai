@@ -6,6 +6,19 @@
 from __future__ import annotations
 
 CHECKERS: dict[str, dict] = {
+    "skills/architecture/a02/verify_a02_reciprocal_nexorade.py": {
+        "title": "Reciprocal Timber Gridshells (Nexorades), Eccentric Lap Moments, and 1:5 Shear-Block Joinery",
+        "page": "architecture/a02/",
+        "expected": [
+            ("lap lever arm at L = 1.493 m, λ = 0.25 (m)", "0.373", "default_summary.arm_a_m", "{:.3f}"),
+            ("pin-contact lap bending moment at V_lap = 18.4 kN, λ = 0.25 (kN·m)", "5.15", "default_summary.m_lap_kn_m", "{:.2f}"),
+            ("moment-scaled browser surrogate at reference", "0.640", "default_summary.util_surrogate", "{:.3f}"),
+            ("illustrative buckling-ratio surrogate at reference", "3.74", "default_summary.sf_surrogate", "{:.2f}"),
+            ("surrogate 1.000 crossover lap shear at λ = 0.25 (kN)", "28.75", "default_summary.v_lap_crossover_kn", "{:.2f}"),
+            ("minimum slider-grid lap moment at λ = 0.15, V_lap = 8.0 kN (kN·m)", "1.52", "default_summary.m_lap_grid_min_kn_m", "{:.2f}"),
+            ("maximum slider-grid lap moment at λ = 0.45, V_lap = 32.0 kN (kN·m)", "11.82", "default_summary.m_lap_grid_max_kn_m", "{:.2f}"),
+        ],
+    },
     "skills/architecture/a03/verify_a03_stack_buoyancy.py": {
         "title": "Double-Skin Facade Buoyancy Stack Ventilation, Cavity Plumes, and 1:5 Acoustic Damper Louvers",
         "page": "architecture/a03/",

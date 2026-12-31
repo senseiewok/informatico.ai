@@ -377,7 +377,9 @@ function a01(pg) {
 // A.02: Woven Reciprocal Timber Gridshell (Nexorade)
 // =========================================================================
 function a02(pg) {
+  if (!pg.canvas.hasAttribute("tabindex")) pg.canvas.setAttribute("tabindex", "0");
   const N = 8;
+  const totalBeams = 2 * N;
   const cx = 250;
   const cy = 204;
   const rOuter = 166;
@@ -386,7 +388,7 @@ function a02(pg) {
 
   // 16 beams: 0..7 outer ring, 8..15 inner ring
   let overlap = 0.30;
-  const removed = new Array(16).fill(false);
+  const removed = new Array(totalBeams).fill(false);
 
   const overlapSlider = pg.addRange({
     labelEn: "Overlap Ratio λ",
@@ -456,7 +458,10 @@ function a02(pg) {
       if (i < 8) {
         const prev = (i + 7) % 8;
         const next = (i + 1) % 8;
-        if (active[prev]) load[prev] += 0.52;
+        if (active[prev]) {
+          load[prev] += 0.52;
+          unsupported[prev] = true;
+        }
         if (active[next]) load[next] += 0.52;
         if (active[8 + i]) unsupported[8 + i] = true;
       } else {
@@ -494,7 +499,7 @@ function a02(pg) {
 
     const util = load.map((v, i) => {
       if (!active[i]) return 0;
-      const base = v * (0.44 + 0.52 * leverFactor);
+      const base = v * (0.26 + 0.22 * leverFactor);
       return unsupported[i] ? Math.max(1.25, base * 1.45) : base;
     });
     return { util, unsupported };
@@ -503,8 +508,13 @@ function a02(pg) {
   function syncInsight() {
     const removedCount = removed.filter(Boolean).length;
     const { util } = solveLoads();
-    const maxU = Math.max(...util);
-    if (removedCount === 0) {
+    const maxU = Math.max(0, ...util);
+    if (removedCount === totalBeams) {
+      pg.setInsight(
+        "All 16 beams removed: no reciprocal ring remains to carry roof load.",
+        "Las 16 vigas retiradas: no queda anillo recíproco para sostener el techo."
+      );
+    } else if (removedCount === 0) {
       pg.setInsight(
         `All 16 timber sticks lock around an open oculus — overlap λ = ${overlap.toFixed(2)} controls lever-arm bending.`,
         `Las 16 vigas de madera se traban formando un óculo sin columna central — el traslape λ = ${overlap.toFixed(2)} controla la flexión.`
@@ -545,9 +555,21 @@ function a02(pg) {
     },
   });
 
+  function announceFocusedBeam() {
+    const ringEn = cursorBeam < N ? "outer ring" : "inner ring";
+    const ringEs = cursorBeam < N ? "anillo exterior" : "anillo interior";
+    const stateEn = removed[cursorBeam] ? "removed (press Space or Enter to restore)" : "active (press Space or Enter to remove)";
+    const stateEs = removed[cursorBeam] ? "retirada (Espacio o Enter para restaurar)" : "activa (Espacio o Enter para retirar)";
+    pg.setInsight(
+      `Beam ${cursorBeam + 1} of ${totalBeams} (${ringEn}) — ${stateEn}.`,
+      `Viga ${cursorBeam + 1} de ${totalBeams} (${ringEs}) — ${stateEs}.`
+    );
+  }
+
   pg.onKey((ev) => {
-    if (ev.key === "ArrowRight" || ev.key === "ArrowUp") { cursorBeam = (cursorBeam + 1) % N; return true; }
-    if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") { cursorBeam = (cursorBeam + N - 1) % N; return true; }
+    if (ev.key === "ArrowRight") { cursorBeam = (cursorBeam + 1) % totalBeams; announceFocusedBeam(); return true; }
+    if (ev.key === "ArrowLeft") { cursorBeam = (cursorBeam + totalBeams - 1) % totalBeams; announceFocusedBeam(); return true; }
+    if (ev.key === "ArrowUp" || ev.key === "ArrowDown") { cursorBeam = (cursorBeam + N) % totalBeams; announceFocusedBeam(); return true; }
     if (ev.key === "Enter" || ev.key === " ") {
       removed[cursorBeam] = !removed[cursorBeam];
       syncInsight();
@@ -567,8 +589,8 @@ function a02(pg) {
 
     pg.text(
       pg.L(
-        "CLICK ANY TIMBER BEAM TO REMOVE / RESTORE IT · ZERO CENTRAL COLUMNS",
-        "HAZ CLIC EN CUALQUIER VIGA PARA QUITARLA O RESTAURARLA · CERO COLUMNAS CENTRALES"
+        "CLICK OR USE ARROWS + SPACE ON ANY BEAM (16 BEAMS) · ZERO CENTRAL COLUMNS",
+        "HAZ CLIC O USA FLECHAS + ESPACIO EN CUALQUIER VIGA (16 VIGAS) · CERO COLUMNAS CENTRALES"
       ),
       pg.W / 2,
       24,
@@ -595,6 +617,9 @@ function a02(pg) {
     // Draw beams in weave order: outer first, then inner with gap outlines for over/under clarity
     for (const b of beams) {
       if (removed[b.id]) {
+        if (focused && b.id === cursorBeam) {
+          pg.line(b.x0, b.y0, b.x1, b.y1, pal.ink, 6.5, [6, 4]);
+        }
         pg.line(b.x0, b.y0, b.x1, b.y1, pal.ruleStrong, 2, [5, 5]);
         continue;
       }
@@ -634,18 +659,20 @@ function a02(pg) {
       pg.text(pg.L(item.en, item.es), 536, ly + 4, { size: 11, color: pal.graphite });
     });
 
-    const activeCount = 16 - removed.filter(Boolean).length;
+    const activeCount = totalBeams - removed.filter(Boolean).length;
     const maxUtil = Math.max(0, ...util);
-    const leverFactor = 1.493 * overlap * (1 - overlap);
+    const noRing = activeCount === 0;
+    const failedEquilibrium = noRing || maxUtil > 1.0;
+    const effMomentArmM = 1.493 * overlap * (1 - overlap);
     pg.line(495, 198, 709, 198, pal.rule, 1);
-    pg.text(pg.L(`Active Beams: ${activeCount} / 16`, `Vigas Activas: ${activeCount} / 16`), 498, 224, { size: 12, font: "mono", color: pal.ink });
+    pg.text(pg.L(`Active Beams: ${activeCount} / ${totalBeams}`, `Vigas Activas: ${activeCount} / ${totalBeams}`), 498, 224, { size: 12, font: "mono", color: pal.ink });
     pg.text(pg.L(`Peak Utilization: ${maxUtil.toFixed(2)}`, `Uso Máximo: ${maxUtil.toFixed(2)}`), 498, 250, {
       readout: true,
       size: 12,
       font: "mono",
-      color: maxUtil > 1.0 ? pal.minium : pal.verdigris,
+      color: failedEquilibrium ? pal.minium : pal.verdigris,
     });
-    pg.text(pg.L(`Notch Lever Arm: ${leverFactor.toFixed(3)} L`, `Brazo de Traslape: ${leverFactor.toFixed(3)} L`), 498, 276, {
+    pg.text(pg.L(`Effective Arm: ${effMomentArmM.toFixed(3)} m`, `Brazo Efectivo: ${effMomentArmM.toFixed(3)} m`), 498, 276, {
       readout: true,
       size: 12,
       font: "mono",
@@ -653,15 +680,17 @@ function a02(pg) {
     });
 
     pg.pill(
-      maxUtil > 1.0
-        ? pg.L("OVERLOAD ON NEIGHBORS", "SOBRECARGA EN VECINAS")
-        : pg.L("RECIPROCAL EQUILIBRIUM", "EQUILIBRIO RECÍPROCO"),
+      noRing
+        ? pg.L("NO ACTIVE ROOF RING", "SIN ANILLO ACTIVO")
+        : maxUtil > 1.0
+          ? pg.L("OVERLOAD ON NEIGHBORS", "SOBRECARGA EN VECINAS")
+          : pg.L("RECIPROCAL EQUILIBRIUM", "EQUILIBRIO RECÍPROCO"),
       602,
       332,
       {
         align: "center",
-        fill: maxUtil > 1.0 ? pal.minium : pal.verdigris,
-        stroke: maxUtil > 1.0 ? pal.minium : pal.verdigris,
+        fill: failedEquilibrium ? pal.minium : pal.verdigris,
+        stroke: failedEquilibrium ? pal.minium : pal.verdigris,
         color: pal.card,
       }
     );

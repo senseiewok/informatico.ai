@@ -432,8 +432,24 @@ def update_catalogs() -> dict:
             {"label": "Thrust Eccentricity / Nodal Offset (e vs t/6 = 100 mm)", "min": 0.000, "max": 0.160, "step": 0.004, "value": 0.032, "unit": " m"},
         ],
         "a02": [
-            {"label": "Reciprocal Engagement Ratio (λ = a / L)", "min": 0.15, "max": 0.45, "step": 0.01, "value": 0.25, "unit": "λ = "},
-            {"label": "Notched Lap Shear Force (V_lap)", "min": 8.0, "max": 32.0, "step": 0.4, "value": 18.4, "unit": " kN"},
+            {
+                "label": "Reciprocal Engagement Ratio (λ = a / L)",
+                "label_es": "Relación de enganche recíproco (λ = a / L)",
+                "min": 0.15,
+                "max": 0.45,
+                "step": 0.01,
+                "value": 0.25,
+                "unit": "λ = ",
+            },
+            {
+                "label": "Notched Lap Shear Force (V_lap)",
+                "label_es": "Cortante en solape entallado (V_lap)",
+                "min": 8.0,
+                "max": 32.0,
+                "step": 0.4,
+                "value": 18.4,
+                "unit": " kN",
+            },
         ],
         "a03": [
             {"label": "Double-Skin Cavity Stack Height (H)", "min": 3.5, "max": 18.0, "step": 0.5, "value": 9.0, "unit": " m"},
@@ -442,7 +458,12 @@ def update_catalogs() -> dict:
     }
     arch_readout4_patch = {
         "a01": {"label": "ISO 10211 Thermal Node", "value": "T_si = 16.4 °C > T_dew (PASS)"},
-        "a02": {"label": "Gridshell Buckling Verdict", "value": "SF = 3.74 · EN 1995-1-1 PASS"},
+        "a02": {
+            "label": "Surrogate Buckling Ratio (Illustrative)",
+            "label_es": "Razón sustituta de pandeo (Ilustrativa)",
+            "value": "SF = 3.74 (illustrative)",
+            "value_es": "SF = 3.74 (ilustrativo)",
+        },
         "a03": {"label": "Circadian & Purge Verdict", "value": "24.21 ACH · 285 EML PASS"},
     }
     phys_law_patch = {
@@ -1343,8 +1364,16 @@ def render_multi_chapter_monograph_sections(
         )
     rules_list_html = "\n".join(rules_items)
 
-    sn1_kicker = esc(decf_title(folio.get("sidenote_1", {}).get("kicker", f"SIDENOTE {fid}-A")))
-    sn2_kicker = esc(decf_title(sn2.get("kicker", f"SIDENOTE {fid}-B")))
+    sn1_kicker_raw = (
+        (es_meta.get("sidenote_1_es", {}).get("kicker") if es and es_meta and isinstance(es_meta.get("sidenote_1_es"), dict) else None)
+        or folio.get("sidenote_1", {}).get("kicker", f"SIDENOTE {fid}-A")
+    )
+    sn2_kicker_raw = (
+        (es_meta.get("sidenote_2_es", {}).get("kicker") if es and es_meta and isinstance(es_meta.get("sidenote_2_es"), dict) else None)
+        or sn2.get("kicker", f"SIDENOTE {fid}-B")
+    )
+    sn1_kicker = esc(decf_title(sn1_kicker_raw))
+    sn2_kicker = esc(decf_title(sn2_kicker_raw))
     sn1_hdr, sn2_hdr = f"{sn1_kicker}:", f"{sn2_kicker}:"
     if plain:  # the folio's own labels rename these two
         sn1_hdr = f"Supresi&oacute;n contrafactual primaria ({sn1_kicker}):" if es else f"Primary Counterfactual Knockout ({sn1_kicker}):"
@@ -1877,11 +1906,19 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         if disc_body_c
         else ""
     )
+    sn2_margin_kicker = (
+        (es_meta.get("sidenote_2_es", {}).get("kicker") if es and isinstance(es_meta.get("sidenote_2_es"), dict) else None)
+        or sn2["kicker"]
+    )
+    sn1_margin_kicker = (
+        (es_meta.get("sidenote_1_es", {}).get("kicker") if es and isinstance(es_meta.get("sidenote_1_es"), dict) else None)
+        or folio["sidenote_1"]["kicker"]
+    )
     sn2_html = (
-        f'<div class="tp-sidenote"><span class="tp-sidenote-id">{esc(decf(sn2["kicker"]) or "Margin note")}</span>{linkify_citations(esc(sn2_body_c))}</div>' if sn2_body_c else ""
+        f'<div class="tp-sidenote"><span class="tp-sidenote-id">{esc(decf(sn2_margin_kicker) or "Margin note")}</span>{linkify_citations(esc(sn2_body_c))}</div>' if sn2_body_c else ""
     )
     sn1_html = (
-        f'<div class="tp-sidenote"><span class="tp-sidenote-id">{esc(decf(folio["sidenote_1"]["kicker"]) or "Margin note")}</span>{linkify_citations(esc(sn1_body_c))}</div>'
+        f'<div class="tp-sidenote"><span class="tp-sidenote-id">{esc(decf(sn1_margin_kicker) or "Margin note")}</span>{linkify_citations(esc(sn1_body_c))}</div>'
         if sn1_body_c
         else ""
     )
