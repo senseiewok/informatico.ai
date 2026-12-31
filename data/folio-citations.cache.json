@@ -7254,16 +7254,16 @@
     "year": 1998
   },
   "scite:10.1061/(asce)gt.1943-5606.0000073": {
-    "citing_publications": 39,
+    "citing_publications": 43,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-31",
     "found": true,
     "journal": "Journal of Geotechnical and Geoenvironmental Engineering",
-    "mentioning": 3,
+    "mentioning": 4,
     "retracted": false,
     "supporting": 0,
     "title": "Shaft Capacity of Continuous Flight Auger Piles in Sand",
-    "total_smart_citations": 3,
+    "total_smart_citations": 4,
     "unclassified": 0,
     "year": 2009
   },

@@ -27,7 +27,7 @@ function drawPanel(pg, x, y, w, h, title) {
   const pal = pg.pal;
   pg.roundRect(x, y, w, h, 10, pal.card, pal.ruleStrong, 1.3);
   if (title) {
-    pg.text(title, x + 12, y + 20, { size: 11, weight: "700", color: pal.slate });
+    pg.text(title, x + 12, y + 20, { size: 11, weight: "700", color: pal.slate, maxWidth: Math.max(40, w - 24) });
     pg.line(x + 10, y + 28, x + w - 10, y + 28, pal.rule, 1);
   }
 }
@@ -1117,35 +1117,65 @@ function e04(pg) {
 // E.05: Build-a-Tower on Wet Clay vs Deep Piles
 // =========================================================================
 function e05(pg) {
+  const STORY_STEPS = [2, 3, 5];
+  const TIME_STEPS_YR = [0.45, 3.6, 10.8];
   let foundation = "shallow"; // "shallow" | "piles"
-  let stories = 3;
-  let consolT = 0.2; // 0..1 drainage fraction
-  let targetT = 0.2;
+  let storyIdx = 1; // 3 stories -> 120 kPa default
+  let timeIdx = 0; // starts early (0.45 yr) so Advance Time reaches 3.6 yr default
+  let timeYr = TIME_STEPS_YR[0];
+  let targetYr = TIME_STEPS_YR[0];
   let advancing = false;
 
+  function evalE05Model(storiesCount, tYr) {
+    const dq = storiesCount * 40.0;
+    const cv = 3.2;
+    const hDr = 6.0;
+    const tv = (cv * tYr) / (hDr * hDr);
+    const uRaw = tv <= 0.286
+      ? Math.sqrt((4.0 * tv) / Math.PI)
+      : 1.0 - (8.0 / (Math.PI * Math.PI)) * Math.exp((-Math.PI * Math.PI * tv) / 4.0);
+    const uAvg = Math.max(0.05, Math.min(0.995, uRaw));
+    const clayScMm = (dq / 120.0) * 66.7 * uAvg;
+    const poreKpa = dq * (1.0 - uAvg);
+    const ru = Math.min(0.98, poreKpa / 200.0);
+    const qUltKn = Math.max(650.0, 2380.0 * (1.0 - 0.65 * ru) + 1980.0 * (1.0 - 0.35 * ru));
+    const pDesignKn = 1400.0 + 1.25 * dq;
+    const fs = qUltKn / pDesignKn;
+    return {
+      stories: storiesCount,
+      loadKpa: dq,
+      tYr,
+      uAvg,
+      clayScMm,
+      poreKpa,
+      ru,
+      qUltKn: Math.round(qUltKn),
+      fs,
+    };
+  }
+
   function stats() {
-    const loadKpa = stories * 32;
-    const settleMm = foundation === "piles" ? stories * 1.6 : stories * 38 * consolT;
-    const poreKpa = foundation === "piles" ? 0 : loadKpa * (1 - consolT);
-    return { loadKpa, settleMm, poreKpa };
+    return evalE05Model(STORY_STEPS[storyIdx], timeYr);
   }
 
   function syncInsight() {
     const st = stats();
+    const uPct = (st.uAvg * 100).toFixed(1);
+    const tStr = st.tYr.toFixed(st.tYr < 1 ? 2 : 1);
     if (foundation === "piles") {
       pg.setInsight(
-        `Deep piles carry the ${stories}-story tower (${st.loadKpa} kPa) straight through wet clay into solid bedrock — settlement stays tiny (${st.settleMm.toFixed(1)} mm).`,
-        `Los pilotes profundos llevan el peso (${st.loadKpa} kPa) hasta la roca firme debajo de la arcilla: el asentamiento es mínimo (${st.settleMm.toFixed(1)} mm).`
+        `Illustrative bored CFA model (${st.stories} stories, ${st.loadKpa} kPa, t = ${tStr} yr): clay still holds Δu = ${st.poreKpa.toFixed(1)} kPa (r_u = ${st.ru.toFixed(2)}), giving Q_ult = ${st.qUltKn.toLocaleString("en-US")} kN (FS = ${st.fs.toFixed(2)}; teaching model, not a site design).`,
+        `Modelo CFA perforado ilustrativo (${st.stories} pisos, ${st.loadKpa} kPa, t = ${tStr} años): la arcilla aún retiene Δu = ${st.poreKpa.toFixed(1)} kPa (r_u = ${st.ru.toFixed(2)}), dando Q_ult = ${st.qUltKn.toLocaleString("en-US")} kN (FS = ${st.fs.toFixed(2)}; no es diseño de sitio).`
       );
-    } else if (consolT < 0.3) {
+    } else if (st.uAvg < 0.35) {
       pg.setInsight(
-        `Right after loading ${stories} stories, trapped pore water holds ${st.poreKpa.toFixed(0)} kPa! Press Advance Time to watch water squeeze out as the clay settles.`,
-        `Recién cargados ${stories} pisos, el agua atrapada en los poros soporta ${st.poreKpa.toFixed(0)} kPa. Pulsa Avanzar Tiempo para verla drenar y hundirse.`
+        `At t = ${tStr} yr (${st.stories} stories, ${st.loadKpa} kPa): trapped pore water still carries Δu = ${st.poreKpa.toFixed(1)} kPa (${uPct}% drained, S_c = ${st.clayScMm.toFixed(1)} mm). Press Advance Time to reach the 3.6-year snapshot.`,
+        `En t = ${tStr} años (${st.stories} pisos, ${st.loadKpa} kPa): el agua de poros aún soporta Δu = ${st.poreKpa.toFixed(1)} kPa (${uPct}% drenado, S_c = ${st.clayScMm.toFixed(1)} mm). Pulsa Avanzar Tiempo para llegar a 3.6 años.`
       );
     } else {
       pg.setInsight(
-        `As water drains out of the wet clay (${Math.round(consolT * 100)}% squeezed), the shallow footing settles ${st.settleMm.toFixed(0)} mm! Switch to Deep Bedrock Piles to bypass the clay.`,
-        `Conforme el agua escapa de la arcilla (${Math.round(consolT * 100)}% drenado), la zapata se hunde ${st.settleMm.toFixed(0)} mm. Activa Pilotes a Roca para evitarlo.`
+        `At t = ${tStr} yr (${uPct}% consolidated): clay settlement reaches S_c = ${st.clayScMm.toFixed(1)} mm with Δu = ${st.poreKpa.toFixed(1)} kPa remaining (illustrative Terzaghi model, not a site design).`,
+        `En t = ${tStr} años (${uPct}% consolidado): el asentamiento en arcilla llega a S_c = ${st.clayScMm.toFixed(1)} mm con Δu = ${st.poreKpa.toFixed(1)} kPa residual (modelo ilustrativo de Terzaghi, no diseño de sitio).`
       );
     }
   }
@@ -1153,8 +1183,8 @@ function e05(pg) {
   pg.addToggleGroup({
     value: foundation,
     options: [
-      { id: "shallow", labelEn: "Shallow Footing", labelEs: "Zapata Superficial" },
-      { id: "piles", labelEn: "Deep Bedrock Piles", labelEs: "Pilotes a Roca" },
+      { id: "shallow", labelEn: "Shallow Mat on Clay", labelEs: "Losa sobre Arcilla" },
+      { id: "piles", labelEn: "Bored CFA Piles (Model)", labelEs: "Pilotes CFA (Modelo)" },
     ],
     onChange: (v) => {
       foundation = v;
@@ -1167,9 +1197,10 @@ function e05(pg) {
     labelEs: "Cargar Edificio",
     accent: true,
     onClick: () => {
-      stories = stories >= 6 ? 2 : stories + 2;
-      consolT = 0.08;
-      targetT = 0.15;
+      storyIdx = (storyIdx + 1) % STORY_STEPS.length;
+      timeIdx = 0;
+      timeYr = TIME_STEPS_YR[0];
+      targetYr = TIME_STEPS_YR[0];
       advancing = false;
       syncInsight();
     },
@@ -1179,17 +1210,12 @@ function e05(pg) {
     labelEn: "Advance Time",
     labelEs: "Avanzar Tiempo",
     onClick: () => {
-      if (pg.reducedMotion()) {
-        consolT = consolT >= 0.95 ? 0.15 : Math.min(1, consolT + 0.35);
-        targetT = consolT;
+      timeIdx = (timeIdx + 1) % TIME_STEPS_YR.length;
+      targetYr = TIME_STEPS_YR[timeIdx];
+      if (pg.reducedMotion() || targetYr <= timeYr) {
+        timeYr = targetYr;
         advancing = false;
       } else {
-        if (targetT >= 0.98) {
-          consolT = 0.05;
-          targetT = 0.5;
-        } else {
-          targetT = Math.min(1, targetT + 0.45);
-        }
         advancing = true;
       }
       syncInsight();
@@ -1202,40 +1228,41 @@ function e05(pg) {
     const pal = pg.pal;
     const c2d = pg.c2d;
     if (advancing && dt > 0) {
-      consolT = Math.min(targetT, consolT + dt * 0.35);
-      if (consolT >= targetT - 0.002) {
-        consolT = targetT;
+      const span = Math.max(1.0, targetYr - timeYr);
+      timeYr = Math.min(targetYr, timeYr + dt * Math.max(3.2, span * 2.2));
+      if (timeYr >= targetYr - 0.02) {
+        timeYr = targetYr;
         advancing = false;
         syncInsight();
       }
     }
 
     const st = stats();
-    const sinkPx = clamp(st.settleMm * 0.24, 0, 52);
+    const stories = st.stories;
+    const sinkPx = foundation === "piles" ? 2 : clamp(st.clayScMm * 0.42, 0, 52);
 
     pg.clear();
     pg.text(
-      pg.L("SOIL CROSS-SECTION · CONSOLIDATION SETTLEMENT", "CORTE DE SUELO · ASENTAMIENTO POR CONSOLIDACIÓN"),
+      pg.L("SOIL CROSS-SECTION · TERZAGHI CONSOLIDATION & CFA MODEL", "CORTE DE SUELO · CONSOLIDACIÓN DE TERZAGHI Y MODELO CFA"),
       42,
       30,
-      { size: 11, weight: "700", color: pal.slate }
+      { size: 11, weight: "700", color: pal.slate, maxWidth: 486 }
     );
 
     const sx = 42;
     const sw = 486;
     const groundY = 178;
     const clayBotY = 304;
-    const rockBotY = 368;
+    const sandBotY = 368;
 
-    // Sky / above ground
-    // Soft clay layer (compresses locally under shallow footing)
+    // Soft clay layer (6–18 m compressible stratum in schematic)
     withAlpha(c2d, 0.26, () => {
       c2d.fillStyle = pal.prussian;
       c2d.fillRect(sx, groundY, sw, clayBotY - groundY);
     });
     pg.line(sx, groundY, sx + sw, groundY, pal.verdigris, 2);
 
-    // Depression dip at surface if shallow footing settled
+    // Depression dip at surface if shallow mat settled
     const cx = sx + sw * 0.5;
     if (foundation === "shallow" && sinkPx > 2) {
       c2d.save();
@@ -1248,20 +1275,26 @@ function e05(pg) {
       c2d.restore();
     }
 
-    // Bedrock layer
-    pg.roundRect(sx, clayBotY, sw, rockBotY - clayBotY, 4, pal.deep, pal.ruleStrong, 1.5);
+    // Assumed dense bearing sand stratum (18–24 m, matching Plate E.05-A & Gavin et al. 2009)
+    pg.roundRect(sx, clayBotY, sw, sandBotY - clayBotY, 4, pal.deep, pal.ruleStrong, 1.5);
     for (let rx = sx + 22; rx < sx + sw - 16; rx += 32) {
       pg.line(rx, clayBotY + 12, rx + 12, clayBotY + 42, pal.ruleStrong, 1.5);
     }
-    pg.text(pg.L("HARD BEDROCK", "ROCA FIRME"), sx + 16, clayBotY + 38, { size: 11, weight: "700", color: pal.slate });
-    pg.text(pg.L("SOFT WET CLAY", "ARCILLA BLANDA SATURADA"), sx + 16, clayBotY - 14, {
+    pg.text(
+      pg.L("ASSUMED BEARING SAND (18–24 m)", "ARENA PORTANTE ASUMIDA (18–24 m)"),
+      sx + 16,
+      clayBotY + 38,
+      { size: 11, weight: "700", color: pal.slate, maxWidth: sw - 32 }
+    );
+    pg.text(pg.L("SATURATED CLAY (H_dr = 6 m)", "ARCILLA SATURADA (H_dr = 6 m)"), sx + 16, clayBotY - 14, {
       size: 11,
       weight: "700",
       color: pal.prussian,
+      maxWidth: sw - 32,
     });
 
-    // Squeezing pore-water arrows rising out of clay
-    if (foundation === "shallow" && consolT > 0.05) {
+    // Pore-water drainage arrows stay active in clay while excess Δu dissipates
+    if (st.poreKpa > 3.0) {
       const flowActivity = advancing ? 1 : 0.6;
       for (let i = -2; i <= 2; i++) {
         if (i === 0) continue;
@@ -1275,7 +1308,7 @@ function e05(pg) {
       }
     }
 
-    // Foundation (Shallow Footing vs Deep Piles)
+    // Foundation (Shallow Mat vs Bored Grouted CFA Piles)
     const footY = groundY + sinkPx;
     if (foundation === "piles") {
       pg.roundRect(cx - 54, footY + 12, 16, clayBotY - footY + 18, 3, pal.graphite, pal.ink, 1.4);
@@ -1298,48 +1331,70 @@ function e05(pg) {
     // Original ground reference line
     pg.line(cx - 95, groundY, cx + 95, groundY, pal.minium, 1.5, [5, 4]);
 
-    // Right readout panel
+    // Right readout panel (pw = 182 -> maxWidth = 154)
     const px = 548;
     const py = 46;
     const pw = 182;
     const ph = 322;
-    drawPanel(pg, px, py, pw, ph, pg.L("CONSOLIDATION", "CONSOLIDACIÓN"));
+    const innerW = pw - 28;
+    drawPanel(pg, px, py, pw, ph, pg.L("TERZAGHI MODEL", "MODELO TERZAGHI"));
 
-    pg.text(pg.L("Floors / Load", "Pisos / Carga"), px + 14, py + 54, { size: 10, color: pal.slate });
-    pg.text(`${stories} (${st.loadKpa} kPa)`, px + 14, py + 72, { size: 14, font: "mono", color: pal.ink });
+    pg.text(pg.L("Floors / Surcharge", "Pisos / Sobrecarga"), px + 14, py + 52, { size: 10, color: pal.slate, maxWidth: innerW });
+    pg.text(`${stories} (${st.loadKpa.toFixed(0)} kPa)`, px + 14, py + 70, { size: 13, font: "mono", color: pal.ink, maxWidth: innerW });
 
-    pg.text(pg.L("Drainage Progress", "Drenaje de poros"), px + 14, py + 106, { size: 10, color: pal.slate });
+    pg.text(pg.L("Time · U_avg", "Tiempo · U_avg"), px + 14, py + 102, { size: 10, color: pal.slate, maxWidth: innerW });
     pg.text(
-      foundation === "piles" ? pg.L("Bypassed", "Evitada") : `${Math.round(consolT * 100)}%`,
+      `${st.tYr.toFixed(st.tYr < 1 ? 2 : 1)} ${pg.L("yr", "a")} · ${(st.uAvg * 100).toFixed(1)}%`,
       px + 14,
-      py + 124,
-      { size: 15, font: "mono", color: foundation === "piles" ? pal.verdigris : pal.prussian }
+      py + 120,
+      { size: 13, font: "mono", color: pal.prussian, maxWidth: innerW }
     );
 
-    pg.text(pg.L("Pore Pressure u", "Presión de poro u"), px + 14, py + 158, { size: 10, color: pal.slate });
-    pg.text(`${st.poreKpa.toFixed(0)} kPa`, px + 14, py + 176, { readout: ["Pore pressure u", "Presión de poro u"], size: 14, font: "mono", color: pal.sienna });
-
-    pg.text(pg.L("Settlement", "Asentamiento"), px + 14, py + 210, { size: 10, color: pal.slate });
-    pg.text(`${st.settleMm.toFixed(1)} mm`, px + 14, py + 230, {
-      readout: ["Settlement", "Asentamiento"],
-      size: 18,
-      weight: "700",
+    pg.text(pg.L("Excess Δu (r_u)", "Exceso Δu (r_u)"), px + 14, py + 152, { size: 10, color: pal.slate, maxWidth: innerW });
+    pg.text(`${st.poreKpa.toFixed(1)} kPa (${st.ru.toFixed(2)})`, px + 14, py + 170, {
+      readout: ["Pore pressure u", "Presión de poro u"],
+      size: 13,
       font: "mono",
-      color: st.settleMm > 45 ? pal.minium : pal.verdigris,
+      color: pal.sienna,
+      maxWidth: innerW,
     });
 
+    if (foundation === "piles") {
+      pg.text(pg.L("CFA Q_ult (Model FS)", "CFA Q_ult (FS mod.)"), px + 14, py + 204, { size: 10, color: pal.slate, maxWidth: innerW });
+      pg.text(`${st.qUltKn.toLocaleString("en-US")} kN (${st.fs.toFixed(2)})`, px + 14, py + 224, {
+        readout: ["CFA capacity", "Capacidad CFA"],
+        size: 14,
+        weight: "700",
+        font: "mono",
+        color: st.fs < 2.0 || st.ru >= 0.7 ? pal.minium : pal.verdigris,
+        maxWidth: innerW,
+      });
+    } else {
+      pg.text(pg.L("Clay Settlement S_c", "Asentamiento S_c"), px + 14, py + 204, { size: 10, color: pal.slate, maxWidth: innerW });
+      pg.text(`${st.clayScMm.toFixed(1)} mm`, px + 14, py + 224, {
+        readout: ["Settlement", "Asentamiento"],
+        size: 16,
+        weight: "700",
+        font: "mono",
+        color: st.clayScMm > 45 ? pal.minium : pal.verdigris,
+        maxWidth: innerW,
+      });
+    }
+
+    const alertActive = st.fs < 2.0 || st.ru >= 0.7;
+    const drainedPctInt = Math.round(st.uAvg * 100);
     pg.pill(
       foundation === "piles"
-        ? pg.L("FOUNDED ON ROCK", "ANCLADO EN ROCA")
-        : st.settleMm > 45
-        ? pg.L("CLAY SQUEEZED", "ARCILLA EXPRIMIDA")
-        : pg.L("DRAINING CLAY", "ARCILLA DRENANDO"),
+        ? (alertActive ? pg.L("MODEL FS < 2.0", "FS MOD. < 2.0") : pg.L("BORED CFA MODEL", "MODELO CFA"))
+        : st.uAvg > 0.85
+        ? `${drainedPctInt}% ${pg.L("DRAINED", "DRENADO")}`
+        : pg.L("DRAINING CLAY", "DRENANDO"),
       px + pw / 2,
       py + 286,
       {
         align: "center",
-        fill: foundation === "piles" ? pal.verdigris : st.settleMm > 45 ? pal.minium : pal.sienna,
-        stroke: foundation === "piles" ? pal.verdigris : st.settleMm > 45 ? pal.minium : pal.sienna,
+        fill: foundation === "piles" ? (alertActive ? pal.minium : pal.verdigris) : st.clayScMm > 45 ? pal.minium : pal.sienna,
+        stroke: foundation === "piles" ? (alertActive ? pal.minium : pal.verdigris) : st.clayScMm > 45 ? pal.minium : pal.sienna,
         color: pal.card,
       }
     );

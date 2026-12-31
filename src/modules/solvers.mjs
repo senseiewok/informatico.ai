@@ -7279,6 +7279,8 @@ export function initPlateSolvers(scope = document) {
       const pDesign = 1400.0 + dq * 1.25;
       const fs = qUlt / pDesign;
       const needsWickDrains = ru >= 0.70 || fs < 2.0;
+      const e05Doc = scope?.ownerDocument || document;
+      const isEs = ((e05Doc?.documentElement?.getAttribute?.("lang") || e05Doc?.documentElement?.lang || "").toLowerCase()).startsWith("es");
 
       const dqVal = document.getElementById("tp-e05-surcharge-val");
       const cvVal = document.getElementById("tp-e05-cv-val");
@@ -7290,15 +7292,23 @@ export function initPlateSolvers(scope = document) {
       const statusOut = document.getElementById("tp-e05-readout-status");
 
       if (dqVal) dqVal.textContent = dq.toFixed(0) + " kPa";
-      if (cvVal) cvVal.textContent = cv.toFixed(1) + " m²/yr";
+      if (cvVal) cvVal.textContent = cv.toFixed(1) + (isEs ? " m²/año" : " m²/yr");
       if (inlineDq) inlineDq.textContent = "Delta_q = " + dq.toFixed(0) + " kPa";
-      if (uOut) uOut.textContent = (uAvgClamped * 100).toFixed(1) + "% (S_c = " + settlementMm.toFixed(1) + " mm, model)";
-      if (qultOut) qultOut.textContent = Math.round(qUlt).toLocaleString("en-US") + " kN (FS = " + fs.toFixed(2) + ", model)";
+      if (uOut) {
+        uOut.textContent = (uAvgClamped * 100).toFixed(1) + "% (S_c = " + settlementMm.toFixed(1) + (isEs ? " mm, modelo)" : " mm, model)");
+      }
+      if (qultOut) {
+        qultOut.textContent = Math.round(qUlt).toLocaleString("en-US") + " kN (FS = " + fs.toFixed(2) + (isEs ? ", modelo)" : ", model)");
+      }
       if (ruOut) ruOut.textContent = ru.toFixed(2) + " (σ'_v = " + sigmaVPrime.toFixed(0) + " kPa)";
       if (statusOut) {
-        statusOut.textContent = needsWickDrains
-          ? "MODEL FS < 2.0 OR r_u ≥ 0.70 · ILLUSTRATIVE, NOT A SITE DESIGN"
-          : "MODEL FS ≥ 2.0 · ILLUSTRATIVE, NOT A SITE DESIGN";
+        statusOut.textContent = isEs
+          ? (needsWickDrains
+            ? "FS DEL MODELO < 2.0 O r_u ≥ 0.70 · ILUSTRATIVO, NO ES DISEÑO DE SITIO"
+            : "FS DEL MODELO ≥ 2.0 · ILUSTRATIVO, NO ES DISEÑO DE SITIO")
+          : (needsWickDrains
+            ? "MODEL FS < 2.0 OR r_u ≥ 0.70 · ILLUSTRATIVE, NOT A SITE DESIGN"
+            : "MODEL FS ≥ 2.0 · ILLUSTRATIVE, NOT A SITE DESIGN");
       }
       if (statusBox) statusBox.setAttribute("data-alert", needsWickDrains ? "true" : "false");
 
@@ -7311,9 +7321,38 @@ export function initPlateSolvers(scope = document) {
       if (svgLabel) {
         svgLabel.textContent = "U_avg = " + (uAvgClamped * 100).toFixed(1) + "% · Q_ult = " + Math.round(qUlt).toLocaleString("en-US") + " kN";
       }
+      if (uOut) {
+        syncSvgStageTelemetry(
+          "e05",
+          isEs
+            ? "U_avg = " + (uAvgClamped * 100).toFixed(1) + "% · Q_ult = " + Math.round(qUlt).toLocaleString("en-US") + " kN (modelo)"
+            : "U_avg = " + (uAvgClamped * 100).toFixed(1) + "% · Q_ult = " + Math.round(qUlt).toLocaleString("en-US") + " kN (model)"
+        );
+      }
     };
     e05SurchargeInput.addEventListener("input", updateE05);
     e05CvInput.addEventListener("input", updateE05);
+    const refreshBilingualE05 = () => {
+      if ((getActiveSlug() || "e05") === "e05") updateE05();
+    };
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      const prevFn = ENG_LANG_LISTENERS.get(window);
+      if (prevFn && typeof window.removeEventListener === "function") {
+        window.removeEventListener("tp-lang-change", prevFn);
+      }
+      window.addEventListener("tp-lang-change", refreshBilingualE05);
+      ENG_LANG_LISTENERS.set(window, refreshBilingualE05);
+    }
+    const e05DocEl = (scope?.ownerDocument || document)?.documentElement;
+    if (typeof MutationObserver === "function" && e05DocEl && e05DocEl.nodeType === 1) {
+      const prevObs = ENG_LANG_OBSERVERS.get(e05DocEl);
+      if (prevObs && typeof prevObs.disconnect === "function") {
+        prevObs.disconnect();
+      }
+      const obs = new MutationObserver(refreshBilingualE05);
+      obs.observe(e05DocEl, { attributes: true, attributeFilter: ["lang"] });
+      ENG_LANG_OBSERVERS.set(e05DocEl, obs);
+    }
     updateE05();
   }
 

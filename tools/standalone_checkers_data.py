@@ -168,6 +168,19 @@ CHECKERS: dict[str, dict] = {
             ("illustrative frost estimate (°C)", "-12.5", "default_summary.t_frost_illustrative_c", "{:.1f}"),
         ],
     },
+    "skills/engineering/e05/verify_e05_terzaghi_consolidation.py": {
+        "title": "Terzaghi Soil Mechanics, CFA Augercast Deep Foundation Piling & Excess Pore Pressure",
+        "page": "engineering/e05/",
+        "expected": [
+            ("dimensionless time factor T_v at c_v = 3.2 m²/yr, t = 3.6 yr, H_dr = 6.0 m", "0.320", "default_summary.tv", "{:.3f}"),
+            ("average consolidation degree U_avg (%)", "63.2", "default_summary.u_avg_pct", "{:.1f}"),
+            ("modeled primary consolidation settlement S_c at 120 kPa (mm)", "42.2", "default_summary.sc_mm", "{:.1f}"),
+            ("residual excess pore pressure Δu at 3.6 yr (kPa)", "44.2", "default_summary.delta_u_kpa", "{:.1f}"),
+            ("illustrative CFA pile capacity Q_ult at r_u = 0.2208 (kN)", "3,865", "default_summary.q_ult_kn", "{:,}"),
+            ("illustrative factor-of-safety ratio Q_ult / P_design", "2.49", "default_summary.fs", "{:.2f}"),
+            ("alert-case pile capacity at 220 kPa, c_v = 0.8 m²/yr (kN)", "2,682", "default_summary.exp2_alert_q_ult_kn", "{:,}"),
+        ],
+    },
     "skills/engineering/e06/verify_e06_seismic_isolation.py": {
         "title": "Nonlinear Structural Dynamics, ASCE 7-22 Inelastic Response Spectra & Seismic Base-Isolation Dampers",
         "page": "engineering/e06/",

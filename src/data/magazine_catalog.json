@@ -539,9 +539,9 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.2",
         "status_badge": "CIVIL & GEOTECHNICAL · REV 1.2",
-        "primary_kernel": "tools/folios/engineering/e05.py",
-        "kernel_verdict": "Not independently verified",
-        "kernel_verdict_es": "Sin verificación independiente",
+        "primary_kernel": "skills/engineering/e05/verify_e05_terzaghi_consolidation.py",
+        "kernel_verdict": "Checked against stdlib Terzaghi Fourier/Rannacher-FV & illustrative CFA script (assumed clay factors)",
+        "kernel_verdict_es": "Comprobado con el script stdlib Terzaghi Fourier/Rannacher-FV y modelo CFA ilustrativo (factores asumidos)",
         "governing_law": "∂u/∂t = c_v ∂²u/∂z² · Q_ult = Q_skin + Q_toe · r_u = Δu / σ'_{v0}",
         "governing_law_latex": "\\frac{\\partial u}{\\partial t} = c_v \\frac{\\partial^2 u}{\\partial z^2}, \\\\ Q_{\\mathrm{ult}} = Q_{\\mathrm{skin}} + Q_{\\mathrm{toe}}, \\quad r_u = \\frac{\\Delta u}{\\sigma'_{v0}}",
         "colophon": {
@@ -642,13 +642,13 @@
         "word_count": "2,660 WORDS",
         "scite": {
           "doi": "10.1061/(ASCE)GT.1943-5606.0000073",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 39,
+          "fetched_on": "2026-12-31",
+          "citing_publications": 43,
           "supporting": 0,
-          "mentioning": 3,
+          "mentioning": 4,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-08] for Gavin, Cadogan & Casey (2009), Shaft Capacity of Continuous Flight Auger Piles in Sand (DOI 10.1061/(ASCE)GT.1943-5606.0000073). It records 39 citing publications (distinct from statement tallies: 0 supporting, 3 mentioning, 0 contrasting) and no retraction notice. That paper reports sand tests, not this folio's assumed clay factors."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-31] for Gavin, Cadogan & Casey (2009), Shaft Capacity of Continuous Flight Auger Piles in Sand (DOI 10.1061/(ASCE)GT.1943-5606.0000073). It records 43 citing publications (distinct from statement tallies: 0 supporting, 4 mentioning, 0 contrasting) and no retraction notice. That paper reports sand tests, not this folio's assumed clay factors."
         },
         "headline": "Why soft wet ground sinks slowly under a load",
         "headline_es": "Por qué la arcilla saturada se asienta poco a poco"
