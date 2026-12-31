@@ -664,7 +664,7 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.2",
         "status_badge": "CIVIL & SEISMIC · REV 1.2",
-        "primary_kernel": "tools/continuum_verify.py",
+        "primary_kernel": "skills/engineering/e06/verify_e06_seismic_isolation.py",
         "governing_law": "M ü + C u̇ + F_s(u) = −M ü_g(t) · V_b = C_s W · μ_Δ = Δ_max / Δ_y",
         "governing_law_latex": "M\\ddot{u} + C\\dot{u} + F_s(u) = -M\\ddot{u}_g(t), \\\\ V_b = C_s W, \\quad \\mu_\\Delta = \\frac{\\Delta_{\\max}}{\\Delta_y}",
         "colophon": {
@@ -692,10 +692,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Fixed-Base Response): The page assumes S_D1 = 0.60 S_DS, so at S_DS = 1.00 g the spectral plateau ends at T_s = 0.60 s. An unisolated frame with T_fixed = 0.65 s sits just past it, at S_a = 0.60/0.65 = 0.92 g.",
-          "Stage 2 (Lead-Rubber Period Lengthening, T_M = 2.85 s): Lengthening the period to 2.85 s moves the building onto the 1/T branch, S_a = 0.60/2.85 = 0.21 g, about 77% below the fixed-base value before any damping is counted.",
-          "Stage 3 (Bilinear Lead-Core Hysteretic Energy Dissipation): Plastic shear yielding of the central lead plug dissipates E_loop = 4 Q_d (D_M − D_y) per cycle. The page takes β_eff = 22% from the slider rather than computing it from the bearing properties, and B_M = 1.54 by interpolating 1.5 (20%) and 1.7 (30%).",
-          "Stage 4 (Model Check, Not a Code Check): With D_M = g S_D1 T_M / (4π² B_M) the model gives D_M = 276 mm, inside the assumed 400 mm moat, and C_s = S_D1 / (T_M B_M) = 0.137. Drift, floor acceleration and a full ASCE/SEI 7-22 Chapter 17 design were not checked."
+          "Stage 1 (Fixed-Base Response): Assuming S_D1 = 0.60 S_DS at S_DS = 1.00 g, the plateau ends at T_s = 0.60 s; a fixed-base frame at T_fixed = 0.65 s sits at S_a = 0.60/0.65 = 0.92 g.",
+          "Stage 2 (Period Lengthening, T_M = 2.85 s): Shifting to 2.85 s on the 1/T branch cuts S_a to 0.60/2.85 = 0.21 g, about 77% below the fixed-base value before damping.",
+          "Stage 3 (Bilinear Hysteretic Damping): Lead-core yielding dissipates E_loop = 4 Q_d (D_M − D_y) per cycle. Here β_eff = 22% comes from the slider, giving B_M = 1.54 by interpolating 1.5 (20%) and 1.7 (30%).",
+          "Stage 4 (Model Check, Not a Code Check): D_M = g S_D1 T_M / (4π² B_M) = 276 mm (inside the assumed 400 mm moat) and C_s = S_D1 / (T_M B_M) = 0.137. Drift, floor acceleration, and ASCE/SEI 7-22 Chapter 17 design were not checked."
         ],
         "readouts": [
           {
@@ -718,16 +718,16 @@
         "spec_plate": {
           "division": "CSI MASTERFORMAT 13 48 00 / ASCE 7-22 CH. 17",
           "title": "Lead-Rubber Bearing (LRB) Seismic Isolation System",
-          "body": "Illustration only, not a project specification or design method: elastomeric bearings with a cylindrical lead core under a hospital, using this page's assumed T_M = 2.85 s and β_eff = 22%.",
-          "meta": "Illustration · ASCE/SEI 7-22 Chapter 17 requires prototype testing of isolators; none was done for this page"
+          "body": "Illustration only, not a project specification or design method: elastomeric bearings with a cylindrical lead core under a hospital, using assumed T_M = 2.85 s and β_eff = 22%.",
+          "meta": "Illustration · ASCE/SEI 7-22 Chapter 17 requires prototype testing; none was done for this page"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE E.06-A · DAMPING FACTOR B_M & DISPLACEMENT",
-          "body": "In the damping-factor table used for isolated structures, B_M = 1.0 at 5% damping, 1.5 at 20% and 1.7 at 30%; interpolating gives B_M ≈ 1.54 at 22%. In the displacement formula D_M = (g S T_M)/(4π² B_M), that cuts displacement by 1 − 1/1.54 ≈ 35%. Check the current edition of the standard for the exact table and which spectral value it uses."
+          "body": "In the damping table, B_M = 1.0 at 5%, 1.5 at 20%, and 1.7 at 30%; interpolation gives B_M ≈ 1.54 at 22%, cutting D_M = (g S T_M)/(4π² B_M) by 1 − 1/1.54 ≈ 35%. Take the exact table and spectral input from the current standard."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE E.06-B · SPECIFICATION PLATE · CSI 13 48 00 (SEISMIC ISOLATION)",
-          "body": "Illustrative values for a 950 mm diameter lead-rubber bearing (170 mm lead core, 32 natural rubber layers, Q_d = 185 kN, k_d = 1.45 kN/mm). No bearing was built or tested, the page does not compute these values, and none may be used on a real structure."
+          "body": "Illustrative 950 mm lead-rubber bearing (170 mm lead core, 32 rubber layers, Q_d = 185 kN, k_d = 1.45 kN/mm). No bearing was built or tested, the sliders do not compute these values, and none may be used on a real structure."
         },
         "skill": {
           "filename": "asce7-seismic-base-isolation-SKILL.md",
@@ -737,7 +737,7 @@
             "Explanation, not a design method: none of this folio's assumed numbers (T_M = 2.85 s, beta_eff = 22%, B_M = 1.54, D_M = 276 mm, C_s = 0.137, the 400 mm moat, the bearing dimensions) may be used on a real structure.",
             "Compute secant isolator stiffness k_eff = Q_d / D_M + k_d and effective isolated period T_M = 2 * pi * sqrt(W / (g * k_eff)).",
             "Evaluate bilinear hysteretic loop energy E_loop = 4 * Q_d * (D_M - D_y), equivalent viscous damping beta_eff = E_loop / (2 * pi * k_eff * D_M^2), and ASCE 7-22 damping factor B_M.",
-            "Check that the design displacement D_M = (g * S * T_M) / (4 * pi^2 * B_M) stays within the moat clearance and that story drift meets the limits of the governing code; take the spectral value S, the B_M table and the drift limits from the current edition of the standard, not from this skill."
+            "Check that D_M = (g * S * T_M) / (4 * pi^2 * B_M) stays within the moat clearance and that story drift meets governing code limits; take S, B_M, and drift limits from the current standard, not from this skill."
           ]
         },
         "revisions": [
@@ -762,8 +762,8 @@
         ],
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "10 MIN READ",
-        "word_count": "2,610 WORDS",
+        "reading_time": "9 MIN READ",
+        "word_count": "2,420 WORDS",
         "scite": {
           "doi": "10.1061/9780784415788",
           "fetched_on": "2026-11-08",

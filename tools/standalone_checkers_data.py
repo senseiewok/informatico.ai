@@ -168,6 +168,18 @@ CHECKERS: dict[str, dict] = {
             ("illustrative frost estimate (°C)", "-12.5", "default_summary.t_frost_illustrative_c", "{:.1f}"),
         ],
     },
+    "skills/engineering/e06/verify_e06_seismic_isolation.py": {
+        "title": "Nonlinear Structural Dynamics, ASCE 7-22 Inelastic Response Spectra & Seismic Base-Isolation Dampers",
+        "page": "engineering/e06/",
+        "expected": [
+            ("interpolated damping factor B_M at 22% damping", "1.54", "default_summary.b_m", "{:.2f}"),
+            ("modeled isolator displacement D_M at S_DS = 1.00 g (mm)", "276", "default_summary.d_m_mm", "{:.0f}"),
+            ("modeled base-shear ratio C_s at S_DS = 1.00 g", "0.137", "default_summary.c_s", "{:.3f}"),
+            ("modeled displacement at S_DS = 1.45 g slider step (mm)", "400.1", "default_summary.d_m_at_145g_mm", "{:.1f}"),
+            ("damping factor B_M at 8% damping", "1.12", "default_summary.b_m_at_08pct", "{:.2f}"),
+            ("damping factor B_M at 28% damping", "1.66", "default_summary.b_m_at_28pct", "{:.2f}"),
+        ],
+    },
     "skills/engineering/e08/verify_e08_peck_mair_tbm.py": {
         "title": "Earth-Pressure-Balance Tunnel Boring Machines (EPB-TBM), Peck–Mair Gaussian Settlement Troughs & GNN Subsurface Digital Twins",
         "page": "engineering/e08/",

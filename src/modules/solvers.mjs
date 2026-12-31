@@ -7343,6 +7343,8 @@ export function initPlateSolvers(scope = document) {
       const csIsolated = sd1 / (tM * bM);
       const reductionPct = Math.max(10.0, (1.0 - csIsolated / sds) * 100.0);
       const moatExceeded = dMMm > 400.0;
+      const e06Doc = scope?.ownerDocument || document;
+      const isEs = ((e06Doc?.documentElement?.getAttribute?.("lang") || "").toLowerCase()).startsWith("es");
 
       const sdsVal = document.getElementById("tp-e06-sds-val");
       const dampVal = document.getElementById("tp-e06-damping-val");
@@ -7357,12 +7359,24 @@ export function initPlateSolvers(scope = document) {
       if (dampVal) dampVal.textContent = (betaEff * 100).toFixed(1) + "%";
       if (inlineSds) inlineSds.textContent = "S_DS = " + sds.toFixed(2) + " g";
       if (tmOut) tmOut.textContent = "T_M = " + tM.toFixed(2) + " s (B_M = " + bM.toFixed(2) + ")";
-      if (dmOut) dmOut.textContent = dMMm.toFixed(0) + " mm (assumed moat 400 mm)";
-      if (csOut) csOut.textContent = "V_b / W = " + csIsolated.toFixed(3) + " (−" + reductionPct.toFixed(0) + "% vs S_DS)";
+      if (dmOut) {
+        dmOut.textContent = isEs
+          ? dMMm.toFixed(0) + " mm (fosa asumida 400 mm)"
+          : dMMm.toFixed(0) + " mm (assumed moat 400 mm)";
+      }
+      if (csOut) {
+        csOut.textContent = isEs
+          ? "V_b / W = " + csIsolated.toFixed(3) + " (−" + reductionPct.toFixed(0) + "% frente a S_DS)"
+          : "V_b / W = " + csIsolated.toFixed(3) + " (−" + reductionPct.toFixed(0) + "% vs S_DS)";
+      }
       if (statusOut) {
-        statusOut.textContent = moatExceeded
-          ? "EXCEEDS ASSUMED MOAT · NOT A CODE CHECK"
-          : "WITHIN ASSUMED MOAT · NOT A CODE CHECK";
+        statusOut.textContent = isEs
+          ? (moatExceeded
+            ? "SUPERA LA FOSA ASUMIDA · NO ES VERIFICACIÓN NORMATIVA"
+            : "DENTRO DE LA FOSA ASUMIDA · NO ES VERIFICACIÓN NORMATIVA")
+          : (moatExceeded
+            ? "EXCEEDS ASSUMED MOAT · NOT A CODE CHECK"
+            : "WITHIN ASSUMED MOAT · NOT A CODE CHECK");
       }
       if (statusBox) statusBox.setAttribute("data-alert", moatExceeded ? "true" : "false");
 
@@ -7387,11 +7401,42 @@ export function initPlateSolvers(scope = document) {
         driftDot.setAttribute("cy", String(cy));
       }
       if (loopLabel) {
-        loopLabel.textContent = "Bilinear LRB Loop · D_M = " + dMMm.toFixed(0) + " mm · β_eff = " + (betaEff * 100).toFixed(1) + "%";
+        loopLabel.textContent = isEs
+          ? "Lazo bilineal LRB · D_M = " + dMMm.toFixed(0) + " mm · β_eff = " + (betaEff * 100).toFixed(1) + "%"
+          : "Bilinear LRB Loop · D_M = " + dMMm.toFixed(0) + " mm · β_eff = " + (betaEff * 100).toFixed(1) + "%";
+      }
+      if (dmOut) {
+        syncSvgStageTelemetry(
+          "e06",
+          isEs
+            ? "D_M = " + dMMm.toFixed(0) + " mm · C_s = " + csIsolated.toFixed(3) + " (modelo)"
+            : "D_M = " + dMMm.toFixed(0) + " mm · C_s = " + csIsolated.toFixed(3) + " (model)"
+        );
       }
     };
     e06SdsInput.addEventListener("input", updateE06);
     e06DampInput.addEventListener("input", updateE06);
+    const refreshBilingualE06 = () => {
+      if ((getActiveSlug() || "e06") === "e06") updateE06();
+    };
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      const prevFn = ENG_LANG_LISTENERS.get(window);
+      if (prevFn && typeof window.removeEventListener === "function") {
+        window.removeEventListener("tp-lang-change", prevFn);
+      }
+      window.addEventListener("tp-lang-change", refreshBilingualE06);
+      ENG_LANG_LISTENERS.set(window, refreshBilingualE06);
+    }
+    const e06DocEl = (scope?.ownerDocument || document)?.documentElement;
+    if (typeof MutationObserver === "function" && e06DocEl && e06DocEl.nodeType === 1) {
+      const prevObs = ENG_LANG_OBSERVERS.get(e06DocEl);
+      if (prevObs && typeof prevObs.disconnect === "function") {
+        prevObs.disconnect();
+      }
+      const obs = new MutationObserver(refreshBilingualE06);
+      obs.observe(e06DocEl, { attributes: true, attributeFilter: ["lang"] });
+      ENG_LANG_OBSERVERS.set(e06DocEl, obs);
+    }
     updateE06();
   }
 

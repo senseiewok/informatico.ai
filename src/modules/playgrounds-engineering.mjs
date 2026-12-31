@@ -1375,13 +1375,23 @@ function e06(pg) {
     syncInsight();
   }
 
+  function evalE06Model(sds) {
+    const tFixed = 0.65;
+    const tM = 2.85;
+    const bM = 1.54; // piecewise-linear table value at beta_eff = 22%
+    const sd1 = 0.60 * sds;
+    const saFixed = sd1 / tFixed;
+    const csIso = sd1 / (tM * bM);
+    const dmMm = (9810.0 * sd1 * tM) / (4.0 * Math.PI * Math.PI * bM);
+    return { saFixed, csIso, dmMm };
+  }
+
   function syncInsight() {
     const g = INTENSITIES[level].g;
-    const fixDriftMm = Math.round(g * 165);
-    const isoDriftMm = Math.round(g * 22);
+    const m = evalE06Model(g);
     pg.setInsight(
-      `At ${g.toFixed(2)}g: Fixed-base hospital whips (~${fixDriftMm} mm peak roof drift, ~2.1× floor acceleration) while Base-Isolated hospital glides softly on lead-rubber bearings (~${isoDriftMm} mm peak drift).`,
-      `A ${g.toFixed(2)}g: El hospital de base fija se sacude (~${fixDriftMm} mm de deriva pico), mientras el hospital con aislamiento sísmico se desliza con calma (~${isoDriftMm} mm pico).`
+      `Model at S_DS = ${g.toFixed(2)} g (β_eff = 22%, B_M = 1.54): fixed-base S_a = ${m.saFixed.toFixed(2)} g vs isolated base shear C_s = ${m.csIso.toFixed(3)} with isolator shift D_M = ${m.dmMm.toFixed(0)} mm (assumed 400 mm moat; explanation, not a design method or code check).`,
+      `Modelo a S_DS = ${g.toFixed(2)} g (β_eff = 22%, B_M = 1.54): S_a base fija = ${m.saFixed.toFixed(2)} g frente a cortante aislado C_s = ${m.csIso.toFixed(3)} y desplazamiento D_M = ${m.dmMm.toFixed(0)} mm (fosa asumida de 400 mm; explicación, no es un método de diseño ni verificación normativa).`
     );
   }
 
@@ -1547,18 +1557,24 @@ function e06(pg) {
         54,
         { align: "center", size: 13, weight: "700", color: pal.ink }
       );
-      const fixedStress = Math.abs(topDrift * 4.8) > 28;
+      const modelVals = evalE06Model(g);
       pg.pill(
         isolated
-          ? pg.L(`DRIFT: ${Math.abs(topDrift * 4).toFixed(0)} mm · CALM`, `DERIVA: ${Math.abs(topDrift * 4).toFixed(0)} mm · CALMA`)
+          ? pg.L(
+              `C_s = ${modelVals.csIso.toFixed(3)} · D_M = ${modelVals.dmMm.toFixed(0)} mm (model)`,
+              `C_s = ${modelVals.csIso.toFixed(3)} · D_M = ${modelVals.dmMm.toFixed(0)} mm (modelo)`
+            )
           : pg.L(
-              `DRIFT: ${Math.abs(topDrift * 4.8).toFixed(0)} mm · ${fixedStress ? "HIGH STRESS" : "STEADY"}`,
-              `DERIVA: ${Math.abs(topDrift * 4.8).toFixed(0)} mm · ${fixedStress ? "CRÍTICO" : "ESTABLE"}`
+              `S_a = ${modelVals.saFixed.toFixed(2)} g · T = 0.65 s (model)`,
+              `S_a = ${modelVals.saFixed.toFixed(2)} g · T = 0.65 s (modelo)`
             ),
         cx,
         78,
         {
-          readout: [isolated ? "Drift, isolated" : "Drift, fixed base", isolated ? "Deriva, aislado" : "Deriva, base fija"],
+          readout: [
+            isolated ? "Isolated model base shear & shift" : "Fixed-base model spectral acceleration",
+            isolated ? "Cortante y desplazamiento del modelo aislado" : "Aceleración espectral del modelo de base fija",
+          ],
           align: "center",
           fill: accentCol,
           stroke: accentCol,
