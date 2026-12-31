@@ -570,6 +570,18 @@ CHECKERS: dict[str, dict] = {
             ("width of the shape halfway", "1.15", "default_summary.sigma_midpoint", "{:.2f}"),
         ],
     },
+    "skills/math/m10/verify_m10_persistent_homology.py": {
+        "title": "Persistent Homology, Vietoris–Rips Simplicial Filtrations, Betti Barcodes & Topological Percolation Thresholds in Disordered Media",
+        "page": "math/m10/",
+        "expected": [
+            ("connected components β₀ of 7-vertex flag 2-skeleton", "1", "flag_skeleton_7v.betti_0", "{}"),
+            ("1-cycle rank β₁ of 7-vertex flag 2-skeleton", "3", "flag_skeleton_7v.betti_1", "{}"),
+            ("Euler–Poincaré characteristic χ = 7 − 10 + 1", "-2", "flag_skeleton_7v.euler_chi", "{}"),
+            ("longest schematic H₁ bar L_∞ diagonal distance (nm)", "39.0", "default_slider.longest_h1_diag_dist_nm", "{:.1f}"),
+            ("10-point ring (R = 115 px) H₁ birth radius r₁ (px)", "35.54", "ring_10pt_vr.h1_birth_radius_px", "{:.2f}"),
+            ("10-point ring (R = 115 px) 4-hop H₁ death radius r₄ (px)", "109.37", "ring_10pt_vr.h1_death_radius_px", "{:.2f}"),
+        ],
+    },
     "skills/math/m11/verify_m11_kakeya_zero_density.py": {
         "title": 'The 3D Kakeya Preprint of Wang and Zahl and the Guth–Maynard Zero-Density Estimate',
         "page": "math/m11/",

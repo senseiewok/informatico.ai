@@ -7327,23 +7327,26 @@
         ],
         "lineage_mode": "TRIAD_SYNTHESIS · Completes the Circle to E.01 Percolation, P.03 Mucin Meshes & M.05 Simplicial Geometry",
         "title": "Persistent Homology, Vietoris–Rips Simplicial Filtrations, Betti Barcodes & Topological Percolation Thresholds in Disordered Media",
-        "subtitle": "Synthesizing Folios E.01, P.03, and M.05: an explanatory model—not a structural, hydrological, or clinical design method—of how persistent homology pairs topological cycle births and deaths across filtration scales. Numerical readouts shown here are fixed illustrative text.",
+        "subtitle": "Synthesizing Folios E.01, P.03, and M.05: an explanatory model—not a structural, hydrological, or clinical design method—of how persistent homology pairs topological cycle births and deaths across filtration scales.",
         "date_published": "2026-11-03",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "PERSISTENT HOMOLOGY · REV 1.1",
-        "primary_kernel": "tools/discovery/frontier_ai_math_catalog.py",
+        "primary_kernel": "skills/math/m10/verify_m10_persistent_homology.py",
+        "kernel_verdict": "Partial: 7-vertex F_2 homology & 2D Vietoris–Rips barcode checked; [38, 116] nm bar is illustrative",
+        "kernel_verdict_es": "Parcial: homología F_2 de 7 vértices y Vietoris–Rips 2D comprobados; [38, 116] nm es ilustrativo",
         "governing_law": "∂_{k−1} ∘ ∂_k = 0 · β_k^{i,j} = rank(H_k(K_i) → H_k(K_j)) · d_B(D(f), D(g)) ≤ ||f − g||_∞",
         "governing_law_latex": "\\partial_{k-1} \\circ \\partial_k = 0, \\\\ \\beta_k^{i,j} = \\mathrm{rank}\\left(H_k(K_i) \\to H_k(K_j)\\right), \\\\ d_B(D(f), D(g)) \\le \\|f - g\\|_\\infty",
         "colophon": {
           "identifier": "M.10 · Persistent Homology & Topological Persistence Barcodes",
           "kernels": "Alpha & Vietoris–Rips Filtrations · Z_2 Boundary Reduction ∂_k · Bottleneck Stability",
-          "benchmarks": "Abstract 7-vertex flag 2-skeleton (|V|=7, |E|=10, |F|=1): β_0=1, β_1=3, χ=−2 · H_1 [38, 116] nm (fixed illustrative)",
+          "benchmarks": "7-vertex flag 2-skeleton (|V|=7, |E|=10, |F|=1): β_0=1, β_1=3, χ=−2 · 10-pt ring VR H_1 [35.54, 109.37) px · H_1 [38, 116] nm (illustrative)",
           "bridge": "Synthesizes E.01/P.03/M.05 · micro-CT persistence (Robins et al. 2016) as a method reference"
         },
         "sliders": [
           {
             "label": "Simplicial Filtration Scale",
+            "label_es": "Escala de Filtración Simplicial",
             "min": 15.0,
             "max": 140.0,
             "step": 5.0,
@@ -7352,6 +7355,7 @@
           },
           {
             "label": "Point-Cloud Perturbation Noise",
+            "label_es": "Ruido de Perturbación",
             "min": 0.02,
             "max": 0.35,
             "step": 0.01,
@@ -7361,32 +7365,40 @@
         ],
         "steps": [
           "Stage 1 (Alpha & Vietoris–Rips Filtrations): 3D alpha filtrations (Edelsbrunner, Letscher & Zomorodian 2002, DOI 10.1007/s00454-002-2885-2) and Vietoris–Rips cliques (indexed by diameter ||x_a − x_b|| ≤ t in Carlsson 2009, DOI 10.1090/S0273-0979-09-01249-X and Bauer 2021, DOI 10.1007/s41468-021-00071-5, so t = 2ε under ball radius ε) build nested complexes.",
-          "Stage 2 (Chain Nilpotency & Z_2 Pairing, DOI 10.1007/s00454-002-2885-2): ∂_{k−1} ∘ ∂_k = 0 gives H_k = ker(∂_k)/im(∂_{k+1}) and pairs cycle births b_i with bounding deaths d_i. Explanation only, not a structural or clinical design method.",
-          "Stage 3 (Bottleneck Stability, DOI 10.1007/s00454-006-1276-5): Cohen-Steiner, Edelsbrunner & Harer bound d_B(D(f), D(g)) ≤ ||f − g||_∞ for tame functions; under uniform bound δ in matching units, bars with d_i − b_i > 2δ stay off b = d (σ = 0.08 is a dimensionless slider setting).",
+          "Stage 2 (Chain Nilpotency & Z_2 Pairing, DOI 10.1007/s00454-002-2885-2): ∂_{k−1} ∘ ∂_k = 0 gives H_k = ker(∂_k)/im(∂_{k+1}) and pairs cycle births b_i with bounding deaths d_i. On the 10-point playground ring (R = 115 px), the fundamental loop opens at r₁ = 35.54 px and closes via 4-hop spanning triangles at r₄ = 109.37 px.",
+          "Stage 3 (Bottleneck Stability, DOI 10.1007/s00454-006-1276-5): Cohen-Steiner, Edelsbrunner & Harer bound d_B(D(f), D(g)) ≤ ||f − g||_∞ for tame functions; an interval [38, 116] nm sits at L_∞ distance 39.0 nm from b = d, whereas σ = 0.08 is a dimensionless display index.",
           "Stage 4 (Micro-CT Persistence Reference, DOI 10.1002/2015WR017937): Robins et al. (2016) relate persistence on bead, sand, sandstone, and limestone micro-CT images to pore-size distributions and percolating sphere radius ([38, 116] nm is fixed illustrative text; chemistry and binding also affect transport)."
         ],
         "readouts": [
           {
-            "label": "Betti Numbers (β_0, β_1, β_2, model)",
-            "value": "β₀ = 1 · β₁ = 3 · β₂ = 0 (Fixed 7-Vertex 2-Skeleton)"
+            "label": "7-Vertex Flag 2-Skeleton (Fixed Model)",
+            "label_es": "2-Esqueleto Bandera de 7 Vértices (Modelo fijo)",
+            "value": "Fixed Text · β₀ = 1 · β₁ = 3 · β₂ = 0 · χ = 7 − 10 + 1 = −2",
+            "value_es": "Texto fijo · β₀ = 1 · β₁ = 3 · β₂ = 0 · χ = 7 − 10 + 1 = −2"
           },
           {
-            "label": "Euler–Poincaré Invariant (χ, model)",
-            "value": "χ = 7 − 10 + 1 = −2 (Fixed Illustrative Text)"
+            "label": "Filtration Scan Scale ε & Active Schematic H₁ Bars",
+            "label_es": "Escala de Escaneo ε y Barras H₁ Esquemáticas Activas",
+            "value": "ε = 65.0 nm (t = 130.0 nm) · 3/3 schematic H₁ bars active ([38, 116] nm)",
+            "value_es": "ε = 65.0 nm (t = 130.0 nm) · 3/3 barras H₁ esquemáticas activas ([38, 116] nm)"
           },
           {
-            "label": "Longest H_1 Bar Death Scale (model)",
-            "value": "116 nm on [38, 116] nm (Fixed Illustrative Text)"
+            "label": "Dimensionless Jitter Index σ (Display Control)",
+            "label_es": "Índice Adimensional de Fluctuación σ (Control visual)",
+            "value": "σ = 0.08 (dimensionless display index; d_B ≤ ||f − g||_∞ needs matching units)",
+            "value_es": "σ = 0.08 (índice adimensional; d_B ≤ ||f − g||_∞ exige unidades iguales)"
           },
           {
-            "label": "M.10 Model Boundary",
-            "value": "EXPLANATORY MODEL · NOT A DESIGN METHOD"
+            "label": "M.10 Model Boundary (Fixed Text)",
+            "label_es": "Límite del Modelo M.10 (Texto fijo)",
+            "value": "Fixed Text · EXPLANATORY MODEL · NOT A DESIGN METHOD",
+            "value_es": "Texto fijo · MODELO EXPLICATIVO · NO ES MÉTODO DE DISEÑO"
           }
         ],
         "spec_plate": {
           "division": "ALGEBRAIC TOPOLOGY & POROUS TOMOGRAPHY · EXPLANATORY MODEL (NOT A DESIGN SPEC)",
           "title": "Illustrative Study: Alpha & Vietoris–Rips Persistent Homology in Porous Media",
-          "body": "Explanatory model only, not a structural, hydrological, or clinical design method: none of these illustrative numbers (65 nm, β₀ = 1, β₁ = 3, χ = −2, 38–116 nm) may be used on a real structure, foundation, or patient sample. No boundary-matrix reducer runs in the browser, no micro-CT or hydrogel images were analyzed here, and the four readout cards stay fixed text.",
+          "body": "Explanatory model only, not a structural, hydrological, or clinical design method: none of these illustrative numbers (65.0 nm, β₀ = 1, β₁ = 3, χ = −2, 38–116 nm) may be used on a real structure, foundation, or patient sample. The offline Python verifier checks F₂ homology on the 7-vertex flag 2-skeleton and 2D Vietoris–Rips playground point clouds; no micro-CT or hydrogel images were analyzed here.",
           "meta": "Method sources cited, not reproduced: Edelsbrunner, Letscher & Zomorodian 2002 (DOI 10.1007/s00454-002-2885-2) · Cohen-Steiner, Edelsbrunner & Harer 2007 (DOI 10.1007/s00454-006-1276-5) · Robins et al. 2016 (DOI 10.1002/2015WR017937)"
         },
         "sidenote_1": {
@@ -7423,17 +7435,19 @@
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "11 MIN READ",
-        "word_count": "2,670 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,530 WORDS",
         "scite": {
           "doi": "10.1007/s00454-002-2885-2",
-          "fetched_on": "2026-11-24",
-          "citing_publications": 2459,
+          "fetched_on": "2026-12-31",
+          "citing_publications": 2910,
+          "total_smart_citations": 2350,
           "supporting": 8,
-          "mentioning": 2256,
+          "mentioning": 2340,
           "contrasting": 1,
+          "unclassified": 1,
           "retracted": false,
-          "summary": "Scite Smart Citation Index [observed: Scite ML citation classification, accessed 2026-11-24]: 0 retractions; 2,459 citing publications (8 supporting, 2,256 mentioning, 1 contrasting citation statements) for Edelsbrunner, Letscher & Zomorodian 2002 (DOI 10.1007/s00454-002-2885-2). Counts describe that paper, not this folio."
+          "summary": "Scite index entry for Edelsbrunner, Letscher & Zomorodian 2002 (DOI 10.1007/s00454-002-2885-2), checked 2026-12-31 [observed: Scite ML citation classification, accessed 2026-12-31]: 2,910 citing publications and 2,350 smart-citation statements (8 supporting, 2,340 mentioning, 1 contrasting, 1 unclassified) with no retraction notice. Counts describe that paper, not this folio."
         },
         "headline": "Can water cross a sponge from side to side?",
         "headline_es": "¿Puede el agua cruzar una esponja de lado a lado?"

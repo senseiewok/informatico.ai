@@ -3287,7 +3287,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m07: [" kW", " modes"], m10: [" nm", "σ = "], m12: ["moves = ", "kernels = "], m19: ["k = ", "η = "] };
+      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m07: [" kW", " modes"], m12: ["moves = ", "kernels = "], m19: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -4686,6 +4686,129 @@ export function initPlateSolvers(scope = document) {
         return;
       }
 
+      if (slug === "m10") {
+        // Folio M.10: Simplicial Filtration Scale epsilon in [15.0, 140.0] nm (step 5.0, t = 2*epsilon)
+        // across three fixed schematic H_1 teaching bars ([38, 116], [48, 96], [60, 72] nm), paired with
+        // dimensionless display jitter index sigma in [0.02, 0.35] (never equated to nanometers).
+        const langAttr = (document.documentElement && document.documentElement.getAttribute("lang")) || "en";
+        const isEs = langAttr.toLowerCase().startsWith("es");
+        const eRaw = parseFloat(mathPrimeInput.value);
+        const sRaw = parseFloat(mathClauseInput.value);
+        const roundHalfUp = (val) => Math.floor(val + 0.5);
+        const eStep = Number.isFinite(eRaw) ? roundHalfUp((eRaw - 15.0) / 5.0) : 10;
+        const epsNm = Math.max(15.0, Math.min(140.0, 15.0 + 5.0 * eStep));
+        const sigCent = Number.isFinite(sRaw) ? Math.max(2, Math.min(35, roundHalfUp(sRaw * 100.0))) : 8;
+        const epsStr = epsNm.toFixed(1);
+        const diamStr = (2.0 * epsNm).toFixed(1);
+        const sigStr = (sigCent < 10 ? `0.0${sigCent}` : `0.${sigCent}`);
+
+        const pCap = document.querySelector('label[for="tp-math-prime"] span:first-child');
+        if (pCap) {
+          pCap.textContent = isEs ? "Escala de Filtración Simplicial" : "Simplicial Filtration Scale";
+        }
+        const cCap = document.querySelector('label[for="tp-math-clause"] span:first-child');
+        if (cCap) {
+          cCap.textContent = isEs ? "Ruido de Perturbación" : "Point-Cloud Perturbation Noise";
+        }
+        if (pLabel) pLabel.textContent = `${epsStr} nm`;
+        if (cLabel) cLabel.textContent = `σ = ${sigStr}`;
+        if (inlineP) {
+          inlineP.textContent = isEs
+            ? `Escala de filtración simplicial = ${epsStr} nm`
+            : `Simplicial Filtration Scale = ${epsStr} nm`;
+          if (inlineP.getAttribute("role") === "slider") {
+            inlineP.setAttribute("aria-valuenow", epsStr);
+            inlineP.setAttribute(
+              "aria-valuetext",
+              isEs
+                ? `Escala de filtración simplicial épsilon = ${epsStr} nanómetros`
+                : `Simplicial filtration scale epsilon = ${epsStr} nanometers`
+            );
+          }
+        }
+
+        const bars = [
+          [38.0, 116.0, "tp-m10-h1-bar-main"],
+          [48.0, 96.0, "tp-m10-h1-bar-mid"],
+          [60.0, 72.0, "tp-m10-h1-bar-short"],
+        ];
+        let activeCount = 0;
+        for (let bIdx = 0; bIdx < bars.length; bIdx += 1) {
+          const [bStart, bEnd, elId] = bars[bIdx];
+          const isActive = epsNm >= bStart && epsNm < bEnd;
+          if (isActive) activeCount += 1;
+          const barEl = document.getElementById(elId);
+          if (barEl) barEl.setAttribute("stroke-opacity", isActive ? "1" : "0.38");
+        }
+        const scanXPx = (roundHalfUp((380.0 + 1.96 * (epsNm - 15.0)) * 10.0) / 10.0).toFixed(1);
+        const scanLine = document.getElementById("tp-m10-eps-scan");
+        if (scanLine) {
+          scanLine.setAttribute("x1", scanXPx);
+          scanLine.setAttribute("x2", scanXPx);
+        }
+
+        const r0Text = isEs
+          ? "Texto fijo · β₀ = 1 · β₁ = 3 · β₂ = 0 · χ = 7 − 10 + 1 = −2"
+          : "Fixed Text · β₀ = 1 · β₁ = 3 · β₂ = 0 · χ = 7 − 10 + 1 = −2";
+        const r1Text = isEs
+          ? `ε = ${epsStr} nm (t = ${diamStr} nm) · ${activeCount}/3 barras H₁ esquemáticas activas ([38, 116] nm)`
+          : `ε = ${epsStr} nm (t = ${diamStr} nm) · ${activeCount}/3 schematic H₁ bars active ([38, 116] nm)`;
+        const r2Text = isEs
+          ? `σ = ${sigStr} (índice adimensional; d_B ≤ ||f − g||_∞ exige unidades iguales)`
+          : `σ = ${sigStr} (dimensionless display index; d_B ≤ ||f − g||_∞ needs matching units)`;
+        const r3Text = isEs
+          ? "Texto fijo · MODELO EXPLICATIVO · NO ES MÉTODO DE DISEÑO"
+          : "Fixed Text · EXPLANATORY MODEL · NOT A DESIGN METHOD";
+
+        if (barrierOut) barrierOut.textContent = r0Text;
+        if (fluxOut) fluxOut.textContent = r1Text;
+        if (ethOut) ethOut.textContent = r2Text;
+        if (qedOut) qedOut.textContent = r3Text;
+        if (qedBox) qedBox.setAttribute("data-alert", "false");
+
+        const svgStage = document.getElementById("tp-m10-svg-stage");
+        if (svgStage) {
+          svgStage.setAttribute(
+            "aria-label",
+            isEs
+              ? "2-esqueleto bandera combinatorio abstracto de 7 vértices (|V|=7, |E|=10, |F|=1, beta_0=1, beta_1=3, chi=-2) y código de barras esquemático H0/H1 (ilustración, no datos)"
+              : "Abstract combinatorial 7-vertex flag 2-skeleton (|V|=7, |E|=10, |F|=1, beta_0=1, beta_1=3, chi=-2) and schematic H0/H1 persistence barcode diagram (illustration, not data)"
+          );
+        }
+        const leftHead = document.getElementById("tp-m10-svg-left-head");
+        if (leftHead) {
+          leftHead.textContent = isEs
+            ? "2-Esqueleto Bandera, 7 Vértices (|V|=7, |E|=10, |F|=1)"
+            : "7-Vertex Flag 2-Skeleton (|V|=7, |E|=10, |F|=1)";
+        }
+        const bettiText = document.getElementById("tp-m10-svg-betti-text");
+        if (bettiText) {
+          bettiText.textContent = isEs
+            ? "Invariantes fijos: β₀ = 1 · β₁ = 3 ciclos · χ = −2"
+            : "Fixed Invariants: β₀ = 1 · β₁ = 3 Loops · χ = −2";
+        }
+        const rightHead = document.getElementById("tp-m10-svg-right-head");
+        if (rightHead) {
+          rightHead.textContent = isEs
+            ? "Código de Barras Esquemático (Eje [15, 140] nm)"
+            : "Schematic Barcode ([15, 140] nm Teaching Axis)";
+        }
+        const barNote = document.getElementById("tp-m10-svg-bar-note");
+        if (barNote) {
+          barNote.textContent = isEs
+            ? "Barra H₁: [38, 116] nm (ilustrativa)"
+            : "H₁ bar: [38, 116] nm (illustrative)";
+        }
+        const stabText = document.getElementById("tp-m10-stab-text");
+        if (stabText) {
+          stabText.textContent = isEs
+            ? `ε=${epsStr} nm (${activeCount}/3) · d_B ≤ ||f−g||_∞ (ilustración, no datos)`
+            : `ε=${epsStr} nm (${activeCount}/3) · d_B ≤ ||f−g||_∞ (illustration, not data)`;
+        }
+        syncSvgStageTelemetry("m10", `${r1Text} · σ = ${sigStr}`);
+        return;
+      }
+
       if (slug === "m11") {
         // Folio M.11: Euclidean delta-tube direction scaling (unit cylinder diameter delta in [0.005, 0.100])
         // and Riemann zeta zero-density exponents c(sigma)*(1 - sigma) (o(1) omitted) for sigma in [0.52, 0.98].
@@ -4780,7 +4903,7 @@ export function initPlateSolvers(scope = document) {
     mathClauseInput.addEventListener("input", updateMath);
     const refreshBilingualMath = () => {
       const active = getActiveSlug() || "m01";
-      if (active === "m01" || active === "m06" || active === "m09" || active === "m11" || active === "m13") updateMath();
+      if (active === "m01" || active === "m06" || active === "m09" || active === "m10" || active === "m11" || active === "m13") updateMath();
     };
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       const prevFn = MATH_LANG_LISTENERS.get(window);
@@ -4800,7 +4923,7 @@ export function initPlateSolvers(scope = document) {
       obs.observe(mathDocEl, { attributes: true, attributeFilter: ["lang"] });
       MATH_LANG_OBSERVERS.set(mathDocEl, obs);
     }
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m06" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m09" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m06" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m09" || getActiveSlug() === "m10" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)

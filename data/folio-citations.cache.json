@@ -5979,16 +5979,16 @@
     "year": 2023
   },
   "scite:10.1007/s00454-002-2885-2": {
-    "citing_publications": 2459,
+    "citing_publications": 2910,
     "contrasting": 1,
-    "fetched": "2026-11-24",
+    "fetched": "2026-12-31",
     "found": true,
     "journal": "Discrete & Computational Geometry",
-    "mentioning": 2256,
+    "mentioning": 2340,
     "retracted": false,
     "supporting": 8,
     "title": "Topological Persistence and Simplification",
-    "total_smart_citations": 2266,
+    "total_smart_citations": 2350,
     "unclassified": 1,
     "year": 2002
   },
