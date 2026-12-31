@@ -1,12 +1,12 @@
 ---
 name: biot-poroelasticity-fault-slip
-description: AI-agnostic civil geomechanics skill for Biot 3D poroelasticity (alpha = 1 - K_d/K_s), Rice-Cleary Skempton B coupling, and cohesionless Mohr-Coulomb fault slip margin under subsurface fluid injection.
+description: AI-agnostic civil geomechanics skill for Biot 3D poroelasticity (alpha = 1 - K_d/K_s), Rice-Cleary Skempton B coupling, and cohesionless Mohr-Coulomb fault slip margin under subsurface fluid injection. Explanation, not a design method; none of its numbers may be used on a real injection well or storage site.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
 # Biot 3D Poroelasticity, Skempton Undrained Coupling & Mohr–Coulomb Fault Slip Margin in Geologic CO2 Storage (Folio E.13)
 
-A plain-text companion to the essay at https://informatico.ai/engineering/e13/ (`E.13 · Biot Poroelasticity & Fault Slip Margin · REV 1.0`, `REV 1.0`, redated `2026-11-20`).
+A plain-text companion to the essay at https://informatico.ai/engineering/e13/ (`E.13 · Biot Poroelasticity & Fault Slip Margin · REV 1.1`, `REV 1.1`, redated `2026-12-31`).
 
 ## The governing relation
 `α = 1 − K_d / K_s · Δp_u = +B Δσ_mean · |τ| / (σ_n − α_fault(p_0 + Δp_inj)) < μ_f`
@@ -15,7 +15,7 @@ A plain-text companion to the essay at https://informatico.ai/engineering/e13/ (
 1. Compute intact-matrix Biot-Willis coefficient alpha = 1 - K_d / K_s (requiring 0 < K_d < K_s) and Skempton undrained coefficient B = (1/K_d - 1/K_s) / [1/K_d - 1/K_s + phi*(1/K_f - 1/K_s)] under compression-positive sign convention delta_p_u = +B * delta_sigma_mean.
 2. Keep fault-plane Terzaghi effective stress alpha_fault = 1.0 distinct from matrix alpha, and apply alpha_fault consistently in both sigma_n_eff = sigma_n - alpha_fault*(p_0 + delta_p_inj) and critical_delta_p = (sigma_n - |tau|/mu_f)/alpha_fault - p_0; state explicitly when total stress sigma_h is held uncoupled from eta_poro * delta_p_inj.
 3. Check both shear slip tendency |tau| / sigma_n_eff < mu_f and tensile hydraulic margin min(sigma_v, sigma_h) - (p_0 + delta_p_inj) > 0; treat sigma_n_eff <= 0 explicitly as tensile failure with undefined shear slip tendency.
-4. Frame injection stability as a site-dependent Tier T1-T2 hypothesis bounded by stress ratio k_0 and basement fault proximity; never extrapolate closed-form screening outputs into site-specific permit claims.
+4. Explanation, not a design method: frame injection stability as a site-dependent Tier T1-T2 hypothesis bounded by stress ratio k_0 and basement fault proximity; do not use any closed-form number from this skill to design, permit, or operate a real injection well or storage site.
 
 ## How it works, in four stages
 - Stage 1 (Biot–Willis 3D Effective Stress, Continuing E.05): Whereas Terzaghi's 1D soil limit treats solid grains as incompressible (α → 1), stiff porous sandstone with drained bulk modulus K_d = 12.0 GPa and solid mineral grain modulus K_s = 36.0 GPa carries part of the hydrostatic stress in its grain skeleton, yielding α = 1 − K_d / K_s = 0.667 (Biot 1941, DOI 10.1063/1.1712886; Biot & Willis 1957, DOI 10.1115/1.4011606).

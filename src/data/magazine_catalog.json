@@ -1524,16 +1524,16 @@
         ],
         "lineage_mode": "CONTINUATION · Continues E.01 Porous Continuum & E.05 Terzaghi Effective Stress",
         "title": "Biot 3D Poroelasticity, Skempton Undrained Coupling & Mohr–Coulomb Fault Slip Margin in Geologic CO2 Storage",
-        "subtitle": "Continuing Folio E.01's porous percolation and E.05's 1D Terzaghi consolidation: an illustrative geomechanical study coupling Biot's 3D effective-stress coefficient α = 1 − K_d/K_s, Rice–Cleary Skempton pore-pressure response B, and cohesionless Mohr–Coulomb fault slip tendency τ/σ'_n across sedimentary storage basins and critically stressed crystalline basement.",
+        "subtitle": "Continuing Folio E.01's porous percolation and E.05's 1D Terzaghi consolidation: an explanatory model coupling Biot's 3D effective-stress coefficient α = 1 − K_d/K_s, Rice–Cleary Skempton pore-pressure response B, and cohesionless Mohr–Coulomb fault slip tendency τ/σ'_n across sedimentary basins and critically stressed crystalline basement. An explanation, not a design method.",
         "date_published": "2026-11-20",
-        "date_redated": "2026-11-20",
-        "current_edition": "REV 1.0",
-        "status_badge": "POROELASTIC GEOMECHANICS · REV 1.0",
+        "date_redated": "2026-12-31",
+        "current_edition": "REV 1.1",
+        "status_badge": "POROELASTIC GEOMECHANICS · REV 1.1",
         "primary_kernel": "skills/engineering/e13/verify_e13_biot_poroelasticity.py",
         "governing_law": "α = 1 − K_d / K_s · Δp_u = +B Δσ_mean · |τ| / (σ_n − α_fault(p_0 + Δp_inj)) < μ_f",
         "governing_law_latex": "\\alpha = 1 - \\frac{K_d}{K_s}, \\quad \\Delta p_u = +B\\,\\Delta\\sigma_{\\mathrm{mean}}, \\\\ \\frac{|\\tau|}{\\sigma_n - \\alpha_{\\mathrm{fault}}(p_0 + \\Delta p_{\\mathrm{inj}})} < \\mu_f",
         "colophon": {
-          "identifier": "E.13 · Biot Poroelasticity & Fault Slip Margin · REV 1.0",
+          "identifier": "E.13 · Biot Poroelasticity & Fault Slip Margin · REV 1.1",
           "kernels": "Biot 3D Consolidation (1941) · Rice–Cleary Skempton B (1976) · Mohr–Coulomb Fault Slip Margin",
           "benchmarks": "Model values (sedimentary k_0 = 0.72, Δp_inj = 4.5 MPa): α = 0.667 · B = 0.394 (brine) / 0.053 (CO2) · τ/σ'_n = 0.404 < 0.60 · Δp_crit = 9.40 MPa",
           "bridge": "Continues E.01/E.05"
@@ -1581,9 +1581,9 @@
           }
         ],
         "spec_plate": {
-          "division": "SUBSURFACE GEOMECHANICS / CSI 31 00 00 (FILING LABEL · DESIGN STUDY)",
+          "division": "SUBSURFACE GEOMECHANICS / CSI 31 00 00 (FILING LABEL · NOT A DESIGN METHOD)",
           "title": "Deep Saline Aquifer CO2 Storage Reservoir & Caprock Pressure-Management Envelope",
-          "body": "Illustrative geomechanical screening study, not a site-specific reservoir permit or injection design: tracks Biot matrix coupling (α = 0.667, passive lateral stress-path index η_poro = 0.444), cohesionless Mohr–Coulomb fault slip tendency (α_fault = 1.0, μ_f = 0.60, holding σ_h = k_0 σ_v uncoupled from Δp_inj), and minimum-principal-stress hydraulic fracture margin (min(σ_v, σ_h) − p_0 − Δp_inj = 11.50 MPa at defaults). Field characterization and coupled 3D multiphase flow-geomechanics modeling are required for any real injection project.",
+          "body": "Explanation, not a design method or site permit; none of these numbers may be used on a real injection well or storage site. Tracks Biot matrix coupling (α = 0.667, passive lateral stress-path index η_poro = 0.444), cohesionless Mohr–Coulomb fault slip tendency (α_fault = 1.0, μ_f = 0.60, holding σ_h = k_0 σ_v uncoupled from Δp_inj), and minimum-principal-stress hydraulic fracture margin (min(σ_v, σ_h) − p_0 − Δp_inj = 11.50 MPa at defaults). Real injection sites require field characterization and coupled 3D multiphase flow-geomechanics modeling.",
           "meta": "Primary anchors: Biot 1941 (DOI 10.1063/1.1712886) · Rice & Cleary 1976 (DOI 10.1029/RG014i002p00227) · Zoback & Gorelick 2012 (DOI 10.1073/pnas.1202473109) · Vilarrasa & Carrera 2015 (DOI 10.1073/pnas.1413284112) · Model values, not field measurements"
         },
         "sidenote_1": {
@@ -1592,20 +1592,26 @@
         },
         "sidenote_2": {
           "kicker": "SIDENOTE E.13-B · MATRIX α, FAULT α_fault & UNCOUPLED TOTAL-STRESS CAVEAT",
-          "body": "Intact porous sandstone shares load across mineral grain contacts (α = 1 − K_d/K_s = 0.667), giving a lateral poroelastic stress-path index η_poro = α(1 − 2ν)/(1 − ν) = 0.444 at ν = 0.25. Along a damaged or open fault surface, conservative Mohr–Coulomb screening uses α_fault = 1.0 consistently in both σ'_n = σ_n − α_fault(p_0 + Δp_inj) and Δp_crit. In this reduced closed-form model, η_poro is reported passively while total horizontal stress remains uncoupled at σ_h = k_0 σ_v rather than adding η_poro Δp_inj."
+          "body": "Intact porous sandstone shares load across mineral grain contacts (α = 1 − K_d/K_s = 0.667), giving a lateral poroelastic stress-path index η_poro = α(1 − 2ν)/(1 − ν) = 0.444 at ν = 0.25. Along a damaged or open fault surface, this closed-form Mohr–Coulomb model uses α_fault = 1.0 consistently in both σ'_n = σ_n − α_fault(p_0 + Δp_inj) and Δp_crit. Here η_poro is reported passively while total horizontal stress stays uncoupled at σ_h = k_0 σ_v rather than adding η_poro Δp_inj."
         },
         "skill": {
           "filename": "biot-poroelasticity-fault-slip-SKILL.md",
           "name": "biot-poroelasticity-fault-slip",
-          "description": "AI-agnostic civil geomechanics skill for Biot 3D poroelasticity (alpha = 1 - K_d/K_s), Rice-Cleary Skempton B coupling, and cohesionless Mohr-Coulomb fault slip margin under subsurface fluid injection.",
+          "description": "AI-agnostic civil geomechanics skill for Biot 3D poroelasticity (alpha = 1 - K_d/K_s), Rice-Cleary Skempton B coupling, and cohesionless Mohr-Coulomb fault slip margin under subsurface fluid injection. Explanation, not a design method; none of its numbers may be used on a real injection well or storage site.",
           "rules": [
             "Compute intact-matrix Biot-Willis coefficient alpha = 1 - K_d / K_s (requiring 0 < K_d < K_s) and Skempton undrained coefficient B = (1/K_d - 1/K_s) / [1/K_d - 1/K_s + phi*(1/K_f - 1/K_s)] under compression-positive sign convention delta_p_u = +B * delta_sigma_mean.",
             "Keep fault-plane Terzaghi effective stress alpha_fault = 1.0 distinct from matrix alpha, and apply alpha_fault consistently in both sigma_n_eff = sigma_n - alpha_fault*(p_0 + delta_p_inj) and critical_delta_p = (sigma_n - |tau|/mu_f)/alpha_fault - p_0; state explicitly when total stress sigma_h is held uncoupled from eta_poro * delta_p_inj.",
             "Check both shear slip tendency |tau| / sigma_n_eff < mu_f and tensile hydraulic margin min(sigma_v, sigma_h) - (p_0 + delta_p_inj) > 0; treat sigma_n_eff <= 0 explicitly as tensile failure with undefined shear slip tendency.",
-            "Frame injection stability as a site-dependent Tier T1-T2 hypothesis bounded by stress ratio k_0 and basement fault proximity; never extrapolate closed-form screening outputs into site-specific permit claims."
+            "Explanation, not a design method: frame injection stability as a site-dependent Tier T1-T2 hypothesis bounded by stress ratio k_0 and basement fault proximity; do not use any closed-form number from this skill to design, permit, or operate a real injection well or storage site."
           ]
         },
         "revisions": [
+          {
+            "edition": "REV 1.1",
+            "date": "2026-12-31",
+            "summary": "REV 1.1 (Redated 2026-12-31): Grounded clarity revision. Added the explicit non-design safety boundary across Act I, the Spanish summary, the specification plate, and the skill rules. Shortened the plain-words bridge sentences, kept equations after Plate E.13-D, added where the analogy stops, removed overstating qualifiers, and shortened both languages.",
+            "opus": "Offline verifier (skills/engineering/e13/verify_e13_biot_poroelasticity.py), citation cache, voice, claim-strength, and grounding checks ran after edits."
+          },
           {
             "edition": "REV 1.0",
             "date": "2026-11-20",
@@ -2377,9 +2383,9 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.3",
         "status_badge": "REDATED REV 1.3",
-        "primary_kernel": "tools/folios/architecture/a02.py",
-        "kernel_verdict": "Not independently verified",
-        "kernel_verdict_es": "Sin verificación independiente",
+        "primary_kernel": "skills/architecture/a02/verify_a02_reciprocal_nexorade.py",
+        "kernel_verdict": "Checked against stdlib reciprocal-nexorade script",
+        "kernel_verdict_es": "Comprobado con el script stdlib de nexorade recíproca",
         "governing_law": "M_lap = V_lap a (1 − λ) (a = λL, L = 1.493 m assumed) · τ_d ≤ k_v f_{v,d}",
         "governing_law_latex": "M_{\\mathrm{lap}} = V_{\\mathrm{lap}}\\,a(1 - \\lambda), \\\\ (a = \\lambda L,\\; L = 1.493\\;\\mathrm{m}\\;\\text{assumed}), \\\\ \\tau_d \\le k_v f_{v,d}",
         "colophon": {
@@ -2389,38 +2395,48 @@
           "bridge": "Reciprocal Load Sharing (Teaching Explanation)"
         },
         "steps": [
-          "Stage 1 (4-Valence Reciprocal Fan): Four assumed GL28h larch members interlock in a pinwheel loop so only two members meet at any lap.",
-          "Stage 2 (Assumed Lap Step): An assumed vertical offset e_z = 85 mm at each lap tilts every stacked bar to illustrate dome rise (not solved by the sliders).",
+          "Stage 1 (4-Valence Reciprocal Fan): Four assumed GL28h larch bars interlock in a pinwheel loop so only two bars meet at any lap.",
+          "Stage 2 (Assumed Lap Step): Assumed vertical offset e_z = 85 mm at each lap tilts stacked bars to illustrate dome rise (fixed geometry, not slider-solved).",
           "Stage 3 (Lap Bending Formula): Under assumed L = 1.493 m, V_lap = 18.4 kN, and λ = 0.25 (a = 0.373 m), M_lap = V_lap a (1 − λ) = 5.15 kN·m; the 0.640 surrogate scales with M_lap, not Eurocode 5 notch shear.",
-          "Stage 4 (1:5 Shear-Block Concept Sketch): Untested node concept with beech dowels and gaskets; no number here may size a real timber joint."
+          "Stage 4 (1:5 Shear-Block Concept Sketch): Untested node sketch with beech dowels; no number here may size a real timber joint."
         ],
         "readouts": [
           {
             "label": "Joint Shear Force (V_lap)",
+            "label_es": "Cortante en la unión (V_lap)",
             "value": "18.4 kN"
           },
           {
             "label": "Induced Bending Moment (Model)",
+            "label_es": "Momento flector inducido (Modelo)",
             "value": "5.15 kN·m"
           },
           {
             "label": "Lap-Moment Surrogate (Illustrative)",
-            "value": "0.640 ≤ 1.000 (illustrative)"
+            "label_es": "Sustituto de momento (Ilustrativo)",
+            "value": "0.640 ≤ 1.000 (illustrative)",
+            "value_es": "0.640 ≤ 1.000 (ilustrativo)"
           },
           {
             "label": "Surrogate Buckling Ratio (Illustrative)",
-            "value": "SF = 3.74 (illustrative)"
+            "label_es": "Razón sustituta de pandeo (Ilustrativa)",
+            "value": "SF = 3.74 (illustrative)",
+            "value_es": "SF = 3.74 (ilustrativo)"
           }
         ],
         "spec_plate": {
           "division": "CSI MASTERFORMAT 06 18 00 / 06 13 23 (CONCEPT NOTE, NOT A SPEC)",
           "title": "Concept Sketch: Glulam Reciprocal Member & Shear-Key Node A-08",
-          "body": "Untested architectural concept sketch for milled glulam larch bars with beech shear keys and full-thread screws (illustrative f_{m,k} = 28 MPa, f_{v,k} = 3.5 MPa; no number here may be used on a real structure).",
+          "body": "Untested concept sketch for milled glulam larch bars with beech shear keys and full-thread screws (illustrative f_{m,k} = 28 MPa, f_{v,k} = 3.5 MPa; no number here may be used on a real structure).",
           "meta": "Concept sketch only · not tested or certified · EN 14080 / EN 1995-1-1 cited for reference only"
         },
         "sidenote_1": {
-          "kicker": "SIDENOTE A.02 · SHORT MEMBERS, NOTCHED LAPS",
-          "body": "Reciprocal frames span openings wider than any single bar (Popovic Larsen 2007, DOI 10.4324/9780080556000). Every notch introduces bending and perpendicular-to-grain splitting stress reviewed by Jockwer, Steiger, and Frangi (2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838)."
+          "kicker": "SIDENOTE A.02-A · SHORT MEMBERS, NOTCHED LAPS",
+          "body": "Reciprocal frames span openings wider than any single bar (Popovic Larsen 2007, DOI 10.4324/9780080556000). Every notch introduces bending and perpendicular-to-grain splitting stress (Jockwer, Steiger, and Frangi 2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838)."
+        },
+        "sidenote_2": {
+          "kicker": "SIDENOTE A.02-B · CONCEPT SKETCH & SAFETY BOUNDARY",
+          "body": "Untested concept sketch for glulam larch bars with beech shear keys and full-thread screws (illustrative f_{m,k} = 28 MPa, f_{v,k} = 3.5 MPa). Explanation only; none of its numbers may be used on a real structure."
         },
         "skill": {
           "filename": "reciprocal-timber-nexorade-SKILL.md",
@@ -2428,8 +2444,8 @@
           "description": "AI-agnostic teaching skill for reciprocal timber frame (nexorade) lap-moment statics and moment-scaled surrogate readouts. Explanation only, not a structural design method.",
           "rules": [
             "Scope: this skill is an explanation of a teaching model, not a structural design method, and none of its numbers may be used on a real structure.",
-            "Pin-contact lap moment: under assumed beam length L = 1.493 m and engagement ratio lambda_lap = a / L in [0.15, 0.45], compute M_lap = V_lap * (L * lambda_lap) * (1 - lambda_lap) (5.15 kN·m at V_lap = 18.4 kN, lambda_lap = 0.25; 1.52 to 11.82 kN·m across the slider grid).",
-            "Moment-scaled browser surrogates (not EN 1995-1-1 checks): solvers.mjs computes util = 0.64 * (V_lap / 18.4) * (lambda_lap * (1 - lambda_lap) / 0.1875), compares the displayed 3-decimal value Number(util.toFixed(3)) <= 1.0 (unrounded 1.0 at V_lap = 28.75 kN for lambda_lap = 0.25, so 28.8 kN reads 1.002 > 1.000 and (0.43, 22.0 kN) reads 1.000 <= 1.000), and scales SF = 3.74 * (0.64 / max(0.1, util))."
+            "Pin-contact lap moment: under assumed beam length L = 1.493 m and engagement ratio lambda_lap = a / L in [0.15, 0.45], compute M_lap = V_lap * (L * lambda_lap) * (1 - lambda_lap) (5.15 kN·m at V_lap = 18.4 kN, lambda_lap = 0.25; 1.52 to 11.82 kN·m across the slider grid), matching cyclic loop matrix [I - lambda S] v = p.",
+            "Moment-scaled browser surrogates (not EN 1995-1-1 checks): solvers.mjs computes util = 0.64 * (V_lap / 18.4) * (lambda_lap * (1 - lambda_lap) / 0.1875), compares Number(util.toFixed(3)) <= 1.0 (unrounded 1.0 at V_lap = 28.75 kN for lambda_lap = 0.25, so 28.8 kN reads 1.002 > 1.000 and (0.43, 22.0 kN) reads 1.000 <= 1.000), and scales SF = 3.74 * (0.64 / max(0.1, util))."
           ]
         },
         "revisions": [
@@ -2437,7 +2453,7 @@
             "edition": "REV 1.3",
             "date": "2026-11-14",
             "summary": "REV 1.3 (Redated 2026-11-14): Grounding pass. Withdrew earlier SAFE, COMPAS, 4x-6x span, and 60% carbon claims; stated assumed L = 1.493 m, labeled 0.640 and SF = 3.74 as moment-scaled surrogates, and set the non-design boundary across Act I, Spanish summary, and SKILL.md.",
-            "opus": "References checked in Crossref and Scite; browser slider thresholds verified."
+            "opus": "References checked in Crossref and Scite; browser slider thresholds and verify_a02_reciprocal_nexorade.py checked."
           },
           {
             "edition": "REV 1.2",
@@ -2458,8 +2474,8 @@
             "opus": "Earlier verified wording withdrawn in REV 1.3."
           }
         ],
-        "reading_time": "9 MIN READ",
-        "word_count": "2,210 WORDS",
+        "reading_time": "8 MIN READ",
+        "word_count": "2,100 WORDS",
         "scite": {
           "doi": "10.1016/j.jobe.2019.100867",
           "fetched_on": "2026-11-30",
@@ -2475,6 +2491,7 @@
         "sliders": [
           {
             "label": "Reciprocal Engagement Ratio (λ = a / L)",
+            "label_es": "Relación de enganche recíproco (λ = a / L)",
             "min": 0.15,
             "max": 0.45,
             "step": 0.01,
@@ -2483,6 +2500,7 @@
           },
           {
             "label": "Notched Lap Shear Force (V_lap)",
+            "label_es": "Cortante en solape entallado (V_lap)",
             "min": 8.0,
             "max": 32.0,
             "step": 0.4,
