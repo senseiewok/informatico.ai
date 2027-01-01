@@ -47,7 +47,8 @@ CLASSIC_PLATES = {"golf-gti": "cc01", "sagrada-familia": "cc02", "mini-jcw": "cc
 
 
 def latest_articles(catalog: dict) -> list[dict]:
-    """Every dated essay of the four sections, the classics and the essays across scales, newest first."""
+    """Every dated essay of the four sections, the classics, the essays across scales and Space, newest first."""
+    from build_space_section import SPACE_FOLIOS  # noqa: E402  (lazy: it imports the same builder)
     from folios.classics import cc01, cc02, cc03  # noqa: E402
 
     rows = []
@@ -63,6 +64,8 @@ def latest_articles(catalog: dict) -> list[dict]:
     for e in ESSAYS:
         rows.append(_row(e["slug"], f"essays/{e['slug']}/", first_published(e), essay_headline(e), e["seo"], e["pillar"],
                          str(e.get("plate_slug") or e["plate"])))
+    for sp in SPACE_FOLIOS:
+        rows.append(_row(sp["slug"], f"space/{sp['slug']}/", sp["date_published"], sp["headline"], sp["seo"], "space", sp["picture"]))
     rows.reverse()
     rows.sort(key=lambda r: same_day_rank(r["slug"]))
     rows.sort(key=lambda r: r["date"], reverse=True)

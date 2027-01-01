@@ -49,7 +49,7 @@ CITATION = re.compile(
     r"\([^()]*\b[A-ZÁÉÍÓÚÅÖÄÜ][\w'’-]+[^()]*\b(?:1[6-9]|20)\d\d[a-z]?\b[^()]*\)"
     r"|\b[A-ZÁÉÍÓÚÅÖÄÜ][\w'’-]+(?: et al\.)?[ \u00a0][(\[](?:1[6-9]|20)\d\d[a-z]?[)\]]"
 )
-CODE_RE = re.compile(r"\b(?:[AEMPBXT]|CC|ES)\.\d{2}\b")
+CODE_RE = re.compile(r"\b(?:[AEMPBSXT]|CC|ES)\.\d{2}\b")
 BUILDER_WORDS = ("SKILL.md", "verifier", "verificador", "clone", "clon ", "planted", "plantado")
 MACHINERY_WORDS = (
     "Slot", "Turno", "Rotates", "Rota cada", "Gated by", "Sujeta a", "build_", "check_", ".py", "Release Queue",

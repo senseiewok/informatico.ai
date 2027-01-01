@@ -40,7 +40,7 @@ REVAMP_CSS = r"""
     flex: 1 1 auto;
     flex-wrap: nowrap;
     justify-content: center;
-    gap: 0.25rem;
+    gap: 0.125rem;
     overflow: visible;
     width: auto;
   }
@@ -50,7 +50,7 @@ REVAMP_CSS = r"""
     font-size: 0.92rem;
     letter-spacing: 0;
     text-transform: none;
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 0.4rem;
     border: 0;
     border-radius: 999px;
     background: none;

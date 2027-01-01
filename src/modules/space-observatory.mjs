@@ -1,21 +1,26 @@
 /**
  * @module space-observatory
- * Equation-driven 3-pass WebGL2 (GLSL ES 3.00) observatory for /space/ and S.01.
+ * Equation-driven WebGL2 (GLSL ES 3.00) observatory for /space/, S.01, S.02 and the homepage.
  *
  * Pipeline:
- * - Shared std140 Uniform Buffer Object (4 x vec4 = 64 bytes, 16-byte aligned).
- * - Pass 1 (sceneProgram): raymarched conformal gravitational funnel (k -> 3/7),
- *   ochre-amber photon sphere (r = 3m), tilting acoustic sonic cone (c_s = sqrt(k)),
- *   dwarf-halo potential well (V_max = 15 km/s, r_max = 1.7357 kpc, r_s = 0.8026 kpc),
- *   z = 1090 CMB reference shell, or vacuum lunar crater rim with grazing sunlight
- *   and backlit Earthrise crescent (Scene 3).
- * - Pass 2 (instancedProgram + lineProgram + meshProgram): hardware-instanced
- *   soft-Gaussian billboards (gl.drawArraysInstanced + vertexAttribDivisor),
- *   3D trajectory/recoil/redshift lines, and procedural lit 3D lunar base &
- *   1/6-g rover geometry (matching S.02's 8-body CAD kit) with zero per-frame
- *   heap allocations.
- * - Pass 3 (postProgram): offscreen RGBA8 FBO + 5-tap Kawase bloom + Narkowicz
- *   ACES Filmic tone mapping (with direct-to-null fallback if FBO incomplete).
+ * - One std140 uniform block (5 x vec4 = 80 bytes), uploaded once per frame.
+ * - Pass 1 (sceneProgram): raymarched backdrop of the active scene.
+ * - Pass 2 (meshProgram, partProgram, lineProgram, instancedProgram): the lit lunar base and rover;
+ *   up to 32,768 particles whose place, color and brightness come from gl_InstanceID and time in the
+ *   vertex shader (no particle buffers, nothing allocated per frame); guide lines; catalog points.
+ * - Pass 3 (postProgram): bloom, Narkowicz ACES tone map and dither, from an RGBA16F target where the
+ *   browser can render to one, else RGBA8, else straight to the canvas.
+ *
+ * What the particles obey (each caption says what is drawn rather than computed):
+ * - Scene 0: log-periodic shells of a static radiation sphere, r^(-3/4) cos((sqrt(47)/4) ln r), so each
+ *   shell is exp(4 pi / sqrt(47)) = 6.2526 times wider than the last. Infalling gas is brightened by
+ *   delta^3 / gamma, delta = 1 / (gamma (1 - beta cos theta)). The core (2Gm/(rc^2) = 3/7) has no photon ring.
+ * - Scene 1: Zel'dovich map x = q - D sum_j a_j n_j sin(k_j n_j.q + p_j) / k_j; folds are where
+ *   an eigenvalue of dx/dq is negative. Then the dwarf-halo recoil model.
+ * - Scene 2: real catalog points only. No particles are added to measured data.
+ * - Scene 3: drag-free hops and dust under g = 1.625 m/s^2.
+ * - Scene 4: dipole lines r = L sin^2(theta) inside the light cylinder R_L = c / Omega, and the
+ *   split-monopole current sheet cos(a) cos(th) + sin(a) sin(th) cos(ph - Omega (t - (r - R_L) / v)) = 0.
  *
  * Strict CSP & Trusted Types: declarative DOM only, zero markup injection,
  * zero inline style mutations, zero workers, zero data or blob URLs.
@@ -23,6 +28,10 @@
 import { HALO_RECOIL_SUBSET, PANTHEON_SKY_SUBSET, SPIRAL_RUNGS } from "./space-sim-data.mjs";
 
 const MAX_INSTANCES = 480;
+// GPU-evaluated particles: no buffer grows with these, only the instance count of one draw call.
+export const PARTICLES_DESKTOP = 32768;
+export const PARTICLES_COMPACT = 8192;
+const PARTICLES_FLOOR = 6000;
 const MAX_LINE_VERTICES = 2048;
 const FOV_SCALE = 1.68;
 const DEFAULT_YAW = -0.58;
@@ -30,14 +39,96 @@ const DEFAULT_PITCH = 0.48;
 const DEFAULT_ZOOM = 4.65;
 const MIN_ZOOM = 2.45;
 const MAX_ZOOM = 7.4;
+// Where each scene is first seen from: yaw, pitch, distance.
+const SCENE_VIEW = [
+  { yaw: DEFAULT_YAW, pitch: DEFAULT_PITCH, zoom: DEFAULT_ZOOM },
+  { yaw: DEFAULT_YAW, pitch: 0.34, zoom: DEFAULT_ZOOM },
+  { yaw: DEFAULT_YAW, pitch: DEFAULT_PITCH, zoom: DEFAULT_ZOOM },
+  { yaw: 0.42, pitch: 0.17, zoom: 5.6 },
+  { yaw: DEFAULT_YAW, pitch: 0.42, zoom: 4.9 },
+];
+// Lunar hop of S.02 (6 m/s at 35 degrees, g = 1.625 m/s^2), drawn at 0.145 units per meter in real time.
+const M_UNIT = 0.145;
+const HOP_G = 1.625;
+const HOP_VX = 6.0 * Math.cos((35 * Math.PI) / 180);
+const HOP_VY = 6.0 * Math.sin((35 * Math.PI) / 180);
+export const HOP = {
+  flightS: (2 * HOP_VY) / HOP_G,
+  rangeM: (2 * HOP_VX * HOP_VY) / HOP_G,
+  heightM: (HOP_VY * HOP_VY) / (2 * HOP_G),
+  earthRangeM: (2 * HOP_VX * HOP_VY) / 9.81,
+  earthHeightM: (HOP_VY * HOP_VY) / (2 * 9.81),
+};
+const HOP_REST_S = 1.6;
+const HOP_Z = 1.62;
+const GROUND_Y = -0.34;
+// Scene 1 runs in two parts: the folding sheet, then the recoil halo.
+const HALO_CYCLE_S = 26.0;
+const HALO_START_S = 11.6;
+const SHEET_END = 0.6;
 
 const STATE_BLOCK_GLSL = `
 layout(std140) uniform SpaceState {
   vec4 u_pack0; // x: width, y: height, z: timeSec, w: zoom
-  vec4 u_pack1; // x: yawRad, y: pitchRad, z: theme (0=Limestone, 1=Blueprint), w: sceneMode (0/1/2)
-  vec4 u_pack2; // x: stiffness k, y: rungIdx, z: defectMix, w: directPass (1 if FBO bypassed)
-  vec4 u_pack3; // x: fovScale, y: dpr, z: compactFlag, w: pausedFlag
+  vec4 u_pack1; // x: yawRad, y: pitchRad, z: theme (0=Limestone, 1=Blueprint), w: sceneMode (0..4)
+  vec4 u_pack2; // x: stiffness k, y: scene 1 cycle phase or scene 3 hop flag, z: defectMix, w: directPass
+  vec4 u_pack3; // x: fovScale, y: hop cycle time, z: compactFlag, w: brightness share of one particle
+  vec4 u_pack4; // rover: xyz position, w: heading (+1 or -1 along x, 0 parked facing +z)
 };
+struct Cam { vec3 ro; vec3 f; vec3 r; vec3 u; };
+Cam spaceCam() {
+  float d = u_pack0.w, yw = u_pack1.x, pt = u_pack1.y, m = u_pack1.w;
+  vec3 target = vec3(0.0, m < 0.5 ? -0.05 : (m > 2.5 && m < 3.5 ? -0.10 : 0.0), 0.0);
+  Cam c;
+  c.ro = d * vec3(cos(pt) * sin(yw), sin(pt), cos(pt) * cos(yw));
+  c.f = normalize(target - c.ro);
+  c.r = normalize(cross(c.f, vec3(0.0, 1.0, 0.0)));
+  c.u = cross(c.r, c.f);
+  return c;
+}
+vec2 ndcPerUnit() {
+  float m = max(1.0, min(u_pack0.x, u_pack0.y));
+  return 2.0 * u_pack3.x * m / max(vec2(1.0), u_pack0.xy);
+}
+float depthNdc(float z) { return clamp((z - 0.12) / 24.0, 0.0, 1.0) * 2.0 - 1.0; }
+`;
+
+const FUNNEL_GLSL = `
+// Half turns of the static-core spiral per unit of drawn ln(r). Drawn radius is a compressed log scale:
+// one ring here is a factor exp(4 pi / sqrt(47)) = 6.2526 in real radius at k = 1/3.
+float halfTurns(float r, float kVal) {
+  float w = sqrt(max(0.5, 7.0 + 42.0 * kVal - kVal * kVal)) / (2.0 * (1.0 + kVal));
+  return log(max(r, 0.14)) * 2.25 * w / 1.7139137;
+}
+float funnelHeight(float r, float kVal) {
+  float comp = (4.0 * kVal) / (1.0 + 6.0 * kVal + kVal * kVal);
+  float depth = 0.50 + 0.80 * comp;
+  return -depth / (r + 0.30) + 0.54 + 0.012 * cos(3.14159265 * halfTurns(r, kVal)) * exp(-0.42 * r);
+}
+`;
+
+const SUN_GLSL = `
+// Sun 1.5 degrees up, the most a lunar pole sees; exposure is raised so the ground can be read.
+const vec3 SUN = normalize(vec3(0.7505, 0.0262, 0.6603));
+const vec3 EARTH = normalize(vec3(0.4200, 0.1050, -0.9015));
+float sunVis(vec3 p) {
+  vec3 lo[5]; vec3 hi[5];
+  lo[0] = vec3(-0.62, -0.34, -0.87); hi[0] = vec3(0.45, 0.17, 0.46);
+  lo[1] = vec3(0.52, -0.34, -0.74); hi[1] = vec3(1.28, 0.06, 0.33);
+  lo[2] = vec3(-1.13, -0.34, -0.39); hi[2] = vec3(-0.87, 0.28, -0.13);
+  lo[3] = vec3(-1.29, -0.34, 0.19); hi[3] = vec3(-1.20, 0.34, 0.99);
+  vec3 rh = abs(u_pack4.w) > 0.5 ? vec3(0.25, 0.14, 0.17) : vec3(0.17, 0.14, 0.25);
+  vec3 rc = u_pack4.xyz + vec3(0.0, 0.16, 0.0);
+  lo[4] = rc - rh; hi[4] = rc + rh;
+  for (int i = 0; i < 5; i++) {
+    if (all(greaterThan(p, lo[i] - 0.012)) && all(lessThan(p, hi[i] + 0.012))) continue;
+    vec3 a = (lo[i] - p) / SUN, b = (hi[i] - p) / SUN;
+    vec3 mn = min(a, b), mx = max(a, b);
+    float t0 = max(max(mn.x, mn.y), mn.z), t1 = min(min(mx.x, mx.y), mx.z);
+    if (t1 > max(t0, 0.0)) return 0.0;
+  }
+  return 1.0;
+}
 `;
 
 const PASS1_VS = `#version 300 es
@@ -51,7 +142,10 @@ void main() {
 
 const PASS1_FS = `#version 300 es
 precision highp float;
+precision highp int;
 ${STATE_BLOCK_GLSL}
+${FUNNEL_GLSL}
+${SUN_GLSL}
 in vec2 v_uv;
 out vec4 fragColor;
 
@@ -61,23 +155,33 @@ float hash21(vec2 p) {
   return fract(p.x * p.y);
 }
 
-float funnelHeight(float r, float kVal, float theta, float tSec) {
-  float comp = (4.0 * kVal) / (1.0 + 6.0 * kVal + kVal * kVal);
-  float depth = 0.50 + 0.80 * comp;
-  float base = -depth / (r + 0.30) + 0.54;
-  float sDisc = sqrt(max(0.5, 7.0 + 42.0 * kVal - kVal * kVal));
-  float freq = sDisc / (2.0 * (1.0 + kVal));
-  float ripple = 0.018 * sin(2.0 * theta - freq * log(max(r, 0.14)) - tSec * 0.65) * exp(-0.42 * r);
-  return base + ripple;
+uvec3 pcg3(uvec3 v) {
+  v = v * 1664525u + 1013904223u;
+  v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+  v ^= v >> 16u;
+  v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+  return v;
 }
 
-vec3 funnelNormal(vec3 p, float kVal, float tSec) {
-  float eps = 0.012;
-  float hL = funnelHeight(length(p.xz - vec2(eps, 0.0)), kVal, atan(p.z, p.x - eps), tSec);
-  float hR = funnelHeight(length(p.xz + vec2(eps, 0.0)), kVal, atan(p.z, p.x + eps), tSec);
-  float hD = funnelHeight(length(p.xz - vec2(0.0, eps)), kVal, atan(p.z - eps, p.x), tSec);
-  float hU = funnelHeight(length(p.xz + vec2(0.0, eps)), kVal, atan(p.z + eps, p.x), tSec);
-  return normalize(vec3(hL - hR, 2.0 * eps, hD - hU));
+// Round background stars: one candidate per cell of a grid on the unit sphere. Decorative, not a catalog.
+vec3 starField(vec3 rd, float n, float keep) {
+  vec3 cell = floor(rd * n);
+  vec3 h = vec3(pcg3(uvec3(ivec3(cell) + 512))) / 4294967296.0;
+  if (h.x > keep) return vec3(0.0);
+  vec3 dir = normalize(cell + 0.2 + 0.6 * fract(h.yzx * 17.0));
+  // Keep only stars whose whole disc fits in this cell, so none is cut in half at a border.
+  vec3 inCell = dir * n - cell;
+  if (any(lessThan(min(inCell, 1.0 - inCell), vec3(0.13)))) return vec3(0.0);
+  float d = length(rd - dir) * n;
+  float mag = h.x / keep;
+  float s = exp(-d * d * 260.0) * (0.10 + 0.9 * mag * mag * mag);
+  return mix(vec3(0.68, 0.82, 1.0), vec3(1.0, 0.86, 0.64), h.z) * s;
+}
+
+vec3 funnelNormal(vec3 p, float kVal) {
+  float r = max(length(p.xz), 0.02), e = 0.012;
+  float dh = (funnelHeight(r + e, kVal) - funnelHeight(max(r - e, 0.01), kVal)) / (2.0 * e);
+  return normalize(vec3(-dh * p.x / r, 1.0, -dh * p.z / r));
 }
 
 float rayClosestDist(vec3 ro, vec3 rd, vec3 pt) {
@@ -101,18 +205,8 @@ vec3 skyBackdrop(vec3 rd, float theme, float mode, float tSec) {
   vec3 horiz = mix(vec3(0.0055, 0.0110, 0.0255), vec3(0.0032, 0.0065, 0.0165), theme);
   vec3 col = mix(horiz, zenith, smoothstep(0.10, 0.90, elev));
 
-  // Subtle schematic background star dust.
-  vec2 starUv = vec2(atan(rd.z, rd.x) * 20.0, asin(clamp(rd.y, -1.0, 1.0)) * 30.0);
-  vec2 cell = floor(starUv);
-  vec2 f = fract(starUv) - 0.5;
-  float h = hash21(cell);
-  if (h > 0.925) {
-    float tw = 0.78 + 0.22 * sin(tSec * 1.4 + h * 41.0);
-    float d = length(f);
-    float s = smoothstep(0.14, 0.012, d) * tw * (0.24 + 0.58 * (h - 0.925) / 0.075);
-    vec3 tint = mix(vec3(0.68, 0.82, 1.0), vec3(1.0, 0.86, 0.64), fract(h * 13.7));
-    col += tint * s * (mode > 1.5 ? 0.62 : 0.48);
-  }
+  // Decorative stars, but never among the measured supernovae of scene 2.
+  if (mode < 1.5 || mode > 2.5) col += starField(rd, 34.0, 0.22) * 0.9;
   return col;
 }
 
@@ -127,7 +221,7 @@ vec3 renderSpiralMetric(vec3 ro, vec3 rd, float kVal, float defectMix, float tSe
       float rr = length(pPl.xz);
       if (rr > 1.75 && rr < 4.8) {
         vec2 g = abs(fract(pPl.xz * 1.25) - 0.5);
-        float gl = smoothstep(0.028, 0.0, min(g.x, g.y));
+        float gl = (1.0 - smoothstep(0.0, 0.028, min(g.x, g.y)));
         float fade = smoothstep(1.75, 2.35, rr) * (1.0 - smoothstep(2.9, 4.8, rr)) * 0.14;
         col += vec3(0.22, 0.50, 0.82) * gl * fade;
       }
@@ -154,7 +248,7 @@ vec3 renderSpiralMetric(vec3 ro, vec3 rd, float kVal, float defectMix, float tSe
       vec3 p = ro + rd * t;
       float r = length(p.xz);
       if (r <= 2.38 && r >= 0.12) {
-        float h = funnelHeight(r, kVal, atan(p.z, p.x), tSec);
+        float h = funnelHeight(r, kVal);
         if (p.y <= h) {
           hit = true;
           float tA = tPrev;
@@ -163,7 +257,7 @@ vec3 renderSpiralMetric(vec3 ro, vec3 rd, float kVal, float defectMix, float tSe
             float tM = 0.5 * (tA + tB);
             vec3 pm = ro + rd * tM;
             float rm = max(0.12, length(pm.xz));
-            float hm = funnelHeight(rm, kVal, atan(pm.z, pm.x), tSec);
+            float hm = funnelHeight(rm, kVal);
             if (pm.y <= hm) tB = tM;
             else tA = tM;
           }
@@ -185,7 +279,7 @@ vec3 renderSpiralMetric(vec3 ro, vec3 rd, float kVal, float defectMix, float tSe
     vec3 pHit = ro + rd * tHit;
     float r = length(pHit.xz);
     float th = atan(pHit.z, pHit.x);
-    vec3 n = funnelNormal(pHit, kVal, tSec);
+    vec3 n = funnelNormal(pHit, kVal);
     if (dot(n, -rd) < 0.0) n = -n;
     vec3 lDir = normalize(vec3(0.45, 0.85, 0.35));
     float diff = max(dot(n, lDir), 0.0);
@@ -193,21 +287,18 @@ vec3 renderSpiralMetric(vec3 ro, vec3 rd, float kVal, float defectMix, float tSe
     vec3 hv = normalize(lDir - rd);
     float spec = pow(max(dot(n, hv), 0.0), 32.0);
 
-    float sDisc = sqrt(max(0.5, 7.0 + 42.0 * kVal - kVal * kVal));
-    float logR = log(max(r, 0.14));
-    float ringWave = abs(fract(logR * 2.25) - 0.5);
-    float ringLine = smoothstep(0.036, 0.0, ringWave);
-    float spokeWave = abs(fract((th / 6.2831853) * 12.0) - 0.5);
-    float spokeLine = smoothstep(0.026, 0.0, spokeWave);
-    float spiralPhase = 0.5 + 0.5 * cos(2.0 * th - (sDisc / (1.0 + kVal)) * logR - tSec * 0.55);
-    float spiralGlow = pow(spiralPhase, 5.5) * smoothstep(2.05, 0.24, r);
+    // Shells only: the collapse is spherically symmetric, so nothing here may turn around the axis.
+    float turns = halfTurns(r, kVal);
+    float ringLine = (1.0 - smoothstep(0.0, 0.030, abs(fract(turns + 0.5) - 0.5)));
+    float shell = pow(0.5 + 0.5 * cos(6.2831853 * turns), 3.0) * (1.0 - smoothstep(0.24, 2.05, r));
+    float spokeLine = (1.0 - smoothstep(0.0, 0.022, abs(fract((th / 6.2831853) * 12.0) - 0.5)));
 
-    float depthShade = smoothstep(2.05, 0.20, r);
+    float depthShade = (1.0 - smoothstep(0.20, 2.05, r));
     vec3 baseCol = mix(vec3(0.010, 0.024, 0.056), vec3(0.032, 0.088, 0.195), depthShade);
     vec3 lit = baseCol * (0.30 + 0.85 * diff) + vec3(0.28, 0.48, 0.78) * spec * 0.45;
     lit += mix(vec3(0.16, 0.54, 0.90), accentCore, 0.45) * ringLine * (0.28 + 0.42 * depthShade);
     lit += vec3(0.18, 0.46, 0.78) * spokeLine * 0.16;
-    lit += accentCore * spiralGlow * 0.62;
+    lit += accentCore * shell * 0.22;
     lit += vec3(0.24, 0.68, 1.0) * fres * 0.34;
 
     // Silky radial feather ending well inside the raymarch radius so outer edge never stair-steps.
@@ -215,41 +306,24 @@ vec3 renderSpiralMetric(vec3 ro, vec3 rd, float kVal, float defectMix, float tSe
     col = mix(col, lit, edgeFade);
   }
 
-  // Luminous throat glow + glowing ochre-amber photon sphere (r = 3m analog at r_ph = 0.48).
-  vec3 corePt = vec3(0.0, -0.35, 0.0);
-  float dCore = rayClosestDist(ro, rd, corePt);
-  col += vec3(0.95, 0.58, 0.18) * exp(-dCore * dCore * 14.0) * 0.55;
-  col += vec3(0.26, 0.58, 0.98) * exp(-dCore * dCore * 4.5) * 0.22;
+  // Throat glow. No photon ring is drawn: inside this core r dnu/dr = 2k/(1+k) = 1/2, never the 1 a light ring needs.
+  float dCore = rayClosestDist(ro, rd, vec3(0.0, -0.35, 0.0));
+  col += vec3(0.95, 0.58, 0.18) * exp(-dCore * dCore * 16.0) * 0.30;
 
-  // Volumetric photon-ring shell sample along ray for crisp glowing ochre-amber ring at y = -0.18, r = 0.48.
-  float ringGlow = 0.0;
-  float coneGlow = 0.0;
   float shockGlow = 0.0;
   float tanCs = clamp(sqrt(max(0.02, kVal)), 0.14, 0.94);
 
   float tStartVol = max(0.35, length(ro) - 2.65);
-  for (int i = 0; i < 40; i++) {
+  for (int i = 0; i < 40 && defectMix > 0.005; i++) {
     float t = tStartVol + float(i) * 0.132;
     vec3 p = ro + rd * t;
     float r = length(p.xz);
-    // Photon sphere equatorial torus ring at r = 0.48, y = -0.22
-    float dyPh = p.y + 0.22;
-    float drPh = r - 0.48;
-    float dTor = sqrt(drPh * drPh + dyPh * dyPh);
-    ringGlow += exp(-dTor * dTor * 165.0) * 0.14;
-
-    // Translucent photon sphere edge halo
-    float dSph = abs(length(p - vec3(0.0, -0.18, 0.0)) - 0.46);
-    ringGlow += exp(-dSph * dSph * 190.0) * 0.022;
-
     // Acoustic sonic cone (y = 3 throat) opening angle tan(alpha) = sqrt(k)
     float yc = p.y + 0.02;
     if (yc > 0.02 && yc < 1.32) {
       float coneR = 0.14 + yc * tanCs;
       float dCone = abs(r - coneR);
       float fadeY = smoothstep(0.02, 0.12, yc) * (1.0 - smoothstep(0.95, 1.32, yc));
-      coneGlow += exp(-dCone * dCone * 210.0) * fadeY * 0.068;
-
       if (defectMix > 0.005) {
         float pulse = 0.22 + 0.78 * fract(tSec * 0.52);
         float dShock = abs(yc - pulse * 1.15);
@@ -258,11 +332,6 @@ vec3 renderSpiralMetric(vec3 ro, vec3 rd, float kVal, float defectMix, float tSe
     }
   }
 
-  vec3 photonCol = vec3(1.0, 0.68, 0.20);
-  vec3 coneCol = mix(vec3(0.24, 0.84, 0.96), vec3(1.0, 0.46, 0.22), isRad);
-  coneCol = mix(coneCol, vec3(0.20, 0.96, 0.74), isMin);
-  col += photonCol * min(ringGlow, 2.2);
-  col += coneCol * min(coneGlow, 1.8);
   if (defectMix > 0.005) {
     col += vec3(1.0, 0.22, 0.18) * min(shockGlow, 2.4);
   }
@@ -270,7 +339,10 @@ vec3 renderSpiralMetric(vec3 ro, vec3 rd, float kVal, float defectMix, float tSe
 }
 
 vec3 renderHaloWell(vec3 ro, vec3 rd, float tSec, float theme) {
-  vec3 col = skyBackdrop(rd, theme, 1.0, tSec);
+  vec3 sky = skyBackdrop(rd, theme, 1.0, tSec);
+  float show = smoothstep(0.60, 0.66, u_pack2.y) * (1.0 - smoothstep(0.96, 1.0, u_pack2.y));
+  if (show <= 0.0) return sky;
+  vec3 col = vec3(0.0);
 
   // Subtle equatorial kpc scale grid (2, 4, 6, 8 kpc -> r = 0.48, 0.95, 1.43, 1.90).
   if (abs(rd.y) > 0.015) {
@@ -279,8 +351,8 @@ vec3 renderHaloWell(vec3 ro, vec3 rd, float tSec, float theme) {
       vec3 p = ro + rd * tPl;
       float r = length(p.xz);
       if (r < 2.2) {
-        float ring = smoothstep(0.018, 0.0, abs(fract(r / 0.476) - 0.5) * 0.476);
-        float crossLine = smoothstep(0.014, 0.0, min(abs(p.x), abs(p.z)));
+        float ring = (1.0 - smoothstep(0.0, 0.018, abs(fract(r / 0.476 + 0.5) - 0.5) * 0.476));
+        float crossLine = (1.0 - smoothstep(0.0, 0.014, min(abs(p.x), abs(p.z))));
         float fade = 1.0 - smoothstep(1.65, 2.2, r);
         col += vec3(0.18, 0.44, 0.68) * (ring * 0.34 + crossLine * 0.16) * fade;
       }
@@ -310,7 +382,7 @@ vec3 renderHaloWell(vec3 ro, vec3 rd, float tSec, float theme) {
     float rimC = pow(1.0 - abs(dot(nC, -rd)), 2.6);
     col += vec3(0.28, 0.86, 0.84) * rimC * 0.48;
   }
-  return col;
+  return sky + col * show;
 }
 
 vec3 renderSupernovaSky(vec3 ro, vec3 rd, float tSec, float theme) {
@@ -323,11 +395,11 @@ vec3 renderSupernovaSky(vec3 ro, vec3 rd, float tSec, float theme) {
       vec3 p = ro + rd * tPl;
       float r = length(p.xz);
       if (r < 2.06) {
-        float c0 = smoothstep(0.014, 0.0, abs(r - 0.36));
-        float c1 = smoothstep(0.014, 0.0, abs(r - 0.86));
-        float c2 = smoothstep(0.014, 0.0, abs(r - 1.24));
-        float c3 = smoothstep(0.016, 0.0, abs(r - 1.66));
-        float mer = smoothstep(0.012, 0.0, min(abs(p.x), abs(p.z)));
+        float c0 = (1.0 - smoothstep(0.0, 0.014, abs(r - 0.36)));
+        float c1 = (1.0 - smoothstep(0.0, 0.014, abs(r - 0.86)));
+        float c2 = (1.0 - smoothstep(0.0, 0.014, abs(r - 1.24)));
+        float c3 = (1.0 - smoothstep(0.0, 0.016, abs(r - 1.66)));
+        float mer = (1.0 - smoothstep(0.0, 0.012, min(abs(p.x), abs(p.z))));
         col += vec3(0.28, 0.54, 0.86) * ((c0 + c1 + c2 + c3) * 0.30 + mer * 0.14);
       }
     }
@@ -344,15 +416,15 @@ vec3 renderSupernovaSky(vec3 ro, vec3 rd, float tSec, float theme) {
       float m2 = sin(pB.y * 13.0 - pB.z * 11.2 + 1.2) * cos(pB.x * 10.6 + pB.z * 7.4);
       float patchVal = 0.5 + 0.32 * m1 + 0.18 * m2;
       vec3 cmbTint = mix(vec3(0.025, 0.075, 0.21), vec3(0.62, 0.28, 0.08), smoothstep(0.22, 0.82, patchVal));
-      float latGrid = smoothstep(0.015, 0.0, abs(fract(asin(clamp(pB.y, -1.0, 1.0)) * 2.546) - 0.5));
-      float lonGrid = smoothstep(0.015, 0.0, abs(fract(atan(pB.z, pB.x) * 1.9098) - 0.5));
-      col += cmbTint * 0.16 + vec3(0.24, 0.54, 0.88) * (latGrid + lonGrid) * 0.06;
+      float latGrid = (1.0 - smoothstep(0.0, 0.015, abs(fract(asin(clamp(pB.y, -1.0, 1.0)) * 2.546) - 0.5)));
+      float lonGrid = (1.0 - smoothstep(0.0, 0.015, abs(fract(atan(pB.z, pB.x) * 1.9098) - 0.5)));
+      col += cmbTint * 0.035 + vec3(0.24, 0.54, 0.88) * (latGrid + lonGrid) * 0.06;
     }
     if (sp.x > 0.0) {
       vec3 nF = normalize(ro + rd * sp.x);
       float rim = pow(1.0 - abs(dot(nF, -rd)), 3.6);
-      col += vec3(0.95, 0.64, 0.28) * rim * 0.52;
-      col += vec3(0.32, 0.64, 1.0) * rim * 0.20;
+      col += vec3(0.95, 0.64, 0.28) * rim * 0.20;
+      col += vec3(0.32, 0.64, 1.0) * rim * 0.08;
     }
   }
 
@@ -366,42 +438,32 @@ vec3 renderLunarCrater(vec3 ro, vec3 rd, float tSec, float theme) {
   // Pure vacuum lunar sky: pitch black with sharp pinpoint stars (zero atmospheric haze).
   float elev = clamp(rd.y, -1.0, 1.0);
   vec3 col = mix(vec3(0.0012, 0.0016, 0.0028), vec3(0.0005, 0.0008, 0.0016), clamp(elev + 0.15, 0.0, 1.0));
-  if (rd.y > -0.02) {
-    vec2 starUv = vec2(atan(rd.z, rd.x) * 26.0, asin(clamp(rd.y, -1.0, 1.0)) * 34.0);
-    vec2 cell = floor(starUv);
-    vec2 f = fract(starUv) - 0.5;
-    float h = hash21(cell);
-    if (h > 0.935) {
-      float s = smoothstep(0.11, 0.01, length(f)) * (0.28 + 0.62 * (h - 0.935) / 0.065);
-      col += mix(vec3(0.76, 0.86, 1.0), vec3(1.0, 0.90, 0.72), fract(h * 11.3)) * s * 0.58;
+  if (rd.y > -0.12) col += starField(rd, 40.0, 0.26) * 1.1;
+
+  // The sun's disc is half a degree wide; Earth's is two, low over the rim and lit from the side.
+  float sDot = max(dot(rd, SUN), 0.0);
+  col += vec3(1.0, 0.95, 0.86) * smoothstep(0.999975, 0.99999, sDot) * 6.0;
+  col += vec3(1.0, 0.82, 0.56) * pow(sDot, 220.0) * 0.10;
+  float eDot = dot(rd, EARTH);
+  if (eDot > 0.9998) {
+    vec3 off = (rd - EARTH * eDot) / 0.0175;
+    float r2 = dot(off, off);
+    if (r2 < 1.0) {
+      vec3 nE = normalize(off - EARTH * sqrt(1.0 - r2));
+      float lit = smoothstep(-0.05, 0.35, dot(nE, SUN));
+      float cloud = 0.5 + 0.5 * sin(nE.x * 9.0 + nE.y * 4.0) * cos(nE.y * 11.0);
+      col = mix(vec3(0.05, 0.20, 0.52), vec3(0.80, 0.90, 1.0), cloud * 0.6) * (0.03 + 1.3 * lit);
     }
-  }
-
-  // Grazing polar sun disc near horizon + backlit Earthrise crescent.
-  vec3 sunDir = normalize(vec3(0.92, 0.11, -0.36));
-  float sDot = max(dot(rd, sunDir), 0.0);
-  col += vec3(1.0, 0.95, 0.86) * smoothstep(0.9994, 0.99985, sDot) * 2.2;
-  col += vec3(1.0, 0.82, 0.56) * pow(sDot, 48.0) * 0.08;
-
-  vec3 earthDir = normalize(vec3(-0.34, 0.28, -0.90));
-  float eDot = dot(rd, earthDir);
-  if (eDot > 0.9945) {
-    vec3 eLocal = normalize(rd - earthDir * eDot);
-    float limb = smoothstep(0.9945, 0.9952, eDot);
-    float litPhase = smoothstep(-0.18, 0.55, dot(eLocal, sunDir));
-    float cloud = 0.5 + 0.5 * sin(eLocal.x * 19.0 + tSec * 0.05) * cos(eLocal.y * 14.0);
-    vec3 earthCol = mix(vec3(0.04, 0.16, 0.42), vec3(0.56, 0.78, 0.96), cloud * 0.55) * (0.04 + 0.96 * litPhase);
-    col = mix(col, earthCol, limb);
   }
 
   // Raymarch curved Shackleton crater rim & micro-cratered regolith floor.
   float tMin = 0.2;
-  float tMax = 14.0;
-  float dt = (tMax - tMin) / 48.0;
+  float tMax = 26.0;
+  float dt = (tMax - tMin) / 72.0;
   bool hit = false;
   float tPrev = tMin;
   float tHit = tMin;
-  for (int i = 0; i <= 48; i++) {
+  for (int i = 0; i <= 72; i++) {
     float t = tMin + float(i) * dt;
     vec3 p = ro + rd * t;
     float r = length(p.xz);
@@ -438,15 +500,32 @@ vec3 renderLunarCrater(vec3 ro, vec3 rd, float tSec, float theme) {
     float hD = mix(-0.34, -0.34 - 0.012 * dot(p.xz - vec2(0.0, eps), p.xz - vec2(0.0, eps)) + 0.065 * sin(p.x * 0.65) * cos((p.z - eps) * 0.58), fm);
     float hU = mix(-0.34, -0.34 - 0.012 * dot(p.xz + vec2(0.0, eps), p.xz + vec2(0.0, eps)) + 0.065 * sin(p.x * 0.65) * cos((p.z + eps) * 0.58), fm);
     vec3 n = normalize(vec3(hL - hR, 2.0 * eps, hD - hU));
-    float grain = 0.88 + 0.12 * hash21(floor(p.xz * 22.0));
-    float diff = max(dot(n, sunDir), 0.0);
-    float eFill = max(dot(n, earthDir), 0.0) * 0.09;
-    float ringFade = 1.0 - smoothstep(4.2, 7.6, r);
-    vec3 regCol = vec3(0.28, 0.27, 0.25) * grain * (0.04 + 0.88 * diff) + vec3(0.18, 0.30, 0.48) * eFill;
+    float grain = 0.90 + 0.10 * hash21(floor(p.xz * 60.0));
+    // Lit ground is set to one for level soil, so slopes facing the low sun stay readable.
+    float diff = clamp(dot(n, SUN) / SUN.y, 0.0, 2.4) * sunVis(p + vec3(0.0, 0.012, 0.0));
+    float ringFade = 1.0 - smoothstep(9.0, 15.0, r);
+    vec3 regCol = vec3(0.25, 0.24, 0.225) * grain * (0.045 + 0.62 * diff) + vec3(0.012, 0.018, 0.028);
     // Soft concentric engineering pad grid around the outpost (r <= 2.4).
-    float padGrid = smoothstep(0.025, 0.0, min(abs(fract(p.x * 1.6) - 0.5), abs(fract(p.z * 1.6) - 0.5))) * (1.0 - smoothstep(1.6, 2.4, r));
+    float padGrid = (1.0 - smoothstep(0.0, 0.025, min(abs(fract(p.x * 1.6) - 0.5), abs(fract(p.z * 1.6) - 0.5)))) * (1.0 - smoothstep(1.6, 2.4, r));
     regCol += vec3(0.24, 0.52, 0.72) * padGrid * 0.14;
     col = mix(col, regCol, ringFade);
+  }
+  return col;
+}
+
+// Neutron star, enlarged. The magnetic axis leans 40 degrees from the spin axis and turns with it.
+vec3 renderPulsar(vec3 ro, vec3 rd, float tSec, float theme) {
+  vec3 col = skyBackdrop(rd, theme, 4.0, tSec);
+  vec2 sp = intersectSphere(ro, rd, 0.10);
+  float d0 = rayClosestDist(ro, rd, vec3(0.0));
+  col += vec3(0.50, 0.70, 1.0) * exp(-d0 * d0 * 46.0) * 0.20;
+  if (sp.y > 0.0 && sp.x > 0.0) {
+    vec3 n = normalize(ro + rd * sp.x);
+    float ph = 0.9 * tSec;
+    vec3 mu = vec3(0.6428 * cos(ph), 0.7660, 0.6428 * sin(ph));
+    float cap = smoothstep(0.86, 0.97, abs(dot(n, mu)));
+    float limb = 0.35 + 0.65 * max(dot(n, -rd), 0.0);
+    col = mix(vec3(0.34, 0.52, 0.86), vec3(1.5, 1.3, 1.1), cap) * limb;
   }
   return col;
 }
@@ -454,33 +533,23 @@ vec3 renderLunarCrater(vec3 ro, vec3 rd, float tSec, float theme) {
 void main() {
   vec2 res = u_pack0.xy;
   float tSec = u_pack0.z;
-  float camDist = u_pack0.w;
-  float yaw = u_pack1.x;
-  float pitch = u_pack1.y;
   float theme = u_pack1.z;
   float mode = u_pack1.w;
   float kVal = u_pack2.x;
   float defectMix = u_pack2.z;
   float directPass = u_pack2.w;
-  float fovScale = u_pack3.x;
 
   vec2 coord = (gl_FragCoord.xy - 0.5 * res) / max(1.0, min(res.x, res.y));
-  vec3 target = vec3(0.0, mode < 0.5 ? -0.05 : (mode > 2.5 ? -0.10 : 0.0), 0.0);
-  vec3 ro = vec3(
-    camDist * cos(pitch) * sin(yaw),
-    camDist * sin(pitch),
-    camDist * cos(pitch) * cos(yaw)
-  );
-  vec3 fwd = normalize(target - ro);
-  vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
-  vec3 up = cross(right, fwd);
-  vec3 rd = normalize(fwd * fovScale + right * coord.x + up * coord.y);
+  Cam cam = spaceCam();
+  vec3 ro = cam.ro;
+  vec3 rd = normalize(cam.f * u_pack3.x + cam.r * coord.x + cam.u * coord.y);
 
   vec3 col;
   if (mode < 0.5) col = renderSpiralMetric(ro, rd, kVal, defectMix, tSec, theme);
   else if (mode < 1.5) col = renderHaloWell(ro, rd, tSec, theme);
   else if (mode < 2.5) col = renderSupernovaSky(ro, rd, tSec, theme);
-  else col = renderLunarCrater(ro, rd, tSec, theme);
+  else if (mode < 3.5) col = renderLunarCrater(ro, rd, tSec, theme);
+  else col = renderPulsar(ro, rd, tSec, theme);
 
   if (directPass > 0.5) {
     col = clamp((col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14), 0.0, 1.0);
@@ -500,51 +569,15 @@ out vec4 v_color;
 out float v_depthFade;
 
 void main() {
-  vec2 res = u_pack0.xy;
-  float camDist = u_pack0.w;
-  float yaw = u_pack1.x;
-  float pitch = u_pack1.y;
-  float mode = u_pack1.w;
-  float fovScale = u_pack3.x;
-
-  vec3 target = vec3(0.0, mode < 0.5 ? -0.05 : (mode > 2.5 ? -0.10 : 0.0), 0.0);
-  vec3 ro = vec3(
-    camDist * cos(pitch) * sin(yaw),
-    camDist * sin(pitch),
-    camDist * cos(pitch) * cos(yaw)
-  );
-  vec3 fwd = normalize(target - ro);
-  vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
-  vec3 up = cross(right, fwd);
-
-  vec3 rel = a_instPosSize.xyz - ro;
-  float zView = dot(rel, fwd);
-  if (zView <= 0.12) {
-    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-    v_color = vec4(0.0);
-    v_local = vec2(0.0);
-    v_depthFade = 0.0;
-    return;
-  }
-
-  float xView = dot(rel, right);
-  float yView = dot(rel, up);
-  float aspectMin = max(1.0, min(res.x, res.y));
-  vec2 centerNdc = vec2(
-    (xView / zView) * fovScale * (aspectMin / max(1.0, res.x)),
-    (yView / zView) * fovScale * (aspectMin / max(1.0, res.y))
-  ) * 2.0;
-
-  float worldRad = a_instPosSize.w;
-  vec2 halfSizeNdc = vec2(
-    (worldRad / zView) * fovScale * (aspectMin / max(1.0, res.x)),
-    (worldRad / zView) * fovScale * (aspectMin / max(1.0, res.y))
-  ) * 2.0;
-
-  gl_Position = vec4(centerNdc + a_quad * halfSizeNdc, 0.0, 1.0);
+  Cam cam = spaceCam();
+  vec3 rel = a_instPosSize.xyz - cam.ro;
+  float z = dot(rel, cam.f);
   v_local = a_quad;
   v_color = a_instColorAlpha;
-  v_depthFade = clamp(1.22 - 0.14 * (zView - camDist * 0.65), 0.36, 1.15);
+  v_depthFade = clamp(1.22 - 0.14 * (z - u_pack0.w * 0.65), 0.36, 1.15);
+  if (z <= 0.12) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  vec2 at = vec2(dot(rel, cam.r), dot(rel, cam.u)) + a_quad * a_instPosSize.w;
+  gl_Position = vec4(at / z * ndcPerUnit(), depthNdc(z), 1.0);
 }
 `;
 
@@ -562,7 +595,7 @@ void main() {
   float core = exp(-d2 * 18.0);
   vec3 col = v_color.rgb * (halo * 0.85 + core * 1.15) * v_depthFade;
   float alpha = (halo * 0.65 + core * 0.55) * v_color.a * v_depthFade;
-  fragColor = vec4(col * alpha, alpha);
+  fragColor = vec4(col * alpha * alpha, 1.0);
 }
 `;
 
@@ -573,31 +606,10 @@ in vec4 a_col;
 out vec4 v_col;
 
 void main() {
-  vec2 res = u_pack0.xy;
-  float camDist = u_pack0.w;
-  float yaw = u_pack1.x;
-  float pitch = u_pack1.y;
-  float mode = u_pack1.w;
-  float fovScale = u_pack3.x;
-
-  vec3 target = vec3(0.0, mode < 0.5 ? -0.05 : (mode > 2.5 ? -0.10 : 0.0), 0.0);
-  vec3 ro = vec3(
-    camDist * cos(pitch) * sin(yaw),
-    camDist * sin(pitch),
-    camDist * cos(pitch) * cos(yaw)
-  );
-  vec3 fwd = normalize(target - ro);
-  vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
-  vec3 up = cross(right, fwd);
-
-  vec3 rel = a_pos - ro;
-  float zView = max(0.12, dot(rel, fwd));
-  float aspectMin = max(1.0, min(res.x, res.y));
-  vec2 ndc = vec2(
-    (dot(rel, right) / zView) * fovScale * (aspectMin / max(1.0, res.x)),
-    (dot(rel, up) / zView) * fovScale * (aspectMin / max(1.0, res.y))
-  ) * 2.0;
-  gl_Position = vec4(ndc, 0.0, 1.0);
+  Cam cam = spaceCam();
+  vec3 rel = a_pos - cam.ro;
+  float z = max(0.12, dot(rel, cam.f));
+  gl_Position = vec4(vec2(dot(rel, cam.r), dot(rel, cam.u)) / z * ndcPerUnit(), depthNdc(z), 1.0);
   v_col = a_col;
 }
 `;
@@ -607,7 +619,7 @@ precision highp float;
 in vec4 v_col;
 out vec4 fragColor;
 void main() {
-  fragColor = vec4(v_col.rgb * v_col.a, v_col.a);
+  fragColor = vec4(v_col.rgb * v_col.a * v_col.a, 1.0);
 }
 `;
 
@@ -617,65 +629,50 @@ in vec3 a_pos;
 in vec3 a_nrm;
 in vec3 a_col;
 in float a_emissive;
+uniform float u_isRover;
 out vec3 v_nrm;
 out vec3 v_col;
 out float v_emissive;
-out float v_zView;
+out vec3 v_pos;
 
 void main() {
-  vec2 res = u_pack0.xy;
-  float camDist = u_pack0.w;
-  float yaw = u_pack1.x;
-  float pitch = u_pack1.y;
-  float fovScale = u_pack3.x;
-
-  vec3 target = vec3(0.0, -0.10, 0.0);
-  vec3 ro = vec3(
-    camDist * cos(pitch) * sin(yaw),
-    camDist * sin(pitch),
-    camDist * cos(pitch) * cos(yaw)
-  );
-  vec3 fwd = normalize(target - ro);
-  vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
-  vec3 up = cross(right, fwd);
-
-  vec3 rel = a_pos - ro;
-  float zView = max(0.15, dot(rel, fwd));
-  float xView = dot(rel, right);
-  float yView = dot(rel, up);
-  float aspectMin = max(1.0, min(res.x, res.y));
-  vec2 ndc = vec2(
-    (xView / zView) * fovScale * (aspectMin / max(1.0, res.x)),
-    (yView / zView) * fovScale * (aspectMin / max(1.0, res.y))
-  ) * 2.0;
-  float depthNdc = clamp((zView - 0.15) / 18.0, 0.0, 1.0) * 2.0 - 1.0;
-  gl_Position = vec4(ndc, depthNdc, 1.0);
-  v_nrm = a_nrm;
+  vec3 p = a_pos, n = a_nrm;
+  if (u_isRover > 0.5) {
+    // The rover mesh is built at the origin facing +z; heading turns it along the hop.
+    float h = u_pack4.w;
+    if (abs(h) > 0.5) { p = vec3(h * p.z, p.y, -h * p.x); n = vec3(h * n.z, n.y, -h * n.x); }
+    p += u_pack4.xyz;
+  }
+  Cam cam = spaceCam();
+  vec3 rel = p - cam.ro;
+  float z = max(0.15, dot(rel, cam.f));
+  gl_Position = vec4(vec2(dot(rel, cam.r), dot(rel, cam.u)) / z * ndcPerUnit(), depthNdc(z), 1.0);
+  v_nrm = n;
   v_col = a_col;
   v_emissive = a_emissive;
-  v_zView = zView;
+  v_pos = p;
 }
 `;
 
 const MESH_FS = `#version 300 es
 precision highp float;
 ${STATE_BLOCK_GLSL}
+${SUN_GLSL}
 in vec3 v_nrm;
 in vec3 v_col;
 in float v_emissive;
-in float v_zView;
+in vec3 v_pos;
 out vec4 fragColor;
 
 void main() {
   vec3 n = normalize(v_nrm);
-  vec3 sunDir = normalize(vec3(0.92, 0.11, -0.36));
-  vec3 earthDir = normalize(vec3(-0.34, 0.28, -0.90));
-  float diff = max(dot(n, sunDir), 0.0);
-  float eFill = max(dot(n, earthDir), 0.0) * 0.22;
-  float topRim = max(n.y, 0.0) * 0.08;
+  if (dot(n, spaceCam().ro - v_pos) < 0.0) n = -n;
+  float diff = max(dot(n, SUN), 0.0) * sunVis(v_pos + n * 0.01);
+  float eFill = max(dot(n, EARTH), 0.0) * 0.05;
+  float bounce = max(-n.y, 0.0) * 0.03 + 0.035;
   float defectPulse = u_pack2.z > 0.005 ? (0.55 + 0.45 * sin(u_pack0.z * 5.0)) : 0.0;
-  vec3 base = v_col * (0.09 + 0.92 * diff) + vec3(0.24, 0.42, 0.68) * eFill + v_col * topRim;
-  vec3 emiss = v_col * v_emissive * (0.85 + 0.25 * u_pack2.x);
+  vec3 base = v_col * (bounce + 1.05 * diff) + vec3(0.24, 0.42, 0.68) * eFill;
+  vec3 emiss = v_col * v_emissive * (0.62 + 0.18 * u_pack2.x);
   if (defectPulse > 0.0 && v_emissive > 0.2 && v_col.r < 0.7) {
     emiss = mix(emiss, vec3(1.0, 0.22, 0.16) * (0.85 + defectPulse * 0.6), defectPulse * 0.65);
   }
@@ -685,6 +682,194 @@ void main() {
     col = pow(col, vec3(1.0 / 2.2));
   }
   fragColor = vec4(col, 1.0);
+}
+`;
+
+const PART_VS = `#version 300 es
+precision highp int;
+${STATE_BLOCK_GLSL}
+${FUNNEL_GLSL}
+in vec2 a_quad;
+out vec2 v_local;
+out vec3 v_col;
+const float TAU = 6.2831853;
+
+uint pcg(uint v) {
+  uint s = v * 747796405u + 2891336453u;
+  uint w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u;
+  return (w >> 22u) ^ w;
+}
+vec3 rnd(uint i, uint salt) {
+  uint a = pcg(i + salt * 7919u), b = pcg(a), c = pcg(b);
+  return vec3(a, b, c) / 4294967296.0;
+}
+vec3 onSphere(vec2 h) {
+  float c = 2.0 * h.x - 1.0, s = sqrt(max(0.0, 1.0 - c * c));
+  return vec3(s * cos(TAU * h.y), c, s * sin(TAU * h.y));
+}
+// Brightness of steady, optically thin gas counted at one moment: delta^3 / gamma.
+float beamed(vec3 vHat, float beta, vec3 toEye) {
+  float g = 1.0 / sqrt(1.0 - beta * beta);
+  float d = 1.0 / (g * (1.0 - beta * dot(vHat, toEye)));
+  return d * d * d / g;
+}
+
+// Scene 0: gas falling in on the curved-space diagram, gathered into log-periodic shells.
+void collapseGas(uint id, float t, vec3 eye, out vec3 p, out float rad, out vec3 c) {
+  vec3 h = rnd(id, 1u);
+  float x = -1.70 + 2.40 * fract(h.x - t * 0.030);   // drawn ln r: equal steps are equal zooms
+  float r = exp(x), th = TAU * h.y;
+  p = vec3(r * cos(th), funnelHeight(r, u_pack2.x) + 0.012 + 0.05 * h.z * h.z, r * sin(th));
+  float shell = pow(0.5 + 0.5 * cos(TAU * halfTurns(r, u_pack2.x)), 2.0); // each crest or trough of the ripple
+  // Infall speed rises to the sound speed of radiation, c/sqrt(3). The profile is drawn, not solved.
+  float beta = 0.577 * (1.0 - smoothstep(-1.1, 0.75, x));
+  float ends = smoothstep(-1.70, -1.45, x) * (1.0 - smoothstep(0.35, 0.70, x));
+  rad = 0.0085 + 0.004 * h.z;
+  c = vec3(1.0, 0.64, 0.34) * (0.10 + 1.25 * shell) * beamed(vec3(-cos(th), 0.0, -sin(th)), beta, normalize(eye - p)) * ends * 0.62;
+}
+
+// Scene 1a: Zel'dovich map of a smooth sheet of matter. dx/dq is computed beside x; where one of its
+// eigenvalues has gone negative, the sheet has folded through itself.
+void foldedSheet(uint id, float u, out vec3 p, out float rad, out vec3 c) {
+  vec3 q = (vec3(uvec3(id + 1u) * uvec3(3518319155u, 2882110345u, 2360945575u)) / 4294967296.0 - 0.5) * 3.1;
+  float D = 2.5 * u / 0.6;
+  vec4 w[6];
+  w[0] = vec4(0.8651, 0.3120, 0.3928, 0.56); w[1] = vec4(-0.3714, 0.8853, 0.2798, 0.47);
+  w[2] = vec4(0.2673, -0.5345, 0.8018, 0.43); w[3] = vec4(0.5774, 0.5774, -0.5774, 0.36);
+  w[4] = vec4(-0.7428, 0.3714, 0.5571, 0.33); w[5] = vec4(0.1690, 0.5071, 0.8452, 0.30);
+  float kk[6]; kk[0] = 2.5; kk[1] = 2.9; kk[2] = 3.3; kk[3] = 4.1; kk[4] = 4.7; kk[5] = 5.6;
+  float ps[6]; ps[0] = 0.4; ps[1] = 1.9; ps[2] = 3.1; ps[3] = 4.4; ps[4] = 5.2; ps[5] = 0.9;
+  p = q;
+  mat3 J = mat3(1.0);
+  for (int j = 0; j < 6; j++) {
+    vec3 n = w[j].xyz;
+    float a = kk[j] * dot(n, q) + ps[j];
+    p -= D * w[j].w * n * sin(a) / kk[j];
+    J -= D * w[j].w * cos(a) * outerProduct(n, n);
+  }
+  // Unfolded means all three stretches are still positive. For a symmetric matrix that is trace, sum of the principal
+  // 2x2 minors and determinant all positive; the determinant alone turns positive again after a second fold.
+  float tr = J[0][0] + J[1][1] + J[2][2];
+  float minors = J[0][0] * J[1][1] - J[0][1] * J[1][0] + J[0][0] * J[2][2] - J[0][2] * J[2][0] + J[1][1] * J[2][2] - J[1][2] * J[2][1];
+  float folded = 1.0 - smoothstep(-0.06, 0.02, min(determinant(J), min(minors, tr)));
+  float edge = (1.0 - smoothstep(1.10, 1.55, length(q))) * smoothstep(0.0, 0.03, u) * (1.0 - smoothstep(0.55, 0.60, u));
+  rad = 0.0085;
+  c = mix(vec3(0.26, 0.52, 0.95), vec3(1.0, 0.62, 0.28), folded) * mix(0.50, 0.95, folded) * edge;
+}
+
+// Scene 1b: the dwarf halo. Radii follow an NFW mass profile; 54.6% are kicked outward and leave.
+void recoilHalo(uint id, float u, out vec3 p, out float rad, out vec3 c) {
+  vec3 h = rnd(id, 2u), g = rnd(id, 3u);
+  float want = h.x * (log(9.0) - 8.0 / 9.0), lo = 0.0, hi = 8.0;
+  for (int i = 0; i < 14; i++) {
+    float m = 0.5 * (lo + hi);
+    if (log(1.0 + m) - m / (1.0 + m) < want) lo = m; else hi = m;
+  }
+  p = onSphere(h.yz) * lo * 0.1911;
+  float show = smoothstep(0.60, 0.66, u) * (1.0 - smoothstep(0.96, 1.0, u));
+  float tau = clamp((u - 0.62) / 0.34 - 0.5 * g.z, 0.0, 1.0);
+  bool kicked = g.x < 0.5458 && tau > 0.0;
+  // The model's kick is 55 (t/T0)^(1/7) km/s with decay times following 0.54/t: 45 to 55 km/s. g.y picks the decay time.
+  float kick = pow(0.2391 * pow(1.0 - 0.538 * g.y, -1.852), 0.142857);
+  if (kicked) p += onSphere(rnd(id, 4u).xy) * tau * 1.65 * kick; // the same pace as the 480 model points
+  rad = 0.0085;
+  c = (kicked ? vec3(1.0, 0.58, 0.24) * (1.0 - 0.55 * tau) : vec3(0.28, 0.90, 0.86) * 0.62) * 0.66 * show;
+}
+
+// Scene 3: dust kicked up at take-off and landing. No air, so every grain flies its own parabola.
+void regolithDust(uint id, out vec3 p, out float rad, out vec3 c) {
+  c = vec3(0.0); p = vec3(0.0); rad = 0.0;
+  if (u_pack2.y < 0.5 || (id & 3u) != 0u) return;
+  float tau = u_pack3.y, dir = u_pack4.w;
+  bool landing = (id & 4u) != 0u;
+  float age = tau, x0 = -1.5093 * dir;
+  if (landing) {
+    if (tau >= ${((2 * HOP_VY) / HOP_G).toFixed(4)}) { age = tau - ${((2 * HOP_VY) / HOP_G).toFixed(4)}; x0 = -x0; }
+    else age = tau + ${HOP_REST_S.toFixed(1)};
+  }
+  vec3 h = rnd(id, 5u), g = rnd(id, 6u);
+  float az = TAU * h.x, el = mix(0.25, 1.15, h.y), sp = mix(0.3, 2.9, h.z * h.z);
+  vec3 v = sp * vec3(cos(el) * cos(az), sin(el), cos(el) * sin(az));
+  if (!landing) v.x -= 0.9 * dir * g.x;
+  float y = v.y * age - 0.5 * ${HOP_G.toFixed(3)} * age * age;
+  float fly = 2.0 * v.y / ${HOP_G.toFixed(3)};
+  float a = min(age, fly);
+  p = vec3(x0 + v.x * a * ${M_UNIT}, ${GROUND_Y} + 0.006 + max(y, 0.0) * ${M_UNIT}, ${HOP_Z} + v.z * a * ${M_UNIT} + (g.y - 0.5) * 0.16);
+  p.x += (g.z - 0.5) * 0.22;
+  rad = 0.0062;
+  c = vec3(0.90, 0.84, 0.76) * 0.16 * exp(-0.55 * max(0.0, age - fly)) * exp(-0.18 * age);
+}
+
+// Scene 4: closed dipole lines inside the light cylinder, the wavy current sheet, and the wind beyond it.
+void pulsarWind(uint id, float t, vec3 eye, out vec3 p, out float rad, out vec3 c) {
+  const float RS = 0.10, RL = 0.42, RMAX = 2.75, OM = 0.9, BETA = 0.6, CA = 0.7660, SA = 0.6428;
+  vec3 h = rnd(id, 7u), g = rnd(id, 8u);
+  float ph = OM * t;
+  uint kind = id % 10u;
+  rad = 0.0075;
+  if (kind < 2u) {
+    vec3 mu = vec3(SA * cos(ph), CA, SA * sin(ph));
+    vec3 e1 = normalize(cross(mu, vec3(-sin(ph), 0.0, cos(ph)))), e2 = cross(mu, e1);
+    float L = RL * (0.46 + 0.26 * floor(h.x * 3.0));
+    float az = TAU * (floor(h.y * 14.0) + 0.05 * (g.x - 0.5)) / 14.0;
+    float t0 = asin(sqrt(RS / L)), th = mix(t0, 3.14159265 - t0, fract(h.z + t * 0.03));
+    float s2 = sin(th) * sin(th);
+    p = L * s2 * (sin(th) * (cos(az) * e1 + sin(az) * e2) + cos(th) * mu);
+    rad = 0.0055;
+    c = vec3(0.42, 0.68, 1.0) * 0.42;
+    return;
+  }
+  float v = BETA * RL * OM;
+  float r = RL + (RMAX - RL) * fract(h.x + t * v / (RMAX - RL));
+  float az = TAU * h.y;
+  vec3 n;
+  if (kind < 8u) {
+    float psi = az - OM * (t - (r - RL) / v);
+    vec2 d = normalize(vec2(CA, -SA * cos(psi)));   // (sin theta, cos theta) on the sheet
+    n = vec3(d.x * cos(az), d.y, d.x * sin(az));
+    c = vec3(1.0, 0.66, 0.34) * 0.50;
+  } else {
+    n = onSphere(h.yz);
+    c = vec3(0.42, 0.68, 1.0) * 0.10;
+  }
+  p = r * n;
+  float ends = smoothstep(RL, RL + 0.12, r) * (1.0 - smoothstep(RMAX - 0.8, RMAX, r));
+  c *= ends * beamed(n, BETA, normalize(eye - p));
+}
+
+void main() {
+  Cam cam = spaceCam();
+  uint id = uint(gl_InstanceID);
+  float mode = u_pack1.w, t = u_pack0.z;
+  vec3 p, c;
+  float rad;
+  if (mode < 0.5) collapseGas(id, t, cam.ro, p, rad, c);
+  else if (mode < 1.5) { if (u_pack2.y < 0.60) foldedSheet(id, u_pack2.y, p, rad, c); else recoilHalo(id, u_pack2.y, p, rad, c); }
+  else if (mode < 3.5) regolithDust(id, p, rad, c);
+  else pulsarWind(id, t, cam.ro, p, rad, c);
+  vec3 rel = p - cam.ro;
+  float z = dot(rel, cam.f);
+  v_local = a_quad;
+  v_col = vec3(0.0);
+  if (z <= 0.12 || max(c.r, max(c.g, c.b)) <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  // Never thinner than about one pixel; a grain that had to grow is dimmed by the same area.
+  float px = rad / z * u_pack3.x * min(u_pack0.x, u_pack0.y);
+  float grow = max(1.0, 1.1 / max(px, 1.0e-4));
+  v_col = c * u_pack3.w / (grow * grow);
+  vec2 at = vec2(dot(rel, cam.r), dot(rel, cam.u)) + a_quad * rad * grow;
+  gl_Position = vec4(at / z * ndcPerUnit(), depthNdc(z), 1.0);
+}
+`;
+
+const PART_FS = `#version 300 es
+precision highp float;
+in vec2 v_local;
+in vec3 v_col;
+out vec4 fragColor;
+void main() {
+  float d2 = dot(v_local, v_local);
+  if (d2 > 1.0) discard;
+  fragColor = vec4(v_col * exp(-3.2 * d2), 1.0);
 }
 `;
 
@@ -773,16 +958,31 @@ function buildLunarBaseMeshData() {
   // 3. MRE Oxygen Reactor frustum + glowing amber crucible collar
   pushCyl(-6.9 * s, yBase, -1.8 * s, 1.38 * s, 0.72 * s, 4.4 * s, 16, [0.46, 0.49, 0.54], "y", 0.0);
   pushCyl(-6.9 * s, yBase + 1.5 * s, -1.8 * s, 1.18 * s, 1.12 * s, 0.55 * s, 16, [1.0, 0.56, 0.16], "y", 0.92);
-  // 4. Miura-ori vertical polar solar fins catching grazing sun
-  pushBox(-8.6 * s, yBase + 2.4 * s, 2.6 * s, 0.04, 4.6 * s, 2.6 * s, [0.16, 0.36, 0.68], 0.16);
-  pushBox(-8.6 * s, yBase + 2.4 * s, 5.5 * s, 0.04, 4.6 * s, 2.6 * s, [0.16, 0.36, 0.68], 0.16);
-  // 5. 1/6-g Lunar Hopper Rover chassis + 4 grouser wheels
-  pushBox(0.0, yBase + 1.45 * s, 8.2 * s, 2.04 * s, 1.15 * s, 3.35 * s, [0.84, 0.86, 0.89], 0.0);
-  pushBox(0.0, yBase + 1.65 * s, 9.85 * s, 1.62 * s, 0.48 * s, 0.18 * s, [0.22, 0.72, 0.96], 0.65);
-  for (const [wx, wz] of [[-1.38, 9.35], [1.38, 9.35], [-1.38, 7.05], [1.38, 7.05]]) {
-    pushCyl(wx * s, yBase + 0.54 * s, wz * s, 0.54 * s, 0.54 * s, 0.40 * s, 14, [0.18, 0.21, 0.26], "x", 0.0);
+  // 4. Two Miura-folded solar fins standing in the grazing sun: fold lines alternate in depth along z and zigzag along y
+  const fin = (z0) => {
+    const at = (i, j) => [
+      -8.6 * s + (i % 2 ? 0.032 : -0.032),
+      yBase + (0.1 + 0.767 * j) * s,
+      (z0 + (2.5 * i) / 6) * s + (j % 2 ? 0.026 : -0.026),
+    ];
+    for (let i = 0; i < 6; i++) {
+      for (let j = 0; j < 6; j++) {
+        const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1);
+        pushTri(a, b, c, [0.20, 0.42, 0.78], 0.05);
+        pushTri(a, c, d, [0.20, 0.42, 0.78], 0.05);
+      }
+    }
+  };
+  fin(1.35);
+  fin(4.25);
+  // 5. 1/6-g lunar hopper rover at the origin, wheels on y = 0, facing +z; the vertex shader places it
+  const baseVerts = out.length / 10;
+  pushBox(0.0, 1.45 * s, 0.0, 2.04 * s, 1.15 * s, 3.35 * s, [0.84, 0.86, 0.89], 0.0);
+  pushBox(0.0, 1.65 * s, 1.65 * s, 1.62 * s, 0.48 * s, 0.18 * s, [0.22, 0.72, 0.96], 0.65);
+  for (const [wx, wz] of [[-1.38, 1.15], [1.38, 1.15], [-1.38, -1.15], [1.38, -1.15]]) {
+    pushCyl(wx * s, 0.54 * s, wz * s, 0.54 * s, 0.54 * s, 0.40 * s, 14, [0.26, 0.29, 0.34], "x", 0.0);
   }
-  return new Float32Array(out);
+  return { verts: new Float32Array(out), baseVerts };
 }
 
 const POST_FS = `#version 300 es
@@ -794,15 +994,15 @@ uniform vec2 u_texel;
 
 void main() {
   vec3 c0 = texture(u_scene, v_uv).rgb;
-  // 5-tap Kawase bloom kernel
-  vec2 o = u_texel * 2.2;
-  vec3 bloom = texture(u_scene, v_uv + vec2(o.x, o.y)).rgb
-             + texture(u_scene, v_uv + vec2(-o.x, o.y)).rgb
-             + texture(u_scene, v_uv + vec2(o.x, -o.y)).rgb
-             + texture(u_scene, v_uv + vec2(-o.x, -o.y)).rgb;
-  bloom *= 0.25;
-  vec3 bright = max(bloom - vec3(0.54), vec3(0.0));
-  vec3 col = c0 + bright * 0.38;
+  // Two-ring Kawase bloom
+  vec3 bloom = vec3(0.0);
+  for (int i = 0; i < 8; i++) {
+    float s = i < 4 ? 2.2 : 7.0;
+    vec2 o = u_texel * s * vec2((i & 1) == 0 ? 1.0 : -1.0, (i & 2) == 0 ? 1.0 : -1.0);
+    if (i >= 4) o = vec2(o.x - o.y, o.x + o.y) * 0.7071;
+    bloom += min(texture(u_scene, v_uv + o).rgb, vec3(4.0)) * (i < 4 ? 0.15 : 0.10);
+  }
+  vec3 col = c0 + max(bloom - vec3(0.40), vec3(0.0)) * 0.42;
 
   // Narkowicz ACES Filmic tone mapping
   col = clamp((col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14), 0.0, 1.0);
@@ -812,47 +1012,39 @@ void main() {
   col *= 1.0 - dot(p, p) * 0.22;
 
   col = pow(col, vec3(1.0 / 2.2));
+  // Half a step of noise hides banding in the dark sky.
+  col += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
   fragColor = vec4(col, 1.0);
 }
 `;
 
-function compileShader(gl, type, src) {
-  const sh = gl.createShader(type);
-  if (!sh) return null;
-  gl.shaderSource(sh, src);
-  gl.compileShader(sh);
-  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-    console.warn("[space-observatory] shader error:", gl.getShaderInfoLog(sh));
-    gl.deleteShader(sh);
-    return null;
+// Start every program first and ask for results afterwards: asking makes the browser wait for that one compile,
+// so this order lets it work on all of them at once.
+function startProgram(gl, vsSrc, fsSrc) {
+  const prog = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vsSrc], [gl.FRAGMENT_SHADER, fsSrc]]) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    gl.attachShader(prog, sh);
+    gl.deleteShader(sh); // freed with the program
   }
-  return sh;
+  gl.linkProgram(prog);
+  return prog;
 }
 
-function linkProgram(gl, vsSrc, fsSrc, bindUbo = false) {
-  const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
-  const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
-  if (!vs || !fs) {
-    if (vs) gl.deleteShader(vs);
-    if (fs) gl.deleteShader(fs);
-    return null;
-  }
-  const prog = gl.createProgram();
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  gl.deleteShader(vs);
-  gl.deleteShader(fs);
+function finishProgram(gl, prog, bindUbo) {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    console.warn("[space-observatory] link error:", gl.getProgramInfoLog(prog));
+    if (!gl.isContextLost()) {
+      const logs = (gl.getAttachedShaders(prog) || []).map((sh) => gl.getShaderInfoLog(sh));
+      console.warn("[space-observatory] shader", gl.getProgramInfoLog(prog), ...logs);
+    }
     gl.deleteProgram(prog);
     return null;
   }
   if (bindUbo) {
     const idx = gl.getUniformBlockIndex(prog, "SpaceState");
-    if (idx !== gl.INVALID_INDEX) {
-      gl.uniformBlockBinding(prog, idx, 0);
-    }
+    if (idx !== gl.INVALID_INDEX) gl.uniformBlockBinding(prog, idx, 0);
   }
   return prog;
 }
@@ -883,14 +1075,15 @@ function isEsDoc() {
   return lang.startsWith("es") || dlang.startsWith("es");
 }
 
+const RGB = new Float32Array(3); // scratch for redshiftColor, so a frame allocates nothing
 function redshiftColor(z) {
   const t = Math.max(0, Math.min(1, Math.log10(1 + z * 4.0) / Math.log10(1 + 2.27 * 4.0)));
+  const u = t < 0.5 ? t * 2 : (t - 0.5) * 2;
   if (t < 0.5) {
-    const u = t * 2;
-    return [0.55 + u * 0.45, 0.84 + u * 0.04, 1.0 - u * 0.54];
+    RGB[0] = 0.55 + u * 0.45; RGB[1] = 0.84 + u * 0.04; RGB[2] = 1.0 - u * 0.54;
+  } else {
+    RGB[0] = 1.0; RGB[1] = 0.88 - u * 0.50; RGB[2] = 0.46 - u * 0.14;
   }
-  const u = (t - 0.5) * 2;
-  return [1.0, 0.88 - u * 0.50, 0.46 - u * 0.14];
 }
 
 /**
@@ -900,18 +1093,26 @@ function redshiftColor(z) {
 export function mountSpaceObservatory(wrap, opts = {}) {
   let canvas = wrap.querySelector("canvas.tp-space-gl-canvas");
   if (!canvas) {
-    return { ready: false, setState() {}, resize() {}, setPaused() {}, destroy() {} };
+    return { ready: false, setState() {}, resize() {}, resetCamera() {}, redraw() {}, setPaused() {}, isPaused: () => true, isFrozen: () => false, destroy() {} };
   }
 
   const state = {
-    mode: opts.mode ?? 0, // 0 = spiral, 1 = halo, 2 = supernova
+    mode: opts.mode ?? 0, // 0 = collapse, 1 = dark matter, 2 = supernovae, 3 = Moon base, 4 = neutron star
     kVal: opts.kVal ?? 1 / 3,
     rungIdx: opts.rungIdx ?? 1,
     defectMix: opts.defectMix ?? 0,
-    yaw: opts.yaw ?? DEFAULT_YAW,
-    pitch: opts.pitch ?? DEFAULT_PITCH,
-    zoom: opts.zoom ?? DEFAULT_ZOOM,
+    hop: opts.hop ?? true,
+    yaw: 0,
+    pitch: 0,
+    zoom: 0,
   };
+  function homeCamera() {
+    const v = SCENE_VIEW[state.mode] || SCENE_VIEW[0];
+    state.yaw = opts.yaw ?? v.yaw;
+    state.pitch = opts.pitch ?? v.pitch;
+    state.zoom = opts.zoom ?? v.zoom;
+  }
+  homeCamera();
 
   const reduceQuery =
     typeof window !== "undefined" && window.matchMedia
@@ -931,13 +1132,24 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   let gl = null;
 
   // Pre-allocated typed arrays (zero per-frame heap allocations).
-  const uboData = new Float32Array(16);
+  const uboData = new Float32Array(20);
   const instPosSizeData = new Float32Array(MAX_INSTANCES * 4);
   const instColorAlphaData = new Float32Array(MAX_INSTANCES * 4);
   const linePosData = new Float32Array(MAX_LINE_VERTICES * 3);
   const lineColData = new Float32Array(MAX_LINE_VERTICES * 4);
 
+  let instCount = 0;
+  let lineVerts = 0;
+  let particleCount = 0; // set from the stage width, then lowered if frames run slow
+  let particleCap = PARTICLES_DESKTOP;
+  let slowFrames = 0;
+  let lastFrameLong = false;
+  let dprCap = 2; // lowered before the particle count when frames run slow
+  let halfFloatOk = false;
+
   let sceneProg = null;
+  let partProg = null;
+  let partVao = null;
   let instProg = null;
   let lineProg = null;
   let meshProg = null;
@@ -953,6 +1165,8 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   let meshVao = null;
   let meshVbo = null;
   let meshVertCount = 0;
+  let meshBaseVerts = 0;
+  let roverLoc = null;
   let ubo = null;
   let fbo = null;
   let fboTex = null;
@@ -985,18 +1199,18 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   function disposeGLResources() {
     if (!gl) return;
     disposeFbo();
-    [sceneProg, instProg, lineProg, meshProg, postProg].forEach((p) => {
+    [sceneProg, partProg, instProg, lineProg, meshProg, postProg].forEach((p) => {
       if (p) gl.deleteProgram(p);
     });
     [quadVbo, instPosVbo, instColVbo, linePosVbo, lineColVbo, meshVbo, ubo].forEach((b) => {
       if (b) gl.deleteBuffer(b);
     });
-    [quadVao, instVao, lineVao, meshVao].forEach((v) => {
+    [quadVao, partVao, instVao, lineVao, meshVao].forEach((v) => {
       if (v) gl.deleteVertexArray(v);
     });
-    sceneProg = instProg = lineProg = meshProg = postProg = null;
+    sceneProg = partProg = instProg = lineProg = meshProg = postProg = null;
     quadVbo = instPosVbo = instColVbo = linePosVbo = lineColVbo = meshVbo = ubo = null;
-    quadVao = instVao = lineVao = meshVao = null;
+    quadVao = partVao = instVao = lineVao = meshVao = null;
     meshVertCount = 0;
   }
 
@@ -1010,7 +1224,8 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    if (halfFloatOk) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
 
     const rb = gl.createRenderbuffer();
     gl.bindRenderbuffer(gl.RENDERBUFFER, rb);
@@ -1030,6 +1245,10 @@ export function mountSpaceObservatory(wrap, opts = {}) {
       gl.deleteTexture(tex);
       gl.deleteFramebuffer(fb);
       useFbo = false;
+      if (halfFloatOk) {
+        halfFloatOk = false;
+        return ensureFbo(w, h);
+      }
       return false;
     }
     fboDepth = rb;
@@ -1067,12 +1286,11 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     if (!gl) return false;
     disposeGLResources();
 
-    sceneProg = linkProgram(gl, PASS1_VS, PASS1_FS, true);
-    instProg = linkProgram(gl, INST_VS, INST_FS, true);
-    lineProg = linkProgram(gl, LINE_VS, LINE_FS, true);
-    meshProg = linkProgram(gl, MESH_VS, MESH_FS, true);
-    postProg = linkProgram(gl, PASS1_VS, POST_FS, false);
-    if (!sceneProg || !instProg || !lineProg || !meshProg || !postProg) {
+    halfFloatOk = Boolean(gl.getExtension("EXT_color_buffer_float"));
+    const programs = [[PASS1_VS, PASS1_FS], [PART_VS, PART_FS], [INST_VS, INST_FS], [LINE_VS, LINE_FS], [MESH_VS, MESH_FS], [PASS1_VS, POST_FS]]
+      .map(([vs, fs]) => startProgram(gl, vs, fs));
+    [sceneProg, partProg, instProg, lineProg, meshProg, postProg] = programs.map((p, i) => finishProgram(gl, p, i < 5));
+    if (!sceneProg || !partProg || !instProg || !lineProg || !meshProg || !postProg) {
       downgradeFallback();
       return false;
     }
@@ -1095,6 +1313,13 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     const aPosScene = gl.getAttribLocation(sceneProg, "a_pos");
     gl.enableVertexAttribArray(aPosScene);
     gl.vertexAttribPointer(aPosScene, 2, gl.FLOAT, false, 0, 0);
+
+    // Pass 2 particles: the shared quad only; everything else comes from gl_InstanceID
+    partVao = gl.createVertexArray();
+    gl.bindVertexArray(partVao);
+    const aPartQuad = gl.getAttribLocation(partProg, "a_quad");
+    gl.enableVertexAttribArray(aPartQuad);
+    gl.vertexAttribPointer(aPartQuad, 2, gl.FLOAT, false, 0, 0);
 
     // Pass 2 instanced billboard VAO
     instVao = gl.createVertexArray();
@@ -1138,8 +1363,11 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     gl.vertexAttribPointer(aLineCol, 4, gl.FLOAT, false, 0, 0);
 
     // Procedural S.02 Lunar Base & 1/6-g Rover mesh VAO (Scene 3)
-    const meshData = buildLunarBaseMeshData();
+    const mesh = buildLunarBaseMeshData();
+    const meshData = mesh.verts;
     meshVertCount = meshData.length / 10;
+    meshBaseVerts = mesh.baseVerts;
+    roverLoc = gl.getUniformLocation(meshProg, "u_isRover");
     meshVao = gl.createVertexArray();
     gl.bindVertexArray(meshVao);
     meshVbo = gl.createBuffer();
@@ -1164,6 +1392,51 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     return true;
   }
 
+  function pushPoint(x, y, z, size, r, g, b, a) {
+    if (instCount >= MAX_INSTANCES) return;
+    const o = instCount * 4;
+    instPosSizeData[o] = x;
+    instPosSizeData[o + 1] = y;
+    instPosSizeData[o + 2] = z;
+    instPosSizeData[o + 3] = size;
+    instColorAlphaData[o] = r;
+    instColorAlphaData[o + 1] = g;
+    instColorAlphaData[o + 2] = b;
+    instColorAlphaData[o + 3] = a;
+    instCount++;
+  }
+
+  // A level circle of radius `rad` at height `y`.
+  function pushRing(rad, y, segs, r, g, b, a) {
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2;
+      const a1 = ((i + 1) / segs) * Math.PI * 2;
+      lineVerts = pushLine(lineVerts, rad * Math.cos(a0), y, rad * Math.sin(a0), rad * Math.cos(a1), y, rad * Math.sin(a1), r, g, b, a);
+    }
+  }
+
+  // Where the rover is: u_pack2.y (hop on), u_pack3.y (seconds into this hop), u_pack4 (place, heading).
+  function placeRover() {
+    uboData[9] = 0;
+    uboData[13] = 0;
+    uboData[16] = 0;
+    uboData[17] = GROUND_Y;
+    uboData[18] = 8.2 * M_UNIT;
+    uboData[19] = 0;
+    if (!state.hop) return;
+    const cycle = HOP.flightS + HOP_REST_S;
+    const clock = simTime + 0.9; // a still frame shows the rover in flight
+    const tau = clock % cycle;
+    const dir = Math.floor(clock / cycle) % 2 === 0 ? 1 : -1;
+    const ta = Math.min(tau, HOP.flightS);
+    uboData[9] = 1;
+    uboData[13] = tau;
+    uboData[16] = dir * (HOP_VX * ta - 0.5 * HOP.rangeM) * M_UNIT;
+    uboData[17] = GROUND_Y + Math.max(0, HOP_VY * ta - 0.5 * HOP_G * ta * ta) * M_UNIT;
+    uboData[18] = HOP_Z;
+    uboData[19] = dir;
+  }
+
   function pushLine(lv, x1, y1, z1, x2, y2, z2, r, g, b, a) {
     if (lv + 2 > MAX_LINE_VERTICES) return lv;
     const p = lv * 3;
@@ -1186,19 +1459,26 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   }
 
   function fillGeometryBuffers(isCompact) {
-    let instCount = 0;
-    let lineVerts = 0;
-    const cap = isCompact ? 320 : MAX_INSTANCES;
+    instCount = 0;
+    lineVerts = 0;
+    const cap = MAX_INSTANCES; // phones too: the catalog is sorted by distance, so a cut would drop the farthest
     const t = simTime;
 
     if (state.mode === 0) {
       const pts = SPIRAL_RUNGS.points;
       const activeRung = Math.max(0, Math.min(4, Math.round(state.rungIdx)));
-      const rotAng = t * 0.14;
-      const cR = Math.cos(rotAng);
-      const sR = Math.sin(rotAng);
 
-      // Draw spiral trajectory lines + instanced shell nodes for Rungs 0..4
+      // Sonic cone, opening tan(alpha) = sqrt(k): twelve thin generators and two rings
+      const tanCs = Math.max(0.14, Math.min(0.94, Math.sqrt(Math.max(0.02, state.kVal))));
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        const r1 = 0.14 + 1.1 * tanCs;
+        lineVerts = pushLine(lineVerts, 0.14 * Math.cos(a), 0, 0.14 * Math.sin(a), r1 * Math.cos(a), 1.1, r1 * Math.sin(a), 0.30, 0.86, 0.92, 0.34);
+      }
+      pushRing(0.14 + 0.55 * tanCs, 0.55, 56, 0.30, 0.86, 0.92, 0.34);
+      pushRing(0.14 + 1.1 * tanCs, 1.1, 56, 0.30, 0.86, 0.92, 0.42);
+
+      // The solution is static, so these curves do not turn. Draw trajectory lines + instanced shell nodes for Rungs 0..4
       for (let ri = 0; ri < SPIRAL_RUNGS.rungs.length; ri++) {
         const meta = SPIRAL_RUNGS.rungs[ri];
         const isAct = meta.n === activeRung;
@@ -1212,56 +1492,22 @@ export function mountSpaceObservatory(wrap, opts = {}) {
           const i0 = (meta.offset + i) * 4;
           const nextIdx = Math.min(meta.count - 1, i + stride);
           const i1 = (meta.offset + nextIdx) * 4;
-          const x0 = pts[i0] * cR - pts[i0 + 2] * sR;
-          const z0 = pts[i0] * sR + pts[i0 + 2] * cR;
-          const x1 = pts[i1] * cR - pts[i1 + 2] * sR;
-          const z1 = pts[i1] * sR + pts[i1 + 2] * cR;
-          lineVerts = pushLine(lineVerts, x0, pts[i0 + 1], z0, x1, pts[i1 + 1], z1, baseR, baseG, baseB, alpha * 0.78);
+          lineVerts = pushLine(lineVerts, pts[i0], pts[i0 + 1], pts[i0 + 2], pts[i1], pts[i1 + 1], pts[i1 + 2], baseR, baseG, baseB, alpha * 0.78);
         }
 
         const pStep = isAct ? 2 : 4;
         for (let i = 0; i < meta.count && instCount < cap; i += pStep) {
           const idx = (meta.offset + i) * 4;
-          const px = pts[idx] * cR - pts[idx + 2] * sR;
-          const pz = pts[idx] * sR + pts[idx + 2] * cR;
-          const pulse = isAct ? 0.048 + 0.015 * Math.sin(t * 2.2 - i * 0.25) : 0.028;
-          const o = instCount * 4;
-          instPosSizeData[o] = px;
-          instPosSizeData[o + 1] = pts[idx + 1] + 0.012;
-          instPosSizeData[o + 2] = pz;
-          instPosSizeData[o + 3] = pulse;
-          instColorAlphaData[o] = baseR;
-          instColorAlphaData[o + 1] = baseG;
-          instColorAlphaData[o + 2] = baseB;
-          instColorAlphaData[o + 3] = alpha;
-          instCount++;
+          pushPoint(pts[idx], pts[idx + 1] + 0.012, pts[idx + 2], isAct ? 0.020 : 0.013, baseR, baseG, baseB, alpha);
         }
 
         // Draw active rung velocity-zero shell rings on the conformal funnel
         if (isAct && meta.zeroRadii.length > 0) {
           const comp = (4.0 * state.kVal) / (1.0 + 6.0 * state.kVal + state.kVal * state.kVal);
           const depth = 0.50 + 0.80 * comp;
-          const segs = 28;
           for (let zi = 0; zi < meta.zeroRadii.length; zi++) {
             const rad = meta.zeroRadii[zi];
-            const yy = -depth / (rad + 0.30) + 0.555;
-            for (let s = 0; s < segs; s++) {
-              const a0 = (s / segs) * Math.PI * 2;
-              const a1 = ((s + 1) / segs) * Math.PI * 2;
-              lineVerts = pushLine(
-                lineVerts,
-                rad * Math.cos(a0),
-                yy,
-                rad * Math.sin(a0),
-                rad * Math.cos(a1),
-                yy,
-                rad * Math.sin(a1),
-                1.0,
-                0.76,
-                0.28,
-                0.68
-              );
-            }
+            pushRing(rad, -depth / (rad + 0.30) + 0.555, 48, 1.0, 0.76, 0.28, 0.55);
           }
         }
       }
@@ -1270,12 +1516,11 @@ export function mountSpaceObservatory(wrap, opts = {}) {
       const vel = HALO_RECOIL_SUBSET.velocities;
       const total = HALO_RECOIL_SUBSET.meta.particleCount;
       const limit = Math.min(total, cap);
-      const drift = Math.sin(t * 0.35) * 0.5 + 0.5;
-      const rotAng = t * 0.10;
-      const cR = Math.cos(rotAng);
-      const sR = Math.sin(rotAng);
+      const u = haloPhase();
+      const show = smooth(SHEET_END, 0.66, u) * (1 - smooth(0.96, 1.0, u));
+      const drift = Math.max(0, Math.min(1, (u - 0.62) / 0.34)); // kicked particles leave and do not come back
 
-      for (let i = 0; i < limit; i++) {
+      for (let i = 0; i < limit && show > 0; i++) {
         const pi = i * 4;
         const bound = vel[pi + 3] > 0.5;
         let x = pos[pi];
@@ -1286,27 +1531,27 @@ export function mountSpaceObservatory(wrap, opts = {}) {
         const vz = vel[pi + 2];
 
         if (!bound) {
-          const disp = 0.0052 * (0.35 + drift * 0.95);
+          const disp = 0.0300 * drift;
           x += vx * disp;
           y += vy * disp;
           z += vz * disp;
-          const tail = 0.0036;
+          const tail = Math.min(0.0036, disp);
           const tx = x - vx * tail;
           const ty = y - vy * tail;
           const tz = z - vz * tail;
           if (i % (isCompact ? 3 : 2) === 0) {
             lineVerts = pushLine(
               lineVerts,
-              tx * cR - tz * sR,
+              tx,
               ty,
-              tx * sR + tz * cR,
-              x * cR - z * sR,
+              tz,
+              x,
               y,
-              x * sR + z * cR,
+              z,
               1.0,
               0.54,
               0.22,
-              0.42
+              0.42 * show
             );
           }
         } else {
@@ -1320,25 +1565,8 @@ export function mountSpaceObservatory(wrap, opts = {}) {
           z = nz;
         }
 
-        const rx = x * cR - z * sR;
-        const rz = x * sR + z * cR;
-        const o = instCount * 4;
-        instPosSizeData[o] = rx;
-        instPosSizeData[o + 1] = y;
-        instPosSizeData[o + 2] = rz;
-        instPosSizeData[o + 3] = bound ? 0.042 : 0.056;
-        if (bound) {
-          instColorAlphaData[o] = 0.28;
-          instColorAlphaData[o + 1] = 0.90;
-          instColorAlphaData[o + 2] = 0.86;
-          instColorAlphaData[o + 3] = 0.86;
-        } else {
-          instColorAlphaData[o] = 1.0;
-          instColorAlphaData[o + 1] = 0.58;
-          instColorAlphaData[o + 2] = 0.24;
-          instColorAlphaData[o + 3] = 0.92;
-        }
-        instCount++;
+        if (bound) pushPoint(x, y, z, 0.022, 0.28, 0.90, 0.86, 0.86 * show);
+        else pushPoint(x, y, z, 0.026, 1.0, 0.58, 0.24, 0.92 * show);
       }
     } else if (state.mode === 2) {
       const stars = PANTHEON_SKY_SUBSET.stars;
@@ -1359,54 +1587,90 @@ export function mountSpaceObservatory(wrap, opts = {}) {
         const wx = (ux * cR - uz * sR) * rad;
         const wy = uy * rad;
         const wz = (ux * sR + uz * cR) * rad;
-        const [cr, cg, cb] = redshiftColor(zCmb);
-
-        const o = instCount * 4;
-        instPosSizeData[o] = wx;
-        instPosSizeData[o + 1] = wy;
-        instPosSizeData[o + 2] = wz;
-        instPosSizeData[o + 3] = 0.036 + 0.026 * Math.min(1, zCmb / 1.4);
-        instColorAlphaData[o] = cr;
-        instColorAlphaData[o + 1] = cg;
-        instColorAlphaData[o + 2] = cb;
-        instColorAlphaData[o + 3] = 0.94;
-        instCount++;
+        redshiftColor(zCmb);
+        const cr = RGB[0];
+        const cg = RGB[1];
+        const cb = RGB[2];
+        pushPoint(wx, wy, wz, 0.030 + 0.020 * Math.min(1, zCmb / 1.4), cr, cg, cb, 0.94);
 
         // Soft radial sightline ticks to high-z distant supernovae
         if (zCmb > 0.72 && i % (isCompact ? 3 : 2) === 0) {
           lineVerts = pushLine(lineVerts, 0, 0, 0, wx, wy, wz, cr, cg, cb, 0.18);
         }
       }
-    } else {
-      // Scene 3 beacons: subtle glowing landing pad markers around the lunar base
-      const yPad = -0.32;
-      const beacons = [
-        [-1.0, 0.05, 0.95, 0.56, 0.16],
-        [0.92, -0.20, 0.22, 0.94, 0.68],
-        [0.0, 1.38, 0.28, 0.80, 1.0],
-        [-1.25, 0.58, 0.35, 0.72, 1.0],
-      ];
-      for (const [bx, bz, r, g, b] of beacons) {
-        if (instCount >= cap) break;
-        const o = instCount * 4;
-        instPosSizeData[o] = bx;
-        instPosSizeData[o + 1] = yPad + 0.08;
-        instPosSizeData[o + 2] = bz;
-        instPosSizeData[o + 3] = 0.068 + 0.015 * Math.sin(t * 2.4 + bx * 3.0);
-        instColorAlphaData[o] = r;
-        instColorAlphaData[o + 1] = g;
-        instColorAlphaData[o + 2] = b;
-        instColorAlphaData[o + 3] = 0.78;
-        instCount++;
+    } else if (state.mode === 3) {
+      // Landing-pad lights
+      const pulse = 0.026 + 0.005 * Math.sin(t * 2.4);
+      pushPoint(-1.0, -0.24, 0.72, pulse, 0.95, 0.56, 0.16, 0.8);
+      pushPoint(0.92, -0.24, 0.62, pulse, 0.22, 0.94, 0.68, 0.8);
+      pushPoint(-1.55, -0.24, 0.58, pulse, 0.35, 0.72, 1.0, 0.8);
+      if (state.hop) {
+        // The same launch twice: on the Moon, and (short gray arc) on Earth.
+        const x0 = -0.5 * HOP.rangeM * M_UNIT * uboData[19];
+        pushArc(x0, HOP.rangeM, HOP.heightM, 44, 1.0, 0.72, 0.36, 0.75);
+        pushArc(x0, HOP.earthRangeM, HOP.earthHeightM, 16, 0.70, 0.78, 0.90, 0.62);
       }
+    } else {
+      // Neutron star: light cylinder, spin axis (gray) and magnetic axis (blue)
+      const ph = 0.9 * t;
+      for (let i = -1; i <= 1; i++) pushRing(0.42, i * 0.34, 56, 0.62, 0.72, 0.86, i === 0 ? 0.5 : 0.3);
+      lineVerts = pushLine(lineVerts, 0, -0.62, 0, 0, 0.62, 0, 0.62, 0.72, 0.86, 0.5);
+      const mx = 0.6428 * Math.cos(ph) * 0.34;
+      const mz = 0.6428 * Math.sin(ph) * 0.34;
+      lineVerts = pushLine(lineVerts, -mx, -0.2604, -mz, mx, 0.2604, mz, 0.45, 0.72, 1.0, 0.8);
     }
+  }
 
-    return { instCount, lineVerts };
+  function smooth(a, b, x) {
+    const k = Math.max(0, Math.min(1, (x - a) / (b - a)));
+    return k * k * (3 - 2 * k);
+  }
+
+  function haloPhase() {
+    return ((simTime + HALO_START_S) % HALO_CYCLE_S) / HALO_CYCLE_S;
+  }
+
+  // Dashed parabola for a hop of the given range and height (meters), leaving x0 along the heading.
+  function pushArc(x0, rangeM, heightM, segs, r, g, b, a) {
+    const dir = uboData[19];
+    for (let i = 0; i < segs; i += 2) {
+      const a0 = i / segs;
+      const a1 = (i + 1.2) / segs;
+      lineVerts = pushLine(
+        lineVerts,
+        x0 + dir * rangeM * a0 * M_UNIT, GROUND_Y + 0.03 + 4 * heightM * a0 * (1 - a0) * M_UNIT, HOP_Z,
+        x0 + dir * rangeM * a1 * M_UNIT, GROUND_Y + 0.03 + 4 * heightM * a1 * (1 - a1) * M_UNIT, HOP_Z,
+        r, g, b, a
+      );
+    }
+  }
+
+  // How many particles this stage gets: by screen width, and never above the cap slow frames have set.
+  function syncParticleCount(isCompact) {
+    const lowPower = typeof navigator !== "undefined" && (navigator.hardwareConcurrency || 8) <= 4;
+    const n = Math.min(isCompact || lowPower ? PARTICLES_COMPACT : PARTICLES_DESKTOP, particleCap);
+    if (n === particleCount) return;
+    particleCount = n;
+    wrap.dataset.particles = String(n);
+  }
+
+  // A second or two of frames slower than 30 a second: first fewer pixels (2, 1.5, 1 per point), then fewer particles.
+  function watchFrameTime(ms) {
+    const longFrame = ms > 250;
+    const alone = longFrame && !lastFrameLong;
+    lastFrameLong = longFrame;
+    if (alone) return; // one long task, not a slow picture
+    slowFrames = ms > 34 ? slowFrames + (longFrame ? 8 : 1) : Math.max(0, slowFrames - 2);
+    if (slowFrames < 30) return;
+    slowFrames = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+    if (dpr > 1) dprCap = dpr > 1.5 ? 1.5 : 1;
+    else if (particleCount > PARTICLES_FLOOR) particleCap = Math.max(PARTICLES_FLOOR, particleCount >> 1);
   }
 
   function resize() {
     if (!gl || destroyed || glLost) return;
-    const dpr = Math.min(typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1, 2.0);
+    const dpr = Math.min(typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1, dprCap);
     const cw = Math.max(1, wrap.clientWidth || canvas.clientWidth || 760);
     const ch = Math.max(1, wrap.clientHeight || canvas.clientHeight || 380);
     const tw = Math.round(cw * dpr);
@@ -1425,7 +1689,7 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     const h = gl.drawingBufferHeight;
     if (w < 4 || h < 4) return;
 
-    const isCompact = (wrap.clientWidth || w) <= 720 ? 1.0 : 0.0;
+    const isCompact = window.innerWidth <= 720 ? 1.0 : 0.0; // a phone, not a narrow column on a big screen
     const fboOk = ensureFbo(w, h);
     const theme = isDarkTheme() ? 1.0 : 0.0;
 
@@ -1438,18 +1702,19 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     uboData[6] = theme;
     uboData[7] = state.mode;
     uboData[8] = state.kVal;
-    uboData[9] = state.rungIdx;
     uboData[10] = state.defectMix;
     uboData[11] = fboOk ? 0.0 : 1.0;
     uboData[12] = FOV_SCALE;
-    uboData[13] = Math.min(window.devicePixelRatio || 1, 2.0);
     uboData[14] = isCompact;
-    uboData[15] = isPaused ? 1.0 : 0.0;
+    syncParticleCount(isCompact > 0.5);
+    uboData[15] = Math.pow(PARTICLES_DESKTOP / particleCount, 0.7);
+    placeRover();
+    if (state.mode === 1) uboData[9] = haloPhase();
 
     gl.bindBuffer(gl.UNIFORM_BUFFER, ubo);
     gl.bufferSubData(gl.UNIFORM_BUFFER, 0, uboData);
 
-    const { instCount, lineVerts } = fillGeometryBuffers(isCompact > 0.5);
+    fillGeometryBuffers(isCompact > 0.5);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, fboOk ? fbo : null);
     gl.viewport(0, 0, w, h);
@@ -1470,21 +1735,31 @@ export function mountSpaceObservatory(wrap, opts = {}) {
       gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.useProgram(meshProg);
       gl.bindVertexArray(meshVao);
-      gl.drawArrays(gl.TRIANGLES, 0, meshVertCount);
-      gl.disable(gl.DEPTH_TEST);
+      gl.uniform1f(roverLoc, 0.0);
+      gl.drawArrays(gl.TRIANGLES, 0, meshBaseVerts);
+      gl.uniform1f(roverLoc, 1.0);
+      gl.drawArrays(gl.TRIANGLES, meshBaseVerts, meshVertCount - meshBaseVerts);
+      gl.depthMask(false); // what follows is light: hidden behind walls, hiding nothing
     }
 
-    // Pass 2b: additive glowing lines + hardware-instanced billboards
+    // Pass 2b: light adds up. Shaders have already weighted the color, so the blend is a plain sum.
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.blendFunc(gl.ONE, gl.ONE);
+
+    // The supernova scene is measured data only, so it gets no particles.
+    if (state.mode !== 2) {
+      gl.useProgram(partProg);
+      gl.bindVertexArray(partVao);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, particleCount);
+    }
 
     if (lineVerts > 0) {
       gl.useProgram(lineProg);
       gl.bindVertexArray(lineVao);
       gl.bindBuffer(gl.ARRAY_BUFFER, linePosVbo);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, linePosData.subarray(0, lineVerts * 3));
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, linePosData, 0, lineVerts * 3);
       gl.bindBuffer(gl.ARRAY_BUFFER, lineColVbo);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, lineColData.subarray(0, lineVerts * 4));
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, lineColData, 0, lineVerts * 4);
       gl.drawArrays(gl.LINES, 0, lineVerts);
     }
 
@@ -1492,13 +1767,15 @@ export function mountSpaceObservatory(wrap, opts = {}) {
       gl.useProgram(instProg);
       gl.bindVertexArray(instVao);
       gl.bindBuffer(gl.ARRAY_BUFFER, instPosVbo);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, instPosSizeData.subarray(0, instCount * 4));
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, instPosSizeData, 0, instCount * 4);
       gl.bindBuffer(gl.ARRAY_BUFFER, instColVbo);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, instColorAlphaData.subarray(0, instCount * 4));
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, instColorAlphaData, 0, instCount * 4);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, instCount);
     }
 
     gl.disable(gl.BLEND);
+    gl.disable(gl.DEPTH_TEST);
+    gl.depthMask(true);
 
     // Pass 3: Kawase bloom + Narkowicz ACES tone map
     if (fboOk) {
@@ -1533,11 +1810,12 @@ export function mountSpaceObservatory(wrap, opts = {}) {
       return;
     }
     if (!shouldAnimate()) return;
+    watchFrameTime(now - lastNow);
     const dt = Math.min(0.05, Math.max(0.0, (now - lastNow) * 0.001));
     lastNow = now;
     simTime += dt;
     if (!dragging) {
-      state.yaw += dt * (state.mode === 2 ? 0.06 : 0.11);
+      state.yaw += dt * (state.mode === 2 || state.mode === 3 ? 0.04 : 0.08);
     }
     drawFrame();
     rafId = requestAnimationFrame(tick);
@@ -1551,13 +1829,16 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   }
 
   // Acquire WebGL2 context
-  gl = canvas.getContext("webgl2", { antialias: true, alpha: false, preserveDrawingBuffer: false });
+  gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: false });
   if (!gl) {
     downgradeFallback();
-    return { get ready() { return false; }, setState() {}, resize() {}, setPaused() {}, destroy() {} };
+    return { get ready() { return false; }, setState() {}, resize() {}, resetCamera() {}, redraw() {}, setPaused() {}, isPaused: () => true, isFrozen: () => false, destroy() {} };
   }
 
   // Pointer/touch orbit attached to stable wrapper so listeners survive cloneNode(false)
+  let io = null;
+  let roObs = null;
+  let mo = null;
   let dragging = false;
   let lastX = 0;
   let lastY = 0;
@@ -1579,7 +1860,7 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     lastY = e.clientY;
     state.yaw -= dx * 0.0085;
     state.pitch = Math.max(-0.35, Math.min(1.28, state.pitch + dy * 0.0075));
-    drawFrame();
+    if (!rafId) drawFrame();
   };
   const onPointerEnd = (e) => {
     dragging = false;
@@ -1588,6 +1869,7 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     } catch (_err) { /* ignore */ }
   };
   const onKeyDown = (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; // browser zoom and reload stay the browser's
     let handled = true;
     if (e.key === "ArrowLeft") state.yaw -= 0.14;
     else if (e.key === "ArrowRight") state.yaw += 0.14;
@@ -1596,9 +1878,7 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     else if (e.key === "+" || e.key === "=") state.zoom = Math.max(MIN_ZOOM, state.zoom - 0.25);
     else if (e.key === "-" || e.key === "_") state.zoom = Math.min(MAX_ZOOM, state.zoom + 0.25);
     else if (e.key === "r" || e.key === "R") {
-      state.yaw = DEFAULT_YAW;
-      state.pitch = DEFAULT_PITCH;
-      state.zoom = DEFAULT_ZOOM;
+      homeCamera();
     } else if (e.key === " " && frozenTime === null) {
       isPaused = !isPaused;
       if (typeof opts.onPauseChange === "function") opts.onPauseChange(isPaused);
@@ -1652,10 +1932,10 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   }
 
   if (!initGLResources()) {
-    return { get ready() { return false; }, setState() {}, resize() {}, setPaused() {}, destroy() {} };
+    destroy();
+    return { get ready() { return false; }, setState() {}, resize() {}, resetCamera() {}, redraw() {}, setPaused() {}, isPaused: () => true, isFrozen: () => false, destroy() {} };
   }
 
-  let io = null;
   if (typeof IntersectionObserver !== "undefined") {
     io = new IntersectionObserver(
       (entries) => {
@@ -1678,7 +1958,6 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     io.observe(wrap);
   }
 
-  let roObs = null;
   if (typeof ResizeObserver !== "undefined") {
     roObs = new ResizeObserver(() => {
       if (!wrap.isConnected) {
@@ -1690,7 +1969,6 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     roObs.observe(wrap);
   }
 
-  let mo = null;
   if (typeof MutationObserver !== "undefined") {
     mo = new MutationObserver((muts) => {
       if (!wrap.isConnected) {
@@ -1711,7 +1989,9 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   }
 
   function setState(patch) {
+    const was = state.mode;
     Object.assign(state, patch);
+    if (state.mode !== was) homeCamera();
     if (!wrap.hidden) drawFrame();
   }
 
@@ -1741,6 +2021,8 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     if (roObs) roObs.disconnect();
     if (mo) mo.disconnect();
     disposeGLResources();
+    // Browsers keep only so many live contexts; hand this one back now instead of waiting for garbage collection.
+    if (gl) gl.getExtension("WEBGL_lose_context")?.loseContext();
   }
 
   // Initial synchronous frame draw
@@ -1755,9 +2037,7 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     },
     setState,
     resetCamera() {
-      state.yaw = DEFAULT_YAW;
-      state.pitch = DEFAULT_PITCH;
-      state.zoom = DEFAULT_ZOOM;
+      homeCamera();
       if (!wrap.hidden) drawFrame();
     },
     redraw() {
@@ -1773,25 +2053,31 @@ export function mountSpaceObservatory(wrap, opts = {}) {
 
 const HERO_CAPTIONS = [
   {
-    en: "Computed: static core 2Gm/(rc^2) = 3/7, spiral discriminant s(k) = √(7 + 42k − k^2), sonic cone tan(α) = √k, and Rung 1–4 shell curves (Rungs 2–4 unreviewed numerical estimates). Glow colors are schematic.",
-    es: "Calculado: núcleo estático 2Gm/(rc^2) = 3/7, discriminante espiral s(k) = √(7 + 42k − k^2), cono sónico tan(α) = √k y curvas de los peldaños 1–4 (peldaños 2–4 sin revisión). Los colores de brillo son esquemáticos.",
+    en: "Light about to become a black hole. Each glowing ring marks the next crest or trough of a ripple, 6.25 times wider than the one inside it (the picture squeezes distances so several fit). Nothing here spins. Gas falling in on the far side moves toward you, so it looks brighter. Computed: the core 2Gm/(rc^2) = 3/7, the ring spacing exp(4π/√47) and the sonic cone. Drawn: the infall speed and the colors. This core is too spread out to have a photon ring. Curves for Rungs 2–4 are our own unreviewed estimates.",
+    es: "Luz a punto de volverse un agujero negro. Cada anillo brillante marca la siguiente cresta o valle de una onda, 6.25 veces más ancho que el de adentro (la imagen comprime las distancias para que quepan varios). Aquí nada gira. El gas que cae por el lado lejano viene hacia ti, por eso se ve más brillante. Calculado: el núcleo 2Gm/(rc^2) = 3/7, la separación de los anillos exp(4π/√47) y el cono sónico. Dibujado: la velocidad de caída y los colores. Este núcleo está demasiado extendido para tener un anillo de fotones. Las curvas de los peldaños 2–4 son estimaciones nuestras sin revisar.",
   },
   {
-    en: "Representative 480-particle mean-field schematic drawn from the decay rate (0.54/t) and recoil kick (55(t/T0)^(1/7) km/s) of sim/halo.py (V_max = 15 km/s, r_max = 1.7357 kpc, NFW r_s = 0.8026 kpc). Amber marks 55 km/s kicks; teal marks the 18 km/s surviving envelope. Colors are schematic.",
-    es: "Esquema representativo de campo medio (480 partículas) basado en la tasa (0.54/t) y retroceso (55(t/T0)^(1/7) km/s) de sim/halo.py (V_max = 15 km/s, r_max = 1.7357 kpc, r_s NFW = 0.8026 kpc). Ámbar indica 55 km/s; cian la envolvente de 18 km/s. Colores esquemáticos.",
+    en: "First, a smooth sheet of dark matter folds over itself as it falls together (Zel'dovich's map); amber marks where it has folded. Then, a small galaxy's halo: some particles get a kick of 45 to 55 km/s and escape (amber), the rest stay (teal). The sheet is an idealized example, not at the halo's scale. The kick speed and the share that gets kicked come from our halo model, and 480 larger points are sampled from it; when each one leaves is drawn. Colors are drawn.",
+    es: "Primero, una lámina lisa de materia oscura se pliega sobre sí misma al caer (el mapa de Zel'dovich); el ámbar marca dónde ya se plegó. Después, el halo de una galaxia pequeña: unas partículas reciben un empujón de 45 a 55 km/s y escapan (ámbar), las demás se quedan (cian). La lámina es un ejemplo idealizado, no está a la escala del halo. La velocidad del empujón y la parte que lo recibe vienen de nuestro modelo de halo, y 480 puntos más grandes son una muestra de él; el momento en que sale cada uno es dibujado. Los colores son dibujados.",
   },
   {
-    en: "Real catalog: 360 unique-CID Type Ia supernovae stratified by zCMB from Pantheon+SH0ES (1,543 unique / 1,701 rows; 1,309 unique / 1,371 rows at zHD > 0.023; SHA-256 1cb0fc379ef066af) inside a schematic z ≈ 1090 oldest-light shell.",
-    es: "Catálogo real: 360 supernovas Tipo Ia únicas estratificadas por zCMB de Pantheon+SH0ES (1,543 únicas / 1,701 filas; 1,309 únicas / 1,371 filas con zHD > 0.023; SHA-256 1cb0fc379ef066af) dentro de una capa esquemática z ≈ 1090.",
+    en: "Real catalog, no added points: 360 exploding stars (Type Ia supernovae) in their true directions on the sky, farther out for higher redshift. Sampled from Pantheon+SH0ES (1,543 unique supernovae in 1,701 rows; 1,309 unique in 1,371 rows at zHD > 0.023). The outer shell stands for the oldest light, z ≈ 1090, and is drawn.",
+    es: "Catálogo real, sin puntos añadidos: 360 estrellas que explotaron (supernovas de tipo Ia) en su dirección verdadera en el cielo, más lejos cuanto mayor es su corrimiento al rojo. Muestra de Pantheon+SH0ES (1,543 supernovas únicas en 1,701 filas; 1,309 únicas en 1,371 filas con zHD > 0.023). La capa exterior representa la luz más antigua, z ≈ 1090, y es dibujada.",
   },
   {
-    en: "Procedural S.02 lunar base & 1/6-g rover concept (matching the 8-body 2-manifold CAD kit): sintered funicular habitat & farming vaults, amber MRE reactor, Miura-ori solar fins, vacuum crater rim, and backlit Earthrise. Educational concept only.",
-    es: "Concepto procedural S.02 de base lunar y vehículo 1/6 g (kit CAD de 8 cuerpos cerrados): bóvedas funiculares de hábitat y cultivo, reactor MRE ámbar, aletas solares Miura-ori, borde de cráter en vacío y salida de la Tierra. Modelo educativo.",
+    en: "Our S.02 Moon base, with the rover's hop in real time: a 6 m/s launch at 35° carries it 20.8 m on the Moon. The short gray arc is the same launch on Earth, 3.4 m. With no air, each dust grain flies its own arc. The Sun sits 1.5° above the ground, so shadows are long; brightness is raised so you can see. An educational concept, not a flight design.",
+    es: "Nuestra base lunar S.02, con el salto del vehículo en tiempo real: un despegue a 6 m/s y 35° lo lleva 20.8 m en la Luna. El arco gris y corto es el mismo despegue en la Tierra, 3.4 m. Sin aire, cada grano de polvo sigue su propio arco. El Sol está a 1.5° sobre el suelo, por eso las sombras son largas; subimos el brillo para que puedas ver. Es un concepto educativo, no un diseño de vuelo.",
+  },
+  {
+    en: "A spinning neutron star. Its tilted magnet turns with it, and a wavy sheet of current (amber) streams out past the light cylinder, the distance where turning with the star would mean moving at light speed. The side flowing toward you looks brighter. Shapes follow textbook formulas: dipole field lines and the split-monopole sheet. The star is drawn much too large, and the wind is slowed to 0.6 of light speed so the brightening is easy to see.",
+    es: "Una estrella de neutrones que gira. Su imán inclinado gira con ella, y una lámina ondulada de corriente (ámbar) sale más allá del cilindro de luz, la distancia a la que girar con la estrella sería moverse a la velocidad de la luz. El lado que fluye hacia ti se ve más brillante. Las formas siguen fórmulas de libro: líneas de campo de un dipolo y la lámina del monopolo dividido. La estrella está dibujada demasiado grande y el viento va a 0.6 de la velocidad de la luz para que el brillo se note.",
   },
 ];
 
 /**
- * Hydrate the /space/ hub hero observatory (`[data-space-hero-stage]`).
+ * Hydrate every space stage (`[data-space-hero-stage]`): the full one on /space/ and the short one on the homepage.
+ * The short stage has a still picture instead of a 2D diagram, and no 2D/3D switch: pressing Play or choosing a
+ * scene starts the live view, so a reader who asked for less motion sees the still until they ask otherwise.
  */
 export function initSpaceHero(scope = document) {
   const stages = scope.querySelectorAll("[data-space-hero-stage]");
@@ -1800,13 +2086,15 @@ export function initSpaceHero(scope = document) {
     stage.dataset.spaceHeroBound = "true";
 
     const glWrap = stage.querySelector(".tp-space-gl-wrap");
-    const svgEl = stage.querySelector(".tp-space-plate-svg");
+    const svgEl = stage.querySelector(".tp-space-plate-svg, .tp-space-poster");
     const captionEl = stage.querySelector(".tp-space-stage-caption");
     const sceneBtns = [...stage.querySelectorAll("[data-space-scene]")];
     const view3dBtn = stage.querySelector("[data-space-view='3d']");
     const view2dBtn = stage.querySelector("[data-space-view='2d']");
     const pauseBtn = stage.querySelector("[data-space-pause]");
     const resetBtn = stage.querySelector("[data-space-reset]");
+    const hopBtn = stage.querySelector("[data-space-hop]");
+    const hasViewSwitch = Boolean(view3dBtn && view2dBtn);
     if (!glWrap || !svgEl) return;
 
     const reduceQuery =
@@ -1814,7 +2102,8 @@ export function initSpaceHero(scope = document) {
         ? window.matchMedia("(prefers-reduced-motion: reduce)")
         : { matches: false };
 
-    let activeMode = 0;
+    let activeMode = Number(stage.getAttribute("data-space-first")) || 0;
+    let hop = true;
     let viewMode = reduceQuery.matches ? "2d" : "3d";
     let userPaused = reduceQuery.matches || readFrozenTime() !== null;
     let ctrl = null;
@@ -1842,13 +2131,28 @@ export function initSpaceHero(scope = document) {
         const p = ctrl ? ctrl.isPaused() : userPaused;
         pauseBtn.setAttribute("aria-pressed", p ? "true" : "false");
         const es = isEsDoc();
-        pauseBtn.textContent = p ? (es ? "▶ Reanudar" : "▶ Play") : (es ? "⏸ Pausar" : "⏸ Pause");
+        const still = p || viewMode !== "3d";
+        if (hasViewSwitch) pauseBtn.textContent = p ? (es ? "Reanudar" : "Play") : (es ? "Pausar" : "Pause");
+        else {
+          pauseBtn.removeAttribute("aria-pressed");
+          pauseBtn.textContent = still ? (es ? "Reproducir" : "Play") : (es ? "Pausar" : "Pause");
+        }
       }
       if (resetBtn) {
         resetBtn.disabled = viewMode !== "3d";
       }
       if (pauseBtn) {
-        pauseBtn.disabled = viewMode !== "3d" || Boolean(ctrl && ctrl.isFrozen());
+        pauseBtn.disabled = (hasViewSwitch && viewMode !== "3d") || Boolean(ctrl && ctrl.isFrozen());
+      }
+      if (!hasViewSwitch && glWrap.dataset.glFallback) {
+        // No WebGL2 here: the still picture stays, and no control pretends otherwise.
+        [pauseBtn, ...sceneBtns].forEach((b) => {
+          if (b) b.disabled = true;
+        });
+      }
+      if (hopBtn) {
+        hopBtn.hidden = activeMode !== 3 || viewMode !== "3d";
+        hopBtn.setAttribute("aria-pressed", hop ? "true" : "false");
       }
     }
 
@@ -1884,7 +2188,7 @@ export function initSpaceHero(scope = document) {
           viewMode = "2d";
           stage.setAttribute("data-space-view", "2d");
         } else {
-          c.setState({ mode: activeMode });
+          c.setState({ mode: activeMode, hop });
           c.setPaused(userPaused);
         }
       } else {
@@ -1917,9 +2221,22 @@ export function initSpaceHero(scope = document) {
     }
     if (pauseBtn) {
       pauseBtn.addEventListener("click", () => {
+        if (!hasViewSwitch && viewMode !== "3d") {
+          viewMode = "3d";
+          userPaused = false;
+          applyView();
+          return;
+        }
         if (!ctrl || ctrl.isFrozen()) return;
         userPaused = !ctrl.isPaused();
         ctrl.setPaused(userPaused);
+        syncButtons();
+      });
+    }
+    if (hopBtn) {
+      hopBtn.addEventListener("click", () => {
+        hop = !hop;
+        if (ctrl) ctrl.setState({ hop });
         syncButtons();
       });
     }
@@ -1930,7 +2247,11 @@ export function initSpaceHero(scope = document) {
     }
 
     if (typeof reduceQuery.addEventListener === "function") {
-      reduceQuery.addEventListener("change", () => {
+      reduceQuery.addEventListener("change", function onReduce() {
+        if (!stage.isConnected) {
+          reduceQuery.removeEventListener("change", onReduce);
+          return;
+        }
         if (reduceQuery.matches) {
           userPaused = true;
           viewMode = "2d";
@@ -1957,10 +2278,15 @@ export function initSpaceHero(scope = document) {
     }
 
     if (typeof window !== "undefined") {
-      window.addEventListener("tp-lang-change", () => {
+      const onLang = () => {
+        if (!stage.isConnected) {
+          window.removeEventListener("tp-lang-change", onLang);
+          return;
+        }
         syncCaption();
         syncButtons();
-      });
+      };
+      window.addEventListener("tp-lang-change", onLang);
     }
 
     applyView();

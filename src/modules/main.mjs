@@ -21,6 +21,53 @@ import { initCardImages } from "./card-images.mjs";
 import { initPlaygrounds } from "./playground-host.mjs";
 import { initLearningTools } from "./learning-tools.mjs";
 
+const loadSpace = (scope) => import("./space-observatory.mjs").then((m) => m.initSpaceHero(scope));
+
+/**
+ * The /space/ stage starts at once. The cover's (data-space-lazy) is a still picture until a fifth of it
+ * shows and the page has finished loading, so the live module never competes with the first screen; with reduced motion or Save-Data it waits for a button.
+ */
+function initSpaceStages(scope) {
+  const stages = [...scope.querySelectorAll("[data-space-hero-stage]")];
+  if (stages.some((s) => !s.hasAttribute("data-space-lazy"))) {
+    loadSpace(scope).catch(() => {});
+    return;
+  }
+  stages.forEach((stage) => {
+    let started = false;
+    let io = null;
+    const start = (btn) => {
+      if (started) return;
+      started = true;
+      if (io) io.disconnect();
+      stage.removeEventListener("click", onClick);
+      loadSpace(scope).then(() => {
+        // The press that loaded the module still counts: pick its scene, or start the picture if it is not running.
+        if (btn && (btn.hasAttribute("data-space-scene") || stage.getAttribute("data-space-view") !== "3d")) btn.click();
+      }).catch(() => {
+        // The module did not arrive: the still stays, and the next press tries again.
+        started = false;
+        stage.addEventListener("click", onClick);
+      });
+    };
+    const onClick = (e) => {
+      const btn = e.target.closest("button");
+      if (btn) start(btn);
+    };
+    stage.addEventListener("click", onClick);
+    const waits = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+    if (waits || typeof IntersectionObserver === "undefined") return;
+    io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) start(null);
+    }, { threshold: 0.2 });
+    const watch = () => setTimeout(() => {
+      if (!started) io.observe(stage.querySelector(".tp-space-stage-stack") || stage);
+    }, 200);
+    if (document.readyState === "complete") watch();
+    else window.addEventListener("load", watch, { once: true });
+  });
+}
+
 function bootMagazine(scope = document) {
   initThemePlate();
   initFeaturedSpotlight(scope);
@@ -29,9 +76,7 @@ function bootMagazine(scope = document) {
   initArticleAudio(scope);
   initLearningTools(scope);
   initPlaygrounds(scope);
-  if (scope.querySelector("[data-space-hero-stage]")) {
-    import("./space-observatory.mjs").then((m) => m.initSpaceHero(scope)).catch(() => {});
-  }
+  initSpaceStages(scope);
   initPlateSolvers(scope);
   initCompanionAndLedger(scope);
   initPlateWebGL(scope);
