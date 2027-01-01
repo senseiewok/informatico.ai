@@ -7594,7 +7594,8 @@ def render_research_sitemap(catalog: dict) -> str:
     entries.append(("specials/", "2026-12-25"))
     import build_space_section  # noqa: E402
     entries.append(("space/", build_space_section.SPACE_HUB_DATE))
-    entries.append((build_space_section.MONOGRAPH_PATH, build_space_section.MONOGRAPH_MODIFIED))
+    for sp in build_space_section.SPACE_FOLIOS:
+        entries.append((sp["path"], sp["date_modified"]))
     for pillar, folios in catalog["pillars"].items():
         entries.append((f"{pillar}/", max(_folio_lastmod(f) for f in folios)))
         for f in folios:
@@ -7766,7 +7767,8 @@ def render_llms_txt(catalog: dict) -> str:
     lines.append("## Space & Cosmos · Orbits, Horizons & Collapse (/space/)")
     lines.append("")
     lines.append(f"- [Space & Cosmos]({page_url('space/')}): {PILLAR_SEO['space'][1]}")
-    lines.append(f"- [S.01 {build_space_section.MONOGRAPH_SEO[0].removesuffix(' | Informatico.ai')}]({page_url(build_space_section.MONOGRAPH_PATH)}): {build_space_section.MONOGRAPH_SEO[1]}")
+    for sp in build_space_section.SPACE_FOLIOS:
+        lines.append(f"- [{sp['folio_id']} {sp['seo'][0].removesuffix(' | Informatico.ai')}]({page_url(sp['path'])}): {sp['seo'][1]}")
     lines.append("")
     import build_frontier_atlas  # noqa: E402
     lines.append("## The Frontier Atlas · Grounded Math & Physics Expedition Map (/atlas/)")

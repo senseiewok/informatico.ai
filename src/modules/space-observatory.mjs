@@ -6,10 +6,13 @@
  * - Shared std140 Uniform Buffer Object (4 x vec4 = 64 bytes, 16-byte aligned).
  * - Pass 1 (sceneProgram): raymarched conformal gravitational funnel (k -> 3/7),
  *   ochre-amber photon sphere (r = 3m), tilting acoustic sonic cone (c_s = sqrt(k)),
- *   dwarf-halo potential well (V_max = 15 km/s), or z = 1090 CMB reference shell.
- * - Pass 2 (instancedProgram + lineProgram): hardware-instanced soft-Gaussian
- *   billboards (gl.drawArraysInstanced + vertexAttribDivisor) and 3D trajectory /
- *   recoil / redshift lines drawn from space-sim-data.mjs with zero per-frame
+ *   dwarf-halo potential well (V_max = 15 km/s, r_max = 1.7357 kpc, r_s = 0.8026 kpc),
+ *   z = 1090 CMB reference shell, or vacuum lunar crater rim with grazing sunlight
+ *   and backlit Earthrise crescent (Scene 3).
+ * - Pass 2 (instancedProgram + lineProgram + meshProgram): hardware-instanced
+ *   soft-Gaussian billboards (gl.drawArraysInstanced + vertexAttribDivisor),
+ *   3D trajectory/recoil/redshift lines, and procedural lit 3D lunar base &
+ *   1/6-g rover geometry (matching S.02's 8-body CAD kit) with zero per-frame
  *   heap allocations.
  * - Pass 3 (postProgram): offscreen RGBA8 FBO + 5-tap Kawase bloom + Narkowicz
  *   ACES Filmic tone mapping (with direct-to-null fallback if FBO incomplete).
@@ -359,6 +362,95 @@ vec3 renderSupernovaSky(vec3 ro, vec3 rd, float tSec, float theme) {
   return col;
 }
 
+vec3 renderLunarCrater(vec3 ro, vec3 rd, float tSec, float theme) {
+  // Pure vacuum lunar sky: pitch black with sharp pinpoint stars (zero atmospheric haze).
+  float elev = clamp(rd.y, -1.0, 1.0);
+  vec3 col = mix(vec3(0.0012, 0.0016, 0.0028), vec3(0.0005, 0.0008, 0.0016), clamp(elev + 0.15, 0.0, 1.0));
+  if (rd.y > -0.02) {
+    vec2 starUv = vec2(atan(rd.z, rd.x) * 26.0, asin(clamp(rd.y, -1.0, 1.0)) * 34.0);
+    vec2 cell = floor(starUv);
+    vec2 f = fract(starUv) - 0.5;
+    float h = hash21(cell);
+    if (h > 0.935) {
+      float s = smoothstep(0.11, 0.01, length(f)) * (0.28 + 0.62 * (h - 0.935) / 0.065);
+      col += mix(vec3(0.76, 0.86, 1.0), vec3(1.0, 0.90, 0.72), fract(h * 11.3)) * s * 0.58;
+    }
+  }
+
+  // Grazing polar sun disc near horizon + backlit Earthrise crescent.
+  vec3 sunDir = normalize(vec3(0.92, 0.11, -0.36));
+  float sDot = max(dot(rd, sunDir), 0.0);
+  col += vec3(1.0, 0.95, 0.86) * smoothstep(0.9994, 0.99985, sDot) * 2.2;
+  col += vec3(1.0, 0.82, 0.56) * pow(sDot, 48.0) * 0.08;
+
+  vec3 earthDir = normalize(vec3(-0.34, 0.28, -0.90));
+  float eDot = dot(rd, earthDir);
+  if (eDot > 0.9945) {
+    vec3 eLocal = normalize(rd - earthDir * eDot);
+    float limb = smoothstep(0.9945, 0.9952, eDot);
+    float litPhase = smoothstep(-0.18, 0.55, dot(eLocal, sunDir));
+    float cloud = 0.5 + 0.5 * sin(eLocal.x * 19.0 + tSec * 0.05) * cos(eLocal.y * 14.0);
+    vec3 earthCol = mix(vec3(0.04, 0.16, 0.42), vec3(0.56, 0.78, 0.96), cloud * 0.55) * (0.04 + 0.96 * litPhase);
+    col = mix(col, earthCol, limb);
+  }
+
+  // Raymarch curved Shackleton crater rim & micro-cratered regolith floor.
+  float tMin = 0.2;
+  float tMax = 14.0;
+  float dt = (tMax - tMin) / 48.0;
+  bool hit = false;
+  float tPrev = tMin;
+  float tHit = tMin;
+  for (int i = 0; i <= 48; i++) {
+    float t = tMin + float(i) * dt;
+    vec3 p = ro + rd * t;
+    float r = length(p.xz);
+    float h = -0.34 - 0.012 * r * r + 0.065 * sin(p.x * 0.65) * cos(p.z * 0.58)
+            + 0.022 * sin(p.x * 2.1 + p.z * 1.4) * exp(-0.08 * r);
+    // Keep central landing plateau flat under the habitat vaults & rover.
+    float flatMask = smoothstep(1.9, 3.6, r);
+    h = mix(-0.34, h, flatMask);
+    if (p.y <= h) {
+      hit = true;
+      float tA = tPrev;
+      float tB = t;
+      for (int b = 0; b < 5; b++) {
+        float tM = 0.5 * (tA + tB);
+        vec3 pm = ro + rd * tM;
+        float rm = length(pm.xz);
+        float hm = mix(-0.34, -0.34 - 0.012 * rm * rm + 0.065 * sin(pm.x * 0.65) * cos(pm.z * 0.58) + 0.022 * sin(pm.x * 2.1 + pm.z * 1.4) * exp(-0.08 * rm), smoothstep(1.9, 3.6, rm));
+        if (pm.y <= hm) tB = tM;
+        else tA = tM;
+      }
+      tHit = 0.5 * (tA + tB);
+      break;
+    }
+    tPrev = t;
+  }
+
+  if (hit) {
+    vec3 p = ro + rd * tHit;
+    float r = length(p.xz);
+    float eps = 0.06;
+    float fm = smoothstep(1.9, 3.6, r);
+    float hL = mix(-0.34, -0.34 - 0.012 * dot(p.xz - vec2(eps, 0.0), p.xz - vec2(eps, 0.0)) + 0.065 * sin((p.x - eps) * 0.65) * cos(p.z * 0.58), fm);
+    float hR = mix(-0.34, -0.34 - 0.012 * dot(p.xz + vec2(eps, 0.0), p.xz + vec2(eps, 0.0)) + 0.065 * sin((p.x + eps) * 0.65) * cos(p.z * 0.58), fm);
+    float hD = mix(-0.34, -0.34 - 0.012 * dot(p.xz - vec2(0.0, eps), p.xz - vec2(0.0, eps)) + 0.065 * sin(p.x * 0.65) * cos((p.z - eps) * 0.58), fm);
+    float hU = mix(-0.34, -0.34 - 0.012 * dot(p.xz + vec2(0.0, eps), p.xz + vec2(0.0, eps)) + 0.065 * sin(p.x * 0.65) * cos((p.z + eps) * 0.58), fm);
+    vec3 n = normalize(vec3(hL - hR, 2.0 * eps, hD - hU));
+    float grain = 0.88 + 0.12 * hash21(floor(p.xz * 22.0));
+    float diff = max(dot(n, sunDir), 0.0);
+    float eFill = max(dot(n, earthDir), 0.0) * 0.09;
+    float ringFade = 1.0 - smoothstep(4.2, 7.6, r);
+    vec3 regCol = vec3(0.28, 0.27, 0.25) * grain * (0.04 + 0.88 * diff) + vec3(0.18, 0.30, 0.48) * eFill;
+    // Soft concentric engineering pad grid around the outpost (r <= 2.4).
+    float padGrid = smoothstep(0.025, 0.0, min(abs(fract(p.x * 1.6) - 0.5), abs(fract(p.z * 1.6) - 0.5))) * (1.0 - smoothstep(1.6, 2.4, r));
+    regCol += vec3(0.24, 0.52, 0.72) * padGrid * 0.14;
+    col = mix(col, regCol, ringFade);
+  }
+  return col;
+}
+
 void main() {
   vec2 res = u_pack0.xy;
   float tSec = u_pack0.z;
@@ -373,7 +465,7 @@ void main() {
   float fovScale = u_pack3.x;
 
   vec2 coord = (gl_FragCoord.xy - 0.5 * res) / max(1.0, min(res.x, res.y));
-  vec3 target = vec3(0.0, mode < 0.5 ? -0.05 : 0.0, 0.0);
+  vec3 target = vec3(0.0, mode < 0.5 ? -0.05 : (mode > 2.5 ? -0.10 : 0.0), 0.0);
   vec3 ro = vec3(
     camDist * cos(pitch) * sin(yaw),
     camDist * sin(pitch),
@@ -387,7 +479,8 @@ void main() {
   vec3 col;
   if (mode < 0.5) col = renderSpiralMetric(ro, rd, kVal, defectMix, tSec, theme);
   else if (mode < 1.5) col = renderHaloWell(ro, rd, tSec, theme);
-  else col = renderSupernovaSky(ro, rd, tSec, theme);
+  else if (mode < 2.5) col = renderSupernovaSky(ro, rd, tSec, theme);
+  else col = renderLunarCrater(ro, rd, tSec, theme);
 
   if (directPass > 0.5) {
     col = clamp((col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14), 0.0, 1.0);
@@ -414,7 +507,7 @@ void main() {
   float mode = u_pack1.w;
   float fovScale = u_pack3.x;
 
-  vec3 target = vec3(0.0, mode < 0.5 ? -0.05 : 0.0, 0.0);
+  vec3 target = vec3(0.0, mode < 0.5 ? -0.05 : (mode > 2.5 ? -0.10 : 0.0), 0.0);
   vec3 ro = vec3(
     camDist * cos(pitch) * sin(yaw),
     camDist * sin(pitch),
@@ -487,7 +580,7 @@ void main() {
   float mode = u_pack1.w;
   float fovScale = u_pack3.x;
 
-  vec3 target = vec3(0.0, mode < 0.5 ? -0.05 : 0.0, 0.0);
+  vec3 target = vec3(0.0, mode < 0.5 ? -0.05 : (mode > 2.5 ? -0.10 : 0.0), 0.0);
   vec3 ro = vec3(
     camDist * cos(pitch) * sin(yaw),
     camDist * sin(pitch),
@@ -517,6 +610,180 @@ void main() {
   fragColor = vec4(v_col.rgb * v_col.a, v_col.a);
 }
 `;
+
+const MESH_VS = `#version 300 es
+${STATE_BLOCK_GLSL}
+in vec3 a_pos;
+in vec3 a_nrm;
+in vec3 a_col;
+in float a_emissive;
+out vec3 v_nrm;
+out vec3 v_col;
+out float v_emissive;
+out float v_zView;
+
+void main() {
+  vec2 res = u_pack0.xy;
+  float camDist = u_pack0.w;
+  float yaw = u_pack1.x;
+  float pitch = u_pack1.y;
+  float fovScale = u_pack3.x;
+
+  vec3 target = vec3(0.0, -0.10, 0.0);
+  vec3 ro = vec3(
+    camDist * cos(pitch) * sin(yaw),
+    camDist * sin(pitch),
+    camDist * cos(pitch) * cos(yaw)
+  );
+  vec3 fwd = normalize(target - ro);
+  vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
+  vec3 up = cross(right, fwd);
+
+  vec3 rel = a_pos - ro;
+  float zView = max(0.15, dot(rel, fwd));
+  float xView = dot(rel, right);
+  float yView = dot(rel, up);
+  float aspectMin = max(1.0, min(res.x, res.y));
+  vec2 ndc = vec2(
+    (xView / zView) * fovScale * (aspectMin / max(1.0, res.x)),
+    (yView / zView) * fovScale * (aspectMin / max(1.0, res.y))
+  ) * 2.0;
+  float depthNdc = clamp((zView - 0.15) / 18.0, 0.0, 1.0) * 2.0 - 1.0;
+  gl_Position = vec4(ndc, depthNdc, 1.0);
+  v_nrm = a_nrm;
+  v_col = a_col;
+  v_emissive = a_emissive;
+  v_zView = zView;
+}
+`;
+
+const MESH_FS = `#version 300 es
+precision highp float;
+${STATE_BLOCK_GLSL}
+in vec3 v_nrm;
+in vec3 v_col;
+in float v_emissive;
+in float v_zView;
+out vec4 fragColor;
+
+void main() {
+  vec3 n = normalize(v_nrm);
+  vec3 sunDir = normalize(vec3(0.92, 0.11, -0.36));
+  vec3 earthDir = normalize(vec3(-0.34, 0.28, -0.90));
+  float diff = max(dot(n, sunDir), 0.0);
+  float eFill = max(dot(n, earthDir), 0.0) * 0.22;
+  float topRim = max(n.y, 0.0) * 0.08;
+  float defectPulse = u_pack2.z > 0.005 ? (0.55 + 0.45 * sin(u_pack0.z * 5.0)) : 0.0;
+  vec3 base = v_col * (0.09 + 0.92 * diff) + vec3(0.24, 0.42, 0.68) * eFill + v_col * topRim;
+  vec3 emiss = v_col * v_emissive * (0.85 + 0.25 * u_pack2.x);
+  if (defectPulse > 0.0 && v_emissive > 0.2 && v_col.r < 0.7) {
+    emiss = mix(emiss, vec3(1.0, 0.22, 0.16) * (0.85 + defectPulse * 0.6), defectPulse * 0.65);
+  }
+  vec3 col = base + emiss;
+  if (u_pack2.w > 0.5) {
+    col = clamp((col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14), 0.0, 1.0);
+    col = pow(col, vec3(1.0 / 2.2));
+  }
+  fragColor = vec4(col, 1.0);
+}
+`;
+
+function buildLunarBaseMeshData() {
+  // Compact procedural triangle list [px,py,pz, nx,ny,nz, cr,cg,cb, emissive]
+  // Scaled by 0.145 from meter-scale S.02 kit so base spans ~[-1.3, 1.3] on crater pad (y = -0.34).
+  const out = [];
+  const yBase = -0.34;
+  const s = 0.145;
+  const pushTri = (a, b, c, col, emiss = 0.0) => {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    let nx = uy * vz - uz * vy;
+    let ny = uz * vx - ux * vz;
+    let nz = ux * vy - uy * vx;
+    const nl = Math.hypot(nx, ny, nz) || 1;
+    nx /= nl; ny /= nl; nz /= nl;
+    for (const p of [a, b, c]) {
+      out.push(p[0], p[1], p[2], nx, ny, nz, col[0], col[1], col[2], emiss);
+    }
+  };
+  const pushBox = (cx, cy, cz, wx, wy, wz, col, emiss = 0.0) => {
+    const x0 = cx - wx * 0.5, x1 = cx + wx * 0.5;
+    const y0 = cy - wy * 0.5, y1 = cy + wy * 0.5;
+    const z0 = cz - wz * 0.5, z1 = cz + wz * 0.5;
+    const p = [
+      [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+      [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1],
+    ];
+    const q = (i, j, k, l) => { pushTri(p[i], p[j], p[k], col, emiss); pushTri(p[i], p[k], p[l], col, emiss); };
+    q(4, 5, 6, 7); q(1, 0, 3, 2); q(5, 1, 2, 6); q(0, 4, 7, 3); q(7, 6, 2, 3); q(0, 1, 5, 4);
+  };
+  const pushArch = (cx, cz, span, rise, thick, length, col, winCol = null) => {
+    const segs = 14;
+    const z0 = (cz - length * 0.5) * s, z1 = (cz + length * 0.5) * s;
+    const half = span * 0.5;
+    for (let i = 0; i < segs; i++) {
+      const u0 = -1 + 2 * (i / segs), u1 = -1 + 2 * ((i + 1) / segs);
+      const x0i = (cx + u0 * (half - thick)) * s, y0i = yBase + Math.max(0, rise * (1 - u0 * u0)) * s;
+      const x1i = (cx + u1 * (half - thick)) * s, y1i = yBase + Math.max(0, rise * (1 - u1 * u1)) * s;
+      const x0o = (cx + u0 * half) * s, y0o = yBase + Math.max(0, (rise + thick) * (1 - u0 * u0)) * s;
+      const x1o = (cx + u1 * half) * s, y1o = yBase + Math.max(0, (rise + thick) * (1 - u1 * u1)) * s;
+      const a = [x0o, y0o, z0], b = [x1o, y1o, z0], c = [x1o, y1o, z1], d = [x0o, y0o, z1];
+      const ai = [x0i, y0i, z1], bi = [x1i, y1i, z1], a0 = [x0i, y0i, z0], b0 = [x1i, y1i, z0];
+      // Outer arch shell
+      pushTri(a, d, c, col, 0.0); pushTri(a, c, b, col, 0.0);
+      // Inner tunnel vault shell
+      pushTri(a0, b0, bi, col, 0.0); pushTri(a0, bi, ai, col, 0.0);
+      // Front/back arch thickness rings
+      pushTri(d, ai, bi, col, 0.0); pushTri(d, bi, c, col, 0.0);
+      pushTri(a, b, b0, col, 0.0); pushTri(a, b0, a0, col, 0.0);
+      if (winCol && i >= 2 && i <= 11) {
+        pushTri([x0i, y0i, z1 - 0.015], [x1i, y1i, z1 - 0.015], [x1i, yBase + 0.02, z1 - 0.015], winCol, 0.72);
+        pushTri([x0i, y0i, z1 - 0.015], [x1i, yBase + 0.02, z1 - 0.015], [x0i, yBase + 0.02, z1 - 0.015], winCol, 0.72);
+      }
+    }
+  };
+  const pushCyl = (cx, cy, cz, r0, r1, h, segs, col, axis = "y", emiss = 0.0) => {
+    for (let i = 0; i < segs; i++) {
+      const t0 = (i / segs) * Math.PI * 2, t1 = ((i + 1) / segs) * Math.PI * 2;
+      const c0 = Math.cos(t0), s0 = Math.sin(t0), c1 = Math.cos(t1), s1 = Math.sin(t1);
+      if (axis === "y") {
+        const a = [cx + r0 * c0, cy, cz + r0 * s0];
+        const b = [cx + r0 * c1, cy, cz + r0 * s1];
+        const c = [cx + r1 * c1, cy + h, cz + r1 * s1];
+        const d = [cx + r1 * c0, cy + h, cz + r1 * s0];
+        pushTri(a, c, b, col, emiss); pushTri(a, d, c, col, emiss);
+        pushTri([cx, cy + h, cz], c, d, col, emiss);
+        pushTri([cx, cy, cz], a, b, col, emiss);
+      } else {
+        const a = [cx - h * 0.5, cy + r0 * c0, cz + r0 * s0];
+        const b = [cx - h * 0.5, cy + r0 * c1, cz + r0 * s1];
+        const c = [cx + h * 0.5, cy + r1 * c1, cz + r1 * s1];
+        const d = [cx + h * 0.5, cy + r1 * c0, cz + r1 * s0];
+        pushTri(a, b, c, col, emiss); pushTri(a, c, d, col, emiss);
+        pushTri([cx + h * 0.5, cy, cz], d, c, col, emiss);
+        pushTri([cx - h * 0.5, cy, cz], b, a, col, emiss);
+      }
+    }
+  };
+
+  // 1. Habitat Funicular Regolith Vault (cool sintered stone)
+  pushArch(-0.6, -1.4, 7.4, 3.2, 0.68, 9.2, [0.58, 0.56, 0.53], [0.95, 0.72, 0.34]);
+  // 2. Bioregenerative Farming Wing (soft emerald/magenta aeroponic glow)
+  pushArch(6.2, -1.4, 5.2, 2.6, 0.46, 7.4, [0.42, 0.48, 0.45], [0.22, 0.94, 0.68]);
+  // 3. MRE Oxygen Reactor frustum + glowing amber crucible collar
+  pushCyl(-6.9 * s, yBase, -1.8 * s, 1.38 * s, 0.72 * s, 4.4 * s, 16, [0.46, 0.49, 0.54], "y", 0.0);
+  pushCyl(-6.9 * s, yBase + 1.5 * s, -1.8 * s, 1.18 * s, 1.12 * s, 0.55 * s, 16, [1.0, 0.56, 0.16], "y", 0.92);
+  // 4. Miura-ori vertical polar solar fins catching grazing sun
+  pushBox(-8.6 * s, yBase + 2.4 * s, 2.6 * s, 0.04, 4.6 * s, 2.6 * s, [0.16, 0.36, 0.68], 0.16);
+  pushBox(-8.6 * s, yBase + 2.4 * s, 5.5 * s, 0.04, 4.6 * s, 2.6 * s, [0.16, 0.36, 0.68], 0.16);
+  // 5. 1/6-g Lunar Hopper Rover chassis + 4 grouser wheels
+  pushBox(0.0, yBase + 1.45 * s, 8.2 * s, 2.04 * s, 1.15 * s, 3.35 * s, [0.84, 0.86, 0.89], 0.0);
+  pushBox(0.0, yBase + 1.65 * s, 9.85 * s, 1.62 * s, 0.48 * s, 0.18 * s, [0.22, 0.72, 0.96], 0.65);
+  for (const [wx, wz] of [[-1.38, 9.35], [1.38, 9.35], [-1.38, 7.05], [1.38, 7.05]]) {
+    pushCyl(wx * s, yBase + 0.54 * s, wz * s, 0.54 * s, 0.54 * s, 0.40 * s, 14, [0.18, 0.21, 0.26], "x", 0.0);
+  }
+  return new Float32Array(out);
+}
 
 const POST_FS = `#version 300 es
 precision highp float;
@@ -673,6 +940,7 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   let sceneProg = null;
   let instProg = null;
   let lineProg = null;
+  let meshProg = null;
   let postProg = null;
   let quadVbo = null;
   let quadVao = null;
@@ -682,16 +950,25 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   let lineVao = null;
   let linePosVbo = null;
   let lineColVbo = null;
+  let meshVao = null;
+  let meshVbo = null;
+  let meshVertCount = 0;
   let ubo = null;
   let fbo = null;
   let fboTex = null;
+  let fboDepth = null;
   let fboW = 0;
   let fboH = 0;
   let postSceneLoc = null;
   let postTexelLoc = null;
+  let fallbackFired = false;
 
   function disposeFbo() {
     if (!gl) return;
+    if (fboDepth) {
+      gl.deleteRenderbuffer(fboDepth);
+      fboDepth = null;
+    }
     if (fboTex) {
       gl.deleteTexture(fboTex);
       fboTex = null;
@@ -708,18 +985,19 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   function disposeGLResources() {
     if (!gl) return;
     disposeFbo();
-    [sceneProg, instProg, lineProg, postProg].forEach((p) => {
+    [sceneProg, instProg, lineProg, meshProg, postProg].forEach((p) => {
       if (p) gl.deleteProgram(p);
     });
-    [quadVbo, instPosVbo, instColVbo, linePosVbo, lineColVbo, ubo].forEach((b) => {
+    [quadVbo, instPosVbo, instColVbo, linePosVbo, lineColVbo, meshVbo, ubo].forEach((b) => {
       if (b) gl.deleteBuffer(b);
     });
-    [quadVao, instVao, lineVao].forEach((v) => {
+    [quadVao, instVao, lineVao, meshVao].forEach((v) => {
       if (v) gl.deleteVertexArray(v);
     });
-    sceneProg = instProg = lineProg = postProg = null;
-    quadVbo = instPosVbo = instColVbo = linePosVbo = lineColVbo = ubo = null;
-    quadVao = instVao = lineVao = null;
+    sceneProg = instProg = lineProg = meshProg = postProg = null;
+    quadVbo = instPosVbo = instColVbo = linePosVbo = lineColVbo = meshVbo = ubo = null;
+    quadVao = instVao = lineVao = meshVao = null;
+    meshVertCount = 0;
   }
 
   function ensureFbo(w, h) {
@@ -734,19 +1012,27 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
 
+    const rb = gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER, rb);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, w, h);
+
     const fb = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
     const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, null);
 
     if (status !== gl.FRAMEBUFFER_COMPLETE) {
+      gl.deleteRenderbuffer(rb);
       gl.deleteTexture(tex);
       gl.deleteFramebuffer(fb);
       useFbo = false;
       return false;
     }
+    fboDepth = rb;
     fboTex = tex;
     fbo = fb;
     fboW = w;
@@ -755,8 +1041,15 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     return true;
   }
 
+  let onContextLost = null;
+  let onContextRestored = null;
+
   function downgradeFallback() {
     disposeGLResources();
+    if (canvas && onContextLost && onContextRestored) {
+      canvas.removeEventListener("webglcontextlost", onContextLost);
+      canvas.removeEventListener("webglcontextrestored", onContextRestored);
+    }
     if (gl && canvas.parentElement) {
       const unlocked = canvas.cloneNode(false);
       canvas.replaceWith(unlocked);
@@ -764,7 +1057,10 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     }
     gl = null;
     wrap.dataset.glFallback = "true";
-    if (typeof opts.onFallback === "function") opts.onFallback();
+    if (!fallbackFired && typeof opts.onFallback === "function") {
+      fallbackFired = true;
+      opts.onFallback();
+    }
   }
 
   function initGLResources() {
@@ -774,8 +1070,9 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     sceneProg = linkProgram(gl, PASS1_VS, PASS1_FS, true);
     instProg = linkProgram(gl, INST_VS, INST_FS, true);
     lineProg = linkProgram(gl, LINE_VS, LINE_FS, true);
+    meshProg = linkProgram(gl, MESH_VS, MESH_FS, true);
     postProg = linkProgram(gl, PASS1_VS, POST_FS, false);
-    if (!sceneProg || !instProg || !lineProg || !postProg) {
+    if (!sceneProg || !instProg || !lineProg || !meshProg || !postProg) {
       downgradeFallback();
       return false;
     }
@@ -839,6 +1136,28 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     const aLineCol = gl.getAttribLocation(lineProg, "a_col");
     gl.enableVertexAttribArray(aLineCol);
     gl.vertexAttribPointer(aLineCol, 4, gl.FLOAT, false, 0, 0);
+
+    // Procedural S.02 Lunar Base & 1/6-g Rover mesh VAO (Scene 3)
+    const meshData = buildLunarBaseMeshData();
+    meshVertCount = meshData.length / 10;
+    meshVao = gl.createVertexArray();
+    gl.bindVertexArray(meshVao);
+    meshVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, meshVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, meshData, gl.STATIC_DRAW);
+    const stride = 10 * 4;
+    const mPos = gl.getAttribLocation(meshProg, "a_pos");
+    const mNrm = gl.getAttribLocation(meshProg, "a_nrm");
+    const mCol = gl.getAttribLocation(meshProg, "a_col");
+    const mEmi = gl.getAttribLocation(meshProg, "a_emissive");
+    gl.enableVertexAttribArray(mPos);
+    gl.vertexAttribPointer(mPos, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(mNrm);
+    gl.vertexAttribPointer(mNrm, 3, gl.FLOAT, false, stride, 12);
+    gl.enableVertexAttribArray(mCol);
+    gl.vertexAttribPointer(mCol, 3, gl.FLOAT, false, stride, 24);
+    gl.enableVertexAttribArray(mEmi);
+    gl.vertexAttribPointer(mEmi, 1, gl.FLOAT, false, stride, 36);
 
     gl.bindVertexArray(null);
     gl.getError(); // Drain allocation status once (never called per frame).
@@ -1021,7 +1340,7 @@ export function mountSpaceObservatory(wrap, opts = {}) {
         }
         instCount++;
       }
-    } else {
+    } else if (state.mode === 2) {
       const stars = PANTHEON_SKY_SUBSET.stars;
       const total = PANTHEON_SKY_SUBSET.meta.subsetCount;
       const limit = Math.min(total, cap);
@@ -1057,6 +1376,28 @@ export function mountSpaceObservatory(wrap, opts = {}) {
         if (zCmb > 0.72 && i % (isCompact ? 3 : 2) === 0) {
           lineVerts = pushLine(lineVerts, 0, 0, 0, wx, wy, wz, cr, cg, cb, 0.18);
         }
+      }
+    } else {
+      // Scene 3 beacons: subtle glowing landing pad markers around the lunar base
+      const yPad = -0.32;
+      const beacons = [
+        [-1.0, 0.05, 0.95, 0.56, 0.16],
+        [0.92, -0.20, 0.22, 0.94, 0.68],
+        [0.0, 1.38, 0.28, 0.80, 1.0],
+        [-1.25, 0.58, 0.35, 0.72, 1.0],
+      ];
+      for (const [bx, bz, r, g, b] of beacons) {
+        if (instCount >= cap) break;
+        const o = instCount * 4;
+        instPosSizeData[o] = bx;
+        instPosSizeData[o + 1] = yPad + 0.08;
+        instPosSizeData[o + 2] = bz;
+        instPosSizeData[o + 3] = 0.068 + 0.015 * Math.sin(t * 2.4 + bx * 3.0);
+        instColorAlphaData[o] = r;
+        instColorAlphaData[o + 1] = g;
+        instColorAlphaData[o + 2] = b;
+        instColorAlphaData[o + 3] = 0.78;
+        instCount++;
       }
     }
 
@@ -1120,7 +1461,20 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     gl.bindVertexArray(quadVao);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-    // Pass 2: additive glowing lines + hardware-instanced billboards
+    // Pass 2a (Scene 3): solid lit 3D lunar base & 1/6-g rover geometry with depth buffer
+    if (state.mode === 3 && meshProg && meshVertCount > 0) {
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.depthMask(true);
+      gl.clearDepth(1.0);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(meshProg);
+      gl.bindVertexArray(meshVao);
+      gl.drawArrays(gl.TRIANGLES, 0, meshVertCount);
+      gl.disable(gl.DEPTH_TEST);
+    }
+
+    // Pass 2b: additive glowing lines + hardware-instanced billboards
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
 
@@ -1198,9 +1552,9 @@ export function mountSpaceObservatory(wrap, opts = {}) {
 
   // Acquire WebGL2 context
   gl = canvas.getContext("webgl2", { antialias: true, alpha: false, preserveDrawingBuffer: false });
-  if (!gl || !initGLResources()) {
+  if (!gl) {
     downgradeFallback();
-    return { ready: false, setState() {}, resize() {}, setPaused() {}, destroy() {} };
+    return { get ready() { return false; }, setState() {}, resize() {}, setPaused() {}, destroy() {} };
   }
 
   // Pointer/touch orbit attached to stable wrapper so listeners survive cloneNode(false)
@@ -1259,17 +1613,19 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     }
   };
 
-  const onContextLost = (e) => {
+  const onContextLostFn = (e) => {
     e.preventDefault();
     glLost = true;
     stopLoop();
   };
-  const onContextRestored = () => {
+  const onContextRestoredFn = () => {
     glLost = false;
     if (!initGLResources()) return;
     drawFrame();
     kickLoop();
   };
+  onContextLost = onContextLostFn;
+  onContextRestored = onContextRestoredFn;
   const onVisibility = () => {
     tabHidden = document.hidden;
     if (tabHidden) stopLoop();
@@ -1293,6 +1649,10 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   document.addEventListener("visibilitychange", onVisibility);
   if (typeof reduceQuery.addEventListener === "function") {
     reduceQuery.addEventListener("change", onReduceChange);
+  }
+
+  if (!initGLResources()) {
+    return { get ready() { return false; }, setState() {}, resize() {}, setPaused() {}, destroy() {} };
   }
 
   let io = null;
@@ -1390,7 +1750,9 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   }
 
   return {
-    ready: true,
+    get ready() {
+      return gl !== null && !destroyed;
+    },
     setState,
     resetCamera() {
       state.yaw = DEFAULT_YAW;
@@ -1415,12 +1777,16 @@ const HERO_CAPTIONS = [
     es: "Calculado: núcleo estático 2Gm/(rc^2) = 3/7, discriminante espiral s(k) = √(7 + 42k − k^2), cono sónico tan(α) = √k y curvas de los peldaños 1–4 (peldaños 2–4 sin revisión). Los colores de brillo son esquemáticos.",
   },
   {
-    en: "Representative 480-particle subset sampled from the V_max = 15 km/s dwarf-halo decay equations (rate 0.54/t): amber particles mark the 55 km/s kick class; teal core marks the 18 km/s surviving envelope. Colors and glow sizes are schematic.",
-    es: "Subconjunto representativo de 480 partículas muestreado de las ecuaciones de decaimiento de halo enano V_max = 15 km/s (tasa 0.54/t): ámbar indica la clase de retroceso 55 km/s; cian indica la envolvente superviviente 18 km/s. Colores y tamaños son esquemáticos.",
+    en: "Representative 480-particle mean-field schematic drawn from the decay rate (0.54/t) and recoil kick (55(t/T0)^(1/7) km/s) of sim/halo.py (V_max = 15 km/s, r_max = 1.7357 kpc, NFW r_s = 0.8026 kpc). Amber marks 55 km/s kicks; teal marks the 18 km/s surviving envelope. Colors are schematic.",
+    es: "Esquema representativo de campo medio (480 partículas) basado en la tasa (0.54/t) y retroceso (55(t/T0)^(1/7) km/s) de sim/halo.py (V_max = 15 km/s, r_max = 1.7357 kpc, r_s NFW = 0.8026 kpc). Ámbar indica 55 km/s; cian la envolvente de 18 km/s. Colores esquemáticos.",
   },
   {
-    en: "Real catalog: 360 unique-CID Type Ia supernovae stratified by zCMB from Pantheon+SH0ES (SHA-256 1cb0fc379ef066af) mapped in celestial (RA, DEC) directions inside a schematic z ≈ 1090 oldest-light reference shell.",
-    es: "Catálogo real: 360 supernovas Tipo Ia únicas estratificadas por zCMB de Pantheon+SH0ES (SHA-256 1cb0fc379ef066af) en direcciones celestes (RA, DEC) dentro de una capa de referencia esquemática de la luz más antigua (z ≈ 1090).",
+    en: "Real catalog: 360 unique-CID Type Ia supernovae stratified by zCMB from Pantheon+SH0ES (1,543 unique / 1,701 rows; 1,309 unique / 1,371 rows at zHD > 0.023; SHA-256 1cb0fc379ef066af) inside a schematic z ≈ 1090 oldest-light shell.",
+    es: "Catálogo real: 360 supernovas Tipo Ia únicas estratificadas por zCMB de Pantheon+SH0ES (1,543 únicas / 1,701 filas; 1,309 únicas / 1,371 filas con zHD > 0.023; SHA-256 1cb0fc379ef066af) dentro de una capa esquemática z ≈ 1090.",
+  },
+  {
+    en: "Procedural S.02 lunar base & 1/6-g rover concept (matching the 8-body 2-manifold CAD kit): sintered funicular habitat & farming vaults, amber MRE reactor, Miura-ori solar fins, vacuum crater rim, and backlit Earthrise. Educational concept only.",
+    es: "Concepto procedural S.02 de base lunar y vehículo 1/6 g (kit CAD de 8 cuerpos cerrados): bóvedas funiculares de hábitat y cultivo, reactor MRE ámbar, aletas solares Miura-ori, borde de cráter en vacío y salida de la Tierra. Modelo educativo.",
   },
 ];
 

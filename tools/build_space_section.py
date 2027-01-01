@@ -28,6 +28,18 @@ MONOGRAPH_MODIFIED = "2027-01-01"
 # Populate with an 11-character video ID once uploaded to activate click-to-play playback via film-facade.mjs.
 SPACE_FILM_YT_ID = ""
 
+LUNAR_SLUG = "lunar-base-oxygen-vaults-mobility"
+LUNAR_PATH = f"space/{LUNAR_SLUG}/"
+LUNAR_DATE = "2027-01-01"
+LUNAR_MODIFIED = "2027-01-01"
+
+LUNAR_SEO = (
+    "Lunar Base, Oxygen ISRU & 1/6-g Mobility | Informatico.ai",
+    "An interactive systems guide to lunar oxygen ISRU, funicular farming vaults, vacuum radiators, 1/6-g rover mobility, and a 2-manifold CAD kit.",
+    "Base Lunar, Oxígeno ISRU y Movilidad 1/6 g | Informatico.ai",
+    "Guía interactiva sobre oxígeno lunar ISRU, bóvedas funiculares de cultivo, radiadores en vacío, movilidad a 1/6 g y un kit CAD de 8 cuerpos.",
+)
+
 MONOGRAPH_SEO = (
     "Radiation Collapse & the √47 Spiral Ladder | Informatico.ai",
     "An interactive guide to the self-similar radiation collapse threshold, the spiral eigenvalue ladder, sonic-horizon regularity and open checks.",
@@ -202,17 +214,116 @@ SPACE_CITES = [
 SPACE_SOURCES_EN = [f"{a}{ref + ' — ' if ref else ' — '}{d}" for a, _ae, ref, d, _de in SPACE_CITES]
 SPACE_SOURCES_ES = [f"{ae}{ref + ' — ' if ref else ' — '}{de}" for _a, ae, ref, _d, de in SPACE_CITES]
 
+LUNAR_CITES = [
+    (
+        "Leger, Ghaffari-Tabrizi, Shaw & Rasera (2025), PNAS, ",
+        "Leger, Ghaffari-Tabrizi, Shaw y Rasera (2025), PNAS, ",
+        "10.1073/pnas.2306146122",
+        "system-level energy modeling framework for lunar regolith oxygen extraction.",
+        "marco de modelado energético para la extracción de oxígeno del regolito lunar.",
+    ),
+    (
+        "Schreiner, Sibille, Dominguez & Hoffman (2016), Adv. Space Res., ",
+        "Schreiner, Sibille, Dominguez y Hoffman (2016), Adv. Space Res., ",
+        "10.1016/j.asr.2016.01.006",
+        "parametric sizing architecture for molten regolith electrolysis (MRE) reactors.",
+        "arquitectura de dimensionamiento paramétrico para reactores de electrólisis de regolito fundido (MRE).",
+    ),
+    (
+        "Wheeler (2017), Open Agriculture, ",
+        "Wheeler (2017), Open Agriculture, ",
+        "10.1515/opag-2017-0002",
+        "closed-environment photosynthetic crop systems for oxygen and food production.",
+        "sistemas agrícolas fotosintéticos cerrados para producción de oxígeno y alimento.",
+    ),
+    (
+        "Marshall Porterfield, Tulodziecki, Wheeler & Davis Cross (2025), npj Microgravity, ",
+        "Marshall Porterfield, Tulodziecki, Wheeler y Davis Cross (2025), npj Microgravity, ",
+        "10.1038/s41526-025-00518-4",
+        "strategic capabilities and gaps in bioregenerative lunar life-support systems.",
+        "capacidades estratégicas y brechas en sistemas biorregenerativos de soporte vital lunar.",
+    ),
+    (
+        "Cesaretti, Dini, De Kestelier & Colla (2014), Acta Astronautica, ",
+        "Cesaretti, Dini, De Kestelier y Colla (2014), Acta Astronautica, ",
+        "10.1016/j.actaastro.2013.07.034",
+        "decoupled inner inflatable membrane shielded by a 3D-printed regolith shell.",
+        "membrana inflable interior desacoplada protegida por una cáscara impresa de regolito.",
+    ),
+    (
+        "Meurisse, Makaya, Willsch & Sperl (2018), Acta Astronautica, ",
+        "Meurisse, Makaya, Willsch y Sperl (2018), Acta Astronautica, ",
+        "10.1016/j.actaastro.2018.06.063",
+        "solar sintering paradigm for additive manufacturing of lunar regolith blocks.",
+        "paradigma de sinterización solar para manufactura aditiva con regolito lunar.",
+    ),
+    (
+        "Akisheva, Gourinat, Guatelli & Dossat (2024), CEAS Space Journal, ",
+        "Akisheva, Gourinat, Guatelli y Dossat (2024), CEAS Space Journal, ",
+        "10.1007/s12567-024-00540-4",
+        "engineering approach to radiation shielding with regolith-based lunar habitats.",
+        "enfoque de ingeniería para blindaje contra radiación en hábitats lunares de regolito.",
+    ),
+    (
+        "Lopez-Arreguin, Gundlach & Stoll (2019), Results in Physics, ",
+        "Lopez-Arreguin, Gundlach y Stoll (2019), Results in Physics, ",
+        "10.1016/j.rinp.2019.102617",
+        "reduced-gravity wheel sinkage scaling between Earth tests and lunar terrain.",
+        "escalamiento de hundimiento de ruedas entre pruebas terrestres y terreno lunar.",
+    ),
+    (
+        "Nakashima, Fujii, Oida & Momozu (2010), J. Terramechanics, ",
+        "Nakashima, Fujii, Oida y Momozu (2010), J. Terramechanics, ",
+        "10.1016/j.jterra.2010.04.001",
+        "discrete-element analysis of small lunar rover wheels on sloped regolith.",
+        "análisis de elementos discretos de ruedas lunares pequeñas en pendientes de regolito.",
+    ),
+    (
+        "Mazarico, Neumann, Smith & Zuber (2011), Icarus, ",
+        "Mazarico, Neumann, Smith y Zuber (2011), Icarus, ",
+        "10.1016/j.icarus.2010.10.030",
+        "lunar polar solar illumination mapping method using LOLA topography.",
+        "método de mapeo de iluminación solar polar lunar usando topografía LOLA.",
+    ),
+    (
+        "Zuber, Head, Smith & Neumann (2012), Nature, ",
+        "Zuber, Head, Smith y Neumann (2012), Nature, ",
+        "10.1038/nature11216",
+        "constraints on volatile distribution inside Shackleton crater at the south pole.",
+        "restricciones sobre la distribución de volátiles dentro del cráter Shackleton en el polo sur.",
+    ),
+]
+
+LUNAR_SOURCES_EN = [f"{a}{ref} — {d}" for a, _ae, ref, d, _de in LUNAR_CITES]
+LUNAR_SOURCES_ES = [f"{ae}{ref} — {de}" for _a, ae, ref, _d, de in LUNAR_CITES]
+
 SPACE_FOLIOS = [
     {
         "folio_id": "S.01",
         "slug": MONOGRAPH_SLUG,
+        "path": MONOGRAPH_PATH,
+        "date_modified": MONOGRAPH_MODIFIED,
+        "seo": MONOGRAPH_SEO,
         "title": "The Radiation Collapse Threshold and the √47 Spiral Ladder",
         "title_es": "El umbral del colapso de radiación y la escalera espiral de √47",
         "primary_doi": "10.1103/PhysRevLett.72.1782",
         "sources": SPACE_SOURCES_EN,
         "sources_es": SPACE_SOURCES_ES,
         "search_words": "space cosmos radiation collapse evans coleman spiral sqrt47 sonic horizon black hole espacio colapso radiacion espiral",
-    }
+    },
+    {
+        "folio_id": "S.02",
+        "slug": LUNAR_SLUG,
+        "path": LUNAR_PATH,
+        "date_modified": LUNAR_MODIFIED,
+        "seo": LUNAR_SEO,
+        "title": "Lunar South Pole Base, Oxygen ISRU, Funicular Vaults & 1/6-g Mobility",
+        "title_es": "Base en el Polo Sur Lunar, Oxígeno ISRU, Bóvedas y Movilidad 1/6 g",
+        "primary_doi": "10.1073/pnas.2306146122",
+        "sources": LUNAR_SOURCES_EN,
+        "sources_es": LUNAR_SOURCES_ES,
+        "search_words": "space lunar moon shackleton oxygen isru mre ilmenite funicular vault farming radiator rover mobility cad glb 3mf luna oxigeno boveda cultivo",
+    },
 ]
 
 
@@ -289,21 +400,21 @@ def render_hero_spiral_svg(lang: str = "en") -> str:
 def render_space_film_poster_svg(lang: str = "en") -> str:
     """Deterministic inline SVG cosmic scale poster (7 nested physical scales)."""
     es = lang == "es"
-    aria_en = "Cosmic scale poster preview spanning seven nested scales from 67 million sky positions to the Planck horizon."
-    aria_es = "Póster de escala cósmica que recorre siete escalas anidadas desde 67 millones de posiciones celestes hasta el horizonte de Planck."
+    aria_en = "Cosmic scale poster preview spanning seven nested scales from the 21 km Shackleton lunar rim and base through 1,309 zHD > 0.023 supernovae down to the √47 spiral and a leading-order Planck-trace estimate."
+    aria_es = "Póster de escala cósmica que recorre siete escalas anidadas desde el borde y base lunar Shackleton de 21 km, pasando por 1,309 supernovas zHD > 0.023, hasta la espiral √47 y una estimación de la traza de Planck."
     aria = aria_es if es else aria_en
     spiral_d = _spiral_points(522, 178, 58, 0.24, 1.7139, 10.5, 110)
     scales = [
-        (56, "67M", "sky", "cielo"),
-        (140, "1,309", "SNe Ia", "SNe Ia"),
-        (224, "300k", "halo", "halo"),
-        (308, "quarks", "NS core", "núcleo EN"),
-        (392, "knot", "Skyrmion", "Skyrmion"),
-        (476, "√47", "spiral", "espiral"),
-        (564, "1.14 tP", "trace", "traza"),
+        (56, "21 km", "21 km", "lunar rim", "cráter lunar"),
+        (140, "1,309", "1,309", "SNe (z>0.023)", "SNe (z>0.023)"),
+        (224, "300k", "300 mil", "halo sim", "halo sim"),
+        (308, "12 km", "12 km", "NS core", "núcleo EN"),
+        (392, "knot", "nudo", "Skyrmion", "Skyrmion"),
+        (476, "√47", "√47", "spiral", "espiral"),
+        (564, "~tP*", "~tP*", "trace (est.)", "traza (est.)"),
     ]
     nodes = []
-    for idx, (cx, top_lbl, en_sub, es_sub) in enumerate(scales):
+    for idx, (cx, top_en, top_es, en_sub, es_sub) in enumerate(scales):
         r = 38 - idx * 4
         nodes.append(
             f'        <circle cx="{cx}" cy="178" r="{r}" class="tp-space-film-ring tp-space-film-ring-{idx}"/>'
@@ -312,7 +423,7 @@ def render_space_film_poster_svg(lang: str = "en") -> str:
             f'        <circle cx="{cx}" cy="178" r="{max(3, 12 - idx * 1.5):.1f}" class="tp-space-film-core tp-space-film-core-{idx % 3}"/>'
         )
         nodes.append(
-            f'        <text x="{cx}" y="{112 + (idx % 2) * 16}" text-anchor="middle" class="tp-space-film-val">{B.esc(top_lbl)}</text>'
+            f'        <text x="{cx}" y="{112 + (idx % 2) * 16}" text-anchor="middle" class="tp-space-film-val" data-en="{B.esc(top_en)}" data-es="{B.esc(top_es)}">{B.esc(top_en)}</text>'
         )
         nodes.append(
             f'        <text x="{cx}" y="{258 - (idx % 2) * 14}" text-anchor="middle" class="tp-space-film-lbl" data-en="{B.esc(en_sub)}" data-es="{B.esc(es_sub)}">{B.esc(en_sub)}</text>'
@@ -345,8 +456,8 @@ def render_space_film_card(lang: str = "en") -> str:
     play_es = "Reproducir adelanto del documental"
     priv_en = "Nothing from the video host loads until you press play."
     priv_es = "No se carga nada del servidor de video hasta que oprimas reproducir."
-    note_en = "In production now: real Pantheon+ supernovae, 300k-particle dwarf-halo recoil simulations, quark-cloud cores, a Skyrmion knot, the √47 radiation-collapse spiral, and the Planck trace horizon."
-    note_es = "En producción ahora: supernovas reales Pantheon+, simulaciones de halo enano con 300 mil partículas, núcleos de materia de quarks, un nudo Skyrmion, la espiral √47 de colapso de radiación y el horizonte de traza de Planck."
+    note_en = "In production now: anchored at the 21 km Shackleton crater rim lunar base (S.02), sweeping through 1,309 unique zHD > 0.023 Pantheon+SH0ES supernovae (1,371 entries from 1,701 catalog rows), 300k-particle dwarf-halo recoil simulations, a 12 km neutron-star quark core, a Skyrmion knot, the √47 spiral, and an unreviewed leading-order Planck-trace estimate (~tP*)."
+    note_es = "En producción ahora: anclado en la base lunar del borde del cráter Shackleton de 21 km (S.02), recorriendo 1,309 supernovas únicas Pantheon+SH0ES con zHD > 0.023 (1,371 entradas de 1,701 filas del catálogo), simulaciones de halo enano con 300 mil partículas, un núcleo de estrella de neutrones de 12 km, un nudo Skyrmion, la espiral √47 y una estimación sin revisión de la traza de Planck (~tP*)."
     return f"""    <section class="tp-space-film" aria-labelledby="space-film-heading">
       <div class="tp-space-film-copy">
         <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Frontier Film in Production · Coming Soon" data-es="Documental de Frontera en Producción · Próximamente">Frontier Film in Production · Coming Soon</span></p>
@@ -430,6 +541,7 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
             <button type="button" class="tp-space-pill" data-space-scene="0" aria-pressed="true" data-en="√47 Collapse Spiral" data-es="Espiral √47">√47 Collapse Spiral</button>
             <button type="button" class="tp-space-pill" data-space-scene="1" aria-pressed="false" data-en="Dwarf-Halo Recoil" data-es="Retroceso de Halo">Dwarf-Halo Recoil</button>
             <button type="button" class="tp-space-pill" data-space-scene="2" aria-pressed="false" data-en="Supernova Sky &amp; CMB" data-es="Supernovas y CMB">Supernova Sky &amp; CMB</button>
+            <button type="button" class="tp-space-pill" data-space-scene="3" aria-pressed="false" data-en="Lunar Base &amp; 1/6-g Rover" data-es="Base Lunar 1/6 g">Lunar Base &amp; 1/6-g Rover</button>
           </div>
           <div class="tp-space-stage-group" role="group" aria-label="View mode" data-aria-en="View mode" data-aria-es="Modo de vista">
             <button type="button" class="tp-space-pill" data-space-view="3d" aria-pressed="false" data-en="3D View" data-es="Vista 3D">3D View</button>
@@ -445,6 +557,18 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
           </div>
         </div>
         <p class="tp-space-stage-caption" role="status" aria-live="polite" data-en="Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed)." data-es="Diagrama SVG 2D determinista: espiral del núcleo estático 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) y razones Q_n hacia exp(8π/√47) ≈ 39.0947 (peldaños 2–4 sin revisión).">Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed).</p>
+      </div>
+    </section>
+
+    <section class="tp-space-flagship tp-space-flagship-s02" aria-labelledby="space-s02-heading">
+      <div class="tp-space-flagship-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="S.02 · Flagship Monograph &amp; 8-Body CAD Kit" data-es="S.02 · Monografía Insignia y Kit CAD">S.02 · Flagship Monograph &amp; 8-Body CAD Kit</span></p>
+        <h2 id="space-s02-heading" class="tp-space-flagship-title"><a href="{LUNAR_SLUG}/" data-en="Lunar South Pole Base, Oxygen ISRU, Funicular Vaults &amp; 1/6-g Mobility" data-es="Base en el Polo Sur Lunar, Oxígeno ISRU, Bóvedas y Movilidad 1/6 g">Lunar South Pole Base, Oxygen ISRU, Funicular Vaults &amp; 1/6-g Mobility</a></h2>
+        {_bi("p", "At Shackleton's rim, sunlight grazes the ground and 1/6-g turns cabin air pressure into an uplift force nine times stronger than 2.5 meters of rock shield. Test oxygen stoichiometry, decoupled funicular vaults, vacuum radiators, crest lift-off speed, and download an 8-body 2-manifold GLB/3MF kit.", "En el borde de Shackleton, la luz solar roza el suelo y 1/6 g convierte la presión interior en un empuje nueve veces mayor que 2.5 metros de blindaje de roca. Prueba estequiometría de oxígeno, bóvedas desacopladas, radiadores en vacío, velocidad de despegue en cresta y descarga un kit CAD GLB/3MF de 8 cuerpos.", "tp-space-flagship-dek")}
+        <p class="tp-space-flagship-cta"><a class="tp-cta tp-cta-primary" href="{LUNAR_SLUG}/" data-en="Open S.02 lunar lab &amp; CAD kit →" data-es="Abrir laboratorio lunar S.02 y kit CAD →">Open S.02 lunar lab &amp; CAD kit →</a></p>
+      </div>
+      <div class="tp-space-flagship-art">
+{render_lunar_plate_svg(lang)}
       </div>
     </section>
 
@@ -638,6 +762,217 @@ python -X utf8 skills/space/radiation-collapse-spiral-ladder/verify_space_radiat
     return page
 
 
+def render_lunar_plate_svg(lang: str = "en") -> str:
+    """Deterministic inline SVG cross-section of S.02 funicular habitat, farming wing, MRE & 1/6-g rover."""
+    es = lang == "es"
+    aria_en = "Cross-section diagram of a sintered regolith funicular lunar vault, decoupled inner pressure bladder, farming wing, MRE oxygen reactor, and 1/6-g wheel-hopper rover."
+    aria_es = "Diagrama en corte de una bóveda lunar funicular de regolito sinterizado, vejiga de presión interior desacoplada, ala de cultivo, reactor MRE y vehículo 1/6 g."
+    aria = aria_es if es else aria_en
+    outer_pts = []
+    inner_pts = []
+    for i in range(41):
+        u = -1.0 + 2.0 * (i / 40.0)
+        x = 290.0 + u * 165.0
+        yi = 248.0 - 122.0 * (1.0 - u * u)
+        yo = yi - 42.0
+        inner_pts.append(f"{'M' if i == 0 else 'L'}{x:.1f},{yi:.1f}")
+        outer_pts.append(f"{'M' if i == 0 else 'L'}{x:.1f},{yo:.1f}")
+    return f"""      <svg class="tp-space-plate-svg" viewBox="0 0 760 320" role="img" aria-label="{B.esc(aria)}" data-aria-en="{B.esc(aria_en)}" data-aria-es="{B.esc(aria_es)}">
+        <rect x="0" y="0" width="760" height="320" class="tp-space-svg-bg"/>
+        <rect x="18" y="18" width="724" height="284" class="tp-space-svg-panel"/>
+        <line x1="36" y1="248" x2="724" y2="248" class="tp-space-svg-axis"/>
+        <rect x="52" y="152" width="52" height="96" class="tp-space-svg-bar-muted"/>
+        <rect x="58" y="180" width="40" height="18" class="tp-space-svg-accent-dot"/>
+        <path d="{' '.join(outer_pts)}" fill="none" class="tp-space-svg-curve"/>
+        <path d="{' '.join(inner_pts)}" fill="none" class="tp-space-svg-limit"/>
+        <rect x="492" y="172" width="108" height="76" class="tp-space-svg-bar-mid"/>
+        <rect x="630" y="210" width="66" height="26" class="tp-space-svg-bar"/>
+        <circle cx="644" cy="240" r="9" class="tp-space-svg-dot"/>
+        <circle cx="682" cy="240" r="9" class="tp-space-svg-dot"/>
+        <text x="78" y="140" text-anchor="middle" class="tp-space-svg-mono-sm">MRE</text>
+        <text x="290" y="64" text-anchor="middle" class="tp-space-svg-kicker" data-en="2.5 m sintered regolith · Σ = 450 g/cm²" data-es="2.5 m regolito sinterizado · Σ = 450 g/cm²">2.5 m sintered regolith · Σ = 450 g/cm²</text>
+        <text x="290" y="226" text-anchor="middle" class="tp-space-svg-mono-sm" data-en="Bladder 68 kPa &gt; q_reg 7.31 kPa" data-es="Vejiga 68 kPa &gt; q_reg 7.31 kPa">Bladder 68 kPa &gt; q_reg 7.31 kPa</text>
+        <text x="546" y="160" text-anchor="middle" class="tp-space-svg-mono-sm" data-en="Crop Vault" data-es="Invernadero">Crop Vault</text>
+        <text x="663" y="198" text-anchor="middle" class="tp-space-svg-mono-sm" data-en="1/6-g Rover" data-es="Vehículo 1/6 g">1/6-g Rover</text>
+        <text x="36" y="282" class="tp-space-svg-mono" data-en="Educational parametric cross-section · 8-body 2-manifold GLB/3MF kit included" data-es="Corte paramétrico educativo · Kit CAD GLB/3MF de 8 cuerpos cerrados incluido">Educational parametric cross-section · 8-body 2-manifold GLB/3MF kit included</text>
+      </svg>"""
+
+
+def render_lunar_monograph(catalog: dict, lang: str = "en") -> str:
+    rel = "../.."
+    es = lang == "es"
+    t_en, d_en, t_es, d_es = LUNAR_SEO
+    seo_t, seo_d = (t_es, d_es) if es else (t_en, d_en)
+    canon = B.page_url(LUNAR_PATH, lang)
+    space_name = B.PILLAR_NAV_LABELS["space"][es]
+    headline = "Base en el Polo Sur Lunar, Oxígeno ISRU, Bóvedas y Movilidad 1/6 g" if es else "Lunar South Pole Base, Oxygen ISRU, Funicular Vaults & 1/6-g Mobility"
+    image = "https://informatico.ai/plates/t09.png"
+    ld = B._ld(
+        "ScholarlyArticle",
+        headline,
+        seo_d,
+        canon,
+        lang,
+        image=image,
+        date_published=LUNAR_DATE,
+        date_modified=LUNAR_MODIFIED,
+        crumbs=[(B.BRAND, B.page_url("", lang)), (space_name, B.page_url("space/", lang)), (headline, canon)],
+    )
+    head = B.render_head(seo_t, seo_d, LUNAR_PATH, "article", image, rel, rel, ld, lang)
+    # to_spanish_static() prepends one extra "../" to relative links on ES-MX pages
+    cad_base = f"../../space/{LUNAR_SLUG}/files/" if es else "./files/"
+
+    cite_lis = []
+    for auth_en, auth_es, ref, desc_en, desc_es in LUNAR_CITES:
+        ref_html = B.linkify_citations(B.esc(ref))
+        lead_html = f'<span data-en="{B.esc(auth_en)}" data-es="{B.esc(auth_es)}">{B.esc(auth_en)}</span>'
+        tail_html = f' — <span data-en="{B.esc(desc_en)}" data-es="{B.esc(desc_es)}">{B.esc(desc_en)}</span>'
+        cite_lis.append(f"          <li>{lead_html}{ref_html}{tail_html}</li>")
+    cites_html = "\n".join(cite_lis)
+
+    page = f"""{head}
+<body class="tp-body tp-page-folio tp-page-space">
+{B.render_masthead(rel, "space", lang)}
+{B.render_contents_dialog(rel, catalog, active_slug=LUNAR_SLUG, active_pillar="space")}
+  <main id="main" class="tp-shell" tabindex="-1">
+    <nav class="tp-breadcrumb-bar" aria-label="Breadcrumb" data-aria-en="Breadcrumb" data-aria-es="Ruta de navegación">
+      <ol class="tp-breadcrumb-list">
+        <li class="tp-crumb-item"><a class="tp-crumb-link" href="../../">Informatico.ai</a></li>
+        <li class="tp-crumb-item"><a class="tp-crumb-link" href="../" data-en="Space &amp; Cosmos" data-es="Espacio y Cosmos">Space &amp; Cosmos</a></li>
+        <li class="tp-crumb-item" aria-current="page">S.02</li>
+      </ol>
+    </nav>
+
+    <article class="tp-layout">
+      <div class="tp-main">
+        <section class="tp-hero">
+          <p class="tp-kicker" data-en="S.02 · Space &amp; Cosmos · Living Systems Monograph" data-es="S.02 · Espacio y Cosmos · Monografía de Sistemas">S.02 · Space &amp; Cosmos · Living Systems Monograph</p>
+          <h1 class="tp-h1" data-en="Lunar South Pole Base, Oxygen ISRU, Funicular Vaults &amp; 1/6-g Mobility" data-es="Base en el Polo Sur Lunar, Oxígeno ISRU, Bóvedas y Movilidad 1/6 g">Lunar South Pole Base, Oxygen ISRU, Funicular Vaults &amp; 1/6-g Mobility</h1>
+          <p class="tp-standfirst" data-en="Four coupled systems govern survival on a polar crater rim: pulling oxygen out of rock, shielding pressurized air under weak gravity, dumping greenhouse heat into vacuum, and keeping wheels planted across sunlit crests." data-es="Cuatro sistemas acoplados gobiernan la vida en el borde de un cráter polar: extraer oxígeno de la roca, blindar aire presurizado bajo baja gravedad, expulsar calor del invernadero al vacío y mantener las ruedas pegadas a las crestas.">Four coupled systems govern survival on a polar crater rim: pulling oxygen out of rock, shielding pressurized air under weak gravity, dumping greenhouse heat into vacuum, and keeping wheels planted across sunlit crests.</p>
+
+          <aside class="tp-space-epistemic-banner" aria-label="Educational engineering boundary" data-aria-en="Educational engineering boundary" data-aria-es="Frontera educativa de ingeniería">
+            <strong data-en="Educational Engineering Boundary — read first:" data-es="Frontera Educativa de Ingeniería — leer primero:">Educational Engineering Boundary — read first:</strong>
+            <span data-en="Educational parametric systems model and geometric CAD kit — nothing on this page is certified for flight, structural, pressure-vessel, radiation-protection, or life-support design. The eleven peer-reviewed papers below establish methods, mechanisms, and engineering paradigms; all numeric defaults and slider values are explicit first-principles stoichiometry or parametric design inputs." data-es="Modelo educativo paramétrico de sistemas y kit CAD geométrico — nada en esta página está certificado para vuelo, diseño estructural, recipientes a presión, protección radiológica ni soporte vital. Los once artículos citados respaldan métodos, mecanismos y paradigmas; todos los valores de referencia y controles son entradas paramétricas educativas.">Educational parametric systems model and geometric CAD kit — nothing on this page is certified for flight, structural, pressure-vessel, radiation-protection, or life-support design. The eleven peer-reviewed papers below establish methods, mechanisms, and engineering paradigms; all numeric defaults and slider values are explicit first-principles stoichiometry or parametric design inputs.</span>
+          </aside>
+        </section>
+
+        <section class="tp-prose" aria-labelledby="s02-pace1-heading">
+          <h2 id="s02-pace1-heading" data-en="I · Why gravity changes the rules on a polar ridge" data-es="I · Por qué la gravedad cambia las reglas en una cresta polar">I · Why gravity changes the rules on a polar ridge</h2>
+          <p class="tp-dropcap" data-en="Stand on the 21-kilometer rim of Shackleton Crater near the lunar south pole and the sun moves sideways instead of overhead. Long shadows sweep across basalt ridges while permanently dark crater floors sit beside near-continuous sunlit peaks. Every engineering habit borrowed from Earth flips upside down here. Regolith weighs one-sixth as much, so piling 2.5 meters of sintered dust on a roof gives heavy radiation shielding yet barely presses down against cabin air pressure. Meanwhile, there is no breeze to carry away heat from indoor plant LEDs, and a rover cresting a crater ridge can lose wheel grip at modest highway speeds." data-es="Párate en el borde de 21 kilómetros del cráter Shackleton cerca del polo sur lunar y verás al Sol moverse de lado en lugar de subir. Largas sombras barren las crestas mientras el fondo perpetuamente oscuro descansa junto a cumbres casi siempre iluminadas. Aquí cada hábito terrestre se invierte. El regolito pesa la sexta parte, así que apilar 2.5 metros de polvo sinterizado protege contra radiación pero apenas compensa la presión del aire interior. No existe viento que enfríe las lámparas del invernadero y un vehículo puede perder agarre en una cresta a velocidades modestas.">Stand on the 21-kilometer rim of Shackleton Crater near the lunar south pole and the sun moves sideways instead of overhead. Long shadows sweep across basalt ridges while permanently dark crater floors sit beside near-continuous sunlit peaks. Every engineering habit borrowed from Earth flips upside down here. Regolith weighs one-sixth as much, so piling 2.5 meters of sintered dust on a roof gives heavy radiation shielding yet barely presses down against cabin air pressure. Meanwhile, there is no breeze to carry away heat from indoor plant LEDs, and a rover cresting a crater ridge can lose wheel grip at modest highway speeds.</p>
+
+          <div class="tp-plain-bridge-box">
+            <span class="tp-kicker" data-en="In plain words" data-es="En palabras sencillas">In plain words</span>
+            <p data-en="Breathable oxygen sits locked inside dusty lunar rocks as metal oxides. Heating ilmenite with recycled hydrogen pulls out one oxygen atom per molecule, while molten regolith electrolysis breaks wider silicate rock directly at higher temperature. Above ground, the cabin acts like a tough fabric balloon hidden inside an arched stone shell — the balloon holds air tension while the sintered stone arch only carries its own downward weight. Inside a farming wing, plants trade light for food and oxygen, yet almost all lamp electricity turns into warm water vapor and heat that must glow away into space through radiator panels. Out on the slopes, weak gravity lets a rover leap further, yet also lifts its wheels off rounded ridges much sooner." data-es="El oxígeno respirable vive atrapado dentro de rocas lunares en forma de óxidos metálicos. Calentar ilmenita con hidrógeno reciclado extrae un átomo de oxígeno por molécula, mientras la electrólisis de regolito fundido descompone silicatos a mayor temperatura. En la superficie, la cabina funciona como un globo resistente dentro de una bóveda de piedra: el globo soporta la tensión del aire y el arco sinterizado solo carga su propio peso. En el invernadero, casi toda la electricidad de las lámparas termina como calor que debe irradiarse al vacío mediante paneles. En las pendientes, la baja gravedad permite saltos más largos pero también despega las ruedas de las crestas mucho antes.">Breathable oxygen sits locked inside dusty lunar rocks as metal oxides. Heating ilmenite with recycled hydrogen pulls out one oxygen atom per molecule, while molten regolith electrolysis breaks wider silicate rock directly at higher temperature. Above ground, the cabin acts like a tough fabric balloon hidden inside an arched stone shell — the balloon holds air tension while the sintered stone arch only carries its own downward weight. Inside a farming wing, plants trade light for food and oxygen, yet almost all lamp electricity turns into warm water vapor and heat that must glow away into space through radiator panels. Out on the slopes, weak gravity lets a rover leap further, yet also lifts its wheels off rounded ridges much sooner.</p>
+          </div>
+
+          <figure class="tp-distill-figure">
+{render_lunar_plate_svg(lang)}
+            <figcaption data-en="Plate S.02-A · Parametric cross-section pairing an MRE oxygen reactor, decoupled sintered-regolith funicular habitat vault (Σ = 450 g/cm²), closed-loop crop wing, and 1/6-g wheel-hopper rover. Schematic educational illustration." data-es="Lámina S.02-A · Corte paramétrico que integra un reactor MRE de oxígeno, bóveda funicular de regolito sinterizado desacoplada (Σ = 450 g/cm²), ala de cultivo cerrada y vehículo 1/6 g. Ilustración educativa esquemática.">Plate S.02-A · Parametric cross-section pairing an MRE oxygen reactor, decoupled sintered-regolith funicular habitat vault (Σ = 450 g/cm²), closed-loop crop wing, and 1/6-g wheel-hopper rover. Schematic educational illustration.</figcaption>
+          </figure>
+        </section>
+
+        <section class="tp-playground" data-playground-slug="{LUNAR_SLUG}" data-playground-pillar="space" data-playground-mode="svg" aria-labelledby="s02-pg-heading">
+          <div class="tp-pg-head">
+            <span class="tp-kicker" data-en="II · Interactive 2D &amp; 3D Lunar Systems Lab" data-es="II · Laboratorio Lunar Interactivo 2D y 3D">II · Interactive 2D &amp; 3D Lunar Systems Lab</span>
+            <h2 id="s02-pg-heading" class="tp-h2" data-en="Test ISRU oxygen, funicular uplift, farming radiators, and 1/6-g lift-off" data-es="Prueba oxígeno ISRU, levantamiento funicular, radiadores y despegue a 1/6 g">Test ISRU oxygen, funicular uplift, farming radiators, and 1/6-g lift-off</h2>
+          </div>
+          <div class="tp-pg-frame">
+            <div class="tp-pg-svg-host"></div>
+          </div>
+          <div class="tp-pg-bar" role="toolbar" aria-label="Lunar systems controls" data-aria-en="Lunar systems controls" data-aria-es="Controles de sistemas lunares"></div>
+          <p class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p class="tp-space-pg-note" data-en="3D Lunar Base &amp; Rover CAD renders a procedural WebGL2 view matching the 8-body 2-manifold kit (habitat vault, farming wing, MRE reactor, polar solar fins, and 1/6-g rover) under grazing polar sunlight and backlit Earthrise." data-es="La vista 3D muestra una escena procedural WebGL2 alineada con el kit CAD de 8 cuerpos cerrados (bóvedas, reactor MRE, aletas solares polares y vehículo 1/6 g) bajo luz solar polar rasante y salida de la Tierra.">3D Lunar Base &amp; Rover CAD renders a procedural WebGL2 view matching the 8-body 2-manifold kit (habitat vault, farming wing, MRE reactor, polar solar fins, and 1/6-g rover) under grazing polar sunlight and backlit Earthrise.</p>
+        </section>
+
+        <section class="tp-prose" aria-labelledby="s02-eq-heading">
+          <h2 id="s02-eq-heading" data-en="III · Coupled equations &amp; parametric defaults" data-es="III · Ecuaciones acopladas y valores paramétricos">III · Coupled equations &amp; parametric defaults</h2>
+          <p data-en="Oxygen ISRU compares pure ilmenite reduction (FeTiO₃ + H₂ → Fe + TiO₂ + H₂O, followed by electrolysis recycling H₂), whose exact reducible oxygen mass fraction is 15.999 / 151.709 = 10.546 wt%, against molten regolith electrolysis (MRE) acting on bulk silicate oxides (f_O,bulk = 0.43 parametric input). Polar array sizing scales continuous demand by eclipse buffering: P_array = P_avg [1 + (1 − η_illum)(1/η_rt − 1)] / η_illum." data-es="El módulo ISRU compara la reducción de ilmenita (FeTiO₃ + H₂ → Fe + TiO₂ + H₂O, reciclando H₂ por electrólisis), cuya fracción exacta de oxígeno reducible es 15.999 / 151.709 = 10.546%, frente a la electrólisis de regolito fundido (MRE) sobre silicatos (f_O,bulk = 0.43 paramétrico). La potencia solar polar escala la demanda con el amortiguamiento de eclipses.">Oxygen ISRU compares pure ilmenite reduction (FeTiO₃ + H₂ → Fe + TiO₂ + H₂O, followed by electrolysis recycling H₂), whose exact reducible oxygen mass fraction is 15.999 / 151.709 = 10.546 wt%, against molten regolith electrolysis (MRE) acting on bulk silicate oxides (f_O,bulk = 0.43 parametric input). Polar array sizing scales continuous demand by eclipse buffering: P_array = P_avg [1 + (1 − η_illum)(1/η_rt − 1)] / η_illum.</p>
+          <p data-en="In pure dead-load funicular arch equilibrium z(x) = f(1 − 4x²/L²), lunar gravity g_Moon cancels out of the arch shape while scaling the horizontal thrust H₀ = qL²/(8f). Yet against gravity-independent cabin pressure (68 kPa parametric), 2.5 m of 1800 kg/m³ sintered regolith supplies Σ = 450 g/cm² radiation mass while weighing only q_reg = 7.3125 kPa — demonstrating why a separate inner tensile bladder (Cesaretti 2014 paradigm) keeps the outer shell purely compressive inside Heyman's middle-third kern |e| ≤ t/6." data-es="En equilibrio funicular por peso propio z(x) = f(1 − 4x²/L²), g_Moon se cancela en la forma del arco y escala el empuje horizontal H₀ = qL²/(8f). Frente a 68 kPa de presión interior, 2.5 m de regolito a 1800 kg/m³ aportan Σ = 450 g/cm² de blindaje pero solo q_reg = 7.3125 kPa de peso, exigiendo desacoplar la vejiga de tensión interior.">In pure dead-load funicular arch equilibrium z(x) = f(1 − 4x²/L²), lunar gravity g_Moon cancels out of the arch shape while scaling the horizontal thrust H₀ = qL²/(8f). Yet against gravity-independent cabin pressure (68 kPa parametric), 2.5 m of 1800 kg/m³ sintered regolith supplies Σ = 450 g/cm² radiation mass while weighing only q_reg = 7.3125 kPa — demonstrating why a separate inner tensile bladder (Cesaretti 2014 paradigm) keeps the outer shell purely compressive inside Heyman's middle-third kern |e| ≤ t/6.</p>
+          <p data-en="Closed-loop farming traps transpiration latent heat inside the cabin through internal condensation, so vacuum radiators must dump full LED electrical load plus crew heat minus stored biomass enthalpy: Q_rej = P_LED + Q_crew − m_bio ΔH_bio, with area A_rad = Q_rej / [η_fin F_space ε σ (T_rad⁴ − T_sink⁴)]. On curved slopes of radius R_crest, centrifugal unloading reduces normal load N_w(v) = max(0, (m/N_w)(g_Moon cos θ − v²/R_crest)), hitting zero rolling traction at crest lift-off speed v_crit = √(g_Moon R_crest cos θ)." data-es="El cultivo cerrado retiene el calor latente de transpiración al condensar agua dentro de la cabina, por lo que los radiadores en vacío disipan Q_rej = P_LED + Q_crew − m_bio ΔH_bio. En crestas de radio R_crest, la descarga centrífuga anula la carga normal y la tracción en la velocidad crítica de despegue v_crit = √(g_Moon R_crest cos θ).">Closed-loop farming traps transpiration latent heat inside the cabin through internal condensation, so vacuum radiators must dump full LED electrical load plus crew heat minus stored biomass enthalpy: Q_rej = P_LED + Q_crew − m_bio ΔH_bio, with area A_rad = Q_rej / [η_fin F_space ε σ (T_rad⁴ − T_sink⁴)]. On curved slopes of radius R_crest, centrifugal unloading reduces normal load N_w(v) = max(0, (m/N_w)(g_Moon cos θ − v²/R_crest)), hitting zero rolling traction at crest lift-off speed v_crit = √(g_Moon R_crest cos θ).</p>
+          <div class="tp-essay-table-wrap">
+            <table class="tp-telemetry-benchmark-table">
+              <thead>
+                <tr>
+                  <th data-en="Subsystem" data-es="Subsistema">Subsystem</th>
+                  <th data-en="Baseline output (computed)" data-es="Salida base (calculada)">Baseline output (computed)</th>
+                  <th data-en="Key parametric input" data-es="Entrada paramétrica">Key parametric input</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-en="ISRU Oxygen (MRE vs H₂)" data-es="Oxígeno ISRU (MRE vs H₂)">ISRU Oxygen (MRE vs H₂)</td>
+                  <td><code>35.78 vs 2634.0 kg/day · 8.04 kW</code></td>
+                  <td data-en="10 kg O₂/d, 8% ilmenite, 86% sun" data-es="10 kg O₂/d, 8% ilmenita, 86% sol">10 kg O₂/d, 8% ilmenite, 86% sun</td>
+                </tr>
+                <tr>
+                  <td data-en="Funicular Vault &amp; Shield" data-es="Bóveda Funicular y Blindaje">Funicular Vault &amp; Shield</td>
+                  <td><code>Σ = 450 g/cm² · q = 7.31 kPa</code></td>
+                  <td data-en="h = 2.5 m, ρ = 1800 kg/m³, P = 68 kPa" data-es="h = 2.5 m, ρ = 1800 kg/m³, P = 68 kPa">h = 2.5 m, ρ = 1800 kg/m³, P = 68 kPa</td>
+                </tr>
+                <tr>
+                  <td data-en="Farming &amp; Vacuum Radiator" data-es="Cultivo y Radiador en Vacío">Farming &amp; Vacuum Radiator</td>
+                  <td><code>O₂ 100% · kcal 80% · 205.1 m²</code></td>
+                  <td data-en="4 crew, 160 m² LED canopy, F_space = 0.72" data-es="4 trip., 160 m² dosel LED, F_space = 0.72">4 crew, 160 m² LED canopy, F_space = 0.72</td>
+                </tr>
+                <tr>
+                  <td data-en="1/6-g Wheel-Hopper Mobility" data-es="Movilidad 1/6 g">1/6-g Wheel-Hopper Mobility</td>
+                  <td><code>v_crit = 6.69 m/s · hop 20.8 m</code></td>
+                  <td data-en="m = 1600 kg, R_crest = 28 m, θ = 10°" data-es="m = 1600 kg, R_crest = 28 m, θ = 10°">m = 1600 kg, R_crest = 28 m, θ = 10°</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="tp-prose" aria-labelledby="s02-cad-heading">
+          <h2 id="s02-cad-heading" data-en="IV · Download the 8-body closed 2-manifold CAD kit (CC0)" data-es="IV · Descarga el kit CAD de 8 cuerpos cerrados (CC0)">IV · Download the 8-body closed 2-manifold CAD kit (CC0)</h2>
+          <p data-en="Generated purely with Python's standard library and checked for watertight 2-manifold closure (8 disjoint genus-0 bodies, Euler χ = 2 each, total χ = 16, positive signed volume, zero bad edges, 32.6 KiB total). Educational conceptual geometry — not flight or structural hardware." data-es="Generado solo con la librería estándar de Python y revisado como 2-variedad cerrada (8 cuerpos disjuntos de género 0, χ = 2 cada uno, total χ = 16, volumen positivo, cero aristas defectuosas, 32.6 KiB). Geometría educativa conceptual.">Generated purely with Python's standard library and checked for watertight 2-manifold closure (8 disjoint genus-0 bodies, Euler χ = 2 each, total χ = 16, positive signed volume, zero bad edges, 32.6 KiB total). Educational conceptual geometry — not flight or structural hardware.</p>
+          <ul class="tp-sources-list">
+            <li><a class="tp-text-link" href="{cad_base}lunar_base_rover_kit.glb" download data-en="lunar_base_rover_kit.glb (23.9 KB · glTF 2.0, Y-up meters)" data-es="lunar_base_rover_kit.glb (23.9 KB · glTF 2.0, metros Y arriba)">lunar_base_rover_kit.glb (23.9 KB · glTF 2.0, Y-up meters)</a></li>
+            <li><a class="tp-text-link" href="{cad_base}lunar_base_rover_kit.3mf" download data-en="lunar_base_rover_kit.3mf (7.5 KB · 3MF, Z-up millimeters)" data-es="lunar_base_rover_kit.3mf (7.5 KB · 3MF, milímetros Z arriba)">lunar_base_rover_kit.3mf (7.5 KB · 3MF, Z-up millimeters)</a></li>
+            <li><a class="tp-text-link" href="{cad_base}manifest.json" download data-en="manifest.json (SHA-256 digests, per-body Euler &amp; volume stats)" data-es="manifest.json (resúmenes SHA-256 y estadísticas Euler por cuerpo)">manifest.json (SHA-256 digests, per-body Euler &amp; volume stats)</a></li>
+          </ul>
+          <pre class="tp-code-block"><code>python -X utf8 skills/space/lunar-base-oxygen-vaults-mobility/verify_space_lunar_base_oxygen_vaults_mobility.py
+python -X utf8 skills/space/lunar-base-oxygen-vaults-mobility/verify_space_lunar_base_oxygen_vaults_mobility.py --planted-defect</code></pre>
+        </section>
+
+        <section class="tp-prose" aria-labelledby="s02-sources-heading">
+          <h2 id="s02-sources-heading" data-en="V · Primary literature (methods &amp; paradigms)" data-es="V · Literatura primaria (métodos y paradigmas)">V · Primary literature (methods &amp; paradigms)</h2>
+          <ul class="tp-sources-list">
+{cites_html}
+          </ul>
+          <nav class="tp-space-back-nav" aria-label="Space navigation" data-aria-en="Space navigation" data-aria-es="Navegación de Espacio">
+            <a class="tp-text-link" href="../" data-en="← All Space &amp; Cosmos" data-es="← Todo Espacio y Cosmos">← All Space &amp; Cosmos</a>
+            <a class="tp-text-link" href="../{MONOGRAPH_SLUG}/" data-en="← S.01 √47 Collapse Spiral" data-es="← S.01 Espiral √47">← S.01 √47 Collapse Spiral</a>
+          </nav>
+        </section>
+      </div>
+
+      <aside class="tp-rail" aria-label="Margin notes" data-aria-en="Margin notes" data-aria-es="Notas al margen">
+        <div class="tp-rail-note">
+          <div class="tp-sidenote">
+            <span class="tp-kicker" data-en="Key ratios" data-es="Razones clave">Key ratios</span>
+            <p data-en="FeTiO₃ reducible O = 10.546 wt% · Σ = 450 g/cm² · q_reg = 7.3125 kPa vs P_hab = 68 kPa · v_crit = 6.69 m/s on R = 28 m, 10° crest." data-es="O reducible en FeTiO₃ = 10.546% · Σ = 450 g/cm² · q_reg = 7.3125 kPa vs P_hab = 68 kPa · v_crit = 6.69 m/s en cresta R = 28 m, 10°.">FeTiO₃ reducible O = 10.546 wt% · Σ = 450 g/cm² · q_reg = 7.3125 kPa vs P_hab = 68 kPa · v_crit = 6.69 m/s on R = 28 m, 10° crest.</p>
+          </div>
+        </div>
+        <div class="tp-rail-note">
+          <div class="tp-spec-plate">
+            <span class="tp-kicker" data-en="Planted defect" data-es="Defecto plantado">Planted defect</span>
+            <p data-en="Removing inner bladder decoupling creates +60.69 kPa net tensile uplift and pushes |e| to 0.202 m (&gt; t/6 = 0.120 m), failing the verifier." data-es="Quitar la vejiga interior crea +60.69 kPa de levantamiento neto y lleva |e| a 0.202 m (&gt; t/6 = 0.120 m), haciendo fallar el verificador.">Removing inner bladder decoupling creates +60.69 kPa net tensile uplift and pushes |e| to 0.202 m (&gt; t/6 = 0.120 m), failing the verifier.</p>
+          </div>
+        </div>
+      </aside>
+    </article>
+
+{B.render_site_footer(rel)}
+  </main>
+  <script type="module" src="{rel}/modules/main.mjs"></script>
+</body>
+</html>
+"""
+    return page
+
+
 def write_pages(catalog: dict | None = None) -> list[Path]:
     if catalog is None:
         catalog = B.update_catalogs()
@@ -652,12 +987,13 @@ def write_pages(catalog: dict | None = None) -> list[Path]:
         hub_path.write_text(B.to_spanish_static(hub) if lang == "es" else hub, encoding="utf-8", newline="\n")
         written.append(hub_path)
 
-        mdir = base / MONOGRAPH_SLUG
-        mdir.mkdir(parents=True, exist_ok=True)
-        mono = render_monograph(catalog, lang)
-        mono_path = mdir / "index.html"
-        mono_path.write_text(B.to_spanish_static(mono) if lang == "es" else mono, encoding="utf-8", newline="\n")
-        written.append(mono_path)
+        for sp in SPACE_FOLIOS:
+            mdir = base / sp["slug"]
+            mdir.mkdir(parents=True, exist_ok=True)
+            mono = render_lunar_monograph(catalog, lang) if sp["slug"] == LUNAR_SLUG else render_monograph(catalog, lang)
+            mono_path = mdir / "index.html"
+            mono_path.write_text(B.to_spanish_static(mono) if lang == "es" else mono, encoding="utf-8", newline="\n")
+            written.append(mono_path)
 
     return written
 

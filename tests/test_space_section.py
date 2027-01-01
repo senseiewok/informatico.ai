@@ -30,6 +30,12 @@ class SpaceSectionTests(unittest.TestCase):
                 SRC / "es-mx" / "space" / space_builder.MONOGRAPH_SLUG / "index.html",
                 "ScholarlyArticle",
             ),
+            (
+                space_builder.LUNAR_PATH,
+                SRC / "space" / space_builder.LUNAR_SLUG / "index.html",
+                SRC / "es-mx" / "space" / space_builder.LUNAR_SLUG / "index.html",
+                "ScholarlyArticle",
+            ),
         ]
         raw_latex = re.compile(r"\\(?:frac|sqrt|partial|kappa|alpha|beta|gamma|pi)\b")
         forbidden_dom = re.compile(r"\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|\.style\.|\beval\s*\(|new\s+Function\b")
@@ -184,7 +190,7 @@ class SpaceSectionTests(unittest.TestCase):
         s6 = next(r for r in ev["sentences"] if r["id"] == "s6")
         self.assertIn("Space and Cosmos", s6["sentence_en"])
         self.assertIn("Espacio y Cosmos", s6["sentence_es"])
-        self.assertEqual(s6["value"], "125")
+        self.assertEqual(s6["value"], "126")
 
         # 4. Contents dialog includes S.01 for search & reading memory
         cover_en = (SRC / "index.html").read_text(encoding="utf-8")
@@ -209,9 +215,10 @@ class SpaceSectionTests(unittest.TestCase):
         self.assertGreaterEqual(hub_en.count("<picture><source type=\"image/avif\""), 4)
         self.assertGreaterEqual(hub_es.count("<picture><source type=\"image/avif\""), 4)
 
-        # 7. check_folio_citations audits S.01 (84 essays total)
+        # 7. check_folio_citations audits S.01 & S.02 (85 essays total)
         import check_folio_citations as cfc  # noqa: E402
-        self.assertTrue(any(f.get("id") == "S.01" for f in cfc.load_informatico_folios()))
+        ids = {f.get("id") for f in cfc.load_informatico_folios()}
+        self.assertTrue({"S.01", "S.02"}.issubset(ids))
 
     def test_webgl2_observatory_csp_sim_data_and_dormant_film_card(self) -> None:
         # 1. Zero .bin / .f32 binary sidecar files under src/
@@ -299,7 +306,148 @@ class SpaceSectionTests(unittest.TestCase):
         mono_en = (SRC / "space" / space_builder.MONOGRAPH_SLUG / "index.html").read_text(encoding="utf-8")
         self.assertIn('data-playground-mode="svg"', mono_en)
         self.assertIn("3D Metric & Sonic Cone", pg_src)
+        self.assertIn("get ready()", obs_src)
+        self.assertIn("fallbackFired", obs_src)
+        self.assertIn("Space to pause", pg_src)
+        self.assertIn("userPaused", pg_src)
+
+        # 6. Distinct 2n-1 velocity-zero shells & rMaxKpc/rScaleKpc accuracy (5ae6a666 fixes)
+        if shutil.which("node") is not None:
+            mod_uri = (SRC / "modules" / "space-sim-data.mjs").resolve().as_uri()
+            chk_script = (
+                f'import {{ SPIRAL_RUNGS, HALO_RECOIL_SUBSET, PANTHEON_SKY_SUBSET }} from {json.dumps(mod_uri)};'
+                'console.log(JSON.stringify({'
+                'rMax: HALO_RECOIL_SUBSET.meta.rMaxKpc,'
+                'rScale: HALO_RECOIL_SUBSET.meta.rScaleKpc,'
+                'snRows: PANTHEON_SKY_SUBSET.meta.catalogRowCount,'
+                'zhdRows: PANTHEON_SKY_SUBSET.meta.zHdGt023Rows,'
+                'zhdUnique: PANTHEON_SKY_SUBSET.meta.zHdGt023UniqueCount,'
+                'rungs: SPIRAL_RUNGS.rungs.map(r => ({n: r.n, zeros: r.zeros, radii: r.zeroRadii})),'
+                '}));'
+            )
+            cinfo = json.loads(subprocess.run(["node", "--input-type=module", "-e", chk_script], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+            self.assertAlmostEqual(cinfo["rMax"], 1.7357, places=4)
+            self.assertAlmostEqual(cinfo["rScale"], 0.8026, places=4)
+            self.assertEqual(cinfo["snRows"], 1701)
+            self.assertEqual(cinfo["zhdRows"], 1371)
+            self.assertEqual(cinfo["zhdUnique"], 1309)
+            for r in cinfo["rungs"]:
+                if r["n"] >= 1:
+                    radii = r["radii"]
+                    self.assertEqual(len(radii), r["zeros"])
+                    self.assertEqual(len(set(radii)), r["zeros"])
+                    for i in range(len(radii) - 1):
+                        self.assertGreater(radii[i], radii[i + 1] + 0.04, f"Rung {r['n']} shell gap too small")
+
+        # 7. Bilingual /es-mx/space/ film poster labels & no stale 67M reference
+        hub_en = (SRC / "space" / "index.html").read_text(encoding="utf-8")
+        hub_es = (SRC / "es-mx" / "space" / "index.html").read_text(encoding="utf-8")
+        for es_tok in (">nudo<", ">300 mil<", ">21 km<", ">1,309<", ">12 km<", ">~tP*<", "cráter lunar"):
+            self.assertIn(es_tok, hub_es, es_tok)
+        self.assertNotIn("67 million", hub_en.lower())
+        self.assertNotIn("67 millones", hub_es.lower())
+        self.assertIn("21 km Shackleton", hub_en)
+        self.assertIn("Shackleton de 21 km", hub_es)
+
+        # 8. Every relative ./ and ../ href/src across all 6 Space HTML pages resolves inside src/
+        from html.parser import HTMLParser
+
+        class _RelRefParser(HTMLParser):
+            def __init__(self) -> None:
+                super().__init__()
+                self.refs: list[tuple[str, str]] = []
+
+            def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+                for k, v in attrs:
+                    if k in ("href", "src") and v and (v.startswith("./") or v.startswith("../")):
+                        self.refs.append((k, v))
+
+        src_root = SRC.resolve()
+        space_pages = [
+            SRC / "space" / "index.html",
+            SRC / "es-mx" / "space" / "index.html",
+            SRC / "space" / space_builder.MONOGRAPH_SLUG / "index.html",
+            SRC / "es-mx" / "space" / space_builder.MONOGRAPH_SLUG / "index.html",
+            SRC / "space" / space_builder.LUNAR_SLUG / "index.html",
+            SRC / "es-mx" / "space" / space_builder.LUNAR_SLUG / "index.html",
+        ]
+        for page in space_pages:
+            parser = _RelRefParser()
+            parser.feed(page.read_text(encoding="utf-8"))
+            self.assertGreater(len(parser.refs), 0, f"no relative refs in {page}")
+            for attr, val in parser.refs:
+                clean = val.split("#", 1)[0].split("?", 1)[0]
+                resolved = (page.parent / clean).resolve()
+                self.assertTrue(resolved.is_relative_to(src_root), f"{page}: {attr}={val!r} escapes src/ -> {resolved}")
+                self.assertTrue(resolved.exists(), f"{page}: {attr}={val!r} missing -> {resolved}")
+
+    def test_s02_lunar_verifier_js_parity_and_cad_kit(self) -> None:
+        import hashlib
+        verifier = ROOT / "skills" / "space" / space_builder.LUNAR_SLUG / "verify_space_lunar_base_oxygen_vaults_mobility.py"
+        clean = subprocess.run([sys.executable, "-X", "utf8", str(verifier)], capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+        py_ok = json.loads(clean.stdout)
+        self.assertEqual(py_ok["status"], "PASS")
+        self.assertTrue(py_ok["cad"]["ok"])
+        self.assertEqual(py_ok["cad"]["bodies"], 8)
+        self.assertEqual(py_ok["cad"]["chis"], [2] * 8)
+
+        defect = subprocess.run([sys.executable, "-X", "utf8", str(verifier), "--planted-defect"], capture_output=True, text=True, encoding="utf-8", timeout=30)
+        self.assertNotEqual(defect.returncode, 0, defect.stdout)
+        py_bad = json.loads(defect.stdout)
+        self.assertEqual(py_bad["status"], "FAIL")
+        self.assertGreater(py_bad["vault"]["net_uplift_kpa"], 50.0)
+        self.assertFalse(py_bad["vault"]["middle_third_ok"])
+
+        # CAD kit files & SHA-256 manifest parity (< 512 KB total)
+        fdir = SRC / "space" / space_builder.LUNAR_SLUG / "files"
+        manifest = json.loads((fdir / "manifest.json").read_text(encoding="utf-8"))
+        glb_b = (fdir / "lunar_base_rover_kit.glb").read_bytes()
+        tmf_b = (fdir / "lunar_base_rover_kit.3mf").read_bytes()
+        self.assertLess(len(glb_b) + len(tmf_b), 512 * 1024)
+        self.assertEqual(hashlib.sha256(glb_b).hexdigest(), manifest["glb"]["sha256"])
+        self.assertEqual(hashlib.sha256(tmf_b).hexdigest(), manifest["threemf"]["sha256"])
+
+        # All 11 verified DOIs linked on both EN & ES-MX S.02 pages
+        pg_src = (SRC / "modules" / "playgrounds-space.mjs").read_text(encoding="utf-8")
         self.assertIn("2D Exact Charts", pg_src)
+        self.assertIn("2D Engineering Charts", pg_src)
+        self.assertIn("3D Lunar Base & Rover CAD", pg_src)
+        for page in (
+            SRC / "space" / space_builder.LUNAR_SLUG / "index.html",
+            SRC / "es-mx" / "space" / space_builder.LUNAR_SLUG / "index.html",
+        ):
+            html = page.read_text(encoding="utf-8")
+            self.assertIn('data-playground-mode="svg"', html)
+            self.assertIn("lunar_base_rover_kit.glb", html)
+            for _a, _ae, doi, _d, _de in space_builder.LUNAR_CITES:
+                self.assertIn(f"https://doi.org/{doi}", html, f"{page}: missing {doi}")
+
+        if shutil.which("node") is not None:
+            mod_uri = (SRC / "modules" / "playgrounds-space.mjs").resolve().as_uri()
+            script = (
+                f'import * as sp from {json.dumps(mod_uri)};'
+                'console.log(JSON.stringify({'
+                'isru: sp.computeLunarIsru(),'
+                'vault: sp.computeLunarVault(),'
+                'vaultBad: sp.computeLunarVault({bladderDecoupled: false, asymEccRatio: 0.28}),'
+                'farm: sp.computeLunarFarming(),'
+                'mob: sp.computeLunarMobility(),'
+                '}));'
+            )
+            js_data = json.loads(subprocess.run(["node", "--input-type=module", "-e", script], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+            self.assertAlmostEqual(js_data["isru"]["fOIlmenite"], py_ok["isru"]["f_o_ilmenite"], places=6)
+            self.assertAlmostEqual(js_data["isru"]["mRegMre"], py_ok["isru"]["m_reg_mre_kg_day"], places=2)
+            self.assertAlmostEqual(js_data["isru"]["pSolarMre"], py_ok["isru"]["p_solar_mre_kw"], places=3)
+            self.assertAlmostEqual(js_data["vault"]["shieldGCm2"], py_ok["vault"]["shield_g_cm2"], places=3)
+            self.assertAlmostEqual(js_data["vault"]["qRegKpa"], py_ok["vault"]["q_reg_kpa"], places=4)
+            self.assertAlmostEqual(js_data["vaultBad"]["netUpliftKpa"], py_bad["vault"]["net_uplift_kpa"], places=3)
+            self.assertAlmostEqual(js_data["farm"]["aRadM2"], py_ok["farming"]["a_rad_m2"], places=2)
+            self.assertAlmostEqual(js_data["mob"]["vCrit"], py_ok["mobility"]["v_crit_m_s"], places=3)
+            self.assertAlmostEqual(js_data["mob"]["z0M"], py_ok["mobility"]["sinkage_m"], places=5)
+            self.assertAlmostEqual(js_data["mob"]["rC"], py_ok["mobility"]["compaction_r_n"], places=2)
+            self.assertAlmostEqual(js_data["mob"]["dpTotalN"], py_ok["mobility"]["drawbar_pull_n"], places=2)
+            self.assertAlmostEqual(js_data["mob"]["dHopM"], py_ok["mobility"]["d_hop_m"], places=2)
 
 
 if __name__ == "__main__":

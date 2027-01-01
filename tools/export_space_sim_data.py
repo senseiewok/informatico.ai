@@ -134,19 +134,23 @@ def build_spiral_rungs() -> tuple[list[dict], list[float], list[float], list[flo
 
         count = 64
         max_phase = zeros * math.pi + 0.55
+        # Normalize compressed radial display scale to [0.16, 1.66] so all 2n - 1
+        # velocity-zero shells stay strictly distinct (r_i > r_{i+1} + 0.04) and
+        # inner spiral turns wind smoothly inward without hitting a clamp cylinder.
+        r_outer = 1.66
+        r_inner = 0.16
+        # Minimum spacing for Rung 4 (7 shells) uses a power-warped log-spiral drop
+        # so every shell and turn separates visibly in 3D space.
         zero_radii: list[float] = []
         for z_idx in range(zeros):
-            # Velocity zeros spaced along the logarithmic spiral phase by pi / OMEGA_STATIC
-            ph = (z_idx + 0.5) * math.pi
-            r_shell = 1.62 * math.exp(-0.22 * ph)
-            zero_radii.append(round(max(0.24, r_shell), 4))
+            u_z = (z_idx + 0.5) / zeros
+            r_shell = r_outer * ((r_inner / r_outer) ** (0.82 * u_z + 0.10 * (z_idx / max(1, zeros))))
+            zero_radii.append(round(r_shell, 4))
 
         for i in range(count):
             frac = i / (count - 1)
             th = frac * max_phase
-            # Match lambda = (-3 +/- i*sqrt(47))/4 log-spiral ratio exp(-3/sqrt(47) * th)
-            rad = 1.62 * math.exp(-(3.0 / SQRT47) * th * 0.62)
-            rad = max(0.21, rad)
+            rad = r_outer * ((r_inner / r_outer) ** (0.94 * frac))
             # Embed slightly above the conformal funnel y = -0.82 / (rad + 0.30) + 0.55
             yy = -0.78 / (rad + 0.32) + 0.52 + 0.06 * math.sin(th * 2.0)
             flat_points.extend([
@@ -172,15 +176,17 @@ def build_spiral_rungs() -> tuple[list[dict], list[float], list[float], list[flo
 
 
 def build_halo_recoil_subset(n_particles: int = 480, seed: int = 11) -> tuple[list[float], list[float], dict]:
-    """Sample representative 480-particle subset using the exact equations of sim/halo.py:
-    V_max = 15 km/s dwarf-halo scale r_s = (15/10)^1.36 kpc, decay rate = 0.54/t,
-    t_i = 3.3 Gyr -> T_0 = 13.8 Gyr, kick speed v_kick = 55*(t/T_0)^(1/7) km/s
+    """Sample a representative 480-particle mean-field schematic drawn from the decay rate
+    (0.54/t) and recoil kick (55*(t/T_0)^(1/7) km/s) of sim/halo.py:
+    V_max = 15 km/s dwarf halo with r_max = (15/10)^1.36 = 1.7357 kpc and NFW scale radius
+    r_s = r_max / 2.1626 = 0.8026 kpc, t_i = 3.3 Gyr -> T_0 = 13.8 Gyr, 55 km/s kick class
     versus 18 km/s surviving core envelope.
     """
     rng = np.random.default_rng(seed)
-    r_s = (15.0 / 10.0) ** 1.36
+    r_max = (15.0 / 10.0) ** 1.36
+    r_s = r_max / 2.1626
     u = rng.uniform(0.008, 0.96, size=n_particles)
-    r0 = np.minimum(r_s / np.sqrt(np.maximum(u ** (-2.0 / 3.0) - 1.0, 1.0e-4)), 8.2)
+    r0 = np.minimum(r_max / np.sqrt(np.maximum(u ** (-2.0 / 3.0) - 1.0, 1.0e-4)), 8.2)
     costh = rng.uniform(-1.0, 1.0, size=n_particles)
     sinth = np.sqrt(np.maximum(0.0, 1.0 - costh * costh))
     phi = rng.uniform(0.0, 2.0 * math.pi, size=n_particles)
@@ -243,6 +249,7 @@ def build_halo_recoil_subset(n_particles: int = 480, seed: int = 11) -> tuple[li
         "boundCount": n_particles - n_kicked,
         "kickedFraction": round(n_kicked / n_particles, 4),
         "vMaxKms": 15.0,
+        "rMaxKpc": round(r_max, 4),
         "rScaleKpc": round(r_s, 4),
         "ratePerT": 0.54,
         "tStartGyr": ti,
@@ -266,13 +273,20 @@ def build_pantheon_sky_subset(pp_path: Path, n_stars: int = 360) -> tuple[list[f
     i_err = hdr.index("m_b_corr_err_DIAG")
 
     best: dict[str, tuple[float, float, float, float]] = {}
+    zhd_gt_023_rows = 0
+    zhd_gt_023_cids: set[str] = set()
+    i_zhd = hdr.index("zHD")
     for ln in lines[1:]:
         parts = ln.split()
-        if len(parts) <= max(i_cid, i_ra, i_dec, i_zcmb, i_err):
+        if len(parts) <= max(i_cid, i_ra, i_dec, i_zcmb, i_zhd, i_err):
             continue
         cid = parts[i_cid]
         err = float(parts[i_err])
         z_cmb = float(parts[i_zcmb])
+        z_hd = float(parts[i_zhd])
+        if z_hd > 0.023:
+            zhd_gt_023_rows += 1
+            zhd_gt_023_cids.add(cid)
         if z_cmb <= 0.001:
             continue
         if cid not in best or err < best[cid][0]:
@@ -299,6 +313,8 @@ def build_pantheon_sky_subset(pp_path: Path, n_stars: int = 360) -> tuple[list[f
         "subsetCount": n_stars,
         "catalogUniqueCount": total,
         "catalogRowCount": len(lines) - 1,
+        "zHdGt023Rows": zhd_gt_023_rows,
+        "zHdGt023UniqueCount": len(zhd_gt_023_cids),
         "zCmbMin": round(z_min, 5),
         "zCmbMax": round(z_max, 5),
         "cmbShellZ": 1090.0,
@@ -347,9 +363,9 @@ def main() -> int:
                 "omegaStatic": round(OMEGA_STATIC, 10),
             },
             "haloRecoilModel": {
-                "sourceLabel": "dwarf-halo-decay mean-field equations (sim/halo.py)",
+                "sourceLabel": "dwarf-halo-decay mean-field schematic (rate & kick from sim/halo.py)",
                 "sha256": sha256_short(halo_py),
-                "subsetNote": "Representative 480-particle subset sampled from V_max = 15 km/s dwarf-halo decay equations.",
+                "subsetNote": "Representative 480-particle mean-field schematic drawn from the decay rate (0.54/t) and recoil kick (55(t/T0)^(1/7) km/s) of sim/halo.py.",
                 **halo_meta,
             },
             "pantheonSkyCatalog": {
@@ -368,9 +384,10 @@ def main() -> int:
  * - SPIRAL_RUNGS: static core 2Gm/(rc^2) = 3/7, lambda = (-3 +/- i*sqrt(47))/4,
  *   RK4 sonic-horizon branches, and Rung 1-4 radial shell geometry (Rung 2-4 are
  *   unreviewed computer-assisted numerical estimates).
- * - HALO_RECOIL_SUBSET: representative 480-particle subset sampled from the
- *   V_max = 15 km/s dwarf-halo decay equations (rate 0.54/t, 55 km/s kick class
- *   vs 18 km/s surviving core envelope).
+ * - HALO_RECOIL_SUBSET: representative 480-particle mean-field schematic drawn
+ *   from the decay rate (0.54/t) and recoil kick (55*(t/T0)^(1/7) km/s) of
+ *   sim/halo.py (V_max = 15 km/s, r_max = 1.7357 kpc, NFW r_s = 0.8026 kpc,
+ *   18 km/s surviving core envelope).
  * - PANTHEON_SKY_SUBSET: 360 unique-CID Type Ia supernovae stratified across zCMB
  *   from Pantheon+SH0ES inside a schematic z = 1090 CMB reference shell.
  */

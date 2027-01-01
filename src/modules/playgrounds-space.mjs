@@ -159,12 +159,29 @@ function mountRadiationCollapse(pg) {
   let viewMode = "2d"; // "2d" | "3d"
   let glCtrl = null;
   let glLoading = false;
+  let userPaused = false;
   let viewBtns = null;
+  let pauseBtn = null;
+  let resetBtn = null;
 
   let modeBtns = null;
   let rungBtns = null;
   let kRange = null;
   let defectBtn = null;
+
+  function syncPauseResetBtns() {
+    const show3d = viewMode === "3d";
+    if (pauseBtn && pauseBtn.el) {
+      pauseBtn.el.hidden = !show3d;
+      pauseBtn.el.disabled = !show3d || Boolean(glCtrl && glCtrl.isFrozen && glCtrl.isFrozen());
+      pauseBtn.setPressed(userPaused);
+      pauseBtn.setLabels(userPaused ? "▶ Play" : "⏸ Pause", userPaused ? "▶ Reanudar" : "⏸ Pausar");
+    }
+    if (resetBtn && resetBtn.el) {
+      resetBtn.el.hidden = !show3d;
+      resetBtn.el.disabled = !show3d;
+    }
+  }
 
   function syncGlState() {
     if (glCtrl && glCtrl.ready) {
@@ -182,8 +199,8 @@ function mountRadiationCollapse(pg) {
     stageStack.setAttribute("data-space-view", viewMode);
     if (viewBtns) viewBtns.setValue(viewMode);
     const glAria = pg.L(
-      "Interactive 3D radiation collapse metric and sonic cone. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset.",
-      "Métrica 3D interactiva del colapso de radiación y cono sónico. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar."
+      "Interactive 3D radiation collapse metric and sonic cone. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset, Space to pause.",
+      "Métrica 3D interactiva del colapso de radiación y cono sónico. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar, Espacio para pausar."
     );
     glWrap.setAttribute("aria-label", glAria);
     if (viewMode === "3d") {
@@ -191,11 +208,12 @@ function mountRadiationCollapse(pg) {
         typeof window !== "undefined" &&
         window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced && !glCtrl) userPaused = true;
       glWrap.hidden = false;
       svg.classList.add("is-stage-inactive");
       if (glCtrl && glCtrl.ready) {
         syncGlState();
-        glCtrl.setPaused(Boolean(prefersReduced) || glCtrl.isFrozen());
+        glCtrl.setPaused(userPaused || Boolean(glCtrl.isFrozen && glCtrl.isFrozen()));
       } else if (!glLoading) {
         glLoading = true;
         import("./space-observatory.mjs")
@@ -207,13 +225,20 @@ function mountRadiationCollapse(pg) {
               kVal,
               rungIdx,
               defectMix: defectOn ? 0.05 : 0.0,
-              paused: Boolean(prefersReduced),
+              paused: userPaused,
+              onPauseChange: (p) => {
+                userPaused = Boolean(p);
+                syncPauseResetBtns();
+              },
               onFallback: () => {
                 applyViewMode("2d");
               },
             });
             if (!glCtrl.ready) {
               applyViewMode("2d");
+            } else {
+              userPaused = Boolean(glCtrl.isPaused());
+              syncPauseResetBtns();
             }
           })
           .catch(() => {
@@ -226,6 +251,7 @@ function mountRadiationCollapse(pg) {
       svg.classList.remove("is-stage-inactive");
       if (glCtrl && glCtrl.ready) glCtrl.setPaused(true);
     }
+    syncPauseResetBtns();
   }
 
   function updateControlsVisibility() {
@@ -577,6 +603,28 @@ function mountRadiationCollapse(pg) {
     },
   });
 
+  pauseBtn = pg.addButton({
+    labelEn: "⏸ Pause",
+    labelEs: "⏸ Pausar",
+    pressed: false,
+    onClick: () => {
+      if (!glCtrl || (glCtrl.isFrozen && glCtrl.isFrozen())) return;
+      userPaused = !glCtrl.isPaused();
+      glCtrl.setPaused(userPaused);
+      syncPauseResetBtns();
+    },
+  });
+
+  resetBtn = pg.addButton({
+    labelEn: "↺ Reset 3D",
+    labelEs: "↺ Reiniciar 3D",
+    onClick: () => {
+      if (glCtrl && glCtrl.ready) glCtrl.resetCamera();
+    },
+  });
+  pauseBtn.el.classList.add("tp-space-pill");
+  resetBtn.el.classList.add("tp-space-pill");
+
   modeBtns = pg.addToggleGroup({
     options: [
       { id: "stiffness", labelEn: "1 · Stiffness k", labelEs: "1 · Rigidez k" },
@@ -631,10 +679,11 @@ function mountRadiationCollapse(pg) {
 
   pg.onLangChange(() => {
     const glAria = pg.L(
-      "Interactive 3D radiation collapse metric and sonic cone. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset.",
-      "Métrica 3D interactiva del colapso de radiación y cono sónico. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar."
+      "Interactive 3D radiation collapse metric and sonic cone. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset, Space to pause.",
+      "Métrica 3D interactiva del colapso de radiación y cono sónico. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar, Espacio para pausar."
     );
     glWrap.setAttribute("aria-label", glAria);
+    syncPauseResetBtns();
     draw();
   });
   pg.onThemeChange(() => {
@@ -646,6 +695,534 @@ function mountRadiationCollapse(pg) {
   applyViewMode("2d");
 }
 
+// ---------- S.02: Lunar South Pole Base, Oxygen ISRU, Funicular Vaults & 1/6-g Mobility ----------
+
+export const G_MOON = 1.625;
+export const SIGMA_SB = 5.670374419e-8;
+export const F_O_ILMENITE = 15.999 / (55.845 + 47.867 + 3 * 15.999);
+
+export function computeLunarIsru({
+  o2Target = 10.0,
+  fIlm = 0.08,
+  etaRed = 0.45,
+  fOBulk = 0.43,
+  etaMre = 0.65,
+  etaIllum = 0.86,
+  etaRt = 0.55,
+} = {}) {
+  const yH2 = F_O_ILMENITE * fIlm * etaRed;
+  const yMre = fOBulk * etaMre;
+  const eThermRegKwh = (1050.0 * 1600.0 + 4.2e5) / 3.6e6;
+  const eMre = 12.8 + eThermRegKwh / Math.max(yMre, 1e-6);
+  const eH2 = 16.5 + 0.08 / Math.max(yH2, 1e-6);
+  const mRegH2 = o2Target / Math.max(yH2, 1e-6);
+  const mRegMre = o2Target / Math.max(yMre, 1e-6);
+  const pAvgMre = (o2Target * eMre) / 24.0;
+  const pSolarMre = (pAvgMre * (1.0 + (1.0 - etaIllum) * (1.0 / etaRt - 1.0))) / etaIllum;
+  return { fOIlmenite: F_O_ILMENITE, yH2, yMre, eThermRegKwh, eMre, eH2, mRegH2, mRegMre, pAvgMre, pSolarMre };
+}
+
+export function computeLunarVault({
+  rhoReg = 1800.0,
+  hReg = 2.5,
+  spanM = 8.0,
+  riseM = 3.2,
+  thicknessM = 0.72,
+  pHabKpa = 68.0,
+  bladderDecoupled = true,
+  asymEccRatio = 0.08,
+} = {}) {
+  const shieldGCm2 = (rhoReg * hReg) / 10.0;
+  const qRegKpa = (rhoReg * G_MOON * hReg) / 1000.0;
+  const h0KnM = (qRegKpa * spanM * spanM) / (8.0 * riseM);
+  const netUpliftKpa = bladderDecoupled ? 0.0 : pHabKpa - qRegKpa;
+  const eccM = asymEccRatio * thicknessM;
+  const kernLimitM = thicknessM / 6.0;
+  return { shieldGCm2, qRegKpa, h0KnM, netUpliftKpa, eccM, kernLimitM, middleThirdOk: Math.abs(eccM) <= kernLimitM + 1e-12 };
+}
+
+export function computeLunarFarming({
+  crewN = 4,
+  canopyM2 = 160.0,
+  o2RateG = 21.0,
+  kcalRate = 48.0,
+  ledWm2 = 260.0,
+  tRadK = 285.0,
+  tSinkK = 95.0,
+  fSpace = 0.72,
+  epsRad = 0.90,
+  etaFin = 0.85,
+  bioEnthalpyW = 340.0,
+} = {}) {
+  const o2Closure = Math.min(1.0, ((canopyM2 * o2RateG) / 1000.0) / Math.max(crewN * 0.84, 1e-6));
+  const kcalClosure = Math.min(1.0, (canopyM2 * kcalRate) / Math.max(crewN * 2400.0, 1e-6));
+  const pLedW = canopyM2 * ledWm2;
+  const qRejW = Math.max(0.0, pLedW + crewN * 120.0 - bioEnthalpyW);
+  const fluxWm2 = etaFin * fSpace * epsRad * SIGMA_SB * (Math.pow(tRadK, 4) - Math.pow(tSinkK, 4));
+  const aRadM2 = qRejW / Math.max(fluxWm2, 1e-6);
+  return { o2Closure, kcalClosure, pLedKw: pLedW / 1000.0, qRejKw: qRejW / 1000.0, fluxWm2, aRadM2 };
+}
+
+export function computeLunarMobility({
+  massKg = 1600.0,
+  nWheels = 4,
+  wheelBM = 0.40,
+  wheelRM = 0.52,
+  slopeDeg = 10.0,
+  crestRM = 28.0,
+  speedMs = 3.0,
+  slip = 0.15,
+  hopV0 = 6.0,
+  hopDeg = 35.0,
+} = {}) {
+  const th = (slopeDeg * Math.PI) / 180.0;
+  const phi = (32.0 * Math.PI) / 180.0;
+  const kPhi = 8.2e5;
+  const cPa = 650.0;
+  const kShear = 0.025;
+  const vCrit = Math.sqrt(Math.max(0.0, G_MOON * crestRM * Math.cos(th)));
+  const nWheel = Math.max(0.0, (massKg / nWheels) * (G_MOON * Math.cos(th) - (speedMs * speedMs) / Math.max(crestRM, 1e-3)));
+  // Bekker n = 1 parabolic contact-arc integral: N_w = (2/3) b k_phi sqrt(2 R) z_0^(3/2)
+  const denom = Math.max(1.0, (2.0 / 3.0) * kPhi * wheelBM * Math.sqrt(2.0 * wheelRM));
+  const z0M = nWheel > 0.0 ? Math.pow(nWheel / denom, 2.0 / 3.0) : 0.0;
+  const rC = (wheelBM * kPhi * z0M * z0M) / 2.0;
+  const contactL = Math.sqrt(Math.max(0.0, 2.0 * wheelRM * z0M));
+  const aContact = wheelBM * contactL;
+  const jh = contactL > 0.0 ? 1.0 - (kShear / Math.max(slip * contactL, 1e-6)) * (1.0 - Math.exp(-(slip * contactL) / kShear)) : 0.0;
+  const thrust = (aContact * cPa + nWheel * Math.tan(phi)) * Math.max(0.0, jh);
+  const dpTotalN = nWheels * (thrust - rC) - massKg * G_MOON * Math.sin(th);
+  const dHopM = (hopV0 * hopV0 * Math.sin((2.0 * hopDeg * Math.PI) / 180.0)) / G_MOON;
+  return { vCrit, nWheel, z0M, rC, dpTotalN, dHopM };
+}
+
+function mountLunarBase(pg) {
+  let tab = "isru"; // "isru" | "vault" | "farm" | "mobility"
+  let o2Target = 10.0;
+  let hReg = 2.5;
+  let pHabKpa = 68.0;
+  let canopyM2 = 160.0;
+  let speedMs = 3.0;
+  let defectOn = false;
+  let viewMode = "2d";
+  let userPaused = false;
+  let glCtrl = null;
+  let glLoading = false;
+
+  const stageStack = document.createElement("div");
+  stageStack.className = "tp-space-stage-stack tp-space-pg-stack";
+  const svg = svgEl("svg", {
+    class: "tp-space-svg-stage",
+    viewBox: `0 0 ${VW} ${VH}`,
+    role: "img",
+    "aria-label": "Interactive lunar base parametric engineering chart",
+  });
+  const glWrap = document.createElement("div");
+  glWrap.className = "tp-space-gl-wrap";
+  glWrap.setAttribute("tabindex", "0");
+  glWrap.setAttribute("role", "region");
+  glWrap.hidden = true;
+  const glCanvas = document.createElement("canvas");
+  glCanvas.className = "tp-space-gl-canvas";
+  glCanvas.setAttribute("width", String(VW));
+  glCanvas.setAttribute("height", String(VH));
+  glWrap.appendChild(glCanvas);
+  stageStack.appendChild(svg);
+  stageStack.appendChild(glWrap);
+  pg.svgHost.replaceChildren(stageStack);
+
+  let viewBtns = null;
+  let pauseBtn = null;
+  let resetBtn = null;
+  let tabBtns = null;
+  let o2Range = null;
+  let hRange = null;
+  let canopyRange = null;
+  let speedRange = null;
+  let defectBtn = null;
+
+  function syncPauseResetBtns() {
+    const show3d = viewMode === "3d";
+    if (pauseBtn && pauseBtn.el) {
+      pauseBtn.el.hidden = !show3d;
+      pauseBtn.el.disabled = !show3d || Boolean(glCtrl && glCtrl.isFrozen && glCtrl.isFrozen());
+      pauseBtn.setPressed(userPaused);
+      pauseBtn.setLabels(userPaused ? "▶ Play" : "⏸ Pause", userPaused ? "▶ Reanudar" : "⏸ Pausar");
+    }
+    if (resetBtn && resetBtn.el) {
+      resetBtn.el.hidden = !show3d;
+      resetBtn.el.disabled = !show3d;
+    }
+  }
+
+  function syncGlState() {
+    if (glCtrl && glCtrl.ready) {
+      glCtrl.setState({
+        mode: 3,
+        kVal: Math.max(0.05, Math.min(1.0, canopyM2 / 260.0)),
+        rungIdx: Math.round(speedMs),
+        defectMix: defectOn ? 0.05 : 0.0,
+      });
+    }
+  }
+
+  function syncAriaLabels() {
+    const tabLabelEn =
+      tab === "isru" ? "oxygen ISRU" : tab === "vault" ? "funicular vault" : tab === "farm" ? "farming and radiators" : "1/6-g mobility";
+    const tabLabelEs =
+      tab === "isru" ? "oxígeno ISRU" : tab === "vault" ? "bóveda funicular" : tab === "farm" ? "cultivo y radiadores" : "movilidad 1/6 g";
+    svg.setAttribute(
+      "aria-label",
+      pg.L(
+        `Interactive lunar base parametric engineering chart, tab ${tabLabelEn}`,
+        `Gráfica paramétrica interactiva de base lunar, pestaña ${tabLabelEs}`
+      )
+    );
+    glWrap.setAttribute(
+      "aria-label",
+      pg.L(
+        "Interactive 3D lunar base and 1/6-g rover concept. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset, Space to pause.",
+        "Concepto 3D interactivo de base lunar y vehículo 1/6 g. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar, Espacio para pausar."
+      )
+    );
+  }
+
+  function applyViewMode(next) {
+    viewMode = next === "3d" ? "3d" : "2d";
+    stageStack.setAttribute("data-space-view", viewMode);
+    if (viewBtns) viewBtns.setValue(viewMode);
+    syncAriaLabels();
+    if (viewMode === "3d") {
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced && !glCtrl) userPaused = true;
+      glWrap.hidden = false;
+      svg.classList.add("is-stage-inactive");
+      if (glCtrl && glCtrl.ready) {
+        syncGlState();
+        glCtrl.setPaused(userPaused || Boolean(glCtrl.isFrozen && glCtrl.isFrozen()));
+      } else if (!glLoading) {
+        glLoading = true;
+        import("./space-observatory.mjs")
+          .then((mod) => {
+            glLoading = false;
+            if (viewMode !== "3d" || !glWrap.isConnected) return;
+            glCtrl = mod.mountSpaceObservatory(glWrap, {
+              mode: 3,
+              kVal: canopyM2 / 260.0,
+              defectMix: defectOn ? 0.05 : 0.0,
+              paused: userPaused,
+              pitch: 0.36,
+              zoom: 4.5,
+              onPauseChange: (p) => {
+                userPaused = Boolean(p);
+                syncPauseResetBtns();
+              },
+              onFallback: () => applyViewMode("2d"),
+            });
+            if (!glCtrl.ready) applyViewMode("2d");
+            else {
+              userPaused = Boolean(glCtrl.isPaused());
+              syncPauseResetBtns();
+            }
+          })
+          .catch(() => {
+            glLoading = false;
+            applyViewMode("2d");
+          });
+      }
+    } else {
+      glWrap.hidden = true;
+      svg.classList.remove("is-stage-inactive");
+      if (glCtrl && glCtrl.ready) glCtrl.setPaused(true);
+    }
+    syncPauseResetBtns();
+  }
+
+  function updateVisibility() {
+    if (o2Range?.input?.parentElement) o2Range.input.parentElement.hidden = tab !== "isru";
+    if (hRange?.input?.parentElement) hRange.input.parentElement.hidden = tab !== "vault";
+    if (defectBtn?.el) defectBtn.el.hidden = tab !== "vault";
+    if (canopyRange?.input?.parentElement) canopyRange.input.parentElement.hidden = tab !== "farm";
+    if (speedRange?.input?.parentElement) speedRange.input.parentElement.hidden = tab !== "mobility";
+  }
+
+  function draw() {
+    const pal = pg.pal;
+    const es = pg.isEs();
+    svg.replaceChildren();
+    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: VW, height: VH, fill: pal.bg }));
+    syncAriaLabels();
+
+    if (tab === "isru") {
+      const r = computeLunarIsru({ o2Target });
+      buildPanel(svg, 20, 20, 440, 340, es ? "OXÍGENO ISRU · ENERGÍA Y EXCAVACIÓN DIARIA" : "OXYGEN ISRU · ENERGY & DAILY EXCAVATION", pal);
+      const bars = [
+        [es ? "MRE (silicatos)" : "MRE (silicates)", r.eMre, pal.prussian, `${r.eMre.toFixed(1)} kWh/kg`],
+        [es ? "H₂ (ilmenita 8%)" : "H₂ (8% ilmenite)", r.eH2, pal.sienna, `${r.eH2.toFixed(1)} kWh/kg`],
+      ];
+      bars.forEach(([lbl, val, col, txt], i) => {
+        const y = 104 + i * 94;
+        const w = Math.min(310, (val / 45.0) * 310);
+        svg.appendChild(svgEl("text", { x: 40, y: y - 10, fill: pal.ink, "font-size": 11, "font-weight": 700, "font-family": pal.fontMono }, lbl));
+        svg.appendChild(svgEl("rect", { x: 40, y, width: 310, height: 28, fill: pal.deep }));
+        svg.appendChild(svgEl("rect", { x: 40, y, width: w, height: 28, fill: col }));
+        svg.appendChild(svgEl("text", { x: 360, y: y + 18, fill: pal.ink, "font-size": 10, "font-family": pal.fontMono }, txt));
+      });
+      svg.appendChild(svgEl("text", { x: 40, y: 292, fill: pal.slate, "font-size": 10, "font-family": pal.fontMono },
+        `${es ? "Fracción O ilmenita" : "FeTiO₃ O fraction"}: ${(r.fOIlmenite * 100).toFixed(3)}% (15.999 / 151.709)`));
+      svg.appendChild(svgEl("text", { x: 40, y: 316, fill: pal.verdigris, "font-size": 11, "font-weight": 700, "font-family": pal.fontMono },
+        `${es ? "Arreglo solar polar (86% sol)" : "Polar solar array (86% sun)"}: ${r.pSolarMre.toFixed(2)} kW`));
+
+      buildPanel(svg, 476, 20, 264, 340, es ? "MASA DE REGOLITO / DÍA" : "REGOLITH EXCAVATION / DAY", pal);
+      const maxM = Math.max(200, r.mRegH2);
+      const mh1 = Math.min(200, (r.mRegMre / maxM) * 200);
+      const mh2 = Math.min(200, (r.mRegH2 / maxM) * 200);
+      svg.appendChild(svgEl("rect", { x: 526, y: 276 - mh1, width: 58, height: Math.max(4, mh1), fill: pal.prussian }));
+      svg.appendChild(svgEl("rect", { x: 626, y: 276 - mh2, width: 58, height: Math.max(4, mh2), fill: pal.sienna }));
+      svg.appendChild(svgEl("text", { x: 555, y: 296, "text-anchor": "middle", fill: pal.ink, "font-size": 10, "font-family": pal.fontMono }, "MRE"));
+      svg.appendChild(svgEl("text", { x: 655, y: 296, "text-anchor": "middle", fill: pal.ink, "font-size": 10, "font-family": pal.fontMono }, "H₂"));
+      svg.appendChild(svgEl("text", { x: 555, y: 268 - mh1, "text-anchor": "middle", fill: pal.ink, "font-size": 9, "font-family": pal.fontMono }, `${r.mRegMre.toFixed(0)} kg`));
+      svg.appendChild(svgEl("text", { x: 655, y: 268 - mh2, "text-anchor": "middle", fill: pal.ink, "font-size": 9, "font-family": pal.fontMono }, `${r.mRegH2.toFixed(0)} kg`));
+      pg.setReadout([
+        ["O₂ target", "Meta O₂", `${o2Target.toFixed(1)} kg/d`, ""],
+        ["MRE regolith", "Regolito MRE", `${r.mRegMre.toFixed(1)} kg/d`, "good"],
+        ["H₂ regolith", "Regolito H₂", `${r.mRegH2.toFixed(0)} kg/d`, ""],
+        ["Polar solar", "Solar polar", `${r.pSolarMre.toFixed(2)} kW`, ""],
+      ]);
+      pg.setInsight(
+        `For ${o2Target.toFixed(1)} kg O₂/day, bulk silicate MRE excavates ${r.mRegMre.toFixed(1)} kg/day (${r.eMre.toFixed(1)} kWh/kg O₂, ${r.pSolarMre.toFixed(2)} kW polar solar at 86% illumination) vs ${r.mRegH2.toFixed(0)} kg/day for 8% ilmenite H₂ reduction.`,
+        `Para ${o2Target.toFixed(1)} kg O₂/día, MRE excava ${r.mRegMre.toFixed(1)} kg/día (${r.eMre.toFixed(1)} kWh/kg O₂, ${r.pSolarMre.toFixed(2)} kW solares al 86% de sol) frente a ${r.mRegH2.toFixed(0)} kg/día con reducción H₂ al 8% de ilmenita.`
+      );
+    } else if (tab === "vault") {
+      const v = computeLunarVault({ hReg, pHabKpa, bladderDecoupled: !defectOn, asymEccRatio: defectOn ? 0.28 : 0.08 });
+      buildPanel(svg, 20, 20, 720, 340, es ? "BÓVEDA FUNICULAR · PARADOJA DE LEVANTAMIENTO 1/6 g" : "FUNICULAR VAULT · 1/6-g UPLIFT PARADOX & SHIELD", pal);
+      // Draw parabolic arch + inner bladder + thrust line
+      let outerD = "", innerD = "", thrustD = "";
+      for (let i = 0; i <= 40; i++) {
+        const u = -1 + 2 * (i / 40);
+        const ax = 260 + u * 185;
+        const yIn = 278 - 140 * (1 - u * u);
+        const yOut = yIn - (20 + hReg * 10);
+        const yTh = yIn - (12 + hReg * 4.5 + (defectOn ? 24.0 * u * (1 - 0.15 * u * u) - 8.0 : 0.0));
+        outerD += `${i === 0 ? "M" : "L"}${ax.toFixed(1)},${yOut.toFixed(1)} `;
+        innerD += `${i === 0 ? "M" : "L"}${ax.toFixed(1)},${yIn.toFixed(1)} `;
+        thrustD += `${i === 0 ? "M" : "L"}${ax.toFixed(1)},${yTh.toFixed(1)} `;
+      }
+      svg.appendChild(svgEl("path", { d: outerD, fill: "none", stroke: pal.slate, "stroke-width": 10 }));
+      svg.appendChild(svgEl("path", { d: innerD, fill: "none", stroke: defectOn ? pal.minium : pal.prussian, "stroke-width": 3.5 }));
+      svg.appendChild(svgEl("path", { d: thrustD, fill: "none", stroke: defectOn ? pal.minium : pal.verdigris, "stroke-width": 2.2, "stroke-dasharray": "6 4" }));
+      svg.appendChild(svgEl("line", { x1: 42, y1: 278, x2: 478, y2: 278, stroke: pal.ruleStrong, "stroke-width": 1.6 }));
+
+      // Pressure comparison bars on right
+      const barBase = 278;
+      const hRegPx = Math.min(180, (v.qRegKpa / 80.0) * 180);
+      const hHabPx = Math.min(180, (pHabKpa / 80.0) * 180);
+      svg.appendChild(svgEl("rect", { x: 525, y: barBase - hRegPx, width: 64, height: Math.max(4, hRegPx), fill: pal.verdigris }));
+      svg.appendChild(svgEl("rect", { x: 618, y: barBase - hHabPx, width: 64, height: Math.max(4, hHabPx), fill: defectOn ? pal.minium : pal.sienna }));
+      svg.appendChild(svgEl("text", { x: 557, y: barBase + 16, "text-anchor": "middle", fill: pal.ink, "font-size": 10, "font-family": pal.fontMono }, "q_reg"));
+      svg.appendChild(svgEl("text", { x: 650, y: barBase + 16, "text-anchor": "middle", fill: pal.ink, "font-size": 10, "font-family": pal.fontMono }, "P_hab"));
+      svg.appendChild(svgEl("text", { x: 557, y: barBase - hRegPx - 6, "text-anchor": "middle", fill: pal.ink, "font-size": 10, "font-family": pal.fontMono }, `${v.qRegKpa.toFixed(2)} kPa`));
+      svg.appendChild(svgEl("text", { x: 650, y: barBase - hHabPx - 6, "text-anchor": "middle", fill: pal.ink, "font-size": 10, "font-family": pal.fontMono }, `${pHabKpa.toFixed(0)} kPa`));
+      svg.appendChild(svgEl("text", { x: 42, y: 326, fill: defectOn ? pal.minium : pal.verdigris, "font-size": 11, "font-weight": 700, "font-family": pal.fontMono },
+        defectOn
+          ? (es ? `FALLA: empuje neto = +${v.netUpliftKpa.toFixed(2)} kPa · |e|=${v.eccM.toFixed(3)} m > t/6` : `BLOWOUT: net uplift = +${v.netUpliftKpa.toFixed(2)} kPa · |e|=${v.eccM.toFixed(3)} m > t/6`)
+          : (es ? `DESACOPLADA: blindaje Σ = ${v.shieldGCm2.toFixed(0)} g/cm² · |e|=${v.eccM.toFixed(3)} m ≤ t/6` : `DECOUPLED: shield Σ = ${v.shieldGCm2.toFixed(0)} g/cm² · |e|=${v.eccM.toFixed(3)} m ≤ t/6`)));
+      pg.setReadout([
+        ["Shield Σ", "Blindaje Σ", `${v.shieldGCm2.toFixed(0)} g/cm²`, "good"],
+        ["Overburden q", "Sobrecarga q", `${v.qRegKpa.toFixed(2)} kPa`, ""],
+        ["Net uplift", "Empuje neto", `${v.netUpliftKpa.toFixed(2)} kPa`, defectOn ? "bad" : "good"],
+        ["Kern |e| ≤ t/6", "Núcleo |e| ≤ t/6", v.middleThirdOk ? "OK" : "FAIL", defectOn ? "bad" : "good"],
+      ]);
+      pg.setInsight(
+        defectOn
+          ? `Without bladder decoupling, ${pHabKpa.toFixed(0)} kPa cabin pressure overwhelms ${v.qRegKpa.toFixed(2)} kPa regolith weight (+${v.netUpliftKpa.toFixed(2)} kPa net tensile uplift) while eccentricity breaches t/6.`
+          : `At h = ${hReg.toFixed(1)} m (Σ = ${v.shieldGCm2.toFixed(0)} g/cm²), separating the inner tensile bladder keeps the outer funicular regolith arch purely compressive inside Heyman's middle-third kern.`,
+        defectOn
+          ? `Sin vejiga desacoplada, ${pHabKpa.toFixed(0)} kPa vencen los ${v.qRegKpa.toFixed(2)} kPa de regolito (+${v.netUpliftKpa.toFixed(2)} kPa de levantamiento neto) y la excentricidad rebasa t/6.`
+          : `Con h = ${hReg.toFixed(1)} m (Σ = ${v.shieldGCm2.toFixed(0)} g/cm²), separar la vejiga interior mantiene la bóveda funicular en compresión pura dentro del tercio medio de Heyman.`
+      );
+    } else if (tab === "farm") {
+      const f = computeLunarFarming({ canopyM2 });
+      buildPanel(svg, 20, 20, 720, 340, es ? "INVERNADERO CERRADO · CIERRE Y RADIADOR EN VACÍO" : "BIOREGENERATIVE VAULT · CLOSURE & VACUUM RADIATORS", pal);
+      const rows = [
+        [es ? "Cierre O₂ (4 trip.)" : "O₂ closure (4 crew)", f.o2Closure, pal.verdigris, `${(f.o2Closure * 100).toFixed(0)}%`],
+        [es ? "Cierre calórico" : "Caloric closure", f.kcalClosure, pal.prussian, `${(f.kcalClosure * 100).toFixed(0)}%`],
+        [es ? "Área radiador (m²)" : "Radiator area (m²)", Math.min(1, f.aRadM2 / 360), pal.sienna, `${f.aRadM2.toFixed(1)} m²`],
+      ];
+      rows.forEach(([lbl, frac, col, valStr], i) => {
+        const y = 98 + i * 74;
+        svg.appendChild(svgEl("text", { x: 46, y: y - 10, fill: pal.ink, "font-size": 11, "font-weight": 700, "font-family": pal.fontMono }, lbl));
+        svg.appendChild(svgEl("rect", { x: 46, y, width: 540, height: 28, fill: pal.deep }));
+        svg.appendChild(svgEl("rect", { x: 46, y, width: Math.max(4, frac * 540), height: 28, fill: col }));
+        svg.appendChild(svgEl("text", { x: 598, y: y + 19, fill: pal.ink, "font-size": 11, "font-family": pal.fontMono }, valStr));
+      });
+      svg.appendChild(svgEl("text", { x: 46, y: 318, fill: pal.slate, "font-size": 10, "font-family": pal.fontMono },
+        `${es ? "Calor total a rechazar" : "Heat rejected"}: ${f.qRejKw.toFixed(2)} kW · LED: ${f.pLedKw.toFixed(2)} kW · ${es ? "Flujo radiador" : "Radiator flux"}: ${f.fluxWm2.toFixed(1)} W/m²`));
+      pg.setReadout([
+        ["Canopy", "Dosel", `${canopyM2.toFixed(0)} m²`, ""],
+        ["O₂ closure", "Cierre O₂", `${(f.o2Closure * 100).toFixed(0)}%`, f.o2Closure >= 0.99 ? "good" : ""],
+        ["Q rejected", "Calor Q", `${f.qRejKw.toFixed(1)} kW`, ""],
+        ["Radiator area", "Área radiador", `${f.aRadM2.toFixed(1)} m²`, ""],
+      ]);
+      pg.setInsight(
+        `Internal condensation traps transpiration latent heat inside the loop, so ${canopyM2.toFixed(0)} m² of LED canopy requires rejecting ${f.qRejKw.toFixed(1)} kW across ${f.aRadM2.toFixed(1)} m² of vacuum radiators (flux ${f.fluxWm2.toFixed(1)} W/m² at F_space = 0.72).`,
+        `La condensación interna retiene el calor latente de transpiración, así que ${canopyM2.toFixed(0)} m² de cultivo requieren rechazar ${f.qRejKw.toFixed(1)} kW con ${f.aRadM2.toFixed(1)} m² de radiadores en vacío (flujo ${f.fluxWm2.toFixed(1)} W/m²).`
+      );
+    } else {
+      const m = computeLunarMobility({ speedMs });
+      buildPanel(svg, 20, 20, 720, 340, es ? "MOVILIDAD 1/6 g · DESCARGA EN CRESTA Y TRACCIÓN" : "1/6-g MOBILITY · CREST UNLOADING & LIFT-OFF SPEED", pal);
+      const px = 76, py = 74, pw = 610, ph = 200;
+      const vMax = 8.0;
+      const mx = (v) => px + (v / vMax) * pw;
+      const my = (n) => py + ph - Math.max(0, Math.min(1, n / 700.0)) * ph;
+      let pathD = "";
+      for (let i = 0; i <= 80; i++) {
+        const vv = (i / 80) * vMax;
+        const mm = computeLunarMobility({ speedMs: vv });
+        pathD += `${i === 0 ? "M" : "L"}${mx(vv).toFixed(1)},${my(mm.nWheel).toFixed(1)} `;
+      }
+      svg.appendChild(svgEl("line", { x1: px, y1: py + ph, x2: px + pw, y2: py + ph, stroke: pal.ruleStrong, "stroke-width": 1.4 }));
+      svg.appendChild(svgEl("line", { x1: px, y1: py, x2: px, y2: py + ph, stroke: pal.ruleStrong, "stroke-width": 1.4 }));
+      svg.appendChild(svgEl("path", { d: pathD, fill: "none", stroke: pal.prussian, "stroke-width": 2.8 }));
+      const xc = mx(m.vCrit);
+      svg.appendChild(svgEl("line", { x1: xc, y1: py, x2: xc, y2: py + ph, stroke: pal.minium, "stroke-width": 1.6, "stroke-dasharray": "5 4" }));
+      svg.appendChild(svgEl("text", { x: xc - 6, y: py + 16, "text-anchor": "end", fill: pal.minium, "font-size": 10, "font-weight": 700, "font-family": pal.fontMono }, `v_crit = ${m.vCrit.toFixed(2)} m/s`));
+      svg.appendChild(svgEl("circle", { cx: mx(speedMs), cy: my(m.nWheel), r: 5.5, fill: m.nWheel <= 0 ? pal.minium : pal.verdigris, stroke: pal.card, "stroke-width": 1.5 }));
+      svg.appendChild(svgEl("text", { x: px, y: 318, fill: pal.ink, "font-size": 11, "font-family": pal.fontMono },
+        `${es ? "Carga/rueda" : "Normal/wheel"}: ${m.nWheel.toFixed(1)} N · ${es ? "Hundimiento" : "Sinkage"}: ${(m.z0M * 1000).toFixed(1)} mm · ${es ? "Salto balístico" : "Ballistic hop"}: ${m.dHopM.toFixed(1)} m`));
+      pg.setReadout([
+        ["Speed v", "Velocidad v", `${speedMs.toFixed(2)} m/s`, ""],
+        ["Lift-off v_crit", "Despegue v_crit", `${m.vCrit.toFixed(2)} m/s`, ""],
+        ["Wheel load", "Carga rueda", `${m.nWheel.toFixed(0)} N`, m.nWheel <= 0 ? "bad" : "good"],
+        ["Hop range", "Alcance salto", `${m.dHopM.toFixed(1)} m`, ""],
+      ]);
+      pg.setInsight(
+        m.nWheel <= 0
+          ? `At ${speedMs.toFixed(2)} m/s (>= v_crit ${m.vCrit.toFixed(2)} m/s), the wheel lifts off the R = 28 m crest and rolling traction drops to zero.`
+          : `At ${speedMs.toFixed(2)} m/s on a 10° crest, each wheel holds ${m.nWheel.toFixed(0)} N (sinkage ${(m.z0M * 1000).toFixed(1)} mm). Lift-off occurs at v_crit = ${m.vCrit.toFixed(2)} m/s; a 6 m/s hop covers ${m.dHopM.toFixed(1)} m.`,
+        m.nWheel <= 0
+          ? `A ${speedMs.toFixed(2)} m/s (>= v_crit ${m.vCrit.toFixed(2)} m/s), la rueda despega de la cresta R = 28 m y la tracción cae a cero.`
+          : `A ${speedMs.toFixed(2)} m/s en pendiente de 10°, cada rueda carga ${m.nWheel.toFixed(0)} N (hundimiento ${(m.z0M * 1000).toFixed(1)} mm). Despega en v_crit = ${m.vCrit.toFixed(2)} m/s; un salto de 6 m/s cubre ${m.dHopM.toFixed(1)} m.`
+      );
+    }
+    syncGlState();
+  }
+
+  pg.clearBar();
+  viewBtns = pg.addToggleGroup({
+    options: [
+      { id: "2d", labelEn: "2D Engineering Charts", labelEs: "Gráficas 2D" },
+      { id: "3d", labelEn: "3D Lunar Base & Rover CAD", labelEs: "Base Lunar y Vehículo 3D" },
+    ],
+    value: viewMode,
+    onChange: (next) => applyViewMode(next),
+  });
+  pauseBtn = pg.addButton({
+    labelEn: "⏸ Pause",
+    labelEs: "⏸ Pausar",
+    pressed: false,
+    onClick: () => {
+      if (!glCtrl || (glCtrl.isFrozen && glCtrl.isFrozen())) return;
+      userPaused = !glCtrl.isPaused();
+      glCtrl.setPaused(userPaused);
+      syncPauseResetBtns();
+    },
+  });
+  resetBtn = pg.addButton({
+    labelEn: "↺ Reset 3D",
+    labelEs: "↺ Reiniciar 3D",
+    onClick: () => {
+      if (glCtrl && glCtrl.ready) glCtrl.resetCamera();
+    },
+  });
+  pauseBtn.el.classList.add("tp-space-pill");
+  resetBtn.el.classList.add("tp-space-pill");
+  tabBtns = pg.addToggleGroup({
+    options: [
+      { id: "isru", labelEn: "1 · Oxygen ISRU", labelEs: "1 · Oxígeno ISRU" },
+      { id: "vault", labelEn: "2 · Funicular Vault", labelEs: "2 · Bóveda Funicular" },
+      { id: "farm", labelEn: "3 · Farming & Radiators", labelEs: "3 · Cultivo y Radiadores" },
+      { id: "mobility", labelEn: "4 · 1/6-g Mobility", labelEs: "4 · Movilidad 1/6 g" },
+    ],
+    value: tab,
+    onChange: (next) => {
+      tab = next;
+      updateVisibility();
+      draw();
+    },
+  });
+  o2Range = pg.addRange({
+    labelEn: "O₂ target (kg/day)",
+    labelEs: "Meta O₂ (kg/día)",
+    min: 2,
+    max: 40,
+    step: 1,
+    value: o2Target,
+    formatValue: (v) => v.toFixed(0),
+    onInput: (v) => { o2Target = v; draw(); },
+  });
+  hRange = pg.addRange({
+    labelEn: "Regolith cover h (m)",
+    labelEs: "Cobertura h (m)",
+    min: 0.5,
+    max: 5.0,
+    step: 0.1,
+    value: hReg,
+    formatValue: (v) => v.toFixed(1),
+    onInput: (v) => { hReg = v; draw(); },
+  });
+  defectBtn = pg.addButton({
+    labelEn: "Decoupled inner pressure bladder",
+    labelEs: "Vejiga interior desacoplada",
+    pressed: false,
+    onClick: () => {
+      defectOn = !defectOn;
+      defectBtn.setPressed(defectOn);
+      defectBtn.setLabels(
+        defectOn ? "Defect: undecoupled cabin uplift" : "Decoupled inner pressure bladder",
+        defectOn ? "Defecto: levantamiento sin vejiga" : "Vejiga interior desacoplada"
+      );
+      draw();
+    },
+  });
+  canopyRange = pg.addRange({
+    labelEn: "Crop canopy (m²)",
+    labelEs: "Área cultivo (m²)",
+    min: 20,
+    max: 260,
+    step: 10,
+    value: canopyM2,
+    formatValue: (v) => v.toFixed(0),
+    onInput: (v) => { canopyM2 = v; draw(); },
+  });
+  speedRange = pg.addRange({
+    labelEn: "Crest speed (m/s)",
+    labelEs: "Velocidad cresta (m/s)",
+    min: 0.0,
+    max: 7.5,
+    step: 0.25,
+    value: speedMs,
+    formatValue: (v) => v.toFixed(2),
+    onInput: (v) => { speedMs = v; draw(); },
+  });
+
+  pg.onLangChange(() => {
+    syncAriaLabels();
+    syncPauseResetBtns();
+    draw();
+  });
+  pg.onThemeChange(() => {
+    draw();
+    if (glCtrl && glCtrl.ready) glCtrl.redraw();
+  });
+  updateVisibility();
+  draw();
+  applyViewMode("2d");
+}
+
 export const PLAYGROUNDS = {
   "radiation-collapse-spiral-ladder": mountRadiationCollapse,
+  "lunar-base-oxygen-vaults-mobility": mountLunarBase,
 };

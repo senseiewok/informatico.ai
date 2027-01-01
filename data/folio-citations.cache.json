@@ -583,6 +583,14 @@
     "title": "Impact of radiative cooling on the energy performance of courtyards in Mediterranean climate",
     "year": 2024
   },
+  "doi:10.1007/s12567-024-00540-4": {
+    "fetched": "2027-01-01",
+    "first_author": "Akisheva",
+    "found": true,
+    "journal": "CEAS Space Journal",
+    "title": "Regolith-based lunar habitats: an engineering approach to radiation shielding",
+    "year": 2024
+  },
   "doi:10.1007/s41468-021-00071-5": {
     "fetched": "2026-11-24",
     "first_author": "Bauer",
@@ -735,6 +743,22 @@
     "title": "On a class of O(n2) problems in computational geometry",
     "year": 1995
   },
+  "doi:10.1016/j.actaastro.2013.07.034": {
+    "fetched": "2027-01-01",
+    "first_author": "Cesaretti",
+    "found": true,
+    "journal": "Acta Astronautica",
+    "title": "Building components for an outpost on the Lunar soil by means of a novel 3D printing technology",
+    "year": 2014
+  },
+  "doi:10.1016/j.actaastro.2018.06.063": {
+    "fetched": "2027-01-01",
+    "first_author": "Meurisse",
+    "found": true,
+    "journal": "Acta Astronautica",
+    "title": "Solar 3D printing of lunar regolith",
+    "year": 2018
+  },
   "doi:10.1016/j.addr.2008.11.002": {
     "fetched": "2026-11-04",
     "first_author": "Lai",
@@ -758,6 +782,14 @@
     "journal": "Applied Energy",
     "title": "Time-optimal gearshift and energy management strategies for a hybrid electric race car",
     "year": 2021
+  },
+  "doi:10.1016/j.asr.2016.01.006": {
+    "fetched": "2027-01-01",
+    "first_author": "Schreiner",
+    "found": true,
+    "journal": "Advances in Space Research",
+    "title": "A parametric sizing model for Molten Regolith Electrolysis reactors to produce oxygen on the Moon",
+    "year": 2016
   },
   "doi:10.1016/j.autcon.2003.08.012": {
     "fetched": "2026-11-14",
@@ -1039,6 +1071,14 @@
     "title": "On the Bures–Wasserstein distance between positive definite matrices",
     "year": 2019
   },
+  "doi:10.1016/j.icarus.2010.10.030": {
+    "fetched": "2027-01-01",
+    "first_author": "Mazarico",
+    "found": true,
+    "journal": "Icarus",
+    "title": "Illumination conditions of the lunar polar regions using LOLA topography",
+    "year": 2011
+  },
   "doi:10.1016/j.ijheatmasstransfer.2013.10.022": {
     "fetched": "2026-12-24",
     "first_author": "Cabezas-Gómez",
@@ -1119,6 +1159,14 @@
     "title": "Enhancing visual comfort with Miura-ori-based responsive facade model",
     "year": 2023
   },
+  "doi:10.1016/j.jterra.2010.04.001": {
+    "fetched": "2027-01-01",
+    "first_author": "Nakashima",
+    "found": true,
+    "journal": "Journal of Terramechanics",
+    "title": "Discrete element method analysis of single wheel performance for a small lunar rover on sloped terrain",
+    "year": 2010
+  },
   "doi:10.1016/j.matpur.2009.01.013": {
     "fetched": "2026-11-13",
     "first_author": "Golse",
@@ -1134,6 +1182,14 @@
     "journal": "Physics of Life Reviews",
     "title": "Consciousness in the universe: A review of the 'Orch OR' theory",
     "year": 2014
+  },
+  "doi:10.1016/j.rinp.2019.102617": {
+    "fetched": "2027-01-01",
+    "first_author": "Lopez-Arreguin",
+    "found": true,
+    "journal": "Results in Physics",
+    "title": "Do lunar rover wheels sink equally on Earth and Moon?",
+    "year": 2019
   },
   "doi:10.1016/j.rse.2011.02.019": {
     "fetched": "2026-12-25",
@@ -1479,6 +1535,14 @@
     "title": "Experimental verification of Landauer’s principle linking information and thermodynamics",
     "year": 2012
   },
+  "doi:10.1038/nature11216": {
+    "fetched": "2027-01-01",
+    "first_author": "Zuber",
+    "found": true,
+    "journal": "Nature",
+    "title": "Constraints on the volatile distribution within Shackleton crater at the lunar south pole",
+    "year": 2012
+  },
   "doi:10.1038/nature13883": {
     "fetched": "2026-11-21",
     "first_author": "Raman",
@@ -1582,6 +1646,14 @@
     "journal": "Nature Communications",
     "title": "Gravitationally induced decoherence vs space-time diffusion: testing the quantum nature of gravity",
     "year": 2023
+  },
+  "doi:10.1038/s41526-025-00518-4": {
+    "fetched": "2027-01-01",
+    "first_author": "Marshall Porterfield",
+    "found": true,
+    "journal": "npj Microgravity",
+    "title": "Critical investments in bioregenerative life support systems for bioastronautics and sustainable lunar exploration",
+    "year": 2025
   },
   "doi:10.1038/s41551-024-01233-3": {
     "fetched": "2026-11-04",
@@ -2190,6 +2262,14 @@
     "journal": "Proceedings of the National Academy of Sciences",
     "title": "The non-Riemannian nature of perceptual color space",
     "year": 2022
+  },
+  "doi:10.1073/pnas.2306146122": {
+    "fetched": "2027-01-01",
+    "first_author": "Leger",
+    "found": true,
+    "journal": "Proceedings of the National Academy of Sciences",
+    "title": "Modeling energy requirements for oxygen production on the Moon",
+    "year": 2025
   },
   "doi:10.1073/pnas.28.12.561": {
     "fetched": "2026-11-24",
@@ -4454,6 +4534,14 @@
     "journal": "Journal für die reine und angewandte Mathematik (Crelles Journal)",
     "title": "More than two fifths of the zeros of the Riemann zeta function are on the critical line.",
     "year": 1989
+  },
+  "doi:10.1515/opag-2017-0002": {
+    "fetched": "2027-01-01",
+    "first_author": "Wheeler",
+    "found": true,
+    "journal": "Open Agriculture",
+    "title": "Agriculture for Space: People and Places Paving the Way",
+    "year": 2017
   },
   "doi:10.1515/znc-1973-11-1209": {
     "fetched": "2026-11-10",
