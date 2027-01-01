@@ -701,7 +701,9 @@ function a02(pg) {
 // A.03: Double-Skin Glass Solar Chimney Facade
 // =========================================================================
 function a03(pg) {
-  let sun = 780;
+  const SUN_REF = 650;
+  const DT_REF = 11.2;
+  let sun = SUN_REF;
   let bottomOpen = true;
   let topOpen = true;
 
@@ -717,7 +719,7 @@ function a03(pg) {
     labelEs: "Intensidad Solar",
     min: 50,
     max: 1000,
-    step: 5,
+    step: 50,
     value: sun,
     formatValue: (v) => `${Math.round(v)} W/m²`,
     onInput: (v) => {
@@ -772,7 +774,7 @@ function a03(pg) {
 
   function computeFlow() {
     const bothOpen = bottomOpen && topOpen;
-    const baseDt = (sun / 1000) * 14.2;
+    const baseDt = DT_REF * (sun / SUN_REF);
     const dT = bothOpen ? baseDt : baseDt * 1.65;
     const rho0 = 1.2;
     const g = 9.81;
@@ -781,7 +783,7 @@ function a03(pg) {
     const zetaTot = 9.3;
     const dp = bothOpen ? rho0 * g * hRef * (dT / tExt) : 0;
     const vel = bothOpen && dp > 0 ? Math.sqrt((2.0 * dp) / (zetaTot * rho0)) : 0;
-    const vRef = Math.sqrt((2.0 * g * hRef * 11.2) / (zetaTot * tExt));
+    const vRef = Math.sqrt((2.0 * g * hRef * DT_REF) / (zetaTot * tExt));
     const ach = bothOpen ? 24.21 * (vel / vRef) : 0;
     return { bothOpen, dT, dp, vel, ach };
   }
@@ -820,7 +822,8 @@ function a03(pg) {
         return;
       }
       if (pt.x > 540 && pt.y < 160) {
-        sun = clamp(Math.round(((pt.x - 540) / 190) * 950 + 50), 50, 1000);
+        const rawSun = ((pt.x - 540) / 190) * 950 + 50;
+        sun = clamp(Math.round(rawSun / 50) * 50, 50, 1000);
         sunSlider.setValue(sun);
         syncInsight();
       }

@@ -23,6 +23,7 @@ CHECKERS: dict[str, dict] = {
         "title": "Double-Skin Facade Buoyancy Stack Ventilation, Cavity Plumes, and 1:5 Acoustic Damper Louvers",
         "page": "architecture/a03/",
         "expected": [
+            ("open-vent cavity temperature rise at 650 W/m² (K)", "11.2", "default_summary.playground_default_dt_k", "{:.1f}"),
             ("buoyancy stack draft, 9.0 m cavity (Pa)", "3.92", "default_summary.dp_boussinesq_pa", "{:.2f}"),
             ("induced cavity velocity (m/s)", "0.84", "default_summary.velocity_m_s", "{:.2f}"),
             ("hourly airflow per meter of width (m³/h·m)", "142", "default_summary.flow_m3_h_per_m", "{}"),

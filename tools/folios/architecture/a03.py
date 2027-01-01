@@ -33,20 +33,20 @@ FOLIO = {
     },
     'steps': [
         (
-            'Stage 1 (Solar Shortwave Absorption): Assumed solar irradiance I_sol = 650 W/m² warms the blind '
-            'set in the outer third of a 600 mm cavity.'
+            'Stage 1 (Solar Shortwave Absorption): Assumed irradiance I_sol = 650 W/m² warms the blind in a 600 mm '
+            'cavity under ΔT_open = 11.2 K · (I_sol / 650 W/m²) (11.2 K open; about 1.65× if shut).'
         ),
         (
             'Stage 2 (Hydrostatic Buoyancy Pressure Drive): Under stated assumptions, Δp_stack = ρ_0 g H (ΔT / T_ext) '
             'estimates 3.92 Pa for H = 9.0 m, ΔT = 11.2 K, ρ_0 = 1.2 kg/m³, and T_ext = 303 K (about 30 °C).'
         ),
         (
-            'Stage 3 (Bernoulli Discharge & Damper Loss Balance): Setting Δp = ζ_tot ρ v² / 2 with ζ_tot = 9.3 '
-            'estimates v = 0.84 m/s (0.8378 m/s unrounded), or 142 m³/h per meter across about 0.047 m²/m opening.'
+            'Stage 3 (Bernoulli Discharge & Damper Loss Balance): Under stated assumptions, Δp = ζ_tot ρ v² / 2 at '
+            'ζ_tot = 9.3 estimates v = 0.84 m/s (0.8378 m/s), or 142 m³/h·m across about 0.047 m²/m.'
         ),
         (
-            'Stage 4 (1:5 Acoustic Baffle Sill Node A-12): A proposed mineral-wool labyrinth damper with untested '
-            'targets of R_w = 46 dB and C_d = 0.62.'
+            'Stage 4 (1:5 Acoustic Baffle Sill Node A-12): Proposed mineral-wool damper with untested '
+            'estimates R_w = 46 dB and C_d = 0.62.'
         ),
     ],
     'readouts': [
@@ -88,10 +88,10 @@ FOLIO = {
             'stack draft, EN ISO 52022-3 g_tot concepts, and acoustic intake dampers.'
         ),
         'rules': [
-            'Explanatory, untested model only, not a facade design method: none of these numbers may be used to design or size a real building or curtain wall.',
-            'Under stated assumptions, estimate hydrostatic stack draft delta_p_stack = rho_0 * g * H * (T_cav - T_ext) / T_ext (baseline assumes rho_0 = 1.2 kg/m^3, T_ext about 303 K, zeta_tot about 9.3, opening area A about 0.047 m^2/m). Cavity speed v = sqrt(2 * delta_p_stack / (zeta_tot * rho_0)) and mass flow m_dot = rho_0 * A * v = A * sqrt(2 * rho_0 * delta_p_stack / zeta_tot) drop to zero when Delta T = 0.',
-            'Estimate total solar energy transmittance g_tot with the EN ISO 52022-3 method (illustrative target g_tot <= 0.15 above 500 W/m^2, not a code rule). In the browser lab, g_tot = 0.11 and 285 EML stay fixed text while 24.21 ACH rescales with v / v_ref.',
-            'This folio assumes a cavity depth D >= 500 mm for maintenance access (an assumed, untested parameter, not a code requirement), or sealed dry-air Closed Cavity Facade (CCF) modules.',
+            'Explanatory, untested model only, not a facade design method: none of these numbers may be used on a real building.',
+            'Under stated assumptions, the solar-chimney playground estimates open-vent rise Delta T_open = 11.2 * (I_sol / 650) K (about 1.65x stagnant if shut), while hydrostatic stack draft delta_p_stack = rho_0 * g * H * (T_cav - T_ext) / T_ext (rho_0 = 1.2 kg/m^3, T_ext about 303 K, zeta_tot about 9.3, A about 0.047 m^2/m) estimates speed v = sqrt(2 * delta_p_stack / (zeta_tot * rho_0)) and m_dot = rho_0 * A * v = A * sqrt(2 * rho_0 * delta_p_stack / zeta_tot), dropping to 0 when Delta T = 0.',
+            'Estimate g_tot via EN ISO 52022-3 (illustrative target g_tot <= 0.15 above about 500 W/m^2, not a code rule). In the browser lab, g_tot = 0.11 and 285 EML stay fixed text while 24.21 ACH rescales with v / v_ref.',
+            'Under stated assumptions, cavity depth D >= 500 mm is an untested maintenance estimate (not a code rule), alongside dry-air Closed Cavity Facade (CCF) modules.',
         ],
     },
     'revisions': [
@@ -136,8 +136,8 @@ FOLIO = {
             'opus': 'Earlier verified wording withdrawn in REV 1.3.',
         },
     ],
-    'reading_time': '10 MIN READ',
-    'word_count': '2,420 WORDS',
+    'reading_time': '9 MIN READ',
+    'word_count': '2,340 WORDS',
     'scite': {
         'doi': '10.1016/j.enbuild.2006.03.013',
         'fetched_on': '2026-11-08',
@@ -191,43 +191,40 @@ _ACT1_DROPCAP = (
 )
 
 _ACT1_BODY = (
-    'In some Yazd houses, windcatchers worked alongside underground water channels called qanats. '
-    'How old the earliest windcatchers are remains uncertain, and this folio does not date them. '
-    'Centuries later, Norman Foster adapted passive stack ventilation to tall glazed offices at the '
-    'Commerzbank headquarters in Frankfurt (1997). Two layers of glass enclose an aired cavity holding '
-    'adjustable blinds that may intercept sunlight. When shading sits inside that gap, rising air could carry '
-    'part of the absorbed solar heat away before it crosses the inner pane.'
+    'In some Yazd houses, windcatchers worked alongside underground water channels called qanats; '
+    'this folio assigns no date to the earliest shafts. '
+    'Centuries later, Norman Foster adapted passive stack ventilation at Frankfurt\'s '
+    'Commerzbank headquarters (1997). Two glass panes enclose a vented gap with blinds '
+    'that intercept sunlight so rising air may exhaust part of that heat.'
     '\n\n'
-    'Saelens, Roels, and Hens compare multiple-skin facade strategies (Building and Environment, '
+    'Saelens, Roels, and Hens compare multiple-skin facades (Building and Environment, '
     'DOI 10.1016/j.buildenv.2006.06.024). Nabil and Mardaljevic proposed Useful Daylight Illuminance '
-    'to measure how often indoor light stays in a useful band (Energy and Buildings, '
-    'DOI 10.1016/j.enbuild.2006.03.013). Separately, Berson, Dunn, and Takao showed that intrinsically '
-    'photosensitive retinal ganglion cells set the circadian clock (Science, DOI 10.1126/science.1067262). Brown et al. '
-    '(2022; PLOS Biology, DOI 10.1371/journal.pbio.3001571) recommended at least 250 lux melanopic '
-    'EDI at eye level indoors during daytime for healthy adults. Cavity convection can be modeled '
-    'with DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, '
-    'DOI 10.1103/PhysRevResearch.2.023068); this folio did not.'
+    '(Energy and Buildings, DOI 10.1016/j.enbuild.2006.03.013). Separately, Berson, Dunn, and Takao '
+    'identified circadian retinal ganglion cells (Science, DOI 10.1126/science.1067262), and Brown et al. '
+    '(2022; PLOS Biology, DOI 10.1371/journal.pbio.3001571) recommended at least 250 lux daytime melanopic '
+    'EDI for healthy adults. Cavity convection could be simulated in DedalusProject/dedalus '
+    '(https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068); this folio did not.'
 )
 
 _ACT2_INTUITION = (
-    'Under the ideal-gas Boussinesq approximation (beta ≈ 1 / T_ext), warmed cavity air creates '
-    'hydrostatic pressure Delta P_stack = rho_0 * g * H * (Delta T / T_ext). Under stated assumptions '
-    '(rho_0 = 1.2 kg/m^3, H = 9.0 m, Delta T = 11.2 K, T_ext = 303 K), the formula estimates 3.92 Pa '
-    '(3.916 Pa unrounded; the unlinearized ideal-gas column estimates 3.78 Pa, about 3.6% lower). Balancing '
-    'that pressure against an assumed loss coefficient zeta_tot = 9.3 estimates cavity speed v = 0.84 m/s '
-    '(v_ref = 0.8378 m/s). Across about 0.047 m^2/m opening, that speed carries 142 m^3/h per meter of width '
-    'and drops to 0 m/s when Delta T = 0.'
+    'Under stated assumptions, the solar-chimney playground estimates open-vent cavity warming via '
+    'ΔT_open = 11.2 K · (I_sol / 650 W/m²) (not a heat-balance simulation; shutting a vent estimates '
+    'stagnant warming of about 1.65 · ΔT_open with zero draft, while Deep Lab varies H and ΔT_cav '
+    'independently). Under Boussinesq buoyancy (β ≈ 1 / T_ext) and stated assumptions (ρ_0 = 1.2 kg/m³, '
+    'H = 9.0 m, ΔT = 11.2 K, T_ext = 303 K), Δp_stack = ρ_0 g H (ΔT / T_ext) estimates 3.92 Pa '
+    '(3.916 Pa; unlinearized ideal-gas column estimates 3.78 Pa, about 3.6% lower). Loss ζ_tot = 9.3 '
+    'estimates v = 0.84 m/s (v_ref = 0.8378 m/s), or 142 m³/h·m across about 0.047 m²/m (0 m/s at ΔT = 0).'
     '\n\n'
-    'A separate worked example in verify_a03_stack_buoyancy.py sets H = 4.5 m, Delta T = 8 K, and '
-    'T_0 = 293.15 K (20 °C). That setup estimates sqrt(2 g H Delta T / T_0) = 1.55 m/s and Q = 0.363 m^3/s '
-    'across C_d A = 0.234 m^2: 24.21 air changes per hour in an assumed 54 m^3 room, or about 6.41 in 204 m^3. '
-    'The browser readout rescales 24.21 ACH by v / v_ref, while g_tot = 0.11 (EN ISO 52022-3 method) and 285 EML '
-    'stay fixed text. Separately, Raman et al. (2014; DOI 10.1038/nature13883) studied radiative sky '
-    'cooling; this folio does not simulate that device or claim pathogen clearance.'
+    'A separate worked example in verify_a03_stack_buoyancy.py sets H = 4.5 m, ΔT = 8 K, and '
+    'T_0 = 293.15 K (about 20 °C). That setup estimates √(2 g H ΔT / T_0) = 1.55 m/s and Q = 0.363 m³/s '
+    'across C_d A = 0.234 m²: 24.21 ACH in an assumed 54 m³ room, or about 6.41 in 204 m³. '
+    'Readout 4 rescales 24.21 ACH by v / v_ref, while g_tot = 0.11 (EN ISO 52022-3) and 285 EML '
+    'stay fixed text. Raman et al. (2014; DOI 10.1038/nature13883) studied radiative sky '
+    'cooling separately; this untested folio does not simulate it or claim pathogen clearance.'
 )
 
 LONGFORM_DATA = {
-    'reading_time': '10 MIN READ',
+    'reading_time': '9 MIN READ',
     'act1_title': 'Act I — From Yazd windcatchers to glass cavities',
     'why_it_matters': (
         'Glazed curtain walls admit daylight while trapping solar heat, raising cooling demand in sealed '
@@ -255,7 +252,7 @@ LONGFORM_DATA = {
         (
             '2014',
             'Raman & Fan (Stanford)',
-            'Demonstrate passive radiative cooling below ambient air temperature under direct sunlight (DOI 10.1038/nature13883).',
+            'Report passive radiative cooling below ambient air temperature under direct sunlight (DOI 10.1038/nature13883).',
         ),
         (
             '2026',
@@ -270,16 +267,16 @@ LONGFORM_DATA = {
     ),
     'walkthrough': [
         (
-            'Experiment 1 (Trace the 4 Stages): Click Stages 1 -> 4 below to follow blind heating, hydrostatic stack '
-            'pressure, Bernoulli damper losses, and the proposed 1:5 acoustic sill.'
+            'Experiment 1 (Playground 650 W/m² Baseline): At default 650 W/m² (50 W/m² steps), open vents give '
+            '+11.2 K, 3.92 Pa, 0.84 m/s, and 24.2 ACH; shutting a vent traps +18.5 K with zero draft.'
         ),
         (
-            'Experiment 2 (Inspect the Solar Chimney Schematic): Review the SVG schematic below. Its Q = 0.363 m³/s '
-            'label comes from the separate 4.5 m worked example, and the sky-cooler bar is conceptual.'
+            'Experiment 2 (Inspect the Solar Chimney Schematic): In Plate A.03-A, Q = 0.363 m³/s comes from '
+            'the separate 4.5 m worked example, and the sky-cooler bar is conceptual.'
         ),
         (
-            'Experiment 3 (Read the Readout Strip): Stack draft, cavity speed, and hourly flow follow the two sliders. '
-            '24.21 ACH rescales linearly with v / v_ref, while g_tot = 0.11 and 285 EML stay fixed text.'
+            'Experiment 3 (Deep Lab Sliders): Vary H and ΔT_cav independently; 24.21 ACH rescales with v / v_ref, '
+            'while g_tot = 0.11 and 285 EML stay fixed text.'
         ),
     ],
     'human_ai_shift': (
@@ -308,7 +305,7 @@ LONGFORM_DATA = {
         '          </svg>'
     ),
     'scite': FOLIO['scite'],
-    'word_count': '2,420 WORDS',
+    'word_count': '2,340 WORDS',
     'act1_dropcap': _ACT1_DROPCAP,
     'act1_plain_bridge': (
         'Summer sun turns a parked car into an oven. Clear glass welcomes daylight indoors, yet it traps solar warmth '
@@ -332,11 +329,10 @@ LONGFORM_DATA = {
         'or glazing loss, and this page estimates only idealized hydrostatic draft.'
     ),
     'act2_plain_primer': (
-        'Below, two sliders set Double-Skin Cavity Stack Height and Solar Cavity Temperature Rise. '
-        'Raising Stack Height lengthens the warm air column and scales stack pressure in direct proportion. '
-        'Raising Temperature Rise lightens air inside the 600-millimeter cavity, lifting both pressure and speed. '
-        'Stack draft, speed, and hourly flow update from these two sliders. Air changes per hour rescale with speed '
-        'from a separate room example, while the solar factor and daylight readout stay fixed text.'
+        'In Deep Lab, two sliders set Double-Skin Cavity Stack Height and Solar Cavity Temperature Rise '
+        'independently (above, the playground ties 650 W/m² to 11.2 K). '
+        'Taller stacks raise hydrostatic pressure linearly, while warmer 600-millimeter cavity air lifts pressure and speed. '
+        'Air changes per hour rescale with speed; the solar factor and daylight readout stay fixed text.'
     ),
     'distill_diagram': {
         'analogy_title': 'Wood Stove Thermal Chimney Draft',
@@ -351,17 +347,13 @@ LONGFORM_DATA = {
     },
     'act2_intuition': _ACT2_INTUITION,
     'act2_deepening': (
-        'Hydrostatic stack pressure grows linearly with H and Delta T, while volumetric flow '
-        'Q = C_d * A * sqrt(2 * Delta P / rho) scales with the square root of pressure. '
-        'Faster flow could shorten blind contact time—a loop not modeled here. '
-        'Micro-perforated louvers are conceptual only. At the proposed 1:5 acoustic '
-        'sill, baffles might damp street noise (46 dB is an untested target); their resistance slows '
-        'cavity speed without altering hydrostatic stack pressure.'
+        'Stack pressure grows linearly with H and ΔT, whereas flow Q = C_d A √(2 Δp / ρ) scales with √Δp. '
+        'Faster flow could shorten blind contact time—a feedback omitted here. '
+        'At the proposed 1:5 acoustic sill, baffles might damp noise (about 46 dB untested target) while slowing speed.'
     ),
     'act4_deepening': (
-        'A proposal, not current practice: weather forecasts could adjust louver angles '
-        'before solar peaks, and sensors could balance daylight against glare. Whether dry-air '
-        'closed cavities limit condensation and dust in humid climates remains untested here.'
+        'Proposal, not current practice: forecasts could tilt louvers ahead of solar peaks to balance '
+        'daylight and glare. Whether sealed dry-air cavities curb condensation in humid climates remains untested here.'
     ),
     'act4_human_ai': (
         'A reader studying cavity convection with building energy loads could pair '
@@ -426,13 +418,9 @@ ES_TRANSLATION = {
         'velocidad del aire en la cavidad, sin medir confort, ruido ni luz.'
     ),
     'deep_es': (
-        'Este folio es una explicación, no un método de diseño de fachadas, y ninguno de sus números debe usarse en '
-        'una estructura real. Bajo la aproximación de gas ideal (β ≈ 1 / T_ext), Δp_stack = ρ_0 g H (ΔT / T_ext) '
-        'da 3.92 Pa con ρ_0 = 1.2 kg/m³, H = 9.0 m, ΔT = 11.2 K y T_ext = 303 K (3.78 Pa con gas ideal sin linealizar). '
-        'Con pérdidas supuestas ζ_tot = 9.3, la velocidad es 0.84 m/s (v_ref = 0.8378 m/s; 142 m³/h por metro con '
-        '0.047 m²/m) y baja a 0 m/s si ΔT = 0. En el navegador, 24.21 ACH (del ejemplo aparte con H = 4.5 m, ΔT = 8 K, '
-        'T_0 = 293.15 K y 54 m³, o 6.41 en 204 m³) se reescalan con v / v_ref, mientras g_tot = 0.11 y 285 EML quedan '
-        'como texto fijo y 46 dB es una meta no medida.'
+        'Explicación, no método de diseño: en el juguete solar ΔT_open = 11.2 K · (I_sol / 650 W/m²) '
+        'da 3.92 Pa, 0.84 m/s y 24.2 ren/h a 650 W/m² y H = 9.0 m (cerrar una rejilla atrapa 1.65× sin tiro; '
+        'la tira inferior muestra 142 m³/h·m).'
     ),
     'act1_dropcap_es': (
         'La luz del sol atraviesa el vidrio exterior de un muro de doble vidrio y cae sobre una persiana '
@@ -448,21 +436,18 @@ ES_TRANSLATION = {
         'Esta página estima ese empuje y esa velocidad en una cavidad de vidrio de dos pisos.'
     ),
     'act1_body_es': (
-        'En algunas casas de Yazd, los captadores trabajaban junto a canales subterráneos de agua llamados '
-        'qanats. No se sabe qué tan antiguos son los primeros captadores, y este folio no les asigna fecha. '
-        'Siglos después, Norman Foster adaptó la ventilación pasiva por tiro térmico a torres acristaladas '
-        'en la sede del Commerzbank en Frankfurt (1997). Dos capas de vidrio encierran una cavidad ventilada '
-        'con persianas ajustables. Al sombrear dentro del hueco, el aire ascendente puede retirar parte del '
-        'calor solar antes de que cruce el vidrio interior.'
+        'En algunas casas de Yazd, los captadores operaban junto a canales subterráneos llamados '
+        'qanats; este folio no fecha los primeros conductos. Siglos después, Norman Foster adaptó '
+        'el tiro térmico pasivo en el edificio Commerzbank de Frankfurt (1997), donde dos vidrios '
+        'encierran persianas para evacuar parte del calor solar.'
         '\n\n'
-        'Saelens, Roels y Hens comparan estrategias de fachadas de pieles múltiples (Building and Environment, '
-        'DOI 10.1016/j.buildenv.2006.06.024). Nabil y Mardaljevic propusieron la Iluminancia de Luz Natural Útil '
-        '(Energy and Buildings, DOI 10.1016/j.enbuild.2006.03.013). Por separado, Berson, Dunn y Takao mostraron '
-        'que las células ganglionares de la retina intrínsecamente fotosensibles regulan el reloj circadiano (Science, '
-        'DOI 10.1126/science.1067262). Brown et al. (2022; PLOS Biology, DOI 10.1371/journal.pbio.3001571) '
-        'recomendaron al menos 250 lux de EDI melanópico a la altura de los ojos de día en interiores para adultos sanos. '
-        'La convección puede modelarse con DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, '
-        'DOI 10.1103/PhysRevResearch.2.023068); este folio no lo hizo.'
+        'Saelens, Roels y Hens comparan fachadas de piel múltiple (Building and Environment, '
+        'DOI 10.1016/j.buildenv.2006.06.024). Nabil y Mardaljevic definieron la Iluminancia de Luz Natural Útil '
+        '(Energy and Buildings, DOI 10.1016/j.enbuild.2006.03.013). Aparte, Berson, Dunn y Takao identificaron '
+        'las células ganglionares circadianas (Science, DOI 10.1126/science.1067262) y Brown et al. (2022; '
+        'PLOS Biology, DOI 10.1371/journal.pbio.3001571) recomendaron al menos 250 lux de EDI melanópico diurno '
+        'en adultos sanos. DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, '
+        'DOI 10.1103/PhysRevResearch.2.023068) puede simular convección; aquí no corrió.'
     ),
     'act1_stakes_es': (
         'Abrir ventanas comunes puede dejar pasar ruido de la calle, ráfagas de viento y lluvia. En una cavidad '
@@ -481,33 +466,29 @@ ES_TRANSLATION = {
         'hidrostático idealizado.'
     ),
     'act2_plain_primer_es': (
-        'Abajo, dos controles ajustan la altura del conducto y el aumento de temperatura en la cavidad. '
-        'Subir la altura alarga la columna cálida y eleva la presión de tiro en proporción directa. '
-        'Subir la temperatura vuelve más ligero el aire en la cavidad de 600 milímetros y aumenta presión y velocidad. '
-        'El tiro, la velocidad y el flujo horario cambian con estos dos controles. Las renovaciones por hora se '
-        'reescalan con la velocidad desde un ejemplo de cuarto aparte, mientras el factor solar y la luz natural '
-        'quedan como texto fijo.'
+        'En el Laboratorio Profundo, dos controles ajustan altura del conducto y aumento térmico de '
+        'forma independiente (arriba, el juguete acopla 650 W/m² con 11.2 K). '
+        'Más altura sube la presión linealmente; más calor en la cavidad de 600 milímetros eleva presión y velocidad. '
+        'Las renovaciones por hora escalan con la velocidad, mientras factor solar y luz natural son texto fijo.'
     ),
     'act2_intuition_es': (
-        'Bajo la aproximación de Boussinesq para gas ideal (beta ≈ 1 / T_ext), el aire cálido genera presión '
-        'hidrostática Delta P_stack = rho_0 * g * H * (Delta T / T_ext). Con rho_0 = 1.2 kg/m^3, H = 9.0 m, '
-        'Delta T = 11.2 K y T_ext = 303 K, la fórmula da 3.92 Pa (3.916 Pa sin redondear; la columna de gas ideal '
-        'sin linealizar da 3.78 Pa, 3.6% menos). Con pérdidas supuestas zeta_tot = 9.3, la velocidad es 0.84 m/s '
-        '(v_ref = 0.8378 m/s), o 142 m^3/h por metro en una abertura de 0.047 m^2/m, y cae a 0 m/s si Delta T = 0.'
+        'El juguete solar vincula la irradiancia I_sol con el calentamiento abierto mediante la proporción '
+        'supuesta ΔT_open = 11.2 K · (I_sol / 650 W/m²) (no es un balance térmico; cerrar una rejilla asume '
+        '1.65 · ΔT_open sin tiro, y el Laboratorio Profundo varía H y ΔT_cav por separado). Con flotabilidad '
+        'de Boussinesq (β ≈ 1 / T_ext), Δp_stack = ρ_0 g H (ΔT / T_ext) da 3.92 Pa (3.916 Pa; columna de gas '
+        'ideal 3.78 Pa) para ρ_0 = 1.2 kg/m³, H = 9.0 m, ΔT = 11.2 K y T_ext = 303 K. Con ζ_tot = 9.3 resulta '
+        'v = 0.84 m/s (v_ref = 0.8378 m/s), o 142 m³/h·m en 0.047 m²/m, y 0 m/s si ΔT = 0.'
         '\n\n'
-        'Un ejemplo resuelto aparte en verify_a03_stack_buoyancy.py usa H = 4.5 m, Delta T = 8 K y T_0 = 293.15 K '
-        '(20 °C). Eso da sqrt(2 g H Delta T / T_0) = 1.55 m/s y Q = 0.363 m^3/s en C_d A = 0.234 m^2: 24.21 '
-        'renovaciones por hora en 54 m^3, o 6.41 en 204 m^3. El navegador reescala 24.21 ACH con v / v_ref, '
-        'mientras g_tot = 0.11 (método EN ISO 52022-3) y 285 EML quedan como texto fijo. Aparte, Raman et al. '
-        '(2014; DOI 10.1038/nature13883) estudiaron el enfriamiento radiativo del cielo; este folio no simula ese '
-        'dispositivo ni afirma eliminación de patógenos.'
+        'Un ejemplo aparte en verify_a03_stack_buoyancy.py fija H = 4.5 m, ΔT = 8 K y T_0 = 293.15 K '
+        '(20 °C), dando √(2 g H ΔT / T_0) = 1.55 m/s y Q = 0.363 m³/s en C_d A = 0.234 m²: 24.21 '
+        'renovaciones por hora en 54 m³, o 6.41 en 204 m³. La tira reescala 24.21 ACH con v / v_ref; '
+        'g_tot = 0.11 (EN ISO 52022-3) y 285 EML son texto fijo. Raman et al. (2014; DOI 10.1038/nature13883) '
+        'estudiaron enfriamiento radiativo aparte; aquí no se simula ni se afirma limpieza de patógenos.'
     ),
     'act2_deepening_es': (
-        'La presión hidrostática crece linealmente con H y Delta T, pero el flujo '
-        'Q = C_d * A * sqrt(2 * Delta P / rho) crece con su raíz cuadrada. Un flujo rápido '
-        'podría acortar el contacto con las persianas (lazo omitido). Las celosías '
-        'microperforadas son conceptuales. En el zócalo acústico 1:5 propuesto, 46 dB es una meta no medida; '
-        'su resistencia frena la velocidad sin cambiar la presión hidrostática.'
+        'La presión crece linealmente con H y ΔT, pero el caudal Q = C_d A √(2 Δp / ρ) escala con √Δp. '
+        'Un flujo mayor acortaría el contacto con las persianas (lazo omitido). En el zócalo acústico 1:5 '
+        'propuesto, 46 dB es meta no medida y su fricción reduce la velocidad.'
     ),
     'act4_human_ai_es': (
         'Para estudiar convección y cargas del edificio se puede combinar '
@@ -527,21 +508,21 @@ ES_TRANSLATION = {
         'hacen afirmaciones de salud.'
     ),
     'steps_es': [
-        'Etapa 1 (Absorción de onda corta solar): Una irradiancia supuesta I_sol = 650 W/m² calienta la persiana en el tercio exterior de una cavidad de 600 mm.',
-        'Etapa 2 (Impulso de presión de flotabilidad hidrostática): Δp_stack = ρ_0 g H (ΔT / T_ext) da 3.92 Pa con H = 9.0 m, ΔT = 11.2 K, ρ_0 = 1.2 kg/m³ y T_ext = 303 K (30 °C, supuesto).',
-        'Etapa 3 (Equilibrio de descarga de Bernoulli y pérdida del amortiguador): Con Δp = ζ_tot ρ v² / 2 y ζ_tot = 9.3 se obtiene v = 0.84 m/s (0.8378 m/s sin redondear), o 142 m³/h por metro en 0.047 m²/m.',
-        'Etapa 4 (Nodo de zócalo de deflector acústico 1:5 A-12): Un amortiguador de laberinto con lana mineral y metas de diseño R_w = 46 dB y C_d = 0.62 (no medidos).',
+        'Etapa 1 (Absorción de onda corta solar): I_sol = 650 W/m² calienta la persiana en la cavidad de 600 mm según ΔT_open = 11.2 K · (I_sol / 650 W/m²) (11.2 K abierta; 1.65× cerrada).',
+        'Etapa 2 (Impulso de presión de flotabilidad hidrostática): Δp_stack = ρ_0 g H (ΔT / T_ext) da 3.92 Pa con H = 9.0 m, ΔT = 11.2 K, ρ_0 = 1.2 kg/m³ y T_ext = 303 K.',
+        'Etapa 3 (Equilibrio de descarga de Bernoulli y pérdida del amortiguador): Con Δp = ζ_tot ρ v² / 2 y ζ_tot = 9.3 resulta v = 0.84 m/s (0.8378 m/s), o 142 m³/h·m en 0.047 m²/m.',
+        'Etapa 4 (Nodo de zócalo de deflector acústico 1:5 A-12): Amortiguador de lana mineral con metas no medidas R_w = 46 dB y C_d = 0.62.',
     ],
     'rules_es': [
-        'Es solo un modelo explicativo no probado, no un método de diseño de fachadas: ninguno de estos números debe usarse para diseñar o dimensionar un edificio real.',
-        'Estima el tiro hidrostático delta_p_stack = rho_0 * g * H * (T_cav - T_ext) / T_ext (base: rho_0 = 1.2 kg/m^3, T_ext = 303 K, zeta_tot = 9.3, A = 0.047 m^2/m). La velocidad es v = sqrt(2 * delta_p_stack / (zeta_tot * rho_0)) y el flujo másico m_dot = rho_0 * A * v = A * sqrt(2 * rho_0 * delta_p_stack / zeta_tot), con v = 0 si Delta T = 0.',
-        'La transmitancia solar g_tot sigue EN ISO 52022-3 (meta ilustrativa g_tot <= 0.15 sobre 500 W/m^2, no requisito normativo). En el navegador, g_tot = 0.11 y 285 EML son texto fijo y 24.21 ACH se reescala con v / v_ref.',
-        'Este folio asume una profundidad de cavidad D >= 500 mm para mantenimiento (parámetro supuesto y no probado, no requisito normativo), o módulos de Fachada de Cavidad Cerrada (CCF) sellados con aire seco.',
+        'Modelo explicativo no probado, no método de diseño de fachadas: ningún número debe usarse en un edificio real.',
+        'El juguete asume ΔT_open = 11.2 · (I_sol / 650) K (1.65× cerrada). El tiro delta_p_stack = rho_0 * g * H * (T_cav - T_ext) / T_ext (rho_0 = 1.2 kg/m^3, T_ext = 303 K, zeta_tot = 9.3, A = 0.047 m^2/m) da v = sqrt(2 * delta_p_stack / (zeta_tot * rho_0)) y m_dot = rho_0 * A * v = A * sqrt(2 * rho_0 * delta_p_stack / zeta_tot) (0 si Delta T = 0).',
+        'g_tot sigue EN ISO 52022-3 (meta ilustrativa <= 0.15 sobre 500 W/m^2, no norma). En el navegador, g_tot = 0.11 y 285 EML son texto fijo y 24.21 ACH escala con v / v_ref.',
+        'Asume cavidad D >= 500 mm para mantenimiento (supuesto no normativo) o módulos CCF sellados con aire seco.',
     ],
     'walkthrough_es': [
-        'Experimento 1 (Sigue las 4 etapas): Haz clic en las Etapas 1 -> 4 aquí abajo para seguir el calentamiento de la persiana, la presión hidrostática, las pérdidas de Bernoulli y el zócalo acústico 1:5 propuesto.',
-        'Experimento 2 (Inspecciona el esquema de la chimenea solar): Revisa el esquema SVG aquí abajo. Su etiqueta Q = 0.363 m³/s viene del ejemplo resuelto aparte de 4.5 m, y la barra del enfriador es conceptual.',
-        'Experimento 3 (Lee la tira de lectura): El tiro, la velocidad y el flujo horario siguen los dos controles. Las 24.21 ACH se reescalan con v / v_ref, mientras g_tot = 0.11 y 285 EML quedan como texto fijo.',
+        'Experimento 1 (Base 650 W/m² en el juguete): En 650 W/m² (pasos de 50 W/m²), rejillas abiertas dan +11.2 K, 3.92 Pa, 0.84 m/s y 24.2 ren/h; cerrar una atrapa +18.5 K sin tiro.',
+        'Experimento 2 (Esquema de chimenea solar): En la Lámina A.03-A, Q = 0.363 m³/s proviene del ejemplo aparte de 4.5 m y la barra radiativa es conceptual.',
+        'Experimento 3 (Laboratorio Profundo): Varía H y ΔT_cav por separado; 24.21 ACH escala con v / v_ref, mientras g_tot = 0.11 y 285 EML son texto fijo.',
     ],
     'distill_diagram_es': {
         'analogy_title': 'Tiro de la chimenea térmica de una estufa de leña',

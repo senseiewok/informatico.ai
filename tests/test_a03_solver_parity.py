@@ -119,6 +119,7 @@ class A03SolverAndSafetyBoundaryTests(unittest.TestCase):
         self.assertTrue(SKILL_MD.is_file(), f"Missing generated skill file: {SKILL_MD}")
         skill_txt = SKILL_MD.read_text(encoding="utf-8")
         self.assertIn("A * sqrt(2 * rho_0 * delta_p_stack / zeta_tot)", skill_txt)
+        self.assertIn("11.2 * (I_sol / 650)", skill_txt)
         self.assertIn("verify_a03_stack_buoyancy.py", skill_txt)
         self.assertNotIn("tectonic_verify.py", skill_txt)
 
@@ -128,20 +129,32 @@ class A03SolverAndSafetyBoundaryTests(unittest.TestCase):
             self.assertTrue(page.is_file(), f"Missing built HTML page: {page}")
             txt = page.read_text(encoding="utf-8")
             self.assertNotIn("tectonic_verify.py", txt, page.name)
+            self.assertNotIn("Use Sunlight Alone", txt, page.name)
+            self.assertNotIn("Usa Solo el Sol", txt, page.name)
+            self.assertNotIn("Demonstrate passive radiative cooling", txt, page.name)
+            self.assertIn("11.2 K · (I_sol / 650 W/m²)", txt, page.name)
+            paras = re.findall(r"<p[^>]*>(.*?)</p>", txt, re.S)
+            depth_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in paras)
+            self.assertGreaterEqual(len(paras), 55, f"{page.name} fell below 55 <p> paragraphs ({len(paras)})")
+            self.assertGreaterEqual(depth_words, 2700, f"{page.name} fell below 2,700 monograph <p> words ({depth_words})")
             strip = re.search(r'<div class="tp-readout-strip".*?</div>\s*</div>', txt, re.S)
             self.assertIsNotNone(strip, f"Missing readout strip in {page}")
             scope = strip.group(0) if strip else txt
             for tok in expected_readouts:
                 self.assertIn(str(tok), scope, page.name)
             if lang == "en":
+                self.assertLess(depth_words, 3444, f"improve mode must shorten EN monograph <p> words (< 3444, got {depth_words})")
                 self.assertIn(">4 (1:5 Acoustic Baffle Sill Node A-12)</button>", txt)
                 self.assertIn("not a facade design method", txt.lower())
                 self.assertIn("293.15 k", txt.lower())
                 self.assertIn("54 m", txt.lower())
             else:
+                self.assertLess(depth_words, 3624, f"improve mode must shorten ES-MX monograph <p> words (< 3624, got {depth_words})")
                 self.assertIn(">4 (Nodo de zócalo de deflector acústico 1:5 A-12)</button>", txt)
                 self.assertIn("no un método de diseño de fachadas", txt.lower())
                 self.assertIn("293.15 k", txt.lower())
+                self.assertIn("Reportan enfriamiento radiativo pasivo", txt)
+                self.assertNotIn("Report passive radiative cooling", txt)
                 self.assertNotIn("Demuestran el enfriamiento", txt)
                 self.assertNotIn("demostraron que las células", txt)
             self.assertNotIn("Stages 1 -&gt; 4 above", txt)
@@ -165,6 +178,16 @@ class A03SolverAndSafetyBoundaryTests(unittest.TestCase):
             vmod.evaluate_thermosiphon_worked_example(cd=1.2)
         with self.assertRaisesRegex(ValueError, r"room_volume_m3 must be strictly positive"):
             vmod.evaluate_thermosiphon_worked_example(room_volume_m3=-10.0)
+        with self.assertRaisesRegex(ValueError, r"sun_w_m2 must be a finite real number"):
+            vmod.evaluate_a03_playground(sun_w_m2=True)  # type: ignore[arg-type]
+        with self.assertRaisesRegex(ValueError, r"sun_w_m2 must be finite"):
+            vmod.evaluate_a03_playground(sun_w_m2=math.nan)
+        with self.assertRaisesRegex(ValueError, r"sun_w_m2 must be non-negative"):
+            vmod.evaluate_a03_playground(sun_w_m2=-5.0)
+        with self.assertRaisesRegex(ValueError, r"bottom_open must be a bool"):
+            vmod.evaluate_a03_playground(650.0, 1, True)  # type: ignore[arg-type]
+        with self.assertRaisesRegex(ValueError, r"top_open must be a bool"):
+            vmod.evaluate_a03_playground(650.0, True, "yes")  # type: ignore[arg-type]
 
     def test_browser_solvers_and_playground_match_python_verifier(self) -> None:
         found = _find_node_cmd()
@@ -240,8 +263,10 @@ const buttons = [];
 let lastInsight = '';
 let lastInsightEs = '';
 let keyFn = null;
+let pointerCfg = null;
 let drawFn = null;
 let pgEs = false;
+const setValues = [];
 const pgTexts = [];
 const pgPills = [];
 const mockGrad = {{ addColorStop() {{}} }};
@@ -263,10 +288,10 @@ const fakePg = {{
   arrow() {{}},
   text(s) {{ pgTexts.push(String(s)); }},
   pill(s) {{ pgPills.push(String(s)); }},
-  addRange(cfg) {{ rangeControls.push(cfg); return {{ setValue() {{}} }}; }},
+  addRange(cfg) {{ rangeControls.push(cfg); return {{ setValue(v) {{ setValues.push(v); }} }}; }},
   addButton(cfg) {{ buttons.push(cfg); return {{ setPressed() {{}}, setLabels() {{}} }}; }},
   onKey(fn) {{ keyFn = fn; }},
-  onPointer() {{}},
+  onPointer(cfg) {{ pointerCfg = cfg; }},
   onFrame() {{}},
   startLoop(fn) {{ drawFn = fn; }},
   setInsight(en, es) {{ lastInsight = en; lastInsightEs = es; }},
@@ -284,7 +309,10 @@ pgEs = true;
 drawFn(0, 0);
 const defaultTextsEs = [...pgTexts];
 const pgOut = {{
+  min: rangeControls[0].min,
+  max: rangeControls[0].max,
   step: rangeControls[0].step,
+  value: rangeControls[0].value,
   defaultInsight: lastInsight,
   defaultInsightEs: lastInsightEs,
   defaultTextsEn,
@@ -296,15 +324,34 @@ pgOut.lowSunInsight = lastInsight;
 pgOut.lowSunInsightEs = lastInsightEs;
 keyFn({{ key: 'ArrowRight' }});
 pgOut.afterArrowInsight = lastInsight;
-rangeControls[0].onInput(780);
+// Pointer-click snap checks across sun zone (x > 540, y < 160) -> multiples of 50 in [50, 1000]
+setValues.length = 0;
+pointerCfg.down({{ x: 686.6, y: 80 }}); // raw ~ 783 -> snaps to 800
+const snapMid = setValues[setValues.length - 1];
+pointerCfg.down({{ x: 755, y: 80 }}); // beyond 730 -> clamps to 1000
+const snapHigh = setValues[setValues.length - 1];
+pointerCfg.down({{ x: 541, y: 80 }}); // near 540 -> snaps to 50
+const snapLow = setValues[setValues.length - 1];
+pgOut.snappedClicks = [snapLow, snapMid, snapHigh];
+rangeControls[0].onInput(650);
 keyFn({{ key: 't' }});
 pgTexts.length = 0;
 pgPills.length = 0;
 pgEs = false;
 drawFn(0, 0);
+pgOut.closedTextsEn = [...pgTexts];
 pgOut.closedInsight = lastInsight;
 pgOut.closedInsightEs = lastInsightEs;
 pgOut.closedPillEn = pgPills[0];
+keyFn({{ key: 't' }}); // re-open top
+keyFn({{ key: 'b' }}); // shut bottom
+pgTexts.length = 0;
+pgPills.length = 0;
+pgEs = false;
+drawFn(0, 0);
+pgOut.bottomClosedTextsEn = [...pgTexts];
+pgOut.bottomClosedInsight = lastInsight;
+pgOut.bottomClosedPillEn = pgPills[0];
 
 console.log(JSON.stringify({{ solverOut, solverOutEs, pgOut }}));
 """
@@ -349,17 +396,27 @@ console.log(JSON.stringify({{ solverOut, solverOutEs, pgOut }}));
             self.assertEqual(got_es["r2"], py_ev_es["r2"])
             self.assertEqual(got_es["r3"], py_ev_es["r3"])
 
-        pg_def = vmod.evaluate_a03_playground(780.0, True, True)
+        pg_def = vmod.evaluate_a03_playground(650.0, True, True)
         pg_low = vmod.evaluate_a03_playground(50.0, True, True)
         pg_100 = vmod.evaluate_a03_playground(100.0, True, True)
-        pg_shut = vmod.evaluate_a03_playground(780.0, True, False)
-        self.assertEqual(data["pgOut"]["step"], 5)
+        pg_shut = vmod.evaluate_a03_playground(650.0, True, False)
+        pg_shut_bot = vmod.evaluate_a03_playground(650.0, False, True)
+        self.assertEqual(pg_def["dT"], 11.2)
+        self.assertAlmostEqual(pg_def["dp"], 1.2 * 9.81 * 9.0 * (11.2 / 303.0), places=12)
+        self.assertAlmostEqual(pg_def["ach"], 24.21, places=12)
+        self.assertEqual(data["pgOut"]["min"], 50)
+        self.assertEqual(data["pgOut"]["max"], 1000)
+        self.assertEqual(data["pgOut"]["step"], 50)
+        self.assertEqual(data["pgOut"]["value"], 650)
+        self.assertEqual((data["pgOut"]["value"] - data["pgOut"]["min"]) % data["pgOut"]["step"], 0)
+        self.assertEqual(data["pgOut"]["snappedClicks"], [50, 800, 1000])
         self.assertIn("STACK DRAFT (MODEL)", data["pgOut"]["defaultTextsEn"])
         self.assertIn("TIRO SOLAR (MODELO)", data["pgOut"]["defaultTextsEs"])
-        self.assertIn(f"ΔP: {pg_def['dp']:.2f} Pa", data["pgOut"]["defaultTextsEn"])
-        self.assertIn(f"v: {pg_def['vel']:.2f} m/s", data["pgOut"]["defaultTextsEn"])
-        self.assertIn(f"{pg_def['ach']:.1f} ACH", data["pgOut"]["defaultTextsEn"])
-        self.assertIn(f"{pg_def['ach']:.1f} ren/h", data["pgOut"]["defaultTextsEs"])
+        self.assertIn("ΔT: +11.2 K", data["pgOut"]["defaultTextsEn"])
+        self.assertIn("ΔP: 3.92 Pa", data["pgOut"]["defaultTextsEn"])
+        self.assertIn("v: 0.84 m/s", data["pgOut"]["defaultTextsEn"])
+        self.assertIn("24.2 ACH", data["pgOut"]["defaultTextsEn"])
+        self.assertIn("24.2 ren/h", data["pgOut"]["defaultTextsEs"])
         self.assertEqual(data["pgOut"]["defaultPillEn"], "SOLAR CHIMNEY ACTIVE")
         self.assertIn(f"+{pg_def['dT']:.1f} K", data["pgOut"]["defaultInsight"])
         self.assertIn(f"{pg_def['ach']:.1f} ACH", data["pgOut"]["defaultInsight"])
@@ -373,6 +430,12 @@ console.log(JSON.stringify({{ solverOut, solverOutEs, pgOut }}));
         self.assertIn("zero upward draft", data["pgOut"]["closedInsight"])
         self.assertIn("sin tiro natural", data["pgOut"]["closedInsightEs"])
         self.assertEqual(data["pgOut"]["closedPillEn"], "FLOW BLOCKED")
+        for zero_tok in ("ΔT: +18.5 K", "ΔP: 0.00 Pa", "v: 0.00 m/s", "0.0 ACH"):
+            self.assertIn(zero_tok, data["pgOut"]["closedTextsEn"])
+            self.assertIn(zero_tok, data["pgOut"]["bottomClosedTextsEn"])
+        self.assertIn(f"+{pg_shut_bot['dT']:.1f} K", data["pgOut"]["bottomClosedInsight"])
+        self.assertIn("zero upward draft", data["pgOut"]["bottomClosedInsight"])
+        self.assertEqual(data["pgOut"]["bottomClosedPillEn"], "FLOW BLOCKED")
 
 
 if __name__ == "__main__":

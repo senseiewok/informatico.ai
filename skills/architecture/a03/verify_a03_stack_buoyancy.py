@@ -51,7 +51,12 @@ H_MIN_M = 3.5
 H_MAX_M = 18.0
 DT_MIN_K = 2.0
 DT_MAX_K = 20.0
-PLAYGROUND_DEFAULT_SUN_W_M2 = 780.0
+SUN_REF_W_M2 = 650.0
+PLAYGROUND_MIN_SUN_W_M2 = 50.0
+PLAYGROUND_MAX_SUN_W_M2 = 1000.0
+PLAYGROUND_STEP_SUN_W_M2 = 50.0
+PLAYGROUND_DEFAULT_SUN_W_M2 = SUN_REF_W_M2
+CLOSED_VENT_WARM_FACTOR = 1.65
 
 
 def _require_finite_real(value: Any, name: str) -> float:
@@ -262,9 +267,14 @@ def evaluate_a03_playground(
 ) -> dict[str, Any]:
     """Mirror src/modules/playgrounds-architecture.mjs a03 computeFlow()."""
     sun = _require_nonnegative(sun_w_m2, "sun_w_m2")
+    if not isinstance(bottom_open, bool):
+        raise ValueError(f"bottom_open must be a bool, got {bottom_open!r}")
+    if not isinstance(top_open, bool):
+        raise ValueError(f"top_open must be a bool, got {top_open!r}")
     both_open = bool(bottom_open and top_open)
-    base_dt = (sun / 1000.0) * 14.2
-    dt_k = base_dt if both_open else base_dt * 1.65
+    # Planted defect also poisons the open-vent irradiance proportionality back to the unlinked 14.2 K/kW slope.
+    base_dt = (sun / 1000.0) * 14.2 if planted_defect else (DT_REF_K * (sun / SUN_REF_W_M2))
+    dt_k = base_dt if both_open else base_dt * CLOSED_VENT_WARM_FACTOR
     if not both_open:
         return {
             "both_open": False,
@@ -356,13 +366,45 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
     ):
         errs.append(f"browser Deep Lab baseline readout mismatch: en={b0}, es={b0_es}")
 
+    if not (PLAYGROUND_MIN_SUN_W_M2 <= PLAYGROUND_DEFAULT_SUN_W_M2 <= PLAYGROUND_MAX_SUN_W_M2):
+        errs.append(
+            f"playground default sun {PLAYGROUND_DEFAULT_SUN_W_M2} outside "
+            f"[{PLAYGROUND_MIN_SUN_W_M2}, {PLAYGROUND_MAX_SUN_W_M2}]"
+        )
+    if (PLAYGROUND_MAX_SUN_W_M2 - PLAYGROUND_MIN_SUN_W_M2) % PLAYGROUND_STEP_SUN_W_M2 != 0.0:
+        errs.append(
+            f"playground max sun {PLAYGROUND_MAX_SUN_W_M2} W/m^2 is off step {PLAYGROUND_STEP_SUN_W_M2}"
+        )
+    if (PLAYGROUND_DEFAULT_SUN_W_M2 - PLAYGROUND_MIN_SUN_W_M2) % PLAYGROUND_STEP_SUN_W_M2 != 0.0:
+        errs.append(
+            f"playground default sun {PLAYGROUND_DEFAULT_SUN_W_M2} W/m^2 is off step {PLAYGROUND_STEP_SUN_W_M2}"
+        )
     pg_open = evaluate_a03_playground(PLAYGROUND_DEFAULT_SUN_W_M2, True, True, planted_defect=planted_defect)
-    pg_shut = evaluate_a03_playground(PLAYGROUND_DEFAULT_SUN_W_M2, False, True, planted_defect=planted_defect)
+    pg_half = evaluate_a03_playground(0.5 * SUN_REF_W_M2, True, True, planted_defect=planted_defect)
+    pg_max = evaluate_a03_playground(PLAYGROUND_MAX_SUN_W_M2, True, True, planted_defect=planted_defect)
+    pg_shut_bot = evaluate_a03_playground(PLAYGROUND_DEFAULT_SUN_W_M2, False, True, planted_defect=planted_defect)
+    pg_shut_top = evaluate_a03_playground(PLAYGROUND_DEFAULT_SUN_W_M2, True, False, planted_defect=planted_defect)
     pg_dark = evaluate_a03_playground(0.0, True, True, planted_defect=planted_defect)
+    if abs(pg_open["dT"] - DT_REF_K) > 1e-12:
+        errs.append(f"playground 650 W/m^2 cavity rise mismatch: got {pg_open['dT']:.6f} K, expected {DT_REF_K} K")
+    if float(_js_to_fixed(pg_open["dp"], 2)) != 3.92 or float(_js_to_fixed(pg_open["vel"], 2)) != 0.84:
+        errs.append(f"playground 650 W/m^2 stack baseline mismatch: dp={pg_open['dp']}, vel={pg_open['vel']}")
+    if abs(pg_open["ach"] - ACH_WORKED_REF) > 1e-12:
+        errs.append(f"playground 650 W/m^2 ACH baseline mismatch: got {pg_open['ach']:.6f}")
+    if abs(pg_half["dT"] - 0.5 * DT_REF_K) > 1e-12:
+        errs.append(f"playground irradiance linearity failed at 325 W/m^2: got {pg_half['dT']:.6f} K")
+    if abs(pg_max["dT"] - DT_REF_K * (PLAYGROUND_MAX_SUN_W_M2 / SUN_REF_W_M2)) > 1e-12:
+        errs.append(f"playground max-sun proportionality failed at {PLAYGROUND_MAX_SUN_W_M2} W/m^2: got {pg_max['dT']:.6f} K")
     if abs(pg_open["vel"] - math.sqrt((2.0 * pg_open["dp"]) / (ZETA_TOT * RHO_0_KG_M3))) > 1e-12:
         errs.append("playground open-vent velocity diverged from physical Bernoulli formula")
-    if pg_shut["dp"] != 0.0 or pg_shut["vel"] != 0.0 or pg_shut["ach"] != 0.0 or not (pg_shut["dT"] > pg_open["dT"]):
-        errs.append(f"playground closed-vent stagnation failed: {pg_shut}")
+    for shut_lbl, pg_shut in (("bottom-shut", pg_shut_bot), ("top-shut", pg_shut_top)):
+        if (
+            pg_shut["dp"] != 0.0
+            or pg_shut["vel"] != 0.0
+            or pg_shut["ach"] != 0.0
+            or abs(pg_shut["dT"] - CLOSED_VENT_WARM_FACTOR * pg_open["dT"]) > 1e-12
+        ):
+            errs.append(f"playground closed-vent stagnation failed ({shut_lbl}): {pg_shut}")
     if pg_dark["dp"] != 0.0 or pg_dark["vel"] != 0.0 or pg_dark["ach"] != 0.0:
         errs.append(f"playground zero-sun boundary failed: {pg_dark}")
 
@@ -384,6 +426,8 @@ def run_verification(*, planted_defect: bool = False) -> dict[str, Any]:
             "flow_m3_h_per_m": int(phys["flow_rounded_int_m3_h_m"]),
             "worked_example_54m3_ach": w54["ach_hr"],
             "worked_example_204m3_ach": w204["ach_hr"],
+            "playground_default_sun_w_m2": PLAYGROUND_DEFAULT_SUN_W_M2,
+            "playground_default_dt_k": round(pg_open["dT"], 4),
             "playground_default_ach": round(pg_open["ach"], 3),
         },
         "failures": errs,
