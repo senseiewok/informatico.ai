@@ -2481,7 +2481,7 @@ def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> 
     # Time & Gravity is a series inside Physics (2026-11-09 council): it is reached from /physics/, the Contents
     # dialog's Physics column, the home chip and the footer, not from a masthead item of its own.
     for p_key in MASTHEAD_BAR:
-        en, es = SECTION_TILE_LABELS.get(p_key) or PILLAR_NAV_LABELS[p_key]
+        en, es = BAR_LABELS.get(p_key) or PILLAR_NAV_LABELS[p_key]
         cur = ' aria-current="page"' if p_key == active_pillar else ""
         links.append(
             f'<a class="tp-nav-link" data-tp-nav="{p_key}" href="{_href(rel_res, p_key + "/")}"'
@@ -2516,11 +2516,13 @@ def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> 
   </header>"""
 
 
-# The bar has room for eight short names. The Contents dialog lists every section, so it also has the essays across
-# scales and About (which the footer links too).
-MASTHEAD_BAR = ("engineering", "architecture", "physics", "math", "latest", "bounties", "toolchain", "atlas")
+# The bar has room for nine short names (measured at 1280px in both languages; tests/test_mobile_contents_browser.py).
+# The Contents dialog lists every section, so it also has the essays across scales and About (which the footer links too).
+MASTHEAD_BAR = ("engineering", "architecture", "physics", "math", "space", "latest", "bounties", "toolchain", "atlas")
 CONTENTS_SECTIONS = ("engineering", "architecture", "physics", "math", "latest", "essays", "space", "bounties", "toolchain", "atlas", "about")
 SECTION_TILE_LABELS = {"atlas": ("Atlas", "Atlas")}
+# The bar's own short names, where the full name is too long for it.
+BAR_LABELS = {**SECTION_TILE_LABELS, "space": ("Space", "Espacio")}
 
 # Everyday words a reader may type that are in neither title of a section's essay.
 EXTRA_SEARCH_WORDS = {"e18": "heating calefacción cooling aire acondicionado"}
@@ -7082,7 +7084,7 @@ def render_cover_more_row() -> str:
 
 
 def render_hub_index(catalog: dict, lang: str = "en") -> str:
-    """The cover: hero with the click-to-play film, the four newest essays, This week's essay and Read next, four section fronts,
+    """The cover: hero with the click-to-play film, the four newest essays, the live Space picture, This week's essay and Read next, four section fronts,
     a "More to explore" row, the crossword, and two small links. The Toolbox, the open problems, the Time &
     Gravity series, the classics and the essays across scales each live on their own hub."""
     es = lang == "es"
@@ -7105,6 +7107,7 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
     _fa_css = f"{build_frontier_atlas.CSS_FILE}?v={build_frontier_atlas._asset_version(build_frontier_atlas.CSS_FILE)}"
     sys.modules.setdefault("build_longform_folios", sys.modules[__name__])
     import build_latest  # noqa: E402  (lazy: it imports this module)
+    import build_space_section  # noqa: E402  (lazy, for the same reason)
     head = render_head(hub_title, hub_desc, "", "website", "https://informatico.ai/plates/utopian-city-future.jpg", ".", ".", hub_ld, lang, extra_css=_fa_css)
 
     # "Start reading" opens this week's essay: the first of the rotation here, the current one once
@@ -7140,7 +7143,7 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
   <main id="main" class="tp-shell" tabindex="-1">
     <section class="tp-cover-hero" aria-labelledby="cover-heading">
       <div class="tp-cover-copy">
-        <p class="tp-kicker" data-en="Engineering · Architecture · Physics · Mathematics" data-es="Ingeniería · Arquitectura · Física · Matemáticas">Engineering · Architecture · Physics · Mathematics</p>
+        <p class="tp-kicker" data-en="Engineering · Architecture · Physics · Mathematics · Space" data-es="Ingeniería · Arquitectura · Física · Matemáticas · Espacio">Engineering · Architecture · Physics · Mathematics · Space</p>
         <h1 id="cover-heading" class="tp-h1" data-en="How the built world works, explained and made explorable." data-es="Cómo funciona el mundo construido, explicado y explorable.">How the built world works, explained and made explorable.</h1>
         <p class="tp-standfirst" data-en="{esc(deck_en)}" data-es="{esc(deck_es)}">{esc(deck_en)}</p>
         <div class="tp-cover-ctas">
@@ -7151,6 +7154,7 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
 {hero_media}
     </section>
 {build_latest.render_strip(catalog)}
+{build_space_section.render_cover_space('.', lang)}
 {render_frontier_atlas_callout(".")}
 {render_cover_rotating_spotlight_and_schedule(".")}
 {render_cover_films_section(".")}{render_cover_fronts(catalog, lang)}

@@ -96,10 +96,14 @@ def variant_problems(slug: str, directory: Path = PLATES) -> list[str]:
 THUMB_WIDTH = 560
 THUMB_CEILING_KB = 30
 THUMB_LEDGER = ROOT / "data" / "plate-thumbs.json"
+# Shown 1200 px wide as the still of the cover's live Space picture, so it also gets a full-width copy.
+POSTERS = ("s01",)
+POSTER_WIDTH = 1200
+POSTER_CEILING_KB = 110
 
 
 def thumb_masters(directory: Path = PLATES) -> list[Path]:
-    return sorted([*directory.glob("essay*.png"), *directory.glob("cc0*.png")])
+    return sorted([*directory.glob("essay*.png"), *directory.glob("cc0*.png"), *directory.glob("s0*.png")])
 
 
 def thumb_path(slug: str, directory: Path = PLATES) -> Path:
@@ -126,6 +130,12 @@ def thumb_problems(directory: Path = PLATES, ledger: Path = THUMB_LEDGER) -> lis
             out.append(f"{t.name}: over the {THUMB_CEILING_KB} KB ceiling")
         elif made.get(master.stem) != _sha8(master):
             out.append(f"{t.name}: made from an older {master.name}")
+        if master.stem in POSTERS:
+            p = variant_path(master.stem, POSTER_WIDTH, directory)
+            if not p.is_file():
+                out.append(f"{p.name}: missing")
+            elif p.stat().st_size > POSTER_CEILING_KB * 1024:
+                out.append(f"{p.name}: over the {POSTER_CEILING_KB} KB ceiling")
     return out
 
 
@@ -133,17 +143,24 @@ def write_thumbs(directory: Path = PLATES, ledger: Path = THUMB_LEDGER) -> int:
     import json
     from PIL import Image
 
+    old = json.loads(ledger.read_text(encoding="utf-8")) if ledger.is_file() else {}
     made = {}
     for master in thumb_masters(directory):
-        with Image.open(master) as im:
-            im = im.convert("RGB").resize((THUMB_WIDTH, round(THUMB_WIDTH * im.height / im.width)), Image.LANCZOS)
-            for quality in range(START_QUALITY, MIN_QUALITY - 1, -4):
-                buf = io.BytesIO()
-                im.save(buf, "AVIF", quality=quality, speed=SPEED)
-                if buf.tell() <= THUMB_CEILING_KB * 1024:
-                    break
-        thumb_path(master.stem, directory).write_bytes(buf.getvalue())
         made[master.stem] = _sha8(master)
+        sizes = [(THUMB_WIDTH, THUMB_CEILING_KB)] + ([(POSTER_WIDTH, POSTER_CEILING_KB)] if master.stem in POSTERS else [])
+        # A copy made from this same drawing is left alone: another encoder version would only change its bytes.
+        if old.get(master.stem) == made[master.stem] and all(variant_path(master.stem, w, directory).is_file() for w, _ in sizes):
+            continue
+        with Image.open(master) as im:
+            full = im.convert("RGB")
+        for width, ceiling in sizes:
+            small = full.resize((width, round(width * full.height / full.width)), Image.LANCZOS)
+            for quality in range(START_QUALITY, 19, -4):
+                buf = io.BytesIO()
+                small.save(buf, "AVIF", quality=quality, speed=SPEED)
+                if buf.tell() <= ceiling * 1024:
+                    break
+            variant_path(master.stem, width, directory).write_bytes(buf.getvalue())
     ledger.write_text(json.dumps(made, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return len(made)
 

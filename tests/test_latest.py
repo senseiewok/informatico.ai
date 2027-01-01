@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import build_latest as L  # noqa: E402
 import build_longform_folios as B  # noqa: E402
+from build_space_section import SPACE_FOLIOS  # noqa: E402
 from folios.essays import ESSAYS, first_published, newest_first  # noqa: E402
 
 LANGS = ("", "es-mx/")
@@ -38,7 +39,7 @@ class LatestListTests(unittest.TestCase):
         got = {r["path"]: r["date"] for r in rows}
         self.assertEqual(len(got), len(rows), "an essay is listed twice")
         self.assertEqual({k: v for k, v in got.items() if k in want}, want)
-        self.assertEqual(set(got) - set(want), {f"{B.SPECIAL_FEATURES[s]}/{s}/" for s in L.CLASSIC_TITLES})
+        self.assertEqual(set(got) - set(want), {f"{B.SPECIAL_FEATURES[s]}/{s}/" for s in L.CLASSIC_TITLES} | {f"space/{s['slug']}/" for s in SPACE_FOLIOS})
         self.assertEqual([r["date"] for r in rows], sorted((r["date"] for r in rows), reverse=True))
 
     def test_a_revision_does_not_make_an_old_essay_new(self) -> None:
@@ -100,7 +101,7 @@ class CoverStripTests(unittest.TestCase):
             strip = re.search(r'<section class="tp-newest".*?</section>', text, re.S).group(0)
             self.assertEqual(hrefs(strip, "tp-latest-title"), ["./" + p for p in newest], lang)
             self.assertIn('href="./latest/"', strip)
-            order = [text.index(x) for x in ('class="tp-cover-hero"', 'class="tp-newest"', 'class="fa-hub-callout"', 'id="tp-featured-edition-desk"')]
+            order = [text.index(x) for x in ('class="tp-cover-hero"', 'class="tp-newest"', 'class="tp-cover-space"', 'class="fa-hub-callout"', 'id="tp-featured-edition-desk"')]
             self.assertEqual(order, sorted(order), lang)
 
 

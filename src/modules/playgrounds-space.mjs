@@ -838,6 +838,8 @@ function mountLunarBase(pg) {
   let hRange = null;
   let canopyRange = null;
   let speedRange = null;
+  let hopBtn = null;
+  let hopOn = true;
   let defectBtn = null;
 
   function syncPauseResetBtns() {
@@ -847,6 +849,10 @@ function mountLunarBase(pg) {
       pauseBtn.el.disabled = !show3d || Boolean(glCtrl && glCtrl.isFrozen && glCtrl.isFrozen());
       pauseBtn.setPressed(userPaused);
       pauseBtn.setLabels(userPaused ? "▶ Play" : "⏸ Pause", userPaused ? "▶ Reanudar" : "⏸ Pausar");
+    }
+    if (hopBtn && hopBtn.el) {
+      hopBtn.el.hidden = !show3d;
+      hopBtn.setPressed(hopOn);
     }
     if (resetBtn && resetBtn.el) {
       resetBtn.el.hidden = !show3d;
@@ -910,11 +916,10 @@ function mountLunarBase(pg) {
             if (viewMode !== "3d" || !glWrap.isConnected) return;
             glCtrl = mod.mountSpaceObservatory(glWrap, {
               mode: 3,
+              hop: hopOn,
               kVal: canopyM2 / 260.0,
               defectMix: defectOn ? 0.05 : 0.0,
               paused: userPaused,
-              pitch: 0.36,
-              zoom: 4.5,
               onPauseChange: (p) => {
                 userPaused = Boolean(p);
                 syncPauseResetBtns();
@@ -1130,6 +1135,17 @@ function mountLunarBase(pg) {
       syncPauseResetBtns();
     },
   });
+  hopBtn = pg.addButton({
+    labelEn: "Rover hop",
+    labelEs: "Salto del vehículo",
+    pressed: true,
+    onClick: () => {
+      hopOn = !hopOn;
+      if (glCtrl && glCtrl.ready) glCtrl.setState({ hop: hopOn });
+      syncPauseResetBtns();
+    },
+  });
+  hopBtn.el.classList.add("tp-space-pill");
   resetBtn = pg.addButton({
     labelEn: "↺ Reset 3D",
     labelEs: "↺ Reiniciar 3D",

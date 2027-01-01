@@ -304,6 +304,9 @@ SPACE_FOLIOS = [
         "path": MONOGRAPH_PATH,
         "date_modified": MONOGRAPH_MODIFIED,
         "seo": MONOGRAPH_SEO,
+        "headline": ("When light almost becomes a black hole", "Cuando la luz casi forma un agujero negro"),
+        "picture": "s01",
+        "date_published": MONOGRAPH_DATE,
         "title": "The Radiation Collapse Threshold and the √47 Spiral Ladder",
         "title_es": "El umbral del colapso de radiación y la escalera espiral de √47",
         "primary_doi": "10.1103/PhysRevLett.72.1782",
@@ -317,6 +320,9 @@ SPACE_FOLIOS = [
         "path": LUNAR_PATH,
         "date_modified": LUNAR_MODIFIED,
         "seo": LUNAR_SEO,
+        "headline": ("A home at the Moon's south pole", "Un hogar en el polo sur de la Luna"),
+        "picture": "s02",
+        "date_published": LUNAR_DATE,
         "title": "Lunar South Pole Base, Oxygen ISRU, Funicular Vaults & 1/6-g Mobility",
         "title_es": "Base en el Polo Sur Lunar, Oxígeno ISRU, Bóvedas y Movilidad 1/6 g",
         "primary_doi": "10.1073/pnas.2306146122",
@@ -578,15 +584,17 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
       <div class="tp-space-flagship-art" data-space-hero-stage data-space-view="2d">
         <div class="tp-space-stage-bar" role="toolbar" aria-label="Space observatory controls" data-aria-en="Space observatory controls" data-aria-es="Controles del observatorio espacial">
           <div class="tp-space-stage-group" role="group" aria-label="Scene selector" data-aria-en="Scene selector" data-aria-es="Selector de escena">
-            <button type="button" class="tp-space-pill" data-space-scene="0" aria-pressed="true" data-en="√47 Collapse Spiral" data-es="Espiral √47">√47 Collapse Spiral</button>
-            <button type="button" class="tp-space-pill" data-space-scene="1" aria-pressed="false" data-en="Dwarf-Halo Recoil" data-es="Retroceso de Halo">Dwarf-Halo Recoil</button>
-            <button type="button" class="tp-space-pill" data-space-scene="2" aria-pressed="false" data-en="Supernova Sky &amp; CMB" data-es="Supernovas y CMB">Supernova Sky &amp; CMB</button>
-            <button type="button" class="tp-space-pill" data-space-scene="3" aria-pressed="false" data-en="Lunar Base &amp; 1/6-g Rover" data-es="Base Lunar 1/6 g">Lunar Base &amp; 1/6-g Rover</button>
+            <button type="button" class="tp-space-pill" data-space-scene="0" aria-pressed="true" data-en="Collapsing light" data-es="Luz que colapsa">Collapsing light</button>
+            <button type="button" class="tp-space-pill" data-space-scene="1" aria-pressed="false" data-en="Dark matter" data-es="Materia oscura">Dark matter</button>
+            <button type="button" class="tp-space-pill" data-space-scene="2" aria-pressed="false" data-en="Exploding stars" data-es="Estrellas que explotan">Exploding stars</button>
+            <button type="button" class="tp-space-pill" data-space-scene="3" aria-pressed="false" data-en="Moon base" data-es="Base lunar">Moon base</button>
+            <button type="button" class="tp-space-pill" data-space-scene="4" aria-pressed="false" data-en="Neutron star" data-es="Estrella de neutrones">Neutron star</button>
           </div>
           <div class="tp-space-stage-group" role="group" aria-label="View mode" data-aria-en="View mode" data-aria-es="Modo de vista">
             <button type="button" class="tp-space-pill" data-space-view="3d" aria-pressed="false" data-en="3D View" data-es="Vista 3D">3D View</button>
             <button type="button" class="tp-space-pill" data-space-view="2d" aria-pressed="true" data-en="2D Diagram" data-es="Diagrama 2D">2D Diagram</button>
             <button type="button" class="tp-space-pill" data-space-pause aria-pressed="false" data-en="Pause" data-es="Pausar">Pause</button>
+            <button type="button" class="tp-space-pill" data-space-hop aria-pressed="true" data-en="Rover hop" data-es="Salto del vehículo" hidden>Rover hop</button>
             <button type="button" class="tp-space-pill" data-space-reset data-en="Reset" data-es="Reiniciar">Reset</button>
           </div>
         </div>
@@ -597,6 +605,7 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
           </div>
         </div>
         <p class="tp-space-stage-caption" role="status" aria-live="polite" data-en="Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed)." data-es="Diagrama SVG 2D determinista: espiral del núcleo estático 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) y razones Q_n hacia exp(8π/√47) ≈ 39.0947 (peldaños 2–4 sin revisión).">Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed).</p>
+{render_how_drawn()}
       </div>
     </section>
 
@@ -629,6 +638,85 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
     return B.picturize_plates(page)
 
 
+# What each live scene computes and what it only draws. Sources were checked against their records on 2027-01-01.
+HOW_DRAWN = (
+    ("Collapsing light", "Luz que colapsa",
+     "A static ball of radiation has 2Gm/(rc²) = 3/7 at every radius. A small ripple on it goes as r^(−3/4) · cos((√47/4) · ln r), so its crests and troughs are exp(4π/√47) = 6.25 times farther out each time. A black hole's photon ring needs r·dν/dr = 1; this core has 1/2, so none is drawn.",
+     "Una bola estática de radiación tiene 2Gm/(rc²) = 3/7 en todos los radios. Una onda pequeña sobre ella sigue r^(−3/4) · cos((√47/4) · ln r), así que sus crestas y valles quedan exp(4π/√47) = 6.25 veces más lejos cada vez. El anillo de fotones de un agujero negro necesita r·dν/dr = 1; este núcleo tiene 1/2, por eso no dibujamos ninguno.",
+     (f"{MONOGRAPH_SLUG}/", "Our article", "Nuestro artículo")),
+    ("Dark matter", "Materia oscura",
+     "Each particle moves from its starting place q to x = q − D · Σ aⱼnⱼ sin(kⱼnⱼ·q + pⱼ)/kⱼ. Where an eigenvalue of dx/dq has turned negative, the sheet has folded over itself. The six waves are an example we chose, not a measured sky.",
+     "Cada partícula va de su lugar inicial q a x = q − D · Σ aⱼnⱼ sen(kⱼnⱼ·q + pⱼ)/kⱼ. Donde un valor propio de dx/dq se volvió negativo, la lámina se plegó sobre sí misma. Las seis ondas son un ejemplo que elegimos, no un cielo medido.",
+     ("https://doi.org/10.1103/RevModPhys.61.185", "Shandarin and Zeldovich, 1989", "Shandarin y Zeldovich, 1989")),
+    ("Moon base", "Base lunar",
+     "The rover leaves at 6 m/s and 35° under g = 1.625 m/s²: range v² sin(2θ)/g = 20.8 m, height 3.6 m, 4.2 s in the air. Dust follows the same law with no drag.",
+     "El vehículo sale a 6 m/s y 35° con g = 1.625 m/s²: alcance v² sen(2θ)/g = 20.8 m, altura 3.6 m, 4.2 s en el aire. El polvo sigue la misma ley, sin fricción del aire.",
+     (f"{LUNAR_SLUG}/", "Our article", "Nuestro artículo")),
+    ("Neutron star", "Estrella de neutrones",
+     "Inside the light cylinder R = c/Ω, field lines follow r = L sin²θ around a magnet tilted 40°. Outside it, the current sheet sits where cos α cos θ + sin α sin θ cos(φ − Ωt + Ω(r − R)/v) = 0. Brightness goes as δ³/γ with δ = 1/(γ(1 − β cos θ)), the rule for thin glowing gas seen at one moment.",
+     "Dentro del cilindro de luz R = c/Ω, las líneas de campo siguen r = L sen²θ alrededor de un imán inclinado 40°. Afuera, la lámina de corriente está donde cos α cos θ + sen α sen θ cos(φ − Ωt + Ω(r − R)/v) = 0. El brillo va como δ³/γ con δ = 1/(γ(1 − β cos θ)), la regla para un gas tenue que brilla, visto en un instante.",
+     ("https://arxiv.org/abs/astro-ph/9907051", "Bogovalov, 1999", "Bogovalov, 1999")),
+)
+
+
+def render_how_drawn() -> str:
+    items = []
+    for t_en, t_es, en, es, (href, l_en, l_es) in HOW_DRAWN:
+        items.append(f"""            <dt data-en="{t_en}" data-es="{t_es}">{t_en}</dt>
+            <dd><span data-en="{B.esc(en)}" data-es="{B.esc(es)}">{B.esc(en)}</span> <a href="{href}" data-en="{l_en}" data-es="{l_es}">{l_en}</a></dd>""")
+    body = "\n".join(items)
+    return f"""        <details class="tp-space-how">
+          <summary data-en="How each scene is drawn" data-es="Cómo se dibuja cada escena">How each scene is drawn</summary>
+          <dl>
+{body}
+          </dl>
+        </details>"""
+
+
+def render_cover_space(rel_res: str = ".", lang: str = "en") -> str:
+    """The cover's Space section: one large live picture, a still until it nears the screen.
+
+    main.mjs loads the WebGL2 module only then, and only on Play for readers who asked for less motion or less data."""
+    href = lambda path: B._href(rel_res, path)  # noqa: E731
+    png = f"{rel_res}/plates/s01.png?v={B._png_sha8('s01')}"
+    srcset = ", ".join(f"{rel_res}/plates/s01-{w}.avif?v={hashlib.sha256((ROOT / 'src' / 'plates' / f's01-{w}.avif').read_bytes()).hexdigest()[:8]} {w}w" for w in (560, 1200))
+    region_en = "Live 3D picture. Drag or use the arrow keys to turn it, plus or minus to zoom, R to reset, Space to pause."
+    region_es = "Imagen 3D en vivo. Arrastra o usa las flechas para girarla, más o menos para acercarla, R para reiniciar, Espacio para pausar."
+    alt_en = "Glowing rings of gas sinking into a funnel that stands for bent space, drawn from our own model."
+    alt_es = "Anillos brillantes de gas que se hunden en un embudo que representa el espacio curvado, dibujados con nuestro propio modelo."
+    dek_en = "Watch light gather at the edge of becoming a black hole, then visit a shelter on the Moon. Drag to turn the picture. The colors and glow are drawn, not measured."
+    dek_es = "Mira cómo la luz se junta al borde de formar un agujero negro y luego visita un refugio en la Luna. Arrastra para girar la imagen. Los colores y el brillo son dibujados, no medidos."
+    return f"""    <section class="tp-cover-space" aria-labelledby="cover-space-heading" data-space-hero-stage data-space-lazy data-space-view="2d">
+      <p class="tp-kicker" data-en="Space &amp; Cosmos" data-es="Espacio y Cosmos">Space &amp; Cosmos</p>
+      <h2 id="cover-space-heading" class="tp-cover-space-title" data-en="Space you can turn with your hand" data-es="El espacio, para girarlo con la mano">Space you can turn with your hand</h2>
+      <div class="tp-space-stage-stack tp-cover-space-stage">
+        <picture class="tp-space-poster"><source type="image/avif" srcset="{srcset}" sizes="(min-width: 1248px) 1200px, 100vw"><img src="{png}" width="1200" height="630" loading="lazy" decoding="async" alt="{B.esc(alt_es if lang == 'es' else alt_en)}"></picture>
+        <div class="tp-space-gl-wrap" tabindex="0" role="region" aria-label="{region_en}" data-aria-en="{region_en}" data-aria-es="{region_es}" hidden>
+          <canvas class="tp-space-gl-canvas" width="1200" height="630"></canvas>
+        </div>
+      </div>
+      <div class="tp-cover-space-bar">
+        <div role="group" aria-label="Choose a scene" data-aria-en="Choose a scene" data-aria-es="Elige una escena">
+          <button type="button" class="tp-space-pill" data-space-scene="0" aria-pressed="true" data-en="Collapsing light" data-es="Luz que colapsa">Collapsing light</button>
+          <button type="button" class="tp-space-pill" data-space-scene="3" aria-pressed="false" data-en="Moon base" data-es="Base lunar">Moon base</button>
+        </div>
+        <button type="button" class="tp-space-pill" data-space-pause data-en="Play" data-es="Reproducir">Play</button>
+      </div>
+      <div class="tp-cover-space-text">
+        <div>
+          <p class="tp-cover-space-dek" data-en="{B.esc(dek_en)}" data-es="{B.esc(dek_es)}">{B.esc(dek_en)}</p>
+          <p class="tp-cover-space-note" data-en="Some curves are our own unreviewed estimates." data-es="Algunas curvas son estimaciones nuestras sin revisar.">Some curves are our own unreviewed estimates.</p>
+          <p><a class="tp-cta tp-cta-primary" href="{href('space/')}" data-en="Explore Space" data-es="Explora el espacio">Explore Space</a></p>
+        </div>
+        <ul class="tp-cover-space-links">
+          <li><a class="tp-text-link" href="{href(MONOGRAPH_PATH)}" data-en="Read about the collapse →" data-es="Lee sobre el colapso →">Read about the collapse →</a></li>
+          <li><a class="tp-text-link" href="{href(LUNAR_PATH)}" data-en="Read about the Moon base →" data-es="Lee sobre la base lunar →">Read about the Moon base →</a></li>
+          <li><a class="tp-text-link" href="{href('space/')}#space-sim-lab" data-en="Run it in Python →" data-es="Córrelo en Python →">Run it in Python →</a></li>
+        </ul>
+      </div>
+    </section>"""
+
+
 def render_monograph(catalog: dict, lang: str = "en") -> str:
     rel = "../.."
     es = lang == "es"
@@ -639,7 +727,7 @@ def render_monograph(catalog: dict, lang: str = "en") -> str:
     canon = B.page_url(MONOGRAPH_PATH, lang)
     space_name = B.PILLAR_NAV_LABELS["space"][es]
     headline = "El umbral del colapso de radiación y la escalera espiral de √47" if es else "The Radiation Collapse Threshold and the √47 Spiral Ladder"
-    image = "https://informatico.ai/plates/t09.png"
+    image = "https://informatico.ai/plates/s01.png"
     ld = B._ld(
         "ScholarlyArticle",
         headline,
@@ -731,7 +819,7 @@ def render_monograph(catalog: dict, lang: str = "en") -> str:
           </div>
           <div class="tp-pg-bar" role="toolbar" aria-label="Interactive controls" data-aria-en="Interactive controls" data-aria-es="Controles interactivos"></div>
           <p class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></p>
-          <p class="tp-space-pg-note" data-en="3D Metric &amp; Sonic Cone view renders the conformal gravitational funnel (2Gm/(rc^2) → 3/7), photon sphere ring, tilting acoustic sonic cone (tan α = √k), and Rung 1–4 velocity-zero shells directly in WebGL2; glow colors are schematic." data-es="La vista Métrica 3D y Cono Sónico dibuja en WebGL2 el embudo gravitacional conforme (2Gm/(rc^2) → 3/7), el anillo de fotones, el cono sónico (tan α = √k) y las capas de cero velocidad de los peldaños 1–4; los colores de brillo son esquemáticos.">3D Metric &amp; Sonic Cone view renders the conformal gravitational funnel (2Gm/(rc^2) → 3/7), photon sphere ring, tilting acoustic sonic cone (tan α = √k), and Rung 1–4 velocity-zero shells directly in WebGL2; glow colors are schematic.</p>
+          <p class="tp-space-pg-note" data-en="3D Metric &amp; Sonic Cone view renders the conformal gravitational funnel (2Gm/(rc^2) → 3/7), glowing shells at the crests and troughs of the ripple, tilting acoustic sonic cone (tan α = √k), and Rung 1–4 velocity-zero shells directly in WebGL2; glow colors are schematic." data-es="La vista Métrica 3D y Cono Sónico dibuja en WebGL2 el embudo gravitacional conforme (2Gm/(rc^2) → 3/7), anillos brillantes en las crestas y los valles de la onda, el cono sónico (tan α = √k) y las capas de cero velocidad de los peldaños 1–4; los colores de brillo son esquemáticos.">3D Metric &amp; Sonic Cone view renders the conformal gravitational funnel (2Gm/(rc^2) → 3/7), glowing shells at the crests and troughs of the ripple, tilting acoustic sonic cone (tan α = √k), and Rung 1–4 velocity-zero shells directly in WebGL2; glow colors are schematic.</p>
         </section>
 
         <section class="tp-prose" aria-labelledby="derivation-heading">
@@ -864,7 +952,7 @@ def render_lunar_monograph(catalog: dict, lang: str = "en") -> str:
     canon = B.page_url(LUNAR_PATH, lang)
     space_name = B.PILLAR_NAV_LABELS["space"][es]
     headline = "Base en el Polo Sur Lunar, Oxígeno ISRU, Bóvedas y Movilidad 1/6 g" if es else "Lunar South Pole Base, Oxygen ISRU, Funicular Vaults & 1/6-g Mobility"
-    image = "https://informatico.ai/plates/t09.png"
+    image = "https://informatico.ai/plates/s02.png"
     ld = B._ld(
         "ScholarlyArticle",
         headline,
@@ -940,7 +1028,7 @@ def render_lunar_monograph(catalog: dict, lang: str = "en") -> str:
           </div>
           <div class="tp-pg-bar" role="toolbar" aria-label="Lunar systems controls" data-aria-en="Lunar systems controls" data-aria-es="Controles de sistemas lunares"></div>
           <p class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></p>
-          <p class="tp-space-pg-note" data-en="3D Lunar Base &amp; Rover CAD renders a procedural WebGL2 view matching the 8-body 2-manifold kit (habitat vault, farming wing, MRE reactor, polar solar fins, and 1/6-g rover) under grazing polar sunlight and backlit Earthrise." data-es="La vista 3D muestra una escena procedural WebGL2 alineada con el kit CAD de 8 cuerpos cerrados (bóvedas, reactor MRE, aletas solares polares y vehículo 1/6 g) bajo luz solar polar rasante y salida de la Tierra.">3D Lunar Base &amp; Rover CAD renders a procedural WebGL2 view matching the 8-body 2-manifold kit (habitat vault, farming wing, MRE reactor, polar solar fins, and 1/6-g rover) under grazing polar sunlight and backlit Earthrise.</p>
+          <p class="tp-space-pg-note" data-en="3D Lunar Base &amp; Rover CAD renders a procedural WebGL2 view matching the 8-body 2-manifold kit (habitat vault, farming wing, MRE reactor, polar solar fins, and 1/6-g rover) under low polar sunlight, with the rover hopping as it would at 6 m/s and 35° (20.8 m)." data-es="La vista 3D muestra una escena procedural WebGL2 alineada con el kit CAD de 8 cuerpos cerrados (bóvedas, reactor MRE, aletas solares polares y vehículo 1/6 g) bajo la luz baja del Sol polar, con el vehículo saltando como lo haría a 6 m/s y 35° (20.8 m).">3D Lunar Base &amp; Rover CAD renders a procedural WebGL2 view matching the 8-body 2-manifold kit (habitat vault, farming wing, MRE reactor, polar solar fins, and 1/6-g rover) under low polar sunlight, with the rover hopping as it would at 6 m/s and 35° (20.8 m).</p>
         </section>
 
         <section class="tp-prose" aria-labelledby="s02-eq-heading">

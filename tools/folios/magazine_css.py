@@ -1289,54 +1289,63 @@ MAGAZINE_CSS = """
   .tp-space-stage-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0 1.15rem;
     min-width: 0;
   }
 
+  /* Scene and view controls read as words, not boxes; the one in use is underlined. */
   .tp-space-pill {
     appearance: none;
-    border: 1px solid var(--tp-rule-strong);
+    border: 0;
+    border-bottom: 2px solid transparent;
     border-radius: 0;
-    background-color: transparent;
-    color: var(--tp-ink);
-    font-family: var(--tp-font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    padding: 0.30rem 0.58rem;
+    background: none;
+    color: var(--tp-graphite);
+    font-family: var(--tp-font-ui);
+    font-size: 0.92rem;
+    font-weight: 500;
+    min-height: 2.75rem;
+    padding: 0.3rem 0;
     line-height: 1.25;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
   }
 
-  .tp-space-pill:hover:not(:disabled):not([aria-pressed="true"]) {
-    background-color: var(--tp-stone-deep);
+  .tp-body main .tp-space-pill {
+    padding-inline: 0;
+    background: none;
+  }
+
+  .tp-body main .tp-space-pill:not([aria-pressed]) {
+    border-color: transparent;
+  }
+
+  .tp-body main .tp-space-pill:not(:disabled) {
+    color: var(--tp-ink);
+  }
+
+  .tp-space-pill[hidden] {
+    display: none;
+  }
+
+  .tp-space-pill:hover:not(:disabled) {
+    color: var(--tp-ink);
+    border-bottom-color: var(--tp-rule-strong);
   }
 
   .tp-space-pill:focus-visible {
     outline: 2px solid var(--tp-sienna);
-    outline-offset: 1px;
+    outline-offset: 3px;
   }
 
   .tp-space-pill[aria-pressed="true"] {
-    background-color: var(--tp-ink);
-    color: var(--tp-vellum);
-    border-color: var(--tp-ink);
+    color: var(--tp-ink);
+    border-bottom-color: var(--tp-ink);
   }
 
-  .tp-space-pill[aria-pressed="true"]:hover:not(:disabled) {
-    background-color: var(--tp-graphite);
-    color: var(--tp-vellum);
-    border-color: var(--tp-graphite);
-  }
-
-  .tp-space-pill:disabled,
-  .tp-space-pill[aria-pressed="true"]:disabled {
-    background-color: transparent;
+  .tp-space-pill:disabled {
     color: var(--tp-slate);
-    border-color: var(--tp-rule);
-    opacity: 0.72;
+    border-bottom-color: transparent;
     cursor: not-allowed;
   }
 
@@ -1408,11 +1417,11 @@ MAGAZINE_CSS = """
   .tp-space-stage-caption,
   .tp-space-pg-note {
     margin: 0;
-    font-family: var(--tp-font-mono);
-    font-size: 0.74rem;
-    line-height: 1.48;
-    color: var(--tp-slate);
-    min-height: 2.95em;
+    font-family: var(--tp-font-ui);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--tp-graphite);
+    min-height: 3em;
   }
 
   .tp-space-pg-note {
@@ -1421,6 +1430,140 @@ MAGAZINE_CSS = """
   }
 
   /* Dormant zero-tracking Frontier Film card */
+  .tp-space-how {
+    font-family: var(--tp-font-ui);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--tp-graphite);
+    border-top: 1px solid var(--tp-rule);
+  }
+
+  .tp-space-how summary {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    color: var(--tp-ink);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .tp-space-how dl {
+    margin: 0 0 0.6rem;
+  }
+
+  .tp-space-how dt {
+    color: var(--tp-ink);
+    font-weight: 600;
+  }
+
+  .tp-space-how dd {
+    margin: 0.15rem 0 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* The cover's Space section: title, one big live picture, its controls, then the words */
+  .tp-cover-space {
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--tp-rule-strong);
+  }
+
+  .tp-newest:has(+ .tp-cover-space) {
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .tp-cover-space-title {
+    margin: 0.2rem 0 1.1rem;
+    font: 500 clamp(1.9rem, 4vw, 3.2rem)/1.06 var(--tp-font-ui);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    color: var(--tp-ink);
+  }
+
+  .tp-cover-space-stage {
+    aspect-ratio: 1200 / 630;
+    border: 0;
+  }
+
+  .tp-cover-space-stage > .tp-space-poster {
+    grid-area: 1 / 1;
+    display: block;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .tp-cover-space-stage > .tp-space-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tp-cover-space-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    border-bottom: 1px solid var(--tp-rule);
+  }
+
+  .tp-cover-space-bar > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  .tp-cover-space-text {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.25rem 3rem;
+    padding-top: 1.1rem;
+  }
+
+  .tp-cover-space-dek {
+    margin: 0 0 0.5rem;
+    max-width: 52ch;
+    font-size: 1.12rem;
+    line-height: 1.5;
+    color: var(--tp-ink);
+  }
+
+  .tp-cover-space-note {
+    margin: 0 0 1.1rem;
+    font-family: var(--tp-font-ui);
+    font-size: 0.88rem;
+    color: var(--tp-slate);
+  }
+
+  .tp-cover-space-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tp-cover-space-links li {
+    border-bottom: 1px solid var(--tp-rule);
+  }
+
+  .tp-cover-space-links a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  @media (max-width: 800px) {
+    .tp-cover-space-text {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .tp-cover-space-stage {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
   .tp-space-film {
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
