@@ -3672,6 +3672,7 @@ export function initPlateSolvers(scope = document) {
 
       if (slug === "m03") {
         // Folio M.03: Ternary grid & affine 3-point line counts in F_3^n, plus 4x4 block-recursion exponent log_4(R).
+        const isEs = (document.documentElement?.getAttribute("lang") || "").toLowerCase().startsWith("es");
         const nRaw = parseFloat(mathPrimeInput.value);
         const rRaw = parseFloat(mathClauseInput.value);
         const nVal = Number.isFinite(nRaw) ? Math.max(3, Math.min(8, Math.round(nRaw))) : 8;
@@ -3680,7 +3681,18 @@ export function initPlateSolvers(scope = document) {
         const nSup = supDigits[nVal] || `^${nVal}`;
         if (pLabel) pLabel.textContent = `n = ${nVal}`;
         if (cLabel) cLabel.textContent = `R = ${rVal}`;
-        if (inlineP) inlineP.textContent = `n = ${nVal}`;
+        if (inlineP) {
+          inlineP.textContent = `n = ${nVal}`;
+          if (inlineP.getAttribute("role") === "slider") {
+            inlineP.setAttribute("aria-valuenow", String(nVal));
+            inlineP.setAttribute(
+              "aria-valuetext",
+              isEs
+                ? `Dimensión afín n = ${nVal} en F3^${nVal}`
+                : `Affine dimension n = ${nVal} in F3^${nVal}`
+            );
+          }
+        }
 
         const fmtComma = (num) => Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         const ptsCount = Math.pow(3, nVal);
@@ -3689,24 +3701,89 @@ export function initPlateSolvers(scope = document) {
         const strassenExp = Math.log2(7.0);
 
         if (barrierOut) {
-          barrierOut.textContent = `${fmtComma(ptsCount)} points in F₃${nSup} · ${fmtComma(linesCount)} three-point lines`;
+          barrierOut.textContent = isEs
+            ? `${fmtComma(ptsCount)} puntos en F₃${nSup} · ${fmtComma(linesCount)} rectas de tres puntos`
+            : `${fmtComma(ptsCount)} points in F₃${nSup} · ${fmtComma(linesCount)} three-point lines`;
         }
         if (fluxOut) {
           if (rVal === 49) {
-            fluxOut.textContent = `log₄(49) = ${expLog4.toFixed(4)} = log₂(7) (Strassen 7² = 49 over any ring)`;
+            fluxOut.textContent = isEs
+              ? `log₄(49) = ${expLog4.toFixed(4)} = log₂(7) (Strassen 7² = 49 sobre cualquier anillo)`
+              : `log₄(49) = ${expLog4.toFixed(4)} = log₂(7) (Strassen 7² = 49 over any ring)`;
           } else if (rVal === 48) {
-            fluxOut.textContent = `log₄(48) = ${expLog4.toFixed(4)} vs log₂(7) = ${strassenExp.toFixed(4)} (if bilinear; complex R = 48 reported)`;
+            fluxOut.textContent = isEs
+              ? `log₄(48) = ${expLog4.toFixed(4)} vs log₂(7) = ${strassenExp.toFixed(4)} (si es bilineal; R = 48 complejo reportado)`
+              : `log₄(48) = ${expLog4.toFixed(4)} vs log₂(7) = ${strassenExp.toFixed(4)} (if bilinear; complex R = 48 reported)`;
           } else {
-            fluxOut.textContent = `log₄(${rVal}) = ${expLog4.toFixed(4)} (below reported complex bilinear R = 48; not reported over ℂ)`;
+            fluxOut.textContent = isEs
+              ? `log₄(${rVal}) = ${expLog4.toFixed(4)} (bajo R = 48 bilineal complejo reportado; no reportado sobre ℂ)`
+              : `log₄(${rVal}) = ${expLog4.toFixed(4)} (below reported complex bilinear R = 48; not reported over ℂ)`;
           }
         }
         if (ethOut) {
-          ethOut.textContent = "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)";
+          ethOut.textContent = isEs
+            ? "Texto fijo · 512 en F₃⁸ (FunSearch 2023); 20 en F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)"
+            : "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)";
         }
         if (qedOut) {
-          qedOut.textContent = "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)";
+          qedOut.textContent = isEs
+            ? "Texto fijo · 48 < 49 productos complejos (AlphaEvolve arXiv:2506.13131; no reproducido aquí)"
+            : "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)";
         }
         if (qedBox) qedBox.setAttribute("data-alert", rVal >= 48 ? "false" : "true");
+
+        const tDim = (nVal - 3.0) / 5.0;
+        const dotCx = (80.0 + tDim * 210.0).toFixed(1);
+        const upperDot = document.getElementById("tp-m03-upper-dot");
+        const lowerDot = document.getElementById("tp-m03-lower-dot");
+        if (upperDot) {
+          upperDot.setAttribute("cx", dotCx);
+          upperDot.setAttribute("cy", (148.0 - tDim * 86.0).toFixed(1));
+        }
+        if (lowerDot) {
+          lowerDot.setAttribute("cx", dotCx);
+          lowerDot.setAttribute("cy", (148.0 - tDim * 42.0).toFixed(1));
+        }
+        const svgStage = document.getElementById("tp-m03-svg-stage");
+        const svgUpper = document.getElementById("tp-m03-svg-upper");
+        const svgLower = document.getElementById("tp-m03-svg-lower");
+        const svgNaive = document.getElementById("tp-m03-svg-naive");
+        const svgStrassen = document.getElementById("tp-m03-svg-strassen");
+        const svgAlphaBar = document.getElementById("tp-m03-alpha-bar");
+        const svgAlpha = document.getElementById("tp-m03-svg-alpha");
+        const svgNote = document.getElementById("tp-m03-svg-note");
+        const alphaBarH = Math.round((100.0 * rVal) / 64.0);
+        const alphaBarY = 165 - alphaBarH;
+        if (svgStage) {
+          svgStage.setAttribute(
+            "aria-label",
+            isEs
+              ? "Corredor de crecimiento de conjuntos cap y conteo de productos matriciales 4x4 (ilustración, sin escala)"
+              : "Cap set growth corridor and 4x4 matrix multiplication product counts (illustration, not to scale)"
+          );
+        }
+        if (svgUpper) {
+          svgUpper.textContent = isEs
+            ? "Techo Ellenberg-Gijswijt: o(2.756^n)"
+            : "Ellenberg-Gijswijt Upper: o(2.756^n)";
+        }
+        if (svgLower) {
+          svgLower.textContent = isEs
+            ? "FunSearch n = 8: 512 (productos: 2.1810^n)"
+            : "FunSearch n = 8: 512 (products: 2.1810^n)";
+        }
+        if (svgNaive) svgNaive.textContent = isEs ? "Estándar: 64" : "Naive: 64";
+        if (svgStrassen) svgStrassen.textContent = "Strassen: 49";
+        if (svgAlphaBar) {
+          svgAlphaBar.setAttribute("y", String(alphaBarY));
+          svgAlphaBar.setAttribute("height", String(alphaBarH));
+        }
+        if (svgAlpha) {
+          svgAlpha.setAttribute("y", String(alphaBarY - 8));
+          svgAlpha.textContent = `R = ${rVal}`;
+        }
+        if (svgNote) svgNote.textContent = isEs ? "Ilustración, sin escala" : "Illustration, not to scale";
+
         if (barrierOut) syncSvgStageTelemetry("m03", barrierOut.textContent);
         return;
       }
@@ -6699,19 +6776,74 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "p09") {
+        // Folio P.09: Taylor 49.29° cone, Gañán-Calvo rescaling & assumed Rayleigh ratio
+        // (checked by skills/physics/p09/verify_p09_taylor_cone.py).
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
         const qFlow = v0;
         const kCond = v1;
         if (atpOut) atpOut.textContent = `Q = ${qFlow.toFixed(2)} μL/min`;
         if (vmOut) vmOut.textContent = `K = ${kCond.toFixed(2)} S/m`;
-        if (inlineAtp) inlineAtp.textContent = `Q = ${qFlow.toFixed(2)} μL/min`;
+        if (inlineAtp) {
+          inlineAtp.textContent = `Q = ${qFlow.toFixed(2)} μL/min`;
+          inlineAtp.setAttribute("aria-valuenow", qFlow.toFixed(2));
+          inlineAtp.setAttribute(
+            "aria-valuetext",
+            isEs ? `Caudal volumétrico Q = ${qFlow.toFixed(2)} μL/min` : `Liquid volumetric flow rate Q = ${qFlow.toFixed(2)} μL/min`
+          );
+        }
         // 2.42 μm is a fixed reference at Q = 1.20 μL/min, K = 0.45 S/m, rescaled by the Gañán-Calvo exponents.
         const dDrop = 2.42 * Math.pow(qFlow / 1.20, 0.5) * Math.pow(0.45 / Math.max(0.04, kCond), 1 / 6);
         const qRatio = 0.68; // assumed, not computed
         const inWindow = dDrop >= 1.5 && dDrop <= 3.5;
-        if (effOut) effOut.textContent = `49.29° (P_{1/2} Zero)`;
-        if (ratioOut) ratioOut.textContent = `${dDrop.toFixed(2)} μm (${Math.abs(qFlow - 1.20) < 1e-9 && Math.abs(kCond - 0.45) < 1e-9 ? "fixed reference, " : ""}${inWindow ? "in" : "outside"} 1.5–3.5 μm window)`;
-        if (outR2) outR2.textContent = `${qRatio.toFixed(2)} (assumed, not computed)`;
-        if (statusOut) statusOut.textContent = inWindow ? "INSIDE MODEL WINDOW" : "OUTSIDE MODEL WINDOW";
+        const atRef = Math.abs(qFlow - 1.20) < 1e-9 && Math.abs(kCond - 0.45) < 1e-9;
+        if (effOut) effOut.textContent = isEs ? `49.29° (cero de P_{1/2})` : `49.29° (P_{1/2} Zero)`;
+        if (ratioOut) {
+          ratioOut.textContent = isEs
+            ? `${dDrop.toFixed(2)} μm (${atRef ? "referencia fija, " : ""}${inWindow ? "en" : "fuera de"} ventana 1.5–3.5 μm)`
+            : `${dDrop.toFixed(2)} μm (${atRef ? "fixed reference, " : ""}${inWindow ? "in" : "outside"} 1.5–3.5 μm window)`;
+        }
+        if (outR2) {
+          outR2.textContent = isEs
+            ? `${qRatio.toFixed(2)} (supuesta, sin calcular)`
+            : `${qRatio.toFixed(2)} (assumed, not computed)`;
+        }
+        if (statusOut) {
+          statusOut.textContent = isEs
+            ? (inWindow ? "DENTRO DE LA VENTANA DEL MODELO" : "FUERA DE LA VENTANA DEL MODELO")
+            : (inWindow ? "INSIDE MODEL WINDOW" : "OUTSIDE MODEL WINDOW");
+        }
+        const statusBox = findEl("out-status-box");
+        if (statusBox) statusBox.setAttribute("data-alert", inWindow ? "false" : "true");
+        // Live-sync Plate P.09-A along quadratic Bézier M 380 165 Q 485 115 625 58
+        // calibrated so d = 1.5 μm -> y = 136 (t = 0.284342) and d = 3.5 μm -> y = 92 (t = 0.696058).
+        const opDot = findEl("tp-p09-op-dot");
+        if (opDot) {
+          const tLow = 0.284342;
+          const tHigh = 0.696058;
+          const t = Math.min(1.0, Math.max(0.0, tLow + ((dDrop - 1.5) / 2.0) * (tHigh - tLow)));
+          const omt = 1.0 - t;
+          const bx = omt * omt * 380.0 + 2.0 * omt * t * 485.0 + t * t * 625.0;
+          const by = omt * omt * 165.0 + 2.0 * omt * t * 115.0 + t * t * 58.0;
+          opDot.setAttribute("cx", bx.toFixed(1));
+          opDot.setAttribute("cy", by.toFixed(1));
+          opDot.setAttribute("fill", inWindow ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        }
+        const coneText = findEl("tp-p09-svg-cone-text");
+        if (coneText) {
+          const refLabel = atRef
+            ? (isEs ? "referencia fija" : "fixed reference")
+            : (isEs ? "reescalado del modelo" : "model rescaled");
+          coneText.textContent = `P_{1/2}(cos 130.7°) = 0 · d_drop = ${dDrop.toFixed(2)} μm (${refLabel})`;
+        }
+        const rayleighText = findEl("tp-p09-rayleigh-text");
+        if (rayleighText) {
+          rayleighText.textContent = isEs
+            ? `Razón de carga q / q_R = ${qRatio.toFixed(2)} (supuesta, < 1.00)`
+            : `Charge Ratio q / q_R = ${qRatio.toFixed(2)} (assumed, < 1.00)`;
+        }
         return;
       }
       if (slug === "p10") {

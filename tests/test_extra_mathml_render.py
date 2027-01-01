@@ -31,7 +31,7 @@ class ExtraMathMLRenderTests(unittest.TestCase):
         errors = mathml_render.check_extra_cache()
         self.assertEqual(errors, [], f"Extra MathML cache check failed: {errors}")
         extra = mathml_render.discover_extra_equations()
-        self.assertEqual(len(extra), 73)
+        self.assertEqual(len(extra), 74)
         essay_eqs = {
             b["formula"]
             for e in CROSS_SCALE_ESSAYS
@@ -45,7 +45,7 @@ class ExtraMathMLRenderTests(unittest.TestCase):
             for s in tg.get("sections", [])
             if s.get("type") == "equation"
         } | set(TG_OWN_SPINE_EQUATIONS.values())
-        self.assertEqual(len(essay_eqs), 55)
+        self.assertEqual(len(essay_eqs), 56)
         self.assertEqual(len(tg_eqs), 18)
         self.assertEqual(set(EXTRA_EQUATIONS.keys()), essay_eqs | tg_eqs)
 

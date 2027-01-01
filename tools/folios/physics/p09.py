@@ -26,7 +26,7 @@ FOLIO = {'category_code': 'P',
                  'Donnan Fields & P.06 4.5 kb Payloads',
  'parent_folios': ['P.03', 'P.04', 'P.06'],
  'pillar': 'physics',
- 'primary_kernel': 'src/modules/solvers.mjs',
+ 'primary_kernel': 'skills/physics/p09/verify_p09_taylor_cone.py',
  'reading_time': '11 MIN READ',
  'readouts': [{'label': 'Taylor Half-Angle (θ_T)', 'value': '49.29° (P_{1/2} Zero)'},
               {'label': 'Monodisperse Droplet (d_drop)', 'value': '2.42 μm (fixed reference, in 1.5–3.5 μm window)'},
@@ -52,23 +52,21 @@ FOLIO = {'category_code': 'P',
                            "Taylor's 1964 cone theorem (DOI 10.1098/rspa.1964.0151) and Rayleigh "
                            'fission bounds.'}],
  'scite': {'doi': '10.1098/rspa.1964.0151',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 3324,
-           'supporting': 14,
-           'mentioning': 677,
+           'fetched_on': '2027-01-01',
+           'citing_publications': 3703,
+           'supporting': 15,
+           'mentioning': 707,
            'contrasting': 0,
            'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 3,324 '
-                      'citing publications (14 supporting, 677 mentioning, 0 contrasting) on Sir '
-                      "Geoffrey Ingram Taylor's 1964 derivation of the 49.3-degree "
-                      'electrohydrodynamic equilibrium cone.'},
- 'sidenote_1': {'body': 'Because capillary curvature scales as r⁻¹ and electric field E = −∇Φ must '
-                        "scale as r⁻¹/² so E² ∝ r⁻¹, Laplace's equation ∇²Φ = 0 forces the angular "
-                        'eigenfunction to be P_{1/2}(cos θ).',
+           'summary': 'Scite Smart Citation Index (verified 2027-01-01): 0 retractions; 3,703 '
+                      'citing publications (15 supporting, 707 mentioning, 0 contrasting) on Sir '
+                      "Geoffrey Ingram Taylor's 1964 derivation of the 49.3-degree cone."},
+ 'sidenote_1': {'body': 'Capillary curvature scales as r⁻¹. To match it, the electric field E = −∇Φ '
+                        'must scale as r⁻¹/² so E² ∝ r⁻¹. Laplace\'s equation ∇²Φ = 0 then fixes '
+                        'the angular factor to P_{1/2}(cos θ).',
                 'kicker': 'SIDENOTE P.09-A · WHY LEGENDRE ORDER ν = 1/2 FIXES 49.3 DEGREES'},
- 'sidenote_2': {'body': 'This folio models droplet size and charge only. How much encapsulated '
-                        'mRNA survives spraying is not modeled; it has to be measured for each '
-                        'formulation and device.',
+ 'sidenote_2': {'body': 'This folio covers droplet size and charge only. Whether encapsulated '
+                        'mRNA survives spraying must be measured for each formulation and device.',
                 'kicker': 'SIDENOTE P.09-B · WHAT THIS FOLIO DOES NOT MODEL'},
  'skill': {'description': 'AI-agnostic fluid and electrohydrodynamic physics skill for Sir '
                           "Geoffrey Taylor's 49.3-degree cone (P_{1/2}(cos theta_0) = 0), Lord "
@@ -79,12 +77,12 @@ FOLIO = {'category_code': 'P',
            'rules': ['This folio is an explanation, not a device design or medical advice; none of '
                      'its numbers may be used to build, test or dose an inhaler. Verify the '
                      'equilibrium half-angle alpha_T = 49.29 deg from P_{1/2}(cos(pi - alpha_T)) = 0.',
-                     'Compute the Ganan-Calvo scale d ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6) '
-                     'and state its assumed prefactor and fluid properties; with water (rho = 1000 '
-                     'kg/m^3, gamma = 0.072 N/m) and prefactor 1 it gives 0.36 um at Q = 1.20 uL/min, '
-                     'K = 0.45 S/m. The page\'s 2.42 um is a fixed reference, not this value.',
-                     'Check Rayleigh stability q < q_R = 8 * pi * sqrt(epsilon_0 * gamma * R^3); the '
-                     'page holds q / q_R at an assumed 0.68 and does not compute it.']},
+                     'Compute d ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6) with stated '
+                     'fluid properties and prefactor. For water (rho = 1000 kg/m^3, gamma = 0.072 '
+                     'N/m) and prefactor 1, it gives 0.36 um at Q = 1.20 uL/min, K = 0.45 S/m, '
+                     'not the page\'s fixed 2.42 um reference.',
+                     'Check Rayleigh stability q < q_R = 8 * pi * sqrt(epsilon_0 * gamma * R^3). '
+                     'The page keeps q / q_R at an assumed 0.68 without computing it.']},
  'sliders': [{'label': 'Liquid Volumetric Flow Rate (Q)',
               'max': 5.0,
               'min': 0.2,
@@ -106,15 +104,15 @@ FOLIO = {'category_code': 'P',
                 'title': 'Low-Shear Electrohydrodynamic & Vibrating-Mesh Monodisperse LNP '
                          'Nebulizer'},
  'status_badge': 'EHD AEROSOL PHYSICS · REV 1.1',
- 'steps': ['Stage 1 (Taylor Equipotential Cone Equilibrium, DOI 10.1098/rspa.1964.0151): Balancing '
-           'Maxwell electrostatic stress ½ ε_0 E_n² against Laplace pressure γ cot α / r fixes '
-           'P_{1/2}(cos 130.7°) = 0 and θ_T = 49.3°.',
-           'Stage 2 (Gañán-Calvo Apex Cone-Jet Necking, DOI 10.1103/PhysRevLett.79.217): Charge '
-           'relaxation τ_e = ε / K sets how fast charge reaches the surface as a thin jet leaves the cone tip.',
-           'Stage 3 (Droplet Size in the 1.5–3.5 μm Window): At Q = 1.20 μL/min and K = 0.45 S/m the '
-           'page sets a fixed reference droplet of 2.42 μm and rescales it as Q^(1/2) K^(-1/6). '
-           'The scaling law itself, with water properties and a prefactor of one, gives about 0.36 μm here.',
-           'Stage 4 (Rayleigh Fission Guard, Continuing P.06): Holds an assumed droplet charge ratio q / q_R = 0.68 < 1.00, below the Rayleigh limit. How much encapsulated cargo survives spraying is not modeled here.'],
+ 'steps': ['Stage 1 (Taylor Cone, DOI 10.1098/rspa.1964.0151): Maxwell stress ½ ε_0 E_n² '
+           'balances Laplace pressure γ cot α / r at P_{1/2}(cos 130.7°) = 0, fixing θ_T = 49.3°.',
+           'Stage 2 (Gañán-Calvo Cone-Jet Necking, DOI 10.1103/PhysRevLett.79.217): Charge '
+           'relaxation τ_e = ε / K sets how fast free charge reaches the surface as a thin jet forms.',
+           'Stage 3 (Droplet Size Window, 1.5–3.5 μm): At Q = 1.20 μL/min and K = 0.45 S/m, the '
+           'page fixes a 2.42 μm reference and scales it as Q^(1/2) K^(-1/6). With water and an '
+           'assumed prefactor of 1, the bare scaling law gives about 0.36 μm.',
+           'Stage 4 (Rayleigh Fission Guard, Continuing P.06): The page keeps an assumed charge '
+           'ratio q / q_R = 0.68 < 1.00 below fission. Cargo survival during spraying is not modeled.'],
  'subtitle': 'Following Folios P.03, P.04, and P.06: how Sir Geoffrey Taylor\'s 49.3-degree '
              'equilibrium cone and Lord Rayleigh\'s charge limit govern electrospray droplet '
              'physics.',
@@ -130,16 +128,15 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
  'lineage_mode': 'REFERENCE_COMPLETION · Follows P.03 Viscoelastic Shear, P.04 Electrostatic '
                  'Donnan Fields & P.06 4.5 kb Payloads',
  'scite': {'doi': '10.1098/rspa.1964.0151',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 3324,
-           'supporting': 14,
-           'mentioning': 677,
+           'fetched_on': '2027-01-01',
+           'citing_publications': 3703,
+           'supporting': 15,
+           'mentioning': 707,
            'contrasting': 0,
            'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 3,324 '
-                      'citing publications (14 supporting, 677 mentioning, 0 contrasting) on Sir '
-                      "Geoffrey Ingram Taylor's 1964 derivation of the 49.3-degree "
-                      'electrohydrodynamic equilibrium cone.'},
+           'summary': 'Scite Smart Citation Index (verified 2027-01-01): 0 retractions; 3,703 '
+                      'citing publications (15 supporting, 707 mentioning, 0 contrasting) on Sir '
+                      "Geoffrey Ingram Taylor's 1964 derivation of the 49.3-degree cone."},
  'act1_title': "Act I — Following P.03, P.04 & P.06: From Lord Rayleigh's Charged "
                "Drops to Sir Geoffrey Taylor's 49.3° Cone",
  'act1_dropcap': 'In 1964 Sir Geoffrey Ingram Taylor published "Disintegration of water drops in '
@@ -180,49 +177,45 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                  '(DOI 10.1103/PhysRevLett.79.217).')],
  'act2_title': "Act II — How It Actually Works: Taylor's 49.3° Equilibrium Cone & Gañán-Calvo "
                'Jet Scaling',
- 'act2_intuition': 'Building on the Maxwell electrostatic stress tensor of Folio P.04, a conical '
-                   'liquid meniscus of semi-vertical angle alpha has principal curvature kappa(r) '
-                   '= cot(alpha) / r at distance r from the apex, creating inward capillary '
-                   'pressure p_cap = gamma * cot(alpha) / r. To balance this 1/r singularity '
-                   'everywhere along the cone surface, the outer electric potential must scale as '
-                   'Phi(r, theta) ~ r^(1/2) * P_{1/2}(cos(theta)), where theta = pi - alpha is the '
-                   'external polar angle. Requiring the cone surface to be an equipotential Phi(r, '
-                   'theta_0) = 0 forces P_{1/2}(cos(theta_0)) = 0, yielding theta_0 = 130.7099° '
-                   "and Taylor's half-angle alpha_T = 49.29°. At the cone apex, Gañán-Calvo's "
-                   'scaling (DOI 10.1103/PhysRevLett.79.217) gives the droplet size as '
-                   'd_drop ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6). The page uses this '
-                   'law only for how size changes with Q and K. Its absolute value is set by a '
-                   'prefactor and the fluid properties: with water (rho = 1000 kg/m³, '
-                   'gamma = 0.072 N/m) and an assumed prefactor of one, the law gives about '
-                   '0.36 μm at the benchmark, not the 2.42 μm reference the page fixes. Reaching '
-                   'that size from the law alone would take a conductivity far below the slider range.',
- 'act2_analogy': 'Everyday analogy: Pulling thick honey with a metal spoon creates a clumsy, '
-                 'uneven string that spatters unpredictably when it snaps. Hold a charged plastic '
-                 'comb near a slow trickle of tap water and the stream bends toward it, pulled by '
-                 'an electric field without contact. In electrospray, a much stronger field pulls '
-                 'the liquid tip into a cone that emits a fine mist. The analogy stops before '
-                 'breakup: a household comb bends the stream without forming the conducting cone, '
-                 'thin jet, or charged droplet mist of a high-voltage nozzle.',
- 'walkthrough': ['Experiment 1 (Flow Rate Q vs. Droplet Diameter d_drop): Drag Q from 0.20 to '
-                 '5.00 μL/min at K = 0.45 S/m. The droplet size rescales as Q^(1/2), from 0.99 μm '
-                 'to 4.94 μm, and stays inside the 1.5–3.5 μm window from 0.5 to 2.5 μL/min.',
+ 'act2_intuition': 'Building on Folio P.04\'s Maxwell stress tensor, a conical liquid meniscus of '
+                   'half-angle alpha has curvature kappa(r) = cot(alpha) / r at radius r from the '
+                   'apex. That geometry sets inward capillary pressure p_cap = gamma * cot(alpha) / r. '
+                   'Matching this 1/r profile requires outer potential Phi(r, theta) ~ r^(1/2) * '
+                   'P_{1/2}(cos(theta)), where theta = pi - alpha is the external polar angle. '
+                   'Holding the cone at Phi(r, theta_0) = 0 forces P_{1/2}(cos(theta_0)) = 0. '
+                   'Solving that root gives theta_0 = 130.7099° and half-angle alpha_T = 49.29°; '
+                   'plugging alpha_T directly into P_{1/2}(cos alpha_T) yields +0.86, not zero. '
+                   'At the apex, Gañán-Calvo\'s scaling (DOI 10.1103/PhysRevLett.79.217) gives '
+                   'd_drop ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6). This page uses the '
+                   'law only to rescale Q and K around a fixed 2.42 μm reference. With water '
+                   '(rho = 1000 kg/m³, gamma = 0.072 N/m) and an assumed prefactor of 1, the bare '
+                   'law gives about 0.36 μm at the benchmark. For a 2.42 μm water drop '
+                   '(R = 1.21 μm), Rayleigh\'s limit is q_R = 2.67 × 10⁻¹⁴ C; substituting '
+                   'diameter 2R for radius would overstate q_R by 2.83×.',
+ 'act2_analogy': 'Everyday analogy: Pulling thick honey with a metal spoon leaves a clumsy '
+                 'strand that spatters when it snaps. Hold a charged plastic comb near a slow '
+                 'trickle of tap water instead. The stream bends toward the comb without contact. '
+                 'In electrospray, a far stronger electric field pulls the liquid tip into a '
+                 'cone and thin mist. Where the analogy stops: a comb bends the stream without '
+                 'forming a conducting cone, jet, or charged droplets.',
+ 'walkthrough': ['Experiment 1 (Flow Rate Q): Drag Q from 0.20 to 5.00 μL/min at K = 0.45 S/m. '
+                 'Droplet diameter scales as Q^(1/2) from 0.99 μm to 4.94 μm. It stays inside '
+                 'the 1.5–3.5 μm window from 0.5 to 2.5 μL/min.',
                  'Experiment 2 (Conductivity K_cond): Raise K from 0.05 to 1.50 S/m at '
-                 'Q = 1.20 μL/min. Faster charge relaxation shrinks the droplet as K^(-1/6), from '
-                 '3.49 μm to 1.98 μm. The charge ratio stays at its assumed 0.68; the page does not '
-                 'compute it.',
-                 'Experiment 3 (From Taylor Cone to Droplet Size): Step through Stages 1 to 4 to '
-                 'inspect P_{1/2}(cos theta_0) = 0 cone formation, apex cone-jet necking, droplet '
-                 'size and the Rayleigh charge guard.'],
+                 'Q = 1.20 μL/min. Faster charge relaxation shrinks droplets as K^(-1/6) from '
+                 '3.49 μm to 1.98 μm. The charge ratio stays at an assumed 0.68.',
+                 'Experiment 3 (Cone to Droplet): Step through Stages 1 to 4 to inspect the '
+                 'P_{1/2}(cos theta_0) = 0 cone, apex jetting, droplet scaling, and Rayleigh limit.'],
  'act4_title': 'Act IV — Precision Aerosol Physics, Archive Continuity & Pulmonary CF Delivery '
                'Bridge',
- 'act4_human_ai': 'Folio P.03 covers mucus shear and Folio P.06 the mRNA cargo. This folio adds '
-                  'only the spraying step, and it does not model whether the cargo survives it.',
+ 'act4_human_ai': 'Folio P.03 covers mucus shear and Folio P.06 covers mRNA cargo. This folio '
+                  'adds the spraying physics alone and leaves cargo survival unmodeled.',
  'cf_bridge': 'Biophysical CF Delivery Case Study (P.03 + P.04 + P.06 -> P.09): Folio P.06 '
-              'describes a lipid nanoparticle carrying CFTR mRNA. To reach the airways it has to '
-              'be sprayed into droplets of a suitable size: large droplets tend to land in the '
-              'mouth and throat, and very small ones are breathed out again. This folio models '
-              'droplet size and charge only. The ≥95% encapsulation figure in the spec plate is a '
-              'design goal, not a measurement.',
+              'discusses lipid nanoparticles carrying CFTR mRNA. Reaching deep airways requires '
+              'controlled droplet size: large drops tend to land in the throat, while tiny ones '
+              'are breathed back out. Only droplet size and charge are modeled here. The ≥95% '
+              'encapsulation figure in the spec plate is an illustrative design target, not a '
+              'measurement.',
  'sources': ['Taylor, G. I. (1964). Disintegration of water drops in an electric field. '
              'Proceedings of the Royal Society of London. Series A, Mathematical and Physical '
              'Sciences, 280(1382), 383–397. DOI: 10.1098/rspa.1964.0151.',
@@ -269,7 +262,7 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
         'stroke="var(--tp-prussian)" stroke-width="2.6"/>\n'
         '            <rect x="380" y="92" width="245" height="44" fill="var(--tp-verdigris)" '
         'fill-opacity="0.14"/>\n'
-        '            <circle id="tp-p09-op-dot" cx="485" cy="114" r="6" fill="var(--tp-minium)"/>\n'
+        '            <circle id="tp-p09-op-dot" cx="487.3" cy="116.1" r="6" fill="var(--tp-verdigris)"/>\n'
         '            <text x="385" y="86" font-size="9.5" fill="var(--tp-verdigris)">1.5–3.5 μm '
         'Window (page target)</text>\n'
         '            <text id="tp-p09-rayleigh-text" x="382" y="206" font-size="10" '
@@ -294,14 +287,12 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                 'form a steady jet. Electrospray works between those edges. Whether a given spray '
                 'method damages fragile cargo, such as mRNA inside lipid particles, is not '
                 'modeled here; it has to be measured for each formulation.',
- 'act2_plain_primer': 'Let us see how our two adjustment knobs control droplet size. The first '
-                      'knob is the Liquid Volumetric Flow Rate: how much liquid feeds the cone '
-                      'each minute. More flow widens the jet and makes larger droplets. The second '
-                      'knob is the Formulation Electrical Conductivity, which reflects the '
-                      'dissolved salts in the liquid. Higher conductivity lets charge reach the '
-                      'surface faster, within nanoseconds at the conductivities on the slider, and makes the '
-                      'jet and its droplets smaller. The readouts show where the droplet size '
-                      'falls relative to the 1.5–3.5 μm window the page targets.',
+ 'act2_plain_primer': 'Two sliders steer droplet size here. Raising Liquid Volumetric Flow Rate '
+                      'feeds more fluid into the Taylor cone, widening the emerging jet and '
+                      'growing the emitted drops. Raising Formulation Electrical Conductivity—set '
+                      'by dissolved salts—moves free charge to the surface within nanoseconds across '
+                      'the slider range, tightening the jet and shrinking the mist. Watch how '
+                      'both controls move the diameter against the 1.5–3.5 μm window.',
  'distill_diagram': {'analogy_title': 'Static Comb Pulling a Water Stream',
                      'analogy_sub': 'Electric pull sharpens a liquid tip into an ultra-fine jet',
                      'force_a_title': 'Liquid Flow Rate Q',
@@ -312,14 +303,13 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                      'threshold_pass': 'Stable jet; droplet size inside the 1.5–3.5 µm window the page targets',
                      'threshold_fail': 'Coulomb repulsion shatters drops into irregular daughter '
                                        'mists'},
- 'act2_deepening': 'The cone-jet depends on two time scales: the charge relaxation time '
-                   'tau_e = epsilon / K_cond and the capillary time t_c = sqrt(rho R^3 / gamma). '
-                   'Inside the meniscus, free charge moves to the liquid surface. As liquid '
-                   'converges toward the apex it thins into a filament whose diameter follows '
-                   'Gañán-Calvo scaling. If conductivity is too low, charge cannot keep the surface '
-                   'at one potential and the jet becomes unsteady. The page '
-                   'holds the droplet charge ratio at an assumed 0.68 of the Rayleigh limit; it '
-                   'does not compute it.',
+ 'act2_deepening': 'The cone-jet depends on two time scales: charge relaxation '
+                   'tau_e = epsilon / K_cond and capillary breakup t_c = sqrt(rho R^3 / gamma). '
+                   'For water (epsilon_r = 80) at K = 0.45 S/m and d = 2.42 μm, tau_e is about '
+                   '1.57 ns while t_c is about 157 ns, so free charge reaches the surface long '
+                   'before breakup. As liquid converges toward the apex, it thins into a filament '
+                   'following Gañán-Calvo scaling. If conductivity drops too low, the jet loses '
+                   'stability. The page holds q / q_R at an assumed 0.68 without computing it.',
  'act4_deepening': 'Open questions for any electrospray inhaler include how to run many cone-jets '
                    'side by side to reach a useful dose rate, and whether a given formulation '
                    'survives spraying. This folio answers neither. It explains the cone, the '
@@ -328,9 +318,8 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
 PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what an electrified liquid meniscus forming Sir '
         "Geoffrey Taylor's 49.3-degree electrohydrodynamic cone and emitting a plume of fine "
         'aerosol droplets would look like (artistic impression, not a measured structure)',
- 'caption': 'Conceptual Vision Plate P.09-V (Imagining What It Would Look Like) · Artistic '
-            'fluid-physics visualization (following Folios P.03, P.04 & P.06) imagining Sir '
-            "Geoffrey Taylor's 49.3° electrohydrodynamic cone-jet emitting a fine droplet mist."}
+ 'caption': 'Conceptual Vision Plate P.09-V (Imagining What It Would Look Like). Artistic '
+            "visualization (following P.03, P.04 & P.06) of Taylor's 49.3° cone-jet mist."}
 
 DISPATCH = {'kicker': 'FRONTIER AEROSOL PHYSICS DISPATCH · FOLLOWING P.03, P.04 & P.06 · TAYLOR-CONE '
            'SPRAYING',
@@ -382,48 +371,48 @@ ES_TRANSLATION = {'title_es': 'Conos Electrohidrodinámicos de Taylor (49.3°), 
             'calcula.',
  'act1_dropcap_es': 'En 1964, Sir Geoffrey Ingram Taylor publicó "Disintegration of water drops in an electric field" en los Proceedings of the Royal Society A. Anteriormente, en 1882, Lord Rayleigh había calculado cuánta carga eléctrica puede soportar una gota de agua conductora antes de que la repulsión eléctrica la fragmente. Taylor se preguntó qué forma estable mantiene un líquido justo antes de la ruptura. Su análisis demostró que un líquido conductor atraído por un campo eléctrico puede reposar como un cono de equilibrio en un semiángulo de aproximadamente 49.3 grados. En ese ángulo, el esfuerzo eléctrico hacia afuera equilibra la tensión superficial hacia adentro en cada punto a lo largo del cono. Décadas más tarde, Fenn y sus colegas utilizaron estos conos electrificados para pulverizar biomoléculas grandes en espectrómetros de masas. Posteriormente, Gañán-Calvo derivó cómo el chorro delgado que sale de la punta del cono determina el tamaño de la gota.',
  'act1_body_es': 'En 1882, John William Strutt, Lord Rayleigh, derivó la carga eléctrica máxima que puede soportar una gota conductora de un radio y tensión superficial determinados (Philosophical Magazine, DOI 10.1080/14786448208628425). Por encima de ese límite, la repulsión eléctrica supera la tensión superficial y fragmenta la gota. Taylor (DOI 10.1098/rspa.1964.0151) resolvió el campo eléctrico externo alrededor de un cono conductor. Demostró que el esfuerzo eléctrico equilibra la presión capilar a lo largo de la superficie en un ángulo polar externo de 130.7099°, dejando un semiángulo del cono de 49.29°. Más tarde, Fenn y sus colegas aplicaron el electrospray para ionizar biomoléculas grandes para la espectrometría de masas (Science, 1989, DOI 10.1126/science.2675315). Este folio es una explicación de la física, no el diseño de un dispositivo ni asesoría médica; ninguno de sus valores puede utilizarse para construir, probar o dosificar un inhalador.',
- 'act1_stakes_es': 'El límite de Rayleigh y el cono de Taylor marcan los extremos de un rango de operación. Una gota que transporta demasiada carga para su tamaño supera el límite de Rayleigh y se divide en gotas más pequeñas e irregulares. Un cono que no se mantiene en equilibrio no forma un chorro estable. El electrospray funciona entre esos extremos. No se modela aquí si un método de pulverización determinado daña la carga frágil, como el mRNA dentro de partículas lipídicas; esto debe medirse para cada formulación.',
+ 'act1_stakes_es': 'El límite de Rayleigh y el cono de Taylor fijan los bordes del régimen estable. Una gota con demasiada carga supera el límite de Rayleigh y se fragmenta en gotas irregulares. Un cono fuera de equilibrio no sostiene un chorro estable. Este folio no modela si el rociado daña cargas frágiles como el ARNm en nanopartículas lipídicas; eso debe medirse en cada formulación.',
  'pullquote_es': '"En un cono conductor ideal, el esfuerzo eléctrico y la tensión superficial se equilibran en un ángulo: aproximadamente 49.3 grados."',
- 'act2_analogy_es': 'Extraer miel espesa con una cuchara de metal crea un hilo torpe y desigual que salpica de forma impredecible al romperse. Si se coloca un peine de plástico cargado cerca de un hilo lento de agua de la llave de agua, el flujo se curva hacia él, atraído por un campo eléctrico sin contacto. En el electrospray, un campo mucho más fuerte atrae la punta del líquido hasta formar un cono que emite una niebla fina. La analogía termina antes de la ruptura: un peine doméstico curva el flujo sin formar el cono conductor, el chorro delgado o la niebla de gotas cargadas de una boquilla de alto voltaje.',
- 'act2_plain_primer_es': 'Veamos cómo nuestras dos perillas de ajuste controlan el tamaño de la gota. La primera perilla es la Tasa de Flujo Volumétrico del Líquido: cuánta cantidad de líquido alimenta el cono cada minuto. Un mayor flujo ensancha el chorro y produce gotas más grandes. La segunda perilla es la Conductividad Eléctrica de la Formulación, que refleja las sales disueltas en el líquido. Una mayor conductividad permite que la carga alcance la superficie más rápido, en nanosegundos con las conductividades del deslizador, y hace que el chorro y sus gotas sean más pequeños. Las lecturas muestran dónde cae el tamaño de la gota en relación con la ventana de 1.5–3.5 μm que es el objetivo de la página.',
- 'act2_intuition_es': 'Basándose en el tensor de estrés electrostático de Maxwell del Folio P.04, un menisco líquido cónico con un ángulo semivertical alpha tiene una curvatura principal kappa(r) = cot(alpha) / r a una distancia r del vértice, lo que crea una presión capilar interna p_cap = gamma * cot(alpha) / r. Para equilibrar esta singularidad 1/r en toda la superficie del cono, el potencial eléctrico externo debe escalar como Phi(r, theta) ~ r^(1/2) * P_{1/2}(cos(theta)), donde theta = pi - alpha es el ángulo polar externo. El requerimiento de que la superficie del cono sea un equipotencial Phi(r, theta_0) = 0 obliga a que P_{1/2}(cos(theta_0)) = 0, resultando en theta_0 = 130.7099° y un semiángulo de Taylor alpha_T = 49.29°. En el vértice del cono, el escalamiento de Gañán-Calvo (DOI 10.1103/PhysRevLett.79.217) define el tamaño de la gota como d_drop ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6). La página utiliza esta ley únicamente para mostrar cómo cambia el tamaño con Q y K. Su valor absoluto se establece mediante un prefactor y las propiedades del fluido: con agua (rho = 1000 kg/m³, gamma = 0.072 N/m) y un prefactor asumido de uno, la ley arroja aproximadamente 0.36 μm en el punto de referencia, no los 2.42 μm de referencia que fija la página. Alcanzar ese tamaño basándose solo en la ley requeriría una conductividad muy inferior al rango del deslizador.',
- 'act2_deepening_es': 'El chorro cónico depende de dos escalas de tiempo: el tiempo de relajación de carga tau_e = epsilon / K_cond y el tiempo capilar t_c = sqrt(rho R^3 / gamma). Dentro del menisco, la carga libre se desplaza hacia la superficie del líquido. A medida que el líquido converge hacia el vértice, se adelgaza hasta formar un filamento cuyo diámetro sigue el escalamiento de Gañán-Calvo. Si la conductividad es demasiado baja, la carga no puede mantener la superficie en un solo potencial y el chorro se vuelve inestable. La página mantiene la relación de carga de la gota en un valor asumido de 0.68 del límite de Rayleigh; no lo calcula.',
- 'act4_human_ai_es': 'El Folio P.03 cubre el cizallamiento del moco y el Folio P.06 la carga de mRNA. Este folio añade únicamente el paso de pulverización y no modela si la carga sobrevive al mismo.',
- 'act4_deepening_es': 'Las preguntas abiertas para cualquier inhalador de electrospray incluyen cómo operar muchos chorros cónicos en paralelo para alcanzar una tasa de dosis útil, y si una formulación específica sobrevive a la pulverización. Este folio no responde a ninguna de las dos. Explica el cono, el límite de carga y cómo escala el tamaño de la gota.',
- 'disc_body_es': 'El cono de equilibrio P_{1/2}(cos θ_0) = 0 de Sir Geoffrey Ingram Taylor (Proc. R. Soc. A DOI 10.1098/rspa.1964.0151) y el escalamiento del chorro cónico de Gañán-Calvo muestran cómo un campo eléctrico convierte un líquido en una niebla fina y cómo el tamaño de la gota cambia con el flujo y la conductividad. El folio no modela si la carga de mRNA sobrevive a la pulverización.',
+ 'act2_analogy_es': 'Sacar miel espesa con una cuchara deja un hilo irregular que salpica al cortarse. En cambio, acerca un peine de plástico cargado a un hilo lento de agua de la llave y verás cómo el chorro se desvía sin contacto. En el electrospray, un campo mucho más intenso afila la punta del líquido en un cono que suelta una niebla fina. Dónde se detiene la analogía: un peine doméstico solo desvía el chorro sin formar el cono conductor, el filamento ni las gotas cargadas.',
+ 'act2_plain_primer_es': 'Dos controles ajustan el tamaño de la gota en este modelo. El primero es el caudal volumétrico de líquido: mayor caudal ensancha el chorro y agranda las gotas. El segundo es la conductividad eléctrica de la solución, fijada por las sales disueltas. Una conductividad mayor lleva la carga a la superficie en nanosegundos dentro del rango del control y encoge las gotas. Las lecturas comparan el diámetro con la ventana de 1.5–3.5 μm.',
+ 'act2_intuition_es': 'Partiendo del tensor electrostático de Maxwell del Folio P.04, un menisco cónico de semiángulo alpha tiene curvatura kappa(r) = cot(alpha) / r a distancia r del vértice. Esa geometría fija la presión capilar interna p_cap = gamma * cot(alpha) / r. Para equilibrar ese perfil 1/r, el potencial externo escala como Phi(r, theta) ~ r^(1/2) * P_{1/2}(cos(theta)), con ángulo polar externo theta = pi - alpha. Exigir Phi(r, theta_0) = 0 impone P_{1/2}(cos(theta_0)) = 0, dando theta_0 = 130.7099° y alpha_T = 49.29°; evaluar P_{1/2}(cos alpha_T) da +0.86, no cero. En la punta, la ley de Gañán-Calvo (DOI 10.1103/PhysRevLett.79.217) escala d_drop ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6). Esta página la usa solo para reescalar Q y K desde 2.42 μm; con agua (rho = 1000 kg/m³, gamma = 0.072 N/m) y prefactor 1, la ley sin ajuste da cerca de 0.36 μm. Para una gota de agua de 2.42 μm (R = 1.21 μm), el límite de Rayleigh es q_R = 2.67 × 10⁻¹⁴ C; usar el diámetro 2R en lugar del radio sobreestima q_R por 2.83×.',
+ 'act2_deepening_es': 'El chorro cónico depende de dos escalas de tiempo: la relajación de carga tau_e = epsilon / K_cond y el tiempo capilar t_c = sqrt(rho R^3 / gamma). Para agua (epsilon_r = 80) con K = 0.45 S/m y d = 2.42 μm, tau_e es 1.57 ns frente a t_c = 157 ns, de modo que la carga libre alcanza la superficie mucho antes de la ruptura. Al converger hacia el vértice, el líquido se adelgaza bajo la ley de Gañán-Calvo. Si la conductividad baja demasiado, el chorro pierde estabilidad. La página mantiene q / q_R en 0.68 supuesto sin calcularlo.',
+ 'act4_human_ai_es': 'El Folio P.03 trata el cizallamiento del moco y el Folio P.06 la carga de ARNm. Este folio cubre solo la física del rociado y no modela si la carga sobrevive.',
+ 'act4_deepening_es': 'Para cualquier inhalador de electrospray siguen abiertas dos preguntas: cómo operar muchos chorros en paralelo para alcanzar la dosis y si la formulación sobrevive al rociado. Este folio no responde ninguna de las dos; explica el cono, el límite de carga y la escala del tamaño de gota.',
+ 'disc_body_es': 'El cono de equilibrio P_{1/2}(cos θ_0) = 0 de Sir Geoffrey Ingram Taylor (Proc. R. Soc. A DOI 10.1098/rspa.1964.0151) y el escalamiento de Gañán-Calvo muestran cómo un campo eléctrico forma una niebla fina y cómo cambia el tamaño de gota con el caudal y la conductividad. No se modela aquí si la carga de ARNm sobrevive al rociado.',
  'steps_es': [
-     'Etapa 1 (Equilibrio del Cono Equipotencial de Taylor, DOI 10.1098/rspa.1964.0151): El equilibrio entre el estrés electrostático de Maxwell ½ ε_0 E_n² y la presión de Laplace γ cot α / r fija P_{1/2}(cos 130.7°) = 0 y θ_T = 49.3°.',
-     'Etapa 2 (Estricción del Chorro Cónico en el Vértice de Gañán-Calvo, DOI 10.1103/PhysRevLett.79.217): La relajación de carga τ_e = ε / K determina la rapidez con la que la carga alcanza la superficie mientras un chorro delgado sale de la punta del cono.',
-     'Etapa 3 (Tamaño de Gota en la Ventana de 1.5–3.5 μm): Con Q = 1.20 μL/min y K = 0.45 S/m, la página establece una gota de referencia fija de 2.42 μm y la reescala como Q^(1/2) K^(-1/6). La ley de escalamiento por sí misma, con propiedades del agua y un prefactor de uno, arroja aproximadamente 0.36 μm en este punto.',
-     'Etapa 4 (Protección contra la Fisión de Rayleigh, continuación de P.06): Mantiene una relación de carga de gota asumida q / q_R = 0.68 < 1.00, por debajo del límite de Rayleigh. Aquí no se modela cuánta carga encapsulada sobrevive a la pulverización.',
+     'Etapa 1 (Cono de Taylor, DOI 10.1098/rspa.1964.0151): El esfuerzo de Maxwell ½ ε_0 E_n² equilibra la presión de Laplace γ cot α / r en P_{1/2}(cos 130.7°) = 0, fijando θ_T = 49.3°.',
+     'Etapa 2 (Chorro Cónico de Gañán-Calvo, DOI 10.1103/PhysRevLett.79.217): La relajación de carga τ_e = ε / K marca qué tan rápido llega la carga a la superficie al formarse el chorro.',
+     'Etapa 3 (Ventana de Gota 1.5–3.5 μm): Con Q = 1.20 μL/min y K = 0.45 S/m, la página fija una referencia de 2.42 μm y la escala como Q^(1/2) K^(-1/6). Con agua y prefactor 1, la ley sin ajuste da cerca de 0.36 μm.',
+     'Etapa 4 (Límite de Rayleigh, continuación de P.06): Mantiene una razón de carga supuesta q / q_R = 0.68 < 1.00 por debajo de la fisión. La supervivencia de la carga no se modela.',
  ],
  'rules_es': [
-     'Este folio es una explicación, no un diseño de dispositivo ni asesoría médica; ninguno de sus números puede usarse para construir, probar o dosificar un inhalador. Verifica el semiángulo de equilibrio alpha_T = 49.29 deg a partir de P_{1/2}(cos(pi - alpha_T)) = 0.',
-     'Calcula la escala de Ganan-Calvo d ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6) e indica su prefactor asumido y las propiedades del fluido; con agua (rho = 1000 kg/m^3, gamma = 0.072 N/m) y prefactor 1, arroja 0.36 um con Q = 1.20 uL/min, K = 0.45 S/m. El valor de 2.42 um de la página es una referencia fija, no este valor.',
-     'Verifica la estabilidad de Rayleigh q < q_R = 8 * pi * sqrt(epsilon_0 * gamma * R^3); la página mantiene q / q_R en un valor asumido de 0.68 y no lo calcula.',
+     'Este folio es una explicación, no un diseño de dispositivo ni asesoría médica; ninguno de sus números sirve para construir, probar o dosificar un inhalador. Verifica alpha_T = 49.29° desde P_{1/2}(cos(pi - alpha_T)) = 0.',
+     'Calcula d ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6) declarando fluido y prefactor. Con agua (rho = 1000 kg/m^3, gamma = 0.072 N/m) y prefactor 1 da 0.36 μm en Q = 1.20 μL/min y K = 0.45 S/m, no los 2.42 μm fijos de la página.',
+     'Comprueba la estabilidad de Rayleigh q < q_R = 8 * pi * sqrt(epsilon_0 * gamma * R^3). La página fija q / q_R en 0.68 supuesto sin calcularlo.',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Tasa de Flujo Q vs. Diámetro de Gota d_drop): Desplaza Q de 0.20 a 5.00 μL/min con K = 0.45 S/m. El tamaño de la gota se reescala como Q^(1/2), de 0.99 μm a 4.94 μm, y permanece dentro de la ventana de 1.5–3.5 μm entre 0.5 y 2.5 μL/min.',
-     'Experimento 2 (Conductividad K_cond): Aumenta K de 0.05 a 1.50 S/m con Q = 1.20 μL/min. Una relajación de carga más rápida reduce la gota como K^(-1/6), de 3.49 μm a 1.98 μm. La relación de carga permanece en su valor asumido de 0.68; la página no la calcula.',
-     'Experimento 3 (Del Cono de Taylor al Tamaño de Gota): Sigue las Etapas 1 a 4 para inspeccionar la formación del cono P_{1/2}(cos theta_0) = 0, la estricción del chorro cónico en el vértice, el tamaño de la gota y la protección de carga de Rayleigh.',
+     'Experimento 1 (Caudal Q): Desliza Q de 0.20 a 5.00 μL/min con K = 0.45 S/m. El diámetro escala como Q^(1/2), de 0.99 μm a 4.94 μm, y queda dentro de 1.5–3.5 μm entre 0.5 y 2.5 μL/min.',
+     'Experimento 2 (Conductividad K_cond): Sube K de 0.05 a 1.50 S/m con Q = 1.20 μL/min. Las gotas se encogen como K^(-1/6), de 3.49 μm a 1.98 μm, mientras la razón de carga sigue en 0.68 supuesto.',
+     'Experimento 3 (Del Cono a la Gota): Recorre las Etapas 1 a 4 para revisar el cono P_{1/2}(cos theta_0) = 0, el chorro en la punta, la escala de gota y el límite de Rayleigh.',
  ],
  'distill_diagram_es': {
-     'analogy_title': 'Peine Estático Atrayendo un Flujo de Agua',
-     'analogy_sub': 'La atracción eléctrica afila la punta de un líquido hasta convertirla en un chorro ultrafino',
-     'force_a_title': 'Tasa de Flujo de Líquido Q',
-     'force_a_sub': 'Suministra el volumen de fluido y escala el diámetro de la gota emitida',
-     'force_b_title': 'Conductividad del Buffer K_cond',
-     'force_b_sub': 'Rige la relajación de la carga y afila el campo eléctrico del vértice',
-     'threshold_title': 'Límite de Explosión por Fisión de Rayleigh q = q_R',
-     'threshold_pass': 'Chorro estable; tamaño de gota dentro de la ventana de 1.5–3.5 µm que busca la página',
-     'threshold_fail': 'La repulsión de Coulomb fragmenta las gotas en nieblas hijas irregulares',
+     'analogy_title': 'Peine Estático Atrayendo un Hilo de Agua',
+     'analogy_sub': 'La atracción eléctrica afila la punta del líquido en un chorro ultrafino',
+     'force_a_title': 'Caudal de Líquido Q',
+     'force_a_sub': 'Suministra el volumen y escala el diámetro de la gota',
+     'force_b_title': 'Conductividad de la Solución K_cond',
+     'force_b_sub': 'Rige la relajación de carga y afila el campo en el vértice',
+     'threshold_title': 'Límite de Fisión de Rayleigh q = q_R',
+     'threshold_pass': 'Chorro estable; diámetro dentro de la ventana de 1.5–3.5 µm',
+     'threshold_fail': 'La repulsión de Coulomb rompe las gotas en niebla irregular',
  },
  'sidenote_1_es': {
-     'body': 'Debido a que la curvatura capilar escala como r⁻¹ y el campo eléctrico E = −∇Φ debe escalar como r⁻¹/² para que E² ∝ r⁻¹, la ecuación de Laplace ∇²Φ = 0 obliga a que la función propia angular sea P_{1/2}(cos θ).',
+     'body': 'La curvatura capilar escala como r⁻¹. Para igualarla, el campo eléctrico E = −∇Φ debe escalar como r⁻¹/² (E² ∝ r⁻¹). La ecuación de Laplace ∇²Φ = 0 fija entonces la función angular P_{1/2}(cos θ).',
      'kicker': 'NOTA P.09-A · POR QUÉ EL ORDEN DE LEGENDRE ν = 1/2 FIJA LOS 49.3 GRADOS',
  },
  'sidenote_2_es': {
-     'body': 'Este folio modela únicamente el tamaño y la carga de la gota. No se modela cuánta carga de mRNA encapsulada sobrevive a la pulverización; esto debe medirse para cada formulación y dispositivo.',
+     'body': 'Este folio cubre solo el tamaño y la carga de la gota. Cuánto ARNm encapsulado sobrevive al rociado debe medirse para cada formulación y dispositivo.',
      'kicker': 'NOTA P.09-B · QUÉ NO MODELA ESTE FOLIO',
  },
 }

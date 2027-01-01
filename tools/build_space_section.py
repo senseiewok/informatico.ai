@@ -398,17 +398,17 @@ def render_hero_spiral_svg(lang: str = "en") -> str:
 
 
 def render_space_film_poster_svg(lang: str = "en") -> str:
-    """Deterministic inline SVG cosmic scale poster (7 nested physical scales)."""
+    """Deterministic inline SVG cosmic scale poster (7 frontier physics & particle simulation scales)."""
     es = lang == "es"
-    aria_en = "Cosmic scale poster preview spanning seven nested scales from the 21 km Shackleton lunar rim and base through 1,309 zHD > 0.023 supernovae down to the √47 spiral and a leading-order Planck-trace estimate."
-    aria_es = "Póster de escala cósmica que recorre siete escalas anidadas desde el borde y base lunar Shackleton de 21 km, pasando por 1,309 supernovas zHD > 0.023, hasta la espiral √47 y una estimación de la traza de Planck."
+    aria_en = "Poster preview for What Survives the Fire, spanning seven frontier physics and particle simulation scales from 1,309 zHD > 0.023 supernovae and a 300,000-particle dwarf-halo recoil down to a 12 km neutron-star core, femtometer quark cloud, 3D Skyrmion knot, √47 collapse spiral, and leading-order Planck-trace estimate."
+    aria_es = "Póster de Lo que Sobrevive al Fuego: siete escalas de física de frontera y simulaciones de partículas desde 1,309 supernovas zHD > 0.023 y un halo enano de 300,000 partículas hasta un núcleo de estrella de neutrones de 12 km, nube de quarks en femtómetros, nudo Skyrmion 3D, espiral √47 y estimación de la traza de Planck."
     aria = aria_es if es else aria_en
     spiral_d = _spiral_points(522, 178, 58, 0.24, 1.7139, 10.5, 110)
     scales = [
-        (56, "21 km", "21 km", "lunar rim", "cráter lunar"),
-        (140, "1,309", "1,309", "SNe (z>0.023)", "SNe (z>0.023)"),
-        (224, "300k", "300 mil", "halo sim", "halo sim"),
-        (308, "12 km", "12 km", "NS core", "núcleo EN"),
+        (56, "1,309", "1,309", "SNe (z>0.023)", "SNe (z>0.023)"),
+        (140, "300k", "300 mil", "halo sim", "halo sim"),
+        (224, "12 km", "12 km", "NS core", "núcleo EN"),
+        (308, "fm", "fm", "quark cloud", "nube quark"),
         (392, "knot", "nudo", "Skyrmion", "Skyrmion"),
         (476, "√47", "√47", "spiral", "espiral"),
         (564, "~tP*", "~tP*", "trace (est.)", "traza (est.)"),
@@ -428,8 +428,8 @@ def render_space_film_poster_svg(lang: str = "en") -> str:
         nodes.append(
             f'        <text x="{cx}" y="{258 - (idx % 2) * 14}" text-anchor="middle" class="tp-space-film-lbl" data-en="{B.esc(en_sub)}" data-es="{B.esc(es_sub)}">{B.esc(en_sub)}</text>'
         )
-    kicker_en, kicker_es = "FRONTIER FILM · SEVEN SCALES", "DOCUMENTAL DE FRONTERA · SIETE ESCALAS"
-    title_en, title_es = "From the Sky Down to the Core", "Del Cielo Profundo al Núcleo"
+    kicker_en, kicker_es = "FRONTIER PHYSICS FILM · SEVEN SCALES", "DOCUMENTAL DE FÍSICA · SIETE ESCALAS"
+    title_en, title_es = "What Survives the Fire", "Lo que Sobrevive al Fuego"
     sub_en = "Coming soon · Zero requests before play"
     sub_es = "Próximamente · Cero peticiones previas"
     return f"""        <svg class="tp-space-film-svg" viewBox="0 0 640 360" role="img" aria-label="{B.esc(aria)}" data-aria-en="{B.esc(aria_en)}" data-aria-es="{B.esc(aria_es)}">
@@ -450,18 +450,18 @@ def render_space_film_card(lang: str = "en") -> str:
     yt_id = SPACE_FILM_YT_ID.strip()
     if yt_id and not B.YOUTUBE_ID_RE.fullmatch(yt_id):
         raise ValueError(f"SPACE_FILM_YT_ID must be empty or 11 characters, got {yt_id!r}")
-    frame_en = "From the Sky Down to the Core: seven scales in one frontier film"
-    frame_es = "Del Cielo Profundo al Núcleo: siete escalas en un documental de frontera"
+    frame_en = "What Survives the Fire: seven frontier physics and particle simulation scales"
+    frame_es = "Lo que Sobrevive al Fuego: siete escalas de física de frontera y simulaciones de partículas"
     play_en = "Play frontier film preview"
     play_es = "Reproducir adelanto del documental"
     priv_en = "Nothing from the video host loads until you press play."
     priv_es = "No se carga nada del servidor de video hasta que oprimas reproducir."
-    note_en = "In production now: anchored at the 21 km Shackleton crater rim lunar base (S.02), sweeping through 1,309 unique zHD > 0.023 Pantheon+SH0ES supernovae (1,371 entries from 1,701 catalog rows), 300k-particle dwarf-halo recoil simulations, a 12 km neutron-star quark core, a Skyrmion knot, the √47 spiral, and an unreviewed leading-order Planck-trace estimate (~tP*)."
-    note_es = "En producción ahora: anclado en la base lunar del borde del cráter Shackleton de 21 km (S.02), recorriendo 1,309 supernovas únicas Pantheon+SH0ES con zHD > 0.023 (1,371 entradas de 1,701 filas del catálogo), simulaciones de halo enano con 300 mil partículas, un núcleo de estrella de neutrones de 12 km, un nudo Skyrmion, la espiral √47 y una estimación sin revisión de la traza de Planck (~tP*)."
+    note_en = "In production now: this frontier physics and particle-simulation film sweeps from 1,309 unique zHD > 0.023 Pantheon+SH0ES supernovae (1,371 entries from 1,701 catalog rows) and 300,000-particle dwarf-halo recoil simulations through a 12 km neutron-star core, femtometer quark clouds, a 3D Skyrmion knot, the √47 radiation collapse spiral, and an unreviewed leading-order Planck-trace estimate (~tP*). Lunar Base S.02 stands beside it as a separate engineering monograph."
+    note_es = "En producción ahora: este documental de física de frontera y simulaciones de partículas recorre 1,309 supernovas únicas Pantheon+SH0ES con zHD > 0.023 (1,371 entradas de 1,701 filas del catálogo) y simulaciones de halo enano de 300,000 partículas hasta un núcleo de estrella de neutrones de 12 km, nubes de quarks en femtómetros, un nudo Skyrmion 3D, la espiral √47 y una estimación sin revisión de la traza de Planck (~tP*). La base lunar S.02 permanece aparte como monografía de ingeniería."
     return f"""    <section class="tp-space-film" aria-labelledby="space-film-heading">
       <div class="tp-space-film-copy">
-        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Frontier Film in Production · Coming Soon" data-es="Documental de Frontera en Producción · Próximamente">Frontier Film in Production · Coming Soon</span></p>
-        {_bi("h2", "Seven Scales, One Continuous Cut", "Siete Escalas, Un Solo Plano Continuo", "tp-space-film-heading", 'id="space-film-heading"')}
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Frontier Physics Film in Production · Coming Soon" data-es="Documental de Física en Producción · Próximamente">Frontier Physics Film in Production · Coming Soon</span></p>
+        {_bi("h2", "What Survives the Fire", "Lo que Sobrevive al Fuego", "tp-space-film-heading", 'id="space-film-heading"')}
         {_bi("p", note_en, note_es, "tp-space-film-dek")}
         <p class="tp-space-film-status" data-en="Dormant privacy-enhanced player slot — zero tracking requests before playback." data-es="Reproductor latente de privacidad mejorada — cero rastreo antes de reproducir.">Dormant privacy-enhanced player slot — zero tracking requests before playback.</p>
       </div>

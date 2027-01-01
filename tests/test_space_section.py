@@ -190,7 +190,7 @@ class SpaceSectionTests(unittest.TestCase):
         s6 = next(r for r in ev["sentences"] if r["id"] == "s6")
         self.assertIn("Space and Cosmos", s6["sentence_en"])
         self.assertIn("Espacio y Cosmos", s6["sentence_es"])
-        self.assertEqual(s6["value"], "126")
+        self.assertEqual(s6["value"], "127")
 
         # 4. Contents dialog includes S.01 for search & reading memory
         cover_en = (SRC / "index.html").read_text(encoding="utf-8")
@@ -339,15 +339,18 @@ class SpaceSectionTests(unittest.TestCase):
                     for i in range(len(radii) - 1):
                         self.assertGreater(radii[i], radii[i + 1] + 0.04, f"Rung {r['n']} shell gap too small")
 
-        # 7. Bilingual /es-mx/space/ film poster labels & no stale 67M reference
+        # 7. Bilingual /es-mx/space/ film poster labels (frontier physics & particle simulations)
         hub_en = (SRC / "space" / "index.html").read_text(encoding="utf-8")
         hub_es = (SRC / "es-mx" / "space" / "index.html").read_text(encoding="utf-8")
-        for es_tok in (">nudo<", ">300 mil<", ">21 km<", ">1,309<", ">12 km<", ">~tP*<", "cráter lunar"):
+        for es_tok in (">nudo<", ">300 mil<", ">1,309<", ">12 km<", ">fm<", "nube quark", ">~tP*<", "Lo que Sobrevive al Fuego"):
             self.assertIn(es_tok, hub_es, es_tok)
         self.assertNotIn("67 million", hub_en.lower())
         self.assertNotIn("67 millones", hub_es.lower())
-        self.assertIn("21 km Shackleton", hub_en)
-        self.assertIn("Shackleton de 21 km", hub_es)
+        self.assertIn("What Survives the Fire", hub_en)
+        self.assertIn("quark cloud", hub_en)
+        film_en_sec = hub_en.split('<section class="tp-space-film"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("lunar rim", film_en_sec.lower())
+        self.assertNotIn("rover", film_en_sec.lower())
 
         # 8. Every relative ./ and ../ href/src across all 6 Space HTML pages resolves inside src/
         from html.parser import HTMLParser

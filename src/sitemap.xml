@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/latest/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/latest/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/latest/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/latest/"/>
@@ -898,7 +898,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/essays/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/"/>
@@ -1097,6 +1097,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
   </url>
   <url>
+    <loc>https://informatico.ai/essays/humid-air-cools-wet-cloth/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/humid-air-cools-wet-cloth/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/humid-air-cools-wet-cloth/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/humid-air-cools-wet-cloth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/humid-air-cools-wet-cloth/"/>
+  </url>
+  <url>
     <loc>https://informatico.ai/engineering/golf-gti/</loc>
     <lastmod>2026-11-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/engineering/golf-gti/"/>
@@ -1154,7 +1162,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/latest/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/latest/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/latest/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/latest/"/>
@@ -2042,7 +2050,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/essays/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/"/>
@@ -2239,6 +2247,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/es-mx/essays/humid-air-cools-wet-cloth/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/humid-air-cools-wet-cloth/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/humid-air-cools-wet-cloth/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/humid-air-cools-wet-cloth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/humid-air-cools-wet-cloth/"/>
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/engineering/golf-gti/</loc>

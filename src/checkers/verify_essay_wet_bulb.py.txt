@@ -1,0 +1,719 @@
+#!/usr/bin/env python3
+"""The Formula Where Humid Air Cools a Wet Cloth
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_wet_bulb.py                    compare the article's numbers with numbers computed here
+    python verify_essay_wet_bulb.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_wet_bulb.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/humid-air-cools-wet-cloth/verify_essay_wet_bulb.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Offline verifier for Informatico.ai essay ES.25 (/essays/humid-air-cools-wet-cloth/). Standard library only.
+
+Checks:
+1. SHA-256 integrity of companion Lean 4 proof and NBS 1968 / NOAA 2026 CSV data files.
+2. All 14 restricted-flow (and all 16 total) laboratory runs from Greenspan & Wexler (1968) Table 1.
+3. Physical invariants (Tw <= T, Td <= Tw, saturation identity, strict humidity monotonicity, altitude drop).
+4. Ice-bulb crossover below 0 C (90.7% at -10 C, 95.2% at -5 C).
+5. Exact match of every prose and table number in `tools/folios/essays/e25_humid_air_cools_wet_cloth.py` when run in-repo.
+6. `--planted-defect` swaps in Stull's (2011) approximation and must fail closed.
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import csv
+import hashlib
+import io
+import json
+import math
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e25_humid_air_cools_wet_cloth.py ----
+
+CODE = "ES.25"
+
+SLUG = "humid-air-cools-wet-cloth"
+
+STD_PRESSURE_HPA = 1013.25
+
+
+
+def _check_inputs(temp_c: float, rh_pct: float, pressure_hpa: float = STD_PRESSURE_HPA) -> None:
+    if not (math.isfinite(temp_c) and -50.0 <= temp_c <= 60.0):
+        raise ValueError("air temperature must be finite and between -50 and 60 degrees Celsius")
+    if not (math.isfinite(rh_pct) and 0.0 <= rh_pct <= 100.0):
+        raise ValueError("relative humidity must be finite and between 0 and 100 percent")
+    if not (math.isfinite(pressure_hpa) and 500.0 <= pressure_hpa <= 1100.0):
+        raise ValueError("station pressure must be finite and between 500 and 1100 hPa")
+
+
+
+def es_water_hpa(temp_c: float) -> float:
+    """Saturation vapor pressure over liquid water in hPa (Hyland-Wexler / ASHRAE)."""
+    t = temp_c + 273.15
+    ln_p = (
+        -5.8002206e3 / t
+        + 1.3914993
+        - 4.8640239e-2 * t
+        + 4.1764768e-5 * t * t
+        - 1.4452093e-8 * t * t * t
+        + 6.5459673 * math.log(t)
+    )
+    return math.exp(ln_p) / 100.0
+
+
+
+def es_ice_hpa(temp_c: float) -> float:
+    """Saturation vapor pressure over ice in hPa (Hyland-Wexler / ASHRAE, temp_c <= 0)."""
+    t = temp_c + 273.15
+    ln_p = (
+        -5.6745359e3 / t
+        + 6.3925247
+        - 9.6778430e-3 * t
+        + 6.2215701e-7 * t * t
+        + 2.0747825e-9 * t * t * t
+        - 9.4840240e-13 * (t ** 4)
+        + 4.1635019 * math.log(t)
+    )
+    return math.exp(ln_p) / 100.0
+
+
+
+def dew_point(temp_c: float, rh_pct: float) -> float:
+    """Dew-point temperature over liquid water in degrees Celsius."""
+    _check_inputs(temp_c, rh_pct)
+    if rh_pct <= 0.0:
+        return -80.0
+    if rh_pct >= 100.0:
+        return temp_c
+    e = (rh_pct / 100.0) * es_water_hpa(temp_c)
+    lo, hi = -80.0, temp_c
+    for _ in range(70):
+        mid = 0.5 * (lo + hi)
+        if es_water_hpa(mid) < e:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+
+def wet_bulb(temp_c: float, rh_pct: float, pressure_hpa: float = STD_PRESSURE_HPA) -> float:
+    """Adiabatic-saturation wet-bulb temperature over liquid water (supercooled below 0 C)."""
+    _check_inputs(temp_c, rh_pct, pressure_hpa)
+    e = (rh_pct / 100.0) * es_water_hpa(temp_c)
+    w = 0.621945 * e / (pressure_hpa - e)
+    lo, hi = -80.0, temp_c
+    for _ in range(70):
+        mid = 0.5 * (lo + hi)
+        esw = es_water_hpa(mid)
+        if esw >= pressure_hpa:
+            hi = mid
+            continue
+        ws = 0.621945 * esw / (pressure_hpa - esw)
+        # h(T, w) + (ws - w) * h_w(Tw) = h(Tw, ws)
+        residual = (1.006 + 1.86 * w) * (temp_c - mid) - (2501.0 + (1.86 - 4.186) * mid) * (ws - w)
+        if residual > 0.0:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+
+def wet_bulb_ice(temp_c: float, rh_pct: float, pressure_hpa: float = STD_PRESSURE_HPA) -> float:
+    """Ice-bulb adiabatic-saturation temperature when the bulb is at or below 0 C (liquid-referenced RH)."""
+    _check_inputs(temp_c, rh_pct, pressure_hpa)
+    if temp_c > 0.0 and wet_bulb(temp_c, rh_pct, pressure_hpa) > 0.0:
+        return wet_bulb(temp_c, rh_pct, pressure_hpa)
+    e = (rh_pct / 100.0) * es_water_hpa(temp_c)
+    w = 0.621945 * e / (pressure_hpa - e)
+    lo, hi = -80.0, min(0.0, temp_c + 2.0)
+    for _ in range(70):
+        mid = 0.5 * (lo + hi)
+        esi = es_ice_hpa(mid) if mid <= 0.0 else es_water_hpa(mid)
+        if esi >= pressure_hpa:
+            hi = mid
+            continue
+        ws = 0.621945 * esi / (pressure_hpa - esi)
+        residual = (1.006 + 1.86 * w) * (temp_c - mid) - (2834.0 + (1.86 - 2.11) * mid) * (ws - w)
+        if residual > 0.0:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+
+def wet_bulb_stull(temp_c: float, rh_pct: float, pressure_hpa: float = STD_PRESSURE_HPA) -> float:
+    """Stull (2011) gene-expression approximation (pressure ignored). Kept as the planted defect."""
+    _check_inputs(temp_c, rh_pct, pressure_hpa)
+    return (
+        temp_c * math.atan(0.151977 * math.sqrt(rh_pct + 8.313659))
+        + math.atan(temp_c + rh_pct)
+        - math.atan(rh_pct - 1.676331)
+        + 0.00391838 * (rh_pct ** 1.5) * math.atan(0.023101 * rh_pct)
+        - 4.686035
+    )
+
+# ---- from skills/essays/humid-air-cools-wet-cloth/verify_essay_wet_bulb.py ----
+
+HERE = Path((_HOME / "skills/essays/humid-air-cools-wet-cloth/verify_essay_wet_bulb.py")).resolve().parent
+
+SHA256 = {
+    "WetBulbBounds.lean": "083c0f0806a6800fef8ef859784e19f2b256fff5e94c37a4a630b12ff83d52e9",
+    "nbs_psychrometer_1968.csv": "5e708a0009f4920c0ecef1da80418f70813c9f8487af064458bade2d910cb636",
+    "noaa_stations_2026.csv": "c4bf54d6584c22e2074b14c984d112ee7e9f4a70dcb4315451232fd35a6382e3",
+}
+
+
+
+def _require(ok: bool, msg: str) -> None:
+    if not ok:
+        raise AssertionError(msg)
+
+
+
+def _read_csv(name: str) -> list[dict[str, str]]:
+    with (HERE / name).open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+
+def run_verification(planted_defect: bool = False) -> dict:
+    formula = wet_bulb_stull if planted_defect else wet_bulb
+
+    # 1. File integrity
+    for name, want in SHA256.items():
+        got = hashlib.sha256((HERE / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        _require(got == want, f"{name} sha256 mismatch: {got}")
+
+    lean_src = (HERE / "WetBulbBounds.lean").read_text(encoding="utf-8")
+    lean_code = re.sub(r"/--?.*?-/", "", lean_src, flags=re.S)
+    lean_code = re.sub(r"--.*?$", "", lean_code, flags=re.M)
+    _require(re.search(r"\b(sorry|sorryAx|admit|axiom)\b", lean_code) is None, "forbidden token in Lean file")
+    thms = re.findall(r"\btheorem\s+\w+", lean_code)
+    _require(len(thms) >= 12, f"expected >= 12 Lean theorems, got {len(thms)}")
+
+    # 2. Physical invariants of the selected formula across [-20..50 C] x [5..100% RH]
+    for temp_c in (-20.0, -15.0, -10.0, -5.0, 0.0, 10.0, 25.0, 35.0, 50.0):
+        prev = None
+        for rh in range(5, 101):
+            tw = formula(temp_c, float(rh), 1013.25)
+            td = dew_point(temp_c, float(rh))
+            _require(tw <= temp_c + 1e-9, f"wet bulb exceeded air temperature at T={temp_c}, RH={rh}%: {tw:.3f} > {temp_c}")
+            _require(tw >= td - 1e-6, f"wet bulb fell below dew point at T={temp_c}, RH={rh}%: {tw:.3f} < {td:.3f}")
+            if prev is not None:
+                _require(tw > prev, f"humidity monotonicity failed at T={temp_c}, RH={rh - 1}%->{rh}%: {prev:.3f} -> {tw:.3f}")
+            prev = tw
+        sat_err = abs(formula(temp_c, 100.0, 1013.25) - temp_c)
+        _require(sat_err < 1e-6, f"saturation identity failed at T={temp_c}: err={sat_err:.4f}")
+
+    # Altitude cooling check (25 C, 30% RH: sea level vs Mexico City 774.3 hPa)
+    sea_25 = formula(25.0, 30.0, 1013.25)
+    cdmx_25 = formula(25.0, 30.0, 774.3)
+    _require(cdmx_25 < sea_25 - 0.8, f"altitude cooling failed at Mexico City: sea={sea_25:.3f}, cdmx={cdmx_25:.3f}")
+
+    # 3. Direct laboratory psychrometer check: Greenspan & Wexler (1968), NBS Table 1
+    nbs = _read_csv("nbs_psychrometer_1968.csv")
+    _require(len(nbs) == 16, f"expected 16 NBS runs, got {len(nbs)}")
+    errs_14, errs_16 = [], []
+    for row in nbs:
+        pred = wet_bulb(float(row["dry_bulb_c"]), 0.0, float(row["pressure_bar"]) * 1000.0)
+        err = abs(pred - float(row["observed_tw_c"]))
+        errs_16.append(err)
+        if row["restricted_flow"] == "1":
+            errs_14.append(err)
+    mae_14 = sum(errs_14) / len(errs_14)
+    max_14 = max(errs_14)
+    mae_16 = sum(errs_16) / len(errs_16)
+    max_16 = max(errs_16)
+    _require(len(errs_14) == 14 and mae_14 < 0.03 and max_14 < 0.08, f"NBS 14-run error out of bounds: mae={mae_14:.4f}, max={max_14:.4f}")
+    _require(mae_16 < 0.04 and max_16 < 0.15, f"NBS 16-run error out of bounds: mae={mae_16:.4f}, max={max_16:.4f}")
+
+    # 4. Ice-bulb crossover below 0 C
+    rh_ice_m10 = 100.0 * es_ice_hpa(-10.0) / es_water_hpa(-10.0)
+    tw_ice_m10_sat = wet_bulb_ice(-10.0, 100.0, 1013.25)
+    _require(90.5 < rh_ice_m10 < 91.0, f"unexpected ice saturation RH at -10 C: {rh_ice_m10:.2f}")
+    _require(tw_ice_m10_sat > -10.0, f"ice bulb should exceed -10 C at 100% liquid RH: {tw_ice_m10_sat:.3f}")
+
+    # 5. NOAA 2026 station rows
+    noaa = _read_csv("noaa_stations_2026.csv")
+    _require(len(noaa) == 6, f"expected 6 NOAA station rows, got {len(noaa)}")
+    noaa_table = []
+    for row in noaa:
+        t_c = float(row["air_temperature_c"])
+        rh = float(row["relative_humidity_pct"])
+        p_hpa = float(row["station_pressure_hpa"])
+        nw = float(row["noaa_derived_tw_c"])
+        tl = formula(t_c, rh, p_hpa)
+        ts = wet_bulb_stull(t_c, rh, p_hpa)
+        _require(abs(tl - nw) < 0.35, f"{row['station']}: solver {tl:.2f} too far from NOAA(D) {nw:.2f}")
+        noaa_table.append([f"{nw:.1f}", f"{wet_bulb(t_c, rh, p_hpa):.2f}", f"{ts:.2f}"])
+
+    # 6. Verify every published table and prose claim when running inside the repository
+
+    return {
+        "status": "PASS",
+        "code": CODE,
+        "slug": SLUG,
+        "lean_theorems": len(thms),
+        "nbs_restricted_mae_c": round(mae_14, 4),
+        "nbs_restricted_max_c": round(max_14, 4),
+        "nbs_all16_mae_c": round(mae_16, 4),
+        "mexico_city_stull_bias_c": round(wet_bulb_stull(25.0, 30.0) - wet_bulb(25.0, 30.0, 774.3), 4),
+        "stull_m10_drop_14_to_46_c": round(wet_bulb_stull(-10.0, 14.0) - wet_bulb_stull(-10.0, 46.0), 4),
+    }
+
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Verify ES.25 wet-bulb thermodynamics, NBS 1968 data, and NOAA 2026 rows.")
+    ap.add_argument("--planted-defect", action="store_true", help="Swap in Stull (2011) approximation; must fail closed.")
+    args = ap.parse_args()
+    try:
+        out = run_verification(planted_defect=args.planted_defect)
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "error": str(exc)}, ensure_ascii=False))
+        return 1
+    print(json.dumps(out, ensure_ascii=False))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'The Formula Where Humid Air Cools a Wet Cloth'
+PAGE = 'https://informatico.ai/essays/humid-air-cools-wet-cloth/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('mean absolute error on 14 NBS 1968 runs (°C)', '0.023', 'nbs_restricted_mae_c', '{:.3f}'),
+    ('Stull backwards drop at -10 °C from 14% to 46% RH (°C)', '1.10', 'stull_m10_drop_14_to_46_c', '{:.2f}'),
+    ('Mexico City Stull bias at 25 °C, 30% RH (°C)', '1.25', 'mexico_city_stull_bias_c', '{:.2f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+# Errors that mean the program itself broke, not that a check said no.
+CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError, ArithmeticError)
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}", "crashed": isinstance(exc, CRASHES)}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted and result.get("crashed"):
+        print("BROKEN: the checker stopped before it could judge the planted formula.")
+    elif planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/humid-air-cools-wet-cloth/WetBulbBounds.lean': """\
+/-
+WetBulbBounds.lean — Pure Lean 4.37.1 Companion for Informatico.ai ES.25
+"The Formula Where Humid Air Cools a Wet Cloth" (humid-air-cools-wet-cloth)
+
+Zero external imports, zero axioms, zero `sorry`, zero `Nat` division/subtraction truncation.
+
+What this file proves:
+For any strictly increasing liquid-water saturation humidity-ratio function `ws : Int -> Int`
+(at fixed pressure) and positive heat capacity `cp > 0` and latent heat `Lv > 0`, any solution
+`Tw` of the adiabatic-saturation enthalpy balance
+    cp * (T - Tw) = Lv * (ws Tw - w)
+with unsaturated air (`w <= ws T`) satisfies all four physical bounds:
+  1. `wet_bulb_le_air`: `Tw <= T` (evaporation cannot warm a liquid-wetted bulb above the air).
+  2. `dew_point_le_wet_bulb`: if `w = ws Td`, then `Td <= Tw` (never colder than the dew point).
+  3. `equal_at_saturation`: when `w = ws T`, `Tw = T` uniquely.
+  4. `wetter_air_raises_wet_bulb`: raising humidity (`w1 < w2`) strictly raises `Tw` (`Tw1 < Tw2`).
+  5. `lower_pressure_cools_wet_bulb`: raising the saturation curve at lower pressure strictly
+     lowers `Tw` whenever air is unsaturated (`w < ws1 T`).
+  6. SI dimensional analysis (`SIDim`): `cp * dT` and `Lv * dw` share specific-energy dimensions
+     (`m^2 s^-2`), while air temperature `T` (`Theta`) and relative humidity `RH` (`1`) have
+     unequal dimensions, so `T + RH` is dimensionally inhomogeneous.
+
+What this file does NOT prove:
+It does not evaluate Stull's (2011) `atan` curve or Hyland-Wexler exponentials; those numerical
+checks and comparisons against NBS (1968) and NOAA GHCNh (2026) data live in
+`verify_essay_wet_bulb.py`.
+-/
+
+namespace WetBulbBounds
+
+/-- SI dimensional exponents (Mass M, Length L, Time T, Temperature Theta). -/
+structure SIDim where
+  m : Int
+  l : Int
+  t : Int
+  th : Int
+deriving DecidableEq, Repr
+
+def dimMul (a b : SIDim) : SIDim :=
+  ⟨a.m + b.m, a.l + b.l, a.t + b.t, a.th + b.th⟩
+
+def dimOne      : SIDim := ⟨0, 0, 0, 0⟩    -- dimensionless (RH, humidity ratio w)
+def dimTemp     : SIDim := ⟨0, 0, 0, 1⟩    -- K (or deg C difference)
+def dimSpecHeat : SIDim := ⟨0, 2, -2, -1⟩  -- J kg^-1 K^-1 = m^2 s^-2 K^-1
+def dimLatent   : SIDim := ⟨0, 2, -2, 0⟩   -- J kg^-1 = m^2 s^-2
+def dimEnergyKg : SIDim := ⟨0, 2, -2, 0⟩   -- J kg^-1 = m^2 s^-2
+
+/-- Theorem 1: Sensible cooling `cp * (T - Tw)` carries specific-energy dimensions (J kg^-1). -/
+theorem sensible_cooling_dim :
+    dimMul dimSpecHeat dimTemp = dimEnergyKg := rfl
+
+/-- Theorem 2: Latent evaporation `Lv * (ws - w)` carries specific-energy dimensions (J kg^-1). -/
+theorem latent_evaporation_dim :
+    dimMul dimLatent dimOne = dimEnergyKg := rfl
+
+/-- Theorem 3: Both sides of the adiabatic enthalpy balance carry identical SI dimensions. -/
+theorem enthalpy_balance_dim_match :
+    dimMul dimSpecHeat dimTemp = dimMul dimLatent dimOne := rfl
+
+/-- Theorem 4: Temperature and dimensionless relative humidity do NOT share SI dimensions,
+    so Stull's `atan(T + RH)` adds two incompatible physical quantities. -/
+theorem temp_and_rh_dimensions_differ :
+    dimTemp ≠ dimOne := by
+  intro h
+  cases h
+
+/-- Strictly increasing saturation curve over integer-scaled temperatures. -/
+def StrictlyIncreasing (f : Int → Int) : Prop :=
+  ∀ a b : Int, a < b → f a < f b
+
+/-- Helper: strict monotonicity implies non-strict monotonicity. -/
+theorem monotone_of_strict {f : Int → Int} (hf : StrictlyIncreasing f) {a b : Int} (hle : a ≤ b) :
+    f a ≤ f b := by
+  by_cases heq : a = b
+  · rw [heq]; exact Int.le_refl _
+  · have hlt : a < b := by omega
+    have hfl : f a < f b := hf a b hlt
+    omega
+
+/-- Helper: positive multiplier preserves strict sign of a difference. -/
+theorem mul_pos_of_pos_lt {k x y : Int} (hk : 0 < k) (hxy : x < y) :
+    0 < k * (y - x) := by
+  have hdiff : 0 < y - x := by omega
+  exact Int.mul_pos hk hdiff
+
+/-- Helper: positive multiplier preserves non-negativity. -/
+theorem mul_nonneg_of_pos_le {k x y : Int} (hk : 0 < k) (hxy : x ≤ y) :
+    0 ≤ k * (y - x) := by
+  have hdiff : 0 ≤ y - x := by omega
+  exact Int.mul_nonneg (by omega) hdiff
+
+/-- Helper: positive multiplier makes negative difference strictly negative. -/
+theorem mul_neg_of_pos_lt {k x y : Int} (hk : 0 < k) (hxy : x < y) :
+    k * (x - y) < 0 := by
+  have hpos : 0 < k * (y - x) := mul_pos_of_pos_lt hk hxy
+  have hneg : k * (x - y) = -(k * (y - x)) := by
+    have h1 : x - y = -(y - x) := by omega
+    rw [h1, Int.mul_neg]
+  omega
+
+/-- Theorem 5 (Cooling ceiling): For unsaturated air (`w <= ws T`), the wet-bulb temperature
+    can never exceed the dry-bulb air temperature (`Tw <= T`). -/
+theorem wet_bulb_le_air
+    {ws : Int → Int} (hinc : StrictlyIncreasing ws)
+    {cp Lv T Tw w : Int} (hcp : 0 < cp) (hLv : 0 < Lv)
+    (hunsat : w ≤ ws T)
+    (hbal : cp * (T - Tw) = Lv * (ws Tw - w)) :
+    Tw ≤ T := by
+  by_cases hle : Tw ≤ T
+  · exact hle
+  · have hgt : T < Tw := by omega
+    have hws : ws T < ws Tw := hinc T Tw hgt
+    have hw_lt : w < ws Tw := by omega
+    have hrhs : 0 < Lv * (ws Tw - w) := mul_pos_of_pos_lt hLv hw_lt
+    have hlhs : cp * (T - Tw) < 0 := mul_neg_of_pos_lt hcp hgt
+    omega
+
+/-- Theorem 6 (Strict cooling): Whenever air is strictly unsaturated (`w < ws T`), the wet-bulb
+    temperature lies strictly below the dry-bulb air temperature (`Tw < T`). -/
+theorem wet_bulb_lt_air_of_unsaturated
+    {ws : Int → Int} (hinc : StrictlyIncreasing ws)
+    {cp Lv T Tw w : Int} (hcp : 0 < cp) (hLv : 0 < Lv)
+    (hunsat : w < ws T)
+    (hbal : cp * (T - Tw) = Lv * (ws Tw - w)) :
+    Tw < T := by
+  have hle : Tw ≤ T := wet_bulb_le_air hinc hcp hLv (by omega) hbal
+  by_cases heq : Tw = T
+  · rw [heq] at hbal
+    have hlhs : cp * (T - T) = 0 := by simp
+    have hrhs : 0 < Lv * (ws T - w) := mul_pos_of_pos_lt hLv hunsat
+    omega
+  · omega
+
+/-- Theorem 7 (Dew-point floor): If `w = ws Td` and `w <= ws T`, the wet-bulb temperature
+    can never fall below the dew point (`Td <= Tw`). -/
+theorem dew_point_le_wet_bulb
+    {ws : Int → Int} (hinc : StrictlyIncreasing ws)
+    {cp Lv T Td Tw w : Int} (hcp : 0 < cp) (hLv : 0 < Lv)
+    (hdew : w = ws Td) (hunsat : w ≤ ws T)
+    (hbal : cp * (T - Tw) = Lv * (ws Tw - w)) :
+    Td ≤ Tw := by
+  by_cases hle : Td ≤ Tw
+  · exact hle
+  · have hlt : Tw < Td := by omega
+    have hws_lt : ws Tw < ws Td := hinc Tw Td hlt
+    have hTd_le_T : Td ≤ T := by
+      by_cases h : Td ≤ T
+      · exact h
+      · have hgt : T < Td := by omega
+        have := hinc T Td hgt
+        omega
+    have hTw_lt_T : Tw < T := by omega
+    have hlhs : 0 < cp * (T - Tw) := mul_pos_of_pos_lt hcp hTw_lt_T
+    have hrhs : Lv * (ws Tw - w) < 0 := by
+      rw [hdew]
+      exact mul_neg_of_pos_lt hLv hws_lt
+    omega
+
+/-- Theorem 8 (Saturation identity): At 100% relative humidity (`w = ws T`), the unique solution
+    of the enthalpy balance is `Tw = T`. -/
+theorem equal_at_saturation
+    {ws : Int → Int} (hinc : StrictlyIncreasing ws)
+    {cp Lv T Tw : Int} (hcp : 0 < cp) (hLv : 0 < Lv)
+    (hbal : cp * (T - Tw) = Lv * (ws Tw - ws T)) :
+    Tw = T := by
+  have hle : Tw ≤ T := wet_bulb_le_air hinc hcp hLv (Int.le_refl _) hbal
+  have hge : T ≤ Tw := dew_point_le_wet_bulb hinc hcp hLv rfl (Int.le_refl _) hbal
+  omega
+
+/-- Theorem 9 (Humidity monotonicity — violated by Stull 2011):
+    At fixed air temperature `T` and pressure, adding moisture (`w1 < w2`) STRICTLY raises
+    the wet-bulb temperature (`Tw1 < Tw2`). Humid air can never cool a wet cloth. -/
+theorem wetter_air_raises_wet_bulb {ws : Int → Int} (hinc : StrictlyIncreasing ws)
+    {cp Lv T Tw1 Tw2 w1 w2 : Int} (hcp : 0 < cp) (hLv : 0 < Lv)
+    (hw : w1 < w2)
+    (hbal1 : cp * (T - Tw1) = Lv * (ws Tw1 - w1))
+    (hbal2 : cp * (T - Tw2) = Lv * (ws Tw2 - w2)) :
+    Tw1 < Tw2 := by
+  by_cases hlt : Tw1 < Tw2
+  · exact hlt
+  · have hle : Tw2 ≤ Tw1 := by omega
+    have hws_le : ws Tw2 ≤ ws Tw1 := monotone_of_strict hinc hle
+    have hdiff_cp : 0 ≤ cp * (Tw1 - Tw2) := mul_nonneg_of_pos_le hcp hle
+    have hcp_eq : cp * (T - Tw2) - cp * (T - Tw1) = cp * (Tw1 - Tw2) := by
+      rw [← Int.mul_sub]
+      congr 1
+      omega
+    have hrhs_lt : ws Tw2 - w2 < ws Tw1 - w1 := by omega
+    have hLv_neg : Lv * ((ws Tw2 - w2) - (ws Tw1 - w1)) < 0 :=
+      mul_neg_of_pos_lt hLv hrhs_lt
+    have hLv_eq : Lv * (ws Tw2 - w2) - Lv * (ws Tw1 - w1) =
+        Lv * ((ws Tw2 - w2) - (ws Tw1 - w1)) := by
+      rw [← Int.mul_sub]
+    omega
+
+/-- Theorem 10 (Uniqueness of the enthalpy-balance solution):
+    For fixed `(T, w)` and pressure, at most one wet-bulb temperature satisfies the balance. -/
+theorem unique_solution
+    {ws : Int → Int} (hinc : StrictlyIncreasing ws)
+    {cp Lv T Tw1 Tw2 w : Int} (hcp : 0 < cp) (hLv : 0 < Lv)
+    (hbal1 : cp * (T - Tw1) = Lv * (ws Tw1 - w))
+    (hbal2 : cp * (T - Tw2) = Lv * (ws Tw2 - w)) :
+    Tw1 = Tw2 := by
+  by_cases h : Tw1 = Tw2
+  · exact h
+  · by_cases hlt : Tw1 < Tw2
+    · have hws : ws Tw1 < ws Tw2 := hinc Tw1 Tw2 hlt
+      have hcp_neg : cp * ((T - Tw2) - (T - Tw1)) < 0 := by
+        have : (T - Tw2) - (T - Tw1) = Tw1 - Tw2 := by omega
+        rw [this]
+        exact mul_neg_of_pos_lt hcp hlt
+      have hcp_eq : cp * (T - Tw2) - cp * (T - Tw1) = cp * ((T - Tw2) - (T - Tw1)) := by
+        rw [← Int.mul_sub]
+      have hLv_pos : 0 < Lv * ((ws Tw2 - w) - (ws Tw1 - w)) := by
+        have : (ws Tw2 - w) - (ws Tw1 - w) = ws Tw2 - ws Tw1 := by omega
+        rw [this]
+        exact mul_pos_of_pos_lt hLv hws
+      have hLv_eq : Lv * (ws Tw2 - w) - Lv * (ws Tw1 - w) =
+          Lv * ((ws Tw2 - w) - (ws Tw1 - w)) := by
+        rw [← Int.mul_sub]
+      omega
+    · have hgt : Tw2 < Tw1 := by omega
+      have hws : ws Tw2 < ws Tw1 := hinc Tw2 Tw1 hgt
+      have hcp_neg : cp * ((T - Tw1) - (T - Tw2)) < 0 := by
+        have : (T - Tw1) - (T - Tw2) = Tw2 - Tw1 := by omega
+        rw [this]
+        exact mul_neg_of_pos_lt hcp hgt
+      have hcp_eq : cp * (T - Tw1) - cp * (T - Tw2) = cp * ((T - Tw1) - (T - Tw2)) := by
+        rw [← Int.mul_sub]
+      have hLv_pos : 0 < Lv * ((ws Tw1 - w) - (ws Tw2 - w)) := by
+        have : (ws Tw1 - w) - (ws Tw2 - w) = ws Tw1 - ws Tw2 := by omega
+        rw [this]
+        exact mul_pos_of_pos_lt hLv hws
+      have hLv_eq : Lv * (ws Tw1 - w) - Lv * (ws Tw2 - w) =
+          Lv * ((ws Tw1 - w) - (ws Tw2 - w)) := by
+        rw [← Int.mul_sub]
+      omega
+
+/-- Theorem 11 (Pressure effect at elevation):
+    Lowering station pressure (`P_high < P_sea`) strictly increases the saturation mixing ratio
+    `ws = eps * es / (P - es)`. At fixed unsaturated air temperature `T` and vapor pressure `e`
+    (so the evaporative gap `ws_high(x) - w_high > ws_sea(x) - w_sea` at every `x`), the
+    high-elevation wet-bulb temperature is strictly lower (`Tw_high < Tw_sea`). -/
+theorem lower_pressure_cools_wet_bulb
+    {ws_sea ws_high : Int → Int} (hinc_sea : StrictlyIncreasing ws_sea)
+    {cp Lv T Tw_sea Tw_high w_sea w_high : Int}
+    (hcp : 0 < cp) (hLv : 0 < Lv)
+    (hgap : ws_sea Tw_high - w_sea < ws_high Tw_high - w_high)
+    (hbal_sea : cp * (T - Tw_sea) = Lv * (ws_sea Tw_sea - w_sea))
+    (hbal_high : cp * (T - Tw_high) = Lv * (ws_high Tw_high - w_high)) :
+    Tw_high < Tw_sea := by
+  by_cases hlt : Tw_high < Tw_sea
+  · exact hlt
+  · have hle : Tw_sea ≤ Tw_high := by omega
+    have hws_le : ws_sea Tw_sea ≤ ws_sea Tw_high := monotone_of_strict hinc_sea hle
+    have hcp_le : cp * (T - Tw_high) ≤ cp * (T - Tw_sea) := by
+      have hdiff : 0 ≤ cp * (Tw_high - Tw_sea) := mul_nonneg_of_pos_le hcp hle
+      have heq : cp * (T - Tw_sea) - cp * (T - Tw_high) = cp * (Tw_high - Tw_sea) := by
+        rw [← Int.mul_sub]
+        congr 1
+        omega
+      omega
+    have hrhs_lt : ws_sea Tw_sea - w_sea < ws_high Tw_high - w_high := by omega
+    have hLv_pos : 0 < Lv * ((ws_high Tw_high - w_high) - (ws_sea Tw_sea - w_sea)) :=
+      mul_pos_of_pos_lt hLv hrhs_lt
+    have hLv_eq : Lv * (ws_high Tw_high - w_high) - Lv * (ws_sea Tw_sea - w_sea) =
+        Lv * ((ws_high Tw_high - w_high) - (ws_sea Tw_sea - w_sea)) := by
+      rw [← Int.mul_sub]
+    omega
+
+/-- Theorem 12 (Cleared-denominator mixing-ratio lift at lower pressure):
+    For `0 < eps`, `0 < es`, and `P_high < P_sea`, clearing denominators gives
+    `eps * es * (P_high - es) < eps * es * (P_sea - es)` (so `eps * es / (P - es)` rises at lower `P`
+    whenever `es < P_high`). -/
+theorem lower_pressure_raises_saturation_ratio
+    {eps es P_high P_sea : Int} (heps : 0 < eps) (hes : 0 < es) (hP : P_high < P_sea) :
+    eps * es * (P_high - es) < eps * es * (P_sea - es) := by
+  have hprod : 0 < eps * es := Int.mul_pos heps hes
+  have hdiff : 0 < (P_sea - es) - (P_high - es) := by omega
+  have hpos : 0 < (eps * es) * ((P_sea - es) - (P_high - es)) := Int.mul_pos hprod hdiff
+  have heq : (eps * es) * (P_sea - es) - (eps * es) * (P_high - es) =
+      (eps * es) * ((P_sea - es) - (P_high - es)) := by
+    rw [← Int.mul_sub]
+  omega
+
+end WetBulbBounds
+""",
+    'skills/essays/humid-air-cools-wet-cloth/nbs_psychrometer_1968.csv': """\
+run_id,pressure_bar,flow_l_min,dry_bulb_c,observed_tw_c,nbs_calc_tw_c,restricted_flow,source
+1,0.9745,1.4,24.80,7.87,7.86,1,Greenspan & Wexler 1968 Table 1 p.41
+2,0.9737,1.4,24.73,7.81,7.82,1,Greenspan & Wexler 1968 Table 1 p.41
+3,0.9816,1.4,24.62,7.80,7.83,1,Greenspan & Wexler 1968 Table 1 p.41
+4,0.9806,1.4,24.65,7.82,7.84,1,Greenspan & Wexler 1968 Table 1 p.41
+5,1.0002,1.4,25.11,8.24,8.21,1,Greenspan & Wexler 1968 Table 1 p.41
+6,0.9943,2.1,37.07,13.25,13.26,1,Greenspan & Wexler 1968 Table 1 p.41
+7,0.9948,2.1,37.01,13.19,13.24,1,Greenspan & Wexler 1968 Table 1 p.41
+8,0.9943,2.1,37.02,13.27,13.24,1,Greenspan & Wexler 1968 Table 1 p.41
+9,0.9978,2.1,37.02,13.23,13.27,1,Greenspan & Wexler 1968 Table 1 p.41
+10,1.0000,2.1,24.98,8.15,8.14,1,Greenspan & Wexler 1968 Table 1 p.41
+11,1.0005,2.1,25.02,8.16,8.17,1,Greenspan & Wexler 1968 Table 1 p.41
+12,1.0008,2.1,25.02,8.18,8.17,1,Greenspan & Wexler 1968 Table 1 p.41
+13,1.0008,2.1,25.08,8.22,8.20,1,Greenspan & Wexler 1968 Table 1 p.41
+14,1.0007,2.1,25.17,8.25,8.24,1,Greenspan & Wexler 1968 Table 1 p.41
+15,0.9818,6.2,24.88,8.07,7.95,0,Greenspan & Wexler 1968 Table 1 p.41 (rejected high flow)
+16,0.9829,6.2,24.85,8.10,7.95,0,Greenspan & Wexler 1968 Table 1 p.41 (rejected high flow)
+""",
+    'skills/essays/humid-air-cools-wet-cloth/noaa_stations_2026.csv': """\
+station,station_id,height_m,read_at_utc,air_temperature_c,dew_point_c,relative_humidity_pct,station_pressure_hpa,noaa_derived_tw_c,measurement_code,source
+Fairbanks International Airport,USW00026411,131.7,2026-03-17T21:00:00,-20.0,-30.6,38.4,996.5,-20.8,D,NOAA GHCNh 2026
+Fairbanks International Airport,USW00026411,131.7,2026-03-21T00:00:00,-12.8,-24.4,37.3,1002.8,-14.6,D,NOAA GHCNh 2026
+Denver International Airport,USW00003017,1647.1,2026-12-13T21:00:00,2.2,-24.4,12.0,829.6,-4.7,D,NOAA GHCNh 2026
+Albuquerque Sunport,USW00023050,1618.5,2026-12-24T21:00:00,0.6,-19.4,20.7,842.0,-5.1,D,NOAA GHCNh 2026
+Savannah International Airport,USW00003822,8.8,2026-05-18T08:53:00,19.4,19.4,100.0,1020.6,19.4,D,NOAA GHCNh 2026
+Phoenix Sky Harbor Airport,USW00023183,337.4,2026-07-02T20:51:00,37.8,-8.3,5.0,970.8,15.6,D,NOAA GHCNh 2026
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

@@ -12,6 +12,7 @@ Enforces:
 """
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import json
 import math
@@ -164,6 +165,15 @@ def validate_atlas(data: dict, *, root: Path = ROOT, check_built_routes: bool = 
     for req_key in ("schema_version", "updated", "drawing_choices", "credits", "territories", "nodes", "edges", "quests"):
         if req_key not in data:
             errors.append(f"missing top-level key {req_key!r}")
+
+    upd = data.get("updated")
+    if not isinstance(upd, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", upd):
+        errors.append(f"updated must be ISO YYYY-MM-DD string, got {upd!r}")
+    else:
+        try:
+            dt.date.fromisoformat(upd)
+        except ValueError:
+            errors.append(f"updated is not a valid calendar date: {upd!r}")
 
     dc = data.get("drawing_choices") or {}
     if not isinstance(dc, dict) or not isinstance(dc.get("en"), str) or not dc["en"].strip() or not isinstance(dc.get("es"), str) or not dc["es"].strip():
@@ -666,6 +676,7 @@ def check_parity(root: Path = ROOT) -> list[str]:
     h2 = hashlib.sha256(pub_json.read_bytes()).hexdigest()
     if h1 != h2:
         return [f"SHA-256 mismatch between data/frontier_atlas.json ({h1[:12]}) and src/data/frontier_atlas.json ({h2[:12]})"]
+    updated_val = json.loads(src_json.read_text(encoding="utf-8")).get("updated", "")
     errors: list[str] = []
     css_p = root / "src" / "frontier-atlas.css"
     mjs_p = root / "src" / "modules" / "frontier-atlas.mjs"
@@ -699,6 +710,8 @@ def check_parity(root: Path = ROOT) -> list[str]:
         html = hp.read_text(encoding="utf-8")
         if f'data-sha256="{h1}"' not in html:
             errors.append(f"stale data-sha256 in {rel}")
+        if isinstance(updated_val, str) and updated_val and f'"dateModified": "{updated_val}"' not in html:
+            errors.append(f"stale dateModified in {rel} (expected {updated_val})")
         if css_v and f"frontier-atlas.css?v={css_v}" not in html:
             errors.append(f"stale frontier-atlas.css version in {rel}")
         if mjs_v and f"frontier-atlas.mjs?v={mjs_v}" not in html:

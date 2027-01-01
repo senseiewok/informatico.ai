@@ -20,7 +20,19 @@ import build_longform_folios as B  # noqa: E402
 from check_frontier_atlas import SQUEEZE_UNITS_ES, validate_atlas  # noqa: E402
 
 ATLAS_DATE = "2026-12-01"
-ATLAS_MODIFIED = "2026-12-25"
+
+
+def _load_atlas_modified(atlas_path: Path | None = None, default: str = ATLAS_DATE) -> str:
+    target = atlas_path or (TOOLS_DIR.parent / "data" / "frontier_atlas.json")
+    try:
+        obj = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return default
+    upd = obj.get("updated") if isinstance(obj, dict) else None
+    return upd if isinstance(upd, str) and upd.strip() else default
+
+
+ATLAS_MODIFIED = _load_atlas_modified()
 CSS_FILE = "frontier-atlas.css"
 MODULE_FILE = "frontier-atlas.mjs"
 
@@ -141,7 +153,7 @@ def render_atlas_page(catalog: dict, data: dict, data_sha256: str, lang: str = "
         lang,
         image=image,
         date_published=ATLAS_DATE,
-        date_modified=ATLAS_MODIFIED,
+        date_modified=str(data.get("updated") or ATLAS_MODIFIED),
         crumbs=crumbs,
     )
     css_ver = _asset_version(CSS_FILE)

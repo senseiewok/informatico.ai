@@ -15,6 +15,7 @@ FIRST_COUNT = 276
 FIRST_SHA256 = "8a404231a0a535c61456614b1450a8ad8172651a9a97734b9cdc6579c49af91c"
 ADDED_LATER = ("/specials/", "/es-mx/specials/",
                "/essays/capillary-wicking-kelvin-hysteresis-sieve/", "/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/",
+               "/essays/humid-air-cools-wet-cloth/", "/es-mx/essays/humid-air-cools-wet-cloth/",
                "/space/", "/es-mx/space/",
                "/space/radiation-collapse-spiral-ladder/", "/es-mx/space/radiation-collapse-spiral-ladder/",
                "/space/lunar-base-oxygen-vaults-mobility/", "/es-mx/space/lunar-base-oxygen-vaults-mobility/")  # add here and to the list
