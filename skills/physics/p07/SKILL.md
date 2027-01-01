@@ -1,20 +1,21 @@
 ---
 name: f1-ground-effect-active-aero
-description: AI-agnostic fluid-dynamics and motorsport physics skill for Formula 1 ground-effect Venturi aerodynamics, Lamb-Oseen vortex sealing, 2026 Active Aero X/Z-modes, and porpoising Hopf bifurcation stability.
+description: AI-agnostic fluid-dynamics and motorsport physics skill for Formula 1 ground-effect Venturi aerodynamics, Lamb-Oseen vortex sealing, 2026 Active Aero X/Z-modes, and porpoising Hopf bifurcation stability. Explanation, not a design method; none of its numbers may be used on a real vehicle.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
 # Formula 1 Ground-Effect Venturi Aerodynamics, 2026 Active X/Z-Mode Wings, Outwash Vortex Sealing & Porpoising Limit Cycles (Folio P.07)
 
-A plain-text companion to the essay at https://informatico.ai/physics/p07/ (`P.07 · Formula 1 Ground-Effect & 2026 Active Aero · FIA Art. 3`, `REV 1.0`, redated `2026-11-02`).
+A plain-text companion to the essay at https://informatico.ai/physics/p07/ (`P.07 · Formula 1 Ground-Effect & 2026 Active Aero · FIA Art. 3`, `REV 1.1`, redated `2026-12-30`).
 
 ## The governing relation
 `C_p = 1 − (U/U_∞)² · Γ_v = ∮ u·dl · m z̈ + c_a(z) ż + k_s z = −½ρU²A C_L(z, δ_wing)`
 
 ## Rules the essay derives
-1. Compute underfloor pressure coefficient C_p = 1 - (U_local / U_inf)^2 and Lamb-Oseen azimuthal vortex velocity u_theta(r) = (Gamma_v / (2*pi*r)) * (1 - exp(-r^2 / r_c^2)).
-2. Model ground-effect downforce -C_L(h_ride, delta_wing) with peak suction at h_opt ~ 22-26 mm and sharp Stratford boundary-layer stall for h_ride < h_crit = 19 mm.
-3. Evaluate aero-elastic heave stability from m * z_ddot + c_a(z) * z_dot + k_s * z = -0.5 * rho * U^2 * A * C_L(z, delta_wing); porpoising limit cycles occur when c_a(z) < 0.
+1. Explanation, not a design method: none of this folio's assumed numbers (-C_L = 3.38, Gamma_v = 4.65 m^2/s, h_crit = 19 mm, or -38% drag) may be used on a real vehicle.
+2. Compute underfloor pressure coefficient C_p = 1 - (U_local / U_inf)^2 and Lamb-Oseen azimuthal vortex velocity u_theta(r) = (Gamma_v / (2*pi*r)) * (1 - exp(-r^2 / r_c^2)).
+3. Model ground-effect downforce -C_L(h_ride, delta_wing) with peak suction at h_opt ~ 22-26 mm and sharp Stratford boundary-layer stall for h_ride < h_crit = 19 mm.
+4. Evaluate aero-elastic heave stability from m * z_ddot + c_a(z) * z_dot + k_s * z = -0.5 * rho * U^2 * A * C_L(z, delta_wing); porpoising limit cycles occur when c_a(z) < 0.
 
 ## How it works, in four stages
 - Stage 1 (Front-Wing Outwash & Tire Squirt Control): Counter-rotating wingtip and floor-strake vortices deflect turbulent front-tire wake outboard, feeding clean total pressure into the floor.

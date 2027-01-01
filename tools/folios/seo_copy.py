@@ -60,15 +60,15 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "e08": (
         "EPB Tunnel Boring Machines and Settlement Troughs",
-        "How the Peck–Mair Gaussian settlement trough describes ground movement above city tunnels, and how a graph network twin of the subsurface might be tried.",
+        "How the Peck–Mair Gaussian settlement trough models ground movement above city tunnels, with a graph-twin proposal; an explanation, not a design method.",
         "Tuneladoras EPB y Cubetas de Asentamiento",
-        "Cómo la cubeta gaussiana de Peck y Mair describe el movimiento del suelo sobre túneles urbanos, y cómo podría probarse un gemelo con redes de grafos.",
+        "Cómo la cubeta gaussiana de Peck y Mair modela el asentamiento sobre túneles urbanos y una propuesta con redes de grafos; explicación, no método de diseño.",
     ),
     "e09": (
         "Self-Healing Concrete: Bacterial and Crystalline",
-        "How Bacillus pseudofirmus spores and crystalline admixtures can seal microcracks with calcium carbonate, in an illustrative model with coda-wave monitoring.",
+        "How Bacillus spores (via calcite) and crystalline admixtures may seal concrete microcracks; an explanation, not a design method.",
         "Concreto Autocurativo Bacteriano y Cristalino",
-        "Cómo las esporas de Bacillus pseudofirmus y los aditivos cristalinos pueden sellar microfisuras con carbonato de calcio, en un modelo ilustrativo.",
+        "Cómo esporas de Bacillus (con calcita) y aditivos cristalinos pueden sellar microfisuras en concreto; explicación, no método de diseño.",
     ),
     "e10": (
         "3D Concrete Printing: Extrusion and Buildability",
@@ -260,9 +260,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "p04": (
         "Electrokinetics of Airway Surface Hydration",
-        "How Nernst–Planck electrodiffusion, Donnan swelling pressure and liquid flux across the epithelium enter a model of airway surface hydration.",
+        "How ideal Donnan osmotic pressure, semi-dilute brush scaling and solute flux enter a teaching model of airway surface hydration.",
         "Electrocinética de la Hidratación de Vías Aéreas",
-        "Cómo la electrodifusión de Nernst–Planck, la presión de Donnan y el flujo líquido transepitelial entran en un modelo de la hidratación de las vías aéreas.",
+        "Cómo la presión osmótica de Donnan, el cepillo periciliar y el flujo de soluto entran en un modelo educativo de hidratación bronquial.",
     ),
     "p05": (
         "Quantum Tunneling: WKB Barrier Penetration",
@@ -487,9 +487,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     # Time & Gravity hub (/timegravity/): the track pages' own copy lives in tools/folios/timegravity/<slug>.py ("seo").
     "timegravity": (
-        "Time & Gravity · Thirteen Pages on an Open Problem | Informatico.ai",
+        "Time & Gravity · Fourteen Pages on an Open Problem | Informatico.ai",
         "A reading track from the measured slope in the rate of time to the open problem of time in quantum gravity, with instruments, verifiers and a ledger.",
-        "Tiempo y Gravedad · Un Problema Abierto en 13 Páginas | Informatico.ai",
+        "Tiempo y Gravedad · Un Problema Abierto en 14 Páginas | Informatico.ai",
         "Una serie que va de la pendiente medida en el ritmo del tiempo al problema abierto del tiempo en la gravedad cuántica, con instrumentos y verificadores.",
     ),
     "about": (
@@ -500,13 +500,13 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "essays": (
         "Essays Across Scales · Shared Laws & Verification | Informatico.ai",
-        "Twenty-three long-form essays where quantum decoherence, formal proofs, buckling, fracture, waves and transport connect clocks, stone and living matter.",
+        "Twenty-four long-form essays where quantum decoherence, formal proofs, buckling, fracture, capillarity and waves connect clocks, stone and living matter.",
         "Ensayos entre Escalas · Leyes y Verificación | Informatico.ai",
-        "Veintitrés ensayos donde decoherencia cuántica, pruebas formales, pandeo, fractura, ondas y transporte conectan relojes, piedra y materia viva.",
+        "Veinticuatro ensayos donde decoherencia cuántica, pruebas formales, pandeo, fractura, capilaridad y ondas conectan relojes, piedra y materia viva.",
     ),
 }
 
-# Dedicated Tech & Tools · The Toolbox Folios (x01..x07) under /toolchain/<slug>/ and /es-mx/toolchain/<slug>/
+# Dedicated Tech & Tools · The Toolbox Folios (x01..x08) under /toolchain/<slug>/ and /es-mx/toolchain/<slug>/
 TOOLCHAIN_SEO: dict[str, tuple[str, str, str, str]] = {
     "x01": (
         "Zero-Build WebGL2 GLB Viewer and Manifold Validator",
@@ -586,9 +586,9 @@ BOUNTY_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "b05": (
         "PySR Symbolic Regression and PySINDy PDE Discovery",
-        "How PySINDy sparse thresholding, Dedalus spectral solvers and PySR symbolic regression recover the viscous Burgers equation from noisy data in an example.",
+        "How thresholded least-squares pruning and description-length scoring pick viscous Burgers terms on synthetic weights; not a prize entry.",
         "Regresión Simbólica PySR y Descubrimiento PySINDy",
-        "Cómo la poda dispersa de PySINDy, los solucionadores Dedalus y la regresión simbólica PySR recuperan la ecuación de Burgers viscosa desde datos ruidosos.",
+        "Cómo la poda por mínimos cuadrados y la longitud de descripción eligen términos de Burgers en pesos sintéticos; sin participar en premios.",
     ),
     "b06": (
         "PhysLean Gauge Anomaly & ITensors.jl Entanglement",

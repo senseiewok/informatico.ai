@@ -49,12 +49,12 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                    'osciladores; el 1 significa armonía perfecta.'},
                       {'id': 'metachronal-wave',
                        'symbol': 'v_wave',
-                       'term_en': 'Metachronal Wave',
-                       'term_es': 'Onda Metacronal',
-                       'plain_en': 'A coordinated wave of movement where neighboring cilia beat with a '
-                                   'slight time delay, like a stadium wave.',
-                       'plain_es': 'Una onda de movimiento coordinado donde los cilios vecinos laten con un '
-                                   'ligero retraso, como la ola en un estadio.'},
+                       'term_en': 'Metachronal Phase Speed',
+                       'term_es': 'Velocidad de Fase Metacrónica',
+                       'plain_en': 'Travel speed λ_0 f_coll of the coordinated ciliary phase ripple '
+                                   '(distinct from net mucus flow).',
+                       'plain_es': 'Rapidez λ_0 f_coll del pulso de fase ciliar coordinado (distinta del '
+                                   'flujo neto de moco).'},
                       {'id': 'periciliary-layer',
                        'symbol': 'h_PCL',
                        'term_en': 'Periciliary Layer',
@@ -67,10 +67,10 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                        'symbol': 'Re ≪ 1',
                        'term_en': 'Stokesian Hydrodynamics',
                        'term_es': 'Hidrodinámica Stokesiana',
-                       'plain_en': 'Fluid flow where viscosity is so dominant that inertia is negligible, '
-                                   'typical for microscopic objects in water.',
-                       'plain_es': 'Flujo de fluido donde la viscosidad domina tanto que la inercia es '
-                                   'despreciable, típico de objetos microscópicos en agua.'}],
+                       'plain_en': 'Low-Reynolds flow where viscous drag dominates fluid inertia so '
+                                   'reciprocal strokes yield zero net push.',
+                       'plain_es': 'Flujo a bajo Reynolds donde la viscosidad domina a la inercia y un '
+                                   'vaivén simétrico no avanza.'}],
 },
  'p03': {'slug': 'p03',
          'folio_id': 'P.03',
@@ -110,36 +110,28 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
          'folio_id': 'P.04',
          'glossary': [{'id': 'periciliary-layer',
                        'symbol': 'PCL',
-                       'term_en': 'Periciliary Layer',
-                       'term_es': 'Capa Periciliar',
-                       'plain_en': 'A thin layer of water that keeps the cilia upright so they can push '
-                                   'mucus out of the lungs.',
-                       'plain_es': 'Una capa delgada de agua que mantiene los cilios erguidos para que '
-                                   'puedan empujar el moco fuera de los pulmones.'},
+                       'term_en': 'Periciliary Brush',
+                       'term_es': 'Cepillo Periciliar',
+                       'plain_en': 'A densely tethered layer of surface mucins around the cilia modeled here as an ideal 1:1 Donnan brush.',
+                       'plain_es': 'Una capa densamente anclada de mucinas alrededor de los cilios modelada aquí como un cepillo ideal de Donnan 1:1.'},
                       {'id': 'donnan-equilibrium',
-                       'symbol': 'Π_osm',
+                       'symbol': 'Π_Donnan',
                        'term_en': 'Donnan Equilibrium',
                        'term_es': 'Equilibrio de Donnan',
-                       'plain_en': 'A state where ions distribute themselves across a membrane based on '
-                                   'their charge and the presence of non-diffusible particles.',
-                       'plain_es': 'Un estado donde los iones se distribuyen a través de una membrana según '
-                                   'su carga y la presencia de partículas que no pueden atravesarla.'},
+                       'plain_en': 'Ionic balance where trapped charges attract extra mobile counterions, creating an excess osmotic swelling pressure.',
+                       'plain_es': 'Equilibrio iónico donde las cargas atrapadas atraen contraiones móviles extra y generan una presión osmótica de hinchamiento.'},
                       {'id': 'cftr-protein',
                        'symbol': 'CFTR',
                        'term_en': 'CFTR Channel',
                        'term_es': 'Canal CFTR',
-                       'plain_en': 'A protein channel that lets chloride ions move out of the cell to pull '
-                                   'water into the airway surface.',
-                       'plain_es': 'Un canal de proteína que permite que los iones de cloruro salgan de la '
-                                   'célula para atraer agua hacia la superficie respiratoria.'},
+                       'plain_en': 'An epithelial chloride channel whose model conductance factor g_Cl scales the secretory term.',
+                       'plain_es': 'Un canal epitelial de cloruro cuyo factor de conductancia g_Cl escala el término secretor del modelo.'},
                       {'id': 'enac-channel',
                        'symbol': 'ENaC',
                        'term_en': 'ENaC Channel',
                        'term_es': 'Canal ENaC',
-                       'plain_en': 'A channel that absorbs sodium into the cell, which can pull water away '
-                                   'from the airway surface if overactive.',
-                       'plain_es': 'Un canal que absorbe sodio hacia la célula, lo que puede quitarle agua a '
-                                   'la superficie respiratoria si está hiperactivo.'}],
+                       'plain_en': 'An epithelial sodium channel whose model hyperactivity factor g_Na scales the reabsorptive term.',
+                       'plain_es': 'Un canal epitelial de sodio cuyo factor de hiperactividad g_Na escala el término reabsortivo del modelo.'}],
 },
  'p05': {'slug': 'p05',
          'folio_id': 'P.05',

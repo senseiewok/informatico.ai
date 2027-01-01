@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Law 25: Cognitive-Science Learning Architecture metadata for remaining Informatico.ai tracks:
   - Time & Gravity (T.01-T.13, 13 folios)
-  - Cross-Scale Essays (23 essays)
+  - Cross-Scale Essays (24 essays)
   - Toolchain Methodology Guides (proof-observatory, ai-loop)
 
 All Spanish (`*_es`) prompts strictly use natural Mexico City `tú`-form Spanish (`es-MX`).
@@ -95,5 +95,16 @@ LEARNING_TOOLS_REMAINING["air-pressure-rises-as-you-climb"] = _mk(
         ("T", "Temperature in kelvin", "Temperatura en kelvin", "Celsius plus 273.15. It is never below zero.", "Celsius más 273.15. Nunca es menor que cero."),
         ("hPa", "Hectopascal", "Hectopascal", "The unit on weather maps. Sea level is about 1013.", "La unidad de los mapas del tiempo. Al nivel del mar hay unos 1013."),
         ("Lean", "Proof checker", "Revisor de demostraciones", "A program that checks each step of a mathematical argument.", "Un programa que revisa cada paso de un argumento matemático."),
+    ],
+)
+
+LEARNING_TOOLS_REMAINING["capillary-wicking-kelvin-hysteresis-sieve"] = _mk(
+    "capillary-wicking-kelvin-hysteresis-sieve",
+    "ES.24",
+    [
+        ("ΔP", "Young–Laplace pressure jump", "Salto de presión Young–Laplace", "Cap pressure jump 2 γ cos θ / r; |ΔP| grows as 1/r and flips sign past 90°.", "Salto en el casquete 2 γ cos θ / r; |ΔP| crece como 1/r y cambia tras 90°."),
+        ("L²/t", "Lucas–Washburn rate", "Tasa de Lucas–Washburn", "Wetting rate (θ < 90°): scales as r since mean-speed mobility (r²) drops faster than 1/r pull.", "Tasa humectable (θ < 90°): crece con r pues la movilidad media (r²) cae más que el jalón 1/r."),
+        ("t_g", "Gravity timescale", "Tiempo gravitacional", "Gravity-slowing time (θ < 90°), 16 η γ cos θ / (ρ² g² r³); r/4 lengthens t_g 64×.", "Tiempo de freno por gravedad (θ < 90°), 16 η γ cos θ / (ρ² g² r³); r/4 alarga t_g 64×."),
+        ("RH_evap", "Cohan emptying humidity", "Humedad de vaciado de Cohan", "Emptying humidity of a smooth open pore (θ = 0, no film): RH_cond², below RH_cond.", "Humedad donde vacía un poro abierto liso (θ = 0, sin película): RH_cond², menor a RH_cond."),
     ],
 )

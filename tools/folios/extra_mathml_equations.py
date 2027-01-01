@@ -1,14 +1,24 @@
 #!/usr/bin/env python3
-"""Verified LaTeX mappings for display equations in Cross-Scale Essays (43) and Time & Gravity (16).
+"""Verified LaTeX mappings for display equations in Cross-Scale Essays (55) and Time & Gravity (18).
 
 Each key matches the exact raw formula string stored in tools/folios/essays/ or
-tools/folios/timegravity/ (plus the shared T.01 geodesic spine equation in build_timegravity.py).
+tools/folios/timegravity/ (plus the three T.01/T.04/T.05 spine equations in build_timegravity.py).
 Multi-clause formulas split cleanly across ``\\`` so flexbox MathML Core clauses wrap without
 horizontal clipping on 375x812 mobile viewports, with zero negative-space ``\\!`` commands.
 """
 from __future__ import annotations
 
 EXTRA_EQUATIONS: dict[str, str] = {
+    # ES.24 capillary-wicking-kelvin-hysteresis-sieve
+    "ΔP = 2 γ cos θ / r ,    h_eq = 2 γ cos θ / (ρ g r) ,    ΔP_bubble = 4 γ / r": (
+        r"\Delta P = \frac{2\gamma\cos\theta}{r}, \quad h_{\mathrm{eq}} = \frac{2\gamma\cos\theta}{\rho g r}, \\ \Delta P_{\mathrm{bubble}} = \frac{4\gamma}{r}"
+    ),
+    "L(t)² = (γ r cos θ / (2 η)) t ,    τ(u) = −u − ln(1 − u) ,    t_g = 16 η γ cos θ / (ρ² g² r³)": (
+        r"L(t)^2 = \frac{\gamma r \cos\theta}{2\eta}\,t, \quad \tau(u) = -u - \ln(1 - u), \\ t_g = \frac{16\eta\gamma\cos\theta}{\rho^2 g^2 r^3}"
+    ),
+    "RH_cond = exp(−r_K / (2 r)) ,    RH_evap = exp(−r_K / r) = RH_cond² ,    RH_cond − RH_cond² = 1/4 − (RH_cond − 1/2)²": (
+        r"\mathrm{RH}_{\mathrm{cond}} = \exp\left(-\frac{r_K}{2 r}\right), \quad \mathrm{RH}_{\mathrm{evap}} = \exp\left(-\frac{r_K}{r}\right) = \mathrm{RH}_{\mathrm{cond}}^2, \\ \mathrm{RH}_{\mathrm{cond}} - \mathrm{RH}_{\mathrm{cond}}^2 = \frac{1}{4} - \left(\mathrm{RH}_{\mathrm{cond}} - \frac{1}{2}\right)^2"
+    ),
     # ES.22 air-pressure-rises-as-you-climb
     "p = p₀ (1 − L h / T)^n": (
         r"p=p_0\left(1-\frac{L\,h}{T}\right)^{n}"
@@ -21,7 +31,7 @@ EXTRA_EQUATIONS: dict[str, str] = {
     "K (1 − K/2) [1 − 2 R K (1 − K/2)] exp(2 K R)": (
         r"K\left(1-\frac{K}{2}\right)\left[1-2RK\left(1-\frac{K}{2}\right)\right]e^{2KR}"
     ),
-    # ---------------- CROSS-SCALE ESSAYS (43 equations across 17 essays) ----------------
+    # ---------------- CROSS-SCALE ESSAYS (55 equations across 23 equation-bearing essays) ----------------
     "D_p = γ_m M k_B T    ⟺    D_0 = k_B T / (M γ_m) = D_p / (M γ_m)²": (
         r"D_p = \gamma_m M k_B T, \\ \Longleftrightarrow\; D_0 = \frac{k_B T}{M \gamma_m} = \frac{D_p}{(M \gamma_m)^2}"
     ),
@@ -170,7 +180,7 @@ EXTRA_EQUATIONS: dict[str, str] = {
         r"\frac{N_f}{N_{\mathrm{ref},4}} = \frac{1}{s^4}\left(\frac{1}{a_i} - \frac{1}{a_c}\right), \\ Y_{\mathrm{Fed}}(u) = \sqrt{\sec\left(\frac{\pi u}{2}\right)}, \quad u = \frac{2a}{W} \le 0.70"
     ),
 
-    # ---------------- TIME & GRAVITY (16 equations across 14 pages) ----------------
+    # ---------------- TIME & GRAVITY (18 equations across 14 pages) ----------------
     "Δτ = g Δh T/c²,  V = |⟨ψ(τ₁)|ψ(τ₂)⟩| = |cos(ω Δτ/2)|": (
         r"\Delta\tau = \frac{g\, \Delta h\, T}{c^2}, \\ "
         r"V = \left| \langle \psi(\tau_1) | \psi(\tau_2) \rangle \right| = \left| \cos\!\left( \frac{\omega\, \Delta\tau}{2} \right) \right|"

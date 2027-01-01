@@ -13,14 +13,14 @@ A plain-text companion to the essay at https://informatico.ai/architecture/a02/ 
 
 ## Rules the essay derives
 1. Scope: this skill is an explanation of a teaching model, not a structural design method, and none of its numbers may be used on a real structure.
-2. Pin-contact lap moment: under assumed beam length L = 1.493 m and engagement ratio lambda_lap = a / L in [0.15, 0.45], compute M_lap = V_lap * (L * lambda_lap) * (1 - lambda_lap) (5.15 kN·m at V_lap = 18.4 kN, lambda_lap = 0.25; 1.52 to 11.82 kN·m across the slider grid).
-3. Moment-scaled browser surrogates (not EN 1995-1-1 checks): solvers.mjs computes util = 0.64 * (V_lap / 18.4) * (lambda_lap * (1 - lambda_lap) / 0.1875), compares the displayed 3-decimal value Number(util.toFixed(3)) <= 1.0 (unrounded 1.0 at V_lap = 28.75 kN for lambda_lap = 0.25, so 28.8 kN reads 1.002 > 1.000 and (0.43, 22.0 kN) reads 1.000 <= 1.000), and scales SF = 3.74 * (0.64 / max(0.1, util)).
+2. Pin-contact lap moment: under assumed beam length L = 1.493 m and engagement ratio lambda_lap = a / L in [0.15, 0.45], compute M_lap = V_lap * (L * lambda_lap) * (1 - lambda_lap) (5.15 kN·m at V_lap = 18.4 kN, lambda_lap = 0.25; 1.52 to 11.82 kN·m across the slider grid), matching cyclic loop matrix [I - lambda S] v = p.
+3. Moment-scaled browser surrogates (not EN 1995-1-1 checks): solvers.mjs computes util = 0.64 * (V_lap / 18.4) * (lambda_lap * (1 - lambda_lap) / 0.1875), compares Number(util.toFixed(3)) <= 1.0 (unrounded 1.0 at V_lap = 28.75 kN for lambda_lap = 0.25, so 28.8 kN reads 1.002 > 1.000 and (0.43, 22.0 kN) reads 1.000 <= 1.000), and scales SF = 3.74 * (0.64 / max(0.1, util)).
 
 ## How it works, in four stages
-- Stage 1 (4-Valence Reciprocal Fan): Four assumed GL28h larch members interlock in a pinwheel loop so only two members meet at any lap.
-- Stage 2 (Assumed Lap Step): An assumed vertical offset e_z = 85 mm at each lap tilts every stacked bar to illustrate dome rise (not solved by the sliders).
+- Stage 1 (4-Valence Reciprocal Fan): Four assumed GL28h larch bars interlock in a pinwheel loop so only two bars meet at any lap.
+- Stage 2 (Assumed Lap Step): Assumed vertical offset e_z = 85 mm at each lap tilts stacked bars to illustrate dome rise (fixed geometry, not slider-solved).
 - Stage 3 (Lap Bending Formula): Under assumed L = 1.493 m, V_lap = 18.4 kN, and λ = 0.25 (a = 0.373 m), M_lap = V_lap a (1 − λ) = 5.15 kN·m; the 0.640 surrogate scales with M_lap, not Eurocode 5 notch shear.
-- Stage 4 (1:5 Shear-Block Concept Sketch): Untested node concept with beech dowels and gaskets; no number here may size a real timber joint.
+- Stage 4 (1:5 Shear-Block Concept Sketch): Untested node sketch with beech dowels; no number here may size a real timber joint.
 
 ## Reference values stated in the essay
 - **Joint Shear Force (V_lap)**: `18.4 kN`
@@ -28,8 +28,13 @@ A plain-text companion to the essay at https://informatico.ai/architecture/a02/ 
 - **Lap-Moment Surrogate (Illustrative)**: `0.640 ≤ 1.000 (illustrative)`
 - **Surrogate Buckling Ratio (Illustrative)**: `SF = 3.74 (illustrative)`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/architecture/a02/verify_a02_reciprocal_nexorade.py
+python skills/architecture/a02/verify_a02_reciprocal_nexorade.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.1016/j.jobe.2019.100867 (Scite report: https://scite.ai/reports/10.1016/j.jobe.2019.100867)

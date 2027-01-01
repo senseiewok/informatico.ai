@@ -1402,14 +1402,14 @@ function m10(pg) {
 // =========================================================================
 function m11(pg) {
   let shape = "deltoid";
-  let angle = 0.4;
+  let angle = (24 * Math.PI) / 180;
   let trails = [];
 
   pg.addToggleGroup({
     options: [
       { id: "disk", labelEn: "Disk (Area = π/4)", labelEs: "Disco (Área = π/4)" },
       { id: "triangle", labelEn: "Triangle", labelEs: "Triángulo" },
-      { id: "deltoid", labelEn: "3-Cusp Deltoid (π/8)", labelEs: "Deltoide (π/8)" },
+      { id: "deltoid", labelEn: "3-Cusp Deltoid (π/8)", labelEs: "Deltoide 3 cúspides (π/8)" },
     ],
     value: shape,
     onChange: (v) => {
@@ -1424,7 +1424,7 @@ function m11(pg) {
     labelEs: "Ángulo",
     min: 0,
     max: 360,
-    step: 3,
+    step: 1,
     value: 24,
     formatValue: (v) => `${v}°`,
     onInput: (deg) => {
@@ -1435,34 +1435,63 @@ function m11(pg) {
     },
   });
 
+  const SQRT3_HALF = Math.sqrt(3) * 0.5;
+  const TRI_NORMALS = [
+    [0, 1],
+    [-SQRT3_HALF, -0.5],
+    [SQRT3_HALF, -0.5],
+  ];
+
   function needleEndpoints(th) {
     const cx = 310;
     const cy = 205;
     const half = 95;
+    const ux = Math.cos(th);
+    const uy = Math.sin(th);
     if (shape === "disk") {
-      return [cx - half * Math.cos(th), cy - half * Math.sin(th), cx + half * Math.cos(th), cy + half * Math.sin(th)];
+      return [cx - half * ux, cy - half * uy, cx + half * ux, cy + half * uy];
     }
     if (shape === "triangle") {
-      const ox = 28 * Math.cos(2 * th);
-      const oy = 28 * Math.sin(2 * th);
-      return [cx + ox - half * Math.cos(th), cy + oy - half * Math.sin(th), cx + ox + half * Math.cos(th), cy + oy + half * Math.sin(th)];
+      // Continuous Chebyshev-center rotation inside Pal's (1921) height-2*half equilateral triangle
+      let mx = cx;
+      let my = cy;
+      for (const [vx, vy] of TRI_NORMALS) {
+        const proj = Math.abs(ux * vx + uy * vy);
+        mx -= (2 / 3) * half * proj * vx;
+        my -= (2 / 3) * half * proj * vy;
+      }
+      return [mx - half * ux, my - half * uy, mx + half * ux, my + half * uy];
     }
-    // 3-cusp deltoid sliding center along hypocycloid
-    const shift = 46;
-    const mx = cx + shift * Math.cos(2 * th);
-    const my = cy - shift * Math.sin(2 * th);
-    return [mx - half * Math.cos(th), my - half * Math.sin(th), mx + half * Math.cos(th), my + half * Math.sin(th)];
+    // 3-cusp Steiner deltoid: tangent chords P_+ = D(-th), P_- = D(pi - th) have exact length 4a = 2*half
+    const a = half * 0.5;
+    const mx = cx + a * Math.cos(2 * th);
+    const my = cy - a * Math.sin(2 * th);
+    return [mx - half * ux, my - half * uy, mx + half * ux, my + half * uy];
   }
 
   function syncInsight() {
     const areaMap = { disk: "0.785", triangle: "0.577", deltoid: "0.393 (half the disk!)" };
     const areaEs = { disk: "0.785", triangle: "0.577", deltoid: "0.393 (¡la mitad del disco!)" };
     pg.setInsight(
-      `Angle ${Math.round((angle * 180) / Math.PI)}° · Swept area ≈ ${areaMap[shape]}. Drag around the needle!`,
-      `Ángulo ${Math.round((angle * 180) / Math.PI)}° · Área barrida ≈ ${areaEs[shape]}. ¡Gira la aguja con el cursor!`
+      `Angle ${Math.round((angle * 180) / Math.PI)}° · Shape area ≈ ${areaMap[shape]}. Drag around the needle!`,
+      `Ángulo ${Math.round((angle * 180) / Math.PI)}° · Área de la figura ≈ ${areaEs[shape]}. ¡Gira la aguja con el cursor!`
     );
   }
   syncInsight();
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+      const snappedDeg = (Math.round(((angle * 180) / Math.PI) / 3) * 3 + 360) % 360;
+      const nextDeg = (snappedDeg + (ev.key === "ArrowRight" ? 6 : 354)) % 360;
+      angle = (nextDeg * Math.PI) / 180;
+      trails.push(angle);
+      if (trails.length > 120) trails.shift();
+      aSlider.setValue(nextDeg);
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
 
   pg.onPointer({
     down: rotateTo,
@@ -1494,12 +1523,11 @@ function m11(pg) {
     if (shape === "disk") {
       pg.c2d.arc(cx, cy, half, 0, Math.PI * 2);
     } else if (shape === "triangle") {
-      // Equilateral triangle boundary sized to height = 2*half
-      const hTri = half * 2;
-      const side = (2 * hTri) / Math.sqrt(3);
-      pg.c2d.moveTo(cx, cy - half * 1.15);
-      pg.c2d.lineTo(cx + side * 0.56, cy + half * 0.85);
-      pg.c2d.lineTo(cx - side * 0.56, cy + half * 0.85);
+      // Exact equilateral triangle of altitude H = 2*half centered at centroid (cx, cy)
+      const halfBase = (2 * half) / Math.sqrt(3);
+      pg.c2d.moveTo(cx, cy - (4 / 3) * half);
+      pg.c2d.lineTo(cx + halfBase, cy + (2 / 3) * half);
+      pg.c2d.lineTo(cx - halfBase, cy + (2 / 3) * half);
       pg.c2d.closePath();
     } else {
       // 3-cusp deltoid hypocycloid envelope for unit segment (a = half/2 = 47.5)
@@ -1527,11 +1555,11 @@ function m11(pg) {
     pg.circle(x2, y2, 5, pal.minium);
 
     pg.roundRect(535, 90, 185, 220, 12, pal.card, pal.ruleStrong, 1.5);
-    pg.text(pg.L("SWEPT AREA", "ÁREA BARRIDA"), 628, 130, { align: "center", size: 12, color: pal.slate });
+    pg.text(pg.L("SHAPE AREA", "ÁREA DE FIGURA"), 628, 130, { align: "center", size: 12, color: pal.slate });
     const val = shape === "disk" ? "0.785" : shape === "triangle" ? "0.577" : "0.393";
     pg.text(val, 628, 182, { align: "center", size: 34, color: shape === "deltoid" ? pal.verdigris : pal.prussian });
     pg.text(pg.L("Besicovitch: -> 0!", "Besicovitch: -> 0"), 628, 232, { align: "center", size: 12, color: pal.slate });
-    pg.text(pg.L("3D Kakeya dim = 3", "Dimensión 3D = 3"), 628, 258, { align: "center", size: 12, color: pal.ink });
+    pg.text(pg.L("3D Kakeya dim = 3", "Kakeya 3D: dim = 3"), 628, 258, { align: "center", size: 12, color: pal.ink });
   });
 }
 

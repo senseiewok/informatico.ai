@@ -634,8 +634,8 @@ def run_checks(planted_defect: str = "") -> dict[str, object]:
     if abs(float(unlocked["sf_buckling"]) - 1.59) > 0.01 or bool(unlocked["within_buckling"]):
         failures.append(f"Unlocked K_ser = 0 should fail buckling at SF = 1.59, got {unlocked['sf_buckling']:.4f}")
 
-    # 5. HTML & JS parity when pages exist (skipped cleanly only if planted_defect is active? No: run always!).
-    if IN_REPO:
+    # 5. HTML & JS parity when pages exist (skipped when planted_defect alters ref readouts).
+    if IN_REPO and not planted_defect:
         failures.extend(check_html_and_solver_parity(ref))
 
     return {

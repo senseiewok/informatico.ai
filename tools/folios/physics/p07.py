@@ -8,13 +8,12 @@ PILLAR = 'physics'
 
 FOLIO = {'category_code': 'P',
  'colophon': {'benchmarks': 'Model reference: −C_p,peak = 2.84 (at U/U_∞ = 1.96) · −C_L = 3.38 · −38% Drag (assumed Straight/X-Mode)',
-              'bridge': 'F1 Lamb–Oseen Vortex Sealing ↔ M.07 FNO Surrogates & Bronchial Dean '
-                        'Vortices',
+              'bridge': 'F1 Floor-Edge Vortices ↔ M.07 Surrogates & Curved-Duct Vortices (Analogy)',
               'identifier': 'P.07 · Formula 1 Ground-Effect & 2026 Active Aero · FIA Art. 3',
               'kernels': 'Venturi Bernoulli–Euler Suction · Lamb–Oseen Vortex · Hopf Porpoising'},
- 'current_edition': 'REV 1.0',
+ 'current_edition': 'REV 1.1',
  'date_published': '2026-11-02',
- 'date_redated': '2026-11-02',
+ 'date_redated': '2026-12-30',
  'folio_id': 'P.07',
  'governing_law': 'C_p = 1 − (U/U_∞)² · Γ_v = ∮ u·dl · m z̈ + c_a(z) ż + k_s z = −½ρU²A C_L(z, '
                   'δ_wing)',
@@ -22,13 +21,23 @@ FOLIO = {'category_code': 'P',
  'kernel_verdict': 'Partial: 1 of 4 readouts recomputed',
  'kernel_verdict_es': 'Parcial: 1 de 4 lecturas recalculadas',
  'pillar': 'physics',
- 'primary_kernel': 'tools/physics_kernel.py',
- 'reading_time': '12 MIN READ',
+ 'primary_kernel': 'tools/folios/physics/p07.py',
+ 'reading_time': '11 MIN READ',
  'readouts': [{'label': 'Underfloor Suction Peak (−C_p)', 'value': '2.84 (from U/U_∞ = 1.96 at h_ride = 26 mm, model)'},
               {'label': 'Total Downforce Coefficient (−C_L)', 'value': '3.38 (L/D = 3.92, assumed Corner/Z-Mode reference)'},
               {'label': 'Edge Vortex Circulation (Γ_v)', 'value': '4.65 m²/s (assumed model circulation, not computed)'},
               {'label': 'Aero-Elastic Stability Verdict', 'value': 'ATTACHED IN MODEL (h_ride > 19 mm ASSUMED)'}],
- 'revisions': [{'date': '2026-11-02',
+ 'revisions': [{'date': '2026-12-30',
+                'edition': 'REV 1.1',
+                'opus': 'Offline citation, voice, claim-strength, and grounding checks ran after edits; two reviewers read the diff.',
+                'summary': 'REV 1.1 (Redated 2026-12-30): Grounded clarity and 5-Pace voice pass. '
+                           'Fixed the broken primary_kernel path, added vehicle non-design '
+                           'boundaries across Act I, the Spanish summary, and skill rules, and '
+                           'cleared the Spanish safety overclaim. Removed Act I duplicate prose '
+                           'and pre-figure equations, stated fixed-readout slider behavior in '
+                           'the primer, added missing inline DOIs to sources, and shortened '
+                           'both languages.'},
+               {'date': '2026-11-02',
                 'edition': 'REV 1.0',
                 'opus': 'Revision note: Recomputed -C_p = 2.84 from 1 - 1.96^2; -C_L = 3.38, Gamma_v = 4.65 m^2/s, and h_crit = 19.0 mm are illustrative model assumptions, not computed or measured.',
                 'summary': 'REV 1.0 (Published 2026-11-02): Inaugural Volume IV Formula 1 fluid '
@@ -58,10 +67,15 @@ FOLIO = {'category_code': 'P',
                 'kicker': 'SIDENOTE P.07-B · SPECIFICATION PLATE · HOPF BIFURCATION OF PORPOISING'},
  'skill': {'description': 'AI-agnostic fluid-dynamics and motorsport physics skill for Formula 1 '
                           'ground-effect Venturi aerodynamics, Lamb-Oseen vortex sealing, 2026 '
-                          'Active Aero X/Z-modes, and porpoising Hopf bifurcation stability.',
+                          'Active Aero X/Z-modes, and porpoising Hopf bifurcation stability. '
+                          'Explanation, not a design method; none of its numbers may be used on a '
+                          'real vehicle.',
            'filename': 'f1-ground-effect-active-aero-SKILL.md',
            'name': 'f1-ground-effect-active-aero',
-           'rules': ['Compute underfloor pressure coefficient C_p = 1 - (U_local / U_inf)^2 and '
+           'rules': ['Explanation, not a design method: none of this folio\'s assumed numbers '
+                     '(-C_L = 3.38, Gamma_v = 4.65 m^2/s, h_crit = 19 mm, or -38% drag) may be '
+                     'used on a real vehicle.',
+                     'Compute underfloor pressure coefficient C_p = 1 - (U_local / U_inf)^2 and '
                      'Lamb-Oseen azimuthal vortex velocity u_theta(r) = (Gamma_v / (2*pi*r)) * (1 '
                      '- exp(-r^2 / r_c^2)).',
                      'Model ground-effect downforce -C_L(h_ride, delta_wing) with peak suction at '
@@ -88,7 +102,7 @@ FOLIO = {'category_code': 'P',
                 'meta': 'Illustrative specification; not wind-tunnel verified or calibrated',
                 'title': 'Formula 1 Autoclaved Carbon-Prepreg Venturi Floor & Dual-Element Active '
                          'Wing Actuator'},
- 'status_badge': 'F1 FLUID PHYSICS · REV 1.0',
+ 'status_badge': 'F1 FLUID PHYSICS · REV 1.1',
  'steps': ['Stage 1 (Front-Wing Outwash & Tire Squirt Control): Counter-rotating wingtip and '
            'floor-strake vortices deflect turbulent front-tire wake outboard, feeding clean total '
            'pressure into the floor.',
@@ -102,14 +116,14 @@ FOLIO = {'category_code': 'P',
           'Vortex Sealing & Porpoising Limit Cycles',
  'volume': 4,
  'volume_code': 'VOL. 04',
- 'word_count': '2,990 WORDS'}
+ 'word_count': '2,720 WORDS'}
 
 LONGFORM_DATA = {'why_it_matters': (
                      'This grip lets a driver take sharp turns at highway speeds without sliding off the road. If the car runs '
                      'too close to the pavement, the suction disappears and a harsh rhythmic bouncing begins.'
                  ),
-                 'reading_time': '12 MIN READ',
- 'word_count': '2,990 WORDS',
+                 'reading_time': '11 MIN READ',
+ 'word_count': '2,720 WORDS',
  'scite': {'doi': '10.1146/annurev.fluid.38.050304.092016',
            'fetched_on': '2026-11-08',
            'citing_publications': 263,
@@ -124,28 +138,18 @@ LONGFORM_DATA = {'why_it_matters': (
  'act1_title': "Act I — From Colin Chapman's Lotus 78 Venturi Tunnels to 2026 Formula 1 Active "
                'X/Z-Mode Aerodynamics',
  'act1_dropcap': (
-     'The floor of a Formula 1 car flies a couple of centimeters above the track. Too high, and the swirl of air that seals its edges leaks. A few millimeters too low, and the flow under the car breaks away and the car starts to bounce. How low can a car run before the suction that holds '
-     'it down gives out? In 1977, Colin Chapman and Peter Wright of Team Lotus introduced cars that used the floor this way. Race cars had grown massive inverted wings on tall struts, and those wings created so '
-     'much drag that they choked straightaway speed and burned fuel. Chapman and Wright shaped the whole '
-     'underside of the car like an inverted wing instead, and used the moving asphalt to pinch and speed up the '
-     'air passing beneath. By enclosing the sidepods into tunnels that narrow and then widen, they turned the '
-     'underbody into a source of suction. The 1977 Lotus 78, and the 1978 Lotus 79 that won the world championship, ran mere millimeters above the ground and were pulled down onto it.'
+     'The floor of a Formula 1 car runs a couple of centimeters above the track. Too high, and the edge swirl that seals it leaks. A few millimeters too low, and the airflow detaches and the car starts to bounce. How low can a car run before suction gives out? In 1977, Colin Chapman and Peter Wright of Team Lotus turned the entire underside of the car into an inverted wing. Earlier race cars relied on tall external wings that added heavy drag on straightaways. Chapman and Wright enclosed the sidepods into tunnels that narrow and then widen, using the moving asphalt to pinch and speed up the air underneath. The 1977 Lotus 78, and the 1978 Lotus 79 that won the world championship, ran millimeters above the pavement and were pulled down onto it.'
  ),
  'act1_body': (
-     'After sliding skirts were outlawed on safety grounds, race engineers learned to seal the low-pressure region '
-     'under the floor with air instead, using vortices that spin along the floor edges. Ground-effect tunnels '
-     'returned to racing in 2022, and an instability came back with them: porpoising. Below a critical ride '
-     'height of about 18 to 20 mm, the air separates from the surface in the expanding rear of the floor. '
-     'Downforce collapses, the stiff springs push the car upward, the flow reattaches, and the cycle repeats five '
-     'to seven times a second.\n\nIn technical terms, aerodynamicists seal the underbody using longitudinal floor-edge vortices (modeled here with a Lamb–Oseen profile, circulation Gamma_v = oint u . dl) and front-wing outwash structures that deflect turbulent tire-wake squirt away from the diffuser throat (Zhang, Toet & Zerihan, Applied Mechanics Reviews, DOI 10.1115/1.2110263). When deep ground-effect Venturi tunnels returned in 2022, a nonlinear aero-elastic instability re-emerged: porpoising. In our simplified model, below a critical ride height h_crit ~ 18–20 mm, adverse pressure gradients in the expanding rear diffuser trigger boundary-layer separation; downforce collapses, stiff heave springs push the chassis upward, underbody flow reattaches, and the car enters a 5–7 Hz limit cycle. For 2026, FIA Section C (Article C3) moved to a flatter main floor and revised rear diffuser to reduce ride-height sensitivity while introducing ECU-controlled movable front and rear wings—switching between high-downforce Corner Mode (early FIA working term Z-Mode) and low-drag Straight Mode (early term X-Mode)—with surface shear still inspected in testing via fluorescent flo-vis oil streaks.'
+     'After sliding skirts were banned on safety grounds, aerodynamicists learned to seal the low-pressure floor with longitudinal edge vortices and front-wing outwash that deflects tire wake away from the diffuser throat (Zhang, Toet & Zerihan, Applied Mechanics Reviews, DOI 10.1115/1.2110263). When deep Venturi tunnels returned to racing in 2022, an aero-elastic instability returned with them: porpoising. In this simplified model, below a critical ride height of about 18 to 20 mm, adverse pressure gradients in the expanding rear diffuser separate the boundary layer. Downforce collapses, stiff heave springs push the chassis upward, the flow reattaches, and the car enters a 5 to 7 Hz limit cycle. For 2026, FIA Section C (Article C3) pairs a flatter floor and revised rear diffuser with ECU-controlled movable front and rear wings switching between Corner Mode (early working term Z-Mode) and Straight Mode (early term X-Mode), while teams inspect surface shear with fluorescent flo-vis oil streaks. This folio is an explanation, not a design method; none of its numbers may be used on a real vehicle.'
  ),
  'pullquote': (
      "In this page's model, downforce peaks with the floor 24 mm above the track, and below 19 mm the airflow "
      'stalls and the car bounces.'
  ),
  'chronology': [('1738',
-                 'Daniel Bernoulli formulates Hydrodynamica, linking fluid kinetic energy density '
-                 '1/2 rho U^2 to static pressure drop.'),
+                 'Daniel Bernoulli publishes Hydrodynamica, linking faster fluid speed and '
+                 'kinetic energy density to static pressure drop.'),
                 ('1977',
                  'Colin Chapman & Peter Wright introduce underbody ground-effect tunnels on the Lotus 78, followed in 1978 by the championship-winning Lotus 79.'),
                 ('2006',
@@ -154,14 +158,8 @@ LONGFORM_DATA = {'why_it_matters': (
                  'The 2026 FIA Formula 1 Regulations (Section C, Article C3) pair a flatter floor and rear diffuser with ECU-controlled front and rear movable wings switching between Corner Mode and Straight Mode (early FIA working terms Z-Mode and X-Mode).')],
  'act2_title': 'Act II — How It Actually Works: Venturi Suction + Lamb–Oseen Vortex Sealing vs. '
                'Porpoising Stall',
- 'act2_intuition': 'As ride height h_ride decreases from 55 mm down toward 22 mm, mass '
-                   'conservation through the converging underfloor throat accelerates flow '
-                   'velocity U_throat / U_inf, amplifying the downforce coefficient -C_L(h) '
-                   'approximately as (h_ride / L_chord)^(-alpha). Simultaneously, a longitudinal '
-                   'floor-edge vortex with azimuthal velocity u_theta(r) = (Gamma_v / (2 pi r)) (1 '
-                   '- exp(-r^2 / r_c^2)) acts as an impermeable fluid curtain preventing '
-                   'high-pressure ambient air from rushing under the floor. However, in this model, if h_ride drops below an assumed threshold h_crit ~ 19 mm, the adverse pressure gradient dP/dx in the rear diffuser exceeds the turbulent Stratford separation criterion: vortex breakdown stalls the diffuser, downforce drops sharply (modeled here as an illustrative >30% loss), and the coupled heave equation m z_ddot + c_a(z) z_dot + k_s z = -1/2 rho U^2 A C_L(z, delta_wing) undergoes a Hopf bifurcation into self-sustained porpoising. As an untested proposal, feeding ride-height laser and pressure-tap time series into MilesCranmer/PySR symbolic regression (https://github.com/MilesCranmer/PySR, Cranmer 2023 preprint, arXiv:2305.01582) and SINDy sparse dynamical-system identification (Brunton, Proctor & Kutz 2016, DOI 10.1073/pnas.1517384113) could help fit reduced-order stall boundaries. On track, any use of such a fit would be limited by the rules: under FIA 2026 Articles C3.10.10(w) and C3.11.6(j), Straight Mode deployment is restricted to designated activation zones.',
- 'act2_analogy': 'Everyday analogy: Hold a stainless-steel spoon loosely by the handle and bring its curved back close to a smooth stream of water running from a kitchen faucet. The water clings to the curve and is bent aside, and as it turns it pulls the spoon into the stream. If you push the spoon too close and disturb the flow at the tap, the stream breaks away, the pull vanishes, and the spoon springs back in a rapid chattering bounce. This is only a rough tabletop picture of porpoising: a stream of water in open air is not the same thing as air squeezed under a moving floor.',
+ 'act2_intuition': 'As ride height h_ride drops from 55 mm toward 22 mm, mass conservation accelerates flow velocity U_throat / U_inf through the converging underfloor throat, scaling modeled downforce -C_L(h) approximately as (h_ride / L_chord)^(-alpha). At the same time, a longitudinal floor-edge vortex with Lamb–Oseen azimuthal velocity u_theta(r) = (Gamma_v / (2 pi r)) (1 - exp(-r^2 / r_c^2)) acts as a fluid curtain that limits high-pressure ambient air from rushing under the floor. In this model, dropping h_ride below an assumed threshold h_crit ~ 19 mm pushes the rear-diffuser adverse pressure gradient dP/dx past the turbulent Stratford separation criterion. Vortex breakdown then stalls the diffuser, downforce drops sharply (modeled here as an illustrative >30% loss), and the coupled heave equation m z_ddot + c_a(z) z_dot + k_s z = -1/2 rho U^2 A C_L(z, delta_wing) undergoes a Hopf bifurcation into self-sustained porpoising. As an untested proposal, feeding ride-height laser and pressure-tap time series into MilesCranmer/PySR symbolic regression (https://github.com/MilesCranmer/PySR, Cranmer 2023 preprint, arXiv:2305.01582) and SINDy sparse identification (Brunton, Proctor & Kutz 2016, DOI 10.1073/pnas.1517384113) could help fit reduced-order stall boundaries. On track, FIA 2026 Articles C3.10.10(w) and C3.11.6(j) restrict Straight Mode deployment to designated activation zones.',
+ 'act2_analogy': 'Everyday analogy: Hold a stainless-steel spoon loosely by the handle and bring its curved back close to a smooth stream of water from a kitchen faucet. The water clings to the curve, bends aside, and pulls the spoon into the stream. Push the spoon too close and the stream breaks away, the pull vanishes, and the spoon chatters back in a rapid bounce. Where the picture stops: a water stream in open air is not the same thing as air squeezed beneath a moving race-car floor.',
  'walkthrough': ['Conceptual Check 1 (Venturi Suction vs. Porpoising Stall; sliders update labels only): In this page\'s illustrative curve, lowering h_ride from 45 mm toward 24 mm raises modeled downforce to an assumed peak (−C_L = 3.42), whereas dropping below 19 mm enters the modeled diffuser-stall and porpoising regime.',
                  'Conceptual Check 2 (2026 Corner/Z-Mode vs. Straight/X-Mode): Compare high-incidence Corner Mode (modeled at δ_wing = 18°–28° for cornering grip) against low-incidence Straight Mode (modeled at δ_wing = 6° on straights with an illustrative 38% drag reduction; not dynamically recomputed on screen).',
                  'Conceptual Check 3 (Vortex Sealing & Flo-Vis Wave Trace): Step through Stages 1 to 4 '
@@ -170,24 +168,21 @@ LONGFORM_DATA = {'why_it_matters': (
                  'reattachment.'],
  'act4_title': 'Act IV — Motorsport Fluid Physics, AI Wind-Tunnel Surrogates & Upstream Discovery '
                'Threads',
- 'act4_human_ai': 'Under strict FIA Aerodynamic Testing Restrictions (ATR) capping wind-tunnel occupancy and CFD teraflop-hours, a team could, as an untested proposal, pair Particle Image Velocimetry (PIV) and fluorescent flo-vis oil streaks with Fourier Neural Operator surrogates (Folio M.07) to study how the floor behaves as the wings switch between Corner Mode and Straight Mode. Coupling Fourier Neural Operators and '
-                  'Chebyshev spectral boundary-layer solvers in DedalusProject/dedalus (DOI '
-                  '10.1103/PhysRevResearch.2.023068) with Pareto-optimal symbolic equations from '
-                  'MilesCranmer/PySR (DOI 10.48550/arXiv.2305.01582) is a route to real-time aeroelastic digital twins that would still need checking against wind-tunnel data, with the folio\'s references checked in the Scite citation index (DOI 10.1162/qss_a_00146).',
- 'cf_bridge': 'Standalone Motorsport & Fluid Physics Flagship & Upstream Physical Thread: Written '
-              'as a premier fluid-dynamics and aero-elasticity monograph for motorsport, '
-              'aerospace, and vehicle physicists. Upstream physical case study: the '
-              'Lamb–Oseen longitudinal vortex cores that Formula 1 aerodynamicists use to energize '
-              'boundary layers and prevent diffuser separation obey the exact same Navier–Stokes '
-              'secondary-vortex transport equations as Dean vortices in curved, bifurcating human '
-              'bronchi—guiding how pulsatile aerosol streams avoid upper-airway '
-              'impaction.',
+ 'act4_human_ai': 'Under FIA Aerodynamic Testing Restrictions (ATR) capping wind-tunnel occupancy and CFD hours, teams face tight budgets for unsteady runs. As an untested proposal, researchers could pair wind-tunnel Particle Image Velocimetry (PIV) and flo-vis traces with Fourier Neural Operator surrogates (Folio M.07), spectral solvers in DedalusProject/dedalus (DOI 10.1103/PhysRevResearch.2.023068), and symbolic equations from MilesCranmer/PySR (DOI 10.48550/arXiv.2305.01582) to study transitions between Corner Mode and Straight Mode. Any surrogate would still require checking against wind-tunnel data. Cited DOIs with Scite entries were checked in the Scite citation index (DOI 10.1162/qss_a_00146).',
+ 'cf_bridge': 'Conceptual fluid-physics parallel: the longitudinal edge vortices that energize a race-car diffuser boundary layer and Dean vortices in curved human airways are both modeled with viscous Navier–Stokes flows, though their geometries and Reynolds numbers differ by orders of magnitude. No airway measurement is made or cited here.',
  'sources': ['Zhang, X., Toet, W., & Zerihan, J. (2006). Ground effect aerodynamics of race cars. '
              'Applied Mechanics Reviews, 59(1), 33–49. DOI: 10.1115/1.2110263.',
              'Katz, J. (2006). Aerodynamics of race cars. Annual Review of Fluid Mechanics, 38, 27–63. DOI: 10.1146/annurev.fluid.38.050304.092016.',
              'Stratford, B. S. (1959). The prediction of separation of the turbulent boundary '
              'layer. Journal of Fluid Mechanics, 5(1), 1–16.',
              'FIA (2026). 2026 Formula 1 Regulations — Section C [Technical], Article C3: Aerodynamic Components (Corner Mode / Straight Mode; https://www.fia.com/regulation/category/110).',
+             'Brunton, S. L., Proctor, J. L., & Kutz, J. N. (2016). Discovering governing equations '
+             'from data by sparse identification of nonlinear dynamical systems. Proceedings of the '
+             'National Academy of Sciences, 113(15), 3932–3937. DOI: 10.1073/pnas.1517384113.',
+             'Burns, K. J., Vasil, G. M., Oishi, J. S., Lecoanet, D., & Brown, B. P. (2020). '
+             'Dedalus: A flexible framework for numerical simulations with spectral methods '
+             '(DedalusProject/dedalus, https://github.com/DedalusProject/dedalus). Physical Review '
+             'Research, 2(2), 023068. DOI: 10.1103/PhysRevResearch.2.023068.',
              'Cranmer, M. (2023). Interpretable machine learning for science with PySR and '
              'SymbolicRegression.jl (MilesCranmer/PySR, https://github.com/MilesCranmer/PySR). '
              'DOI: 10.48550/arXiv.2305.01582.',
@@ -233,41 +228,33 @@ LONGFORM_DATA = {'why_it_matters': (
         '          </svg>',
  'act1_plain_bridge': 'In plain words, think of a modern race car as an upside-down airplane that '
                       'hugs the highway. A passenger jet pushes air down to lift its wings into '
-                      'the sky. A ground-effect race car does the exact opposite. By funneling '
-                      'rushing air beneath its floor through a narrow channel, the car speeds up '
-                      'the breeze. Fast-moving air creates low pressure, creating a strong suction '
-                      'that pulls the tires firmly into the asphalt. This invisible downward grip '
-                      'allows the car to take sharp turns at highway speeds without sliding off '
-                      'the road. When the car reaches a straight stretch of track, wing actuators flatten the flaps to shed air resistance and conserve energy. But if the '
-                      'car bounces too close to the pavement, the airflow suddenly jams. The '
-                      'suction disappears, the car jumps upward on its springs, and a harsh '
-                      'rhythmic bouncing begins before the flow recovers.',
- 'act1_stakes': 'Tracing this journey reveals how classical fluid physics meets severe modern '
-                'limits. In 1797, Giovanni Battista Venturi discovered that water flowing through '
-                'a constricted pipe speeds up while its lateral pressure drops, recovering '
-                'downstream in a gentle taper. Daniel Bernoulli and Leonhard Euler codified this '
-                'inviscid conservation law, but real air contains viscosity. At racing speeds '
-                'exceeding two hundred miles per hour, air molecules cling to carbon-fiber '
-                'surfaces, creating a sluggish boundary layer. When aerodynamicists push ground '
-                'clearance below twenty millimeters to chase maximum downforce, the adverse '
-                'pressure gradient in the expanding rear diffuser becomes too steep for the tired '
-                'boundary layer to climb. The flow separates violently, destroying suction in a '
-                'fraction of a second. This cliff-edge breakdown is why frictionless '
-                'approximations are not enough in racing; success requires mastering '
-                'unsteady viscous shear layers, vortex breakdown, and nonlinear aeroelastic '
-                'springing.',
- 'act2_plain_primer': 'Let us walk through how our two physical adjustment knobs control this '
-                      'behavior step by step. The first knob is the Underfloor Throat Ride Height. '
-                      'When you lower the car toward the track, you squeeze the underfloor channel '
-                      'like pinching a garden hose. The incoming air must rush through the '
-                      'narrowest throat much faster, creating a deeper suction that pulls the '
-                      'tires hard against the asphalt. The second knob is the Active Wing Flap '
-                      'Angle. In sharp corners, the wings stand upright in high-downforce mode, '
-                      'guiding air cleanly into the underbody and clamping the wheels down. When '
-                      'the car reaches a straight road, the wings flatten down into low-drag mode '
-                      'to slice through the air with far less resistance. But if you lower the '
-                      'ride height too far, the air cannot expand smoothly out the back. The flow '
-                      'stalls, suction collapses, and the chassis bounces wildly on its springs.',
+                      'the sky. A ground-effect race car works in reverse. By funneling rushing '
+                      'air beneath its floor through a narrow channel, the car speeds up the '
+                      'breeze. Fast-moving air creates low pressure, pulling the tires firmly '
+                      'into the asphalt. This downward grip helps the driver take sharp turns at '
+                      'highway speeds without sliding off the road. On a straight stretch of '
+                      'track, wing actuators flatten the flaps to shed air resistance and '
+                      'conserve energy. But if the car bounces too close to the pavement, the '
+                      'airflow jams underneath the floor. Suction drops suddenly, the car '
+                      'springs upward on its suspension, and a harsh rhythmic bounce begins '
+                      'before the flow recovers.',
+ 'act1_stakes': 'In 1797, Giovanni Battista Venturi noted that water speeding through a '
+                'constricted pipe drops in lateral pressure before recovering downstream. '
+                'Daniel Bernoulli and Leonhard Euler wrote this inviscid relation, yet real '
+                'air has viscosity. At racing speed, air clings to carbon surfaces and forms '
+                'a slow boundary layer. In this model, pushing ground clearance below twenty '
+                'millimeters makes the rising pressure in the rear diffuser too steep for '
+                'that boundary layer to climb. The flow separates abruptly and suction '
+                'collapses. Frictionless theory misses this cliff edge, where viscous shear, '
+                'vortex breakdown, and suspension springing meet.',
+ 'act2_plain_primer': 'Two sliders in the Deep Lab name the main controls. Underfloor Throat Ride '
+                      'Height tracks how close the floor sits to the asphalt: lowering the car '
+                      'pinches the channel like a garden hose, speeding up air until the diffuser '
+                      'stalls and bounces. Active Wing Flap Angle tracks the switch between '
+                      'upright cornering flaps and flattened straightaway flaps. Both Deep Lab '
+                      'sliders update their labels only, while the four readout cards remain '
+                      'fixed reference text from the essay; the interactive wind-tunnel '
+                      'playground below animates the ride-height sweep live.',
  'distill_diagram': {'analogy_title': 'Spoon Held Under Running Tap Water',
                      'analogy_sub': 'The curving stream pulls the spoon in until the spoon disturbs the flow',
                      'force_a_title': 'Throat Ride Height h_ride',
@@ -278,32 +265,22 @@ LONGFORM_DATA = {'why_it_matters': (
                      'threshold_pass': 'Smooth attached Venturi flow with stable sealing vortices',
                      'threshold_fail': 'Diffuser flow detachment triggering violent 6 Hz '
                                        'porpoising'},
- 'act2_deepening': 'The deeper physics hinges on the nonlinear coupling between underfloor suction '
-                   'and vertical chassis suspension dynamics. The expanding rear diffuser acts as '
-                   'a fluid-dynamic pump, relying on turbulent mixing in the boundary layer to '
-                   'overcome rising static pressure. When the floor sinks too close to the ground, '
-                   'the displacement thickness of the floor boundary layer merges with the track '
-                   'boundary layer, choking the effective throat area. Because the rate of change '
-                   'of downforce with respect to ride height switches sign from positive to '
-                   'negative, the effective aerodynamic damping coefficient c_a(z) turns negative. '
-                   'Energy from the free airstream pumps directly into the mechanical heave mode '
-                   'of the chassis. At the same time, the active wing flap angle alters the '
-                   'diffuser exit pressure boundary condition. In this illustrative model, flattening the rear flap to six degrees (Straight Mode) unloads the floor and eases the adverse pressure gradient across the diffuser, which delays boundary-layer separation; the folio has not computed or measured that effect.',
- 'act4_deepening': 'Looking ahead to the next generation of aerodynamic discovery, engineers are '
-                   'uniting high-fidelity wind-tunnel Particle Image Velocimetry with '
-                   'machine-learning surrogates to explore uncharted flight envelopes. Under '
-                   'strict regulatory caps on wind-tunnel run time and supercomputer hours, teams '
-                   'cannot run full Navier–Stokes simulations for every transient kerb strike and '
-                   'crosswind gust. Instead, physics-informed neural networks and spectral '
-                   'surrogates learn the nonlinear coupling between active flap actuators, '
-                   'floor-edge vortex trajectories, and chassis pitch dynamics in real time. Human '
-                   'aerodynamicists pose the boundary conditions and stability constraints, while '
-                   'automated symbolic algorithms search for wing profiles that maximize downforce '
-                   'robustness against sudden ride-height transients. The frontier question is '
-                   'whether adaptive active surfaces can actively sense impending boundary-layer '
-                   'detachment using micro-pressure sensors and suppress porpoising before the '
-                   'first oscillation cycle ever begins, turning a violent fluid instability into '
-                   'a perfectly controlled cushion of high-speed downforce.'}
+ 'act2_deepening': 'The coupled behavior links underfloor suction to vertical suspension '
+                   'dynamics. The expanding rear diffuser relies on turbulent boundary-layer '
+                   'mixing to climb rising static pressure. When the floor drops too low, floor '
+                   'and track boundary layers merge and choke the effective throat area. Once '
+                   'downforce begins falling as ride height drops, effective aerodynamic damping '
+                   'c_a(z) turns negative, pumping airstream energy into chassis heave. In this '
+                   'illustrative model, flattening the rear flap to six degrees (Straight Mode) '
+                   'unloads the floor and eases the diffuser pressure gradient; this folio has '
+                   'not computed or measured that effect.',
+ 'act4_deepening': 'An open research question is how reduced-order models can stay reliable across '
+                   'kerb strikes and crosswind gusts when full unsteady Navier–Stokes runs exceed '
+                   'testing limits. Human aerodynamicists still set the boundary conditions and '
+                   'safety margins, while symbolic or neural surrogates remain untested proposals '
+                   'until checked against wind-tunnel and track measurements. Whether pressure '
+                   'sensing and active surfaces can damp incipient diffuser separation within '
+                   'regulation rules remains an open engineering question.'}
 
 PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a 2026 Formula 1 car in a wind tunnel with '
         'glowing underfloor Venturi suction streamlines, Lamb-Oseen edge vortices, and active '
@@ -332,44 +309,30 @@ ES_TRANSLATION = {'title_es': 'Aerodinámica Venturi de Efecto Suelo en Fórmula
      'Ese agarre deja que el piloto tome curvas muy cerradas a alta velocidad sin derrapar. Si el auto baja '
      'demasiado, la succión se pierde de golpe y empieza un rebote violento y rítmico.'
  ),
- 'bridge_es': 'La aceleración en gargantas Venturi y la desaglomeración por vórtices de corte '
-              'gobiernan el diseño fluidodinámico de inhaladores de polvo seco y nebulizadores de '
-              'malla vibrante para terapias pulmonares.',
- 'plain_es': 'En palabras sencillas, imagina un auto de carreras moderno como si fuera un avión que vuela de cabeza a milímetros del asfalto. Los aviones empujan el aire hacia abajo para elevarse hacia el cielo; este auto hace exactamente lo opuesto. Al canalizar el aire que entra por debajo de su carrocería a través de túneles estrechos, el flujo se acelera enormemente. Cuando el aire viaja más rápido, su presión cae en picada y crea una poderosa succión que pega las llantas al suelo. Este agarre invisible permite tomar curvas muy cerradas a alta velocidad con total seguridad sin derrapar. En las rectas largas, actuadores en los alerones aplanan los flaps para reducir la resistencia al aire y ahorrar energía. Sin embargo, si el chasis baja demasiado cerca del asfalto (por debajo de diecinueve milímetros en este modelo), el flujo de aire se estrangula. La succión colapsa de golpe, la suspensión empuja el auto hacia arriba y se desata un rebote violento y rítmico antes de que el aire vuelva a fluir.',
- 'deep_es': 'La física profunda de este sistema se basa en el duelo constante entre dos fuerzas: '
-            'la aceleración del flujo en la garganta Venturi y la fricción viscosa en la capa '
-            'límite del difusor trasero. En el modelo ilustrativo de esta página (cuyos controles representan parámetros conceptuales sin recalcular las lecturas fijas), el primer parámetro es la altura de manejo respecto al asfalto: al estrechar la garganta, el aire acelera (hasta un valor asumido de 1.96 U_∞ a 26 mm) y aumenta la succión. El segundo parámetro representa el ángulo de los flaps activos entre Corner Mode (antes modo Z) para curvas y Straight Mode (antes modo X) para rectas. El umbral crítico del modelo se ubica cerca de diecinueve milímetros: por debajo de esa altura, el aumento adverso de presión en el difusor vence el momento de la capa límite, falla el sellado por vórtices y el flujo se separa. La '
-            'amortiguación del chasis se vuelve negativa y nace una oscilación de ciclo límite '
-            'llamada porpoising. Combinar túneles de viento con modelos de aprendizaje automático para predecir este umbral es, en esta página, una propuesta no probada; el reglamento 2026 solo permite el Straight Mode en zonas de activación designadas.',
+ 'bridge_es': 'Paralelo conceptual de física de fluidos: los vórtices longitudinales de borde '
+              'que energizan la capa límite bajo un auto y los vórtices de Dean en vías aéreas '
+              'curvas se modelan con flujos viscosos de Navier–Stokes, aunque sus geometrías y '
+              'números de Reynolds difieren en órdenes de magnitud. Aquí no se realiza ni cita '
+              'ninguna medición de vías aéreas.',
+ 'plain_es': 'En palabras sencillas, imagina un auto de carreras moderno como un avión que vuela de cabeza sobre el asfalto. Un avión empuja aire hacia abajo para elevarse; un auto con efecto suelo trabaja al revés. Al canalizar el aire bajo su piso por un conducto estrecho, el flujo se acelera. El aire rápido baja su presión y crea succión que pega las llantas al pavimento. Ese agarre ayuda a tomar curvas cerradas a alta velocidad sin derrapar. En las rectas, los actuadores aplanan los flaps del alerón para reducir resistencia y ahorrar energía. Si el auto baja demasiado (debajo de diecinueve milímetros en este modelo), el aire se estrangula, la succión cae y empieza un rebote rítmico. Este folio es una explicación, no un método de diseño; ninguno de sus números puede usarse en un vehículo real.',
+ 'deep_es': 'En el modelo ilustrativo de esta página, los controles del laboratorio profundo solo actualizan sus etiquetas y las cuatro tarjetas de lectura permanecen como texto fijo de referencia. El primer parámetro es la altura al piso: al acercar la garganta al asfalto, el aire acelera (hasta 1.96 U_∞ asumido a 26 mm) y crece la succión. El segundo representa el ángulo de los flaps entre Corner Mode (antes Z-Mode) y Straight Mode (antes X-Mode). Debajo de un umbral asumido de diecinueve milímetros, el gradiente adverso de presión en el difusor separa la capa límite, el amortiguamiento c_a(z) se vuelve negativo y aparece el porpoising. Usar modelos de aprendizaje automático para ajustar este umbral es aquí una propuesta no probada; el reglamento FIA 2026 restringe Straight Mode a zonas designadas.',
  'act1_dropcap_es': (
-     'El piso de un auto de Fórmula 1 vuela a un par de centímetros de la pista. Demasiado alto, y se fuga el remolino de aire que sella sus bordes. Unos milímetros de más hacia abajo, y el flujo bajo el auto se desprende y el auto empieza a rebotar. ¿Qué tan bajo puede correr un auto '
-     'antes de que falle la succión que lo pega al suelo? En 1977, Colin Chapman y Peter Wright, del Team Lotus, presentaron autos que usaban así el piso. Los autos de carreras habían desarrollado enormes alas invertidas '
-     'sobre puntales altos, y esas alas generaban tanta resistencia que limitaban la velocidad en las rectas y '
-     'gastaban combustible. Chapman y Wright le dieron a toda la parte inferior del auto la forma de un ala '
-     'invertida, y usaron el asfalto en movimiento para estrechar y acelerar el aire que pasa por debajo. Al '
-     'encerrar los pontones laterales en túneles que primero se estrechan y luego se abren, convirtieron el fondo '
-     'del auto en una fuente de succión. El Lotus 78 de 1977, y el Lotus 79 que ganó el campeonato mundial en 1978, corrían a escasos milímetros del suelo, jalados hacia él.'
+     'El piso de un auto de Fórmula 1 corre a un par de centímetros de la pista. Demasiado alto, y se fuga el remolino que sella sus bordes. Unos milímetros demasiado bajo, y el flujo se desprende y el auto empieza a rebotar. ¿Qué tan bajo puede correr antes de perder la succión? En 1977, Colin Chapman y Peter Wright, de Team Lotus, convirtieron toda la parte inferior del auto en un ala invertida. Antes, los autos usaban alerones externos altos que añadían mucha resistencia en las rectas. Chapman y Wright encerraron los pontones en túneles que primero se estrechan y luego se abren, usando el asfalto en movimiento para acelerar el aire por debajo. El Lotus 78 de 1977, y el Lotus 79 campeón de 1978, rodaban a milímetros del pavimento jalados hacia él.'
  ),
  'act1_body_es': (
-     'Después de que se prohibieron los faldones deslizantes por razones de seguridad, los ingenieros de carreras '
-     'aprendieron a sellar con aire la zona de baja presión bajo el piso, usando vórtices que giran a lo largo de '
-     'sus bordes. Los túneles de efecto suelo regresaron a las carreras en 2022, y con ellos volvió una '
-     'inestabilidad: el porpoising. Por debajo de una altura crítica de unos 18 a 20 mm, el aire se desprende de '
-     'la superficie en la parte trasera del piso, donde el conducto se ensancha. La carga aerodinámica se '
-     'desploma, los resortes rígidos empujan el auto hacia arriba, el flujo se vuelve a adherir y el ciclo se '
-     'repite de cinco a siete veces por segundo.\n\nEn términos técnicos, los aerodinamistas sellan el fondo mediante vórtices longitudinales de borde (modelados aquí con un perfil de Lamb–Oseen, circulación Gamma_v = oint u . dl) y estructuras de outwash del ala delantera que desvían la estela turbulenta de las llantas lejos de la garganta del difusor (Zhang, Toet y Zerihan, Applied Mechanics Reviews, DOI 10.1115/1.2110263). Cuando los túneles Venturi profundos regresaron en 2022, reapareció una inestabilidad aeroelástica no lineal: el porpoising. En nuestro modelo simplificado, debajo de una altura crítica h_crit ~ 18–20 mm, los gradientes adversos de presión en el difusor trasero provocan la separación de la capa límite; la carga colapsa, los resortes rígidos de heave empujan el chasis hacia arriba, el flujo vuelve a adherirse y el auto entra en un ciclo límite de 5–7 Hz. Para 2026, la Sección C (Artículo C3) de la FIA adoptó un piso principal más plano con difusor trasero revisado para reducir la sensibilidad a la altura y sumó alerones móviles delantero y trasero controlados por la ECU —alternando entre Corner Mode de alta carga (antes llamado Z-Mode) y Straight Mode de baja resistencia (antes X-Mode)—, mientras el esfuerzo superficial sigue observándose en pruebas con pintura fluorescente flo-vis.'
+     'Tras prohibirse los faldones deslizantes por seguridad, los aerodinamistas aprendieron a sellar el piso de baja presión con vórtices longitudinales de borde y flujo saliente del ala delantera que desvía la estela de las llantas lejos del difusor (Zhang, Toet y Zerihan, Applied Mechanics Reviews, DOI 10.1115/1.2110263). Cuando los túneles Venturi profundos regresaron en 2022, volvió una inestabilidad aeroelástica no lineal: el porpoising. En este modelo simplificado, debajo de una altura crítica de unos 18 a 20 mm, los gradientes adversos de presión en el difusor trasero separan la capa límite. La carga cae, los resortes rígidos empujan el chasis hacia arriba, el flujo se vuelve a adherir y el ciclo se repite de 5 a 7 Hz. Para 2026, la Sección C (Artículo C3) de la FIA combina un piso más plano y un difusor revisado con alerones móviles delantero y trasero controlados por la ECU entre Corner Mode (antes Z-Mode) y Straight Mode (antes X-Mode), mientras el esfuerzo superficial sigue inspeccionándose con pintura flo-vis. Este folio es una explicación, no un método de diseño; ninguno de sus números puede usarse en un vehículo real.'
  ),
- 'act1_stakes_es': 'Rastrear este camino revela cómo la física de fluidos clásica se encuentra con límites modernos severos. En 1797, Giovanni Battista Venturi descubrió que el agua que fluye a través de una tubería restringida acelera mientras su presión lateral cae, recuperándose aguas abajo en una conicidad suave. Daniel Bernoulli y Leonhard Euler codificaron esta ley de conservación no viscosa, pero el aire real posee viscosidad. A velocidades de carrera que superan las doscientas millas por hora, las moléculas de aire se adhieren a las superficies de fibra de carbono, creando una capa límite lenta. Cuando los aerodinamistas reducen la altura libre por debajo de los veinte milímetros para buscar la máxima carga aerodinámica, el gradiente de presión adverso en el difusor trasero en expansión se vuelve demasiado pronunciado para que la fatigada capa límite pueda ascender. El flujo se separa violentamente, destruyendo la succión en una fracción de segundo. Este colapso abrupto es la razón por la cual las aproximaciones sin fricción no son suficientes en las carreras; el éxito requiere dominar las capas de cizalladura viscosas inestables, la ruptura del vórtice y el resorte aeroelástico no lineal.',
+ 'act1_stakes_es': 'En 1797, Giovanni Battista Venturi observó que el agua al acelerarse en un conducto estrecho pierde presión lateral antes de recuperarla aguas abajo. Daniel Bernoulli y Leonhard Euler escribieron esa relación sin fricción, pero el aire real tiene viscosidad. A velocidad de carrera, el aire se adhiere a la fibra de carbono y forma una capa límite lenta. En este modelo, bajar la altura libre debajo de veinte milímetros hace que el aumento de presión en el difusor trasero resulte demasiado empinado para esa capa límite. El flujo se desprende bruscamente y la succión colapsa. La teoría sin fricción omite este borde crítico donde coinciden la cizalladura viscosa, la ruptura de vórtices y el rebote de la suspensión.',
  'pullquote_es': (
      'En el modelo de esta página, la carga aerodinámica es máxima con el piso a 24 mm de la pista; por debajo de '
      '19 mm el flujo se desprende y el auto rebota.'
  ),
- 'act2_analogy_es': 'Analogía cotidiana: Sostén ligeramente por el mango una cuchara de acero inoxidable y acerca su dorso curvo a un chorro suave de agua de la llave. El agua se pega a la curva y se desvía, y al desviarse jala la cuchara hacia el chorro. Si la acercas demasiado y perturbas la salida, el chorro se separa, el jalón desaparece y la cuchara rebota en un golpeteo rápido. Es solo una imagen casera aproximada del porpoising: un chorro de agua al aire libre no es lo mismo que el aire apretado bajo un piso en movimiento.',
- 'act2_plain_primer_es': 'Analicemos paso a paso cómo nuestras dos perillas de ajuste físico controlan este comportamiento. La primera perilla es la Altura de la Garganta del Piso. Cuando bajas el auto hacia la pista, comprimes el canal inferior como si apretaras una manguera de jardín. El aire entrante debe pasar por la garganta más estrecha mucho más rápido, creando una succión más profunda que empuja los neumáticos con fuerza contra el asfalto. La segunda perilla es el Ángulo del Flap del Ala Activa. En las curvas cerradas, las alas se mantienen verticales en modo de alta carga aerodinámica, guiando el aire limpiamente hacia la parte inferior del cuerpo y fijando las ruedas al suelo. Cuando el auto alcanza una recta, las alas se aplanan en modo de baja resistencia para atravesar el aire con mucha menos oposición. Pero si bajas demasiado la altura de conducción, el aire no puede expandirse suavemente hacia atrás. El flujo se estanca, la succión colapsa y el chasis rebota violentamente sobre sus resortes.',
- 'act2_intuition_es': 'A medida que la altura de conducción h_ride disminuye de 55 mm hacia 22 mm, la conservación de la masa a través de la garganta convergente del fondo plano acelera la velocidad del flujo U_throat / U_inf, amplificando el coeficiente de carga aerodinámica -C_L(h) aproximadamente como (h_ride / L_chord)^(-alpha). Simultáneamente, un vórtice longitudinal en el borde del fondo con velocidad azimutal u_theta(r) = (Gamma_v / (2 pi r)) (1 - exp(-r^2 / r_c^2)) actúa como una cortina de fluido impermeable que evita que el aire ambiente de alta presión penetre bajo el fondo. Sin embargo, en este modelo, si h_ride cae por debajo de un umbral asumido h_crit ~ 19 mm, el gradiente de presión adverso dP/dx en el difusor trasero supera el criterio de separación turbulenta de Stratford: la ruptura del vórtice desprende el flujo del difusor, la carga aerodinámica cae bruscamente (modelada aquí como una pérdida ilustrativa >30%) y la ecuación de heave acoplada m z_ddot + c_a(z) z_dot + k_s z = -1/2 rho U^2 A C_L(z, delta_wing) sufre una bifurcación de Hopf hacia un porpoising autosostenido. Como propuesta no probada, introducir series temporales de sensores láser de altura y tomas de presión en la regresión simbólica de MilesCranmer/PySR (https://github.com/MilesCranmer/PySR, preimpreso de Cranmer 2023, arXiv:2305.01582) y en la identificación dispersa de sistemas dinámicos SINDy (Brunton, Proctor y Kutz 2016, DOI 10.1073/pnas.1517384113) podría ayudar a ajustar fronteras de entrada en pérdida de orden reducido. En pista, cualquier uso de ese ajuste quedaría limitado por el reglamento: bajo los Artículos C3.10.10(w) y C3.11.6(j) de la FIA 2026, el despliegue de Straight Mode se limita a zonas de activación designadas.',
- 'act2_deepening_es': 'La física subyacente depende del acoplamiento no lineal entre la succión del fondo plano y la dinámica de la suspensión vertical del chasis. El difusor trasero expansivo actúa como una bomba fluidodinámica, basándose en la mezcla turbulenta en la capa límite para superar el aumento de la presión estática. Cuando el fondo desciende demasiado cerca del suelo, el espesor de desplazamiento de la capa límite del fondo se fusiona con la capa límite de la pista, estrangulando el área efectiva de la garganta. Debido a que la tasa de cambio de la carga aerodinámica con respecto a la altura de conducción cambia de signo de positivo a negativo, el coeficiente de amortiguamiento aerodinámico efectivo c_a(z) se vuelve negativo. La energía de la corriente de aire libre se bombea directamente al modo de heave mecánico del chasis. Al mismo tiempo, el ángulo del flap activo del ala altera la condición de contorno de la presión de salida del difusor. En este modelo ilustrativo, aplanar el flap trasero a seis grados (Straight Mode) descarga el piso y alivia el gradiente de presión adverso en el difusor, lo que retrasa la separación de la capa límite; el folio no ha calculado ni medido ese efecto.',
- 'act4_human_ai_es': 'Bajo las estrictas Restricciones de Pruebas Aerodinámicas (ATR) de la FIA, que limitan la ocupación del túnel de viento y las teraflops-hora de CFD, un equipo podría, como propuesta no probada, combinar la Velocimetría de Imágenes de Partículas (PIV) y las estrías de pintura flo-vis fluorescente con sustitutos de Operadores Neuronales de Fourier (Folio M.07) para estudiar cómo se comporta el piso cuando los alerones cambian entre Corner Mode y Straight Mode. El acoplamiento de los Operadores Neuronales de Fourier y los resolvedores espectrales de capa límite de Chebyshev en DedalusProject/dedalus (DOI 10.1103/PhysRevResearch.2.023068) con ecuaciones simbólicas Pareto-óptimas de MilesCranmer/PySR (DOI 10.48550/arXiv.2305.01582) es una vía hacia gemelos digitales aeroelásticos en tiempo real que aún requerirían verificación contra datos de túnel de viento, con las referencias del folio verificadas en el índice de citas Scite (DOI 10.1162/qss_a_00146).',
- 'act4_deepening_es': 'Mirando hacia la próxima generación de descubrimientos aerodinámicos, los ingenieros están uniendo la Velocimetría de Imágenes de Partículas de alta fidelidad en túnel de viento con sustitutos de aprendizaje automático para explorar envolventes de vuelo no cartografiadas. Bajo límites regulatorios estrictos en el tiempo de ejecución del túnel de viento y las horas de supercomputadora, los equipos no pueden ejecutar simulaciones completas de Navier–Stokes para cada impacto transitorio con los pianos y cada ráfaga de viento cruzado. En su lugar, las redes neuronales informadas por la física y los sustitutos espectrales aprenden el acoplamiento no lineal entre los actuadores de los flaps activos, las trayectorias de los vórtices del borde del fondo y la dinámica de cabeceo del chasis en tiempo real. Los aerodinamistas humanos plantean las condiciones de contorno y las restricciones de estabilidad, mientras que los algoritmos simbólicos automatizados buscan perfiles de ala que maximicen la robustez de la carga aerodinámica frente a transitorios repentinos de la altura de conducción. La pregunta fundamental es si las superficies activas adaptativas pueden detectar activamente el desprendimiento inminente de la capa límite mediante microsensores de presión y suprimir el porpoising antes de que comience el primer ciclo de oscilación, convirtiendo una inestabilidad fluida violenta en un colchón perfectamente controlado de carga aerodinámica a alta velocidad.',
+ 'act2_analogy_es': 'Analogía cotidiana: Sostén por el mango una cuchara de acero inoxidable y acerca su dorso curvo a un chorro suave de agua de la llave. El agua se pega a la curva, se desvía y jala la cuchara hacia el chorro. Acércala demasiado y el chorro se desprende, el jalón desaparece y la cuchara golpetea al rebotar. Donde se detiene la imagen: un chorro de agua al aire libre no es lo mismo que el aire apretado bajo un piso de carreras en movimiento.',
+ 'act2_plain_primer_es': 'Dos controles en el laboratorio profundo nombran las variables principales. La Altura de la Garganta del Piso indica qué tan cerca corre el piso del asfalto: bajar el auto estrecha el canal como una manguera y acelera el aire hasta que el difusor entra en pérdida y rebota. El Ángulo del Flap del Ala Activa indica el cambio entre flaps verticales para curvas y planos para rectas. Ambos deslizadores del laboratorio profundo solo actualizan sus etiquetas, mientras que las cuatro tarjetas de lectura permanecen como texto fijo de referencia; el túnel interactivo debajo anima el barrido de altura en vivo.',
+ 'act2_intuition_es': 'Al bajar la altura h_ride de 55 mm hacia 22 mm, la conservación de masa acelera U_throat / U_inf en la garganta convergente y eleva la carga modelada -C_L(h) aproximadamente como (h_ride / L_chord)^(-alpha). A la vez, un vórtice de borde de Lamb–Oseen con velocidad azimutal u_theta(r) = (Gamma_v / (2 pi r)) (1 - exp(-r^2 / r_c^2)) actúa como cortina fluida que limita el ingreso de aire ambiente bajo el piso. En este modelo, caer debajo de un umbral asumido h_crit ~ 19 mm lleva el gradiente adverso dP/dx del difusor más allá del criterio turbulento de Stratford. La ruptura de vórtices desprende el flujo, la carga cae bruscamente (pérdida ilustrativa >30%) y la ecuación acoplada m z_ddot + c_a(z) z_dot + k_s z = -1/2 rho U^2 A C_L(z, delta_wing) entra en bifurcación de Hopf hacia porpoising autosostenido. Como propuesta no probada, combinar series temporales de sensores láser y presión con regresión simbólica MilesCranmer/PySR (https://github.com/MilesCranmer/PySR, preimpreso Cranmer 2023, arXiv:2305.01582) y SINDy (Brunton, Proctor y Kutz 2016, DOI 10.1073/pnas.1517384113) podría ayudar a ajustar fronteras reducidas de pérdida. En pista, los Artículos C3.10.10(w) y C3.11.6(j) de la FIA 2026 limitan Straight Mode a zonas de activación designadas.',
+ 'act2_deepening_es': 'El comportamiento acoplado une la succión del piso con la dinámica vertical de la suspensión. El difusor trasero depende de la mezcla turbulenta en la capa límite para remontar la presión estática creciente. Cuando el piso baja demasiado, las capas límite del piso y la pista se fusionan y estrangulan el área efectiva de la garganta. Al invertirse la pendiente de la carga respecto a la altura, el amortiguamiento aerodinámico efectivo c_a(z) se vuelve negativo y bombea energía de la corriente al modo vertical del chasis. En este modelo ilustrativo, aplanar el flap trasero a seis grados (Straight Mode) descarga el piso y alivia el gradiente en el difusor; este folio no ha calculado ni medido ese efecto.',
+ 'act4_human_ai_es': 'Bajo las Restricciones de Pruebas Aerodinámicas (ATR) de la FIA que limitan horas de túnel de viento y CFD, los equipos enfrentan presupuestos estrictos para simulaciones inestacionarias. Como propuesta no probada, se podrían combinar datos de Velocimetría de Imágenes de Partículas (PIV) y flo-vis con sustitutos de Operadores Neuronales de Fourier (Folio M.07), resolvedores espectrales en DedalusProject/dedalus (DOI 10.1103/PhysRevResearch.2.023068) y ecuaciones simbólicas de MilesCranmer/PySR (DOI 10.48550/arXiv.2305.01582) para estudiar transiciones entre Corner Mode y Straight Mode. Cualquier sustituto requeriría validación en túnel de viento. Los DOI citados con registro en Scite se verificaron en el índice Scite (DOI 10.1162/qss_a_00146).',
+ 'act4_deepening_es': 'Una pregunta abierta de investigación es cómo mantener confiables los modelos de orden reducido ante golpes con pianos y ráfagas cruzadas cuando las simulaciones Navier–Stokes completas superan los límites de prueba. Los aerodinamistas siguen fijando las condiciones de contorno y márgenes de seguridad, mientras los sustitutos simbólicos o neuronales siguen siendo propuestas no probadas hasta contrastarse con datos de túnel y pista. Si sensores de presión y superficies activas pueden amortiguar el inicio de la separación dentro del reglamento sigue siendo una pregunta abierta de ingeniería.',
  'disc_body_es': 'Basado en la revisión de aerodinámica de autos de carrera de Joseph Katz (Annu. Rev. Fluid Mech. 2006, DOI 10.1146/annurev.fluid.38.050304.092016) y en Zhang, Toet y Zerihan (2006, DOI 10.1115/1.2110263), este folio modela el porpoising de túneles Venturi tipo 2022 como una bifurcación de Hopf de la dinámica de la altura de conducción, junto con los alerones móviles delantero y trasero de la Sección C FIA 2026 que alternan entre Corner Mode y Straight Mode (llamados preliminarmente Z-Mode y X-Mode).',
  'steps_es': [
      'Etapa 1 (Control de Outwash del ala delantera y Tire Squirt): Los vórtices de las puntas de las alas y de los deflectores del fondo, que rotan en direcciones opuestas, desvían la estela turbulenta de los neumáticos delanteros hacia el exterior, suministrando presión total limpia al fondo.',
@@ -378,6 +341,7 @@ ES_TRANSLATION = {'title_es': 'Aerodinámica Venturi de Efecto Suelo en Fórmula
      'Etapa 4 (Separación de Stratford y Bifurcación de Hopf del Porpoising, modelo h_ride < 19 mm): En este modelo, estrangular la garganta debajo de 19 mm rompe el sellado por vórtices y activa una oscilación ilustrativa de ~6 Hz (5–7 Hz).',
  ],
  'rules_es': [
+     'Explicación, no un método de diseño: ninguno de los números asumidos en este folio (-C_L = 3.38, Gamma_v = 4.65 m^2/s, h_crit = 19 mm ni -38% de resistencia) puede usarse en un vehículo real.',
      'Calcula el coeficiente de presión del fondo plano C_p = 1 - (U_local / U_inf)^2 y la velocidad azimutal del vórtice de Lamb-Oseen u_theta(r) = (Gamma_v / (2*pi*r)) * (1 - exp(-r^2 / r_c^2)).',
      'Modela la carga aerodinámica por efecto suelo -C_L(h_ride, delta_wing) con succión máxima en h_opt ~ 22-26 mm y una entrada en pérdida abrupta de la capa límite de Stratford para h_ride < h_crit = 19 mm.',
      'Evalúa la estabilidad del heave aeroelástico a partir de m * z_ddot + c_a(z) * z_dot + k_s * z = -0.5 * rho * U^2 * A * C_L(z, delta_wing); los ciclos límite de porpoising ocurren cuando c_a(z) < 0.',

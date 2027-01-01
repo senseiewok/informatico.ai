@@ -17,21 +17,24 @@ FOLIO = {'folio_id': 'P.11',
           'Non-Abelian Anyon Braiding & FeMoCo Catalysis',
  'subtitle': "Continuing Folio P.05's quantum tunneling and P.10's topological invariants: how "
              'surface-code parity checks in Stim, non-Abelian Majorana braiding, and PySCF '
-             'active-space quantum simulation could one day inform the search for ambient-temperature nitrogen fertilizer '
-             'without fossil-fuel steam reforming.',
+             'active-space quantum simulation could one day inform the search for '
+             'ambient-temperature nitrogen fertilizer without fossil-fuel steam reforming.',
  'date_published': '2026-11-07',
  'date_redated': '2026-11-07',
  'current_edition': 'REV 1.0',
  'status_badge': 'QUANTUM QEC & FEMOCO · REV 1.0',
- 'primary_kernel': 'tools/physics_kernel.py',
+ 'primary_kernel': 'skills/physics/p11/verify_p11_surface_code_femoco.py',
+ 'kernel_verdict': 'Checked against stdlib rotated-stabilizer & threshold script',
+ 'kernel_verdict_es': 'Comprobado con el script stdlib de estabilizadores rotados y umbral',
  'governing_law': 'p_L ≈ 0.03 (p / p_th)^((d+1)/2) · [A_s, B_p] = 0 · H_FeMoCo |Ψ_0⟩ = E_0 |Ψ_0⟩',
  'governing_law_latex': r"p_L \approx 0.03 \left(\frac{p}{p_{\mathrm{th}}}\right)^{(d+1)/2}, \quad [A_s, B_p] = 0, \\ H_{\mathrm{FeMoCo}} |\Psi_0\rangle = E_0 |\Psi_0\rangle",
  'colophon': {'identifier': 'P.11 · Surface-Code Quantum Error Correction & FeMoCo Catalysis · '
                             'Stim / PySCF',
-              'kernels': 'Kitaev Surface-Code Stabilizers [A_s, B_p] = 0 · Model Threshold p_th ≈ 1% (Fowler 2012: 0.57%) · FeMoCo [Fe7MoS9C]',
-              'benchmarks': 'd = 27 · p_phys = 0.001 ⇒ p_L = 3.0 × 10⁻¹⁶/cycle · ΔE_FeMoCo ≤ 1.0 '
-                            'kcal/mol',
-              'bridge': 'Continues P.05/P.10 · Choir Harmony Error Detection & Celtic Braid '
+              'kernels': 'Rotated Surface-Code Stabilizers [A_s, B_p] = 0 (728 Checks at d = 27) · '
+                         'Model Threshold p_th = 1% (Fowler 2012: 0.57%)',
+              'benchmarks': 'd = 27 · p_phys = 0.001 ⇒ p_L = 3.0 × 10⁻¹⁶/cycle · 2d² = 1,458 '
+                            '(bare patch 2d² − 1 = 1,457) · ΔE_FeMoCo ≤ 1.0 kcal/mol target',
+              'bridge': 'Continues P.05/P.10 · Choir Harmony Error Detection & Stabilizer '
                         'Topology ↔ Clean Nitrogen Fixation'},
  'sliders': [{'label': 'Surface-Code Distance (d_code)',
               'min': 5,
@@ -41,74 +44,73 @@ FOLIO = {'folio_id': 'P.11',
               'unit': 'd = '},
              {'label': 'Physical Two-Qubit Gate Error (p_phys)',
               'min': 0.0005,
-              'max': 0.009,
+              'max': 0.015,
               'step': 0.0005,
               'value': 0.001,
               'unit': 'p = '}],
- 'steps': ["Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum "
-           'cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N '
-           'Hilbert space is too large for any classical supercomputer to store whole.',
-           'Stage 2 (Choir-Harmony Parity Stabilizers in Stim, Continuing P.10): A rotated surface '
-           'code of distance d = 27 measures commuting star A_s = ∏ X_i and plaquette B_p = ∏ Z_i '
-           'parity checks ([A_s, B_p] = 0) in open-source quantumlib/Stim without collapsing the '
-           'logical superposition.',
-           'Stage 3 (Exponential Suppression Below Threshold p_th ≈ 1%): When physical gate error '
-           'p = 0.001 sits 10× below threshold p_th = 0.01, each +2 increase in code distance '
-           'slashes logical error rate p_L ≈ 0.03 (p / p_th)^((d+1)/2) by another factor of 10, '
-           'reaching 3 × 10⁻¹⁶.',
-           'Stage 4 (Proposed Quantum Phase Estimation Target for FeMoCo): Resource estimates ask how fault-tolerant T-gate factories and QPE circuits paired with open tools such as PennyLane and PySCF could one day target FeMoCo active-space energies within chemical accuracy (≤ 1.0 kcal/mol); no such simulation has been run.'],
+ 'steps': ["Stage 1 (The Classical Memory Wall in FeMoCo): Nitrogenase's iron-molybdenum cofactor "
+           'FeMoCo ([Fe7MoS9C]) couples correlated d-orbital electrons whose full active-space '
+           'state vector may outgrow classical supercomputer RAM in direct wave-function simulations.',
+           'Stage 2 (Rotated Stabilizers & GF(2) Rank, Continuing P.10): A distance-27 rotated '
+           'surface-code patch places 729 data qubits and 728 commuting X/Z checks ([A_s, B_p] = 0, '
+           'bare patch 2d² − 1 = 1,457; rounded tile estimate 2d² = 1,458) around 1 logical qubit.',
+           'Stage 3 (Exponential Suppression Below Model p_th = 1%): Under the illustrative '
+           'p_L = 0.03 (p / p_th)^((d+1)/2) simulation model (Fowler et al. 2012 estimate p_th '
+           'about 0.57%), p = 0.001 at d = 27 gives p_L = 3.0 × 10⁻¹⁶; above 0.01 larger d may amplify error.',
+           'Stage 4 (Proposed FeMoCo QPE Resource Target): Resource estimates ask how logical data '
+           'tiles and magic-state factories paired with PySCF Hamiltonians could one day target '
+           '≤ 1.0 kcal/mol chemical accuracy (fixed target readout; not yet run as a quantum simulation).'],
  'readouts': [{'label': 'Logical Error per Cycle (p_L)', 'value': '3.0 × 10⁻¹⁶ (Fault-Tolerant)'},
               {'label': 'Physical Qubits per Logical (2d²)', 'value': '1,458 Physical / Logical'},
               {'label': 'FeMoCo Active-Space Precision', 'value': '≤ 1.0 kcal/mol (Target, Not Run)'},
               {'label': 'WEF Clean Fertilizer Verdict', 'value': 'RESOURCE ESTIMATE ONLY'}],
  'spec_plate': {'division': 'QUANTUM ERROR CORRECTION / TOPOLOGICAL STABILIZER CODES / STIM & '
                             'PYSCF',
-                'title': 'Rotated Surface-Code Logical Qubit Array for FeMoCo Nitrogenase Quantum '
-                         'Phase Estimation',
-                'body': 'Distance-27 rotated planar surface-code architecture simulated in '
-                        'quantumlib/Stim with neural belief-matching syndrome decoding and '
-                        'block-encoded Hamiltonian simulation of the [Fe7MoS9C] cofactor in '
-                        'pyscf/pyscf.',
-                'meta': 'Topological protection DOI 10.1103/PhysRevLett.100.013904 & WKB tunneling '
-                        'DOI 10.1103/revmodphys.35.724 verified'},
- 'sidenote_1': {'kicker': 'SIDENOTE P.11-A · CROSS-FIELD ANALOGY · CELTIC BRAIDS & THE SYMPHONY '
-                          'CHOIR CHECK',
-                'body': 'How do you fix a noisy quantum bit if looking at it destroys its '
-                        'superposition? Like a choir director who hears whether two singers are in '
-                        'tune (parity Z_1 Z_2 = +1) without asking what note either is singing—or '
-                        'like tying a knot in a Celtic braid that slight shaking cannot untie!'},
- 'sidenote_2': {'kicker': 'SIDENOTE P.11-B · OPEN-SOURCE QUANTUM ECOSYSTEM · STIM, QISKIT, '
-                          'PENNYLANE & PYSCF',
-                'body': 'Anyone can simulate millions of surface-code stabilizer cycles on a '
-                        "laptop today using Craig Gidney's open-source quantumlib/Stim, compile "
-                        'circuits in Qiskit/qiskit and PennyLaneAI/pennylane, and build molecular '
-                        'Hamiltonians in pyscf/pyscf.'},
+                'title': 'Rotated Surface-Code Resource Model for FeMoCo Quantum Phase Estimation '
+                         '(Explanatory Model)',
+                'body': 'Explanatory resource model, not an executed quantum simulation: '
+                        'distance-27 rotated planar stabilizer lattice (2d² − 1 = 1,457 bare '
+                        'patch; 2d² = 1,458 tile unit) framing active-space QPE budgets for '
+                        '[Fe7MoS9C].',
+                'meta': 'Fowler et al. (2012) DOI 10.1103/PhysRevA.86.032324 & Reiher et al. '
+                        '(2017) DOI 10.1073/pnas.1619152114'},
+ 'sidenote_1': {'kicker': 'SIDENOTE P.11-A · ROTATED PATCH (2d² − 1) VS. TILE UNIT (2d²)',
+                'body': 'A single odd-distance rotated planar patch holds d² data qubits and '
+                        'd² − 1 syndrome ancillas (2d² − 1 = 1,457 at d = 27); resource tables '
+                        'round each tile to 2d² = 1,458 to include one routing/corner slot.'},
+ 'sidenote_2': {'kicker': 'SIDENOTE P.11-B · OPEN-SOURCE QUANTUM ECOSYSTEM · STIM & PYSCF',
+                'body': 'Researchers rehearse stabilizer syndrome rounds on laptops with Craig '
+                        "Gidney's quantumlib/Stim and build active-space molecular integrals in "
+                        'pyscf/pyscf before any large fault-tolerant machine exists.'},
  'skill': {'filename': 'quantum-surface-code-femoco-SKILL.md',
            'name': 'quantum-surface-code-femoco',
-           'description': 'AI-agnostic quantum physics skill for Kitaev rotated surface-code error '
-                          'correction (p_L = 0.03 * (p/p_th)^((d+1)/2)), commuting Pauli '
-                          'stabilizers, and FeMoCo nitrogenase active-space simulation.',
-           'rules': ['Verify that all star X-stabilizers A_s and plaquette Z-stabilizers B_p '
-                     'commute pairwise ([A_s, B_p] = 0) across 2-node overlap boundaries.',
-                     'Evaluate logical error rate per syndrome round p_L = 0.03 * (p_phys / '
-                     'p_th)^((d + 1) / 2) with threshold p_th = 0.01 and require p_L < 1e-12 for '
-                     'deep QPE circuits.',
-                     'Estimate physical qubit footprint N_phys = 2 * d^2 * N_logical including '
-                     'magic-state distillation factories for FeMoCo [Fe7MoS9C] chemical accuracy '
-                     '(<= 1.0 kcal/mol).']},
+           'description': 'AI-agnostic quantum physics skill for rotated planar surface-code '
+                          'stabilizer simulations, threshold scaling estimates, and FeMoCo '
+                          'resource-estimate caveats.',
+           'rules': ['Check on the d x d rotated planar grid (odd d) that all (d^2 - 1)/2 X-star '
+                     'and (d^2 - 1)/2 Z-plaquette stabilizers commute pairwise ([A_s, B_p] = 0) '
+                     'with GF(2) rank d^2 - 1, encoding k = 1 logical qubit of distance d.',
+                     'Evaluate illustrative per-round scaling estimates p_L = min(0.5, 0.03 * '
+                     '(p_phys / p_th)^((d + 1) // 2)) with classroom p_th = 0.01 (noting Fowler '
+                     'et al. 2012 circuit-level simulations estimate p_th about 0.57%) and require '
+                     'p_L < 1e-12 for deep QPE circuits that might one day be attempted.',
+                     'Disclose the caveat that 2*d^2 (1,458 at d = 27) estimates the rounded '
+                     'unit-cell tile footprint beside the bare 2*d^2 - 1 (1,457) rotated patch, '
+                     'and that <= 1.0 kcal/mol is a fixed target readout that could inform future '
+                     'work, not yet run as a fault-tolerant simulation.']},
  'revisions': [{'edition': 'REV 1.0',
                 'date': '2026-11-07',
                 'summary': 'REV 1.0 (Published 2026-11-07): Volume VI Quantum Physics & WEF Grand '
                            'Challenge flagship continuing Folios P.05 (DOI '
                            '10.1103/revmodphys.35.724) and P.10 (DOI '
                            '10.1103/PhysRevLett.100.013904) via quantumlib/Stim and pyscf/pyscf.',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B + Gemma 4 31B): '
-                        'Verified surface-code threshold scaling, stabilizer commutation, and '
-                        'FeMoCo active-space QPE bounds.'}],
+                'opus': 'Review (2026-11-07): DOIs checked in Crossref. Addendum (2026-12-27): '
+                        'verify_p11_surface_code_femoco.py (GF(2) rotated stabilizer rank/distance '
+                        '& 4-regime threshold parity), p_phys max 0.015, and bilingual JS tests added.'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
- 'reading_time': '12 MIN READ',
- 'word_count': '3,070 WORDS',
+ 'reading_time': '11 MIN READ',
+ 'word_count': '2,750 WORDS',
  'scite': {'doi': '10.1103/PhysRevA.86.032324',
            'fetched_on': '2026-11-08',
            'citing_publications': 4235,
@@ -116,15 +118,14 @@ FOLIO = {'folio_id': 'P.11',
            'mentioning': 3799,
            'contrasting': 3,
            'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 4,235 '
-                      'citing publications (34 supporting, 3,799 mentioning, 3 contrasting) — '
-                      'Primary topological protection anchor (Haldane & Raghu 2008, DOI '
-                      '10.1103/PhysRevLett.100.013904; Wang et al. 2009, DOI 10.1038/nature08293; '
-                      'Löwdin quantum tunneling DOI 10.1103/revmodphys.35.724) extended to '
-                      'fault-tolerant quantum stabilizers.'}}
+           'summary': 'Scite index entry [observed: Scite ML citation classification, accessed '
+                      '2026-11-08] for Fowler et al. (DOI 10.1103/PhysRevA.86.032324): 4,235 '
+                      'citing publications (distinct from statement tallies: 34 supporting, 3,799 '
+                      'mentioning, 3 contrasting) and no retraction notice. Counts describe that '
+                      "2012 paper, not this folio's illustrative 1% slider model."}}
 
-LONGFORM_DATA = {'reading_time': '12 MIN READ',
- 'word_count': '3,070 WORDS',
+LONGFORM_DATA = {'reading_time': '11 MIN READ',
+ 'word_count': '2,750 WORDS',
  'parent_folios': ['P.05', 'P.10'],
  'lineage_mode': 'CONTINUATION · Continues P.05 WKB Quantum Tunneling & P.10 Topological Chern '
                  'Invariants',
@@ -135,41 +136,38 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
            'mentioning': 3799,
            'contrasting': 3,
            'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 4,235 '
-                      'citing publications (34 supporting, 3,799 mentioning, 3 contrasting) — '
-                      'Primary topological protection anchor (Haldane & Raghu 2008, DOI '
-                      '10.1103/PhysRevLett.100.013904; Wang et al. 2009, DOI 10.1038/nature08293; '
-                      'Löwdin quantum tunneling DOI 10.1103/revmodphys.35.724) extended to '
-                      'fault-tolerant quantum stabilizers.'},
+           'summary': 'Scite index entry [observed: Scite ML citation classification, accessed '
+                      '2026-11-08] for Fowler et al. (DOI 10.1103/PhysRevA.86.032324): 4,235 '
+                      'citing publications (distinct from statement tallies: 34 supporting, 3,799 '
+                      'mentioning, 3 contrasting) and no retraction notice. Counts describe that '
+                      "2012 paper, not this folio's illustrative 1% slider model."},
  'act1_title': 'Act I — Cool Fact & Human Story: Half the Nitrogen in Your Body Came From a 450 °C '
                'Factory—Yet a Soil Bacterium Makes It at Room Temperature',
- 'act1_dropcap': 'In the early years of the twentieth century, German chemists Fritz Haber and '
-                 'Carl Bosch achieved what seemed like a modern miracle: pulling nitrogen out of '
-                 'thin air to synthesize industrial ammonia fertilizer. Yet their brute-force '
-                 'Haber–Bosch process required terrifying conditions—temperatures of four hundred '
-                 'and fifty degrees Celsius and crushing pressures exceeding two hundred '
-                 'atmospheres. Today, Haber–Bosch feeds nearly half the human population, but '
-                 'burning fossil fuels to sustain those extreme furnaces consumes roughly two '
-                 'percent of all global energy and releases hundreds of millions of tons of '
-                 'greenhouse gases. Meanwhile, in garden soil across the world, microscopic '
-                 'bacteria pull off the exact same chemical feat at pleasant room temperature and '
-                 'normal atmospheric pressure using an elegant enzyme cluster called FeMoCo. For a '
-                 'century, human scientists struggled to decipher how nature breaks the stubborn '
-                 'nitrogen triple bond, held back by a quantum calculation whose exact form '
-                 'grows exponentially with the number of entangled electrons.',
- 'act1_body': 'Inside the nitrogenase FeMoCo cofactor ([Fe7MoS9C]), seven iron atoms and one '
-              'molybdenum atom share dozens of strongly correlated d-orbital electrons. Storing '
-              'the exact quantum wavefunction of just 54 to 76 strongly entangled orbitals '
-              'requires tracking 2^108 to 2^152 complex amplitudes, more than any classical '
-              'supercomputer can hold. In 2026 Huanchen Zhai and colleagues went around that wall: they ranked '
-              'many competing states and estimated the ground-state energy of a widely studied FeMoCo model '
-              'classically, to chemical accuracy (Science Advances, DOI 10.1126/sciadv.aeg7106). That is one energy of '
-              'a model, not the reaction itself. '
-              "To simulate FeMoCo directly, we must continue Folio P.05's quantum "
-              "tunneling physics (Löwdin 1963, DOI 10.1103/revmodphys.35.724) and Folio P.10's "
-              'topological invariants (Haldane & Raghu 2008, DOI 10.1103/PhysRevLett.100.013904) '
-              "into Fault-Tolerant Quantum Error Correction (QEC). Using Alexei Kitaev\'s topological surface code—simulated at millions of gates per second in open-source quantumlib/Stim (https://github.com/quantumlib/Stim)—resource models weave physical qubits with a 0.1% error rate into a distance-27 2D checkerboard of commuting star and plaquette parity checks ([A_s, B_p] = 0); under an illustrative 1% threshold model inspired by Fowler et al. (Phys. Rev. A, DOI 10.1103/PhysRevA.86.032324, which reports p_th = 0.57%), logical error rates drop to 3 × 10^-16 per cycle, framing the fault-tolerant budget needed to attempt active-space Quantum Phase Estimation of FeMoCo (Reiher et al., PNAS, DOI 10.1073/pnas.1619152114) alongside open tools such as pyscf/pyscf (https://github.com/pyscf/pyscf), Qiskit/qiskit, and PennyLaneAI/pennylane."
-               '',
+ 'act1_dropcap': 'In 1909, Fritz Haber and Robert Le Rossignol turned nitrogen and hydrogen into '
+                 'liquid ammonia inside a steel pressure vessel on a Karlsruhe bench, and Carl '
+                 'Bosch soon scaled the reactor into industry. That process still demands about '
+                 'four hundred and fifty degrees Celsius and roughly two hundred atmospheres. '
+                 'Today synthetic fertilizer from those reactors feeds nearly half of humanity, '
+                 'while firing the furnaces burns fossil fuel and releases heavy carbon dioxide '
+                 'emissions every year. Yet in damp garden soil outside any window, root bacteria '
+                 'fix nitrogen gently at room temperature and ordinary air pressure. They rely on '
+                 'an iron-molybdenum enzyme cluster whose shared electrons move in tight step as '
+                 'nitrogen binds. Simulating all of those entangled electron states at once '
+                 'rapidly outgrows the memory of classical supercomputers.',
+ 'act1_body': 'Inside that biological cluster, seven iron atoms and one molybdenum atom share '
+              'dozens of strongly correlated electrons across sulfur bridges. Representing the '
+              'full active-space quantum state across fifty-four to seventy-six spatial orbitals '
+              'demands far more complex amplitudes than classical memory can store whole. In 2026, '
+              'Huanchen Zhai and colleagues bypassed full state storage by ranking competing '
+              'configurations classically and estimating the ground-state energy of a benchmark '
+              'cluster model to chemical accuracy (Science Advances, DOI 10.1126/sciadv.aeg7106). '
+              'Solving one static model energy, however, is not the full multi-step catalytic '
+              'pathway. Exploring whether future quantum processors could trace reaction steps '
+              "directly extends Folio P.05's tunneling physics (Löwdin 1963, DOI "
+              "10.1103/revmodphys.35.724) and Folio P.10's topological invariants (Haldane & "
+              'Raghu 2008, DOI 10.1103/PhysRevLett.100.013904) into fault-tolerant quantum error '
+              'correction (Fowler et al. 2012, DOI 10.1103/PhysRevA.86.032324; Reiher et al. '
+              '2017, DOI 10.1073/pnas.1619152114).',
  'pullquote': '"You cannot measure a quantum bit directly without collapsing its superposition—so '
               'the topological surface code listens like a choir director: checking whether '
               'neighboring qubits sing in harmony without ever asking which note they hold."',
@@ -180,66 +178,88 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
                  'Alexei Kitaev formulates toric/surface topological quantum error-correcting '
                  'codes and non-Abelian anyon braiding.'),
                 ('2017',
-                 'Reiher et al. estimate the resources a fault-tolerant quantum computer would need to study the FeMoCo cluster of nitrogenase.'),
+                 'Reiher et al. estimate the resources a fault-tolerant quantum computer would need '
+                 'to study the FeMoCo cluster of nitrogenase.'),
                 ('2024–2026',
-                 'Below-threshold surface-code logical qubits are demonstrated (DOI 10.1038/s41586-024-08449-y), and open-source quantumlib/Stim + pyscf/pyscf + Qiskit/qiskit pipelines let anyone rehearse catalytic QPE resource estimates.')],
- 'act2_title': "Act II — Cross-Field Intuition: The Choir Director's Parity Check & Braided Knots",
- 'act2_intuition': 'In classical computing, you protect a bit against cosmic rays by copying it (0 '
-                   '-> 000) and taking a majority vote. In quantum mechanics, the No-Cloning '
-                   'Theorem forbids copying an unknown state alpha|0> + beta|1>, and measuring a '
-                   "qubit destroys its phase. How does Kitaev's rotated surface code solve this? "
-                   "In a rotated d x d surface-code grid, data qubits sit on the grid vertices while helper \'syndrome\' qubits sit on alternating checkerboard faces (plus two-body boundary tiles), measuring X-type (A_s) and Z-type (B_p) parity products over the surrounding data qubits. Because every X check shares an even number (0 or 2) of data qubits with every Z check, the two operators commute ([A_s, B_p] = 0)! That means the syndrome qubits flag the endpoints of random X and Z error chains without learning anything about the logical state encoded across the whole sheet. Under the illustrative p_th ≈ 1% scaling model, a logical error requires at least (d+1)/2 physical faults along a length-d boundary-to-boundary path so that the decoder\'s correction completes the chain across the grid, yielding exponential error suppression p_L ≈ 0.03 (p / p_th)^((d+1)/2)."
-               ' Fast open-source stabilizer simulators like quantumlib/Stim '
-                   '(https://github.com/quantumlib/Stim, DOI 10.22331/q-2021-07-06-497) simulate these syndrome measurement cycles on commodity laptops; the folio\'s references were checked in the Scite citation index (DOI 10.1162/qss_a_00146).',
- 'act2_analogy': 'Everyday analogy: Imagine a conductor listening to a massive symphony choir. If '
-                 'she asks individual singers to shout their notes, she destroys the delicate '
-                 'musical performance. Instead, she closes her eyes and listens only for whether '
-                 'neighboring voices are singing in harmony. If two voices clash, she detects the '
-                 'discord without ever needing to know what specific note either singer is '
-                 'holding—allowing the ensemble to correct mistakes while the music plays on '
-                 'undisturbed.',
- 'walkthrough': ['Experiment 1 (Surface-Code Distance d): Drag Surface-Code Distance d from 5 up to 27. Watch logical error rate p_L plunge across 11 orders of magnitude, from 3.0 × 10⁻⁵ down to 3.0 × 10⁻¹⁶ per cycle.',
-                 'Experiment 2 (Physical Gate Error p_phys): Sweep Physical Gate Error p_phys '
-                 'toward the 1% threshold. Observe how crossing p_th = 0.01 flips the surface code '
-                 'from exponential error suppression into error amplification.',
-                 'Experiment 3 (Interactive Quantum · WEF Bridge ⚛): Click [⚛ Quantum · WEF] in '
-                 'the SVG toolbar to inspect the live 3D Bloch sphere |ψ⟩, Stim stabilizer '
-                 'checkerboard, and FeMoCo N≡N catalytic energy transfer ribbon.'],
- 'act4_title': "Act IV — Imagining Humanity's Future: Open-Source Quantum Chemistry for "
-               'Zero-Carbon Food & Green Hydrogen',
- 'act4_human_ai': 'By uniting open-source stabilizer simulators '
-                  '(https://github.com/quantumlib/Stim), quantum SDKs '
-                  '(https://github.com/Qiskit/qiskit, https://github.com/PennyLaneAI/pennylane, '
-                  'https://github.com/qutip/qutip), and electronic-structure engines '
-                  '(https://github.com/pyscf/pyscf) with AI neural decoders and formal proof '
-                  'verification (https://github.com/anthropics/formal-math), a student or '
-                  'researcher anywhere on Earth can design fault-tolerant quantum circuits that '
-                  'decode FeMoCo nitrogen fixation, solid-state battery electrolytes, and '
-                  'carbon-capture metal-organic frameworks.',
+                 'Google Quantum AI and Collaborators report below-threshold surface-code memory '
+                 'operation (DOI 10.1038/s41586-024-08449-y), while open-source quantumlib/Stim, '
+                 'pyscf/pyscf, and Qiskit/qiskit let researchers rehearse QPE resource estimates.')],
+ 'act2_title': "Act II — Cross-Field Intuition: The Choir Director's Parity Check & Stabilizer "
+               'Lattices',
+ 'act2_intuition': 'Classical memory protects a bit by copying it (0 -> 000), whereas the quantum '
+                   'no-cloning rule forbids copying alpha|0> + beta|1> and direct readout collapses '
+                   'relative phase. In a rotated odd-distance d x d surface-code patch, d² data '
+                   'qubits sit on grid vertices while d² − 1 syndrome ancillas occupy alternating '
+                   'four-body interior squares and opposite-parity two-body boundary tiles: '
+                   '(d² − 1)/2 measure X-stars A_s and (d² − 1)/2 measure Z-plaquettes B_p. Every '
+                   'A_s shares 0 or 2 data qubits with every B_p, so all pairs commute '
+                   '([A_s, B_p] = 0) with GF(2) rank d² − 1 (728 independent checks on 729 data '
+                   'qubits at d = 27), leaving k = 1 logical qubit of minimum chain weight d and '
+                   'correction radius t = (d − 1)/2 = 13 '
+                   '(skills/physics/p11/verify_p11_surface_code_femoco.py). A bare rotated patch '
+                   'uses d² + (d² − 1) = 2d² − 1 = 1,457 physical qubits; the slider prints the '
+                   'rounded asymptotic tile unit 2d² = 1,458 (adding one routing/corner slot; an '
+                   'illustrative 114-data + 180-factory = 294-tile layout totals 428,652 qubits). '
+                   'For per-round logical '
+                   'error, this folio uses an illustrative 1% classroom threshold p_th = 0.01 in '
+                   'p_L = 0.03 (p_phys / p_th)^((d+1)/2) (whereas Fowler et al. 2012, DOI '
+                   '10.1103/PhysRevA.86.032324, report a circuit-level threshold near p_th = '
+                   '0.57%), capping p_L at the 0.50 random-flip ceiling above p_th where the '
+                   'low-error power law breaks down. Readout 3 (≤ 1.0 kcal/mol) is fixed text '
+                   'naming the chemical-accuracy target from Reiher et al. (2017, DOI '
+                   '10.1073/pnas.1619152114), not a computed slider output. Open stabilizer '
+                   'simulators such as quantumlib/Stim (https://github.com/quantumlib/Stim, DOI '
+                   '10.22331/q-2021-07-06-497) rehearse syndrome rounds on laptops, and citations '
+                   'were checked via Scite (DOI 10.1162/qss_a_00146).',
+ 'act2_analogy': 'A conductor leading a large symphony choir cannot stop the performance and ask '
+                 'single singers to shout their notes without ruining the music. Instead, she '
+                 'listens for whether neighboring voices stay in tune with each other. When two '
+                 'neighbors clash, she hears where harmony broke without learning which specific '
+                 'pitch either singer holds, letting the choir adjust on the fly. Where the '
+                 'analogy stops: real stabilizer checks use physical two-qubit gates and ancilla '
+                 'readouts that are noisy themselves, so circuits must repeat syndrome rounds in '
+                 'time and keep hardware gate error below threshold or extra checks amplify '
+                 'mistakes.',
+ 'walkthrough': ['Experiment 1 (Sub-Threshold Distance Scaling d): At p_phys = 0.0010, drag '
+                 'Surface-Code Distance d from 5 to 27. Watch p_L drop across 11 orders of '
+                 'magnitude (3.0 × 10⁻⁵ to 3.0 × 10⁻¹⁶ per cycle) while the 2d² tile estimate '
+                 'grows from 50 to 1,458 (bare rotated patch 2d² − 1: 49 to 1,457).',
+                 'Experiment 2 (Crossing the 1% Model Threshold p_th = 0.01): Sweep Physical Gate '
+                 'Error p_phys from 0.0005 across p_th = 0.0100 up to 0.0150. At p = 0.0100, p_L '
+                 'sticks at 3.0 × 10⁻² for every d; above 0.0100, raising d may amplify error '
+                 'toward the 0.50 coin-flip cap.',
+                 'Experiment 3 (3×3 Syndrome Puzzle & Fixed Target Caveat): In the 3×3 playable '
+                 'grid above, select X Flip and press Heal Error, then compare a single flip '
+                 'against the 3-qubit diagonal (q1, q5, q9) to see silent logical failure, while '
+                 'noting Readout 3 (≤ 1.0 kcal/mol) is a fixed target, not yet a simulated energy.'],
+ 'act4_title': 'Act IV — Open-Source Quantum Compilers, Resource Estimates & Catalytic Limits',
+ 'act4_human_ai': 'Open stabilizer simulators (https://github.com/quantumlib/Stim), circuit SDKs '
+                  '(https://github.com/Qiskit/qiskit, https://github.com/PennyLaneAI/pennylane), '
+                  'and electronic-structure packages (https://github.com/pyscf/pyscf) let '
+                  'researchers audit active-space Hamiltonians and surface-code syndrome budgets '
+                  'transparently on ordinary workstations.',
  'cf_bridge': 'Standalone Fault-Tolerant Quantum Physics & Catalysis Flagship (P.05 + P.10 -> '
-              'P.11): Engineered for quantum error correction, condensed-matter physics, and '
-              'computational catalysis researchers.',
- 'sources': ['Zhai, H., et al. (2026). Classical quantum chemical solution of the FeMo-cofactor model to chemical '
-             'accuracy and its implications. Science Advances, 12(43), eaeg7106. DOI: 10.1126/sciadv.aeg7106.',
-             'Fowler, A. G., Mariantoni, M., Martinis, J. M., & Cleland, A. N. (2012). Surface '
+              'P.11): Written for quantum error correction, condensed-matter physics, and '
+              'computational catalysis readers; all FeMoCo figures are resource targets, not '
+              'completed quantum simulations.',
+ 'sources': ['Fowler, A. G., Mariantoni, M., Martinis, J. M., & Cleland, A. N. (2012). Surface '
              'codes: Towards practical large-scale quantum computation. Physical Review A, 86(3), '
              '032324. DOI: 10.1103/PhysRevA.86.032324.',
              'Reiher, M., Wiebe, N., Svore, K. M., Wecker, D., & Troyer, M. (2017). Elucidating '
              'reaction mechanisms on quantum computers. Proceedings of the National Academy of '
              'Sciences, 114(29), 7555–7560. DOI: 10.1073/pnas.1619152114.',
+             'Google Quantum AI and Collaborators. (2025). Quantum error correction below the '
+             'surface code threshold. Nature, 638, 920–926. DOI: 10.1038/s41586-024-08449-y.',
+             'Zhai, H., et al. (2026). Classical quantum chemical solution of the FeMo-cofactor '
+             'model to chemical accuracy and its implications. Science Advances, 12(43), '
+             'eaeg7106. DOI: 10.1126/sciadv.aeg7106.',
              'Kitaev, A. Y. (2003). Fault-tolerant quantum computation by anyons. Annals of '
              'Physics, 303(1), 2–30.',
-             'Fowler, A. G., Mariantoni, M., Martinis, J. M., & Cleland, A. N. (2012). Surface '
-             'codes: Towards practical large-scale quantum computation. Physical Review A, 86(3), '
-             '032324.',
              'Haldane, F. D. M., & Raghu, S. (2008). Possible Realization of Directional Optical '
              'Waveguides in Photonic Crystals with Broken Time-Reversal Symmetry. Physical Review '
              'Letters, 100(1), 013904. DOI: 10.1103/PhysRevLett.100.013904.',
              'Löwdin, P.-O. (1963). Proton Tunneling in DNA and its Biological Implications. '
              'Reviews of Modern Physics, 35(3), 724–732. DOI: 10.1103/revmodphys.35.724.',
-             'Open-Source Stack: quantumlib/Stim (https://github.com/quantumlib/Stim) + '
-             'pyscf/pyscf (https://github.com/pyscf/pyscf) + Qiskit/qiskit + '
-             'PennyLaneAI/pennylane.',
              'Gidney, C. (2021). Stim: a fast stabilizer circuit simulator (quantumlib/Stim, '
              'https://github.com/quantumlib/Stim). Quantum, 5, 497. DOI: '
              '10.22331/q-2021-07-06-497.',
@@ -248,12 +268,12 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
              '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
              '10.1162/qss_a_00146.'],
  'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Rotated '
-        'Surface-Code Quantum Error Correction Stabilizer Lattice and FeMoCo Nitrogenase Catalytic '
-        'Energy Landscape">\n'
+        'Surface-Code Quantum Error Correction Stabilizer Lattice and FeMoCo Resource Target '
+        'Schematic">\n'
         '            <line x1="35" y1="188" x2="645" y2="188" stroke="currentColor" '
         'stroke-opacity="0.3"/>\n'
         '            <text x="44" y="24" font-size="10.5" font-weight="600" '
-        'fill="currentColor">Kitaev Surface-Code Stabilizers [A_s, B_p] = 0 (Stim)</text>\n'
+        'fill="currentColor">Rotated Surface-Code Stabilizers [A_s, B_p] = 0 (Stim)</text>\n'
         '            <g transform="translate(68, 44)">\n'
         '              <rect x="0" y="0" width="44" height="44" fill="var(--tp-verdigris)" '
         'fill-opacity="0.22" stroke="var(--tp-verdigris)" stroke-width="1.8"/>\n'
@@ -274,113 +294,115 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
         '              <text x="58" y="26" font-size="9.5" font-weight="600" '
         'fill="var(--tp-prussian)">B_p(Z)</text>\n'
         '            </g>\n'
-        '            <text x="44" y="158" font-size="9.5" fill="var(--tp-prussian)">d = 27 · '
-        'p_phys = 10⁻³ &lt; p_th = 10⁻²</text>\n'
-        '            <text x="44" y="176" font-size="9.5" fill="var(--tp-verdigris)">p_L = 3.0 × '
-        '10⁻¹⁶ per cycle (Model Scaling)</text>\n'
+        '            <text id="tp-p11-params-text" x="44" y="158" font-size="9.5" '
+        'fill="var(--tp-prussian)">d = 27 (patch 2d²−1 = 1,457) · p = 0.0010 &lt; p_th = 0.01</text>\n'
+        '            <text id="tp-p11-plog-text" x="44" y="176" font-size="9.5" '
+        'fill="var(--tp-verdigris)">p_L = 3.0 × 10⁻¹⁶ per cycle (Model Scaling)</text>\n'
         '            <line x1="335" y1="24" x2="335" y2="192" stroke="currentColor" '
         'stroke-opacity="0.2"/>\n'
         '            <text x="354" y="24" font-size="10.5" font-weight="600" '
         'fill="currentColor">FeMoCo [Fe7MoS9C] Active-Space Target (Schematic)</text>\n'
-        '            <path d="M 358 156 Q 455 34 552 156" fill="none" stroke="var(--tp-minium)" '
+        '            <path d="M 358 148 Q 455 36 552 148" fill="none" stroke="var(--tp-minium)" '
         'stroke-width="2.2" stroke-dasharray="5,3"/>\n'
-        '            <path d="M 358 156 Q 455 98 552 164" fill="none" stroke="var(--tp-verdigris)" '
-        'stroke-width="3.2"/>\n'
-        '            <circle cx="455" cy="128" r="5.5" fill="var(--tp-verdigris)"/>\n'
+        '            <path d="M 358 148 Q 455 96 552 154" fill="none" stroke="var(--tp-verdigris)" '
+        'stroke-width="3.0"/>\n'
+        '            <rect x="366" y="158" width="220" height="7" fill="var(--tp-stone)" '
+        'stroke="currentColor" stroke-opacity="0.25"/>\n'
+        '            <rect id="tp-p11-supp-bar" x="366" y="158" width="189.7" height="7" '
+        'fill="var(--tp-verdigris)"/>\n'
+        '            <circle id="tp-p11-op-dot" cx="518.3" cy="126" r="5.5" '
+        'fill="var(--tp-verdigris)"/>\n'
         '            <text x="366" y="54" font-size="9" fill="var(--tp-minium)">Haber–Bosch (450 '
-        '°C, 200 bar, 1.8% Global CO2)</text>\n'
-        '            <text x="366" y="114" font-size="9.5" '
-        'fill="var(--tp-verdigris)">Target Biological FeMoCo Path (20 °C, 1 bar)</text>\n'
-        '            <text x="354" y="178" font-size="9.5" fill="var(--tp-prussian)">Target QPE '
-        'Precision: ≤ 1.0 kcal/mol (Resource Estimate, Not Run)</text>\n'
+        '°C, 200 bar, Fossil-Fuel Heat)</text>\n'
+        '            <text x="366" y="112" font-size="9.5" '
+        'fill="var(--tp-verdigris)">Biological Nitrogenase Path (Ambient Soil)</text>\n'
+        '            <text x="354" y="179" font-size="9.5" fill="var(--tp-prussian)">Fixed QPE '
+        'Target: ≤ 1.0 kcal/mol (Resource Estimate, Not Run)</text>\n'
         '            <text x="44" y="206" font-size="10" '
-        'fill="var(--tp-verdigris)">quantumlib/Stim + pyscf/pyscf + PennyLane: Resource '
-        'Model Only</text>\n'
+        'fill="var(--tp-verdigris)">quantumlib/Stim + pyscf/pyscf: Explanatory Resource '
+        'Model</text>\n'
         '          </svg>',
- 'act1_plain_bridge': 'In plain words, consider that half the nitrogen atoms inside your body '
-                      'right now came from giant industrial fertilizer factories burning fossil '
-                      'fuels. Yet right under our feet, tiny soil microbes make that same '
-                      "fertilizer gently at room temperature. Human chemists want to copy nature\'s green recipe, but storing the active electrons\' full quantum state at once requires tracking far more numbers than any classical supercomputer can hold in memory."
-               ' Classical '
-                      'computers hit a brick wall. A large, reliable quantum computer might manage this calculation because it speaks the native language of quantum physics. '
-                      'However, real-world quantum hardware is notoriously fragile. Stray heat and '
-                      'electromagnetic vibrations constantly scramble delicate quantum bits. '
-                      'Quantum error correction solves this riddle through brilliant teamwork. By '
-                      'grouping hundreds of physical bits into a protective collective code, we '
-                      'can monitor and fix hardware mistakes without ever disturbing the '
-                      'underlying chemical calculation. One day that could help chemists search for cleaner, room-temperature fertilizer.',
- 'act1_stakes': 'From the 1909 Haber–Bosch bench experiments to modern density functional theory, '
-                'computational chemistry has struggled against the exponential curse of quantum '
-                'entanglement. Classical supercomputers rely on mean-field approximations that '
-                'treat electrons as moving through an averaged cloud. But in transition-metal '
-                'clusters like FeMoCo, d-electrons are strongly correlated: their motions are '
-                'inextricably entangled across multi-reference spin states. Classical '
-                'approximations break down catastrophically, predicting reaction barriers with '
-                'errors exceeding twenty kilocalories per mole—a margin of error that makes '
-                'reaction rates off by a factor of trillions! Quantum Phase Estimation algorithms '
-                'can resolve these energies to chemical accuracy within one kilocalorie per mole. '
-                'Yet running millions of coherent quantum gates requires logical error rates below '
-                'ten to the minus fifteen. Without topological surface codes that protect fragile '
-                'superpositions below the fault-tolerant threshold, noisy intermediate-scale '
-                'quantum hardware succumbs to environmental decoherence, collapsing the '
-                'calculation into random noise before a single chemical bond is solved.',
- 'act2_plain_primer': 'Let us see how our two adjustment knobs make quantum error correction work '
-                      'in practice. The first knob is the Surface-Code Distance. Think of this '
-                      'knob as increasing the size of a protective mesh. A larger code distance '
-                      'spreads a single piece of quantum information across hundreds of helper '
-                      'qubits in a grid. To cause an uncorrectable logical mistake, random noise has to flip roughly half the qubits along a path crossing the board so the decoder guesses the wrong way around—an event that becomes exponentially unlikely as the grid expands. The second knob is the Physical Gate Error Rate, which represents '
-                      'the raw noise of the quantum processor hardware. When hardware error sits '
-                      'below the critical one-percent threshold, increasing the code distance '
-                      'drives logical errors down by trillions of times. But if physical noise '
-                      'creeps above that threshold, errors multiply faster than the helper qubits '
-                      'can detect them, causing the entire quantum memory to fail.',
- 'distill_diagram': {'analogy_title': 'Choir Director Listening to Harmony',
-                     'analogy_sub': 'Detects voice clashes without forcing singers to reveal notes',
+ 'act1_plain_bridge': 'In plain words, half the nitrogen atoms inside your body right now came '
+                      'from giant fertilizer plants burning fossil fuels. Yet right under our '
+                      'feet, tiny soil microbes make that same fertilizer gently at room '
+                      'temperature. Chemists want to understand that natural recipe, but storing '
+                      "the active electrons' full quantum state at once takes far more numbers "
+                      'than any classical supercomputer can hold. A large fault-tolerant quantum '
+                      'computer might one day run that simulation because it stores entangled '
+                      'states directly. Real quantum bits, however, are fragile. Stray heat and '
+                      'control noise may flip them constantly. Quantum error correction addresses '
+                      'this limit through collective checks. By arranging hundreds of physical '
+                      'bits into a shared checkerboard, neighbor tiles could spot hardware slips '
+                      'without reading or collapsing the underlying calculation. That reliability '
+                      'might one day help chemists test big catalytic models.',
+ 'act1_stakes': 'From early ammonia reactors to modern density functional theory, computational '
+                'chemistry has hit a steep wall when electrons correlate strongly. Standard '
+                'classical approximations treat each electron as moving through an averaged '
+                'charge cloud. Inside multi-metal iron-sulfur clusters, however, open-shell '
+                'electrons lock into competing spin arrangements where single-reference '
+                'shortcuts may miss reaction barriers by many kilocalories per mole. Quantum '
+                'phase estimation could offer a route to estimate model active-space energies '
+                'within about one kilocalorie per mole, provided millions of coherent gate '
+                'operations finish without a logical slip. Reaching such deep simulations demands '
+                'logical error estimates well below one part in a trillion per round. Without a '
+                'stabilizer code operating below its physical noise threshold, environmental '
+                'decoherence scrambles the register long before energy estimation converges.',
+ 'act2_plain_primer': 'The threshold board below responds to two controls. Surface-Code '
+                      'Distance sets the odd edge length of the checkerboard lattice, spreading '
+                      'one logical qubit across a wider mesh of data and helper qubits so an '
+                      'uncorrectable chain needs more simultaneous faults from edge to edge. '
+                      'Physical Two-Qubit Gate Error sets the per-round hardware noise rate '
+                      'against the one-percent classroom threshold. Below one percent, widening '
+                      'the grid suppresses logical failures exponentially; above one percent, '
+                      'widening the grid amplifies logical failures until the readout hits a '
+                      'fifty-percent coin-flip ceiling.',
+ 'distill_diagram': {'analogy_title': 'Choir Conductor Checking Neighbor Tuning',
+                     'analogy_sub': 'Hears local pitch clashes without asking single voices their notes',
                      'force_a_title': 'Surface-Code Distance d',
-                     'force_a_sub': 'Multiplies redundant checks and lengthens error-chain paths',
+                     'force_a_sub': 'Widens the d × d grid so logical chains require (d+1)/2 faults',
                      'force_b_title': 'Physical Gate Error p_phys',
-                     'force_b_sub': 'Introduces hardware thermal and control noise per gate',
-                     'threshold_title': 'Model Surface-Code Threshold p_th ≈ 1%',
-                     'threshold_pass': 'Exponential error suppression down to 10⁻¹⁶ per cycle',
-                     'threshold_fail': 'Noise cascades faster than checks, corrupting quantum '
-                                       'state'},
- 'act2_deepening': 'The deeper mechanics of fault-tolerant quantum error correction rely on '
-                   'syndrome decoding graph theory and topological non-Abelian braiding. Whenever '
-                   'a physical Pauli error strikes a data qubit, it flips the sign of adjacent '
-                   'stabilizer measurements from plus one to minus one, creating a pair of '
-                   'point-like defects called syndrome excitations. Minimum-Weight Perfect '
-                   "Matching (MWPM) algorithms, such as Kolmogorov's Blossom algorithm implemented "
-                   'in Stim, pair up these syndrome defects across space and time to infer the '
-                   'most likely error path. Crucially, the surface code is planar and '
-                   'topologically non-trivial: logical operators X_L and Z_L correspond to '
-                   'non-contractible strings of Pauli operators stretching from one physical '
-                   'boundary of the chip to the opposite boundary. A logical error occurs '
-                   'when the physical faults and the correction chosen by the decoder together form a chain '
-                   'from one boundary to the other, which about d/2 badly placed faults can cause. By synthesizing these fault-tolerant logical '
-                   'qubits with magic-state distillation factories, quantum compilers prepare the '
-                   'non-Clifford T-gates necessary to execute deep Quantum Phase Estimation '
-                   'circuits on FeMoCo Hamiltonians.',
- 'act4_deepening': 'At the intersection of quantum physics and artificial intelligence, '
-                   'researchers are developing neural belief-matching decoders and tensor-network '
-                   'optimizers to streamline fault-tolerant workflows. Machine learning '
-                   'architectures trained on millions of Stim stabilizer shots decode error '
-                   'syndromes in sub-microsecond timeframes, keeping pace with superconducting '
-                   'hardware clock rates. Concurrently, electronic-structure packages such as Molcas, PySCF, and PennyLane build active-space models—such as the fifty-four-orbital FeMoCo space selected via natural-orbital occupation criteria by Reiher et al. (2017)—keeping logical data-qubit counts in the hundreds rather than thousands. An open long-term question is whether classical and future fault-tolerant quantum simulations can clarify how synthetic iron-sulfur complexes activate dinitrogen under mild conditions. As Reiher et al. (2017) caution, replacing large heterogeneous Haber–Bosch plants outright with fragile homogeneous catalysts remains unrealistic today, though better mechanistic insight could inform future small-scale catalyst research.'}
+                     'force_b_sub': 'Hardware noise per round tested from 0.05% across 1% to 1.5%',
+                     'threshold_title': 'Model Surface-Code Threshold p_th = 1% (Fowler 2012: 0.57%)',
+                     'threshold_pass': 'Below p_th: exponential suppression (3.0 × 10⁻¹⁶ at d = 27, p = 0.1%)',
+                     'threshold_fail': 'Above p_th: larger d amplifies logical error up to the 0.50 cap'},
+ 'act2_deepening': 'Syndrome decoding turns physical hardware slips into a matching problem on a '
+                   'space-time graph. When a Pauli X or Z fault hits an interior data qubit, it '
+                   'flips two adjacent syndrome checks from plus one to minus one, lighting up '
+                   'the endpoints of an error string while interior links cancel mod 2. '
+                   'Minimum-weight perfect matching decoders pair those endpoints across space '
+                   'and repeated measurement rounds. Logical operators X_L and Z_L span opposite '
+                   'boundaries of the rotated patch with minimum Hamming weight d, so any pattern '
+                   'of at most (d − 1)/2 faults stays uniquely correctable while (d + 1)/2 aligned '
+                   'faults can trick the decoder into completing a boundary-to-boundary flip. '
+                   'Coupling logical data patches with magic-state distillation factories '
+                   'supplies the non-Clifford T gates counted in fault-tolerant chemistry '
+                   'estimates.',
+ 'act4_deepening': 'Recent work tightens both sides of the catalysis resource gap. On the '
+                   'decoding side, fast minimum-weight and neural belief-matching decoders '
+                   'trained on Stim circuit shots track syndrome streams toward superconducting '
+                   'cycle times, while hardware groups test logical memory below threshold '
+                   '(Google Quantum AI and Collaborators, 2025). On the chemistry side, classical '
+                   'coupled-cluster and tensor-network benchmarks (Zhai et al., 2026) push '
+                   'static FeMoCo cluster energies to chemical accuracy, and compact active-space '
+                   'encodings such as Reiher et al. (2017) keep logical data qubits in the '
+                   'hundreds alongside distillation factories. As Reiher et al. (2017) caution, '
+                   'replacing industrial Haber–Bosch plants with homogeneous catalysts remains '
+                   'unrealistic today, though sharper electronic-structure tools could clarify '
+                   'how iron-sulfur sites bind and reduce dinitrogen.'}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a fault-tolerant topological surface-code quantum '
-        'processor braided with luminous stabilizer parity checks decoding the iron-molybdenum '
-        'nitrogenase enzyme cofactor would look like (artistic impression, not a measured '
-        'structure)',
- 'caption': 'Conceptual Vision Plate P.11-V (Imagining What It Would Look Like) · Artistic '
-            'quantum-physics visualization (continuing Folios P.05 & P.10) imagining a topological '
-            'surface-code quantum computer decoding the room-temperature FeMoCo nitrogen-fixation '
-            'catalyst.'}
+PLATE_CAPTION = {'alt': 'Conceptual visualization imagining a topological surface-code quantum '
+        'processor with stabilizer parity checks beside the iron-molybdenum '
+        'nitrogenase cofactor (artistic impression, not a measured structure)',
+ 'caption': 'Conceptual Vision Plate P.11-V · Artistic impression (continuing Folios P.05 & P.10) '
+            'imagining a surface-code processor beside the FeMoCo cofactor.'}
 
 DISPATCH = {'kicker': 'FRONTIER QUANTUM ERROR CORRECTION & CATALYSIS DISPATCH · QUANTUMLIB/STIM & PYSCF',
  'headline': 'Below-Threshold Surface-Code Stabilizers & Open-Source Quantum Chemistry Frame FeMoCo Resource Estimates',
  'body': 'Synthesizing topological protection (DOI 10.1103/PhysRevLett.100.013904) and quantum '
          'tunneling (DOI 10.1103/revmodphys.35.724) with open-source quantumlib/Stim stabilizer '
-         'circuits and pyscf/pyscf active-space Hamiltonians frames the resource question for simulating FeMoCo to chemical accuracy on a fault-tolerant machine; no such simulation has been run.'}
+         'circuits and pyscf/pyscf active-space Hamiltonians frames the resource question for '
+         'simulating FeMoCo to chemical accuracy on a fault-tolerant machine; no such simulation '
+         'has been run.'}
 
 META_3D = ('Kitaev Surface-Code Threshold & FeMoCo QPE Energy Surface',
  'X: Code Distance d · Z: Physical Error p_phys · Y: Logical Error log10(p_L) & FeMoCo Barrier')
@@ -388,74 +410,197 @@ META_3D = ('Kitaev Surface-Code Threshold & FeMoCo QPE Energy Surface',
 ES_TRANSLATION = {'title_es': 'Computación Cuántica Tolerante a Fallos y Fijación Limpia de Nitrógeno: '
              'Estabilizadores de Código de Superficie, Trenzado de Anyones y FeMoCo',
  'subtitle_es': 'Continuando los Folios P.05 y P.10: cómo los códigos de superficie en Stim, el '
-                'trenzado no abeliano y la simulación cuántica en PySCF podrían orientar algún día la búsqueda de fertilizantes a temperatura ambiente.',
- 'why_es': 'La mitad del nitrógeno en tu ADN viene de fábricas a 450 °C que emiten el 1.8% del CO2 '
-           'mundial, pero una bacteria del suelo lo produce a temperatura ambiente; la corrección '
-           'de errores cuánticos funciona como un director de coro que detecta desafinaciones sin '
-           'colapsar la nota para copiar esa receta natural.',
- 'bridge_es': 'Los estabilizadores conmutativos [A_s, B_p] = 0 en quantumlib/Stim suprimen '
-              'exponencialmente el error lógico bajo el umbral del 1%.',
- 'plain_es': 'En palabras sencillas, considera que la mitad del nitrógeno en nuestros cuerpos '
-             'proviene de gigantescas fábricas industriales que queman combustibles fósiles a '
-             'cuatrocientos cincuenta grados para producir fertilizantes. Sin embargo, bajo '
-             'nuestros pies, diminutas bacterias del suelo realizan esa misma tarea química a '
-             'temperatura ambiente y sin contaminar. Los químicos del mundo sueñan con copiar esa receta natural, pero guardar a la vez el estado cuántico completo de los electrones activos de la enzima requiere manejar muchos más números de los que cabe almacenar en cualquier supercomputadora clásica. Una computadora cuántica grande y confiable quizá podría hacer este cálculo porque opera con las mismas leyes que los átomos, pero sus componentes físicos son extremadamente frágiles ante el ruido y el calor. La '
-             'corrección de errores cuánticos resuelve este dilema mediante un ingenioso trabajo '
-             'en equipo: agrupa cientos de bits físicos en una malla protectora que detecta y '
-             'repara fallas sobre la marcha sin alterar el cálculo. Algún día eso podría ayudar a buscar fertilizantes más limpios.',
- 'deep_es': 'La física profunda de los códigos de superficie de Kitaev radica en el principio de '
-            'paridad sin colapso de la función de onda. El primer control ajusta la distancia '
-            'topológica del código d; al aumentar el tamaño de la cuadrícula, se requieren cadenas '
-            'más largas de fallas simultáneas para alterar la información lógica, reduciendo el '
-            'error a niveles infinitesimales. El segundo control mide la tasa de error físico de '
-            'las compuertas cuánticas en el hardware. El umbral crítico de tolerancia a fallos se '
-            'sitúa alrededor del uno por ciento: si el ruido físico está por debajo de este '
-            'límite, el código suprime los errores de manera exponencial; si lo supera, el '
-            'desorden se propaga más rápido de lo que los estabilizadores pueden medir. En herramientas abiertas como Stim y PySCF, los investigadores ensayan ciclos de corrección de errores y construyen Hamiltonianos de espacio activo para estimar qué recursos exigiría simular modelos del cúmulo FeMoCo mediante estimación de fase cuántica, un cálculo tolerante a fallos que aún no se ha ejecutado.',
- 'act1_dropcap_es': 'A principios del siglo XX, los químicos alemanes Fritz Haber y Carl Bosch lograron lo que parecía un milagro moderno: extraer nitrógeno directamente del aire para sintetizar fertilizante de amoníaco industrial. Sin embargo, su proceso Haber–Bosch de fuerza bruta requería condiciones extremas: temperaturas de cuatrocientos cincuenta grados Celsius y presiones aplastantes que superaban las doscientas atmósferas. Hoy en día, el proceso Haber–Bosch alimenta a casi la mitad de la población humana, pero la quema de combustibles fósiles para mantener esos hornos extremos consume aproximadamente el dos por ciento de toda la energía global y libera cientos de millones de toneladas de gases de efecto invernadero. Mientras tanto, en los suelos de jardín de todo el mundo, bacterias microscópicas realizan la misma hazaña química a temperatura ambiente agradable y presión atmosférica normal, utilizando un elegante grupo enzimático llamado FeMoCo. Durante un siglo, los científicos han luchado por descifrar cómo la naturaleza rompe el tenaz triple enlace del nitrógeno, frenados por un cálculo cuántico cuya forma exacta crece exponencialmente con el número de electrones entrelazados.',
- 'act1_body_es': 'Dentro del cofactor FeMoCo de la nitrogenasa ([Fe7MoS9C]), siete átomos de hierro y un átomo de molibdeno comparten docenas de electrones de orbitales d fuertemente correlacionados. Almacenar la función de onda cuántica exacta de solo 54 a 76 orbitales fuertemente entrelazados requiere el seguimiento de 2^108 a 2^152 amplitudes complejas, más de las que puede guardar cualquier supercomputadora clásica. En 2026 Huanchen Zhai y colegas rodearon ese muro: ordenaron muchos estados en competencia y estimaron de forma clásica la energía del estado fundamental de un modelo muy estudiado del FeMoCo, con precisión química (Science Advances, DOI 10.1126/sciadv.aeg7106). Es una energía de un modelo, no la reacción misma. Para simular el FeMoCo directamente, debemos integrar la física del túnel cuántico del Folio P.05 (Löwdin 1963, DOI 10.1103/revmodphys.35.724) y los invariantes topológicos del Folio P.10 (Haldane & Raghu 2008, DOI 10.1103/PhysRevLett.100.013904) en la Corrección de Errores Cuánticos (QEC) tolerante a fallos. Utilizando el código de superficie topológico de Alexei Kitaev —simulado a millones de puertas por segundo en el software de código abierto quantumlib/Stim (https://github.com/quantumlib/Stim)—, los modelos de recursos entrelazan qubits físicos con una tasa de error del 0.1% en un tablero 2D de distancia 27 con verificaciones conmutantes ([A_s, B_p] = 0); bajo un umbral ilustrativo del 1% inspirado en Fowler et al. (Phys. Rev. A, DOI 10.1103/PhysRevA.86.032324, que reporta p_th = 0.57%), el error lógico baja a 3 × 10^-16 por ciclo, enmarcando el presupuesto tolerante a fallos requerido para intentar la Estimación de Fase Cuántica en espacio activo del FeMoCo (Reiher et al., PNAS, DOI 10.1073/pnas.1619152114) junto con herramientas abiertas como pyscf/pyscf (https://github.com/pyscf/pyscf), Qiskit/qiskit y PennyLaneAI/pennylane.',
- 'act1_stakes_es': 'Desde los experimentos de laboratorio de Haber–Bosch de 1909 hasta la teoría moderna del funcional de la densidad, la química computacional ha luchado contra la maldición exponencial del entrelazamiento cuántico. Las supercomputadoras clásicas dependen de aproximaciones de campo medio que tratan a los electrones como si se movieran a través de una nube promediada. Pero en los grupos de metales de transición como el FeMoCo, los electrones d están fuertemente correlacionados: sus movimientos están inextricablemente entrelazados a través de estados de espín multirreferenciales. Las aproximaciones clásicas fallan catastróficamente, prediciendo barreras de reacción con errores que superan las veinte kilocalorías por mol, ¡un margen de error que desvía las tasas de reacción por un factor de billones! Los algoritmos de Estimación de Fase Cuántica pueden resolver estas energías con una precisión química de una kilocaloría por mol. Sin embargo, ejecutar millones de puertas cuánticas coherentes requiere tasas de error lógico inferiores a diez a la menos quince. Sin códigos de superficie topológicos que protejan las frágiles superposiciones por debajo del umbral de tolerancia a fallos, el hardware cuántico de escala intermedia con ruido sucumbe a la decoherencia ambiental, colapsando el cálculo en ruido aleatorio antes de que se resuelva un solo enlace químico.',
- 'pullquote_es': '"No se puede medir un bit cuántico directamente sin colapsar su superposición; por lo tanto, el código de superficie topológico escucha como un director de coro: verifica si los qubits vecinos cantan en armonía sin preguntar jamás qué nota sostienen."',
- 'act2_analogy_es': 'Imagina a una directora escuchando a un coro sinfónico masivo. Si ella pide a los cantantes individuales que griten sus notas, destruye la delicada interpretación musical. En su lugar, cierra los ojos y escucha únicamente si las voces vecinas están cantando en armonía. Si dos voces chocan, ella detecta la discordancia sin necesidad de saber qué nota específica sostiene cada cantante, permitiendo que el ensamble corrija los errores mientras la música continúa sin interrupciones.',
- 'act2_plain_primer_es': 'Veamos cómo nuestras dos perillas de ajuste hacen que la corrección de errores cuánticos funcione en la práctica. La primera perilla es la Distancia del Código de Superficie. Piensa en esta perilla como el aumento del tamaño de una malla protectora. Una distancia de código mayor distribuye una sola pieza de información cuántica a través de cientos de qubits auxiliares en una cuadrícula. Para causar un error lógico incorregible, el ruido aleatorio debe afectar cerca de la mitad de los qubits en una ruta de lado a lado del tablero para confundir al decodificador, un evento exponencialmente improbable conforme crece la cuadrícula. La segunda perilla es la Tasa de Error de Puerta Física, que representa el ruido bruto del hardware del procesador cuántico. Cuando el error del hardware se sitúa por debajo del umbral crítico del uno por ciento, aumentar la distancia del código reduce los errores lógicos en billones de veces. Pero si el ruido físico sube por encima de ese umbral, los errores se multiplican más rápido de lo que los qubits auxiliares pueden detectarlos, provocando el fallo de toda la memoria cuántica.',
- 'act2_intuition_es': "En la computación clásica, se protege un bit contra los rayos cósmicos copiándolo (0 -> 000) y realizando una votación mayoritaria. En la mecánica cuántica, el Teorema de No Clonación prohíbe copiar un estado desconocido alpha|0> + beta|1>, y medir un qubit destruye su fase. ¿Cómo resuelve esto el código de superficie rotado de Kitaev? En una rejilla rotada d x d de código de superficie, los qubits de datos se ubican en los vértices mientras que los qubits auxiliares de \'síndrome\' ocupan caras alternadas del tablero (más losetas de frontera de dos cuerpos), midiendo productos de paridad tipo X (A_s) y tipo Z (B_p) sobre los qubits vecinos. Debido a que cada verificación X comparte un número par (0 o 2) de qubits con cada verificación Z, ambos operadores conmutan ([A_s, B_p] = 0). Esto significa que los qubits de síndrome señalan los extremos de cadenas de errores X y Z sin obtener información sobre el estado lógico codificado en toda la hoja. Bajo el modelo ilustrativo con p_th ≈ 1%, un error lógico requiere al menos (d+1)/2 fallos físicos a lo largo de una ruta de longitud d entre fronteras para que la corrección del decodificador complete la cadena, dando p_L ≈ 0.03 (p / p_th)^((d+1)/2). Simuladores de estabilizadores de código abierto y alta velocidad como quantumlib/Stim (https://github.com/quantumlib/Stim, DOI 10.22331/q-2021-07-06-497) simulan estos ciclos de medición de síndrome en laptops convencionales; las referencias del folio fueron verificadas en el índice de citas Scite (DOI 10.1162/qss_a_00146).",
- 'act2_deepening_es': 'La mecánica profunda de la corrección de errores cuánticos tolerante a fallos se basa en la teoría de grafos para la decodificación de síndromes y el trenzado no abeliano topológico. Siempre que un error de Pauli físico afecta a un qubit de datos, invierte el signo de las mediciones del estabilizador adyacente de más uno a menos uno, creando un par de defectos puntuales llamados excitaciones de síndrome. Los algoritmos de Emparejamiento Perfecto de Peso Mínimo (MWPM), como el algoritmo Blossom de Kolmogorov implementado en Stim, emparejan estos defectos de síndrome a través del espacio y el tiempo para inferir la ruta de error más probable. Crucialmente, el código de superficie es planar y topológicamente no trivial: los operadores lógicos X_L y Z_L corresponden a cadenas no contraíbles de operadores de Pauli que se extienden desde un límite físico del chip hasta el límite opuesto. Un error lógico ocurre cuando los fallos físicos y la corrección que elige el decodificador forman juntos una cadena de un límite al otro, lo que pueden causar cerca de d/2 fallos mal ubicados. Al sintetizar estos qubits lógicos tolerantes a fallos con factorías de destilación de estados mágicos, los compiladores cuánticos preparan las compuertas T no Clifford necesarias para ejecutar circuitos profundos de Estimación de Fase Cuántica en Hamiltonianos de FeMoCo.',
- 'act4_human_ai_es': 'Al unir simuladores de estabilizadores de código abierto (https://github.com/quantumlib/Stim), SDKs cuánticos (https://github.com/Qiskit/qiskit, https://github.com/PennyLaneAI/pennylane, https://github.com/qutip/qutip) y motores de estructura electrónica (https://github.com/pyscf/pyscf) con decodificadores neuronales de IA y verificación de pruebas formales (https://github.com/anthropics/formal-math), un estudiante o investigador en cualquier parte del mundo puede diseñar circuitos cuánticos tolerantes a fallos que decodifiquen la fijación de nitrógeno de FeMoCo, electrolitos de baterías de estado sólido y estructuras metal-orgánicas para la captura de carbono.',
- 'act4_deepening_es': 'En la intersección de la física cuántica y la inteligencia artificial, los investigadores están desarrollando decodificadores neuronales de coincidencia de creencias y optimizadores de redes de tensores para agilizar los flujos de trabajo tolerantes a fallos. Las arquitecturas de aprendizaje automático entrenadas con millones de ejecuciones de estabilizadores de Stim decodifican síndromes de error en tiempos de submicrosegundos, manteniendo el ritmo de las frecuencias de reloj del hardware superconductor. Simultáneamente, paquetes de estructura electrónica como Molcas, PySCF y PennyLane construyen modelos de espacio activo —como el espacio de cincuenta y cuatro orbitales de FeMoCo seleccionado mediante ocupaciones de orbitales naturales por Reiher et al. (2017)—, manteniendo en cientos y no en miles los qubits lógicos de datos. Una pregunta abierta a largo plazo es si las simulaciones clásicas y cuánticas tolerantes a fallos podrán aclarar cómo ciertos complejos sintéticos de hierro y azufre activan el dinitrógeno en condiciones suaves. Como advierten Reiher et al. (2017), reemplazar directamente las plantas heterogéneas Haber–Bosch con catalizadores homogéneos sigue siendo poco realista hoy en día, aunque comprender el mecanismo podría orientar futuras investigaciones.',
- 'disc_body_es': 'La síntesis de la protección topológica (DOI 10.1103/PhysRevLett.100.013904) y el tunelamiento cuántico (DOI 10.1103/revmodphys.35.724) con circuitos de estabilizadores de código abierto de quantumlib/Stim y Hamiltonianos de espacio activo de pyscf/pyscf plantea la cuestión de los recursos para simular FeMoCo con precisión química en una máquina tolerante a fallos; no se ha ejecutado ninguna simulación de este tipo.',
+                'trenzado no abeliano y la simulación cuántica en PySCF podrían orientar algún '
+                'día la búsqueda de fertilizantes a temperatura ambiente.',
+ 'why_es': 'Gran parte del nitrógeno en tu ADN viene de fábricas a 450 °C alimentadas por '
+           'combustibles fósiles, pero una bacteria del suelo lo fija a temperatura ambiente; '
+           'el código de superficie actúa como quien dirige un coro y detecta desafinaciones sin '
+           'colapsar la nota.',
+ 'bridge_es': 'Los estabilizadores conmutativos [A_s, B_p] = 0 suprimen exponencialmente el error '
+              'lógico bajo el umbral modelo del 1%; las cifras para FeMoCo son metas de recursos.',
+ 'plain_es': 'Considera que la mitad del nitrógeno en nuestros cuerpos proviene de gigantescas '
+             'fábricas industriales que queman combustibles fósiles a cuatrocientos cincuenta '
+             'grados para producir fertilizantes. Sin embargo, bajo nuestros pies, diminutas '
+             'bacterias del suelo realizan esa misma tarea química a temperatura ambiente y sin '
+             'contaminar. La química busca entender esa receta natural, pero guardar a la vez el '
+             'estado cuántico completo de los electrones activos exige más números de los que '
+             'caben en cualquier supercomputadora clásica. Un procesador cuántico tolerante a '
+             'fallos quizá podría abordar ese cálculo porque representa estados entrelazados de '
+             'forma directa, pero sus bits físicos son muy frágiles frente al calor y al ruido. '
+             'La corrección de errores cuánticos enfrenta este límite agrupando cientos de bits '
+             'físicos en un tablero compartido que detecta fallas locales sin destruir el cálculo.',
+ 'deep_es': 'En el modelo ilustrativo con umbral p_th = 1% (Fowler et al. 2012 reportan 0.57%), '
+            'el primer deslizador ajusta la distancia impar d de la cuadrícula rotada (2d² − 1 '
+            'qubits en el parche desnudo y 2d² por celda asintótica) y el segundo varía el error '
+            'físico p_phys desde 0.0005 hasta 0.0150, cruzando p_th = 0.0100 donde la supresión '
+            'exponencial se invierte en amplificación de errores; la tercera lectura (≤ 1.0 '
+            'kcal/mol) es una meta fija de recursos para FeMoCo aún no ejecutada.',
+ 'act1_dropcap_es': 'En 1909, Fritz Haber y Robert Le Rossignol convirtieron nitrógeno e '
+                    'hidrógeno en amoniaco líquido en una mesa de laboratorio en Karlsruhe, y '
+                    'Carl Bosch pronto llevó ese reactor a escala industrial. El proceso aún '
+                    'exige cerca de cuatrocientos cincuenta grados Celsius y unas doscientas '
+                    'atmósferas. Hoy ese fertilizante sintético alimenta a casi la mitad de la '
+                    'humanidad, pero mantener esos hornos quema combustibles fósiles y libera '
+                    'cuantioso dióxido de carbono. Mientras tanto, en la tierra húmeda de '
+                    'cualquier jardín, bacterias simbióticas fijan nitrógeno a temperatura '
+                    'ambiente y presión normal mediante un cúmulo enzimático de hierro y '
+                    'molibdeno cuyos electrones se mueven acoplados, desbordando la memoria de '
+                    'las supercomputadoras clásicas.',
+ 'act1_body_es': 'Dentro de ese cofactor biológico, siete átomos de hierro y uno de molibdeno '
+                 'comparten docenas de electrones correlacionados a través de puentes de azufre. '
+                 'Representar de golpe el estado cuántico completo de cincuenta y cuatro a setenta '
+                 'y seis orbitales espaciales exige más amplitudes complejas de las que cabe '
+                 'guardar en memoria clásica. En 2026, Huanchen Zhai y colegas rodearon ese muro '
+                 'al ordenar configuraciones en competencia y estimar de forma clásica la energía '
+                 'basal de un modelo de referencia del FeMoCo con precisión química (Science '
+                 'Advances, DOI 10.1126/sciadv.aeg7106). Ese avance calcula una energía estática '
+                 'de un modelo, no la ruta catalítica completa. Explorar si futuros procesadores '
+                 'cuánticos podrían seguir pasos de reacción extiende el efecto túnel del Folio '
+                 'P.05 (Löwdin 1963, DOI 10.1103/revmodphys.35.724) y la topología del Folio P.10 '
+                 '(Haldane y Raghu 2008, DOI 10.1103/PhysRevLett.100.013904) hacia códigos de '
+                 'superficie tolerantes a fallos (Fowler et al. 2012, DOI '
+                 '10.1103/PhysRevA.86.032324; Reiher et al. 2017, DOI 10.1073/pnas.1619152114).',
+ 'act1_stakes_es': 'Desde los primeros reactores de amoniaco hasta la teoría moderna del funcional '
+                   'de la densidad, la química computacional choca con un muro cuando los '
+                   'electrones se correlacionan con fuerza. Las aproximaciones clásicas habituales '
+                   'tratan a cada electrón como si viajara por una nube promedio. En cúmulos '
+                   'polimetálicos de hierro y azufre, sin embargo, los electrones abiertos se '
+                   'acoplan en múltiples estados de espín donde los atajos de referencia única '
+                   'pueden desviar barreras de reacción por muchas kilocalorías por mol. La '
+                   'estimación de fase cuántica ofrece una vía teórica para acotar energías de '
+                   'espacio activo dentro de una kilocaloría por mol si millones de compuertas '
+                   'coherentes terminan sin fallos lógicos, lo que exige tasas de error por ronda '
+                   'muy inferiores a una parte en un billón bajo el umbral de ruido físico.',
+ 'pullquote_es': '"No se puede medir un bit cuántico directamente sin colapsar su superposición; '
+                 'por eso el código de superficie escucha como quien dirige un coro: comprueba si '
+                 'las voces vecinas cantan afinadas sin preguntar qué nota sostiene cada una."',
+ 'act2_analogy_es': 'Quien dirige un gran coro sinfónico no puede detener el concierto para pedir '
+                    'que cada cantante grite su nota a solas sin arruinar la obra. En cambio, '
+                    'escucha si las voces vecinas mantienen la afinación entre sí. Cuando dos '
+                    'voces contiguas chocan, detecta dónde se rompió la armonía sin averiguar qué '
+                    'nota particular canta cada persona, y el conjunto corrige el desliz sobre la '
+                    'marcha. Dónde termina la analogía: las mediciones reales de estabilizadores '
+                    'usan compuertas físicas de dos qubits y lecturas auxiliares que también '
+                    'introducen ruido, por lo que hay que repetir rondas en espacio y tiempo y '
+                    'mantener el error físico bajo el umbral para no amplificar las fallas.',
+ 'act2_plain_primer_es': 'El tablero ilustrativo de abajo responde a dos controles. Distancia del '
+                         'Código de Superficie fija el lado impar del tablero, repartiendo un '
+                         'qubit lógico en una malla mayor de qubits de datos y auxiliares para '
+                         'que una cadena incorregible exija más fallas alineadas de borde a borde. '
+                         'Error de Compuerta Física ajusta el ruido del hardware frente al umbral '
+                         'didáctico del uno por ciento: por debajo del uno por ciento, agrandar '
+                         'la red reduce el error lógico de forma exponencial; por encima, agrandar '
+                         'la red amplifica el error hasta el tope aleatorio del cincuenta por ciento.',
+ 'act2_intuition_es': 'La memoria clásica protege un bit copiándolo (0 -> 000), mientras que la '
+                      'regla de no clonación cuántica impide copiar alpha|0> + beta|1> y medirlo '
+                      'destruye su fase. En un parche planar rotado de distancia impar d × d, d² '
+                      'qubits de datos ocupan los vértices y d² − 1 qubits de síndrome ocupan '
+                      'cuadros interiores alternados de cuatro cuerpos y losetas de borde de paridad '
+                      'opuesta de dos cuerpos: (d² − 1)/2 miden estrellas X (A_s) y (d² − 1)/2 '
+                      'plaquetas Z (B_p). Cada A_s comparte 0 o 2 qubits con cada B_p, así que '
+                      'conmutan por pares ([A_s, B_p] = 0) con rango GF(2) igual a d² − 1 (728 '
+                      'chequeos independientes sobre 729 qubits de datos en d = 27), dejando k = 1 '
+                      'qubit lógico de peso mínimo d y radio de corrección t = (d − 1)/2 = 13 '
+                      '(skills/physics/p11/verify_p11_surface_code_femoco.py). El parche desnudo '
+                      'suma 2d² − 1 = 1,457 qubits físicos; el deslizador imprime la celda '
+                      'asintótica 2d² = 1,458 (con una ranura de ruteo; un esquema ilustrativo '
+                      'supuesto de 114 + 180 = 294 celdas suma 428,652 qubits). La ley '
+                      'p_L = 0.03 (p_phys / p_th)^((d+1)/2) '
+                      'usa un umbral didáctico p_th = 0.01 (Fowler et al. 2012, DOI '
+                      '10.1103/PhysRevA.86.032324, reportan p_th ≈ 0.57%) con tope físico en 0.50 '
+                      'sobre p_th. La lectura 3 (≤ 1.0 kcal/mol) es texto fijo que indica la meta '
+                      'de precisión química de Reiher et al. (2017, DOI 10.1073/pnas.1619152114), '
+                      'no un resultado calculado. Simuladores abiertos como quantumlib/Stim '
+                      '(https://github.com/quantumlib/Stim, DOI 10.22331/q-2021-07-06-497) ensayan '
+                      'rondas de síndrome y las citas se revisaron en Scite (DOI 10.1162/qss_a_00146).',
+ 'act2_deepening_es': 'La decodificación de síndromes convierte fallas físicas en un problema de '
+                      'emparejamiento sobre un grafo espacio-temporal. Cuando un error de Pauli X '
+                      'o Z golpea un qubit interior, invierte el signo de dos estabilizadores '
+                      'vecinos de más uno a menos uno y marca solo los extremos de la cadena de '
+                      'error. Algoritmos de emparejamiento perfecto de peso mínimo unen esos '
+                      'defectos a lo largo del espacio y de rondas repetidas. Los operadores '
+                      'lógicos X_L y Z_L cruzan bordes opuestos con peso mínimo d, de modo que '
+                      'hasta (d − 1)/2 fallas son corregibles y (d + 1)/2 fallas alineadas pueden '
+                      'completar un cruce lógico, mientras las factorías de estados mágicos aportan '
+                      'las compuertas T no Clifford de las estimaciones químicas.',
+ 'act4_human_ai_es': 'Simuladores abiertos (https://github.com/quantumlib/Stim), '
+                     'SDKs (https://github.com/Qiskit/qiskit, '
+                     'https://github.com/PennyLaneAI/pennylane) y motores cuánticos '
+                     '(https://github.com/pyscf/pyscf) permiten auditar en una laptop '
+                     'Hamiltonianos activos y presupuestos de síndrome.',
+ 'act4_deepening_es': 'Investigaciones recientes acotan ambos lados de esa brecha de recursos. En '
+                      'decodificación, algoritmos rápidos entrenados con millones de muestras de '
+                      'Stim procesan síndromes cerca del ritmo de reloj superconductor, mientras '
+                      'experimentos prueban memorias lógicas bajo el umbral (Google Quantum AI y '
+                      'colaboradores, 2025). En química cuántica, métodos clásicos de cúmulos '
+                      'acoplados y redes tensoriales (Zhai et al., 2026) alcanzan '
+                      'precisión química en la energía basal de un modelo del FeMoCo, y espacios '
+                      'activos compactos como el de cincuenta y cuatro orbitales de Reiher et al. '
+                      '(2017) mantienen los qubits lógicos de datos en cientos junto a factorías '
+                      'de destilación. Como advierten Reiher et al. (2017), sustituir plantas '
+                      'Haber–Bosch con catalizadores homogéneos sigue siendo poco realista hoy, '
+                      'aunque entender el mecanismo podría orientar futuros catalizadores.',
+ 'disc_body_es': 'La síntesis de la protección topológica (DOI 10.1103/PhysRevLett.100.013904) y '
+                 'el efecto túnel cuántico (DOI 10.1103/revmodphys.35.724) con circuitos abiertos '
+                 'de quantumlib/Stim y Hamiltonianos de espacio activo en pyscf/pyscf enmarca qué '
+                 'recursos exigiría simular FeMoCo con precisión química; no se ha ejecutado tal '
+                 'simulación tolerante a fallos.',
  'steps_es': [
-     'Etapa 1 (El Muro Clásico a los 50 electrones entrelazados): El cofactor de hierro-molibdeno de la nitrogenasa, FeMoCo ([Fe7MoS9C]), posee electrones de orbitales d fuertemente correlacionados cuyo espacio de Hilbert 2^N es demasiado grande para que una supercomputadora clásica lo guarde completo.',
-     'Etapa 2 (Estabilizadores de Paridad de Armonía Coral en Stim, continuación P.10): Un código de superficie rotado de distancia d = 27 mide verificaciones de paridad conmutantes de estrella A_s = ∏ X_i y de plaqueta B_p = ∏ Z_i ([A_s, B_p] = 0) en quantumlib/Stim de código abierto sin colapsar la superposición lógica.',
-     'Etapa 3 (Supresión Exponencial por debajo del umbral p_th ≈ 1%): Cuando el error de compuerta física p = 0.001 se sitúa 10 veces por debajo del umbral p_th = 0.01, cada incremento de +2 en la distancia del código reduce la tasa de error lógico p_L ≈ 0.03 (p / p_th)^((d+1)/2) en otro factor de 10, alcanzando 3 × 10⁻¹⁶.',
-     'Etapa 4 (Meta propuesta de Estimación de Fase Cuántica para FeMoCo): Las estimaciones de recursos plantean cómo las factorías de compuertas T tolerantes a fallos y los circuitos QPE junto con herramientas abiertas como PennyLane y PySCF podrían apuntar algún día a energías de espacio activo de FeMoCo con precisión química (≤ 1.0 kcal/mol); no se ha ejecutado tal simulación.',
+     'Etapa 1 (El muro de memoria clásica en FeMoCo): El cofactor FeMoCo ([Fe7MoS9C]) acopla '
+     'electrones d correlacionados cuyo vector completo de espacio activo rebasa la RAM clásica.',
+     'Etapa 2 (Estabilizadores rotados y rango GF(2), continuación P.10): Un parche rotado d = 27 '
+     'reúne 729 qubits de datos y 728 chequeos X/Z conmutantes ([A_s, B_p] = 0; parche 2d² − 1 = '
+     '1,457; celda 2d² = 1,458) en torno a 1 qubit lógico.',
+     'Etapa 3 (Supresión exponencial bajo p_th = 1%): Con la ley ilustrativa p_L = 0.03 '
+     '(p / p_th)^((d+1)/2) (Fowler et al. 2012 reportan 0.57%), p = 0.001 en d = 27 da p_L = '
+     '3.0 × 10⁻¹⁶/ciclo; sobre p_th = 0.01 crecer d puede amplificar el error.',
+     'Etapa 4 (Meta propuesta de recursos QPE para FeMoCo): Los estudios de recursos estiman cómo '
+     'celdas lógicas y factorías T junto a PySCF apuntarían a ≤ 1.0 kcal/mol (lectura fija de meta; '
+     'simulación no ejecutada).',
  ],
  'rules_es': [
-     'Verificar que todos los estabilizadores X de estrella A_s y los estabilizadores Z de plaqueta B_p conmuten por pares ([A_s, B_p] = 0) a través de los límites de superposición de 2 nodos.',
-     'Evaluar la tasa de error lógico por ronda de síndrome p_L = 0.03 * (p_phys / p_th)^((d + 1) / 2) con un umbral p_th = 0.01 y requerir p_L < 1e-12 para circuitos QPE profundos.',
-     'Estimar la huella de qubits físicos N_phys = 2 * d^2 * N_logical, incluyendo las factorías de destilación de estados mágicos para la precisión química de FeMoCo [Fe7MoS9C] (<= 1.0 kcal/mol).',
+     'Comprobar en la red planar rotada d × d (d impar) que los (d² − 1)/2 estabilizadores X y '
+     '(d² − 1)/2 estabilizadores Z conmutan por pares ([A_s, B_p] = 0) con rango GF(2) igual a '
+     'd² − 1, codificando k = 1 qubit lógico de distancia d.',
+     'Evaluar p_L = min(0.5, 0.03 * (p_phys / p_th)^((d + 1) // 2)) con p_th = 0.01 didáctico '
+     '(indicando el umbral 0.57% de Fowler et al. 2012) y exigir p_L < 1e-12 para circuitos QPE '
+     'que algún día se intenten.',
+     'Indicar que 2d² (1,458 en d = 27) es la celda unitaria asintótica junto al parche rotado '
+     'desnudo 2d² − 1 (1,457), y que ≤ 1.0 kcal/mol es una lectura fija de meta no ejecutada.',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Distancia d del Código de Superficie): Desplaza la Distancia d del Código de Superficie de 5 hasta 27. Observa cómo la tasa de error lógico p_L cae a través de 11 órdenes de magnitud, de 3.0 × 10⁻⁵ hasta 3.0 × 10⁻¹⁶ por ciclo.',
-     'Experimento 2 (Error de Compuerta Física p_phys): Varía el Error de Compuerta Física p_phys hacia el umbral del 1%. Observa cómo el cruce de p_th = 0.01 cambia el código de superficie de una supresión exponencial de errores a una amplificación de errores.',
-     'Experimento 3 (Puente Interactivo Cuántico · WEF ⚛): Haz clic en [⚛ Quantum · WEF] en la barra de herramientas SVG para inspeccionar la esfera de Bloch |ψ⟩ en 3D en tiempo real, el tablero de ajedrez de estabilizadores de Stim y la cinta de transferencia de energía catalítica N≡N de FeMoCo.',
+     'Experimento 1 (Escala con la distancia d bajo el umbral): Con p_phys = 0.0010, arrastra d de '
+     '5 a 27. Observa cómo p_L baja 11 órdenes de magnitud (3.0 × 10⁻⁵ a 3.0 × 10⁻¹⁶ por ciclo) '
+     'mientras la celda 2d² pasa de 50 a 1,458 (parche rotado 2d² − 1: 49 a 1,457).',
+     'Experimento 2 (Cruce del umbral modelo p_th = 0.01): Varía p_phys desde 0.0005 cruzando '
+     'p_th = 0.0100 hasta 0.0150. En p = 0.0100, p_L queda en 3.0 × 10⁻² para todo d; sobre 0.0100, '
+     'subir d amplifica el error hacia el tope 0.50.',
+     'Experimento 3 (Reto 3×3 y frontera de meta fija): En la cuadrícula jugable 3×3 de arriba, '
+     'elige Error X y pulsa Corregir Error, luego compara un error aislado con la diagonal de 3 '
+     'qubits (q1, q5, q9) que produce un fallo lógico silencioso, y nota que la Lectura 3 '
+     '(≤ 1.0 kcal/mol) es una meta fija aún no simulada.',
  ],
  'distill_diagram_es': {
-     'analogy_title': 'Director de coro escuchando la armonía',
-     'analogy_sub': 'Detecta disonancias vocales sin obligar a los cantantes a revelar sus notas',
+     'analogy_title': 'Dirección coral que escucha la afinación vecina',
+     'analogy_sub': 'Detecta choques locales de tono sin pedir a cada voz su nota',
      'force_a_title': 'Distancia d del Código de Superficie',
-     'force_a_sub': 'Multiplica las verificaciones redundantes y alarga las rutas de las cadenas de error',
+     'force_a_sub': 'Amplía la red d × d para exigir (d+1)/2 fallas por cadena lógica',
      'force_b_title': 'Error de Compuerta Física p_phys',
-     'force_b_sub': 'Introduce ruido térmico y de control de hardware por compuerta',
-     'threshold_title': 'Umbral Modelo del Código de Superficie p_th ≈ 1%',
-     'threshold_pass': 'Supresión exponencial de errores hasta 10⁻¹⁶ por ciclo',
-     'threshold_fail': 'El ruido cae en cascada más rápido que las verificaciones, corrompiendo el estado cuántico',
+     'force_b_sub': 'Ruido por ronda evaluado desde 0.05% cruzando 1% hasta 1.5%',
+     'threshold_title': 'Umbral Modelo p_th = 1% (Fowler 2012: 0.57%)',
+     'threshold_pass': 'Bajo p_th: supresión exponencial (3.0 × 10⁻¹⁶ en d = 27, p = 0.1%)',
+     'threshold_fail': 'Sobre p_th: mayor d amplifica el error lógico hasta el tope 0.50',
  },
  'sidenote_1_es': {
-     'kicker': 'NOTA LATERAL P.11-A · ANALOGÍA INTERDISCIPLINARIA · TRENZAS CELTAS Y LA VERIFICACIÓN DEL CORO SINFÓNICO',
-     'body': '¿Cómo se repara un bit cuántico ruidoso si observarlo destruye su superposición? ¡Es como un director de coro que escucha si dos cantantes están afinados (paridad Z_1 Z_2 = +1) sin preguntar qué nota está cantando cada uno, o como hacer un nudo en una trenza celta que no se puede desatar con un ligero movimiento!',
+     'kicker': 'NOTA LATERAL P.11-A · PARCHE ROTADO (2d² − 1) FRENTE A CELDA (2d²)',
+     'body': 'Un parche planar rotado de distancia impar reúne d² qubits de datos y d² − 1 '
+             'auxiliares de síndrome (2d² − 1 = 1,457 en d = 27); las tablas de recursos redondean '
+             'cada celda a 2d² = 1,458 al incluir una ranura de ruteo.',
  },
  'sidenote_2_es': {
-     'kicker': 'NOTA LATERAL P.11-B · ECOSISTEMA CUÁNTICO DE CÓDIGO ABIERTO · STIM, QISKIT, PENNYLANE Y PYSCF',
-     'body': 'Hoy en día, cualquier persona puede simular millones de ciclos de estabilizadores de código de superficie en una laptop utilizando quantumlib/Stim de código abierto de Craig Gidney, compilar circuitos en Qiskit/qiskit y PennyLaneAI/pennylane, y construir Hamiltonianos moleculares en pyscf/pyscf.',
+     'kicker': 'NOTA LATERAL P.11-B · ECOSISTEMA ABIERTO · STIM Y PYSCF',
+     'body': 'Los grupos ensayan rondas de estabilizadores en laptops con quantumlib/Stim de '
+             'Craig Gidney y arman integrales de espacio activo en pyscf/pyscf antes de que '
+             'exista una máquina tolerante a fallos.',
  },
 }

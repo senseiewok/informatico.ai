@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Plain headlines for the 74 essays a first-time reader meets on a card (magazine pass, phase 3, 2026-11-28).
+"""Plain headlines for the 83 essays a first-time reader meets on a card (magazine pass, phase 3, 2026-11-28).
 
-One entry per essay: 60 pillar essays (E, A, P, M), 6 open-problem essays (B) and 8 toolbox guides (X). The
+One entry per essay: 69 pillar essays (E, A, P, M), 6 open-problem essays (B) and 8 toolbox guides (X). The
 classics, the Time & Gravity steps and the cross-scale essays keep their own titles and have no entry here.
 
 Each entry holds four fields:
@@ -279,15 +279,21 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "La compuerta celular que funciona como un motor pequeño",
         "support_en": "The cell operates this gate like a tiny motor that runs on chemical fuel.",
         "support_es": (
-            "imagina una compuerta microscópica en la pared de una célula que deja pasar sales minerales indispensables.",
-            "Esta compuerta funciona exactamente como un motor pequeño con una cadena de bicicleta.",
+            "Imagina una compuerta microscópica en la pared de una célula que deja pasar sales minerales indispensables.",
+            "Esta compuerta funciona como un motor pequeño que consume combustible químico.",
         ),
     },
     "p02": {
         "headline_en": "Tiny hairs that coordinate without nerves",
         "headline_es": "Pelitos diminutos que se coordinan sin nervios",
-        "support_en": "Because these tiny hairs have no nerves connecting them, they coordinate purely through the liquid between them.",
-        "support_es": "Estos pelitos no tienen cables ni nervios que los dirijan; se coordinan únicamente a través del líquido que los rodea.",
+        "support_en": (
+            "Millions of microscopic hairs line our breathing passages like a living carpet whose job is to sweep dust and debris up toward the throat.",
+            "No nerve connects them. When one hair pushes water during its power stroke, that small wake nudges nearby hairs to follow a split second later.",
+        ),
+        "support_es": (
+            "Millones de pelitos microscópicos cubren nuestras vías respiratorias como una alfombra viva.",
+            "Ningún nervio conecta un pelito con otro. Cuando uno empuja el agua, su pequeña corriente invita al vecino a seguirlo.",
+        ),
     },
     "p03": {
         "headline_en": "Mucus as a dense, tangled fishing net",
@@ -296,12 +302,15 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "imagina que el moco protector es como una red de pescar enredada.",
     },
     "p04": {
-        "headline_en": "The airway surface as a mattress and a blanket",
-        "headline_es": "Las vías respiratorias: un colchón bajo una sábana",
-        "support_en": "To visualize the airway surface, imagine a springy memory-foam mattress covered by a soft blanket.",
+        "headline_en": "How an airway brush resists overlying mucus",
+        "headline_es": "Cómo un cepillo en las vías resiste al moco",
+        "support_en": (
+            "Your airways clear dust and microbes by riding a slippery mucus layer atop microscopic beating hairs called cilia.",
+            "Water stays inside the tethered brush as long as its own osmotic swelling resists the overlying mucus gel.",
+        ),
         "support_es": (
-            "imagina un colchón de resortes muy firme (el cepillo de moléculas protectoras ancladas a las células) sosteniendo una sábana ligera (el moco que atrapa polvo).",
-            "En nuestras vías respiratorias, esta fuerza define una batalla vital entre dos geles.",
+            "Tus vías respiratorias limpian polvo y microbios deslizando una capa de moco sobre vellos microscópicos llamados cilios.",
+            "El agua se queda dentro del cepillo anclado mientras su propia presión osmótica resiste el empuje del gel de moco superior.",
         ),
     },
     "p05": {
@@ -313,14 +322,26 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "p06": {
         "headline_en": "The garden hose that glides through bamboo",
         "headline_es": "La manguera que se desliza entre los bambúes",
-        "support_en": "But if you carry a fifty-foot flexible garden hose and pull it along its length, it glides through the exact same bamboo grove with ease.",
-        "support_es": "la manguera se desliza sin esfuerzo entre los mismos bambúes, doblando alrededor de cada obstáculo y siguiendo su propia trayectoria.",
+        "support_en": (
+            "Picture walking into a dense bamboo grove with two tools.",
+            "Now pull a fifty-foot flexible garden hose along its own length, letting it bend around every stalk and follow the trail of its leading end straight through the grove.",
+        ),
+        "support_es": (
+            "Imagina entrar a un bosque tupido de bambú con dos herramientas.",
+            "Ahora jala una manguera de jardín flexible de quince metros a lo largo, dejando que rodee cada tallo y siga el rastro de su punta hasta cruzar el bosque.",
+        ),
     },
     "p07": {
         "headline_en": "Why race cars stick to the road",
         "headline_es": "Por qué un auto de carreras se pega al suelo",
-        "support_en": "Fast-moving air creates low pressure, creating a strong suction that pulls the tires firmly into the asphalt.",
-        "support_es": "Cuando el aire viaja más rápido, su presión cae en picada y crea una poderosa succión que pega las llantas al suelo.",
+        "support_en": (
+            "Think of a modern race car as an upside-down airplane that hugs the highway.",
+            "Fast-moving air creates low pressure, pulling the tires firmly into the asphalt.",
+        ),
+        "support_es": (
+            "Imagina un auto de carreras moderno como un avión que vuela de cabeza sobre el asfalto.",
+            "El aire rápido baja su presión y crea succión que pega las llantas al pavimento.",
+        ),
     },
     "p08": {
         "headline_en": "The color that changes as you walk past",
@@ -335,10 +356,10 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "la punta emite un hilo finísimo que se divide en gotas de tamaño casi uniforme.",
     },
     "p10": {
-        "headline_en": "A one-way highway for light",
-        "headline_es": "Una autopista de un solo sentido para la luz",
-        "support_en": "Topological photonics solves this by creating an absolute one-way highway for light.",
-        "support_es": "La fotónica topológica resuelve este obstáculo creando una autopista absoluta de un solo sentido para las ondas de luz.",
+        "headline_en": "A one-way channel for light",
+        "headline_es": "Un canal de un solo sentido para la luz",
+        "support_en": "Topological photonics addresses this by building a one-way boundary channel for light.",
+        "support_es": "La fotónica topológica aborda este límite creando un canal de borde en un solo sentido para la luz.",
     },
     "p11": {
         "headline_en": "The soil microbes that make fertilizer gently",
@@ -440,7 +461,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "When you want zero mistakes, you must skip neighbors and pick letters that do not overlap at the receiver.",
         "support_es": (
             "Imagina un canal ruidoso donde cada letra enviada puede confundirse con sus letras vecinas.",
-            "Si desean transmitir sin un solo error, deben evitar vecinos contiguos.",
+            "Si deseas transmitir sin un solo error, debes evitar vecinos contiguos.",
         ),
     },
     "m14": {
@@ -512,8 +533,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "Descartar el ruido de los sensores, conservar la física",
         "support_en": "The core challenge of physics discovery is separating real nature from sensor clutter.",
         "support_es": (
-            "que representan el ruido eléctrico de los sensores",
-            "De este modo, el algoritmo descarta el ruido engañoso y conserva únicamente las ecuaciones fundamentales del fluido",
+            "mientras el ruido eléctrico de los sensores, la temperatura y la vibración agregan estática a cada lectura",
+            "De este modo, el algoritmo descarta el ruido engañoso y conserva solo los términos fundamentales del fluido",
         ),
     },
     "b06": {

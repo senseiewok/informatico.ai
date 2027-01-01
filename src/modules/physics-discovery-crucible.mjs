@@ -25,7 +25,7 @@ const REGIMES = {
 import numpy as np
 import pysindy as ps
 
-# Candidate operator library: [1, u, u_x, u*u_x, u_xx, u^3]
+# Candidate operator library: [1, u, -u*u_x, nu*u_xx, u^2, u^3]
 optimizer = ps.STLSQ(threshold=0.05, alpha=1e-3)
 model = ps.SINDy(optimizer=optimizer)
 # Recovers u_t = -1.00 * u * u_x + 0.10 * u_xx`,
@@ -94,11 +94,11 @@ theorem sm_hypercharge_cubic_anomaly_zero :
 import math
 L, c, chi = 128, 0.5, 64
 s_vn = (c / 6.0) * math.log(L) + 0.4785
-assert s_vn <= math.log(chi)  # MPS area-law bond dimension verified`,
+assert s_vn <= math.log(chi)  # MPS area-law bond dimension checked`,
   },
   scite_gate: {
     name: "Scite + Crossref · Section-Weighted Citation Polarity & Retraction Gate",
-    exactLaw: "P_scite = (N_supp − w_c·N_cont)/(N_total + 1) ≥ 0,  R_retract = 0  (63/63 DOIs Verified)",
+    exactLaw: "P_scite = (N_supp − w_c·N_cont)/(N_total + 1) ≥ 0,  R_retract = 0  (83/83 Essays Checked)",
     overfitLaw: "Unverified citation claim or contrasting methods exceedance (SCITE-TALLY-MISMATCH)",
     underfitLaw: "Unsourced static citation count without fetched_on timestamp (SCITE-UNSOURCED)",
     baseWeights: [0.01, 0.96, 0.84, 0.72, 0.02, 0.01],
@@ -110,12 +110,15 @@ assert s_vn <= math.log(chi)  # MPS area-law bond dimension verified`,
       [360, 49],
       [450, 48],
     ],
-    snippet: `# Deterministic Scite + Crossref Citation Gate (check_folio_citations.py + scite-batch)
-# Verifies all 48 Folios and 15 Radar Engines against Crossref and api.scite.ai
-python tools/check_folio_citations.py --offline --include-informatico
-# SUMMARY essays=88 fail=0 warn=0 unchecked=0 (15/15 Radar DOIs & 48/48 Folios Scite-verified)`,
+    snippet: `# Deterministic Scite + Crossref Citation Gate (check_folio_citations.py)
+# Checks all 83 Folio/Essay entries against data/folio-citations.cache.json
+python tools/check_folio_citations.py --offline
+# SUMMARY essays=83 fail=0 warn=0 unchecked=0`,
   },
 };
+
+const BOUNTY_LANG_LISTENERS = new WeakMap();
+const BOUNTY_LANG_OBSERVERS = new WeakMap();
 
 function mianChowlaSidon(limitN) {
   const n = Math.max(1, Math.round(limitN));
@@ -173,6 +176,12 @@ function bindBountyWorkbench(wb) {
   };
 
   const evaluateBountyState = () => {
+    const langAttr =
+      (typeof document !== "undefined" &&
+        document.documentElement &&
+        (document.documentElement.getAttribute("lang") || document.documentElement.lang)) ||
+      "en";
+    const es = String(langAttr).toLowerCase().startsWith("es");
     const p0 = s0 ? parseFloat(s0.value) : 0;
     const p1 = s1 ? parseFloat(s1.value) : 0;
     formatSliderVal(s0, v0);
@@ -222,7 +231,9 @@ function bindBountyWorkbench(wb) {
         ];
         stageRatios = [0.34, 0.34, 0.78, 0.34];
         stageLabels = [`>${mcLen} MC`, "Unbuilt", `≤${maxAllowed}`, "Gap"];
-        captionOverride = `Open Search Gap (B01) — Greedy Mian–Chowla builds ${mcLen} marks at N = ${nInt}; |A| = ${kInt} is not constructed here (< ${bound.toFixed(4)} upper bound).`;
+        captionOverride = es
+          ? `Brecha Abierta (${slug.toUpperCase()}) — Mian–Chowla construye ${mcLen} marcas en N = ${nInt}; |A| = ${kInt} no se construye aquí (< ${bound.toFixed(4)}).`
+          : `Open Search Gap (B01) — Greedy Mian–Chowla builds ${mcLen} marks at N = ${nInt}; |A| = ${kInt} is not constructed here (< ${bound.toFixed(4)} upper bound).`;
       } else {
         pass = false;
         alertBox = true;
@@ -377,7 +388,7 @@ function bindBountyWorkbench(wb) {
         `${thrustH.toFixed(2)} kN (f/L = ${fOverL.toFixed(3)} · 0 kg rebar)`,
         `${qNet.toFixed(1)} W/m² (≥ 80.0 W/m² target)`,
         `${dT.toFixed(1)} °C (≤ −4.5 °C benchmark)`,
-        pass ? "PASS · ZERO-REBAR + SUB-AMBIENT" : "ALERT · THRUST / COOLING BREACH",
+        pass ? "PASS · MODEL ZERO-REBAR + SUB-AMBIENT" : "ALERT · THRUST / COOLING BREACH",
       ];
       stageRatios = [
         0.94,
@@ -428,45 +439,59 @@ function bindBountyWorkbench(wb) {
       const mseC3 = 8.4e-3 + p0 * p0;
       const mseC6 = 1.2e-6 + p0 * p0 * 0.05;
       const mseC11 = 1.15e-6 + p0 * p0 * 0.049;
-      const mdlC3 = 0.5 * nSamples * Math.log(Math.max(mseC3, 1e-12)) + mdlPenalty * 3;
-      const mdlC6 = 0.5 * nSamples * Math.log(Math.max(mseC6, 1e-12)) + mdlPenalty * 6;
-      const mdlC11 = 0.5 * nSamples * Math.log(Math.max(mseC11, 1e-12)) + mdlPenalty * 11;
+      const mdlC3 = Math.round((0.5 * nSamples * Math.log(Math.max(mseC3, 1e-12)) + mdlPenalty * 3) * 1e4) / 1e4;
+      const mdlC6 = Math.round((0.5 * nSamples * Math.log(Math.max(mseC6, 1e-12)) + mdlPenalty * 6) * 1e4) / 1e4;
+      const mdlC11 = Math.round((0.5 * nSamples * Math.log(Math.max(mseC11, 1e-12)) + mdlPenalty * 11) * 1e4) / 1e4;
       const paretoOptimal = mdlC6 <= mdlC3 && mdlC6 <= mdlC11;
 
       pass = exactSupport && paretoOptimal;
       const activeCount = activeTerms.length;
       const bestIsC3 = mdlC3 <= mdlC6 && mdlC3 <= mdlC11;
-      const selectedC = underfit ? 3 : overfit ? 11 : !paretoOptimal ? (bestIsC3 ? 3 : 11) : 6;
+      const selectedC = paretoOptimal ? 6 : bestIsC3 ? 3 : 11;
       const mdl = selectedC === 3 ? mdlC3 : selectedC === 11 ? mdlC11 : mdlC6;
       const fmtMdl = (v, d) => (v < 0 ? `−${Math.abs(v).toFixed(d)}` : v.toFixed(d));
       const termsStr = `[${activeTerms.map((t) => `'${t}'`).join(", ")}]`;
       out = [
         underfit
-          ? `${termsStr} (${activeCount} / 6 active · UNDERFIT)`
+          ? es
+            ? `${termsStr} (${activeCount} / 6 activos · SUBAJUSTE)`
+            : `${termsStr} (${activeCount} / 6 active · UNDERFIT)`
           : overfit
-          ? `${termsStr} (${activeCount} / 6 · OVERFIT)`
+          ? es
+            ? `${termsStr} (${activeCount} / 6 · SOBREAJUSTE)`
+            : `${termsStr} (${activeCount} / 6 · OVERFIT)`
+          : es
+          ? "['u*u_x', 'u_xx'] (2 / 6 activos)"
           : "['u*u_x', 'u_xx'] (2 / 6 active)",
-        underfit
-          ? "u_t = −1.00 u·u_x (viscous term pruned)"
-          : overfit
-          ? "u_t = −u·u_x + 0.10 u_xx + spurious terms"
-          : !paretoOptimal
-          ? selectedC === 3
-            ? "u_t = −u·u_x (MDL favors C=3)"
-            : "u_t = −u·u_x + 0.10 u_xx + c·u³ (synthetic C=11 wins MDL)"
+        selectedC === 3
+          ? es
+            ? "u_t = −u·u_x (MDL elige C=3)"
+            : "u_t = −u·u_x (MDL favors C=3)"
+          : selectedC === 11
+          ? es
+            ? "u_t = −u·u_x + 0.10 u_xx + 0.005 u³ (C=11 sintético gana MDL)"
+            : "u_t = −u·u_x + 0.10 u_xx + 0.005 u³ (synthetic C=11 wins MDL)"
           : "u_t = −u·u_x + 0.10 u_xx",
         `${fmtMdl(mdl, 2)} nats (C_tree = ${selectedC})`,
         pass
-          ? "PASS · TARGET PDE SUPPORT"
+          ? es
+            ? "APROBADO · SOPORTE EDP OBJETIVO"
+            : "PASS · TARGET PDE SUPPORT"
           : underfit
-          ? "ALERT · UNDERFIT (ν u_xx PRUNED)"
+          ? es
+            ? "ALERTA · SUBAJUSTE (ν u_xx PODADO)"
+            : "ALERT · UNDERFIT (ν u_xx PRUNED)"
           : overfit
-          ? "ALERT · OVERFIT (SPURIOUS TERMS)"
+          ? es
+            ? "ALERTA · SOBREAJUSTE (TÉRMINOS ESPURIOS)"
+            : "ALERT · OVERFIT (SPURIOUS TERMS)"
+          : es
+          ? "ALERTA · RODILLA DE PARETO PERDIDA"
           : "ALERT · PARETO KNEE LOST",
       ];
       stageRatios = [
         0.94,
-        Math.max(0.28, 1.0 - p0 * 2.5),
+        !overfit ? Math.max(0.52, 1.0 - p0 * 1.8) : Math.max(0.24, 0.42 - Math.max(0.0, 0.25 * p0 - p1)),
         exactSupport ? 0.95 : 0.26,
         pass ? 0.96 : 0.24,
       ];
@@ -477,10 +502,10 @@ function bindBountyWorkbench(wb) {
         `${activeCount}/6 ops`,
       ];
 
-      // Update B.05 bespoke Domain Panel 1 elements
+      // Update B.05 bespoke Domain Panel 1 elements (operator bar baseline y = 236; u_xx = 0.10 spans 40 px to y = 196)
       const lamLine = wb.querySelector("[data-bw-b05-lambda]");
       if (lamLine) {
-        const ly = Math.round(258 - Math.min(0.20, p1) * 320);
+        const ly = Math.round(236 - Math.min(0.20, p1) * 400);
         lamLine.setAttribute("y1", String(ly));
         lamLine.setAttribute("y2", String(ly));
       }
@@ -499,11 +524,19 @@ function bindBountyWorkbench(wb) {
       const badge = wb.querySelector("[data-bw-b05-badge]");
       if (badge) {
         badge.textContent = pass
-          ? `STLSQ TARGET · {u·u_x, u_xx} · MDL = ${mdl.toFixed(1)}`
+          ? es
+            ? `OBJETIVO STLSQ · {u·u_x, u_xx} · MDL = ${mdl.toFixed(1)}`
+            : `STLSQ TARGET · {u·u_x, u_xx} · MDL = ${mdl.toFixed(1)}`
           : underfit
-          ? "UNDERFIT! λ > |ξ(u_xx)| PRUNED VISCOSITY"
+          ? es
+            ? "SUBAJUSTE · λ > |ξ(u_xx)| PODÓ LA VISCOSIDAD"
+            : "UNDERFIT! λ > |ξ(u_xx)| PRUNED VISCOSITY"
           : overfit
-          ? "OVERFIT! NOISE EXCEEDS λ SHEARS (SPURIOUS TERMS)"
+          ? es
+            ? "SOBREAJUSTE · EL RUIDO SUPERA EL CORTE λ"
+            : "OVERFIT! NOISE EXCEEDS λ SHEARS (SPURIOUS TERMS)"
+          : es
+          ? `ALERTA DE PARETO · MDL = ${mdl.toFixed(1)}`
           : `PARETO ALERT · MDL = ${mdl.toFixed(1)}`;
         badge.setAttribute("fill", pass ? "var(--tp-verdigris)" : "var(--tp-minium)");
       }
@@ -630,7 +663,11 @@ function bindBountyWorkbench(wb) {
         caption.textContent = captionOverride;
       } else {
         caption.textContent = pass
-          ? `Certified Benchmark Regime (${slug.toUpperCase()}) — All 4 stage invariants satisfied (${out[3]}).`
+          ? es
+            ? `Régimen de Referencia (${slug.toUpperCase()}) — Cotas del banco cumplidas (${out[3]}).`
+            : `Benchmark Regime (${slug.toUpperCase()}) — Target benchmark bounds satisfied (${out[3]}).`
+          : es
+          ? `Violación Contrafactual de Umbral (${slug.toUpperCase()}) — Cota incumplida (${out[3]}).`
           : `Counterfactual Boundary Violation (${slug.toUpperCase()}) — Invariant threshold breached (${out[3]}).`;
       }
     }
@@ -639,13 +676,45 @@ function bindBountyWorkbench(wb) {
   if (s0) {
     s0.addEventListener("input", () => {
       stopSweep();
-      evaluateBountyState();
+      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
+    if (prevFn && typeof window.removeEventListener === "function") {
+      window.removeEventListener("tp-lang-change", prevFn);
+    }
+    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
+    window.addEventListener("tp-lang-change", evaluateBountyState);
+  }
+  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
+    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
+    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
+    const obs = new MutationObserver(() => evaluateBountyState());
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    BOUNTY_LANG_OBSERVERS.set(wb, obs);
+  }
+
+  evaluateBountyState();
     });
   }
   if (s1) {
     s1.addEventListener("input", () => {
       stopSweep();
-      evaluateBountyState();
+      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
+    if (prevFn && typeof window.removeEventListener === "function") {
+      window.removeEventListener("tp-lang-change", prevFn);
+    }
+    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
+    window.addEventListener("tp-lang-change", evaluateBountyState);
+  }
+  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
+    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
+    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
+    const obs = new MutationObserver(() => evaluateBountyState());
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    BOUNTY_LANG_OBSERVERS.set(wb, obs);
+  }
+
+  evaluateBountyState();
     });
   }
 
@@ -676,7 +745,23 @@ function bindBountyWorkbench(wb) {
           else v1Now = Number((Math.round(v1Now / step1) * step1).toFixed(4));
           s0.value = String(v0Now);
           s1.value = String(v1Now);
-          evaluateBountyState();
+          if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
+    if (prevFn && typeof window.removeEventListener === "function") {
+      window.removeEventListener("tp-lang-change", prevFn);
+    }
+    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
+    window.addEventListener("tp-lang-change", evaluateBountyState);
+  }
+  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
+    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
+    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
+    const obs = new MutationObserver(() => evaluateBountyState());
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    BOUNTY_LANG_OBSERVERS.set(wb, obs);
+  }
+
+  evaluateBountyState();
           if (t < 1.0) {
             sweepTimer = requestAnimationFrame(tick);
           } else {
@@ -688,7 +773,23 @@ function bindBountyWorkbench(wb) {
             else if (slug === "b04") { s0.value = "2.56"; s1.value = "0.97"; }
             else if (slug === "b05") { s0.value = "0.02"; s1.value = "0.05"; }
             else { s0.value = "64"; s1.value = "0.0"; }
-            evaluateBountyState();
+            if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
+    if (prevFn && typeof window.removeEventListener === "function") {
+      window.removeEventListener("tp-lang-change", prevFn);
+    }
+    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
+    window.addEventListener("tp-lang-change", evaluateBountyState);
+  }
+  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
+    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
+    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
+    const obs = new MutationObserver(() => evaluateBountyState());
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    BOUNTY_LANG_OBSERVERS.set(wb, obs);
+  }
+
+  evaluateBountyState();
           }
         };
         sweepTimer = requestAnimationFrame(tick);
@@ -710,9 +811,41 @@ function bindBountyWorkbench(wb) {
         else if (slug === "b05") { s0.value = "0.02"; s1.value = "0.05"; }
         else { s0.value = "64"; s1.value = "0.0"; }
       }
-      evaluateBountyState();
+      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
+    if (prevFn && typeof window.removeEventListener === "function") {
+      window.removeEventListener("tp-lang-change", prevFn);
+    }
+    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
+    window.addEventListener("tp-lang-change", evaluateBountyState);
+  }
+  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
+    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
+    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
+    const obs = new MutationObserver(() => evaluateBountyState());
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    BOUNTY_LANG_OBSERVERS.set(wb, obs);
+  }
+
+  evaluateBountyState();
     });
   });
+
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
+    if (prevFn && typeof window.removeEventListener === "function") {
+      window.removeEventListener("tp-lang-change", prevFn);
+    }
+    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
+    window.addEventListener("tp-lang-change", evaluateBountyState);
+  }
+  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
+    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
+    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
+    const obs = new MutationObserver(() => evaluateBountyState());
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    BOUNTY_LANG_OBSERVERS.set(wb, obs);
+  }
 
   evaluateBountyState();
 }
@@ -848,7 +981,7 @@ export function initPhysicsDiscoveryCrucible(scope = document) {
 
       if (spuriousActive === 0 && missingTrue === 0) {
         if (outLaw) outLaw.textContent = cfg.exactLaw;
-        if (outVerdict) outVerdict.textContent = "PASS · EXACT LAW RECOVERED";
+        if (outVerdict) outVerdict.textContent = "PASS · TARGET LAW RECOVERED (MODEL)";
         if (verdictBox) verdictBox.setAttribute("data-alert", "false");
       } else if (spuriousActive > 0) {
         if (outLaw) outLaw.textContent = cfg.overfitLaw;

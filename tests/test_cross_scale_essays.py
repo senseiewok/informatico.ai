@@ -25,7 +25,7 @@ from test_informatico_seo import DANGLING, FORMULA, SITE, parse, url_to_file  # 
 
 class CrossScaleEssaysTests(unittest.TestCase):
     def test_seven_essays_and_hub_built_in_english_and_spanish_with_seo_and_jsonld(self) -> None:
-        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14", "ES.15", "ES.16", "ES.17", "ES.18", "ES.19", "ES.20", "ES.21", "ES.22", "ES.23"])
+        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14", "ES.15", "ES.16", "ES.17", "ES.18", "ES.19", "ES.20", "ES.21", "ES.22", "ES.23", "ES.24"])
         self.assertEqual(
             [e["slug"] for e in ESSAYS],
             [
@@ -52,6 +52,7 @@ class CrossScaleEssaysTests(unittest.TestCase):
                 "satellite-that-never-set",
                 "air-pressure-rises-as-you-climb",
                 "fracture-size-effect-fatigue-sieve",
+                "capillary-wicking-kelvin-hysteresis-sieve",
             ],
         )
 
@@ -183,6 +184,7 @@ class CrossScaleEssaysTests(unittest.TestCase):
             (SKILLS / "satellite-that-never-set" / "SatelliteElevation.lean", 7),
             (SKILLS / "air-pressure-rises-as-you-climb" / "PressureWithHeight.lean", 5),
             (SKILLS / "fracture-size-effect-fatigue-sieve" / "FractureSizeFatigueSieve.lean", 15),
+            (SKILLS / "capillary-wicking-kelvin-hysteresis-sieve" / "CapillaryKelvinSieve.lean", 16),
         ):
             self.assertTrue(lean_rel.is_file(), f"Missing Lean 4 companion {lean_rel}")
             lean_src = lean_rel.read_text(encoding="utf-8")
@@ -213,6 +215,27 @@ class CrossScaleEssaysTests(unittest.TestCase):
             "warning: declaration uses 'sorry'"
         )
         self.assertIn("warning: declaration uses 'sorry'", _filter_elan_shim_output(spoofed))
+
+    def test_format_source_cell_linear_time_and_citation_shapes(self) -> None:
+        import time
+
+        self.assertEqual(
+            cse._format_source_cell("Bose, S. et al. Spin Entanglement Witness.", 2017),
+            "<td>Bose, S. et al. <cite>Spin Entanglement Witness.</cite> (2017)</td>",
+        )
+        self.assertEqual(
+            cse._format_source_cell(
+                "Lee, J. G., Adelberger, E. G. & Heckel, B. R. New Test.", 2020
+            ),
+            "<td>Lee, J. G., Adelberger, E. G. &amp; Heckel, B. R. <cite>New Test.</cite> (2020)</td>",
+        )
+        # Adversarial input from CodeQL py/redos alert must complete in linear time.
+        hostile = "', A." + " &', A." * 5000
+        t0 = time.perf_counter()
+        out = cse._format_source_cell(hostile, 2026)
+        elapsed = time.perf_counter() - t0
+        self.assertLess(elapsed, 0.5, f"_format_source_cell took {elapsed:.3f}s on adversarial input")
+        self.assertIn("(2026)", out)
 
 
 if __name__ == "__main__":

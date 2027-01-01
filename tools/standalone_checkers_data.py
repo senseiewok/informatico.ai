@@ -6,6 +6,94 @@
 from __future__ import annotations
 
 CHECKERS: dict[str, dict] = {
+    "skills/architecture/a02/verify_a02_reciprocal_nexorade.py": {
+        "title": "Reciprocal Timber Gridshells (Nexorades), Eccentric Lap Moments, and 1:5 Shear-Block Joinery",
+        "page": "architecture/a02/",
+        "expected": [
+            ("lap lever arm at L = 1.493 m, λ = 0.25 (m)", "0.373", "default_summary.arm_a_m", "{:.3f}"),
+            ("pin-contact lap bending moment at V_lap = 18.4 kN, λ = 0.25 (kN·m)", "5.15", "default_summary.m_lap_kn_m", "{:.2f}"),
+            ("moment-scaled browser surrogate at reference", "0.640", "default_summary.util_surrogate", "{:.3f}"),
+            ("illustrative buckling-ratio surrogate at reference", "3.74", "default_summary.sf_surrogate", "{:.2f}"),
+            ("surrogate 1.000 crossover lap shear at λ = 0.25 (kN)", "28.75", "default_summary.v_lap_crossover_kn", "{:.2f}"),
+            ("minimum slider-grid lap moment at λ = 0.15, V_lap = 8.0 kN (kN·m)", "1.52", "default_summary.m_lap_grid_min_kn_m", "{:.2f}"),
+            ("maximum slider-grid lap moment at λ = 0.45, V_lap = 32.0 kN (kN·m)", "11.82", "default_summary.m_lap_grid_max_kn_m", "{:.2f}"),
+        ],
+    },
+    "skills/architecture/a03/verify_a03_stack_buoyancy.py": {
+        "title": "Double-Skin Facade Buoyancy Stack Ventilation, Cavity Plumes, and 1:5 Acoustic Damper Louvers",
+        "page": "architecture/a03/",
+        "expected": [
+            ("buoyancy stack draft, 9.0 m cavity (Pa)", "3.92", "default_summary.dp_boussinesq_pa", "{:.2f}"),
+            ("induced cavity velocity (m/s)", "0.84", "default_summary.velocity_m_s", "{:.2f}"),
+            ("hourly airflow per meter of width (m³/h·m)", "142", "default_summary.flow_m3_h_per_m", "{}"),
+            ("worked 4.5 m / 54 m³ room example (ACH)", "24.21", "default_summary.worked_example_54m3_ach", "{:.2f}"),
+        ],
+    },
+    "skills/architecture/a04/verify_a04_gerberette_exoskeleton.py": {
+        "title": "From Archigram's Plug-In Megastructures to British High-Tech Exoskeletons: Gerberette Cantilevers, Maxwell Space Frames & Shearing-Layer Pods",
+        "page": "architecture/a04/",
+        "expected": [
+            ("modeled gerberette exterior tie-rod tension at a = 1.60 m, c = 6.00 m (kN)", "1,280.0", "default_summary.t_tie_kn", "{:,.1f}"),
+            ("modeled main perimeter column compression at a = 1.60 m, c = 6.00 m (kN)", "6,080.0", "default_summary.c_col_kn", "{:,.1f}"),
+            ("illustrative tie-rod safety-factor surrogate at reference", "3.12", "default_summary.sf_surrogate", "{:.2f}"),
+            ("minimum slider tie-rod tension at a = 0.80 m, c = 8.50 m (kN)", "451.8", "default_summary.t_tie_min_kn", "{:.1f}"),
+            ("maximum slider tie-rod tension at a = 2.60 m, c = 3.50 m (kN)", "3,565.7", "default_summary.t_tie_max_kn", "{:,.1f}"),
+            ("surrogate SF = 1.50 alert crossover tension (kN)", "2,662.4", "default_summary.t_tie_alert_threshold_kn", "{:,.1f}"),
+            ("internal mechanisms in 8-joint, 18-bar 6-face braced bay", "0", "default_summary.braced_bay_mechanisms_m", "{}"),
+        ],
+    },
+    "skills/architecture/a05/verify_a05_sabine_eyring_qrd.py": {
+        "title": 'Acoustic Sabine–Eyring Reverberation, Diffusive Coffered Vaults, and Speech Intelligibility (STI ≥ 0.68)',
+        "page": "architecture/a05/",
+        "expected": [
+            ("Eyring reverberation time (s)", "0.62", "default_summary.t60_eyring_s", "{:.2f}"),
+            ("linear speech score of the model", "0.74", "default_summary.sti_surrogate", "{:.2f}"),
+        ],
+    },
+    "skills/architecture/a07/verify_a07_kubelka_munk_radiosity.py": {
+        "title": "Luis Barragán's Chromatic Tectonics, Kubelka–Munk Pigment Radiosity & Emotional Spatial Wavefields",
+        "page": "architecture/a07/",
+        "expected": [
+            ("share of light a thick matte wall returns", "0.389", "default_summary.r_inf", "{:.3f}"),
+            ("light added by the bounces (%)", "31.1", "default_summary.bounce_gain_pct", "{:.1f}"),
+            ("wall light over pool light, sun at 42°", "1.11", "default_summary.cot_theta", "{:.2f}"),
+        ],
+    },
+    "skills/architecture/a09/verify_a09_timoshenko_hygroscopic.py": {
+        "title": "Bending-Active & Hygroscopic Programmable Timber Skins: Timoshenko Bilayer Curvature, Orthotropic Moisture Swelling & Zero-Energy Climate Facades",
+        "page": "architecture/a09/",
+        "expected": [
+            ("Timoshenko geometry factor f(2, 10.6)", "0.4621", "default_summary.geometry_factor_f", "{:.4f}"),
+            ("unrounded bilayer curvature (m⁻¹)", "1.4234", "default_summary.kappa_unrounded_m_inv", "{:.4f}"),
+            ("slider baseline curvature (m⁻¹)", "1.42", "default_summary.kappa_slider_m_inv", "{:.2f}"),
+            ("parabolic tip deflection from unrounded κ (mm)", "128.6", "default_summary.tip_unrounded_parabolic_mm", "{:.1f}"),
+            ("slider tip deflection at L = 425 mm (mm)", "128.2", "default_summary.tip_slider_mm", "{:.1f}"),
+        ],
+    },
+    "skills/architecture/a11/verify_a11_polyhedral_statics.py": {
+        "title": "3D Polyhedral Graphic Statics & Airy Stress Surfaces: Maxwell–Rankine Reciprocal Polyhedra, Guastavino Tile Vaulting & Zero-Rebar Floors",
+        "page": "architecture/a11/",
+        "expected": [
+            ("3D dual face area / rib axial compression at ζ = 1.15, f/L = 0.16 (kN)", "94.3", "default_summary.n_rib_kn", "{:.1f}"),
+            ("horizontal thrust per rib at ζ = 1.15, f/L = 0.16 (kN)", "89.8", "default_summary.h_rib_kn", "{:.1f}"),
+            ("2D Airy projected compressive resultant H_proj (kN/m)", "44.92", "default_summary.h_proj_kn_m", "{:.2f}"),
+            ("2D Airy Hessian determinant det(H_Φ) ((kN/m)²)", "2018.0", "default_summary.det_h_phi_kn_m_sq", "{:.1f}"),
+            ("lumped roof sky-cooling net flux at T_a (W/m²)", "98.4", "default_summary.q_net_w_m2", "{:.1f}"),
+            ("lumped roof equilibrium drop at h_comb = 13.9 W/(m²·K) (°C)", "-7.08", "default_summary.delta_t_eq_c", "{:.2f}"),
+        ],
+    },
+    "skills/architecture/a12/verify_a12_tensegrity_skycooling.py": {
+        "title": "Tensegrity Cable-Strut Domes & Radiative Sky-Cooling Envelopes: Pellegrino Equilibrium Nullspaces, Prestress Stiffening & Zero-Energy Cooling",
+        "page": "architecture/a12/",
+        "expected": [
+            ("free-free mechanism prestress stiffness at 185 kN (kN/m)", "130.9", "default_summary.k_mech_free_kn_m", "{:.1f}"),
+            ("pinned-base mechanism prestress stiffness at 185 kN (kN/m)", "65.5", "default_summary.k_mech_pinned_kn_m", "{:.1f}"),
+            ("compression strut axial force at 185 kN (kN)", "-303.6", "default_summary.t_strut_kn", "{:.1f}"),
+            ("horizontal ring cable tension at 185 kN (kN)", "129.3", "default_summary.t_ring_kn", "{:.1f}"),
+            ("modeled net daytime sky-cooling flux at air temperature (W/m²)", "98.4", "default_summary.q_net_w_m2", "{:.1f}"),
+            ("estimated surface drop at h_comb = 18.9 W/(m²·K) (°C)", "-5.2", "default_summary.delta_t_eq_c", "{:.1f}"),
+        ],
+    },
     "skills/architecture/a13/verify_a13_isler_buckling.py": {
         "title": "Heinz Isler's Funicular Thin-Shell Domes: Inverted-Hanging Form-Finding, Zoelly Buckling & Imperfection Knockdowns",
         "page": "architecture/a13/",
@@ -69,6 +157,62 @@ CHECKERS: dict[str, dict] = {
             ("wind force at the eave (kN)", "3.231", "reference.f_eave_kn", "{:.3f}"),
             ("drift (mrad)", "31.64", "reference.theta_mrad", "{:.2f}"),
             ("energy per cycle in the bay (J)", "381.52", "reference.ed_bay_j", "{:.2f}"),
+        ],
+    },
+    "skills/engineering/e04/verify_e04_enthalpy_ntu.py": {
+        "title": 'Counter-Current Enthalpy Recovery Exchangers: Effectiveness–NTU, Membrane Sorption, and Frost Limits',
+        "page": "engineering/e04/",
+        "expected": [
+            ("heat recovered (%)", "88.2", "default_summary.eps_s_pct", "{:.1f}"),
+            ("moisture recovered (%)", "79.4", "default_summary.eps_l_pct", "{:.1f}"),
+            ("illustrative frost estimate (°C)", "-12.5", "default_summary.t_frost_illustrative_c", "{:.1f}"),
+        ],
+    },
+    "skills/engineering/e05/verify_e05_terzaghi_consolidation.py": {
+        "title": "Terzaghi Soil Mechanics, CFA Augercast Deep Foundation Piling & Excess Pore Pressure",
+        "page": "engineering/e05/",
+        "expected": [
+            ("dimensionless time factor T_v at c_v = 3.2 m²/yr, t = 3.6 yr, H_dr = 6.0 m", "0.320", "default_summary.tv", "{:.3f}"),
+            ("average consolidation degree U_avg (%)", "63.2", "default_summary.u_avg_pct", "{:.1f}"),
+            ("modeled primary consolidation settlement S_c at 120 kPa (mm)", "42.2", "default_summary.sc_mm", "{:.1f}"),
+            ("residual excess pore pressure Δu at 3.6 yr (kPa)", "44.2", "default_summary.delta_u_kpa", "{:.1f}"),
+            ("illustrative CFA pile capacity Q_ult at r_u = 0.2208 (kN)", "3,865", "default_summary.q_ult_kn", "{:,}"),
+            ("illustrative factor-of-safety ratio Q_ult / P_design", "2.49", "default_summary.fs", "{:.2f}"),
+            ("alert-case pile capacity at 220 kPa, c_v = 0.8 m²/yr (kN)", "2,682", "default_summary.exp2_alert_q_ult_kn", "{:,}"),
+        ],
+    },
+    "skills/engineering/e06/verify_e06_seismic_isolation.py": {
+        "title": "Nonlinear Structural Dynamics, ASCE 7-22 Inelastic Response Spectra & Seismic Base-Isolation Dampers",
+        "page": "engineering/e06/",
+        "expected": [
+            ("interpolated damping factor B_M at 22% damping", "1.54", "default_summary.b_m", "{:.2f}"),
+            ("modeled isolator displacement D_M at S_DS = 1.00 g (mm)", "276", "default_summary.d_m_mm", "{:.0f}"),
+            ("modeled base-shear ratio C_s at S_DS = 1.00 g", "0.137", "default_summary.c_s", "{:.3f}"),
+            ("modeled displacement at S_DS = 1.45 g slider step (mm)", "400.1", "default_summary.d_m_at_145g_mm", "{:.1f}"),
+            ("damping factor B_M at 8% damping", "1.12", "default_summary.b_m_at_08pct", "{:.2f}"),
+            ("damping factor B_M at 28% damping", "1.66", "default_summary.b_m_at_28pct", "{:.2f}"),
+        ],
+    },
+    "skills/engineering/e08/verify_e08_peck_mair_tbm.py": {
+        "title": "Earth-Pressure-Balance Tunnel Boring Machines (EPB-TBM), Peck–Mair Gaussian Settlement Troughs & GNN Subsurface Digital Twins",
+        "page": "engineering/e08/",
+        "expected": [
+            ("surface trough inflection width at K = 0.50, z_0 = 24.0 m (m)", "12.0", "default_summary.inflection_i_m", "{:.1f}"),
+            ("undrained trough volume per meter at V_L = 0.75% (m³/m)", "0.566", "default_summary.trough_volume_m3_per_m", "{:.3f}"),
+            ("centerline maximum settlement at V_L = 0.75% (mm)", "18.8", "default_summary.s_max_mm", "{:.1f}"),
+            ("rounded inverse peak slope at V_L = 0.75%", "1,050", "default_summary.inv_beta_rounded_10", "{:,}"),
+            ("1/500 model slope crossover volume loss (%)", "1.58", "default_summary.vl_crit_pct", "{:.2f}"),
+        ],
+    },
+    "skills/engineering/e09/verify_e09_washburn_calcite.py": {
+        "title": "Autogenous Bacterial & Crystalline Self-Healing Concrete: Lucas–Washburn Capillary Imbibition, Fickian–Michaelis–Menten Calcite Precipitation & Ultrasonic Coda-Wave Digital Twins",
+        "page": "engineering/e09/",
+        "expected": [
+            ("modeled crack closure at 0.30 mm (%)", "94.0", "default_summary.eta_seal_pct", "{:.1f}"),
+            ("remaining crack aperture (mm)", "0.018", "default_summary.w_rem_mm", "{:.3f}"),
+            ("idealized parallel-plate flow reduction (%)", "99.98", "default_summary.flow_cut_pct", "{:.2f}"),
+            ("planar-to-cylindrical imbibition ratio 2/√3", "1.1547", "default_summary.slit_to_cyl_ratio", "{:.4f}"),
+            ("cylindrical 50 mm cover wetting time at 0.30 mm (s)", "0.53", "default_summary.cover_50mm_cyl_s", "{:.2f}"),
         ],
     },
     "skills/engineering/e11/verify_e11_numbers.py": {
@@ -187,6 +331,18 @@ CHECKERS: dict[str, dict] = {
         ],
         "files": [
             "skills/essays/buckling-imperfection-snap-through-sieve/*.lean",
+        ],
+    },
+    "skills/essays/capillary-wicking-kelvin-hysteresis-sieve/verify_essay_capillary_kelvin.py": {
+        "title": 'Smaller Pores Pull Harder—Yet Wick Slower',
+        "page": "essays/capillary-wicking-kelvin-hysteresis-sieve/",
+        "expected": [
+            ("meniscus height h*/h₀ when the narrow tube catches up", "0.9570", "gate2_crossover_h", "{:.4f}"),
+            ("scaled time when the narrow tube takes the lead", "2.1886", "gate2_crossover_t", "{:.4f}"),
+            ("water length of the Kelvin formula (nm)", "1.0782", "gate3_water_rk_nm", "{:.4f}"),
+        ],
+        "files": [
+            "skills/essays/capillary-wicking-kelvin-hysteresis-sieve/*.lean",
         ],
     },
     "skills/essays/coupled-constraints-formal-proof/verify_essay_coupled_constraints.py": {
@@ -412,6 +568,29 @@ CHECKERS: dict[str, dict] = {
             ("negativity", "0.078", "verified_benchmarks.bmv_negativity", "{:.3f}"),
         ],
     },
+    "skills/math/m01/verify_m01_modularity_genus.py": {
+        "title": "Modularity Lifting, Spectral Zero-Density Barriers, and #3-SAT Sparsification",
+        "page": "math/m01/",
+        "expected": [
+            ("subgroup index μ(2) at Ribet target level N = 2", "3", "level_2.mu", "{}"),
+            ("cusp count ν_∞(2) at level N = 2", "2", "level_2.nu_inf", "{}"),
+            ("weight-2 cusp-space dimension dim S₂(Γ₀(2))", "0", "level_2.dim", "{}"),
+            ("first modular level with nonzero dim S₂(Γ₀(N))", "11", "first_nonzero_level", "{}"),
+            ("ramified cusp count ν_∞(12) at non-squarefree level N = 12", "6", "level_12.nu_inf", "{}"),
+            ("weight-2 cusp-space dimension dim S₂(Γ₀(12))", "0", "level_12.dim", "{}"),
+        ],
+    },
+    "skills/math/m06/verify_m06_minplus_razborov_prm.py": {
+        "title": "Fine-Grained Complexity of 3SUM and All-Pairs Shortest Paths, and Step-Level Process Supervision (PRM800K)",
+        "page": "math/m06/",
+        "expected": [
+            ("Razborov F₂ nonzero miss probability at r = 5 (%)", "3.125", "default_slider.miss_pct", "{:.3f}"),
+            ("degree-≤5 non-constant F₂ terms on B = 10 wires", "637", "default_slider.monomial_span_b10", "{}"),
+            ("5-city shortest route A → C → D → E (min)", "8", "five_city_apsp.a_to_e_shortest_min", "{}"),
+            ("modeled 20-step chain survival at p = 0.99723 (%)", "94.6", "default_slider.chain_high_pct", "{:.1f}"),
+            ("modeled 20-step chain survival at p = 0.9566 (%)", "41.2", "default_slider.chain_low_pct", "{:.1f}"),
+        ],
+    },
     "skills/math/m08/verify_m08_riemannian_color_geodesic.py": {
         "title": 'Riemannian Differential Geometry of Color Perception: Helmholtz–Schrödinger Geodesics, MacAdam Metric Tensors & Grassmann Spectral Hilbert Projections',
         "page": "math/m08/",
@@ -419,6 +598,37 @@ CHECKERS: dict[str, dict] = {
             ("curved path length at the middle", "42.80", "benchmarks.ds_geo_t050", "{:.2f}"),
             ("full path length", "85.60", "benchmarks.ds_geo_t100", "{:.2f}"),
             ("metric distance at 3000 K", "0.83", "benchmarks.ds_met_3000k", "{:.2f}"),
+        ],
+    },
+    "skills/math/m09/verify_m09_wasserstein_sinkhorn.py": {
+        "title": 'Monge–Kantorovich Optimal Transport, Benamou–Brenier Wasserstein-2 Geodesic Fluid Dynamics, Sinkhorn Entropic Regularization & Flow Matching',
+        "page": "math/m09/",
+        "expected": [
+            ("squared transport distance", "4.8196", "default_summary.w2_sq_total", "{:.4f}"),
+            ("width of the shape halfway", "1.15", "default_summary.sigma_midpoint", "{:.2f}"),
+        ],
+    },
+    "skills/math/m10/verify_m10_persistent_homology.py": {
+        "title": "Persistent Homology, Vietoris–Rips Simplicial Filtrations, Betti Barcodes & Topological Percolation Thresholds in Disordered Media",
+        "page": "math/m10/",
+        "expected": [
+            ("connected components β₀ of 7-vertex flag 2-skeleton", "1", "flag_skeleton_7v.betti_0", "{}"),
+            ("1-cycle rank β₁ of 7-vertex flag 2-skeleton", "3", "flag_skeleton_7v.betti_1", "{}"),
+            ("Euler–Poincaré characteristic χ = 7 − 10 + 1", "-2", "flag_skeleton_7v.euler_chi", "{}"),
+            ("longest schematic H₁ bar L_∞ diagonal distance (nm)", "39.0", "default_slider.longest_h1_diag_dist_nm", "{:.1f}"),
+            ("10-point ring (R = 115 px) H₁ birth radius r₁ (px)", "35.54", "ring_10pt_vr.h1_birth_radius_px", "{:.2f}"),
+            ("10-point ring (R = 115 px) 4-hop H₁ death radius r₄ (px)", "109.37", "ring_10pt_vr.h1_death_radius_px", "{:.2f}"),
+        ],
+    },
+    "skills/math/m11/verify_m11_kakeya_zero_density.py": {
+        "title": 'The 3D Kakeya Preprint of Wang and Zahl and the Guth–Maynard Zero-Density Estimate',
+        "page": "math/m11/",
+        "expected": [
+            ("Guth–Maynard zero-density exponent at σ = 0.75", "0.5769", "default_state.e_gm", "{:.4f}"),
+            ("Ingham & Huxley zero-density exponent at σ = 0.75", "0.6000", "default_state.e_ingham", "{:.4f}"),
+            ("Ingham–Guth–Maynard crossover exponent at σ = 0.70", "0.6923", "crossover_070.e_gm", "{:.4f}"),
+            ("direction count scale at δ = 0.020", "2,500", "default_state.dir_scale", "{:,}"),
+            ("planar unit-slab volume πδ at δ = 0.020", "0.0628", "default_state.slab_vol", "{:.4f}"),
         ],
     },
     "skills/math/m13/verify_m13_shannon_capacity.py": {
@@ -476,6 +686,44 @@ CHECKERS: dict[str, dict] = {
             ("equal-length quadruples in the square grid", "115,120", "s6.equal_length_quadruples", "{:,}"),
         ],
     },
+    "skills/physics/p01/verify_p01_keizer_fdt.py": {
+        "title": 'Non-Equilibrium Fluctuation-Dissipation Theorems and Allosteric Gating Energetics',
+        "page": "physics/p01/",
+        "expected": [
+            ("modeled coupling efficiency η_c (18.4 k_B T, −30 mV)", "0.881", "default_summary.eta_c", "{:.3f}"),
+            ("modeled dissipation ratio R_df = 1 / η_c", "1.135", "default_summary.r_df", "{:.3f}"),
+            ("modeled open probability P_O", "0.122", "default_summary.p_open", "{:.3f}"),
+            ("modeled TUR product Q_TUR (floor 2.00)", "20.27", "default_summary.q_tur", "{:.2f}"),
+            ("modeled uncoupled trap coupling efficiency η_c", "0.096", "default_summary.uncoupled_eta_c", "{:.3f}"),
+        ],
+    },
+    "skills/physics/p02/verify_p02_kuramoto_cilia.py": {
+        "title": 'Active Matter Hydrodynamics and Ciliary Metachronal Wave Synchronization',
+        "page": "physics/p02/",
+        "expected": [
+            ("modeled order parameter r", "0.879", "default_summary.kuramoto_r", "{:.3f}"),
+            ("modeled shared beat (Hz)", "11.74", "default_summary.f_coll_hz", "{:.2f}"),
+            ("modeled wave speed at assumed 24 µm (µm/s)", "281.8", "default_summary.v_wave_um_s", "{:.1f}"),
+        ],
+    },
+    "skills/physics/p03/verify_p03_mucus_rheology.py": {
+        "title": 'Soft Matter Rheology and Anomalous Subdiffusion in Entangled Mucin Hydrogels',
+        "page": "physics/p03/",
+        "expected": [
+            ("modeled pore size at 8% solids (nm)", "49.5", "default_summary.cf_8pct_xi_mesh_nm", "{:.1f}"),
+            ("modeled subdiffusion alpha at 2%, 65 nm", "0.814", "default_summary.alpha_healthy_65nm", "{:.3f}"),
+            ("modeled Ogston void K at 2%, 65 nm", "0.844", "default_summary.ogston_k_healthy_65nm", "{:.3f}"),
+            ("modeled Carreau viscosity at 8%, 10 s^-1 (Pa*s)", "1.06", "default_summary.eta_10s_8pct_pa_s", "{:.2f}"),
+        ],
+    },
+    "skills/physics/p04/verify_p04_donnan_brush.py": {
+        "title": 'Electrokinetics, Donnan Equilibrium, and Osmotic Compression of the Periciliary Brush',
+        "page": "physics/p04/",
+        "expected": [
+            ("modeled starting brush pressure (Pa)", "303.1", "default_state.pi_brush0_pa", "{:.1f}"),
+            ("assumed starting mucus pressure (Pa)", "200.0", "default_state.pi_muc_pa", "{:.1f}"),
+        ],
+    },
     "skills/physics/p05/verify_p05_wkb_bell_tunneling.py": {
         "title": 'Quantum WKB Barrier Penetration, Bell Parabolic Tunneling Corrections, and Hydrogen Isotope Effects',
         "page": "physics/p05/",
@@ -483,6 +731,37 @@ CHECKERS: dict[str, dict] = {
             ("tunneling probability, hydrogen", "4.15e-09", "default_h_310k.t_wkb_h", "{:.2e}"),
             ("tunneling correction, hydrogen", "2.47", "default_h_310k.kappa_tun_h", "{:.2f}"),
             ("tunneling correction, deuterium", "1.50", "default_h_310k.kappa_tun_d", "{:.2f}"),
+        ],
+    },
+    "skills/physics/p08/verify_p08_bragg_brdf.py": {
+        "title": 'Electromagnetic Color Wave Physics: Bragg Thin-Film Interference, Gonioapparent Automotive Pearlescence & Barragán Stucco Optics',
+        "page": "physics/p08/",
+        "expected": [
+            ("second-order peak wavelength at 0°, d = 240 nm (nm)", "588", "default_summary.lam0_nm", "{:.0f}"),
+            ("angular color-flop blue shift at 28° (nm)", "-10.9", "default_summary.delta_lambda_28_nm", "{:.1f}"),
+            ("second-order peak at d = 160 nm (nm)", "392", "default_summary.lam_160_0deg_nm", "{:.0f}"),
+            ("rounded second-order peak at d = 310 nm (nm)", "760", "default_summary.lam_310_0deg_rounded_nm", "{}"),
+            ("normal-incidence air–TiO₂ Fresnel reflectance F_0", "0.18", "default_summary.fresnel_air_tio2_f0", "{:.2f}"),
+        ],
+    },
+    "skills/physics/p10/verify_p10_haldane_chern.py": {
+        "title": 'Topological Photonics, Haldane–Raghu Photonic Chern Insulators, Berry Curvature & Backscatter-Free Chiral Edge Waveguides',
+        "page": "physics/p10/",
+        "expected": [
+            ("Chern number (m_T = 0.55)", "1", "default_state.chern", "{}"),
+            ("model relative bandgap (%)", "14.2", "default_state.gap_pct", "{:.1f}"),
+            ("model forward transmission (%)", "99.8", "default_state.trans_pct", "{:.1f}"),
+            ("trivial model transmission (%)", "66.5", "trivial_state.trans_pct", "{:.1f}"),
+        ],
+    },
+    "skills/physics/p11/verify_p11_surface_code_femoco.py": {
+        "title": 'Fault-Tolerant Quantum Computing & Clean Nitrogen Fixation: Surface-Code Stabilizers, Non-Abelian Anyon Braiding & FeMoCo Catalysis',
+        "page": "physics/p11/",
+        "expected": [
+            ("logical error per cycle at d = 27, p = 0.001", "3.0e-16", "default_state.p_logical", "{:.1e}"),
+            ("asymptotic physical qubits per logical tile (2d²)", "1,458", "default_state.n_phys_2d2", "{:,}"),
+            ("bare rotated patch qubits (2d² − 1)", "1,457", "default_state.n_phys_bare_patch", "{:,}"),
+            ("stabilizer checks in distance-27 patch (d² − 1)", "728", "stabilizer_d27.n_stabilizers", "{}"),
         ],
     },
     "skills/physics/p13/verify_p13_neural_weather_surrogate.py": {

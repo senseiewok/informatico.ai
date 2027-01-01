@@ -165,16 +165,16 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "la covarianza de fluctuaciones sigue la curvatura de la entropía, mientras la afinidad química equivale a la energía térmica por el logaritmo de tasas directas e inversas",
     },
     "p02": {
-        "en": "coupled oscillators advance at their natural beat frequency shifted by phase-lagged neighbor interactions, driving a metachronal wave at wavelength times beat frequency",
-        "es": "los osciladores acoplados avanzan a su frecuencia natural modulada por vecinos desfasados, impulsando una onda metacrónica cuya velocidad es longitud de onda por frecuencia",
+        "en": "phase-lagged oscillators lock above a critical coupling-to-spread ratio, setting wave phase speed to assumed wavelength times locked collective frequency",
+        "es": "osciladores acoplados con desfase se bloquean sobre una razón crítica de acoplamiento a dispersión, con velocidad de fase igual a longitud asumida por frecuencia",
     },
     "p03": {
         "en": "mucus viscosity thins smoothly with shear rate between high and low plateaus, while polymer mesh spacing shrinks as a power law of concentration",
         "es": "la viscosidad del moco disminuye suavemente con la velocidad de corte entre dos mesetas, mientras el tamaño de malla polimérica se reduce como ley de potencias de la concentración",
     },
     "p04": {
-        "en": "ion flux combines diffusion with electrical drift, while periciliary fluid height changes with hydraulic permeability times the balance of osmotic and hydrostatic pressures",
-        "es": "el flujo iónico combina difusión con arrastre eléctrico, mientras la altura del líquido periciliar cambia según la permeabilidad hidráulica por el balance osmótico e hidrostático",
+        "en": "ideal Donnan counterion pressure rises as brush height shrinks and fixed charge concentrates, balancing mucus osmotic pressure growing as the nine-fourths power of solids",
+        "es": "la presión ideal de Donnan sube cuando el cepillo baja y concentra su carga fija, equilibrando la presión del moco a la potencia nueve cuartos de sus sólidos",
     },
     "p05": {
         "en": "quantum tunneling transmission decays exponentially with barrier width and the square root of barrier height, while Bell\'s curvature factor weights lighter hydrogen over deuterium near the crest",

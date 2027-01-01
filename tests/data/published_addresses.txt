@@ -107,6 +107,7 @@
 /es-mx/essays/barriers-pores-clocks/
 /es-mx/essays/bigger-cooler-cools-less/
 /es-mx/essays/buckling-imperfection-snap-through-sieve/
+/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/
 /es-mx/essays/coupled-constraints-formal-proof/
 /es-mx/essays/cycle-affinity-tur-gates/
 /es-mx/essays/damping-paradox-resonance-sieve/
@@ -194,6 +195,7 @@
 /essays/barriers-pores-clocks/
 /essays/bigger-cooler-cools-less/
 /essays/buckling-imperfection-snap-through-sieve/
+/essays/capillary-wicking-kelvin-hysteresis-sieve/
 /essays/coupled-constraints-formal-proof/
 /essays/cycle-affinity-tur-gates/
 /essays/damping-paradox-resonance-sieve/

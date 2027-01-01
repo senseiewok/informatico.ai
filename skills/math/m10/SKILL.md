@@ -18,22 +18,27 @@ A plain-text companion to the essay at https://informatico.ai/math/m10/ (`M.10 �
 
 ## How it works, in four stages
 - Stage 1 (Alpha & Vietoris–Rips Filtrations): 3D alpha filtrations (Edelsbrunner, Letscher & Zomorodian 2002, DOI 10.1007/s00454-002-2885-2) and Vietoris–Rips cliques (indexed by diameter ||x_a − x_b|| ≤ t in Carlsson 2009, DOI 10.1090/S0273-0979-09-01249-X and Bauer 2021, DOI 10.1007/s41468-021-00071-5, so t = 2ε under ball radius ε) build nested complexes.
-- Stage 2 (Chain Nilpotency & Z_2 Pairing, DOI 10.1007/s00454-002-2885-2): ∂_{k−1} ∘ ∂_k = 0 gives H_k = ker(∂_k)/im(∂_{k+1}) and pairs cycle births b_i with bounding deaths d_i. Explanation only, not a structural or clinical design method.
-- Stage 3 (Bottleneck Stability, DOI 10.1007/s00454-006-1276-5): Cohen-Steiner, Edelsbrunner & Harer bound d_B(D(f), D(g)) ≤ ||f − g||_∞ for tame functions; under uniform bound δ in matching units, bars with d_i − b_i > 2δ stay off b = d (σ = 0.08 is a dimensionless slider setting).
+- Stage 2 (Chain Nilpotency & Z_2 Pairing, DOI 10.1007/s00454-002-2885-2): ∂_{k−1} ∘ ∂_k = 0 gives H_k = ker(∂_k)/im(∂_{k+1}) and pairs cycle births b_i with bounding deaths d_i. On the 10-point playground ring (R = 115 px), the fundamental loop opens at r₁ = 35.54 px and closes via 4-hop spanning triangles at r₄ = 109.37 px.
+- Stage 3 (Bottleneck Stability, DOI 10.1007/s00454-006-1276-5): Cohen-Steiner, Edelsbrunner & Harer bound d_B(D(f), D(g)) ≤ ||f − g||_∞ for tame functions; an interval [38, 116] nm sits at L_∞ distance 39.0 nm from b = d, whereas σ = 0.08 is a dimensionless display index.
 - Stage 4 (Micro-CT Persistence Reference, DOI 10.1002/2015WR017937): Robins et al. (2016) relate persistence on bead, sand, sandstone, and limestone micro-CT images to pore-size distributions and percolating sphere radius ([38, 116] nm is fixed illustrative text; chemistry and binding also affect transport).
 
 ## Reference values stated in the essay
-- **Betti Numbers (β_0, β_1, β_2, model)**: `β₀ = 1 · β₁ = 3 · β₂ = 0 (Fixed 7-Vertex 2-Skeleton)`
-- **Euler–Poincaré Invariant (χ, model)**: `χ = 7 − 10 + 1 = −2 (Fixed Illustrative Text)`
-- **Longest H_1 Bar Death Scale (model)**: `116 nm on [38, 116] nm (Fixed Illustrative Text)`
-- **M.10 Model Boundary**: `EXPLANATORY MODEL · NOT A DESIGN METHOD`
+- **7-Vertex Flag 2-Skeleton (Fixed Model)**: `Fixed Text · β₀ = 1 · β₁ = 3 · β₂ = 0 · χ = 7 − 10 + 1 = −2`
+- **Filtration Scan Scale ε & Active Schematic H₁ Bars**: `ε = 65.0 nm (t = 130.0 nm) · 3/3 schematic H₁ bars active ([38, 116] nm)`
+- **Dimensionless Jitter Index σ (Display Control)**: `σ = 0.08 (dimensionless display index; d_B ≤ ||f − g||_∞ needs matching units)`
+- **M.10 Model Boundary (Fixed Text)**: `Fixed Text · EXPLANATORY MODEL · NOT A DESIGN METHOD`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/math/m10/verify_m10_persistent_homology.py
+python skills/math/m10/verify_m10_persistent_homology.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.1007/s00454-002-2885-2 (Scite report: https://scite.ai/reports/10.1007/s00454-002-2885-2)
-- What the essay compares against: Abstract 7-vertex flag 2-skeleton (|V|=7, |E|=10, |F|=1): β_0=1, β_1=3, χ=−2 · H_1 [38, 116] nm (fixed illustrative)
+- What the essay compares against: 7-vertex flag 2-skeleton (|V|=7, |E|=10, |F|=1): β_0=1, β_1=3, χ=−2 · 10-pt ring VR H_1 [35.54, 109.37) px · H_1 [38, 116] nm (illustrative)
 
 ## Recent research context
 - **Persistent Homology, Bottleneck Stability & Percolating Sphere Scales in Micro-CT Porous Media**: Synthesizing Folios E.01, P.03, and M.05, Edelsbrunner, Letscher, and Zomorodian's alpha-complex persistence (DOI 10.1007/s00454-002-2885-2) pairs cycle births and deaths across scales, while Robins et al. (2016, DOI 10.1002/2015WR017937) relate micro-CT persistence in bead, sand, and rock scans to percolating sphere radii.

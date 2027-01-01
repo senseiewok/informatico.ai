@@ -4,7 +4,7 @@
 Every essay a first-time reader meets on a card has a short plain headline above its technical title, in English
 and es-MX, kept in tools/folios/headlines.py with a sentence from the essay that carries it. This file holds:
 
-- the data: one entry for each of the 74 in-scope essays and none besides; length limits; the words a headline may
+- the data: one entry for each of the 83 in-scope essays and none besides; length limits; the words a headline may
   not use; no duplicates; English and Spanish differ; a headline is not the SEO title or the technical title; at
   most half are grammatical questions, in each language;
 - the grounding: each support quote (one, or two where one sentence does not carry the headline) is found word
@@ -134,7 +134,10 @@ def quoted_in(quote: str, zone: str) -> bool:
         glued_before = start > 0 and zone[start - 1].isalnum() and quote[0].isalnum()
         glued_after = end < len(zone) and zone[end].isalnum() and quote[-1].isalnum()
         # Only the same sentence counts: "Arches do not stand. Vaults stand ..." is fine for "Vaults stand".
-        lead = re.split(r"[.?!,:;]\s", zone[max(0, start - 160):start])[-1]
+        window = zone[max(0, start - 160):start]
+        window = re.sub(r"\bet al\.\s", "et al ", window, flags=re.I)
+        window = re.sub(r",\s+[^,.?!:;]{1,60},\s+", " ", window)
+        lead = re.split(r"[.?!,:;]\s", window)[-1]
         lead = re.sub(r"\bno obstante\b", "", lead, flags=re.I)  # "however", not a negation
         before = [w.strip(".,;:¿?¡!()\"'«»—").lower().replace("’", "'") for w in lead.split()]
         negated = NEGATIONS.intersection(before) or any(
@@ -147,6 +150,28 @@ def quoted_in(quote: str, zone: str) -> bool:
 
 
 class HeadlineDataTests(unittest.TestCase):
+    def test_quoted_in_rejects_negations_across_parentheticals_and_et_al(self) -> None:
+        self.assertFalse(quoted_in("seal narrow gaps", "Concrete does not, in practice, seal narrow gaps"))
+        self.assertFalse(
+            quoted_in(
+                "the algorithm discards sensor noise",
+                "We cannot conclude, from this toy model, that the algorithm discards sensor noise",
+            )
+        )
+        self.assertFalse(
+            quoted_in(
+                "the concrete seals narrow gaps",
+                "There is no evidence in Jonkers et al. (2010) that the concrete seals narrow gaps",
+            )
+        )
+        self.assertFalse(
+            quoted_in(
+                "el concreto sella sus fisuras",
+                "No hay evidencia, en ningún ensayo, de que el concreto sella sus fisuras",
+            )
+        )
+        self.assertTrue(quoted_in("Vaults stand", "Arches do not stand. Vaults stand under load."))
+
     def test_every_in_scope_essay_has_an_entry_and_nothing_else_does(self) -> None:
         self.assertEqual(len(SECTION_OF), 83)
         self.assertEqual(sorted(HEADLINES), sorted(SECTION_OF))

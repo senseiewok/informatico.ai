@@ -308,8 +308,18 @@ def get_cached_mathml(slug: str, latex: str, cache_path: Path = CACHE_PATH) -> s
             f"Stale MathML cache entry for folio '{slug}'; run mathml_render.py --regenerate"
         )
     clauses = entry.get("clauses")
+    expected_clauses = _split_latex_clauses(latex)
     if isinstance(clauses, list) and clauses:
-        return " ".join(sanitize_mathml_core(str(c)) for c in clauses)
+        if len(clauses) != len(expected_clauses):
+            raise ValueError(
+                f"Clause count mismatch in MathML cache for '{slug}': {len(clauses)} vs {len(expected_clauses)}"
+            )
+        joined = " ".join(sanitize_mathml_core(str(c)) for c in clauses)
+        if entry.get("mathml") != joined:
+            raise ValueError(
+                f"Joined clauses do not match cached mathml for '{slug}'; run mathml_render.py --regenerate"
+            )
+        return joined
     return sanitize_mathml_core(entry.get("mathml", ""))
 
 

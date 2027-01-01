@@ -11,6 +11,7 @@ import hashlib
 import html
 import json
 import math
+import re
 import struct
 import sys
 import zlib
@@ -1825,6 +1826,145 @@ def generate_essay_plates() -> dict[str, str]:
     p23_bytes = _encode_png(w, h, b23)
     (PLATES_DIR / "essay23.png").write_bytes(p23_bytes)
     hashes["essay23"] = hashlib.sha256(p23_bytes).hexdigest()[:8]
+
+    # Plate 24: essay24.png (Capillary Pressure, Washburn Crossover & Kelvin Hysteresis — 3-zone Okabe-Ito zero-text plate)
+    from folios.essays.e24_capillary_wicking_kelvin_hysteresis_sieve import (
+        find_wide_narrow_crossover as _cross24,
+        solve_washburn_gravity_u as _u24,
+    )
+    b24 = _make_canvas(w, h, stone)
+    _fill_rect(b24, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b24, w, h, 618, 36, 1164, 304, vellum)
+    _fill_rect(b24, w, h, 618, 326, 1164, 594, vellum)
+    # Left Zone: Wide (rho_w = 1, blue) vs. Quarter-Radius (rho_n = 1/4, green) gravity-restrained race on log10(t_tilde) in [-1.5, 2.35]
+    # Plus two-tube glass capillary inset at upper-left showing wide low meniscus vs. narrow high meniscus
+    lx0, lx1, ly0, ly1 = 76.0, 548.0, 76.0, 556.0
+    for gx in range(135, 550, 78):
+        _draw_line(b24, w, h, gx, ly0, gx, ly1, 1.0, rule, 0.55)
+    for gy in range(136, 556, 84):
+        _draw_line(b24, w, h, lx0, gy, lx1, gy, 1.0, rule, 0.55)
+    _draw_line(b24, w, h, lx0, ly1, lx1, ly1, 2.4, ink, 0.85)
+    _draw_line(b24, w, h, lx0, ly0, lx0, ly1, 2.4, ink, 0.85)
+    # Tube inset (top-left of Left Zone): water reservoir + wide tube (low climb) + narrow tube (4x high climb)
+    _fill_rect(b24, w, h, 100, 224, 240, 260, oi_blue, 0.24)
+    _draw_line(b24, w, h, 100.0, 224.0, 240.0, 224.0, 2.2, oi_blue, 0.85)
+    # Wide tube walls & water column
+    _fill_rect(b24, w, h, 118, 190, 158, 224, oi_blue, 0.42)
+    _draw_line(b24, w, h, 118.0, 96.0, 118.0, 244.0, 2.4, ink, 0.78)
+    _draw_line(b24, w, h, 158.0, 96.0, 158.0, 244.0, 2.4, ink, 0.78)
+    # Concave meniscus arc in wide tube
+    for si in range(16):
+        u1 = si / 16.0
+        u2 = (si + 1) / 16.0
+        x1m = 118.0 + u1 * 40.0
+        x2m = 118.0 + u2 * 40.0
+        y1m = 190.0 + 7.0 * math.sin(math.pi * u1)
+        y2m = 190.0 + 7.0 * math.sin(math.pi * u2)
+        _draw_line(b24, w, h, x1m, y1m, x2m, y2m, 2.8, oi_blue, 0.95)
+    # Narrow tube walls & 4x higher water column
+    _fill_rect(b24, w, h, 194, 114, 208, 224, oi_green, 0.48)
+    _draw_line(b24, w, h, 194.0, 96.0, 194.0, 244.0, 2.4, ink, 0.78)
+    _draw_line(b24, w, h, 208.0, 96.0, 208.0, 244.0, 2.4, ink, 0.78)
+    _draw_line(b24, w, h, 194.0, 114.0, 208.0, 114.0, 3.0, oi_green, 0.95)
+
+    def _c24_tx(tv: float) -> float:
+        lt = (math.log10(tv) - (-1.5)) / (2.35 - (-1.5))
+        return lx0 + max(0.0, min(1.0, lt)) * (lx1 - lx0)
+
+    def _c24_hy(hv: float) -> float:
+        return ly1 - (hv / 4.25) * (ly1 - ly0)
+
+    # Dashed h_eq ceilings at h = 1.0 (wide) and h = 4.0 (narrow)
+    for si in range(0, 60, 2):
+        xa = lx0 + (si / 60.0) * (lx1 - lx0)
+        xb = lx0 + ((si + 1) / 60.0) * (lx1 - lx0)
+        _draw_line(b24, w, h, xa, _c24_hy(1.0), xb, _c24_hy(1.0), 1.8, oi_blue, 0.45)
+        _draw_line(b24, w, h, xa, _c24_hy(4.0), xb, _c24_hy(4.0), 1.8, oi_green, 0.45)
+    prev_w24, prev_n24 = None, None
+    for si in range(120):
+        lt = -1.5 + (si / 119.0) * 3.85
+        tv = 10.0 ** lt
+        hw = _u24(tv)
+        hn = 4.0 * _u24(tv / 64.0)
+        px = _c24_tx(tv)
+        pyw, pyn = _c24_hy(hw), _c24_hy(hn)
+        if si % 2 == 0:
+            col_sh = oi_blue if hw > hn else oi_green
+            _draw_line(b24, w, h, px, pyw, px, pyn, 3.0, col_sh, 0.14)
+        if prev_w24 is not None:
+            _draw_line(b24, w, h, prev_w24[0], prev_w24[1], px, pyw, 4.2, oi_blue, 0.96)
+            _draw_line(b24, w, h, prev_n24[0], prev_n24[1], px, pyn, 4.2, oi_green, 0.96)
+        prev_w24, prev_n24 = (px, pyw), (px, pyn)
+    cr24 = _cross24(0.25)
+    cx24, cy24 = _c24_tx(cr24["t_cross"]), _c24_hy(cr24["h_cross"])
+    _draw_line(b24, w, h, cx24, ly0 + 24.0, cx24, ly1, 2.2, oi_vermillion, 0.65)
+    _draw_disc(b24, w, h, cx24, cy24, 10.0, vellum)
+    _draw_ring(b24, w, h, cx24, cy24, 10.0, 3.4, oi_vermillion)
+    _draw_disc(b24, w, h, cx24, cy24, 4.4, oi_vermillion)
+
+    # Top-Right Zone: Opposing Pull (1/rho_r, vermillion, clipped at 4.5) vs. Early Speed (sqrt(rho_r), blue) crossing at (1, 1)
+    tx0, tx1, ty0, ty1 = 648.0, 1134.0, 66.0, 276.0
+    _draw_line(b24, w, h, tx0, ty1, tx1, ty1, 2.2, ink, 0.82)
+    _draw_line(b24, w, h, tx0, ty0, tx0, ty1, 2.2, ink, 0.82)
+    def _t24x(rv: float) -> float:
+        return tx0 + ((rv - 0.22) / (1.50 - 0.22)) * (tx1 - tx0)
+    def _t24y(yv: float) -> float:
+        return ty1 - (min(4.5, yv) / 4.5) * (ty1 - ty0)
+    prev_p24, prev_s24 = None, None
+    for si in range(96):
+        rv = 0.23 + (si / 95.0) * 1.27
+        pv = min(4.5, 1.0 / rv)
+        sv = math.sqrt(rv)
+        px = _t24x(rv)
+        pyp, pys = _t24y(pv), _t24y(sv)
+        if si % 2 == 0 and rv < 1.0:
+            _draw_line(b24, w, h, px, pyp, px, pys, 3.0, oi_vermillion, 0.14)
+        if prev_p24 is not None:
+            _draw_line(b24, w, h, prev_p24[0], prev_p24[1], px, pyp, 4.0, oi_vermillion, 0.96)
+            _draw_line(b24, w, h, prev_s24[0], prev_s24[1], px, pys, 4.0, oi_blue, 0.96)
+        prev_p24, prev_s24 = (px, pyp), (px, pys)
+    # Vertical spread at rho_r = 0.25 (pull 4.0 vs speed 0.5) and crossing dot at (1.0, 1.0)
+    qx24 = _t24x(0.25)
+    _draw_line(b24, w, h, qx24, _t24y(4.0), qx24, _t24y(0.5), 3.0, oi_amber, 0.92)
+    for rv_m, yv_m, col_m in ((0.25, 4.0, oi_vermillion), (0.25, 0.5, oi_blue), (1.0, 1.0, oi_green)):
+        mx, my = _t24x(rv_m), _t24y(yv_m)
+        _draw_disc(b24, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b24, w, h, mx, my, 8.5, 3.0, col_m)
+        _draw_disc(b24, w, h, mx, my, 3.8, col_m)
+
+    # Bottom-Right Zone: Cohan Hysteresis RH_evap = RH_cond^2 (blue) vs reversible RH_evap = RH_cond (amber dashed)
+    hx0, hx1, hy0, hy1 = 648.0, 1134.0, 354.0, 566.0
+    _draw_line(b24, w, h, hx0, hy1, hx1, hy1, 2.2, ink, 0.82)
+    _draw_line(b24, w, h, hx0, hy0, hx0, hy1, 2.2, ink, 0.82)
+    def _h24x(xv: float) -> float:
+        return hx0 + xv * (hx1 - hx0)
+    def _h24y(yv: float) -> float:
+        return hy1 - yv * (hy1 - hy0)
+    prev_ev, prev_rv = None, None
+    for si in range(96):
+        xv = si / 95.0
+        px = _h24x(xv)
+        py_rv = _h24y(xv)
+        py_ev = _h24y(xv * xv)
+        if si % 2 == 0 and 0.05 < xv < 0.98:
+            _draw_line(b24, w, h, px, py_rv, px, py_ev, 3.2, oi_blue, 0.16)
+        if prev_ev is not None:
+            if si % 3 != 0:
+                _draw_line(b24, w, h, prev_rv[0], prev_rv[1], px, py_rv, 2.6, oi_amber, 0.90)
+            _draw_line(b24, w, h, prev_ev[0], prev_ev[1], px, py_ev, 4.2, oi_blue, 0.96)
+        prev_ev, prev_rv = (px, py_ev), (px, py_rv)
+    # Maximum hysteresis gap bar at x = 0.5 (from 0.50 down to 0.25) and 80% -> 64% benchmark
+    _draw_line(b24, w, h, _h24x(0.50), _h24y(0.50), _h24x(0.50), _h24y(0.25), 3.6, oi_vermillion, 0.95)
+    _draw_line(b24, w, h, _h24x(0.80), _h24y(0.80), _h24x(0.80), _h24y(0.64), 3.0, oi_green, 0.90)
+    for xv_m, yv_m, col_m in ((0.50, 0.25, oi_vermillion), (0.50, 0.50, oi_amber), (0.80, 0.64, oi_green)):
+        mx, my = _h24x(xv_m), _h24y(yv_m)
+        _draw_disc(b24, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b24, w, h, mx, my, 8.5, 3.0, col_m)
+        _draw_disc(b24, w, h, mx, my, 3.8, col_m)
+
+    p24_bytes = _encode_png(w, h, b24)
+    (PLATES_DIR / "essay24.png").write_bytes(p24_bytes)
+    hashes["essay24"] = hashlib.sha256(p24_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -3350,6 +3490,137 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
 
+    if kind == "capillary_kelvin_sieve":
+        from folios.essays.e24_capillary_wicking_kelvin_hysteresis_sieve import (
+            find_wide_narrow_crossover as _cross24i,
+            solve_washburn_gravity_u as _u24i,
+        )
+        svg_aria_en = (
+            "Three-zone capillarity observatory: wide versus narrow gravity-restrained capillary rise crossover, "
+            "opposing Young-Laplace pull versus Lucas-Washburn early wicking speed, and Cohan squared condensation hysteresis"
+        )
+        svg_aria_es = (
+            "Observatorio capilar de tres zonas: cruce de ascenso con gravedad entre poro ancho y fino, "
+            "succión Young-Laplace frente a rapidez inicial Lucas-Washburn e histéresis cuadrática de Cohan"
+        )
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+
+        # Zone 1: Wide (rho_w = 1) vs Narrow (default rho_n = 0.25) height h/h_0 over log10(t_tilde) in [-1.5, 2.35]
+        w_pts, n_pts = [], []
+        for idx_r in range(49):
+            lt = -1.5 + (idx_r / 48.0) * 3.85
+            tv = 10.0 ** lt
+            rx = 32.0 + (idx_r / 48.0) * 228.0
+            hw = _u24i(tv)
+            hn = 4.0 * _u24i(tv / 64.0)
+            w_pts.append(f"{rx:.1f},{250.0 - (hw / 4.25) * 202.0:.1f}")
+            n_pts.append(f"{rx:.1f},{250.0 - (hn / 4.25) * 202.0:.1f}")
+        w_poly = " ".join(w_pts)
+        n_poly = " ".join(n_pts)
+        cr_i = _cross24i(0.25)
+        t_def = cr_i["t_cross"]
+        lt_def = (math.log10(t_def) - (-1.5)) / 3.85
+        r_dot_x = 32.0 + lt_def * 228.0
+        w_dot_y = 250.0 - (_u24i(t_def) / 4.25) * 202.0
+        n_dot_y = 250.0 - ((4.0 * _u24i(t_def / 64.0)) / 4.25) * 202.0
+
+        # Zone 2: Opposing 1/rho_r (pull, clipped at 4.5) and sqrt(rho_r) (speed) over rho_r in [0.25, 1.50]
+        pull_pts, spd_pts = [], []
+        for idx_p in range(37):
+            rv = 0.25 + (idx_p / 36.0) * 1.25
+            px = 304.0 + ((rv - 0.25) / 1.25) * 232.0
+            pull_pts.append(f"{px:.1f},{128.0 - (min(4.5, 1.0 / rv) / 4.5) * 82.0:.1f}")
+            spd_pts.append(f"{px:.1f},{128.0 - (math.sqrt(rv) / 4.5) * 82.0:.1f}")
+        pull_poly = " ".join(pull_pts)
+        spd_poly = " ".join(spd_pts)
+        p_dot_x = 304.0
+        p_dot_y = 128.0 - (4.0 / 4.5) * 82.0
+        s_dot_y = 128.0 - (0.5 / 4.5) * 82.0
+
+        # Zone 3: Cohan RH_evap = RH_cond^2 vs reversible diagonal over RH_cond in [0.20, 0.95]
+        ev_pts, rv_pts = [], []
+        for idx_h in range(31):
+            xv = 0.20 + (idx_h / 30.0) * 0.75
+            hx = 304.0 + ((xv - 0.20) / 0.75) * 232.0
+            ev_pts.append(f"{hx:.1f},{276.0 - (xv * xv) * 86.0:.1f}")
+            rv_pts.append(f"{hx:.1f},{276.0 - xv * 86.0:.1f}")
+        ev_poly = " ".join(ev_pts)
+        rv_poly = " ".join(rv_pts)
+        # Default RH_cond = 0.80 -> RH_evap = 0.64
+        h_dot_x = 304.0 + ((0.80 - 0.20) / 0.75) * 232.0
+        h_dot_y = 276.0 - 0.64 * 86.0
+        h_rev_y = 276.0 - 0.80 * 86.0
+
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="capillary_kelvin_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Capillarity, Washburn Crossover &amp; Kelvin Hysteresis Observatory · ES.24" data-es="Observatorio Interactivo de Capilaridad, Cruce Washburn e Histéresis Kelvin · ES.24">Interactive Capillarity, Washburn Crossover &amp; Kelvin Hysteresis Observatory · ES.24</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Wide vs. Narrow Gravity Race, Opposing Pull/Speed Curves &amp; Cohan Squared Hysteresis" data-es="Carrera con Gravedad Ancho vs. Fino, Succión/Rapidez Opuestas e Histéresis Cuadrática de Cohan">Wide vs. Narrow Gravity Race, Opposing Pull/Speed Curves &amp; Cohan Squared Hysteresis</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="11" font-weight="700" data-en="1 · Gravity Race: ρ=1 vs. Narrow ρ_r" data-es="1 · Carrera: Ancho ρ=1 vs. Fino ρ_r">1 · Gravity Race: ρ=1 vs. Narrow ρ_r</text>
+          <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line data-ck-wide-ceiling x1="32" y1="{250.0 - (1.0 / 4.25) * 202.0:.1f}" x2="260" y2="{250.0 - (1.0 / 4.25) * 202.0:.1f}" stroke="var(--tp-prussian)" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <line data-ck-time-line x1="{r_dot_x:.1f}" y1="48" x2="{r_dot_x:.1f}" y2="250" stroke="var(--tp-minium)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline data-ck-wide-curve points="{w_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>
+          <polyline data-ck-narrow-curve points="{n_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.6"/>
+          <circle data-ck-wide-dot cx="{r_dot_x:.1f}" cy="{w_dot_y:.1f}" r="5.0" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <circle data-ck-narrow-dot cx="{r_dot_x:.1f}" cy="{n_dot_y:.1f}" r="5.4" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="race_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="10" data-en="h_w=0.957 h_n=0.957 (t̃=2.19 CROSS)" data-es="h_w=0.957 h_n=0.957 (t̃=2.19 CRUCE)">h_w=0.957 h_n=0.957 (t̃=2.19 CROSS)</text>
+
+          <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="11" font-weight="700" data-en="2 · Pull (1/ρ_r) vs. Speed (√ρ_r)" data-es="2 · Succión (1/ρ_r) vs. Rapidez (√ρ_r)">2 · Pull (1/ρ_r) vs. Speed (√ρ_r)</text>
+          <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <polyline data-ck-pull-curve points="{pull_poly}" fill="none" stroke="var(--tp-minium)" stroke-width="2.4"/>
+          <polyline data-ck-spd-curve points="{spd_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.4"/>
+          <circle data-ck-pull-dot cx="{p_dot_x:.1f}" cy="{p_dot_y:.1f}" r="4.8" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.4"/>
+          <circle data-ck-spd-dot cx="{p_dot_x:.1f}" cy="{s_dot_y:.1f}" r="4.8" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.4"/>
+          <text data-cs-read="ps_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="10" data-en="ΔP=4.00× · v=0.50× (ρ=0.25)" data-es="ΔP=4.00× · v=0.50× (ρ=0.25)">ΔP=4.00× · v=0.50× (ρ=0.25)</text>
+
+          <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="11" font-weight="700" data-en="3 · Open-Pore Cohan: RH_evap = RH_cond²" data-es="3 · Cohan Poro Abierto: RH_evap=RH_cond²">3 · Open-Pore Cohan: RH_evap = RH_cond²</text>
+          <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <polyline points="{rv_poly}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polyline data-ck-cohan-curve points="{ev_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>
+          <line data-ck-gap-line x1="{h_dot_x:.1f}" y1="{h_rev_y:.1f}" x2="{h_dot_x:.1f}" y2="{h_dot_y:.1f}" stroke="var(--tp-minium)" stroke-width="2.4"/>
+          <circle data-ck-cohan-dot cx="{h_dot_x:.1f}" cy="{h_dot_y:.1f}" r="5.2" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="cohan_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="10" data-en="RH: 80%→64% (Δ=16%)" data-es="HR: 80%→64% (Δ=16%)">RH: 80%→64% (Δ=16%)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Narrow pore radius ratio ρ_r = r/r₀ (0.25 to 1.00)" data-es="Razón de radio fino ρ_r = r/r₀ (0.25 a 1.00)">Narrow pore radius ratio ρ_r = r/r₀ (0.25 to 1.00)</span>
+            <strong data-cs-read="pore_r" data-en="0.25 (quarter radius)" data-es="0.25 (cuarto de radio)">0.25 (quarter radius)</strong>
+            <input type="range" min="0.25" max="1.00" step="0.05" value="0.25" data-cs-input="pore_r">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Wetting cosine c = cos θ (Gate 1 allows &lt; 0; Gate 2 requires &gt; 0)" data-es="Coseno de mojado c = cos θ (Comp. 1 permite &lt; 0; Comp. 2 exige &gt; 0)">Wetting cosine c = cos θ (Gate 1 allows &lt; 0; Gate 2 requires &gt; 0)</span>
+            <strong data-cs-read="cos_th" data-en="1.00 (wetting)" data-es="1.00 (humectable)">1.00 (wetting)</strong>
+            <input type="range" min="-0.50" max="1.00" step="0.25" value="1.00" data-cs-input="cos_th">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Log10 scaled time log₁₀(t̃ = t/t_g(r₀)) (crossover ≈ 0.34)" data-es="Tiempo logarítmico log₁₀(t̃ = t/t_g(r₀)) (cruce ≈ 0.34)">Log10 scaled time log₁₀(t̃ = t/t_g(r₀)) (crossover ≈ 0.34)</span>
+            <strong data-cs-read="log_t" data-en="t̃ = 2.19 (crossover)" data-es="t̃ = 2.19 (cruce)">t̃ = 2.19 (crossover)</strong>
+            <input type="range" min="-1.50" max="2.30" step="0.02" value="0.34" data-cs-input="log_t">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Condensation humidity RH_cond (20% to 95%)" data-es="Humedad de condensación RH_cond (20% a 95%)">Condensation humidity RH_cond (20% to 95%)</span>
+            <strong data-cs-read="rh_cond" data-en="80% (r ≈ 2.42 nm)" data-es="80% (r ≈ 2.42 nm)">80% (r ≈ 2.42 nm)</strong>
+            <input type="range" min="0.20" max="0.95" step="0.05" value="0.80" data-cs-input="rh_cond">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Gate 1 (Young–Laplace ΔP/ΔP₀):" data-es="Compuerta 1 (Young–Laplace ΔP/ΔP₀):">Gate 1 (Young–Laplace ΔP/ΔP₀):</span> <strong data-cs-read="g1_gate" data-en="4.00× suction (4.00× ceiling)" data-es="4.00× succión (techo 4.00×)">4.00× suction (4.00× ceiling)</strong></div>
+            <div><span data-en="Gate 2 (Early L/L₀ · Gravity Race):" data-es="Compuerta 2 (L/L₀ · Carrera):">Gate 2 (Early L/L₀ · Gravity Race):</span> <strong data-cs-read="g2_gate" data-en="0.50× speed · h_n/h_w = 1.00" data-es="0.50× rapidez · h_n/h_w = 1.00">0.50× speed · h_n/h_w = 1.00</strong></div>
+            <div><span data-en="Gate 3 (Cohan Emptying RH_evap):" data-es="Compuerta 3 (Vaciado Cohan RH_evap):">Gate 3 (Cohan Emptying RH_evap):</span> <strong data-cs-read="g3_gate" data-en="64.0% (ΔRH = 16.0% trap)" data-es="64.0% (trampa ΔRH = 16.0%)">64.0% (ΔRH = 16.0% trap)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Planted Flat-Pull / 1/r-Speed / Reversible Defect" data-es="Alternar Defecto Sin 1/r / Rapidez 1/r / Reversible">Toggle Planted Flat-Pull / 1/r-Speed / Reversible Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
     svg_aria = (
         "Cota de la Relación de Incertidumbre Termodinámica en Q_TUR = 2 con punto operativo en vivo"
         if is_es
@@ -3755,12 +4026,58 @@ def render_sections(essay: dict) -> str:
     return "\n".join(out)
 
 
+_SINGLE_AUTHOR_RX = re.compile(r"[\w'’-]+,[ \t]+[A-Z]\.(?:[ \t]*[A-Z]\.)*")
+_AUTHOR_SEP_RX = re.compile(r",[ \t]*(?:&[ \t]+)?|[ \t]+&[ \t]+")
+_ET_AL_RX = re.compile(r"[ \t]+et al\.")
+
+
+def _split_author_prefix(raw_citation: str) -> tuple[str, str] | None:
+    """Split a leading author list from the title in strictly linear time (no nested quantifiers)."""
+    m = _SINGLE_AUTHOR_RX.match(raw_citation)
+    if not m:
+        return None
+    pos = m.end()
+    while True:
+        sep = _AUTHOR_SEP_RX.match(raw_citation, pos)
+        if not sep:
+            break
+        nxt = _SINGLE_AUTHOR_RX.match(raw_citation, sep.end())
+        if not nxt:
+            break
+        pos = nxt.end()
+    et_al = _ET_AL_RX.match(raw_citation, pos)
+    if et_al:
+        pos = et_al.end()
+    if pos >= len(raw_citation) or not raw_citation[pos].isspace():
+        return None
+    rest = raw_citation[pos:].lstrip()
+    if not rest:
+        return None
+    return raw_citation[:pos], rest
+
+
+def _format_source_cell(raw_citation: str, year: object) -> str:
+    """Wrap work/venue titles in <cite> (WHATWG §4.5.6), keeping authors, descriptors, and year outside."""
+    yr = t(str(year))
+    if " — " in raw_citation:
+        authors, _, rest = raw_citation.partition(" — ")
+        return f"<td>{t(authors)} — <cite>{t(rest)}</cite> ({yr})</td>"
+    m = re.match(r"^(.+?\((?:\d{4}[a-z]?|[^)]+Collaboration)\)\.)\s+(.+)$", raw_citation)
+    if m:
+        return f"<td>{t(m.group(1)).rstrip()} <cite>{t(m.group(2))}</cite> ({yr})</td>"
+    split = _split_author_prefix(raw_citation)
+    if split:
+        authors, rest = split
+        return f"<td>{t(authors).rstrip()} <cite>{t(rest)}</cite> ({yr})</td>"
+    return f"<td><cite>{t(raw_citation)}</cite> ({yr})</td>"
+
+
 def render_sources(essay: dict) -> str:
     rows = []
     for s in essay["sources"]:
         doi = s.get("doi") or urlsplit(s["url"]).netloc
         url = f"https://doi.org/{doi}" if s.get("doi") else s["url"]
-        cite = f"<td>{t(s['citation'])} ({s['year']})</td>"
+        cite = _format_source_cell(s["citation"], s["year"])
         if s.get("citation_es"):
             cite = bi("td", f"{s['citation']} ({s['year']})", f"{s['citation_es']} ({s['year']})")
         rows.append(

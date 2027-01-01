@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bilingual (EN / ES-MX) Law 24 playground metadata for Informatico.ai Cross-Scale Essays (16 essays)."""
+"""Bilingual (EN / ES-MX) Law 24 playground metadata for Informatico.ai Cross-Scale Essays (24 essays)."""
 from __future__ import annotations
 
 ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
@@ -255,5 +255,16 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "prompt_es": "Alterna entre concentración en muesca, efecto de escala Tipo 2 de Bažant y fatiga Paris m = 4 para comparar las cotas exactas contra reglas ingenuas.",
         "aria_en": "Interactive fracture and fatigue comparator contrasting Inglis notch concentration, Bažant Type-2 size effect, and Paris fourth-power life against naive scaling.",
         "aria_es": "Comparador interactivo de fractura y fatiga entre concentración de Inglis, efecto de escala Tipo 2 de Bažant y vida de Paris a la cuarta potencia.",
+    },
+    "capillary-wicking-kelvin-hysteresis-sieve": {
+        "archetype": "comparator",
+        "kicker_en": "Capillarity & Hysteresis · Pull vs. Speed & Squared Drying Lag",
+        "kicker_es": "Capilaridad e Histéresis · Succión vs. Rapidez y Rezago Cuadrático",
+        "title_en": "Shrink a Pore or Dry the Air — Watch the Narrow Tube Overtake Late",
+        "title_es": "Encoge un Poro o Seca el Aire — Mira Rebasar Tarde al Tubo Fino",
+        "prompt_en": "Switch between the gravity-restrained wide-vs-narrow race, Young–Laplace pull vs. Washburn speed, and open-cylinder Cohan hysteresis RH_evap = RH_cond².",
+        "prompt_es": "Alterna entre la carrera con gravedad entre tubo ancho y fino, succión Young–Laplace vs. rapidez Washburn e histéresis de Cohan RH_evap = RH_cond².",
+        "aria_en": "Interactive capillarity comparator contrasting wide-versus-narrow capillary rise crossover, opposing pull and wicking speed curves, and Cohan squared condensation hysteresis.",
+        "aria_es": "Comparador interactivo de capilaridad entre el cruce de ascenso ancho frente a fino, las curvas opuestas de succión y rapidez y la histéresis cuadrática de Cohan.",
     },
 }

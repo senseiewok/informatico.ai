@@ -1,6 +1,6 @@
 ---
 name: hilbert-sixth-boltzmann-navier-stokes
-description: AI-agnostic mathematical physics skill for Hilbert's Sixth Problem and Thermodynamic Uncertainty Relations (TUR): NESS Markovian jump bound Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 >= 2, Boltzmann-Grad scaling (N * eps^(d-1) = 1/Kn), Deng-Hani-Ma cumulant pruning, and Chapman-Enskog Navier-Stokes viscous entropy production sigma_visc = (2*mu/T) S_ij S_ij >= 0.
+description: "AI-agnostic mathematical physics skill for Hilbert's Sixth Problem and Thermodynamic Uncertainty Relations (TUR): NESS Markovian jump bound Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 >= 2, Boltzmann-Grad scaling (N * eps^(d-1) = 1/Kn), Deng-Hani-Ma cumulant pruning, and Chapman-Enskog Navier-Stokes viscous entropy production sigma_visc = (2*mu/T) S_ij S_ij >= 0."
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---

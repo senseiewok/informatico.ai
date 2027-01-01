@@ -13,7 +13,8 @@ LIST = ROOT / "tests" / "data" / "published_addresses.txt"
 # The first 276 addresses, online on 2026-12-25, as one fingerprint: none may be taken out or renamed.
 FIRST_COUNT = 276
 FIRST_SHA256 = "8a404231a0a535c61456614b1450a8ad8172651a9a97734b9cdc6579c49af91c"
-ADDED_LATER = ("/specials/", "/es-mx/specials/")  # add here and to the list
+ADDED_LATER = ("/specials/", "/es-mx/specials/",
+               "/essays/capillary-wicking-kelvin-hysteresis-sieve/", "/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/")  # add here and to the list
 # Pages that pull requests in other projects link to, spelled out so an edit to the list cannot lose them.
 LINKED_FROM_OUTSIDE = ("essays/bigger-cooler-cools-less", "essays/satellite-that-never-set", "essays/air-pressure-rises-as-you-climb")
 

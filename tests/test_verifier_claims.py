@@ -127,6 +127,58 @@ class VerifierClaimTests(unittest.TestCase):
         self.assertNotIn("hands you a live model, Python verifier, and AI SKILL.md", home)
         self.assertNotIn("hands you a live model, Python verifier, and AI SKILL.md", about)
 
+    def test_pillar_skill_frontmatter_roundtrips_without_yaml_truncation(self) -> None:
+        import json
+        import build_longform_folios as builder
+        from folios import FOLIOS_BY_PILLAR
+
+        try:
+            import yaml  # type: ignore
+        except ImportError:
+            yaml = None
+
+        yaml_reserved = {"true", "false", "null", "yes", "no", "on", "off", "~"}
+
+        def assert_valid_frontmatter(md_path, expected: str | None = None) -> None:
+            md = md_path.read_text(encoding="utf-8")
+            fm = re.match(r"^---\n(.*?)\n---\n", md, re.S)
+            self.assertIsNotNone(fm, f"{md_path}: missing frontmatter")
+            desc_lines = [ln for ln in fm.group(1).splitlines() if ln.startswith("description:")]
+            self.assertEqual(len(desc_lines), 1, f"{md_path}")
+            self.assertTrue(desc_lines[0].startswith("description: "), f"{md_path}: missing space after description:")
+            raw_val = desc_lines[0][len("description: "):].strip()
+            self.assertTrue(raw_val, f"{md_path}: empty description")
+            if raw_val[0] in ('"', "'"):
+                self.assertTrue(raw_val.startswith('"') and raw_val.endswith('"'), f"{md_path}: malformed quoted scalar")
+                parsed_val = json.loads(raw_val)
+            else:
+                self.assertIsNone(re.search(r":(?:\s|$)", raw_val), f"{md_path}: unquoted colon indicator")
+                self.assertIsNone(re.search(r"(?:^|\s)#", raw_val), f"{md_path}: unquoted '#'")
+                self.assertNotIn(raw_val.lower(), yaml_reserved, f"{md_path}: unquoted reserved YAML scalar")
+                self.assertNotIn(raw_val, {"-", "?"}, f"{md_path}: unquoted block indicator")
+                self.assertNotIn(raw_val[0], "[{*&!|>%@`\"'", f"{md_path}: unquoted leading YAML indicator")
+                self.assertFalse(raw_val.startswith(("- ", "? ")), f"{md_path}: unquoted sequence/mapping prefix")
+                parsed_val = raw_val
+            if expected is not None:
+                self.assertEqual(parsed_val, expected, f"{md_path}")
+            if yaml is not None:
+                loaded = yaml.safe_load(fm.group(1))
+                self.assertIsInstance(loaded.get("description"), str, f"{md_path}")
+                if expected is not None:
+                    self.assertEqual(loaded["description"], expected, f"{md_path}")
+
+        for pillar, items in FOLIOS_BY_PILLAR.items():
+            for f in items:
+                slug = f["slug"]
+                expected = builder.decf_title(f["skill"]["description"])
+                assert_valid_frontmatter(SKILLS / pillar / slug / "SKILL.md", expected)
+        for extra_group in ("bounties", "toolchain"):
+            for md_path in sorted((SKILLS / extra_group).glob("*/SKILL.md")):
+                assert_valid_frontmatter(md_path)
+        for edge in ("", "a:\tb", "-", "?", "yes", "foo #3-SAT", "cable net: masses"):
+            quoted = builder._yaml_quote_scalar(edge)
+            self.assertEqual(json.loads(quoted), edge)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -60,14 +60,29 @@ class StandaloneCheckers(unittest.TestCase):
         self.assertEqual(stale, [], "run python -X utf8 tools/standalone_checkers.py")
 
     def test_expected_values_are_the_ones_the_article_prints(self) -> None:
+        sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
         for rel, spec in S.CHECKERS.items():
             self.assertTrue(spec["expected"], rel)
-            page = html.unescape((ROOT / "src" / spec["page"] / "index.html").read_text(encoding="utf-8"))
-            page = re.sub(r"<(script|pre)\b.*?</\1>", " ", page, flags=re.S).replace("\u2212", "-")  # not the listings
-            for label, value, *_ in spec["expected"]:
-                shown = re.split(r"e[+-]", value)[0]  # 4.15e-09 is printed as 4.15 × 10⁻⁹
-                with self.subTest(rel, value=label):
-                    self.assertRegex(page, rf"(?<![\d.,]){re.escape(shown)}(?![\d]|[.,]\d)")
+            for lang, page_path in (
+                ("en", ROOT / "src" / spec["page"] / "index.html"),
+                ("es-mx", ROOT / "src" / "es-mx" / spec["page"] / "index.html"),
+            ):
+                page = html.unescape(page_path.read_text(encoding="utf-8"))
+                page = re.sub(r"<(script|pre|nav)\b.*?</\1>", " ", page, flags=re.S).replace("\u2212", "-")
+                for label, value, *_ in spec["expected"]:
+                    m_sci = re.fullmatch(r"([0-9.]+)e([+-])0*(\d+)", value)
+                    if m_sci:
+                        mant, sign, exp = m_sci.groups()
+                        sign_pat = r"(?:\u207b|-)" if sign == "-" else ""
+                        pat = (
+                            rf"(?<![\d.,])(?:{re.escape(value)}|"
+                            rf"{re.escape(mant)} × 10{sign_pat}{re.escape(exp.translate(sup))})"
+                            rf"(?![⁰¹²³⁴⁵⁶⁷⁸⁹\d]|[.,]\d)"
+                        )
+                    else:
+                        pat = rf"(?<![\d.,]){re.escape(value)}(?![\d]|[.,]\d)"
+                    with self.subTest(rel, lang=lang, value=label):
+                        self.assertRegex(page, pat)
 
     def test_a_wrong_number_is_reported(self) -> None:
         offer = dict(next(o for o in self.offers.values() if o["name"] == "verify_a13_isler_buckling.py"))

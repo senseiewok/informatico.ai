@@ -199,9 +199,9 @@ def linkify_citations(escaped_text: str) -> str:
     """Turn DOIs, PMIDs, NCT trial IDs, arXiv IDs, and PDB IDs in HTML-escaped text into clickable external links."""
     # 1. Linkify DOIs (10.xxxx/...)
     def _doi_repl(m: re.Match) -> str:
-        doi = m.group(2).rstrip(".,;:")
+        doi = m.group(2).rstrip(".,;:—–")
         while doi.endswith(")") and doi.count(")") > doi.count("("):
-            doi = doi[:-1].rstrip(".,;:")
+            doi = doi[:-1].rstrip(".,;:—–")
         trailing = m.group(2)[len(doi):]
         doi_url = f"https://doi.org/{doi}"
         scite_url = f"https://scite.ai/reports/{doi}"
@@ -432,8 +432,24 @@ def update_catalogs() -> dict:
             {"label": "Thrust Eccentricity / Nodal Offset (e vs t/6 = 100 mm)", "min": 0.000, "max": 0.160, "step": 0.004, "value": 0.032, "unit": " m"},
         ],
         "a02": [
-            {"label": "Reciprocal Engagement Ratio (λ = a / L)", "min": 0.15, "max": 0.45, "step": 0.01, "value": 0.25, "unit": "λ = "},
-            {"label": "Notched Lap Shear Force (V_lap)", "min": 8.0, "max": 32.0, "step": 0.4, "value": 18.4, "unit": " kN"},
+            {
+                "label": "Reciprocal Engagement Ratio (λ = a / L)",
+                "label_es": "Relación de enganche recíproco (λ = a / L)",
+                "min": 0.15,
+                "max": 0.45,
+                "step": 0.01,
+                "value": 0.25,
+                "unit": "λ = ",
+            },
+            {
+                "label": "Notched Lap Shear Force (V_lap)",
+                "label_es": "Cortante en solape entallado (V_lap)",
+                "min": 8.0,
+                "max": 32.0,
+                "step": 0.4,
+                "value": 18.4,
+                "unit": " kN",
+            },
         ],
         "a03": [
             {"label": "Double-Skin Cavity Stack Height (H)", "min": 3.5, "max": 18.0, "step": 0.5, "value": 9.0, "unit": " m"},
@@ -442,14 +458,17 @@ def update_catalogs() -> dict:
     }
     arch_readout4_patch = {
         "a01": {"label": "ISO 10211 Thermal Node", "value": "T_si = 16.4 °C > T_dew (PASS)"},
-        "a02": {"label": "Gridshell Buckling Verdict", "value": "SF = 3.74 · EN 1995-1-1 PASS"},
+        "a02": {
+            "label": "Surrogate Buckling Ratio (Illustrative)",
+            "label_es": "Razón sustituta de pandeo (Ilustrativa)",
+            "value": "SF = 3.74 (illustrative)",
+            "value_es": "SF = 3.74 (ilustrativo)",
+        },
         "a03": {"label": "Circadian & Purge Verdict", "value": "24.21 ACH · 285 EML PASS"},
     }
     phys_law_patch = {
         "p01": "σ_ij = −k_B (∂²S / ∂α_i ∂α_j)⁻¹ · A_r = k_B T ln(v_r⁺ / v_r⁻)",
-        "p02": "∂_t θ_i = ω_0 + ∑_j K_ij sin(θ_j − θ_i − α) · v_wave = λ f_beat",
         "p03": "η(γ̇) = η_∞ + (η_0 − η_∞)[1 + (λ γ̇)²]^((n−1)/2) · ξ_mesh ~ w^(−0.75)",
-        "p04": "J_k = −D_k (∇c_k + (z_k F / RT) c_k ∇Φ) · dh_PCL/dt = L_p (ΔΠ_osm − ΔP_hydro)",
     }
 
     # Attach Volume, Scite metadata & reading stats to each catalog item
@@ -540,6 +559,16 @@ def readout_lang(ro: dict) -> str:
     return f' data-en="{esc(ro["label"])}" data-es="{esc(ro["label_es"])}"' if ro.get("label_es") else ""
 
 
+def readout_val_lang(ro: dict) -> str:
+    """Both languages for a readout value that has a Spanish version."""
+    return f' data-en="{esc(ro["value"])}" data-es="{esc(ro["value_es"])}"' if ro.get("value_es") else ""
+
+
+def slider_lang(sl: dict) -> str:
+    """Both languages for a slider label that has a Spanish version."""
+    return f' data-en="{esc(sl["label"])}" data-es="{esc(sl["label_es"])}"' if sl.get("label_es") else ""
+
+
 def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = False, es_meta: dict | None = None) -> str:
     """Render the interactive plate (stepper + SVG + sliders + readouts) for any Folio."""
     fid = esc(folio["folio_id"])
@@ -560,7 +589,7 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
     stepper_html = "\n            ".join(step_btns)
 
     # Default SVG if not in lf (m01, a01, e01 have canonical interactive SVGs)
-    if slug == "m01":
+    if slug == "m01" and not lf.get("svg"):
         svg_html = """<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-labelledby="tp-math-svg-title">
             <title id="tp-math-svg-title">Five-stage Lean 4 Fermat's Last Theorem activation barrier profile and Taylor-Wiles bridge reduction (illustration, not data)</title>
             <text x="60" y="20" font-size="10" fill="currentColor" fill-opacity="0.7">Illustration, not data</text>
@@ -650,19 +679,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
-              <span id="tp-readout-barrier" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
+              <span id="tp-readout-barrier" class="tp-readout-v"{readout_val_lang(readouts[0])}>{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
-              <span id="tp-readout-flux" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
+              <span id="tp-readout-flux" class="tp-readout-v"{readout_val_lang(readouts[1])}>{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
-              <span id="tp-readout-eth" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
+              <span id="tp-readout-eth" class="tp-readout-v"{readout_val_lang(readouts[2])}>{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-readout-qed-box" class="tp-readout-box" data-alert="false">
               <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
-              <span id="tp-readout-qed" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
+              <span id="tp-readout-qed" class="tp-readout-v"{readout_val_lang(readouts[3])}>{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
     elif pillar == "physics":
@@ -670,14 +699,14 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           <div class="tp-controls-row">
             <div class="tp-control-group">
               <label for="p-slider-atp">
-                <span>{esc(sl0["label"])}</span>
+                <span{slider_lang(sl0)}>{esc(sl0["label"])}</span>
                 <span id="out-atp">{esc(_fmt_sl(sl0))}</span>
               </label>
               <input id="p-slider-atp" data-folio-slider="{esc(slug)}-0" type="range" min="{esc(sl0["min"])}" max="{esc(sl0["max"])}" step="{esc(sl0["step"])}" value="{esc(sl0["value"])}">
             </div>
             <div class="tp-control-group">
               <label for="p-slider-vm">
-                <span>{esc(sl1["label"])}</span>
+                <span{slider_lang(sl1)}>{esc(sl1["label"])}</span>
                 <span id="out-vm">{esc(_fmt_sl(sl1))}</span>
               </label>
               <input id="p-slider-vm" data-folio-slider="{esc(slug)}-1" type="range" min="{esc(sl1["min"])}" max="{esc(sl1["max"])}" step="{esc(sl1["step"])}" value="{esc(sl1["value"])}">
@@ -686,19 +715,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
-              <span id="out-eff" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
+              <span id="out-eff" class="tp-readout-v"{readout_val_lang(readouts[0])}>{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
-              <span id="out-ratio" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
+              <span id="out-ratio" class="tp-readout-v"{readout_val_lang(readouts[1])}>{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
-              <span id="out-r2" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
+              <span id="out-r2" class="tp-readout-v"{readout_val_lang(readouts[2])}>{esc(readouts[2]["value"])}</span>
             </div>
             <div id="out-status-box" class="tp-readout-box" data-alert="false">
               <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
-              <span id="out-status" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
+              <span id="out-status" class="tp-readout-v"{readout_val_lang(readouts[3])}>{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
     elif pillar == "architecture":
@@ -706,14 +735,14 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           <div class="tp-controls-row">
             <div class="tp-control-group">
               <label for="tp-arch-rise">
-                <span>{esc(sl0["label"])}</span>
+                <span{slider_lang(sl0)}>{esc(sl0["label"])}</span>
                 <span id="tp-arch-rise-val">{"4.50 m" if slug == "a01" else esc(_fmt_sl(sl0))}</span>
               </label>
               <input id="tp-arch-rise" data-folio-slider="{esc(slug)}-0" type="range" min="{esc(sl0["min"])}" max="{esc(sl0["max"])}" step="{esc(sl0["step"])}" value="{esc(sl0["value"])}">
             </div>
             <div class="tp-control-group">
               <label for="tp-arch-load">
-                <span>{esc(sl1["label"])}</span>
+                <span{slider_lang(sl1)}>{esc(sl1["label"])}</span>
                 <span id="tp-arch-load-val">{"32 mm" if slug == "a01" else esc(_fmt_sl(sl1))}</span>
               </label>
               <input id="tp-arch-load" data-folio-slider="{esc(slug)}-1" type="range" min="{esc(sl1["min"])}" max="{esc(sl1["max"])}" step="{esc(sl1["step"])}" value="{esc(sl1["value"])}">
@@ -722,19 +751,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
-              <span id="tp-readout-thrust" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
+              <span id="tp-readout-thrust" class="tp-readout-v"{readout_val_lang(readouts[0])}>{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
-              <span id="tp-readout-kern" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
+              <span id="tp-readout-kern" class="tp-readout-v"{readout_val_lang(readouts[1])}>{esc(readouts[1]["value"])}</span>
             </div>
             <div{' id="tp-readout-arch-r2-box" data-alert="false"' if slug == "a01" else ""} class="tp-readout-box">
               <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
-              <span id="tp-readout-arch-r2" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
+              <span id="tp-readout-arch-r2" class="tp-readout-v"{readout_val_lang(readouts[2])}>{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-readout-arch-box" class="tp-readout-box" data-alert="false">
               <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
-              <span id="tp-readout-arch-status" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
+              <span id="tp-readout-arch-status" class="tp-readout-v"{readout_val_lang(readouts[3])}>{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
     elif slug == "e02":
@@ -1066,8 +1095,14 @@ def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict, l
     tf_s1, tf_s2 = esc(decf_title(str(dd.get("threshold_fail", "")))), ""
 
     sliders = folio.get("sliders", [])
-    sl0_lbl = esc(decf_title(sliders[0]["label"].split("(")[0].strip())) if len(sliders) > 0 else ("Control primario" if es else "Primary Control")
-    sl1_lbl = esc(decf_title(sliders[1]["label"].split("(")[0].strip())) if len(sliders) > 1 else ("Control secundario" if es else "Secondary Control")
+    sl0_en = esc(decf_title(sliders[0]["label"].split("(")[0].strip())) if len(sliders) > 0 else "Primary Control"
+    sl1_en = esc(decf_title(sliders[1]["label"].split("(")[0].strip())) if len(sliders) > 1 else "Secondary Control"
+    sl0_es = esc(decf_title((sliders[0].get("label_es") or sliders[0]["label"]).split("(")[0].strip())) if len(sliders) > 0 else "Control primario"
+    sl1_es = esc(decf_title((sliders[1].get("label_es") or sliders[1]["label"]).split("(")[0].strip())) if len(sliders) > 1 else "Control secundario"
+    sl0_lbl = sl0_es if es else sl0_en
+    sl1_lbl = sl1_es if es else sl1_en
+    chip0_lang = f' data-en="Slider 1: {sl0_en}" data-es="Deslizador 1: {sl0_es}"' if len(sliders) > 0 and sliders[0].get("label_es") else ""
+    chip1_lang = f' data-en="Slider 2: {sl1_en}" data-es="Deslizador 2: {sl1_es}"' if len(sliders) > 1 and sliders[1].get("label_es") else ""
     gov_short = esc(decf_title(folio.get("governing_law", "")))
     sl1_pfx = "Deslizador 1" if es else "Slider 1"
     sl2_pfx = "Deslizador 2" if es else "Slider 2"
@@ -1094,8 +1129,8 @@ def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict, l
               <p class="tp-distill-kicker" data-en="1 · EVERYDAY ANALOGY ({esc(fid)})" data-es="1 · ANALOGÍA COTIDIANA ({esc(fid)})">1 · EVERYDAY ANALOGY ({esc(fid)})</p>
               <h4 class="tp-distill-title">{a_title}</h4>
               <p class="tp-distill-text">{a_s1} {a_s2}</p>
-              <p class="tp-distill-chip tp-distill-chip--a">{sl1_pfx}: {sl0_lbl}</p>
-              <p class="tp-distill-chip tp-distill-chip--b">{sl2_pfx}: {sl1_lbl}</p>
+              <p class="tp-distill-chip tp-distill-chip--a"{chip0_lang}>{sl1_pfx}: {sl0_lbl}</p>
+              <p class="tp-distill-chip tp-distill-chip--b"{chip1_lang}>{sl2_pfx}: {sl1_lbl}</p>
             </section>
             <span class="tp-distill-arrow" aria-hidden="true">&#10140;</span>
             <section class="tp-distill-card tp-distill-card--forces">
@@ -1181,8 +1216,8 @@ def render_folio_crossword_section(slug: str, folio_id: str) -> str:
         <div class="tp-puzzle-header-right">
           <span class="tp-cw-edition-badge" data-en="EN · INDEPENDENT ENGLISH EDITION (10×10)" data-es="ES-MX · EDICIÓN INDEPENDIENTE EN ESPAÑOL (10×10)">EN · INDEPENDENT ENGLISH EDITION (10×10)</span>
           <div class="tp-passport-bar" role="region" aria-label="Collector's Passport Crossword Progress">
-            <span class="tp-passport-count" data-en="0 / {sum(len(v) for v in NEW_FOLIOS.values())} Folios Sealed (EN: 0 · ES-MX: 0)" data-es="0 / {sum(len(v) for v in NEW_FOLIOS.values())} Folios Sellados (EN: 0 · ES-MX: 0)">0 / {sum(len(v) for v in NEW_FOLIOS.values())} Folios Sealed (EN: 0 · ES-MX: 0)</span>
-            <progress class="tp-passport-progress" max="{2 * sum(len(v) for v in NEW_FOLIOS.values())}" value="0" aria-label="Total bilingual crosswords solved across Informatico.ai"></progress>
+            <span class="tp-passport-count" data-en="0 / {len(FOLIO_PUZZLES)} Folios Sealed (EN: 0 · ES-MX: 0)" data-es="0 / {len(FOLIO_PUZZLES)} Folios Sellados (EN: 0 · ES-MX: 0)">0 / {len(FOLIO_PUZZLES)} Folios Sealed (EN: 0 · ES-MX: 0)</span>
+            <progress class="tp-passport-progress" max="{2 * len(FOLIO_PUZZLES)}" value="0" aria-label="Total bilingual crosswords solved across Informatico.ai"></progress>
           </div>
         </div>
       </div>
@@ -1329,8 +1364,16 @@ def render_multi_chapter_monograph_sections(
         )
     rules_list_html = "\n".join(rules_items)
 
-    sn1_kicker = esc(decf_title(folio.get("sidenote_1", {}).get("kicker", f"SIDENOTE {fid}-A")))
-    sn2_kicker = esc(decf_title(sn2.get("kicker", f"SIDENOTE {fid}-B")))
+    sn1_kicker_raw = (
+        (es_meta.get("sidenote_1_es", {}).get("kicker") if es and es_meta and isinstance(es_meta.get("sidenote_1_es"), dict) else None)
+        or folio.get("sidenote_1", {}).get("kicker", f"SIDENOTE {fid}-A")
+    )
+    sn2_kicker_raw = (
+        (es_meta.get("sidenote_2_es", {}).get("kicker") if es and es_meta and isinstance(es_meta.get("sidenote_2_es"), dict) else None)
+        or sn2.get("kicker", f"SIDENOTE {fid}-B")
+    )
+    sn1_kicker = esc(decf_title(sn1_kicker_raw))
+    sn2_kicker = esc(decf_title(sn2_kicker_raw))
     sn1_hdr, sn2_hdr = f"{sn1_kicker}:", f"{sn2_kicker}:"
     if plain:  # the folio's own labels rename these two
         sn1_hdr = f"Supresi&oacute;n contrafactual primaria ({sn1_kicker}):" if es else f"Primary Counterfactual Knockout ({sn1_kicker}):"
@@ -1409,7 +1452,11 @@ def render_multi_chapter_monograph_sections(
     for ro in readouts:
         r_lbl = esc(decf_title(ro.get("label", "")))
         r_val = esc(decf(ro.get("value", "")))
-        readout_rows.append(f'<tr><th scope="row">{r_lbl}</th><td><code>{r_val}</code></td>{_readout_source_cell(py_ver_rel)}</tr>')
+        readout_rows.append(
+            f'<tr><th scope="row"{readout_lang(ro)}>{r_lbl}</th>'
+            f'<td><code{readout_val_lang(ro)}>{r_val}</code></td>'
+            f'{_readout_source_cell(py_ver_rel)}</tr>'
+        )
     readouts_table_rows = "\n".join(readout_rows)
     act3_worked_verification_html = f"""
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
@@ -1566,6 +1613,25 @@ def _pillar_skill_box(fid: str, py_filename: str, verifier_rel: str, lang: str =
     }
 
 
+_YAML_RESERVED_SCALARS = {"true", "false", "null", "yes", "no", "on", "off", "~"}
+
+
+def _yaml_quote_scalar(raw: str) -> str:
+    """Quote a single-line YAML frontmatter scalar whenever plain-scalar syntax could truncate or retype it."""
+    needs_quote = (
+        not raw
+        or bool(re.search(r":(?:\s|$)", raw))
+        or bool(re.search(r"(?:^|\s)#", raw))
+        or "\n" in raw
+        or "\r" in raw
+        or raw != raw.strip()
+        or raw.strip().lower() in _YAML_RESERVED_SCALARS
+        or raw in {"-", "?"}
+        or bool(raw[0] in "[{*&!|>%@`\"'" or raw.startswith(("- ", "? ")))
+    )
+    return json.dumps(raw, ensure_ascii=False) if needs_quote else raw
+
+
 def _build_pillar_skill_and_verifier(pillar: str, folio: dict) -> tuple[str, str, str]:
     """Return (skill_md, py_verifier_src, py_filename) for a Pillar Folio E/A/P/M."""
     slug = folio["slug"]
@@ -1602,9 +1668,10 @@ def _build_pillar_skill_and_verifier(pillar: str, folio: dict) -> tuple[str, str
         f"- https://doi.org/{primary_doi} (Scite report: https://scite.ai/reports/{primary_doi})\n" if primary_doi
         else "- See the source list in the essay.\n"
     )
+    _yaml_desc = _yaml_quote_scalar(decf_title(skill["description"]))
     skill_md = (
         f"---\nname: {skill['name']}\n"
-        f"description: {decf_title(skill['description'])}\n"
+        f"description: {_yaml_desc}\n"
         f"license: MIT\n"
         f"compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)\n"
         f"---\n# {decf_title(folio['title'])} (Folio {fid})\n\n"
@@ -1728,7 +1795,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     elif pillar == "architecture":
         inline_scrub = f'<span id="tp-inline-rise" class="tp-scrub">{"f = 4.50 m" if slug == "a01" else ("τ = 3.2 d" if slug == "a06" else esc(sl0_txt))}</span>'
     elif pillar == "physics":
-        inline_scrub = f'<span id="tp-inline-atp" class="tp-scrub">{"Delta_mu_ATP = 18.4 k_BT" if slug == "p01" else esc(sl0_txt)}</span>'
+        inline_scrub = f'<span id="tp-inline-atp" class="tp-scrub">{"A_ATP = 18.4 k_B T" if slug == "p01" else esc(sl0_txt)}</span>'
     elif pillar == "cf":
         inline_scrub = f'<span id="tp-inline-cf" data-target-slider="{esc(sl0_inline.get("id", ""))}" class="tp-scrub">{esc(sl0_short)} = {esc(sl0_v)}</span>'
     else:
@@ -1755,12 +1822,18 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     })
     utopia_companion_html = ""
     if slug == "a04":
+        utopia_cap_inner = (
+            f'<strong>Horizonte especulativo &mdash; Imaginando un exoesqueleto plug-in:</strong> Visualizaci&oacute;n conceptual de c&oacute;mo podr&iacute;an verse <em>Walking City</em> de Ron Herron y <em>Plug-In City</em> de Peter Cook (Beslioglu 2014, <a class="tp-cite-link" href="https://doi.org/10.4995/vlc.2014.1829" target="_blank" rel="noopener noreferrer"><code>DOI 10.4995/vlc.2014.1829</code></a>) como una ret&iacute;cula perimetral expuesta con m&oacute;dulos desmontables.\n'
+            f'            <span class="tp-drawn-note"><strong>Frontera visual:</strong> Impresi&oacute;n art&iacute;stica (auditada sin texto incrustado), no una estructura medida ni de ingenier&iacute;a; el equilibrio de palanca y la matriz 3D de 8 nudos en la L&aacute;mina A.04-A provienen de <code>{esc(folio["primary_kernel"])}</code>.</span>'
+            if es
+            else f'<strong>Speculative Horizon &mdash; Imagining a Plug-In Exoskeleton Frame:</strong> Conceptual visualization imagining what Ron Herron&rsquo;s <em>Walking City</em> and Peter Cook&rsquo;s <em>Plug-In City</em> (Beslioglu 2014, <a class="tp-cite-link" href="https://doi.org/10.4995/vlc.2014.1829" target="_blank" rel="noopener noreferrer"><code>DOI 10.4995/vlc.2014.1829</code></a>) might look like as an exposed perimeter lattice with detachable service modules.\n'
+                 f'            <span class="tp-drawn-note"><strong>Visual Boundary:</strong> Artistic impression only (audited for zero baked-in text), not a measured or engineered structure; the lever balance and 8-joint 3D bay matrix figures in Plate A.04-A below come from <code>{esc(folio["primary_kernel"])}</code>.</span>'
+        )
         utopia_companion_html = f"""
-        <figure class="tp-editorial-figure tp-utopia-companion" data-editorial-plate="utopian-city-future" role="group" aria-label="Conceptual visualization imagining a speculative plug-in megastructure">
+        <figure class="tp-editorial-figure tp-utopia-companion" data-editorial-plate="utopian-city-future" role="group" aria-label="Conceptual visualization imagining a speculative plug-in megastructure" data-aria-en="Conceptual visualization imagining a speculative plug-in megastructure" data-aria-es="Visualización conceptual de una megaestructura plug-in especulativa">
           <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', 'utopian-city-future')}" data-plate-slug="utopian-city-future" width="1280" height="720" alt="{esc(PLATE_ALTS['utopian-city-future'])}" loading="lazy" decoding="async">
           <figcaption class="tp-editorial-caption">
-            <strong>Speculative Horizon &mdash; Imagining a Plug-In Exoskeleton Frame:</strong> Conceptual visualization imagining what Ron Herron&rsquo;s <em>Walking City</em> and Peter Cook&rsquo;s <em>Plug-In City</em> (Beslioglu 2014, <a class="tp-cite-link" href="https://doi.org/10.4995/vlc.2014.1829" target="_blank" rel="noopener noreferrer"><code>DOI 10.4995/vlc.2014.1829</code></a>) might look like as an exposed perimeter lattice with detachable service modules.
-            <span class="tp-drawn-note"><strong>Visual Boundary:</strong> Artistic impression only (audited for zero baked-in text), not a measured or engineered structure; the lever balance and reference figures in Plate A.04-A below come from <code>tools/folios/architecture/a04.py</code>.</span>
+            {utopia_cap_inner}
           </figcaption>
         </figure>"""
 
@@ -1833,11 +1906,19 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         if disc_body_c
         else ""
     )
+    sn2_margin_kicker = (
+        (es_meta.get("sidenote_2_es", {}).get("kicker") if es and isinstance(es_meta.get("sidenote_2_es"), dict) else None)
+        or sn2["kicker"]
+    )
+    sn1_margin_kicker = (
+        (es_meta.get("sidenote_1_es", {}).get("kicker") if es and isinstance(es_meta.get("sidenote_1_es"), dict) else None)
+        or folio["sidenote_1"]["kicker"]
+    )
     sn2_html = (
-        f'<div class="tp-sidenote"><span class="tp-sidenote-id">{esc(decf(sn2["kicker"]) or "Margin note")}</span>{linkify_citations(esc(sn2_body_c))}</div>' if sn2_body_c else ""
+        f'<div class="tp-sidenote"><span class="tp-sidenote-id">{esc(decf(sn2_margin_kicker) or "Margin note")}</span>{linkify_citations(esc(sn2_body_c))}</div>' if sn2_body_c else ""
     )
     sn1_html = (
-        f'<div class="tp-sidenote"><span class="tp-sidenote-id">{esc(decf(folio["sidenote_1"]["kicker"]) or "Margin note")}</span>{linkify_citations(esc(sn1_body_c))}</div>'
+        f'<div class="tp-sidenote"><span class="tp-sidenote-id">{esc(decf(sn1_margin_kicker) or "Margin note")}</span>{linkify_citations(esc(sn1_body_c))}</div>'
         if sn1_body_c
         else ""
     )
@@ -3022,14 +3103,14 @@ def render_frontier_atlas_callout(rel_res: str) -> str:
         _n_edges = len(_ad.get("edges", []))
         _n_quests = len(_ad.get("quests", []))
     except (OSError, json.JSONDecodeError):
-        _n_nodes, _n_edges, _n_quests = 43, 39, 5
+        _n_nodes, _n_edges, _n_quests = 47, 43, 5
     dek_en = (
-        f"Switch across Field Territories, Discovery × Applications, and Epistemic Elevation to trace "
-        f"{_n_edges} typed dependencies, Squeeze Bars, and {_n_quests} guided quests across {_n_nodes} grounded Math & Physics landmarks."
+        f"Explore Field Territories, Discovery × Applications, and Epistemic Elevation: "
+        f"{_n_edges} typed dependencies, Squeeze Bars, and {_n_quests} guided quests across {_n_nodes} Math & Physics landmarks and open frontiers."
     )
     dek_es = (
-        f"Alterna entre Territorios temáticos, Descubrimiento × Aplicaciones y Elevación epistémica para explorar "
-        f"{_n_edges} dependencias tipadas, barras de acotación y {_n_quests} rutas guiadas en {_n_nodes} hitos de matemáticas y física."
+        f"Explora Territorios, Descubrimiento × Aplicaciones y Elevación epistémica: "
+        f"{_n_edges} dependencias tipadas, barras de acotación y {_n_quests} rutas guiadas en {_n_nodes} hitos y fronteras abiertas de matemáticas y física."
     )
     return f"""    <aside class="fa-hub-callout" aria-labelledby="fa-hub-callout-title">
       <div class="fa-hub-callout-copy">
@@ -3727,10 +3808,7 @@ def _build_bounty_skill_and_verifier(bounty: dict) -> tuple[str, str, str]:
         f"Governing law, 4-stage proof spine, and T0-T3 truth boundary for {fid} ({bid}), "
         f"{bounty['title'].replace(': ', ' — ')}. The proof harness is {bounty['verifier_script']}."
     )
-    if ": " in desc_raw or re.search(r"(?:^|\s)#", desc_raw) or (desc_raw and desc_raw[0] in "[{*&!|>%@`"):
-        desc_yaml = json.dumps(desc_raw, ensure_ascii=False)
-    else:
-        desc_yaml = desc_raw
+    desc_yaml = _yaml_quote_scalar(desc_raw)
     skill_md = (
         f"---\nname: {skill_name}\n"
         f"description: {desc_yaml}\n"
@@ -4929,9 +5007,12 @@ def _build_toolchain_skill_and_scripts(tool: dict) -> tuple[str, str, str, str]:
     t2_md = "\n".join(f"- {item}" for item in tool["t2_t3_open_horizon"])
 
     safe_desc_title = tool["title"].replace(": ", " - ")
+    tool_desc_yaml = _yaml_quote_scalar(
+        f"Deterministic 3D CAD generator, byte-level stdlib verifier, and small-studio open-tool kit for {fid} ({tid}) - {safe_desc_title}."
+    )
     skill_md = (
         f"---\nname: {skill_name}\n"
-        f"description: Deterministic 3D CAD generator, byte-level stdlib verifier, and small-studio open-tool kit for {fid} ({tid}) - {safe_desc_title}.\n"
+        f"description: {tool_desc_yaml}\n"
         f"license: MIT\n"
         f"compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)\n"
         f"---\n# {tool['title']} ({fid} · {tid})\n\n"
@@ -7644,7 +7725,7 @@ def render_llms_txt(catalog: dict) -> str:
             lines.append(f"- [Step {step_no} · {tg['code']} {tg['seo'][0]}]({page_url('timegravity/' + tg['slug'] + '/')}): {tg['seo'][1]}")
     lines.append("")
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
-    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.23)")
+    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.24)")
     lines.append("")
     lines.append(f"- [Essays across scales]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:
