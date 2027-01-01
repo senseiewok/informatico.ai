@@ -380,11 +380,16 @@
       </div>
     </section>
 
-    <section class="tp-space-film" aria-labelledby="space-film-heading">
+    <section class="tp-space-film" id="space-film" aria-labelledby="space-film-heading">
       <div class="tp-space-film-copy">
         <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Frontier Physics Film in Production · Coming Soon" data-es="Documental de Física en Producción · Próximamente">Frontier Physics Film in Production · Coming Soon</span></p>
         <h2 class="tp-space-film-heading" id="space-film-heading" data-en="What Survives the Fire" data-es="Lo que Sobrevive al Fuego">What Survives the Fire</h2>
         <p class="tp-space-film-dek" data-en="In production now: this frontier physics and particle-simulation film sweeps from 1,309 unique zHD &gt; 0.023 Pantheon+SH0ES supernovae (1,371 entries from 1,701 catalog rows) and 300,000-particle dwarf-halo recoil simulations through a 12 km neutron-star core, femtometer quark clouds, a 3D Skyrmion knot, the √47 radiation collapse spiral, and an unreviewed leading-order Planck-trace estimate (~tP*). Lunar Base S.02 stands beside it as a separate engineering monograph." data-es="En producción ahora: este documental de física de frontera y simulaciones de partículas recorre 1,309 supernovas únicas Pantheon+SH0ES con zHD &gt; 0.023 (1,371 entradas de 1,701 filas del catálogo) y simulaciones de halo enano de 300,000 partículas hasta un núcleo de estrella de neutrones de 12 km, nubes de quarks en femtómetros, un nudo Skyrmion 3D, la espiral √47 y una estimación sin revisión de la traza de Planck (~tP*). La base lunar S.02 permanece aparte como monografía de ingeniería.">In production now: this frontier physics and particle-simulation film sweeps from 1,309 unique zHD &gt; 0.023 Pantheon+SH0ES supernovae (1,371 entries from 1,701 catalog rows) and 300,000-particle dwarf-halo recoil simulations through a 12 km neutron-star core, femtometer quark clouds, a 3D Skyrmion knot, the √47 radiation collapse spiral, and an unreviewed leading-order Planck-trace estimate (~tP*). Lunar Base S.02 stands beside it as a separate engineering monograph.</p>
+        <p class="tp-space-film-links">
+          <a class="tp-text-link" href="#space-sim-lab" data-en="Run the film's physics locally (space_frontier_sim.py) ↓" data-es="Ejecuta la física del documental en local (space_frontier_sim.py) ↓">Run the film's physics locally (space_frontier_sim.py) ↓</a>
+          <span aria-hidden="true"> · </span>
+          <a class="tp-text-link" href="radiation-collapse-spiral-ladder/" data-en="Read S.01 →" data-es="Lee S.01 →">Read S.01 →</a>
+        </p>
         <p class="tp-space-film-status" data-en="Dormant privacy-enhanced player slot — zero tracking requests before playback." data-es="Reproductor latente de privacidad mejorada — cero rastreo antes de reproducir.">Dormant privacy-enhanced player slot — zero tracking requests before playback.</p>
       </div>
       <figure class="tp-space-film-figure">
@@ -436,6 +441,33 @@
           <span class="tp-film-privacy" id="film-privacy-space-cosmos" data-en="Nothing from the video host loads until you press play." data-es="No se carga nada del servidor de video hasta que oprimas reproducir." hidden>Nothing from the video host loads until you press play.</span>
         </figcaption>
       </figure>
+    </section>
+
+    <section class="tp-space-sim" id="space-sim-lab" aria-labelledby="space-sim-heading">
+      <div class="tp-space-sim-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Runnable Simulation Lab · Zero Dependencies" data-es="Laboratorio Ejecutable · Cero Dependencias">Runnable Simulation Lab · Zero Dependencies</span></p>
+        <h2 class="tp-space-sim-heading" id="space-sim-heading" data-en="Run the Simulations Yourself" data-es="Ejecuta las Simulaciones Tú Mismo">Run the Simulations Yourself</h2>
+        <p class="tp-space-sim-dek" data-en="One pure Python 3.10+ standard-library file connects the film shots, both flagship monographs, and the GitHub repository in a single 3-way breadcrumb trail. It runs all physics checks in under a second and exports 3D XYZRGB point clouds (.ply) for Blender or MeshLab plus standalone SVG charts." data-es="Un solo archivo en Python 3.10+ (solo librería estándar) conecta las tomas del documental, ambas monografías y el repositorio en GitHub en un recorrido de tres vías. Ejecuta las cuatro verificaciones en menos de un segundo y exporta nubes de puntos 3D (.ply) para Blender o MeshLab y gráficas SVG independientes.">One pure Python 3.10+ standard-library file connects the film shots, both flagship monographs, and the GitHub repository in a single 3-way breadcrumb trail. It runs all physics checks in under a second and exports 3D XYZRGB point clouds (.ply) for Blender or MeshLab plus standalone SVG charts.</p>
+        <p class="tp-space-sim-actions">
+          <a class="tp-cta tp-cta-primary" href="./files/space_frontier_sim.py.txt" download="space_frontier_sim.py" data-en="Download space_frontier_sim.py ↓" data-es="Descargar space_frontier_sim.py ↓">Download space_frontier_sim.py ↓</a>
+          <a class="tp-text-link" href="https://github.com/senseiewok/informatico.ai/blob/main/simulations/space_frontier_sim.py" target="_blank" rel="noopener noreferrer" data-en="View on GitHub →" data-es="Ver en GitHub →">View on GitHub →</a>
+          <a class="tp-text-link" href="https://github.com/senseiewok/informatico.ai/tree/main/simulations" target="_blank" rel="noopener noreferrer" data-en="README &amp; shot index →" data-es="README e índice de tomas →">README &amp; shot index →</a>
+        </p>
+      </div>
+      <div class="tp-space-sim-code">
+        <pre class="tp-code-block"><code>python space_frontier_sim.py
+python space_frontier_sim.py --shot 1 --export-ply dwarf_halo_recoil.ply
+python space_frontier_sim.py --shot 2 --export-ply neutron_star_shell.ply
+python space_frontier_sim.py --shot 4 --export-ply sqrt47_spiral.ply
+python space_frontier_sim.py --mode lunar --export-svg space_results.svg
+python space_frontier_sim.py --planted-defect</code></pre>
+        <ul class="tp-space-sim-crumbs">
+          <li><a class="tp-text-link" href="#space-film" data-en="Shot 1 (--shot 1) · Dwarf-Halo 55 km/s Recoil" data-es="Toma 1 (--shot 1) · Retroceso de Halo 55 km/s">Shot 1 (--shot 1) · Dwarf-Halo 55 km/s Recoil</a></li>
+          <li><a class="tp-text-link" href="#space-film" data-en="Shot 2 (--shot 2) · TOV Neutron Star &amp; 0.841 fm Nucleon" data-es="Toma 2 (--shot 2) · Estrella de Neutrones y Nucleón 0.841 fm">Shot 2 (--shot 2) · TOV Neutron Star &amp; 0.841 fm Nucleon</a></li>
+          <li><a class="tp-text-link" href="radiation-collapse-spiral-ladder/" data-en="Shots 3 &amp; 4 (--shot 3 / 4) · Skyrmion &amp; S.01 √47 Spiral →" data-es="Tomas 3 y 4 (--shot 3 / 4) · Skyrmion y Espiral √47 S.01 →">Shots 3 &amp; 4 (--shot 3 / 4) · Skyrmion &amp; S.01 √47 Spiral →</a></li>
+          <li><a class="tp-text-link" href="lunar-base-oxygen-vaults-mobility/" data-en="Lunar (--mode lunar) · S.02 720-h Shackleton Month →" data-es="Lunar (--mode lunar) · S.02 Mes de 720 h en Shackleton →">Lunar (--mode lunar) · S.02 720-h Shackleton Month →</a></li>
+        </ul>
+      </div>
     </section>
 
       <section class="tp-space-group" aria-labelledby="space-orbits">

@@ -119,6 +119,10 @@ python tools/check_grounding_guards.py
 
 # 7. Run the full public repository unit, SEO, and security test suite
 python -m unittest discover -s tests -v
+
+# 8. Run the standalone Frontier Space & Physics Simulation Lab (stdlib only, ~0.7s)
+python simulations/space_frontier_sim.py
+python simulations/space_frontier_sim.py --shot 1 --export-ply dwarf_halo_recoil.ply
 ```
 
 ---
