@@ -1704,7 +1704,7 @@
     "year": 2024
   },
   "doi:10.1038/s41586-023-06924-6": {
-    "fetched": "2026-11-04",
+    "fetched": "2027-01-01",
     "first_author": "Romera-Paredes",
     "found": true,
     "journal": "Nature",
@@ -4872,7 +4872,7 @@
     "year": 2017
   },
   "doi:10.4007/annals.2017.185.1.8": {
-    "fetched": "2026-11-04",
+    "fetched": "2027-01-01",
     "first_author": "Ellenberg",
     "found": true,
     "journal": "Annals of Mathematics",
@@ -7001,16 +7001,16 @@
     "year": 2024
   },
   "scite:10.1038/s41586-023-06924-6": {
-    "citing_publications": 1266,
+    "citing_publications": 2752,
     "contrasting": 0,
-    "fetched": "2026-11-30",
+    "fetched": "2027-01-01",
     "found": true,
     "journal": "Nature",
-    "mentioning": 472,
+    "mentioning": 763,
     "retracted": false,
     "supporting": 0,
     "title": "Mathematical discoveries from program search with large language models",
-    "total_smart_citations": 472,
+    "total_smart_citations": 763,
     "unclassified": 0,
     "year": 2023
   },

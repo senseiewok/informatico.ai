@@ -580,6 +580,21 @@ CHECKERS: dict[str, dict] = {
             ("weight-2 cusp-space dimension dim S₂(Γ₀(12))", "0", "level_12.dim", "{}"),
         ],
     },
+    "skills/math/m03/verify_m03_capset_strassen.py": {
+        "title": "Extremal Cap Sets in F_3^n, Polynomial Method Upper Bounds, and Rank-48 Matrix Tensors",
+        "page": "math/m03/",
+        "expected": [
+            ("points in F₃⁸", "6,561", "default_slider.points_f3_n", "{:,}"),
+            ("three-point affine lines in F₃⁸", "7,173,360", "default_slider.affine_lines_f3_n", "{:,}"),
+            ("three-point affine lines in F₃⁴", "1,080", "pellegrino_f3_4.total_lines_f3_4", "{:,}"),
+            ("Pellegrino maximum cap size in F₃⁴", "20", "pellegrino_f3_4.cap_size", "{}"),
+            ("Ellenberg-Gijswijt slice-rank saddle x₀", "0.5931", "ellenberg_gijswijt.x0", "{:.4f}"),
+            ("Ellenberg-Gijswijt slice-rank base", "2.7551", "ellenberg_gijswijt.c_eg", "{:.4f}"),
+            ("Strassen block-recursion exponent log₂(7)", "2.8074", "default_slider.strassen_log2_7", "{:.4f}"),
+            ("rank-48 4×4 block-recursion exponent log₄(48)", "2.7925", "default_slider.exp_log4_r", "{:.4f}"),
+            ("4×4 Brent bilinear tensor equations (4⁶)", "4,096", "strassen_brent.brent_equations_4x4", "{:,}"),
+        ],
+    },
     "skills/math/m06/verify_m06_minplus_razborov_prm.py": {
         "title": "Fine-Grained Complexity of 3SUM and All-Pairs Shortest Paths, and Step-Level Process Supervision (PRM800K)",
         "page": "math/m06/",

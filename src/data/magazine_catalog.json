@@ -6518,26 +6518,34 @@
         ],
         "steps": [
           "Stage 1 (Affine Line-Free Constraint): A subset S ⊂ F₃ⁿ is a cap set when no three distinct vectors x, y, z ∈ S satisfy x + y + z = 0 (mod 3) across the 3ⁿ(3ⁿ − 1)/6 lines.",
-          "Stage 2 (Croot–Lev–Pach & Ellenberg–Gijswijt Polynomial Method): Slice-rank polynomial bounds give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).",
+          "Stage 2 (Croot–Lev–Pach & Ellenberg–Gijswijt Polynomial Method): Polynomial bounds (reformulated via slice rank) give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).",
           "Stage 3 (FunSearch Priority-Function Search): Romera-Paredes et al. (2023) report evolving Python priority functions to construct a 512-point cap set in F₃⁸.",
           "Stage 4 (AlphaEvolve 48-Product Tensor): Novikov et al. (arXiv:2506.13131) report 48 scalar multiplications for 4×4 complex matrices, vs 7² = 49 from Strassen (1969)."
         ],
         "readouts": [
           {
             "label": "Ternary Grid & Affine Lines (F₃ⁿ)",
-            "value": "6,561 points in F₃⁸ · 7,173,360 three-point lines"
+            "label_es": "Cuadrícula Ternaria y Rectas Afines (F₃ⁿ)",
+            "value": "6,561 points in F₃⁸ · 7,173,360 three-point lines",
+            "value_es": "6,561 puntos en F₃⁸ · 7,173,360 rectas de tres puntos"
           },
           {
             "label": "Block-Recursion Exponent (log₄ R)",
-            "value": "log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)"
+            "label_es": "Exponente de Recursión por Bloques (log₄ R)",
+            "value": "log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)",
+            "value_es": "log₄(48) = 2.7925 vs log₂(7) = 2.8074 (si es bilineal; R = 48 complejo reportado)"
           },
           {
             "label": "Reported Cap-Set Bounds (Fixed Text)",
-            "value": "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)"
+            "label_es": "Cotas de Conjuntos Cap Reportadas (Texto fijo)",
+            "value": "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)",
+            "value_es": "Texto fijo · 512 en F₃⁸ (FunSearch 2023); 20 en F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)"
           },
           {
             "label": "4×4 Tensor & Scope (Fixed Text)",
-            "value": "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)"
+            "label_es": "Tensor 4×4 y Alcance (Texto fijo)",
+            "value": "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)",
+            "value_es": "Texto fijo · 48 < 49 productos complejos (AlphaEvolve arXiv:2506.13131; no reproducido aquí)"
           }
         ],
         "sidenote_1": {
@@ -6597,13 +6605,15 @@
         "word_count": "2,320 WORDS",
         "scite": {
           "doi": "10.1038/s41586-023-06924-6",
-          "fetched_on": "2026-11-30",
-          "citing_publications": 1266,
+          "fetched_on": "2027-01-01",
+          "citing_publications": 2752,
+          "total_smart_citations": 763,
           "supporting": 0,
-          "mentioning": 472,
+          "mentioning": 763,
           "contrasting": 0,
+          "unclassified": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index for Romera-Paredes et al. (2023, DOI 10.1038/s41586-023-06924-6), fetched 2026-11-30 [observed: Scite ML citation classification, accessed 2026-11-30]: 1,266 citing publications (0 supporting, 472 mentioning, 0 contrasting statements) and no retraction notice. Counts describe that paper, not this folio."
+          "summary": "Scite Smart Citation Index for Romera-Paredes et al. (2023, DOI 10.1038/s41586-023-06924-6), fetched 2027-01-01 [observed: Scite ML citation classification, accessed 2027-01-01]: 2,752 citing publications and 763 classified citation statements (0 supporting, 763 mentioning, 0 contrasting, 0 unclassified) with no retraction notice. Counts describe that paper, not this folio."
         },
         "headline": "How many items before a pattern is unavoidable?",
         "headline_es": "¿Con cuántos objetos un patrón se vuelve inevitable?"

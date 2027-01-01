@@ -330,9 +330,9 @@
           <p data-en="The cap set problem asks how many items you can put together before an unwanted pattern becomes unavoidable. Picture dealing patterned cards from the tabletop game Set onto a kitchen table while avoiding any matching trio. Early deals feel effortless at first. Soon each new card blocks fresh triples, and safe spots grow scarce across the crowded felt. Mathematicians ask how fast that crowding ceiling rises as the number of features grows from four toward eight. A companion question in computer algebra asks how few multiplications might combine two four-by-four tables of numbers. Language models paired with automatic arithmetic checkers recently suggested compact recipes for both puzzles. An invalid recipe fails the checker right away, whatever the language model suggests. Questions like these touch coding theory, though this folio claims no gain for any communication system." data-es="El problema del conjunto cap plantea una pregunta directa: ¿cuántos objetos podemos reunir sin que un patrón no deseado se vuelva inevitable? Imagina repartir cartas del juego de mesa Set sobre la mesa evitando cualquier trío coincidente. Al principio sobran lugares libres. Pronto cada carta nueva bloquea combinaciones y vuelve escasos los sitios seguros. Los matemáticos preguntan qué tan rápido sube ese tope cuando las dimensiones crecen de cuatro a ocho. Una pregunta vecina en álgebra computacional busca multiplicar tablas de cuatro por cuatro con menos productos escalares. Modelos de lenguaje acoplados a verificadores aritméticos propusieron recetas compactas para ambos problemas. Estas preguntas rozan la teoría de códigos, pero este folio no afirma mejoras en ningún sistema de comunicación real.">El problema del conjunto cap plantea una pregunta directa: ¿cuántos objetos podemos reunir sin que un patrón no deseado se vuelva inevitable? Imagina repartir cartas del juego de mesa Set sobre la mesa evitando cualquier trío coincidente. Al principio sobran lugares libres. Pronto cada carta nueva bloquea combinaciones y vuelve escasos los sitios seguros. Los matemáticos preguntan qué tan rápido sube ese tope cuando las dimensiones crecen de cuatro a ocho. Una pregunta vecina en álgebra computacional busca multiplicar tablas de cuatro por cuatro con menos productos escalares. Modelos de lenguaje acoplados a verificadores aritméticos propusieron recetas compactas para ambos problemas. Estas preguntas rozan la teoría de códigos, pero este folio no afirma mejoras en ningún sistema de comunicación real.</p>
         </div>
         
-        <p>En 2023, un sistema de Google DeepMind llamado FunSearch reportó un conjunto de 512 puntos para la versión con ocho rasgos. No buscó el conjunto directamente. Hizo evolucionar programas cortos en Python que califican cada punto para decidir cuál agregar después, mientras un verificador aritmético descartaba cualquier candidato que contuviera una línea. Un segundo sistema, AlphaEvolve, reportó una manera de multiplicar dos tablas de cuatro por cuatro de números complejos con 48 multiplicaciones, donde un método de 1969 necesita 49. Esta página reporta ambos resultados a partir de sus fuentes y no los ha verificado de forma independiente.</p>
-        <p>Ernie Croot, Vsevolod Lev y Péter Pál Pach (2017, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.4007/annals.2017.185.1.7" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.4007/annals.2017.185.1.7" title="DOI 10.4007/annals.2017.185.1.7">DOI&nbsp;&#8599;</a>) propusieron un método polinomial para conjuntos libres de progresiones en (Z/4Z)ⁿ. Jordan Ellenberg y Dion Gijswijt (2017, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.4007/annals.2017.185.1.8" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.4007/annals.2017.185.1.8" title="DOI 10.4007/annals.2017.185.1.8">DOI&nbsp;&#8599;</a>) lo adaptaron a F_qⁿ, acotando los conjuntos cap en F₃ⁿ por o(2.756ⁿ). Seis años después, Romera-Paredes et al. (Nature 2023, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1038/s41586-023-06924-6" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1038/s41586-023-06924-6" title="DOI 10.1038/s41586-023-06924-6">DOI&nbsp;&#8599;</a>) reportaron que FunSearch evolucionó funciones de prioridad en Python para crear un conjunto cap de 512 puntos en F₃⁸. Novikov et al. (<a class="tp-cite-link" href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener noreferrer">arXiv:2506.13131</a>) informaron luego sobre 48 productos complejos para matrices de 4×4, superando los 49 de Strassen (1969, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1007/BF02165411" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1007/BF02165411" title="DOI 10.1007/BF02165411">DOI&nbsp;&#8599;</a>).</p>
-        <p>Vincular un modelo generativo con un verificador aritmético permite validar que cada conjunto candidato evite líneas antes de conservarlo. Romera-Paredes et al. sugieren que los programas de prioridad son más fáciles de inspeccionar que las listas de coordenadas brutas, aunque la transferencia a otros dominios sigue sin probarse.</p>
+        <p>En 2023, un sistema de Google DeepMind llamado FunSearch reportó un conjunto cap de 512 puntos en ocho dimensiones ternarias. En vez de buscar puntos sueltos, evolucionó programas cortos en Python evaluados por un verificador aritmético libre de rectas. Un segundo sistema, AlphaEvolve, reportó multiplicar dos matrices complejas de cuatro por cuatro con 48 productos escalares en lugar de 49. Esta página reporta ambos resultados externos desde sus fuentes sin reproducirlos.</p>
+        <p>Ernie Croot, Vsevolod Lev y Péter Pál Pach (2017, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.4007/annals.2017.185.1.7" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.4007/annals.2017.185.1.7" title="DOI 10.4007/annals.2017.185.1.7">DOI&nbsp;&#8599;</a>) propusieron un método polinomial para conjuntos sin progresiones módulo cuatro. Jordan Ellenberg y Dion Gijswijt (2017, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.4007/annals.2017.185.1.8" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.4007/annals.2017.185.1.8" title="DOI 10.4007/annals.2017.185.1.8">DOI&nbsp;&#8599;</a>) lo adaptaron a cuerpos finitos, acotando el crecimiento ternario bajo la base 2.756 por dimensión. Romera-Paredes et al. (Nature 2023, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1038/s41586-023-06924-6" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1038/s41586-023-06924-6" title="DOI 10.1038/s41586-023-06924-6">DOI&nbsp;&#8599;</a>) reportaron la construcción de 512 puntos en ocho dimensiones, y Novikov et al. (<a class="tp-cite-link" href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener noreferrer">arXiv:2506.13131</a>) reportaron 48 productos complejos frente a 49 de Strassen (1969, <a class="tp-cite-link tp-cite-short" href="https://doi.org/10.1007/BF02165411" target="_blank" rel="noopener noreferrer" aria-label="DOI 10.1007/BF02165411" title="DOI 10.1007/BF02165411">DOI&nbsp;&#8599;</a>).</p>
+        <p>Vincular un modelo de lenguaje con un verificador aritmético comprueba cada candidato antes de conservarlo. Romera-Paredes et al. sugieren que los programas de prioridad son más fáciles de inspeccionar que las listas de coordenadas brutas, aunque su transferencia a otros dominios sigue sin probarse.</p>
         <blockquote class="tp-pullquote"><p>FunSearch busca el programa que construye el conjunto cap, no el conjunto mismo; sus autores indican que estos programas son más fáciles de interpretar que las soluciones brutas.</p></blockquote>
         <div class="tp-depth-deep-block" data-depth-tier="deep">
         <span id="ch-i-1-m03"></span>
@@ -348,11 +348,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">1969</th><td>Volker Strassen — Descubre la multiplicación de matrices 2x2 con 7 multiplicaciones escalares (49 para 4x4 mediante recursión de 2 niveles, <a class="tp-cite-link" href="https://doi.org/10.1007/BF02165411" target="_blank" rel="noopener noreferrer">DOI 10.1007/BF02165411</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1007/BF02165411" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1007/BF02165411">[Scite &#8599;]</a>).</td></tr>
-<tr><th scope="row">1970</th><td>Giuseppe Pellegrino — Muestra que el cap máximo en F_3^4 (el juego Set) tiene 20 puntos.</td></tr>
-<tr><th scope="row">2016–2017</th><td>Croot–Lev–Pach y Ellenberg–Gijswijt — El método polinomial de slice rank acota los cap sets en F_3^n por o(2.756^n) (Ellenberg–Gijswijt, corolario 5).</td></tr>
-<tr><th scope="row">2023</th><td>Google DeepMind FunSearch — Romera-Paredes et al. (<a class="tp-cite-link" href="https://doi.org/10.1038/s41586-023-06924-6" target="_blank" rel="noopener noreferrer">DOI 10.1038/s41586-023-06924-6</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1038/s41586-023-06924-6" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1038/s41586-023-06924-6">[Scite &#8599;]</a>) reportan un cap set de 512 puntos en F_3^8 mediante funciones de prioridad en Python obtenidas por evolución.</td></tr>
-<tr><th scope="row">2025</th><td>Google DeepMind AlphaEvolve — Novikov et al. (<a class="tp-cite-link" href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener noreferrer">arXiv:2506.13131</a>) reportan 48 multiplicaciones escalares para la multiplicación de matrices complejas 4x4 (48 &lt; 49).</td></tr>
+              <tr><th scope="row">1969</th><td>Volker Strassen — Multiplica matrices de dos por dos con 7 productos escalares, dando 49 para bloques de cuatro por cuatro mediante recursión de dos niveles (<a class="tp-cite-link" href="https://doi.org/10.1007/BF02165411" target="_blank" rel="noopener noreferrer">DOI 10.1007/BF02165411</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1007/BF02165411" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1007/BF02165411">[Scite &#8599;]</a>).</td></tr>
+<tr><th scope="row">1970</th><td>Giuseppe Pellegrino — Muestra que el conjunto cap máximo en el espacio ternario de cuatro dimensiones (el juego Set) tiene 20 puntos.</td></tr>
+<tr><th scope="row">2016–2017</th><td>Croot–Lev–Pach y Ellenberg–Gijswijt — El método polinomial acota el crecimiento ternario de los conjuntos cap bajo la base 2.756 por dimensión (Ellenberg–Gijswijt, Corolario 5).</td></tr>
+<tr><th scope="row">2023</th><td>Google DeepMind FunSearch — Romera-Paredes et al. (<a class="tp-cite-link" href="https://doi.org/10.1038/s41586-023-06924-6" target="_blank" rel="noopener noreferrer">DOI 10.1038/s41586-023-06924-6</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1038/s41586-023-06924-6" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1038/s41586-023-06924-6">[Scite &#8599;]</a>) reportan un conjunto cap de 512 puntos en ocho dimensiones ternarias mediante funciones de prioridad en Python obtenidas por evolución.</td></tr>
+<tr><th scope="row">2025</th><td>Google DeepMind AlphaEvolve — Novikov et al. (<a class="tp-cite-link" href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener noreferrer">arXiv:2506.13131</a>) reportan 48 productos escalares para multiplicar matrices complejas de cuatro por cuatro, uno por debajo de 49.</td></tr>
             </tbody>
           </table>
         </div>
@@ -361,7 +361,7 @@
         <h2 id="act2-heading-m03" data-en="Act II — How It Actually Works: Plain-Language Intuition to Governing Law (M.03)" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante (M.03)">Acto II — Cómo funciona: de la intuición a la ley gobernante (M.03)</h2>
         <div class="tp-analogy-box" role="region" aria-label="Intuición cotidiana y guía de deslizadores" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
           <span class="tp-plain-bridge-kicker" data-en="Everyday Analogy &amp; Interactive Controls Primer" data-es="Analog&iacute;a Cotidiana y Gu&iacute;a de Controles">Analogía Cotidiana y Guía de Controles</span>
-          <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Analogía cotidiana:</strong> Imagina plantar manzanos en un huerto sin que tres troncos compartan línea de visión. Cavar al azar bloquea el terreno, pero una regla de colocación simple mantiene la visibilidad. Límite de la analogía: las filas del huerto están en un espacio euclidiano plano, mientras que las coordenadas ternarias se envuelven módulo tres.</p>
+          <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Analogía cotidiana:</strong> Plantar manzanos en un huerto sin que tres troncos compartan línea de visión muestra por qué ayuda una regla de colocación. Cavar al azar bloquea pronto el terreno, mientras que una regla simple mantiene despejada la visibilidad. Donde termina la analogía: las filas del huerto están en un espacio euclidiano plano, mientras que las coordenadas ternarias se envuelven módulo tres.</p>
           <p><strong data-en="How the Two Sliders Work in Plain Words:" data-es="C&oacute;mo funcionan los dos deslizadores en palabras simples:">Cómo funcionan los dos deslizadores en palabras simples:</strong> Usa el primer deslizador para ajustar la dimensión afín de 3 a 8; esto actualiza la Lectura 1 con el tamaño de la cuadrícula y el recuento de líneas afines. El segundo ajusta las multiplicaciones escalares (46 a 49) para matrices de 4×4, actualizando la Lectura 2 con el exponente de recursión de bloques en base cuatro. Ambos son independientes; las Lecturas 3 y 4 son texto fijo.</p>
         </div>
                 <figure class="tp-distill-figure" role="group" aria-label="Lámina M.03-D · Puente de intuición visual" data-aria-en="Plate M.03-D Visual Intuition Bridge" data-aria-es="Lámina M.03-D · Puente de intuición visual">
@@ -459,7 +459,7 @@
           <article class="tp-proof-chapter" id="ch-ii-3-m03">
             <h3 data-en="&sect; II.3 &middot; Deterministic Verification Invariants, Dimensional Scaling &amp; Stability Bounds" data-es="&sect; II.3 &middot; Invariantes de Verificaci&oacute;n Determinista, Escalamiento Dimensional y Cotas de Estabilidad">§ II.3 · Invariantes de Verificación Determinista, Escalamiento Dimensional y Cotas de Estabilidad</h3>
             <p>
-              El Folio <strong>M.03</strong> formula tres reglas con las que cualquier lector puede comprobar sus cifras. Están listadas en texto plano en <code>extremal-capset-tensor-rank-SKILL.md</code>. Ningún script de este repositorio las ejecuta todavía:
+              Cada afirmación cuantitativa del Folio <strong>M.03</strong> está ligada a tres reglas de falsación descritas en <code>extremal-capset-tensor-rank-SKILL.md</code> y ejecutadas por <code>skills/math/m03/verify_m03_capset_strassen.py</code>:
             </p>
             <ol class="tp-invariant-list">
           <li>
@@ -529,19 +529,22 @@
               <span>Plate M.03-A · 2D Interactive Mechanism &amp; Governing Curve</span>
               <span class="tp-plate-live-badge" role="status" aria-live="polite" aria-atomic="true" data-svg-live-telemetry="true">[LIVE M.03] Ternary Grid &amp; Affine Lines (F₃ⁿ): 6,561 points in F₃⁸ · 7,173,360 three-point lines</span>
             </div>
-            <svg class="tp-svg-stage" data-plain-chart="1" viewBox="0 0 680 220" role="img" aria-label="Cap set growth corridor and 4x4 matrix multiplication product counts (illustration, not to scale)">
-            <rect x="60" y="38" width="250" height="145" fill="none" stroke="currentColor" stroke-opacity="0.3"/>
-            <line x1="80" y1="160" x2="290" y2="62" stroke="var(--tp-minium)" stroke-width="2.5" stroke-dasharray="5,4"/>
-            <line x1="80" y1="160" x2="290" y2="108" stroke="var(--tp-verdigris)" stroke-width="3"/>
-            <text x="75" y="56" font-size="11" fill="var(--tp-minium)">Ellenberg-Gijswijt Upper: o(2.756^n)</text>
-            <text x="75" y="146" font-size="11" fill="var(--tp-verdigris)">FunSearch n = 8: 512 (products: 2.1810^n)</text>
-            <rect x="360" y="38" width="270" height="145" fill="none" stroke="currentColor" stroke-opacity="0.3"/>
-            <rect x="390" y="65" width="48" height="100" fill="currentColor" fill-opacity="0.2"/>
-            <rect x="470" y="88" width="48" height="77" fill="var(--tp-prussian)" fill-opacity="0.65"/>
-            <rect x="550" y="91" width="48" height="74" fill="var(--tp-verdigris)"/>
-            <text x="386" y="60" font-size="11" fill="currentColor">Naive: 64</text>
-            <text x="460" y="82" font-size="11" fill="var(--tp-prussian)">Strassen: 49</text>
-            <text x="535" y="84" font-size="11" fill="var(--tp-verdigris)">AlphaEvolve: 48</text>
+            <svg id="tp-m03-svg-stage" class="tp-svg-stage" data-plain-chart="1" viewBox="0 0 680 220" role="img" aria-label="Cap set growth corridor and 4x4 matrix multiplication product counts (illustration, not to scale)">
+            <rect x="52" y="34" width="268" height="154" fill="none" stroke="currentColor" stroke-opacity="0.3"/>
+            <line x1="80" y1="148" x2="290" y2="62" stroke="var(--tp-minium)" stroke-width="2.5" stroke-dasharray="5,4"/>
+            <line x1="80" y1="148" x2="290" y2="106" stroke="var(--tp-verdigris)" stroke-width="3"/>
+            <circle id="tp-m03-upper-dot" cx="290.0" cy="62.0" r="5" fill="var(--tp-minium)"/>
+            <circle id="tp-m03-lower-dot" cx="290.0" cy="106.0" r="5" fill="var(--tp-verdigris)"/>
+            <text id="tp-m03-svg-upper" x="66" y="54" font-size="12" fill="var(--tp-minium)">Ellenberg-Gijswijt Upper: o(2.756^n)</text>
+            <text id="tp-m03-svg-lower" x="66" y="164" font-size="12" fill="var(--tp-verdigris)">FunSearch n = 8: 512 (products: 2.1810^n)</text>
+            <text id="tp-m03-svg-note" x="66" y="181" font-size="12" fill="currentColor" fill-opacity="0.75">Illustration, not to scale</text>
+            <rect x="352" y="34" width="290" height="154" fill="none" stroke="currentColor" stroke-opacity="0.3"/>
+            <rect x="382" y="65" width="48" height="100" fill="currentColor" fill-opacity="0.2"/>
+            <rect x="472" y="88" width="48" height="77" fill="var(--tp-prussian)" fill-opacity="0.65"/>
+            <rect id="tp-m03-alpha-bar" x="562" y="90" width="48" height="75" fill="var(--tp-verdigris)"/>
+            <text id="tp-m03-svg-naive" x="406" y="57" text-anchor="middle" font-size="12" fill="currentColor">Naive: 64</text>
+            <text id="tp-m03-svg-strassen" x="496" y="80" text-anchor="middle" font-size="12" fill="var(--tp-prussian)">Strassen: 49</text>
+            <text id="tp-m03-svg-alpha" x="586" y="82" text-anchor="middle" font-size="12" fill="var(--tp-verdigris)">R = 48</text>
           </svg>
             <div class="tp-stage-axis-hud">
               <span><strong>Governing Law (M.03):</strong> <code>FunSearch Cap Set (512 in F_3^8) · AlphaEvolve 48 products</code></span>
@@ -579,20 +582,20 @@
           </div>
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
-              <span class="tp-readout-k">Ternary Grid &amp; Affine Lines (F₃ⁿ)</span>
-              <span id="tp-readout-barrier" class="tp-readout-v">6,561 points in F₃⁸ · 7,173,360 three-point lines</span>
+              <span class="tp-readout-k" data-en="Ternary Grid &amp; Affine Lines (F₃ⁿ)" data-es="Cuadrícula Ternaria y Rectas Afines (F₃ⁿ)">Cuadrícula Ternaria y Rectas Afines (F₃ⁿ)</span>
+              <span id="tp-readout-barrier" class="tp-readout-v" data-en="6,561 points in F₃⁸ · 7,173,360 three-point lines" data-es="6,561 puntos en F₃⁸ · 7,173,360 rectas de tres puntos">6,561 puntos en F₃⁸ · 7,173,360 rectas de tres puntos</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">Block-Recursion Exponent (log₄ R)</span>
-              <span id="tp-readout-flux" class="tp-readout-v">log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)</span>
+              <span class="tp-readout-k" data-en="Block-Recursion Exponent (log₄ R)" data-es="Exponente de Recursión por Bloques (log₄ R)">Exponente de Recursión por Bloques (log₄ R)</span>
+              <span id="tp-readout-flux" class="tp-readout-v" data-en="log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)" data-es="log₄(48) = 2.7925 vs log₂(7) = 2.8074 (si es bilineal; R = 48 complejo reportado)">log₄(48) = 2.7925 vs log₂(7) = 2.8074 (si es bilineal; R = 48 complejo reportado)</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">Reported Cap-Set Bounds (Fixed Text)</span>
-              <span id="tp-readout-eth" class="tp-readout-v">Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)</span>
+              <span class="tp-readout-k" data-en="Reported Cap-Set Bounds (Fixed Text)" data-es="Cotas de Conjuntos Cap Reportadas (Texto fijo)">Cotas de Conjuntos Cap Reportadas (Texto fijo)</span>
+              <span id="tp-readout-eth" class="tp-readout-v" data-en="Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)" data-es="Texto fijo · 512 en F₃⁸ (FunSearch 2023); 20 en F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)">Texto fijo · 512 en F₃⁸ (FunSearch 2023); 20 en F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)</span>
             </div>
             <div id="tp-readout-qed-box" class="tp-readout-box" data-alert="false">
-              <span class="tp-readout-k">4×4 Tensor &amp; Scope (Fixed Text)</span>
-              <span id="tp-readout-qed" class="tp-readout-v">Fixed Text · 48 &lt; 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)</span>
+              <span class="tp-readout-k" data-en="4×4 Tensor &amp; Scope (Fixed Text)" data-es="Tensor 4×4 y Alcance (Texto fijo)">Tensor 4×4 y Alcance (Texto fijo)</span>
+              <span id="tp-readout-qed" class="tp-readout-v" data-en="Fixed Text · 48 &lt; 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)" data-es="Texto fijo · 48 &lt; 49 productos complejos (AlphaEvolve arXiv:2506.13131; no reproducido aquí)">Texto fijo · 48 &lt; 49 productos complejos (AlphaEvolve arXiv:2506.13131; no reproducido aquí)</span>
             </div>
           </div>
         </div>
@@ -613,15 +616,15 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Ternary Grid &amp; Affine Lines (F₃ⁿ)</th><td><code>6,561 points in F₃⁸ · 7,173,360 three-point lines</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
-<tr><th scope="row">Block-Recursion Exponent (log₄ R)</th><td><code>log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
-<tr><th scope="row">Reported Cap-Set Bounds (Fixed Text)</th><td><code>Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
-<tr><th scope="row">4×4 Tensor &amp; Scope (Fixed Text)</th><td><code>Fixed Text · 48 &lt; 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
+                <tr><th scope="row" data-en="Ternary Grid &amp; Affine Lines (F₃ⁿ)" data-es="Cuadrícula Ternaria y Rectas Afines (F₃ⁿ)">Cuadrícula Ternaria y Rectas Afines (F₃ⁿ)</th><td><code data-en="6,561 points in F₃⁸ · 7,173,360 three-point lines" data-es="6,561 puntos en F₃⁸ · 7,173,360 rectas de tres puntos">6,561 puntos en F₃⁸ · 7,173,360 rectas de tres puntos</code></td><td><code>skills/math/m03/verify_m03_capset_strassen.py</code> &middot; <span data-en="recomputed" data-es="recalculado">recalculado</span></td></tr>
+<tr><th scope="row" data-en="Block-Recursion Exponent (log₄ R)" data-es="Exponente de Recursión por Bloques (log₄ R)">Exponente de Recursión por Bloques (log₄ R)</th><td><code data-en="log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)" data-es="log₄(48) = 2.7925 vs log₂(7) = 2.8074 (si es bilineal; R = 48 complejo reportado)">log₄(48) = 2.7925 vs log₂(7) = 2.8074 (si es bilineal; R = 48 complejo reportado)</code></td><td><code>skills/math/m03/verify_m03_capset_strassen.py</code> &middot; <span data-en="recomputed" data-es="recalculado">recalculado</span></td></tr>
+<tr><th scope="row" data-en="Reported Cap-Set Bounds (Fixed Text)" data-es="Cotas de Conjuntos Cap Reportadas (Texto fijo)">Cotas de Conjuntos Cap Reportadas (Texto fijo)</th><td><code data-en="Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)" data-es="Texto fijo · 512 en F₃⁸ (FunSearch 2023); 20 en F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)">Texto fijo · 512 en F₃⁸ (FunSearch 2023); 20 en F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)</code></td><td><code>skills/math/m03/verify_m03_capset_strassen.py</code> &middot; <span data-en="recomputed" data-es="recalculado">recalculado</span></td></tr>
+<tr><th scope="row" data-en="4×4 Tensor &amp; Scope (Fixed Text)" data-es="Tensor 4×4 y Alcance (Texto fijo)">Tensor 4×4 y Alcance (Texto fijo)</th><td><code data-en="Fixed Text · 48 &lt; 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)" data-es="Texto fijo · 48 &lt; 49 productos complejos (AlphaEvolve arXiv:2506.13131; no reproducido aquí)">Texto fijo · 48 &lt; 49 productos complejos (AlphaEvolve arXiv:2506.13131; no reproducido aquí)</code></td><td><code>skills/math/m03/verify_m03_capset_strassen.py</code> &middot; <span data-en="recomputed" data-es="recalculado">recalculado</span></td></tr>
               </tbody>
             </table>
           </div>
           <p>
-            Los valores anteriores corresponden a las cifras de referencia del ensayo. Todavía no existe un script en este repositorio que los recalcule desde la ley gobernante.
+            Ejecutar <code>python skills/math/m03/verify_m03_capset_strassen.py</code> desde la raíz del repositorio recalcula estos valores, y su modo de defecto plantado debe fallar.
           </p>
         </section>
         </div>
@@ -762,20 +765,21 @@
           <h3 data-en="Citation check" data-es="Verificación de citas">Verificación de citas</h3>
           <p>
             <strong data-en="Anchor paper:" data-es="Artículo ancla:">Artículo ancla:</strong> <a class="tp-cite-link" href="https://doi.org/10.1038/s41586-023-06924-6" target="_blank" rel="noopener noreferrer"><code>10.1038/s41586-023-06924-6</code></a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1038/s41586-023-06924-6" target="_blank" rel="noopener noreferrer">[Inspect Scite Report &#8599;]</a> ·
-            <strong data-en="Registry &amp; Scite verification:" data-es="Verificación en Crossref y Scite:">Verificación en Crossref y Scite:</strong> <code>Crossref + Scite Smart Citations verified (data/folio-citations.cache.json · fetched 2026-11-30 · 1,266 citing · 0 supporting · 472 mentioning · 0 retractions)</code>
+            <strong data-en="Registry &amp; Scite verification:" data-es="Verificación en Crossref y Scite:">Verificación en Crossref y Scite:</strong> <code>Crossref + Scite Smart Citations verified (data/folio-citations.cache.json · fetched 2027-01-01 · 2,752 citing · 0 supporting · 763 mentioning · 0 retractions)</code>
           </p>
-          <p>Scite Smart Citation Index for Romera-Paredes et al. (2023, DOI 10.1038/s41586-023-06924-6), fetched 2026-11-30 [observed: Scite ML citation classification, accessed 2026-11-30]: 1,266 citing publications (0 supporting, 472 mentioning, 0 contrasting statements) and no retraction notice. Counts describe that paper, not this folio.</p>
+          <p>Scite Smart Citation Index for Romera-Paredes et al. (2023, DOI 10.1038/s41586-023-06924-6), fetched 2027-01-01 [observed: Scite ML citation classification, accessed 2027-01-01]: 2,752 citing publications and 763 classified citation statements (0 supporting, 763 mentioning, 0 contrasting, 0 unclassified) with no retraction notice. Counts describe that paper, not this folio.</p>
         </div>
 
-        <section class="tp-skill-box" aria-label="Compañero SKILL.md descargable">
+        <section class="tp-skill-box" aria-label="Compañero SKILL.md descargable y verificador en Python">
           <div class="tp-skill-header">
-            <span class="tp-skill-kicker">Compa&ntilde;ero SKILL.md &middot; texto plano</span>
+            <span class="tp-skill-kicker">Compa&ntilde;ero SKILL.md y verificador en Python</span>
             <span class="tp-skill-compat" data-en="Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3" data-es="Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3">Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
           </div>
-          <p class="tp-skill-desc">Entrega a cualquier agente de IA o flujo de ingeniería las ecuaciones gobernantes del Folio M.03 en texto plano: un archivo portátil <code>SKILL.md</code> o el estado actual del panel en JSON. Sus valores de referencia provienen del ensayo y aún no los recalcula un script en este repositorio.</p>
+          <p class="tp-skill-desc">Entrega a cualquier agente de IA o flujo de ingeniería las ecuaciones gobernantes del Folio M.03: un archivo portátil <code>SKILL.md</code>, un verificador en Python sin dependencias (<code>verify_m03_capset_strassen.py</code>) o la telemetría en vivo en JSON. El verificador es un solo archivo y corre por sí mismo: <code>python verify_m03_capset_strassen.py</code>.</p>
           <div class="tp-skill-actions">
             <button class="tp-skill-btn" type="button" data-skill-download="extremal-capset-tensor-rank-SKILL.md" data-en="Download SKILL.md (extremal-capset-tensor-rank-SKILL.md)" data-es="Descargar SKILL.md (extremal-capset-tensor-rank-SKILL.md)">Descargar SKILL.md (extremal-capset-tensor-rank-SKILL.md)</button>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copiar SKILL.md</button>
+            <a class="tp-skill-btn tp-skill-btn-secondary" href="../../../checkers/verify_m03_capset_strassen.py.txt" download="verify_m03_capset_strassen.py" data-en="Download Python Verifier (verify_m03_capset_strassen.py)" data-es="Descargar verificador en Python (verify_m03_capset_strassen.py)">Descargar verificador en Python (verify_m03_capset_strassen.py)</a>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-telemetry-copy="M.03" data-en="Copy Live Telemetry JSON" data-es="Copiar telemetría JSON en vivo">Copiar telemetría JSON en vivo</button>
           </div>
           <details class="tp-skill-source-details">
@@ -800,7 +804,7 @@ A plain-text companion to the essay at https://informatico.ai/math/m03/ (`M.03 �
 
 ## How it works, in four stages
 - Stage 1 (Affine Line-Free Constraint): A subset S ⊂ F₃ⁿ is a cap set when no three distinct vectors x, y, z ∈ S satisfy x + y + z = 0 (mod 3) across the 3ⁿ(3ⁿ − 1)/6 lines.
-- Stage 2 (Croot–Lev–Pach &amp; Ellenberg–Gijswijt Polynomial Method): Slice-rank polynomial bounds give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).
+- Stage 2 (Croot–Lev–Pach &amp; Ellenberg–Gijswijt Polynomial Method): Polynomial bounds (reformulated via slice rank) give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).
 - Stage 3 (FunSearch Priority-Function Search): Romera-Paredes et al. (2023) report evolving Python priority functions to construct a 512-point cap set in F₃⁸.
 - Stage 4 (AlphaEvolve 48-Product Tensor): Novikov et al. (arXiv:2506.13131) report 48 scalar multiplications for 4×4 complex matrices, vs 7² = 49 from Strassen (1969).
 
@@ -810,8 +814,13 @@ A plain-text companion to the essay at https://informatico.ai/math/m03/ (`M.03 �
 - **Reported Cap-Set Bounds (Fixed Text)**: `Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)`
 - **4×4 Tensor &amp; Scope (Fixed Text)**: `Fixed Text · 48 &lt; 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay&#x27;s claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/math/m03/verify_m03_capset_strassen.py
+python skills/math/m03/verify_m03_capset_strassen.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.1038/s41586-023-06924-6 (Scite report: https://scite.ai/reports/10.1038/s41586-023-06924-6)

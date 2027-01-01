@@ -3672,6 +3672,7 @@ export function initPlateSolvers(scope = document) {
 
       if (slug === "m03") {
         // Folio M.03: Ternary grid & affine 3-point line counts in F_3^n, plus 4x4 block-recursion exponent log_4(R).
+        const isEs = (document.documentElement?.getAttribute("lang") || "").toLowerCase().startsWith("es");
         const nRaw = parseFloat(mathPrimeInput.value);
         const rRaw = parseFloat(mathClauseInput.value);
         const nVal = Number.isFinite(nRaw) ? Math.max(3, Math.min(8, Math.round(nRaw))) : 8;
@@ -3680,7 +3681,18 @@ export function initPlateSolvers(scope = document) {
         const nSup = supDigits[nVal] || `^${nVal}`;
         if (pLabel) pLabel.textContent = `n = ${nVal}`;
         if (cLabel) cLabel.textContent = `R = ${rVal}`;
-        if (inlineP) inlineP.textContent = `n = ${nVal}`;
+        if (inlineP) {
+          inlineP.textContent = `n = ${nVal}`;
+          if (inlineP.getAttribute("role") === "slider") {
+            inlineP.setAttribute("aria-valuenow", String(nVal));
+            inlineP.setAttribute(
+              "aria-valuetext",
+              isEs
+                ? `Dimensión afín n = ${nVal} en F3^${nVal}`
+                : `Affine dimension n = ${nVal} in F3^${nVal}`
+            );
+          }
+        }
 
         const fmtComma = (num) => Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         const ptsCount = Math.pow(3, nVal);
@@ -3689,24 +3701,89 @@ export function initPlateSolvers(scope = document) {
         const strassenExp = Math.log2(7.0);
 
         if (barrierOut) {
-          barrierOut.textContent = `${fmtComma(ptsCount)} points in F₃${nSup} · ${fmtComma(linesCount)} three-point lines`;
+          barrierOut.textContent = isEs
+            ? `${fmtComma(ptsCount)} puntos en F₃${nSup} · ${fmtComma(linesCount)} rectas de tres puntos`
+            : `${fmtComma(ptsCount)} points in F₃${nSup} · ${fmtComma(linesCount)} three-point lines`;
         }
         if (fluxOut) {
           if (rVal === 49) {
-            fluxOut.textContent = `log₄(49) = ${expLog4.toFixed(4)} = log₂(7) (Strassen 7² = 49 over any ring)`;
+            fluxOut.textContent = isEs
+              ? `log₄(49) = ${expLog4.toFixed(4)} = log₂(7) (Strassen 7² = 49 sobre cualquier anillo)`
+              : `log₄(49) = ${expLog4.toFixed(4)} = log₂(7) (Strassen 7² = 49 over any ring)`;
           } else if (rVal === 48) {
-            fluxOut.textContent = `log₄(48) = ${expLog4.toFixed(4)} vs log₂(7) = ${strassenExp.toFixed(4)} (if bilinear; complex R = 48 reported)`;
+            fluxOut.textContent = isEs
+              ? `log₄(48) = ${expLog4.toFixed(4)} vs log₂(7) = ${strassenExp.toFixed(4)} (si es bilineal; R = 48 complejo reportado)`
+              : `log₄(48) = ${expLog4.toFixed(4)} vs log₂(7) = ${strassenExp.toFixed(4)} (if bilinear; complex R = 48 reported)`;
           } else {
-            fluxOut.textContent = `log₄(${rVal}) = ${expLog4.toFixed(4)} (below reported complex bilinear R = 48; not reported over ℂ)`;
+            fluxOut.textContent = isEs
+              ? `log₄(${rVal}) = ${expLog4.toFixed(4)} (bajo R = 48 bilineal complejo reportado; no reportado sobre ℂ)`
+              : `log₄(${rVal}) = ${expLog4.toFixed(4)} (below reported complex bilinear R = 48; not reported over ℂ)`;
           }
         }
         if (ethOut) {
-          ethOut.textContent = "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)";
+          ethOut.textContent = isEs
+            ? "Texto fijo · 512 en F₃⁸ (FunSearch 2023); 20 en F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)"
+            : "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)";
         }
         if (qedOut) {
-          qedOut.textContent = "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)";
+          qedOut.textContent = isEs
+            ? "Texto fijo · 48 < 49 productos complejos (AlphaEvolve arXiv:2506.13131; no reproducido aquí)"
+            : "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)";
         }
         if (qedBox) qedBox.setAttribute("data-alert", rVal >= 48 ? "false" : "true");
+
+        const tDim = (nVal - 3.0) / 5.0;
+        const dotCx = (80.0 + tDim * 210.0).toFixed(1);
+        const upperDot = document.getElementById("tp-m03-upper-dot");
+        const lowerDot = document.getElementById("tp-m03-lower-dot");
+        if (upperDot) {
+          upperDot.setAttribute("cx", dotCx);
+          upperDot.setAttribute("cy", (148.0 - tDim * 86.0).toFixed(1));
+        }
+        if (lowerDot) {
+          lowerDot.setAttribute("cx", dotCx);
+          lowerDot.setAttribute("cy", (148.0 - tDim * 42.0).toFixed(1));
+        }
+        const svgStage = document.getElementById("tp-m03-svg-stage");
+        const svgUpper = document.getElementById("tp-m03-svg-upper");
+        const svgLower = document.getElementById("tp-m03-svg-lower");
+        const svgNaive = document.getElementById("tp-m03-svg-naive");
+        const svgStrassen = document.getElementById("tp-m03-svg-strassen");
+        const svgAlphaBar = document.getElementById("tp-m03-alpha-bar");
+        const svgAlpha = document.getElementById("tp-m03-svg-alpha");
+        const svgNote = document.getElementById("tp-m03-svg-note");
+        const alphaBarH = Math.round((100.0 * rVal) / 64.0);
+        const alphaBarY = 165 - alphaBarH;
+        if (svgStage) {
+          svgStage.setAttribute(
+            "aria-label",
+            isEs
+              ? "Corredor de crecimiento de conjuntos cap y conteo de productos matriciales 4x4 (ilustración, sin escala)"
+              : "Cap set growth corridor and 4x4 matrix multiplication product counts (illustration, not to scale)"
+          );
+        }
+        if (svgUpper) {
+          svgUpper.textContent = isEs
+            ? "Techo Ellenberg-Gijswijt: o(2.756^n)"
+            : "Ellenberg-Gijswijt Upper: o(2.756^n)";
+        }
+        if (svgLower) {
+          svgLower.textContent = isEs
+            ? "FunSearch n = 8: 512 (productos: 2.1810^n)"
+            : "FunSearch n = 8: 512 (products: 2.1810^n)";
+        }
+        if (svgNaive) svgNaive.textContent = isEs ? "Estándar: 64" : "Naive: 64";
+        if (svgStrassen) svgStrassen.textContent = "Strassen: 49";
+        if (svgAlphaBar) {
+          svgAlphaBar.setAttribute("y", String(alphaBarY));
+          svgAlphaBar.setAttribute("height", String(alphaBarH));
+        }
+        if (svgAlpha) {
+          svgAlpha.setAttribute("y", String(alphaBarY - 8));
+          svgAlpha.textContent = `R = ${rVal}`;
+        }
+        if (svgNote) svgNote.textContent = isEs ? "Ilustración, sin escala" : "Illustration, not to scale";
+
         if (barrierOut) syncSvgStageTelemetry("m03", barrierOut.textContent);
         return;
       }
