@@ -494,9 +494,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "about": (
         "About Informatico & the Verification Engine | Informatico.ai",
-        "How an independent open-source lab builds interactive engineering essays and checks their model values by script, in the open.",
+        "How an independent American open-source lab builds interactive engineering essays and checks their model values by script, in the open.",
         "Acerca de Informatico y el Motor de Verificación | Informatico.ai",
-        "Cómo un laboratorio independiente de código abierto crea ensayos interactivos y comprueba sus valores de modelo con scripts, en público.",
+        "Cómo un laboratorio estadounidense independiente de código abierto crea ensayos interactivos y comprueba sus valores de modelo con scripts, en público.",
     ),
     "essays": (
         "Essays Across Scales · Shared Laws & Verification | Informatico.ai",

@@ -609,6 +609,12 @@ class SiteFiles(unittest.TestCase):
             self.assertIn(required, css, f"Missing {required} in src/informatico.css")
             self.assertIn(required, bundle, f"Missing {required} in tools/folios/css_bundle.py")
 
+    def test_about_page_labels_informatico_as_american_lab(self):
+        about_en = (RESEARCH / "about" / "index.html").read_text(encoding="utf-8")
+        about_es = (RESEARCH / "es-mx" / "about" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("independent American open-source", about_en)
+        self.assertIn("laboratorio estadounidense independiente", about_es)
+
 
 if __name__ == "__main__":
     unittest.main()
