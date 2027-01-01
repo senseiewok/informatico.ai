@@ -2,7 +2,7 @@
 
 > 69 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (125 SKILL.md companions, 105 Python verifiers, 51 of which must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (127 SKILL.md companions, 107 Python verifiers, 53 of which must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -192,6 +192,12 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [CC.01 One Brief, Eight Answers: The Golf GTI as an Engineering Story](https://informatico.ai/engineering/golf-gti/): Eight generations of the Golf GTI, one engineering move each: injection, sixteen valves, turbo, two clutches, brake-based and clutch-pack differentials, software. Sourced and interactive.
 - [CC.02 One Stone Forest, Eight Moves: La Sagrada Família](https://informatico.ai/architecture/sagrada-familia/): Five generations across 144 years of the Sagrada Família: catenaries, ruled hyperboloids, 1936 plaster shards, and tensioned stone.
 - [CC.03 Wheels at the Corners: MINI to F56 John Cooper Works Hot Chili](https://informatico.ai/engineering/mini-jcw/): Five eras from the 1959 Mini to the F56 JCW Hot Chili and North America vs. Mexico/EU specs: transverse packaging, forced induction, Brands Hatch Indy records, and brake thermal mass.
+
+## Space & Cosmos · Orbits, Horizons & Collapse (/space/)
+
+- [Space & Cosmos](https://informatico.ai/space/): Explore orbits, planetary air, relativistic clocks, gravitational-wave horizons and radiation collapse models with live interactive tools and checks.
+- [S.01 Radiation Collapse & the √47 Spiral Ladder](https://informatico.ai/space/radiation-collapse-spiral-ladder/): An interactive guide to the self-similar radiation collapse threshold, the spiral eigenvalue ladder, sonic-horizon regularity and open checks.
+- [S.02 Lunar Base, Oxygen ISRU & 1/6-g Mobility](https://informatico.ai/space/lunar-base-oxygen-vaults-mobility/): An interactive systems guide to lunar oxygen ISRU, funicular farming vaults, vacuum radiators, 1/6-g rover mobility, and a 2-manifold CAD kit.
 
 ## The Frontier Atlas · Grounded Math & Physics Expedition Map (/atlas/)
 

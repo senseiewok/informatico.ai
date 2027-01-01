@@ -38,11 +38,11 @@ from tests.test_film_facade_browser import serve_with_headers
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
-SECTION_KEYS = ("engineering", "architecture", "physics", "math", "latest", "essays", "bounties", "toolchain", "atlas", "about")
-SECTIONS_EN = ("Engineering", "Architecture", "Physics", "Mathematics", "Latest", "Essays across scales", "Bounties", "Toolbox", "Atlas", "About")
-SECTIONS_ES = ("Ingeniería", "Arquitectura", "Física", "Matemáticas", "Lo nuevo", "Ensayos entre escalas", "Retos", "Herramientas", "Atlas", "Acerca de")
-# The bar on a wide screen has room for eight; the dialog also lists the essays across scales and About.
-BAR_KEYS = tuple(k for k in SECTION_KEYS if k not in ("essays", "about"))
+SECTION_KEYS = ("engineering", "architecture", "physics", "math", "latest", "essays", "space", "bounties", "toolchain", "atlas", "about")
+SECTIONS_EN = ("Engineering", "Architecture", "Physics", "Mathematics", "Latest", "Essays across scales", "Space & Cosmos", "Bounties", "Toolbox", "Atlas", "About")
+SECTIONS_ES = ("Ingeniería", "Arquitectura", "Física", "Matemáticas", "Lo nuevo", "Ensayos entre escalas", "Espacio y Cosmos", "Retos", "Herramientas", "Atlas", "Acerca de")
+# The bar on a wide screen has room for eight; the dialog also lists the essays across scales, Space & Cosmos, and About.
+BAR_KEYS = tuple(k for k in SECTION_KEYS if k not in ("essays", "space", "about"))
 PHONES = ((375, 812), (390, 844))
 # (name, route, the section the page belongs to, labels, list heading)
 PAGES = (

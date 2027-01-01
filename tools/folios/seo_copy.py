@@ -504,6 +504,12 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
         "Ensayos entre Escalas · Leyes y Verificación | Informatico.ai",
         "Veinticinco ensayos donde decoherencia cuántica, pruebas formales, pandeo, fractura, capilaridad y ondas conectan relojes, piedra y materia viva.",
     ),
+    "space": (
+        "Space & Cosmos: Orbits, Horizons & Collapse | Informatico.ai",
+        "Explore orbits, planetary air, relativistic clocks, gravitational-wave horizons and radiation collapse models with live interactive tools and checks.",
+        "Espacio y Cosmos: Órbitas y Colapso | Informatico.ai",
+        "Explora órbitas, atmósferas planetarias, relojes relativistas, horizontes y modelos de colapso de radiación con herramientas interactivas abiertas.",
+    ),
 }
 
 # Dedicated Tech & Tools · The Toolbox Folios (x01..x08) under /toolchain/<slug>/ and /es-mx/toolchain/<slug>/

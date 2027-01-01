@@ -4293,6 +4293,10 @@ REVAMP_CSS = r"""
     background-color: var(--tp-stone);
   }
 
+  .tp-pg-range-wrap[hidden] {
+    display: none;
+  }
+
   .tp-pg-range-label {
     font-family: var(--tp-font-ui, system-ui, sans-serif);
     font-size: 0.85rem;

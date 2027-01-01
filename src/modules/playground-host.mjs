@@ -18,6 +18,7 @@ const PILLAR_LOADERS = {
   toolchain: () => import("./playgrounds-toolchain.mjs"),
   timegravity: () => import("./playgrounds-timegravity.mjs"),
   essays: () => import("./playgrounds-essays.mjs"),
+  space: () => import("./playgrounds-space.mjs"),
 };
 
 function isEsActive() {
@@ -726,6 +727,228 @@ function createPlaygroundContext(section) {
   };
 }
 
+function createSvgPlaygroundContext(section) {
+  const svgHost = section.querySelector(".tp-pg-svg-host") || section.querySelector(".tp-pg-frame") || section;
+  const bar = section.querySelector(".tp-pg-bar");
+  const insightEl = section.querySelector(".tp-pg-insight");
+  let pal = readPalette();
+  let insightEn = "";
+  let insightEs = "";
+  let readoutEl = null;
+  let readoutRows = null;
+  let readoutShown = "";
+  const langListeners = [];
+  const themeListeners = [];
+  const barSyncFns = [];
+
+  function setInsight(en, es) {
+    insightEn = en;
+    insightEs = es || en;
+    if (insightEl) insightEl.textContent = isEsActive() ? insightEs : insightEn;
+  }
+
+  function setReadout(rows) {
+    readoutRows = rows;
+    const next = JSON.stringify(rows) + isEsActive();
+    if (next === readoutShown) return;
+    readoutShown = next;
+    if (!readoutEl) {
+      readoutEl = document.createElement("dl");
+      readoutEl.className = "tp-pg-readout";
+      svgHost.after(readoutEl);
+    }
+    readoutEl.replaceChildren(...rows.map(([en, es, value, tone]) => {
+      const cell = document.createElement("div");
+      const name = document.createElement("dt");
+      const number = document.createElement("dd");
+      name.textContent = isEsActive() ? es : en;
+      number.textContent = value;
+      if (tone) number.className = `tp-pg-readout-${tone}`;
+      cell.append(name, number);
+      return cell;
+    }));
+  }
+
+  function refreshLanguage() {
+    const barAria = isEsActive() ? bar.getAttribute("data-aria-es") : bar.getAttribute("data-aria-en");
+    if (barAria) bar.setAttribute("aria-label", barAria);
+    if (readoutRows) setReadout(readoutRows);
+    if (insightEl && (insightEn || insightEs)) insightEl.textContent = isEsActive() ? insightEs : insightEn;
+    barSyncFns.forEach((fn) => fn());
+    langListeners.forEach((fn) => fn(isEsActive()));
+  }
+
+  function clearBar() {
+    bar.replaceChildren();
+    barSyncFns.length = 0;
+  }
+
+  function addButton({ labelEn, labelEs, accent = false, pressed = null, onClick }) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = accent ? "tp-pg-btn tp-pg-btn-accent" : "tp-pg-btn";
+    if (pressed !== null) btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+    const syncLabel = () => { btn.textContent = isEsActive() ? labelEs || labelEn : labelEn; };
+    syncLabel();
+    barSyncFns.push(syncLabel);
+    btn.addEventListener("click", () => onClick(btn));
+    bar.appendChild(btn);
+    return {
+      el: btn,
+      setPressed(v) { btn.setAttribute("aria-pressed", v ? "true" : "false"); },
+      setLabels(en, es) { labelEn = en; labelEs = es || en; syncLabel(); },
+    };
+  }
+
+  function addToggleGroup({ options, value, onChange }) {
+    let current = value;
+    const buttons = [];
+    options.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tp-pg-btn";
+      btn.setAttribute("aria-pressed", opt.id === current ? "true" : "false");
+      const syncLabel = () => { btn.textContent = isEsActive() ? opt.labelEs || opt.labelEn : opt.labelEn; };
+      syncLabel();
+      barSyncFns.push(syncLabel);
+      btn.addEventListener("click", () => {
+        current = opt.id;
+        buttons.forEach((b, idx) => b.setAttribute("aria-pressed", options[idx].id === current ? "true" : "false"));
+        onChange(current);
+      });
+      bar.appendChild(btn);
+      buttons.push(btn);
+    });
+    return {
+      buttons,
+      setValue(next) {
+        current = next;
+        buttons.forEach((b, idx) => b.setAttribute("aria-pressed", options[idx].id === current ? "true" : "false"));
+      },
+    };
+  }
+
+  function addRange({ labelEn, labelEs, min, max, step = 1, value, formatValue, onInput }) {
+    const wrap = document.createElement("div");
+    wrap.className = "tp-pg-range-wrap";
+    const id = `tp-pgr-${Math.random().toString(36).slice(2, 8)}`;
+    const lbl = document.createElement("label");
+    lbl.className = "tp-pg-range-label";
+    lbl.setAttribute("for", id);
+    const input = document.createElement("input");
+    input.id = id;
+    input.type = "range";
+    input.className = "tp-pg-range";
+    input.min = String(min);
+    input.max = String(max);
+    input.step = String(step);
+    input.value = String(value);
+    const syncText = () => {
+      const vNum = parseFloat(input.value);
+      const valStr = formatValue ? formatValue(vNum, isEsActive()) : String(vNum);
+      lbl.textContent = `${isEsActive() ? labelEs || labelEn : labelEn}: ${valStr}`;
+    };
+    syncText();
+    barSyncFns.push(syncText);
+    input.addEventListener("input", () => { syncText(); onInput(parseFloat(input.value)); });
+    wrap.appendChild(lbl);
+    wrap.appendChild(input);
+    bar.appendChild(wrap);
+    return { input, setValue(v) { input.value = String(v); syncText(); } };
+  }
+
+  let mo = null;
+  let destroyed = false;
+  let refreshQueued = false;
+  let themeDirty = false;
+  let langDirty = false;
+
+  function destroy() {
+    if (destroyed) return;
+    destroyed = true;
+    if (mo) {
+      mo.disconnect();
+      mo = null;
+    }
+    if (typeof window !== "undefined") {
+      window.removeEventListener("tp-lang-change", onLangEvent);
+    }
+  }
+
+  function flushUpdates() {
+    refreshQueued = false;
+    if (destroyed || !section.isConnected) {
+      destroy();
+      return;
+    }
+    const doLang = langDirty;
+    const doTheme = themeDirty;
+    langDirty = false;
+    themeDirty = false;
+    if (doTheme) {
+      pal = readPalette();
+      themeListeners.forEach((fn) => fn());
+    }
+    if (doLang) {
+      refreshLanguage();
+    }
+  }
+
+  function scheduleUpdate({ theme = false, lang = false } = {}) {
+    if (destroyed || !section.isConnected) {
+      destroy();
+      return;
+    }
+    if (theme) themeDirty = true;
+    if (lang) langDirty = true;
+    if (refreshQueued) return;
+    refreshQueued = true;
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(flushUpdates);
+    } else {
+      queueMicrotask(flushUpdates);
+    }
+  }
+
+  function onLangEvent() {
+    scheduleUpdate({ lang: true });
+  }
+
+  if (typeof window !== "undefined") {
+    window.addEventListener("tp-lang-change", onLangEvent);
+    mo = new MutationObserver((muts) => {
+      if (!section.isConnected) {
+        destroy();
+        return;
+      }
+      let sawTheme = false;
+      let sawLang = false;
+      for (const m of muts) {
+        if (m.attributeName === "data-theme" || m.attributeName === "data-plate-theme") sawTheme = true;
+        else if (m.attributeName === "lang" || m.attributeName === "data-lang") sawLang = true;
+      }
+      if (sawTheme || sawLang) scheduleUpdate({ theme: sawTheme, lang: sawLang });
+    });
+    mo.observe(document.documentElement, { attributes: true });
+  }
+
+  return {
+    svgHost,
+    get pal() { return pal; },
+    isEs: isEsActive,
+    L: (en, es) => (isEsActive() ? es || en : en),
+    clearBar,
+    addButton,
+    addToggleGroup,
+    addRange,
+    setInsight,
+    setReadout,
+    onLangChange: (fn) => langListeners.push(fn),
+    onThemeChange: (fn) => themeListeners.push(fn),
+    destroy,
+  };
+}
+
 export function initPlaygrounds(scope = document) {
   const root = scope || document;
 
@@ -749,14 +972,15 @@ export function initPlaygrounds(scope = document) {
     const loader = PILLAR_LOADERS[pillar];
     if (!slug || !loader) return;
 
-    const ctx = createPlaygroundContext(section);
+    const isSvgMode = section.getAttribute("data-playground-mode") === "svg";
+    const ctx = isSvgMode ? createSvgPlaygroundContext(section) : createPlaygroundContext(section);
     loader()
       .then((mod) => {
         const registry = mod.PLAYGROUNDS || mod.default;
         const mount = registry && registry[slug];
         if (typeof mount === "function") {
           mount(ctx);
-          ctx.requestDraw();
+          if (!isSvgMode && ctx.requestDraw) ctx.requestDraw();
         } else {
           ctx.setInsight(
             "Interactive canvas ready — explore the Deep Lab controls below.",

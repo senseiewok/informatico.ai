@@ -136,6 +136,40 @@ def s_line(text: str, needle: str) -> str:
     return text[text.rfind("\n", 0, i) + 1: end if end != -1 else len(text)]
 
 
+def iter_js_string_literals(src: str):
+    """Linear O(N) JS string and template-literal scanner with zero regex backtracking."""
+    i, n = 0, len(src)
+    while i < n:
+        ch = src[i]
+        if ch == "/" and i + 1 < n and src[i + 1] == "/":
+            nl = src.find("\n", i + 2)
+            i = n if nl == -1 else nl + 1
+            continue
+        if ch == "/" and i + 1 < n and src[i + 1] == "*":
+            end = src.find("*/", i + 2)
+            i = n if end == -1 else end + 2
+            continue
+        if ch in ('"', "'", "`"):
+            quote, start = ch, i
+            i += 1
+            buf: list[str] = []
+            while i < n:
+                c = src[i]
+                if c == "\\" and i + 1 < n:
+                    buf.append(c)
+                    buf.append(src[i + 1])
+                    i += 2
+                    continue
+                if c == quote:
+                    yield start, "".join(buf)
+                    i += 1
+                    break
+                buf.append(c)
+                i += 1
+            continue
+        i += 1
+
+
 def main() -> int:
     findings: list[str] = []
     sources = sorted(FOLIOS.rglob("*.py")) + [SOLVERS, ROOT / "tools" / "folio_puzzles_data.py"]
@@ -170,12 +204,18 @@ def main() -> int:
         for where, s in verdict_strings(mod):
             if VERDICT.search(s) and not VERDICT_OK.search(s):
                 findings.append(f"VERDICT {path.relative_to(ROOT).as_posix()} {where}: {s!r}")
-    lab = SOLVERS.read_text(encoding="utf-8")
-    for m in re.finditer(r"([\"'`])((?:\\.|(?!\1).)*)\1", lab):
-        s = m.group(2)
-        if VERDICT.search(s) and not VERDICT_OK.search(s) and not IDENTIFIER.match(s):
-            line = lab.count("\n", 0, m.start()) + 1
-            findings.append(f"VERDICT src/modules/solvers.mjs:{line}: {s[:120]!r}")
+    for js_path in (
+        SOLVERS,
+        ROOT / "src" / "modules" / "playgrounds-space.mjs",
+        ROOT / "src" / "modules" / "space-observatory.mjs",
+        ROOT / "src" / "modules" / "space-sim-data.mjs",
+    ):
+        lab = js_path.read_text(encoding="utf-8")
+        rel_js = js_path.relative_to(ROOT).as_posix()
+        for start_idx, s in iter_js_string_literals(lab):
+            if VERDICT.search(s) and not VERDICT_OK.search(s) and not IDENTIFIER.match(s):
+                line = lab.count("\n", 0, start_idx) + 1
+                findings.append(f"VERDICT {rel_js}:{line}: {s[:120]!r}")
     for f in findings:
         print(f"FAIL {f}")
     print(f"SUMMARY grounding guards: {len(findings)} finding(s); {len(WITHDRAWN_REFS)} withdrawn references guarded")

@@ -163,6 +163,9 @@
 /es-mx/physics/p11/
 /es-mx/physics/p12/
 /es-mx/physics/p13/
+/es-mx/space/
+/es-mx/space/lunar-base-oxygen-vaults-mobility/
+/es-mx/space/radiation-collapse-spiral-ladder/
 /es-mx/specials/
 /es-mx/timegravity/
 /es-mx/timegravity/t01/
@@ -251,6 +254,9 @@
 /physics/p11/
 /physics/p12/
 /physics/p13/
+/space/
+/space/lunar-base-oxygen-vaults-mobility/
+/space/radiation-collapse-spiral-ladder/
 /specials/
 /timegravity/
 /timegravity/t01/

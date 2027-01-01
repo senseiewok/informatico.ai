@@ -29,6 +29,9 @@ function bootMagazine(scope = document) {
   initArticleAudio(scope);
   initLearningTools(scope);
   initPlaygrounds(scope);
+  if (scope.querySelector("[data-space-hero-stage]")) {
+    import("./space-observatory.mjs").then((m) => m.initSpaceHero(scope)).catch(() => {});
+  }
   initPlateSolvers(scope);
   initCompanionAndLedger(scope);
   initPlateWebGL(scope);

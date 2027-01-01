@@ -59,6 +59,7 @@ export function lensesForKey(key) {
     return slug === "m07" || slug === "m08" ? ["build", "ai"] : ["ai"];
   }
   if (section === "timegravity") return ["ai"];
+  if (section === "space") return ["ai"];
   if (section === "bounties") {
     return slug === "b03" || slug === "b04" ? ["build", "classics"] : ["ai", "classics"];
   }
