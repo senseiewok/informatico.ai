@@ -857,17 +857,77 @@ function createSvgPlaygroundContext(section) {
     return { input, setValue(v) { input.value = String(v); syncText(); } };
   }
 
+  let mo = null;
+  let destroyed = false;
+  let refreshQueued = false;
+  let themeDirty = false;
+  let langDirty = false;
+
+  function destroy() {
+    if (destroyed) return;
+    destroyed = true;
+    if (mo) {
+      mo.disconnect();
+      mo = null;
+    }
+    if (typeof window !== "undefined") {
+      window.removeEventListener("tp-lang-change", onLangEvent);
+    }
+  }
+
+  function flushUpdates() {
+    refreshQueued = false;
+    if (destroyed || !section.isConnected) {
+      destroy();
+      return;
+    }
+    const doLang = langDirty;
+    const doTheme = themeDirty;
+    langDirty = false;
+    themeDirty = false;
+    if (doTheme) {
+      pal = readPalette();
+      themeListeners.forEach((fn) => fn());
+    }
+    if (doLang) {
+      refreshLanguage();
+    }
+  }
+
+  function scheduleUpdate({ theme = false, lang = false } = {}) {
+    if (destroyed || !section.isConnected) {
+      destroy();
+      return;
+    }
+    if (theme) themeDirty = true;
+    if (lang) langDirty = true;
+    if (refreshQueued) return;
+    refreshQueued = true;
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(flushUpdates);
+    } else {
+      queueMicrotask(flushUpdates);
+    }
+  }
+
+  function onLangEvent() {
+    scheduleUpdate({ lang: true });
+  }
+
   if (typeof window !== "undefined") {
-    window.addEventListener("tp-lang-change", refreshLanguage);
-    const mo = new MutationObserver((muts) => {
-      for (const m of muts) {
-        if (m.attributeName === "data-theme" || m.attributeName === "data-plate-theme") {
-          pal = readPalette();
-          themeListeners.forEach((fn) => fn());
-        } else if (m.attributeName === "lang" || m.attributeName === "data-lang") {
-          refreshLanguage();
-        }
+    window.addEventListener("tp-lang-change", onLangEvent);
+    mo = new MutationObserver((muts) => {
+      if (!section.isConnected) {
+        destroy();
+        return;
       }
+      let sawTheme = false;
+      let sawLang = false;
+      for (const m of muts) {
+        if (m.attributeName === "data-theme" || m.attributeName === "data-plate-theme") sawTheme = true;
+        else if (m.attributeName === "lang" || m.attributeName === "data-lang") sawLang = true;
+      }
+      if (sawTheme || sawLang) scheduleUpdate({ theme: sawTheme, lang: sawLang });
     });
     mo.observe(document.documentElement, { attributes: true });
   }
@@ -885,6 +945,7 @@ function createSvgPlaygroundContext(section) {
     setReadout,
     onLangChange: (fn) => langListeners.push(fn),
     onThemeChange: (fn) => themeListeners.push(fn),
+    destroy,
   };
 }
 

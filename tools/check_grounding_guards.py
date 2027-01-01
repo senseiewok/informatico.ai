@@ -170,12 +170,14 @@ def main() -> int:
         for where, s in verdict_strings(mod):
             if VERDICT.search(s) and not VERDICT_OK.search(s):
                 findings.append(f"VERDICT {path.relative_to(ROOT).as_posix()} {where}: {s!r}")
-    lab = SOLVERS.read_text(encoding="utf-8")
-    for m in re.finditer(r"([\"'`])((?:\\.|(?!\1).)*)\1", lab):
-        s = m.group(2)
-        if VERDICT.search(s) and not VERDICT_OK.search(s) and not IDENTIFIER.match(s):
-            line = lab.count("\n", 0, m.start()) + 1
-            findings.append(f"VERDICT src/modules/solvers.mjs:{line}: {s[:120]!r}")
+    for js_path in (SOLVERS, ROOT / "src" / "modules" / "playgrounds-space.mjs"):
+        lab = js_path.read_text(encoding="utf-8")
+        rel_js = js_path.relative_to(ROOT).as_posix()
+        for m in re.finditer(r"([\"'`])((?:\\.|(?!\1).)*)\1", lab):
+            s = m.group(2)
+            if VERDICT.search(s) and not VERDICT_OK.search(s) and not IDENTIFIER.match(s):
+                line = lab.count("\n", 0, m.start()) + 1
+                findings.append(f"VERDICT {rel_js}:{line}: {s[:120]!r}")
     for f in findings:
         print(f"FAIL {f}")
     print(f"SUMMARY grounding guards: {len(findings)} finding(s); {len(WITHDRAWN_REFS)} withdrawn references guarded")

@@ -26,45 +26,74 @@ export function densityRatio(k) {
   return Math.exp((8 * Math.PI * (1 - k)) / spiralDiscriminant(k));
 }
 
-export function integrateOuterOde(sonicRatio = -2.0, yEnd = 9.0, steps = 1200) {
+export function integrateOuterOde(irregularMix = 0.0, yEnd = 9.0, steps = 1600) {
   const eps = 1e-3;
   const y0 = 3.0 + eps;
   const z0 = 1.0 - y0 / 3.0;
-  const ab = 4.5; // (5/4)^2 + (sqrt(47)/4)^2 = 72/16
-  const hLoc = 1.0 + (ab / 2.0) * z0;
-  const hpLoc = ab / 2.0;
-  let u = 2.0 * y0 * z0 * hLoc;
-  const duDz = 6.0 * ((1.0 - 2.0 * z0) * hLoc + z0 * (1.0 - z0) * hpLoc);
+  // 7-term regular Frobenius series H_reg(z0) for 2F1((5+i sqrt(47))/4, (5-i sqrt(47))/4; 2; z)
+  let hReg = 1.0;
+  let hpReg = 0.0;
+  let term = 1.0;
+  for (let n = 1; n <= 7; n++) {
+    const num = (n - 1) * (n - 1) + 2.5 * (n - 1) + 4.5;
+    term *= (num * z0) / (n * (n + 1));
+    hReg += term;
+    hpReg += (n / z0) * term;
+  }
+  let u = 2.0 * y0 * z0 * hReg;
+  const duDz = 6.0 * ((1.0 - 2.0 * z0) * hReg + z0 * (1.0 - z0) * hpReg);
   let qq = (-u - ((3.0 - y0) / y0) * ((1.0 - z0) * duDz + 0.5 * u)) / 4.0;
-  // Break the sonic-horizon cancellation 4q + U = 0 by (sonicRatio / -2 - 1) = 0.02 when defect is ON.
-  u = u + (sonicRatio / -2.0 - 1.0);
 
-  const rhs = (y, uu, qv) => {
-    const denom = 3.0 - y;
-    const uy = (0.5 * uu + (y * (4.0 * qv + uu)) / denom) / y;
-    const qy = -((-15.0 * uu) / 8.0 + 2.0 * y * qv + (9.0 * y * uu) / 8.0) / (y * denom);
-    return [uy, qy];
+  if (irregularMix !== 0.0) {
+    // Second Frobenius solution at sonic horizon y = 3 (z = 0): z H_irr(z) = 1 + 3 z ln|z| H_reg(z),
+    // which leaves (U(3), q(3)) nonzero with lim_{y->3+} U/q = -4 instead of the regular slope -2.
+    const lnz = Math.log(Math.abs(z0));
+    const zHirr = 1.0 + 3.0 * z0 * lnz * hReg;
+    const dzHirr = 3.0 * ((lnz + 1.0) * hReg + z0 * lnz * hpReg);
+    const uIrr = 2.0 * y0 * zHirr;
+    const duIrrDz = 6.0 * (-zHirr + (1.0 - z0) * dzHirr);
+    const qIrr = (-uIrr - ((3.0 - y0) / y0) * ((1.0 - z0) * duIrrDz + 0.5 * uIrr)) / 4.0;
+    u += irregularMix * uIrr;
+    qq += irregularMix * qIrr;
+  }
+
+  // Integrate in s = ln(y - 3), so dy/ds = y - 3 = exp(s) cancels the 1/(3 - y) sonic-pole stiffness.
+  const rhsS = (s, uu, qv) => {
+    const dy = Math.exp(s);
+    const y = 3.0 + dy;
+    const us = (0.5 * uu * dy - y * (4.0 * qv + uu)) / y;
+    const qs = ((-15.0 * uu) / 8.0 + 2.0 * y * qv + (9.0 * y * uu) / 8.0) / y;
+    return [us, qs];
   };
 
-  const h = (yEnd - y0) / steps;
-  let y = y0;
-  const pts = [{ y, u, q: qq, vOverQ: qq !== 0 ? u / (Math.sqrt(y) * qq) : 0 }];
-  const sampleEvery = Math.max(1, Math.floor(steps / 120));
+  const s0 = Math.log(eps);
+  const s1 = Math.log(Math.max(eps * 2, yEnd - 3.0));
+  const ds = (s1 - s0) / steps;
+  let s = s0;
+  const pts = [{ y: y0, u, q: qq, vOverQ: qq !== 0 ? u / (Math.sqrt(y0) * qq) : Number.NaN }];
+  const sampleEvery = Math.max(1, Math.floor(steps / 160));
 
   for (let i = 1; i <= steps; i++) {
-    const [k1u, k1q] = rhs(y, u, qq);
-    const [k2u, k2q] = rhs(y + 0.5 * h, u + 0.5 * h * k1u, qq + 0.5 * h * k1q);
-    const [k3u, k3q] = rhs(y + 0.5 * h, u + 0.5 * h * k2u, qq + 0.5 * h * k2q);
-    const [k4u, k4q] = rhs(y + h, u + h * k3u, qq + h * k3q);
-    u += (h / 6) * (k1u + 2 * k2u + 2 * k3u + k4u);
-    qq += (h / 6) * (k1q + 2 * k2q + 2 * k3q + k4q);
-    y += h;
+    const [k1u, k1q] = rhsS(s, u, qq);
+    const [k2u, k2q] = rhsS(s + 0.5 * ds, u + 0.5 * ds * k1u, qq + 0.5 * ds * k1q);
+    const [k3u, k3q] = rhsS(s + 0.5 * ds, u + 0.5 * ds * k2u, qq + 0.5 * ds * k2q);
+    const [k4u, k4q] = rhsS(s + ds, u + ds * k3u, qq + ds * k3q);
+    u += (ds / 6) * (k1u + 2 * k2u + 2 * k3u + k4u);
+    qq += (ds / 6) * (k1q + 2 * k2q + 2 * k3q + k4q);
+    s += ds;
+    const y = 3.0 + Math.exp(s);
     if (!Number.isFinite(u) || !Number.isFinite(qq) || Math.abs(u) > 1e6 || Math.abs(qq) > 1e6) {
-      pts.push({ y, u: Math.max(-1e6, Math.min(1e6, u || 0)), q: Math.max(-1e6, Math.min(1e6, qq || 0)), blewUp: true });
+      pts.push({
+        y,
+        u: Math.max(-1e6, Math.min(1e6, u || 0)),
+        q: Math.max(-1e6, Math.min(1e6, qq || 0)),
+        vOverQ: Number.NaN,
+        blewUp: true,
+      });
       break;
     }
     if (i % sampleEvery === 0 || i === steps) {
-      pts.push({ y, u, q: qq, vOverQ: qq !== 0 ? u / (Math.sqrt(y) * qq) : 0 });
+      pts.push({ y, u, q: qq, vOverQ: qq !== 0 ? u / (Math.sqrt(y) * qq) : Number.NaN });
     }
   }
   return pts;
@@ -118,8 +147,12 @@ function mountRadiationCollapse(pg) {
   let defectBtn = null;
 
   function updateControlsVisibility() {
-    if (kRange && kRange.input && kRange.input.parentElement) {
-      kRange.input.parentElement.hidden = mode !== "stiffness";
+    const showStiffness = mode === "stiffness";
+    if (kRange && kRange.input) {
+      kRange.input.disabled = !showStiffness;
+      if (kRange.input.parentElement) {
+        kRange.input.parentElement.hidden = !showStiffness;
+      }
     }
     if (rungBtns && rungBtns.buttons) {
       rungBtns.buttons.forEach((b) => {
@@ -349,19 +382,19 @@ function mountRadiationCollapse(pg) {
 
   function renderSonic(pal) {
     const es = pg.isEs();
-    const ratio = defectOn ? -2.04 : -2.0;
-    const ptsGood = integrateOuterOde(-2.0, 9.0, 1200);
-    const ptsAct = defectOn ? integrateOuterOde(ratio, 9.0, 1200) : ptsGood;
+    const irrMix = defectOn ? 0.05 : 0.0;
+    const ptsGood = integrateOuterOde(0.0, 9.0, 1600);
+    const ptsAct = defectOn ? integrateOuterOde(irrMix, 9.0, 1600) : ptsGood;
 
     buildPanel(svg, 20, 20, 720, 340,
-      es ? "HORIZONTE SÓNICO y = 3 · SOLUCIÓN REGULAR VS. DEFECTO DE +2%" : "SONIC HORIZON y = 3 · REGULAR SOLUTION VS. +2% DEFECT", pal);
+      es ? "HORIZONTE SÓNICO y = 3 · RAMA REGULAR (δ = 0) VS. MODO IRREGULAR (δ = 0.05)" : "SONIC HORIZON y = 3 · REGULAR BRANCH (δ = 0) VS. IRREGULAR MODE (δ = 0.05)", pal);
 
     const px = 78;
     const py = 64;
     const pw = 626;
     const ph = 232;
     const mapX = (y) => px + ((y - 3.0) / 6.0) * pw;
-    const yLo = -1.8;
+    const yLo = -1.6;
     const yHi = 0.8;
     const mapY = (val) => {
       const cl = Math.max(yLo, Math.min(yHi, val));
@@ -392,30 +425,40 @@ function mountRadiationCollapse(pg) {
 
     const lastGood = ptsGood[ptsGood.length - 1];
     const lastAct = ptsAct[ptsAct.length - 1];
-    const tanGood = lastGood.vOverQ;
-    const tanAct = lastAct.blewUp ? NaN : lastAct.vOverQ;
+    const tanGood = lastGood && Number.isFinite(lastGood.vOverQ) ? lastGood.vOverQ : Number.NaN;
+    const tanAct = lastAct && !lastAct.blewUp && Number.isFinite(lastAct.vOverQ) ? lastAct.vOverQ : Number.NaN;
+    const startAct = ptsAct[0];
+    const startRatio = startAct && startAct.q !== 0 ? startAct.u / startAct.q : Number.NaN;
+    const tanGoodStr = Number.isFinite(tanGood) ? tanGood.toFixed(6) : (es ? "diverge" : "diverges");
+    const tanGoodLong = Number.isFinite(tanGood) ? tanGood.toFixed(10) : (es ? "diverge" : "diverges");
+    const tanActStr = Number.isFinite(tanAct) ? tanAct.toFixed(6) : (es ? "diverge" : "diverges");
 
     svg.appendChild(svgEl("circle", { cx: mapX(9), cy: mapY(lastGood.u), r: 5, fill: pal.verdigris, stroke: pal.card, "stroke-width": 1.5 }));
     svg.appendChild(svgEl("text", { x: mapX(9) - 10, y: mapY(lastGood.u) - 10, fill: pal.verdigris, "font-size": 10, "font-weight": 700, "text-anchor": "end", "font-family": pal.fontMono },
-      `U(9)=${lastGood.u.toFixed(4)} · V/q=${tanGood.toFixed(6)}`));
+      `U(9)=${lastGood.u.toFixed(4)} · V/q=${tanGoodStr}`));
+    if (defectOn && lastAct) {
+      svg.appendChild(svgEl("circle", { cx: mapX(lastAct.y), cy: mapY(lastAct.u), r: 5, fill: pal.minium, stroke: pal.card, "stroke-width": 1.5 }));
+      svg.appendChild(svgEl("text", { x: mapX(lastAct.y) - 10, y: mapY(lastAct.u) - 10, fill: pal.minium, "font-size": 10, "font-weight": 700, "text-anchor": "end", "font-family": pal.fontMono },
+        `U(9)=${lastAct.u.toFixed(4)} · V/q=${tanActStr}`));
+    }
 
     svg.appendChild(svgEl("text", { x: px, y: py + ph + 38, fill: defectOn ? pal.minium : pal.verdigris, "font-size": 11, "font-weight": 700, "font-family": pal.fontMono },
       defectOn
-        ? (es ? `DEFECTO U/q = −2.04: la solución diverge respecto a la rama regular` : `DEFECT U/q = −2.04: ODE trajectory departs from regular sonic branch`)
-        : (es ? `REGULAR U/q = −2.00: V/(w − 3/8) en N = 3 = ${tanGood.toFixed(10)}` : `REGULAR U/q = −2.00: V/(w − 3/8) at N = 3 = ${tanGood.toFixed(10)}`)));
+        ? (es ? `MODO IRREGULAR δ = 0.05 (U/q → −4): V/q en N = 3 = ${tanActStr}` : `IRREGULAR MODE δ = 0.05 (U/q → −4): V/q at N = 3 = ${tanActStr}`)
+        : (es ? `RAMA REGULAR δ = 0 (U/q → −2): V/(w − 3/8) en N = 3 = ${tanGoodLong}` : `REGULAR BRANCH δ = 0 (U/q → −2): V/(w − 3/8) at N = 3 = ${tanGoodLong}`)));
 
     pg.setReadout([
-      ["U/q at y=3", "U/q en y=3", ratio.toFixed(2), defectOn ? "bad" : "good"],
-      ["V/q at N=3", "V/q en N=3", Number.isFinite(tanAct) ? tanAct.toFixed(6) : "diverges", defectOn ? "bad" : "good"],
+      ["U/q at y=3.001", "U/q en y=3.001", Number.isFinite(startRatio) ? startRatio.toFixed(3) : (es ? "diverge" : "diverges"), defectOn ? "bad" : "good"],
+      ["V/q at N=3", "V/q en N=3", tanActStr, defectOn ? "bad" : "good"],
       ["Regular target", "Objetivo regular", "-0.114981", ""],
     ]);
     pg.setInsight(
       defectOn
-        ? `Perturbing U/q from -2.00 to -2.04 breaks the cancellation in 1/(3 − y), sending the RK4 curve off the regular branch (N = 3 tangent shifts to ${Number.isFinite(tanAct) ? tanAct.toFixed(4) : "divergence"}).`
-        : `At the exact sonic condition U/q = -2.00, the 1/(3 − y) pole cancels cleanly and live RK4 reaches V/(w − 3/8) = ${tanGood.toFixed(6)} at N = 3 (hypergeometric value: -0.114981).`,
+        ? `Mixing δ = 0.05 of the logarithmic Frobenius shock mode switches the sonic slope from U/q → −2 to U/q → −4 (starting at ${Number.isFinite(startRatio) ? startRatio.toFixed(3) : "divergence"}) and flips the N = 3 tangent to ${tanActStr}.`
+        : `On the regular sonic branch (δ = 0, U/q → −2), the 1/(3 − y) pole cancels cleanly and log-step RK4 reaches V/(w − 3/8) = ${tanGoodStr} at N = 3 (hypergeometric value: -0.114981).`,
       defectOn
-        ? `Alterar U/q de -2.00 a -2.04 rompe la cancelación en 1/(3 − y) y desvía la curva RK4 de la rama regular (la tangente en N = 3 pasa a ${Number.isFinite(tanAct) ? tanAct.toFixed(4) : "divergencia"}).`
-        : `Con la condición sónica exacta U/q = -2.00, el polo 1/(3 − y) se cancela y el integrador RK4 llega a V/(w − 3/8) = ${tanGood.toFixed(6)} en N = 3 (valor hipergeométrico: -0.114981).`
+        ? `Mezclar δ = 0.05 del modo logarítmico de Frobenius cambia la pendiente sónica de U/q → −2 a U/q → −4 (inicio en ${Number.isFinite(startRatio) ? startRatio.toFixed(3) : "divergencia"}) e invierte la tangente en N = 3 a ${tanActStr}.`
+        : `En la rama sónica regular (δ = 0, U/q → −2), el polo 1/(3 − y) se cancela y RK4 logarítmico llega a V/(w − 3/8) = ${tanGoodStr} en N = 3 (valor hipergeométrico: -0.114981).`
     );
   }
 
@@ -423,11 +466,13 @@ function mountRadiationCollapse(pg) {
     const pal = pg.pal;
     svg.replaceChildren();
     svg.appendChild(svgEl("rect", { x: 0, y: 0, width: VW, height: VH, fill: pal.bg }));
+    const modeLabelEn = mode === "stiffness" ? "stiffness k" : mode === "rungs" ? "rungs 0–4" : "sonic horizon";
+    const modeLabelEs = mode === "stiffness" ? "rigidez k" : mode === "rungs" ? "peldaños 0–4" : "horizonte sónico";
     svg.setAttribute(
       "aria-label",
       pg.L(
-        `Radiation collapse interactive SVG chart, mode ${mode}`,
-        `Gráfica SVG interactiva de colapso de radiación, modo ${mode}`
+        `Radiation collapse interactive SVG chart, mode ${modeLabelEn}`,
+        `Gráfica SVG interactiva de colapso de radiación, modo ${modeLabelEs}`
       )
     );
     if (mode === "stiffness") renderStiffness(pal);
@@ -474,15 +519,15 @@ function mountRadiationCollapse(pg) {
   });
 
   defectBtn = pg.addButton({
-    labelEn: "Planted defect: OFF (+2%)",
-    labelEs: "Defecto plantado: NO (+2%)",
+    labelEn: "Regular sonic branch (δ = 0, U/q → −2)",
+    labelEs: "Rama sónica regular (δ = 0, U/q → −2)",
     pressed: false,
     onClick: () => {
       defectOn = !defectOn;
       defectBtn.setPressed(defectOn);
       defectBtn.setLabels(
-        defectOn ? "Planted defect: ON (+2%)" : "Planted defect: OFF (+2%)",
-        defectOn ? "Defecto plantado: SÍ (+2%)" : "Defecto plantado: NO (+2%)"
+        defectOn ? "Irregular sonic mode (δ = 0.05, U/q → −4)" : "Regular sonic branch (δ = 0, U/q → −2)",
+        defectOn ? "Modo sónico irregular (δ = 0.05, U/q → −4)" : "Rama sónica regular (δ = 0, U/q → −2)"
       );
       draw();
     },

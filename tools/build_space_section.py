@@ -138,11 +138,79 @@ CURATED_ITEMS = [
 ]
 
 RUNG_ROWS = [
-    ("0", "FRW (flat radiation)", "FRW (radiación plana)", "0.375", "0", "0", "—", "Established exact baseline"),
-    ("1", "Evans–Coleman", "Evans–Coleman", "8.9013232778", "1", "1", "2.810552549", "γ ≈ 0.3558019 · J exp ≈ 0.88950"),
-    ("2", "Rung 2", "Peldaño 2", "102.78426105", "3", "3", "8.45591, 3.46349, 1.66543", "Q₂/Q₁ ≈ 11.5471 (unreviewed)"),
-    ("3", "Rung 3", "Peldaño 3", "3234.5032892", "5", "5", "43.5154, 15.7974, 7.0133, 3.2179, 1.5134", "Q₃/Q₂ ≈ 31.4689 (unreviewed)"),
-    ("4", "Rung 4", "Peldaño 4", "124185.72742", "7", "7", "264.575, 92.884, 38.771, 15.951, 6.921, 3.197, 1.501", "Q₄/Q₃ ≈ 38.3941 → 39.0947"),
+    ("0", "FRW (flat radiation)", "FRW (radiación plana)", "0.375", "0", "0", "—", "Analytic baseline", "Referencia analítica base"),
+    ("1", "Evans–Coleman", "Evans–Coleman", "8.9013232778", "1", "1", "2.810552549", "Published γ ≈ 0.3558; extended digits from unreviewed shooting", "γ ≈ 0.3558 publicado; dígitos extra de disparo sin revisión"),
+    ("2", "Rung 2", "Peldaño 2", "102.78426105", "3", "3", "8.45591, 3.46349, 1.66543", "Q₂/Q₁ ≈ 11.5471 (unreviewed)", "Q₂/Q₁ ≈ 11.5471 (sin revisión por pares)"),
+    ("3", "Rung 3", "Peldaño 3", "3234.5032892", "5", "5", "43.5154, 15.7974, 7.0133, 3.2179, 1.5134", "Q₃/Q₂ ≈ 31.4689 (unreviewed)", "Q₃/Q₂ ≈ 31.4689 (sin revisión por pares)"),
+    ("4", "Rung 4", "Peldaño 4", "124185.72742", "7", "7", "264.575, 92.884, 38.771, 15.951, 6.921, 3.197, 1.501", "Q₄/Q₃ ≈ 38.3941 → 39.0947 (unreviewed)", "Q₄/Q₃ ≈ 38.3941 → 39.0947 (sin revisión por pares)"),
+]
+
+SPACE_CITES = [
+    (
+        "Misner & Zapolsky (1964), Phys. Rev. Lett. 12, 635",
+        "Misner y Zapolsky (1964), Phys. Rev. Lett. 12, 635",
+        "",
+        "singular static radiation sphere compactness 2Gm/r = 3/7.",
+        "compacidad 2Gm/r = 3/7 de la esfera estática singular de radiación.",
+    ),
+    (
+        "Ori & Piran (1990), Phys. Rev. D 42, 1068, ",
+        "Ori y Piran (1990), Phys. Rev. D 42, 1068, ",
+        "10.1103/PhysRevD.42.1068",
+        "general relativistic self-similar fluid collapse.",
+        "colapso autosimilar de fluidos en relatividad general.",
+    ),
+    (
+        "Evans & Coleman (1994), Phys. Rev. Lett. 72, 1782, ",
+        "Evans y Coleman (1994), Phys. Rev. Lett. 72, 1782, ",
+        "10.1103/PhysRevLett.72.1782",
+        "critical radiation collapse and self-similarity.",
+        "colapso crítico de radiación y autosimilitud.",
+    ),
+    (
+        "Koike, Hara & Adachi (1995), Phys. Rev. Lett. 74, 5170, ",
+        "Koike, Hara y Adachi (1995), Phys. Rev. Lett. 74, 5170, ",
+        "10.1103/PhysRevLett.74.5170",
+        "renormalization-group eigenmode picture of critical collapse.",
+        "análisis de grupo de renormalización del colapso crítico.",
+    ),
+    (
+        "Goliath, Nilsson & Uggla (1998), Class. Quantum Grav. 15, 2841, ",
+        "Goliath, Nilsson y Uggla (1998), Class. Quantum Grav. 15, 2841, ",
+        "10.1088/0264-9381/15/9/028",
+        "dynamical-systems structure of spherically symmetric self-similar fluids.",
+        "estructura de sistemas dinámicos en fluidos autosimilares esféricos.",
+    ),
+    (
+        "Gundlach (2002), Phys. Rev. D 65, 084021, ",
+        "Gundlach (2002), Phys. Rev. D 65, 084021, ",
+        "10.1103/PhysRevD.65.084021",
+        "nonspherical perturbations and angular-momentum decay on the critical fluid solution.",
+        "perturbaciones no esféricas y decaimiento de momento angular en la solución crítica.",
+    ),
+    (
+        "Clark & Pimentel (Dec 2026 preprint, not peer-reviewed), ",
+        "Clark y Pimentel (preprint dic. 2026, sin revisión por pares), ",
+        "arXiv:2612.11898",
+        "A Guide to the Critical Collapse of a Perfect Fluid (p = wρ across spacetime dimensions D, numerical shooting for 4 ≤ D ≤ 6).",
+        "guía del colapso crítico de un fluido perfecto (p = wρ en dimensión D, disparo numérico para 4 ≤ D ≤ 6).",
+    ),
+]
+
+SPACE_SOURCES_EN = [f"{a}{ref + ' — ' if ref else ' — '}{d}" for a, _ae, ref, d, _de in SPACE_CITES]
+SPACE_SOURCES_ES = [f"{ae}{ref + ' — ' if ref else ' — '}{de}" for _a, ae, ref, _d, de in SPACE_CITES]
+
+SPACE_FOLIOS = [
+    {
+        "folio_id": "S.01",
+        "slug": MONOGRAPH_SLUG,
+        "title": "The Radiation Collapse Threshold and the √47 Spiral Ladder",
+        "title_es": "El umbral del colapso de radiación y la escalera espiral de √47",
+        "primary_doi": "10.1103/PhysRevLett.72.1782",
+        "sources": SPACE_SOURCES_EN,
+        "sources_es": SPACE_SOURCES_ES,
+        "search_words": "space cosmos radiation collapse evans coleman spiral sqrt47 sonic horizon black hole espacio colapso radiacion espiral",
+    }
 ]
 
 
@@ -176,15 +244,13 @@ def render_hero_spiral_svg(lang: str = "en") -> str:
     """Pure deterministic inline SVG showing the static core spiral, sonic horizon y = 3, and rungs."""
     es = lang == "es"
     d_spiral = _spiral_points(195, 165, 122, 0.24, 1.7139, 13.5, 220)
-    aria = (
-        "Diagrama esquemático de la espiral del núcleo estático de radiación, el horizonte sónico y = 3 y la escalera de peldaños."
-        if es
-        else "Schematic illustration of the static radiation core spiral, the y = 3 sonic horizon, and the rung ladder."
-    )
-    lbl_core = "Núcleo estático: 2Gm/r = 3/7" if es else "Static core: 2Gm/r = 3/7"
-    lbl_sonic = "Horizonte sónico y = 3" if es else "Sonic horizon y = 3"
-    lbl_ratio = "Límite de densidad: exp(8π/√47) ≈ 39.0947" if es else "Density limit: exp(8π/√47) ≈ 39.0947"
-    return f"""      <svg class="tp-space-plate-svg" viewBox="0 0 760 320" role="img" aria-label="{B.esc(aria)}">
+    aria_en = "Schematic illustration of the static radiation core spiral, the y = 3 sonic horizon, and the rung ladder."
+    aria_es = "Diagrama esquemático de la espiral del núcleo estático de radiación, el horizonte sónico y = 3 y la escalera de peldaños."
+    aria = aria_es if es else aria_en
+    lbl_core_en, lbl_core_es = "Static core: 2Gm/r = 3/7", "Núcleo estático: 2Gm/r = 3/7"
+    lbl_sonic_en, lbl_sonic_es = "Sonic horizon y = 3", "Horizonte sónico y = 3"
+    lbl_ratio_en, lbl_ratio_es = "Density limit: exp(8π/√47) ≈ 39.0947", "Límite de densidad: exp(8π/√47) ≈ 39.0947"
+    return f"""      <svg class="tp-space-plate-svg" viewBox="0 0 760 320" role="img" aria-label="{B.esc(aria)}" data-aria-en="{B.esc(aria_en)}" data-aria-es="{B.esc(aria_es)}">
         <rect x="0" y="0" width="760" height="320" class="tp-space-svg-bg"/>
         <rect x="18" y="18" width="356" height="284" class="tp-space-svg-panel"/>
         <line x1="40" y1="165" x2="352" y2="165" class="tp-space-svg-axis"/>
@@ -194,7 +260,7 @@ def render_hero_spiral_svg(lang: str = "en") -> str:
         <circle cx="195" cy="43" r="4" class="tp-space-svg-dot"/>
         <circle cx="195" cy="241" r="4" class="tp-space-svg-dot"/>
         <circle cx="195" cy="117" r="4" class="tp-space-svg-dot"/>
-        <text x="34" y="42" class="tp-space-svg-kicker">{B.esc(lbl_core)}</text>
+        <text x="34" y="42" class="tp-space-svg-kicker" data-en="{B.esc(lbl_core_en)}" data-es="{B.esc(lbl_core_es)}">{B.esc(lbl_core_en)}</text>
         <text x="34" y="286" class="tp-space-svg-mono">λ = (−3 ± i√47) / 4</text>
 
         <rect x="392" y="18" width="350" height="284" class="tp-space-svg-panel"/>
@@ -212,9 +278,9 @@ def render_hero_spiral_svg(lang: str = "en") -> str:
         <text x="477" y="274" text-anchor="middle" class="tp-space-svg-mono-sm">Q₂/Q₁</text>
         <text x="545" y="274" text-anchor="middle" class="tp-space-svg-mono-sm">Q₃/Q₂</text>
         <text x="613" y="274" text-anchor="middle" class="tp-space-svg-mono-sm">Q₄/Q₃</text>
-        <text x="681" y="274" text-anchor="middle" class="tp-space-svg-mono-sm">limit</text>
-        <text x="408" y="42" class="tp-space-svg-kicker">{B.esc(lbl_sonic)}</text>
-        <text x="408" y="294" class="tp-space-svg-mono">{B.esc(lbl_ratio)}</text>
+        <text x="681" y="274" text-anchor="middle" class="tp-space-svg-mono-sm" data-en="limit" data-es="límite">limit</text>
+        <text x="408" y="42" class="tp-space-svg-kicker" data-en="{B.esc(lbl_sonic_en)}" data-es="{B.esc(lbl_sonic_es)}">{B.esc(lbl_sonic_en)}</text>
+        <text x="408" y="294" class="tp-space-svg-mono" data-en="{B.esc(lbl_ratio_en)}" data-es="{B.esc(lbl_ratio_es)}">{B.esc(lbl_ratio_en)}</text>
       </svg>"""
 
 
@@ -237,7 +303,7 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
             src = _plate_url(rel, item["plate"])
             cards.append(
                 f"""          <li class="tp-space-card">
-            <img class="tp-space-card-img" src="{src}" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <img class="tp-space-card-img tp-rack-thumb" src="{src}" alt="" width="640" height="360" loading="lazy" decoding="async">
             <p class="tp-latest-meta"><span class="tp-latest-section">{B.esc(item["code"])}</span></p>
             <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="{B._href(rel, item['path'])}" data-en="{B.esc(item['title_en'])}" data-es="{B.esc(item['title_es'])}">{B.esc(item['title_en'])}</a></h3>
             <p class="tp-latest-line" data-en="{B.esc(item['line_en'])}" data-es="{B.esc(item['line_es'])}">{B.esc(item['line_en'])}</p>
@@ -314,11 +380,7 @@ def render_monograph(catalog: dict, lang: str = "en") -> str:
     head = B.render_head(seo_t, seo_d, MONOGRAPH_PATH, "article", image, rel, rel, ld, lang)
 
     rung_trs = []
-    for n_s, name_en, name_es, q_val, zeros, modes_n, modes_str, note_en in RUNG_ROWS:
-        note_es = (
-            note_en.replace("Established exact baseline", "Referencia exacta establecida")
-            .replace("unreviewed", "sin revisión por pares")
-        )
+    for n_s, name_en, name_es, q_val, zeros, modes_n, modes_str, note_en, note_es in RUNG_ROWS:
         rung_trs.append(
             f"""              <tr>
                 <td><strong>{B.esc(n_s)}</strong></td>
@@ -331,16 +393,13 @@ def render_monograph(catalog: dict, lang: str = "en") -> str:
               </tr>"""
         )
 
-    cites_raw = [
-        "Misner &amp; Zapolsky (1964), Phys. Rev. Lett. 12, 635 — singular static radiation sphere compactness 2Gm/r = 3/7.",
-        "Ori &amp; Piran (1990), Phys. Rev. D 42, 1068, " + B.linkify_citations("10.1103/PhysRevD.42.1068") + " — general relativistic self-similar fluid collapse.",
-        "Evans &amp; Coleman (1994), Phys. Rev. Lett. 72, 1782, " + B.linkify_citations("10.1103/PhysRevLett.72.1782") + " — critical radiation collapse and self-similarity.",
-        "Koike, Hara &amp; Adachi (1995), Phys. Rev. Lett. 74, 5170, " + B.linkify_citations("10.1103/PhysRevLett.74.5170") + " — renormalization-group eigenmode picture of critical collapse.",
-        "Goliath, Nilsson &amp; Uggla (1998), Class. Quantum Grav. 15, 2841, " + B.linkify_citations("10.1088/0264-9381/15/9/028") + " — dynamical-systems structure of spherically symmetric self-similar fluids.",
-        "Gundlach (2002), Phys. Rev. D 65, 084021, " + B.linkify_citations("10.1103/PhysRevD.65.084021") + " — angular-momentum decay on the critical radiation solution.",
-        "Clark &amp; Pimentel (Dec 2026 preprint), " + B.linkify_citations("arXiv:2612.11898") + " — recent study of higher self-similar radiation rungs (cited as a preprint).",
-    ]
-    cites_html = "\n".join(f"          <li>{c}</li>" for c in cites_raw)
+    cite_lis = []
+    for auth_en, auth_es, ref, desc_en, desc_es in SPACE_CITES:
+        ref_html = B.linkify_citations(B.esc(ref)) if ref else ""
+        lead_html = f'<span data-en="{B.esc(auth_en)}" data-es="{B.esc(auth_es)}">{B.esc(auth_en)}</span>'
+        tail_html = f' — <span data-en="{B.esc(desc_en)}" data-es="{B.esc(desc_es)}">{B.esc(desc_en)}</span>'
+        cite_lis.append(f"          <li>{lead_html}{ref_html}{tail_html}</li>")
+    cites_html = "\n".join(cite_lis)
 
     page = f"""{head}
 <body class="tp-body tp-page-folio tp-page-space">
@@ -362,9 +421,9 @@ def render_monograph(catalog: dict, lang: str = "en") -> str:
           <h1 class="tp-h1" data-en="The Radiation Collapse Threshold and the √47 Spiral Ladder" data-es="El umbral del colapso de radiación y la escalera espiral de √47">The Radiation Collapse Threshold and the √47 Spiral Ladder</h1>
           <p class="tp-standfirst" data-en="Between dispersing into empty space and snapping into a black hole sits a knife-edge family of self-similar radiation spheres wound around a √47 logarithmic spiral." data-es="Entre dispersarse hacia el vacío y cerrarse en un agujero negro vive una familia crítica de esferas de radiación autosimilares enrolladas alrededor de una espiral logarítmica de √47.">Between dispersing into empty space and snapping into a black hole sits a knife-edge family of self-similar radiation spheres wound around a √47 logarithmic spiral.</p>
 
-          <aside class="tp-space-epistemic-banner" aria-label="Epistemic status">
+          <aside class="tp-space-epistemic-banner" aria-label="Epistemic status" data-aria-en="Epistemic status" data-aria-es="Estado epistémico">
             <strong data-en="Epistemic status — read first:" data-es="Estado epistémico — leer primero:">Epistemic status — read first:</strong>
-            <span data-en="The classical radiation collapse threshold, static sphere, renormalization-group picture, and spin decay come from established literature (Misner–Zapolsky 1964, Ori–Piran 1990, Evans–Coleman 1994, Koike–Hara–Adachi 1995, Goliath–Nilsson–Uggla 1998, Gundlach 2002) and the cited Clark &amp; Pimentel Dec 2026 preprint (arXiv:2612.11898). Multi-digit higher-rung values (Rungs 2–4) and companion machine-checked enclosure notes are UNVERIFIED computer-assisted calculations not yet peer-reviewed by a human specialist — NOT A PUBLISHED PROOF." data-es="El umbral clásico del colapso de radiación, la esfera estática, el enfoque de grupo de renormalización y el decaimiento del giro provienen de literatura establecida y del preprint de Clark y Pimentel (dic. 2026, arXiv:2612.11898). Los valores numéricos de alta precisión para los peldaños 2–4 y las notas de envoltura asistidas por computadora están SIN VERIFICAR por un especialista humano y no constituyen una demostración publicada.">The classical radiation collapse threshold, static sphere, renormalization-group picture, and spin decay come from established literature (Misner–Zapolsky 1964, Ori–Piran 1990, Evans–Coleman 1994, Koike–Hara–Adachi 1995, Goliath–Nilsson–Uggla 1998, Gundlach 2002) and the cited Clark &amp; Pimentel Dec 2026 preprint (arXiv:2612.11898). Multi-digit higher-rung values (Rungs 2–4) and companion machine-checked enclosure notes are UNVERIFIED computer-assisted calculations not yet peer-reviewed by a human specialist — NOT A PUBLISHED PROOF.</span>
+            <span data-en="The classical radiation collapse threshold, static sphere, renormalization-group picture, and spin decay come from established literature (Misner–Zapolsky 1964, Ori–Piran 1990, Evans–Coleman 1994, Koike–Hara–Adachi 1995, Goliath–Nilsson–Uggla 1998, Gundlach 2002) and the cited Clark &amp; Pimentel Dec 2026 preprint (arXiv:2612.11898, not peer-reviewed). Extended-digit Rung 1 shooting values and Rung 2–4 estimates are UNVERIFIED computer-assisted calculations not yet peer-reviewed by a human specialist — NOT A PUBLISHED PROOF." data-es="El umbral clásico del colapso de radiación, la esfera estática, el enfoque de grupo de renormalización y el decaimiento del giro provienen de literatura establecida y del preprint de Clark y Pimentel (dic. 2026, arXiv:2612.11898, sin revisión por pares). Los dígitos extendidos del peldaño 1 y las estimaciones de los peldaños 2–4 son cálculos asistidos por computadora SIN VERIFICAR por un especialista humano y no constituyen una demostración publicada.">The classical radiation collapse threshold, static sphere, renormalization-group picture, and spin decay come from established literature (Misner–Zapolsky 1964, Ori–Piran 1990, Evans–Coleman 1994, Koike–Hara–Adachi 1995, Goliath–Nilsson–Uggla 1998, Gundlach 2002) and the cited Clark &amp; Pimentel Dec 2026 preprint (arXiv:2612.11898, not peer-reviewed). Extended-digit Rung 1 shooting values and Rung 2–4 estimates are UNVERIFIED computer-assisted calculations not yet peer-reviewed by a human specialist — NOT A PUBLISHED PROOF.</span>
           </aside>
         </section>
 
@@ -429,7 +488,7 @@ def render_monograph(catalog: dict, lang: str = "en") -> str:
               </tbody>
             </table>
           </div>
-          <p data-en="Important boundary: the companion stdlib verifier checks the static core, the k = 7/11 extremum, the Pfaff-vs-RK4 N = 3 sonic tangent, and algebraic consistency ratios across this table. It does not solve the full nonlinear Einstein boundary-value problem for Q₁–Q₄ or certify Krawczyk/Rouché interval enclosures." data-es="Límite importante: el verificador en stdlib comprueba el núcleo estático, el mínimo en k = 7/11, la tangente sónica en N = 3 (Pfaff frente a RK4) y las razones algebraicas de la tabla. No resuelve el problema no lineal completo de Einstein para Q₁–Q₄ ni emite envolturas de intervalos Krawczyk/Rouché.">Important boundary: the companion stdlib verifier checks the static core, the k = 7/11 extremum, the Pfaff-vs-RK4 N = 3 sonic tangent, and algebraic consistency ratios across this table. It does not solve the full nonlinear Einstein boundary-value problem for Q₁–Q₄ or certify Krawczyk/Rouché interval enclosures.</p>
+          <p data-en="Important boundary: the companion stdlib verifier checks the static core, the k = 7/11 extremum, the Pfaff-vs-RK4 N = 3 sonic tangent (and rejects the δ = 0.05 logarithmic Frobenius shock mode), and algebraic consistency ratios across this table. It does not solve the full nonlinear Einstein boundary-value problem for Q₁–Q₄, and it does not compute Krawczyk or Rouché interval enclosures." data-es="Límite importante: el verificador en stdlib comprueba el núcleo estático, el mínimo en k = 7/11, la tangente sónica en N = 3 (Pfaff frente a RK4, rechazando el modo logarítmico de Frobenius δ = 0.05) y las razones algebraicas de la tabla. No resuelve el problema no lineal completo de Einstein para Q₁–Q₄, y no calcula envolturas de intervalos Krawczyk ni Rouché.">Important boundary: the companion stdlib verifier checks the static core, the k = 7/11 extremum, the Pfaff-vs-RK4 N = 3 sonic tangent (and rejects the δ = 0.05 logarithmic Frobenius shock mode), and algebraic consistency ratios across this table. It does not solve the full nonlinear Einstein boundary-value problem for Q₁–Q₄, and it does not compute Krawczyk or Rouché interval enclosures.</p>
         </section>
 
         <section class="tp-prose" aria-labelledby="sources-heading">

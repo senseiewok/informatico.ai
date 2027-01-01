@@ -123,17 +123,27 @@ class SpaceSectionTests(unittest.TestCase):
         py_data = json.loads(
             subprocess.run([sys.executable, "-X", "utf8", str(verifier)], capture_output=True, text=True, encoding="utf-8", check=True).stdout
         )
+        py_def_proc = subprocess.run(
+            [sys.executable, "-X", "utf8", str(verifier), "--planted-defect"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertNotEqual(py_def_proc.returncode, 0)
+        py_def = json.loads(py_def_proc.stdout)
         mod_uri = (SRC / "modules" / "playgrounds-space.mjs").resolve().as_uri()
         script = (
             f'import * as sp from {json.dumps(mod_uri)};'
-            'const good = sp.integrateOuterOde(-2.0, 9.0, 2000);'
-            'const bad = sp.integrateOuterOde(-2.04, 9.0, 2000);'
+            'const good = sp.integrateOuterOde(0.0, 9.0, 1600);'
+            'const bad = sp.integrateOuterOde(0.05, 9.0, 1600);'
             'console.log(JSON.stringify({'
             'half: sp.HALF_TURN,'
             'full: sp.FULL_TURN,'
             'minZoom: sp.zoomStep(sp.K_MIN_EXACT),'
             'tanGood: good[good.length - 1].vOverQ,'
             'tanBad: bad[bad.length - 1].vOverQ,'
+            'startBadRatio: bad[0].u / bad[0].q,'
             'uGood: good[good.length - 1].u,'
             'uBad: bad[bad.length - 1].u,'
             '}));'
@@ -143,8 +153,65 @@ class SpaceSectionTests(unittest.TestCase):
         self.assertAlmostEqual(js_data["half"], float(py_data["exp_4pi_over_sqrt47"]), places=8)
         self.assertAlmostEqual(js_data["full"], float(py_data["exp_8pi_over_sqrt47"]), places=8)
         self.assertAlmostEqual(js_data["minZoom"], float(py_data["min_zoom_step"]), places=8)
-        self.assertAlmostEqual(js_data["tanGood"], float(py_data["sonic_tangent_pfaff_n3"]), places=6)
+        self.assertAlmostEqual(js_data["tanGood"], float(py_data["sonic_tangent_pfaff_n3"]), places=7)
+        self.assertAlmostEqual(js_data["tanBad"], float(py_def["sonic_tangent_rk4_n3"]), places=6)
+        self.assertAlmostEqual(js_data["startBadRatio"], float(py_def["sonic_start_u_over_q"]), places=5)
+        self.assertLess(js_data["tanGood"], 0.0)
+        self.assertGreater(js_data["tanBad"], 0.5)
         self.assertGreater(abs(js_data["uBad"] - js_data["uGood"]), 1.0)
+
+    def test_round1_review_regressions(self) -> None:
+        # 1. CSS [hidden] override for .tp-pg-range-wrap + disabled input toggle
+        css = (SRC / "informatico.css").read_text(encoding="utf-8")
+        self.assertIn(".tp-pg-range-wrap[hidden] {", css)
+        js_space = (SRC / "modules" / "playgrounds-space.mjs").read_text(encoding="utf-8")
+        self.assertIn("kRange.input.disabled = !showStiffness;", js_space)
+        self.assertIn("vOverQ: Number.NaN", js_space)
+        self.assertIn("Number.isFinite(lastGood.vOverQ)", js_space)
+
+        # 2. SVG host lifecycle coalescing + teardown
+        js_host = (SRC / "modules" / "playground-host.mjs").read_text(encoding="utf-8")
+        self.assertIn("function destroy()", js_host)
+        self.assertIn("requestAnimationFrame(flushUpdates)", js_host)
+        self.assertIn("removeEventListener(\"tp-lang-change\"", js_host)
+
+        # 3. /about/ and about-evidence.json mention Space and Cosmos for the 51 defect-tested verifiers
+        about_en = (SRC / "about" / "index.html").read_text(encoding="utf-8")
+        about_es = (SRC / "es-mx" / "about" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Space and Cosmos", about_en)
+        self.assertIn("Espacio y Cosmos", about_es)
+        ev = json.loads((SRC / "data" / "about-evidence.json").read_text(encoding="utf-8"))
+        s6 = next(r for r in ev["sentences"] if r["id"] == "s6")
+        self.assertIn("Space and Cosmos", s6["sentence_en"])
+        self.assertIn("Espacio y Cosmos", s6["sentence_es"])
+        self.assertEqual(s6["value"], "125")
+
+        # 4. Contents dialog includes S.01 for search & reading memory
+        cover_en = (SRC / "index.html").read_text(encoding="utf-8")
+        cover_es = (SRC / "es-mx" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="./space/radiation-collapse-spiral-ladder/"', cover_en)
+        self.assertIn('href="./space/radiation-collapse-spiral-ladder/"', cover_es)
+        self.assertIn('data-aria-es="Espacio y Cosmos"', cover_en)
+
+        # 5. Full Spanish localization & preserved DOI links on /es-mx/space/radiation-collapse-spiral-ladder/
+        mono_es = (SRC / "es-mx" / "space" / space_builder.MONOGRAPH_SLUG / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-aria-es="Estado epistémico"', mono_es)
+        self.assertIn(">límite</text>", mono_es)
+        self.assertIn("guía del colapso crítico de un fluido perfecto", mono_es)
+        self.assertIn('href="https://doi.org/10.1103/PhysRevLett.72.1782"', mono_es)
+        self.assertIn('href="https://arxiv.org/abs/2612.11898"', mono_es)
+        self.assertIn("Rung 4", (SRC / "space" / space_builder.MONOGRAPH_SLUG / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("Q₄/Q₃ ≈ 38.3941 → 39.0947 (sin revisión por pares)", mono_es)
+
+        # 6. Responsive <picture> AVIF wrapping on Space Hub .jpg cards
+        hub_en = (SRC / "space" / "index.html").read_text(encoding="utf-8")
+        hub_es = (SRC / "es-mx" / "space" / "index.html").read_text(encoding="utf-8")
+        self.assertGreaterEqual(hub_en.count("<picture><source type=\"image/avif\""), 4)
+        self.assertGreaterEqual(hub_es.count("<picture><source type=\"image/avif\""), 4)
+
+        # 7. check_folio_citations audits S.01 (84 essays total)
+        import check_folio_citations as cfc  # noqa: E402
+        self.assertTrue(any(f.get("id") == "S.01" for f in cfc.load_informatico_folios()))
 
 
 if __name__ == "__main__":

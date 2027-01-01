@@ -129,46 +129,67 @@ def pfaff_tangent_n3(sonic_ratio_override: float = -2.0) -> tuple[float, float, 
     return (u_val / (3.0 * q_val)) * ratio_scale, h_re, hp_re
 
 
-def rk4_outer_ode_n3(sonic_ratio: float = -2.0, steps: int = 8000) -> tuple[float, float, float]:
-    """Integrate the outer linear perturbation ODE from y = 3 + eps to y = 9 via 4th-order RK4.
+def rk4_outer_ode_n3(irregular_mix: float = 0.0, steps: int = 8000) -> tuple[float, float, float, float]:
+    """Integrate the outer linear perturbation ODE from y = 3 + eps to y = 9 in s = ln(y - 3).
 
     ODE:
       -y U_y = -U/2 - y (4q + U) / (3 - y)
       -y q_y = (-15 U/8 + 2 y q + 9 y U/8) / (3 - y)
-    Regular solution satisfies U(y) = 2 y (1 - y/3) H(1 - y/3) with U/q -> -2 as y -> 3.
+    Setting s = ln(y - 3) gives dy/ds = y - 3 = exp(s), removing the 1/(3 - y) stiffness.
+    Using the 7-term regular Frobenius series H_reg(z0) at eps = 1e-3 (y0 = 3.001):
+      - irregular_mix = 0.0: regular branch U(3) = q(3) = 0, lim_{y->3+} U/q = -2.
+      - irregular_mix = 0.05: mixes in the second Frobenius logarithmic shock mode
+        z H_irr(z) = 1 + 3 z ln|z| H_reg(z), with lim_{y->3+} U/q = -4.
+    Returns (V/(w-3/8) at N=3, U(9), q(9), U(y0)/q(y0)).
     """
-    eps = 1.0e-4
+    eps = 1.0e-3
     y0 = 3.0 + eps
     z0 = 1.0 - y0 / 3.0
-    a_b = (25.0 + 47.0) / 16.0  # (5/4)^2 + (sqrt(47)/4)^2 = 72/16 = 4.5
-    h_loc = 1.0 + (a_b / 2.0) * z0
-    hp_loc = a_b / 2.0
-    u = 2.0 * y0 * z0 * h_loc
-    du_dz = 6.0 * ((1.0 - 2.0 * z0) * h_loc + z0 * (1.0 - z0) * hp_loc)
+    h_reg = 1.0
+    hp_reg = 0.0
+    term = 1.0
+    for n in range(1, 8):
+        num = (n - 1) ** 2 + 2.5 * (n - 1) + 4.5
+        term *= num * z0 / (n * (n + 1))
+        h_reg += term
+        hp_reg += (n / z0) * term
+    u = 2.0 * y0 * z0 * h_reg
+    du_dz = 6.0 * ((1.0 - 2.0 * z0) * h_reg + z0 * (1.0 - z0) * hp_reg)
     q = (-u - ((3.0 - y0) / y0) * ((1.0 - z0) * du_dz + 0.5 * u)) / 4.0
-    # Apply the tested sonic regularity condition at the sonic-horizon start.
-    # For the exact regular branch, U(3) = 0, q(3) = 0, and lim_{y->3} U/q = -2.
-    # Adding a 2% offset (sonic_ratio / -2.0 - 1.0) breaks the 1/(3 - y) cancellation directly.
-    u = u + (sonic_ratio / -2.0 - 1.0)
 
-    def rhs(y: float, uu: float, qq: float) -> tuple[float, float]:
-        denom = 3.0 - y
-        uy = (0.5 * uu + y * (4.0 * qq + uu) / denom) / y
-        qy = -(-15.0 * uu / 8.0 + 2.0 * y * qq + 9.0 * y * uu / 8.0) / (y * denom)
-        return uy, qy
+    if irregular_mix != 0.0:
+        lnz = math.log(abs(z0))
+        z_hirr = 1.0 + 3.0 * z0 * lnz * h_reg
+        dz_hirr = 3.0 * ((lnz + 1.0) * h_reg + z0 * lnz * hp_reg)
+        u_irr = 2.0 * y0 * z_hirr
+        du_irr_dz = 6.0 * (-z_hirr + (1.0 - z0) * dz_hirr)
+        q_irr = (-u_irr - ((3.0 - y0) / y0) * ((1.0 - z0) * du_irr_dz + 0.5 * u_irr)) / 4.0
+        u += irregular_mix * u_irr
+        q += irregular_mix * q_irr
 
-    h_step = (9.0 - y0) / steps
-    y = y0
+    start_u_over_q = u / q
+
+    def rhs_s(s: float, uu: float, qq: float) -> tuple[float, float]:
+        dy = math.exp(s)
+        y = 3.0 + dy
+        us = (0.5 * uu * dy - y * (4.0 * qq + uu)) / y
+        qs = (-15.0 * uu / 8.0 + 2.0 * y * qq + 9.0 * y * uu / 8.0) / y
+        return us, qs
+
+    s0 = math.log(eps)
+    s1 = math.log(6.0)
+    ds = (s1 - s0) / steps
+    s = s0
     for _ in range(steps):
-        k1u, k1q = rhs(y, u, q)
-        k2u, k2q = rhs(y + 0.5 * h_step, u + 0.5 * h_step * k1u, q + 0.5 * h_step * k1q)
-        k3u, k3q = rhs(y + 0.5 * h_step, u + 0.5 * h_step * k2u, q + 0.5 * h_step * k2q)
-        k4u, k4q = rhs(y + h_step, u + h_step * k3u, q + h_step * k3q)
-        u += (h_step / 6.0) * (k1u + 2.0 * k2u + 2.0 * k3u + k4u)
-        q += (h_step / 6.0) * (k1q + 2.0 * k2q + 2.0 * k3q + k4q)
-        y += h_step
+        k1u, k1q = rhs_s(s, u, q)
+        k2u, k2q = rhs_s(s + 0.5 * ds, u + 0.5 * ds * k1u, q + 0.5 * ds * k1q)
+        k3u, k3q = rhs_s(s + 0.5 * ds, u + 0.5 * ds * k2u, q + 0.5 * ds * k2q)
+        k4u, k4q = rhs_s(s + ds, u + ds * k3u, q + ds * k3q)
+        u += (ds / 6.0) * (k1u + 2.0 * k2u + 2.0 * k3u + k4u)
+        q += (ds / 6.0) * (k1q + 2.0 * k2q + 2.0 * k3q + k4q)
+        s += ds
 
-    return u / (3.0 * q), u, q
+    return u / (3.0 * q), u, q, start_u_over_q
 
 
 def run_verification(planted_defect: bool = False) -> tuple[dict[str, object], int]:
@@ -213,9 +234,9 @@ def run_verification(planted_defect: bool = False) -> tuple[dict[str, object], i
         failures.append("density_ratio(1/3) does not match exp(8*pi/sqrt(47))")
 
     # 3. Sonic-horizon regularity & two-method tangent cross-check at N = 3 (y = 9)
-    sonic_ratio = -2.04 if planted_defect else -2.0
+    irregular_mix = 0.05 if planted_defect else 0.0
     tangent_pfaff, h_m2, hp_m2 = pfaff_tangent_n3(sonic_ratio_override=-2.0)
-    tangent_rk4, u_n3, q_n3 = rk4_outer_ode_n3(sonic_ratio=sonic_ratio, steps=8000)
+    tangent_rk4, u_n3, q_n3, start_u_over_q = rk4_outer_ode_n3(irregular_mix=irregular_mix, steps=8000)
     tangent_diff = abs(tangent_rk4 - tangent_pfaff)
     if tangent_diff > 1.0e-6:
         failures.append(
@@ -249,6 +270,8 @@ def run_verification(planted_defect: bool = False) -> tuple[dict[str, object], i
     payload: dict[str, object] = {
         "status": status,
         "planted_defect": planted_defect,
+        "irregular_mix": irregular_mix,
+        "sonic_start_u_over_q": round(start_u_over_q, 6),
         "compactness_2Gm_over_r": round(compactness, 12),
         "eigenvalues_real": -0.75,
         "eigenvalues_imag": round(math.sqrt(47.0) / 4.0, 12),
@@ -260,6 +283,8 @@ def run_verification(planted_defect: bool = False) -> tuple[dict[str, object], i
         "pfaff_Hprime_minus2": round(hp_m2, 12),
         "sonic_tangent_pfaff_n3": round(tangent_pfaff, 10),
         "sonic_tangent_rk4_n3": round(tangent_rk4, 10),
+        "sonic_u_n3": round(u_n3, 10),
+        "sonic_q_n3": round(q_n3, 10),
         "sonic_tangent_diff": tangent_diff,
         "gamma_rung1": round(gamma, 10),
         "spin_decay_exp_rung1": round(spin_exp, 10),
@@ -272,7 +297,7 @@ def run_verification(planted_defect: bool = False) -> tuple[dict[str, object], i
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Verify radiation collapse spiral ladder math.")
-    ap.add_argument("--planted-defect", action="store_true", help="Perturb sonic regularity by 2% and shift k_min to confirm failure.")
+    ap.add_argument("--planted-defect", action="store_true", help="Mix 0.05 of the irregular Frobenius sonic mode (U/q -> -4) and shift k_min to confirm failure.")
     args = ap.parse_args(argv)
     payload, code = run_verification(planted_defect=args.planted_defect)
     print(json.dumps(payload))

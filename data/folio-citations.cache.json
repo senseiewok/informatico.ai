@@ -2423,6 +2423,14 @@
     "title": "Stochastic thermodynamics, fluctuation theorems and molecular machines",
     "year": 2012
   },
+  "doi:10.1088/0264-9381/15/9/028": {
+    "fetched": "2027-01-01",
+    "first_author": "Goliath",
+    "found": true,
+    "journal": "Classical and Quantum Gravity",
+    "title": "Timelike self-similar spherically symmetric perfect-fluid models",
+    "year": 1998
+  },
   "doi:10.1088/0959-5309/58/1/305": {
     "fetched": "2026-11-21",
     "first_author": "Stiles",
@@ -2847,6 +2855,22 @@
     "title": "Comment on anomaly cancellation in the standard model",
     "year": 1990
   },
+  "doi:10.1103/physrevd.42.1068": {
+    "fetched": "2027-01-01",
+    "first_author": "Ori",
+    "found": true,
+    "journal": "Physical Review D",
+    "title": "Naked singularities and other features of self-similar general-relativistic gravitational collapse",
+    "year": 1990
+  },
+  "doi:10.1103/physrevd.65.084021": {
+    "fetched": "2027-01-01",
+    "first_author": "Gundlach",
+    "found": true,
+    "journal": "Physical Review D",
+    "title": "Critical gravitational collapse of a perfect fluid: Nonspherical perturbations",
+    "year": 2002
+  },
   "doi:10.1103/physrevd.7.2333": {
     "fetched": "2026-11-09",
     "first_author": "Bekenstein",
@@ -3151,6 +3175,14 @@
     "title": "Information in black hole radiation",
     "year": 1993
   },
+  "doi:10.1103/physrevlett.72.1782": {
+    "fetched": "2027-01-01",
+    "first_author": "Evans",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "Critical phenomena and self-similarity in the gravitational collapse of radiation fluid",
+    "year": 1994
+  },
   "doi:10.1103/physrevlett.72.2996": {
     "fetched": "2026-11-10",
     "first_author": "Donoghue",
@@ -3165,6 +3197,14 @@
     "found": true,
     "journal": "Physical Review Letters",
     "title": "Optical Measurements of Frequency-Dependent Linear Viscoelastic Moduli of Complex Fluids",
+    "year": 1995
+  },
+  "doi:10.1103/physrevlett.74.5170": {
+    "fetched": "2027-01-01",
+    "first_author": "Koike",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "Critical Behavior in Gravitational Collapse of Radiation Fluid: A Renormalization Group (Linear Perturbation) Analysis",
     "year": 1995
   },
   "doi:10.1103/physrevlett.75.1260": {

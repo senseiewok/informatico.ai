@@ -39,7 +39,7 @@ class PublicInformaticoRepoTests(unittest.TestCase):
     def test_48_folios_citation_gate_passes_offline(self) -> None:
         res = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "check_folio_citations.py"), "--offline"], capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
-        self.assertIn("SUMMARY essays=83 fail=0 warn=0 unchecked=0", res.stdout)  # +A.19 (2026-12-24); +E.18 (2026-12-23); +A.18 (2026-12-20); +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24)
+        self.assertIn("SUMMARY essays=84 fail=0 warn=0 unchecked=0", res.stdout)  # +S.01 (2027-01-01); +A.19 (2026-12-24); +E.18 (2026-12-23); +A.18 (2026-12-20); +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24)
 
     def test_106_bilingual_pages_and_bounty_crucible_mounted(self) -> None:
         xml = (RESEARCH / "sitemap.xml").read_text(encoding="utf-8")

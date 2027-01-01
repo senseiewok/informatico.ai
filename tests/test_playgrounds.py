@@ -75,6 +75,7 @@ class PlaygroundStaticContractTests(unittest.TestCase):
             "playgrounds-architecture.mjs",
             "playgrounds-engineering.mjs",
             "playgrounds-physics.mjs",
+            "playgrounds-space.mjs",
         )] + [ROOT / "tools" / "folios" / "playgrounds_meta.py"]
         for p in targets:
             txt = p.read_text(encoding="utf-8")

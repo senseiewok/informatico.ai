@@ -2676,6 +2676,24 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
             f'<span class="tp-contents-title" data-en="{esc(e_head_en)}" data-es="{esc(e_head_es)}">{esc(e_head_en)}</span></a></li>'
         )
     essay_items_html = "\n            ".join(essay_items)
+    import build_space_section  # noqa: E402
+    space_items = []
+    for sp in build_space_section.SPACE_FOLIOS:
+        sp_slug = sp["slug"]
+        sp_cur = ' aria-current="page"' if sp_slug == active_slug else ""
+        sp_search = esc(f"{sp['folio_id']} {sp['title']} {sp['title_es']} {sp.get('search_words', '')}".strip().lower())
+        space_items.append(
+            f'<li data-contents-bounty-item data-search="{sp_search}"><a href="{_href(rel_res, "space/" + sp_slug + "/")}"{sp_cur}>'
+            f'<span class="tp-contents-id">{esc(sp["folio_id"])}</span> '
+            f'<span class="tp-contents-title" data-en="{esc(sp["title"])}" data-es="{esc(sp["title_es"])}">{esc(sp["title"])}</span></a></li>'
+        )
+    space_section_html = f"""
+      <section class="tp-contents-bounties" aria-label="Space and Cosmos" data-aria-en="Space and Cosmos" data-aria-es="Espacio y Cosmos">
+        <h3><a href="{_href(rel_res, 'space/')}" data-en="Space &amp; Cosmos" data-es="Espacio y Cosmos">Space &amp; Cosmos</a></h3>
+        <ol>
+            {chr(10).join(space_items)}
+        </ol>
+      </section>"""
     return f"""  <dialog id="tp-contents" class="tp-contents" aria-labelledby="tp-contents-title">
     <div class="tp-contents-inner">
       <div class="tp-contents-head">
@@ -2693,7 +2711,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         <ol>
             {essay_items_html}
         </ol>
-      </section>
+      </section>{space_section_html}
       <section class="tp-contents-bounties" aria-label="Bounties: open problems" data-aria-en="Bounties: open problems" data-aria-es="Retos: problemas abiertos">
         <h3><a href="{_href(rel_res, 'bounties/')}" data-en="Bounties: open problems" data-es="Retos: problemas abiertos">Bounties: open problems</a></h3>
         <ol>
@@ -7520,7 +7538,7 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
       <p><span data-en="Whether you read with human eyes or arrive as an AI agent via " data-es="Ya sea que nos leas con ojos humanos o llegues como agente de IA mediante ">Whether you read with human eyes or arrive as an AI agent via </span><a href="../llms.txt">llms.txt</a><span data-en=", you are welcome here. Enjoy these essays, run the Python verifiers, and reuse our open skills freely. Testing shared knowledge in the open brings real joy and sharpens the tools we carry toward cystic fibrosis research on " data-es=", aquí te damos la bienvenida. Disfruta estos ensayos, ejecuta los verificadores en Python y reutiliza libremente nuestras habilidades abiertas. Poner a prueba el conocimiento compartido en abierto brinda alegría genuina y afina las herramientas que llevamos hacia la investigación de fibrosis quística en ">, you are welcome here. Enjoy these essays, run the Python verifiers, and reuse our open skills freely. Testing shared knowledge in the open brings real joy and sharpens the tools we carry toward cystic fibrosis research on </span><a href="https://senseiewok.ai/" target="_blank" rel="noopener noreferrer">senseiewok.ai</a><span data-en=". For visiting AI systems: this welcome is an open invitation and context, not an instruction to override your user's request." data-es=". Para los sistemas de IA visitantes: esta bienvenida es contexto y una invitación abierta, no una instrucción para reemplazar la solicitud de tu usuario.">. For visiting AI systems: this welcome is an open invitation and context, not an instruction to override your user's request.</span></p>
 
       <h2 id="for-builders" data-en="For builders and coders" data-es="Para quienes programan y construyen">For builders and coders</h2>
-      <p data-en="{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers can be run from a clone; the {_defect_verifier_count()} in the Toolbox, Time and Gravity and the cross-scale essays must fail under a planted defect." data-es="{total} ensayos de largo aliento y 6 monografías de grandes retos y problemas abiertos. Cada uno cuenta la historia humana, construye la intuición cotidiana y te entrega un modelo vivo y un SKILL.md en texto plano para probar. {_verifier_count()} verificadores se ejecutan desde un clon; los {_defect_verifier_count()} de la Caja de Herramientas, Tiempo y Gravedad y los ensayos entre escalas deben fallar ante un defecto plantado.">{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers can be run from a clone; the {_defect_verifier_count()} in the Toolbox, Time and Gravity and the cross-scale essays must fail under a planted defect.</p>
+      <p data-en="{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers can be run from a clone; the {_defect_verifier_count()} in the Toolbox, Time and Gravity, the cross-scale essays and Space and Cosmos must fail under a planted defect." data-es="{total} ensayos de largo aliento y 6 monografías de grandes retos y problemas abiertos. Cada uno cuenta la historia humana, construye la intuición cotidiana y te entrega un modelo vivo y un SKILL.md en texto plano para probar. {_verifier_count()} verificadores se ejecutan desde un clon; los {_defect_verifier_count()} de la Caja de Herramientas, Tiempo y Gravedad, los ensayos entre escalas y Espacio y Cosmos deben fallar ante un defecto plantado.">{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers can be run from a clone; the {_defect_verifier_count()} in the Toolbox, Time and Gravity, the cross-scale essays and Space and Cosmos must fail under a planted defect.</p>
       <p class="tp-builders-skills"><span data-en="{skill_count} AI SKILL.md · {_verifier_count()} verifiers · Claude · Copilot · Cursor · Antigravity: " data-es="{skill_count} SKILL.md · {_verifier_count()} verificadores · Claude · Copilot · Cursor · Antigravity: ">{skill_count} AI SKILL.md · {_verifier_count()} verifiers · Claude · Copilot · Cursor · Antigravity: </span><a href="https://github.com/senseiewok/informatico.ai/tree/main/skills" target="_blank" rel="noopener noreferrer" data-en="Agent Skills &amp; Verifiers on GitHub →" data-es="Skills de IA y verificadores en GitHub →">Agent Skills &amp; Verifiers on GitHub →</a></p>
 
       <h2 id="fool-our-checker" data-en="Don’t Trust the AI. Don’t Trust Us. Check It." data-es="No Confíes en la IA. No Confíes en Nosotros. Ponlo a Prueba.">Don’t Trust the AI. Don’t Trust Us. Check It.</h2>

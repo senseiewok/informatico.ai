@@ -30,6 +30,7 @@ def load_informatico_folios() -> list[dict]:
     from folios import FOLIOS_BY_PILLAR, LONGFORM
     from folios.bounties_data import BOUNTY_FOLIOS
     from folios.toolchain_data import TOOLCHAIN_FOLIOS
+    from build_space_section import SPACE_FOLIOS
 
     out: list[dict] = []
     for _pillar, items in FOLIOS_BY_PILLAR.items():
@@ -53,7 +54,7 @@ def load_informatico_folios() -> list[dict]:
             rec["sources"] = lf.get("sources", [])
             out.append(rec)
 
-    for extra in list(BOUNTY_FOLIOS) + list(TOOLCHAIN_FOLIOS):
+    for extra in list(BOUNTY_FOLIOS) + list(TOOLCHAIN_FOLIOS) + list(SPACE_FOLIOS):
         pdoi = _clean_doi(extra.get("primary_doi") or extra.get("doi") or "")
         rec = dict(extra)
         rec["id"] = extra.get("folio_id", extra.get("slug", ""))
