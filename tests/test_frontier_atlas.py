@@ -251,6 +251,74 @@ class FrontierAtlasValidatorTests(unittest.TestCase):
         self.assertNotEqual(bad.returncode, 0)
         self.assertEqual(json.loads(bad.stdout)["status"], "FAIL")
 
+    def test_updated_date_format_and_html_date_modified_parity(self) -> None:
+        import tempfile
+
+        base = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+        for bad_updated in ("", "2027/01/01", "2027-13-40", 20270101):
+            d_bad = copy.deepcopy(base)
+            d_bad["updated"] = bad_updated
+            errs = validate_atlas(d_bad, root=ROOT, check_built_routes=False)
+            self.assertTrue(any("updated" in e for e in errs), (bad_updated, errs))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            (troot / "data").mkdir(parents=True)
+            (troot / "src" / "data").mkdir(parents=True)
+            (troot / "src" / "atlas").mkdir(parents=True)
+            (troot / "src" / "es-mx" / "atlas").mkdir(parents=True)
+            raw = DATA_JSON.read_bytes()
+            (troot / "data" / "frontier_atlas.json").write_bytes(raw)
+            (troot / "src" / "data" / "frontier_atlas.json").write_bytes(raw)
+            en_html = (SRC / "atlas" / "index.html").read_text(encoding="utf-8").replace(
+                f'"dateModified": "{base["updated"]}"',
+                '"dateModified": "2020-01-01"',
+            )
+            (troot / "src" / "atlas" / "index.html").write_text(en_html, encoding="utf-8")
+            (troot / "src" / "es-mx" / "atlas" / "index.html").write_text(
+                (SRC / "es-mx" / "atlas" / "index.html").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            parity_errs = check_parity(troot)
+            self.assertTrue(any("dateModified" in e for e in parity_errs), parity_errs)
+
+    def test_m02_m03_a17_grounding_attribution_and_parity(self) -> None:
+        data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+        by_id = {n["id"]: n for n in data["nodes"]}
+
+        m03 = by_id["m03"]
+        self.assertIn("Romera-Paredes", m03["summary_en"])
+        self.assertIn("Romera-Paredes", m03["summary_es"])
+        self.assertIn("o(2.756ⁿ)", m03["summary_en"])
+        self.assertIn("elevando el piso bajo o(2.756ⁿ)", m03["summary_es"])
+        self.assertEqual(m03["checks"][0], {"type": "own_script", "ref": "skills/math/m03/verify_m03_capset_strassen.py"})
+        self.assertNotIn("verifies the 512-point", m03["verifier_gap"]["note_en"])
+        self.assertNotIn("comprueba el ejemplo de 512", m03["verifier_gap"]["note_es"])
+        self.assertNotIn("comprueba cotas para n <= 4", m03["verifier_gap"]["note_es"])
+        self.assertIn("conjuntos cap (n <= 4)", m03["verifier_gap"]["note_es"])
+
+        import build_frontier_atlas
+
+        self.assertEqual(
+            build_frontier_atlas._load_atlas_modified(ROOT / "data" / "nonexistent_atlas.json", default="2026-12-01"),
+            "2026-12-01",
+        )
+
+        m02_vg = by_id["m02"]["verifier_gap"]
+        self.assertNotIn("finite boxes", m02_vg["note_en"])
+        self.assertNotIn("cajas finitas", m02_vg["note_es"])
+        self.assertIn("Alpöge", m02_vg["note_en"])
+        self.assertIn("Lean FRO", m02_vg["note_en"])
+        self.assertIn("Alpöge", m02_vg["note_es"])
+        self.assertIn("Lean FRO", m02_vg["note_es"])
+        self.assertNotIn("anuncio en Lean", m02_vg["note_es"])
+
+        a17 = by_id["a17"]
+        self.assertIn("por flexión activa", a17["summary_es"])
+        self.assertIn("diferencias finitas", a17["summary_es"])
+
+
+
 
 def _strip_js_comments(src: str) -> str:
     """Strip JS // and /* */ comments while preserving string, template, and regex literals."""
