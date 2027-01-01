@@ -319,8 +319,10 @@ function mountRadiationCollapse(pg) {
         svg.appendChild(svgEl("circle", { cx: zp.x, cy: zp.y, r: 4.5, fill: pal.minium, stroke: pal.card, "stroke-width": 1.2 }));
       });
       svg.appendChild(svgEl("circle", { cx, cy, r: 4, fill: pal.sienna }));
-      svg.appendChild(svgEl("text", { x: 42, y: 344, fill: pal.graphite, "font-size": 10, "font-family": pal.fontMono },
-        es ? `Esquema cualitativo · ${r.zeros} cruce(s) de velocidad (rojo)` : `Qualitative schematic · ${r.zeros} velocity zero crossing(s) (red)`));
+      svg.appendChild(svgEl("text", { x: 34, y: 344, fill: pal.graphite, "font-size": 10, "font-family": pal.fontMono },
+        es
+          ? `Esquema · ${r.zeros} ${r.zeros === 1 ? "cero" : "ceros"} de velocidad (rojo)`
+          : `Schematic · ${r.zeros} velocity ${r.zeros === 1 ? "zero" : "zeros"} (red)`));
     }
 
     // Right panel: Growing-mode spectrum (log scale)
@@ -394,14 +396,14 @@ function mountRadiationCollapse(pg) {
     const pw = 626;
     const ph = 232;
     const mapX = (y) => px + ((y - 3.0) / 6.0) * pw;
-    const yLo = -1.6;
+    const yLo = -2.2;
     const yHi = 0.8;
     const mapY = (val) => {
       const cl = Math.max(yLo, Math.min(yHi, val));
       return py + ph - ((cl - yLo) / (yHi - yLo)) * ph;
     };
 
-    [-1.5, -1.0, -0.5, 0.0, 0.5].forEach((tick) => {
+    [-2.0, -1.5, -1.0, -0.5, 0.0, 0.5].forEach((tick) => {
       const gy = mapY(tick);
       svg.appendChild(svgEl("line", { x1: px, y1: gy, x2: px + pw, y2: gy, stroke: pal.rule, "stroke-width": 1, "stroke-dasharray": "3 4" }));
       svg.appendChild(svgEl("text", { x: px - 8, y: gy + 4, fill: pal.slate, "font-size": 10, "text-anchor": "end", "font-family": pal.fontMono }, tick.toFixed(1)));
