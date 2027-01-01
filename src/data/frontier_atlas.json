@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-25",
+  "updated": "2027-01-01",
   "drawing_choices": {
     "en": "Vertical elevation encodes epistemic standing, not importance or timeline. The upper ridge holds machine-checked theorems, arithmetic checks, or replicated measurements; the mid-slope holds constructive bounds and single-group leads; the lower basin holds proposed conjectures and open frontiers. Horizontal positions keep domains readable and carry no metric distance. Contours and ridgelines are visual framing.",
     "es": "La elevación vertical codifica el estado epistémico, no la importancia ni una línea de tiempo. La cresta superior reúne teoremas revisados en máquina, cotas aritméticas o mediciones replicadas; la ladera media reúne cotas constructivas e indicios de un solo grupo; la cuenca inferior reúne conjeturas propuestas y fronteras abiertas. La posición horizontal ordena dominios sin distancia métrica. Las curvas de nivel son marco visual."
@@ -636,8 +636,8 @@
       "verifier_gap": {
         "search_signal": 30,
         "checker_coverage": 86,
-        "note_en": "Finite r_3(N) values and Behrend shells are verified deterministically; the asymptotic exponent window [1/9, 1/2] remains open.",
-        "note_es": "Valores finitos r_3(N) y capas de Behrend están verificados; la ventana asintótica [1/9, 1/2] sigue abierta."
+        "note_en": "Finite r_3(N) values and Behrend shells check deterministically; the asymptotic exponent window [1/9, 1/2] remains open.",
+        "note_es": "Valores finitos r_3(N) y capas de Behrend se comprueban; la ventana asintótica [1/9, 1/2] sigue abierta."
       },
       "squeeze": {
         "floor_value": 0.1111,
@@ -956,15 +956,15 @@
       "title_es": "Conjuntos Cap Extremales en F₃ⁿ y Programas FunSearch",
       "short_en": "Cap Sets",
       "short_es": "Cap Sets",
-      "summary_en": "FunSearch evolved a short Python priority function that builds a verified 512-point cap set in F₃⁸, raising the constructive floor below the polynomial ceiling.",
-      "summary_es": "FunSearch evolucionó una función de prioridad en Python que construye un conjunto cap de 512 puntos en F₃⁸, elevando el piso bajo la cota polinomial.",
+      "summary_en": "Romera-Paredes et al. (2023) report FunSearch evolving a Python priority function for a 512-point cap set in F₃⁸, raising the floor below o(2.756ⁿ).",
+      "summary_es": "Romera-Paredes et al. (2023) reportan que FunSearch evolucionó una función de prioridad para un conjunto cap de 512 puntos en F₃⁸, elevando el piso bajo o(2.756ⁿ).",
       "href": "math/m03/",
       "primary_doi": "10.1038/s41586-023-06924-6",
       "source_ref": "Romera-Paredes et al. (Nature 2023)",
       "checks": [
         {
-          "type": "evaluator_verified",
-          "ref": "Exact line-free checker in M.03 / test_m03_solver_parity.py"
+          "type": "own_script",
+          "ref": "skills/math/m03/verify_m03_capset_strassen.py"
         },
         {
           "type": "source_quote",
@@ -974,8 +974,8 @@
       "verifier_gap": {
         "search_signal": 90,
         "checker_coverage": 58,
-        "note_en": "An exact checker verifies the 512-point example (a lower bound), but search alone can never show no larger set exists.",
-        "note_es": "Un verificador exacto comprueba el ejemplo de 512 puntos (cota inferior), pero la búsqueda nunca demuestra que no haya uno mayor."
+        "note_en": "M.03 checks n <= 4 caps and 512^(1/8) arithmetic (512 in F₃⁸ is cited, not re-run); search cannot show optimality.",
+        "note_es": "M.03 comprueba conjuntos cap (n <= 4) y 512^(1/8) (el conjunto de 512 se cita, no se reejecuta); buscar no muestra optimalidad."
       },
       "squeeze": {
         "floor_value": 2.181,
@@ -2028,8 +2028,8 @@
       "verifier_gap": {
         "search_signal": 45,
         "checker_coverage": 78,
-        "note_en": "Explicit zero-density inequalities check cleanly on finite boxes; such checks do not settle the Riemann Hypothesis, whose November 2026 Lean proof is covered in M.12.",
-        "note_es": "Las desigualdades explícitas de densidad se revisan en cajas finitas; esas revisiones no resuelven la Hipótesis de Riemann, cuya demostración en Lean de noviembre de 2026 se trata en M.12."
+        "note_en": "Asymptotic zero-density slopes check cleanly across σ; they do not settle the Riemann Hypothesis (M.12 examines the Nov 2026 Alpöge / Lean FRO announcement).",
+        "note_es": "Las pendientes asintóticas de densidad de ceros se revisan en σ; no resuelven la Hipótesis de Riemann (M.12 examina el anuncio de Alpöge y Lean FRO de nov. de 2026)."
       },
       "squeeze": null,
       "boundary_poke": {
@@ -2140,8 +2140,8 @@
       "title_es": "Cáscaras reticulares elásticas de madera y deslizamiento",
       "short_en": "Gridshells",
       "short_es": "Retículas",
-      "summary_en": "Models bending-active timber gridshells using Chebyshev scissor-net kinematics, biaxial forming stress checks, and finite-difference-verified interlayer-slip stiffening.",
-      "summary_es": "Modela cáscaras reticulares de madera flexionada activa con cinemática de red de Chebyshev, revisiones de esfuerzo biaxial y rigidización por deslizamiento entre capas.",
+      "summary_en": "Models bending-active timber gridshells with Chebyshev scissor-net kinematics, biaxial forming stress checks, and finite-difference-checked interlayer-slip stiffening.",
+      "summary_es": "Modela retículas de madera por flexión activa con cinemática de Chebyshev, esfuerzo biaxial de formado y deslizamiento entre capas cotejado por diferencias finitas.",
       "href": "architecture/a17/",
       "primary_doi": "10.1016/j.ijmecsci.2009.05.003",
       "source_ref": "Girhammar (2009) · Int. J. Mech. Sci.",

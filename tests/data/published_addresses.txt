@@ -278,3 +278,5 @@
 /toolchain/x06/
 /toolchain/x07/
 /toolchain/x08/
+/es-mx/essays/humid-air-cools-wet-cloth/
+/essays/humid-air-cools-wet-cloth/

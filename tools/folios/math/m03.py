@@ -8,18 +8,20 @@ PILLAR = 'math'
 
 _SCITE = {
     'doi': '10.1038/s41586-023-06924-6',
-    'fetched_on': '2026-11-30',
-    'citing_publications': 1266,
+    'fetched_on': '2027-01-01',
+    'citing_publications': 2752,
+    'total_smart_citations': 763,
     'supporting': 0,
-    'mentioning': 472,
+    'mentioning': 763,
     'contrasting': 0,
+    'unclassified': 0,
     'retracted': False,
     'summary': (
         'Scite Smart Citation Index for Romera-Paredes et al. (2023, DOI '
-        '10.1038/s41586-023-06924-6), fetched 2026-11-30 [observed: Scite ML citation '
-        'classification, accessed 2026-11-30]: 1,266 citing publications (0 supporting, 472 '
-        'mentioning, 0 contrasting statements) and no retraction notice. Counts describe '
-        'that paper, not this folio.'
+        '10.1038/s41586-023-06924-6), fetched 2027-01-01 [observed: Scite ML citation '
+        'classification, accessed 2027-01-01]: 2,752 citing publications and 763 classified '
+        'citation statements (0 supporting, 763 mentioning, 0 contrasting, 0 unclassified) '
+        'with no retraction notice. Counts describe that paper, not this folio.'
     ),
 }
 
@@ -71,8 +73,8 @@ FOLIO = {
             'distinct vectors x, y, z ∈ S satisfy x + y + z = 0 (mod 3) across the 3ⁿ(3ⁿ − 1)/6 lines.'
         ),
         (
-            'Stage 2 (Croot–Lev–Pach & Ellenberg–Gijswijt Polynomial Method): Slice-rank '
-            'polynomial bounds give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).'
+            'Stage 2 (Croot–Lev–Pach & Ellenberg–Gijswijt Polynomial Method): Polynomial '
+            'bounds (reformulated via slice rank) give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).'
         ),
         (
             'Stage 3 (FunSearch Priority-Function Search): Romera-Paredes et al. (2023) report '
@@ -86,19 +88,27 @@ FOLIO = {
     'readouts': [
         {
             'label': 'Ternary Grid & Affine Lines (F₃ⁿ)',
+            'label_es': 'Cuadrícula Ternaria y Rectas Afines (F₃ⁿ)',
             'value': '6,561 points in F₃⁸ · 7,173,360 three-point lines',
+            'value_es': '6,561 puntos en F₃⁸ · 7,173,360 rectas de tres puntos',
         },
         {
             'label': 'Block-Recursion Exponent (log₄ R)',
+            'label_es': 'Exponente de Recursión por Bloques (log₄ R)',
             'value': 'log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)',
+            'value_es': 'log₄(48) = 2.7925 vs log₂(7) = 2.8074 (si es bilineal; R = 48 complejo reportado)',
         },
         {
             'label': 'Reported Cap-Set Bounds (Fixed Text)',
+            'label_es': 'Cotas de Conjuntos Cap Reportadas (Texto fijo)',
             'value': 'Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)',
+            'value_es': 'Texto fijo · 512 en F₃⁸ (FunSearch 2023); 20 en F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)',
         },
         {
             'label': '4×4 Tensor & Scope (Fixed Text)',
+            'label_es': 'Tensor 4×4 y Alcance (Texto fijo)',
             'value': 'Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)',
+            'value_es': 'Texto fijo · 48 < 49 productos complejos (AlphaEvolve arXiv:2506.13131; no reproducido aquí)',
         },
     ],
     'sidenote_1': {
@@ -272,24 +282,25 @@ LONGFORM_DATA = {
         'this folio claims no gain for any communication system.'
     ),
     'act1_body': (
-        'In 2023 a Google DeepMind system called FunSearch reported a set of 512 points for the version with '
-        'eight traits. It did not search for the set directly. It evolved short Python programs that score which '
-        'point to pick next, while an arithmetic checker threw out any candidate that contained a line. A second '
-        'system, AlphaEvolve, reported a way to multiply two four-by-four tables of complex numbers with 48 '
-        'multiplications, where a method from 1969 needs 49. This page reports both results from their sources '
-        'and has not verified them independently.\n\nErnie Croot, Vsevolod Lev, and Péter Pál Pach (2017, DOI '
-        '10.4007/annals.2017.185.1.7) introduced a polynomial method for progression-free sets in (Z/4Z)ⁿ. Jordan '
-        'Ellenberg and Dion Gijswijt (2017, DOI 10.4007/annals.2017.185.1.8) soon adapted it to F_qⁿ, bounding '
-        'cap sets in F₃ⁿ by o(2.756ⁿ). Six years later, Romera-Paredes et al. (Nature 2023, DOI '
-        '10.1038/s41586-023-06924-6) reported FunSearch evolving Python priority functions to construct a '
-        '512-point cap set in F₃⁸. Novikov et al. (arXiv:2506.13131) then reported 48 complex products for 4×4 '
-        'matrices, vs 49 from Strassen (1969, DOI 10.1007/BF02165411).'
+        "In 2023, Google DeepMind's FunSearch reported a 512-point cap set in eight "
+        'ternary dimensions. Rather than picking points directly, it evolved short Python '
+        'priority programs scored by an arithmetic line-avoidance checker. Two years later, '
+        'AlphaEvolve reported multiplying two four-by-four complex matrices using 48 scalar '
+        "multiplications instead of Strassen's two-level total of 49. Neither search ran "
+        'here, so external figures remain not verified by this script.\n\nErnie Croot, Vsevolod Lev, and Péter Pál '
+        'Pach (2017, DOI 10.4007/annals.2017.185.1.7) introduced a polynomial method '
+        'for progression-free sets modulo four. Jordan Ellenberg and Dion Gijswijt (2017, DOI '
+        '10.4007/annals.2017.185.1.8) adapted that argument to prime-power fields, bounding '
+        'ternary cap-set growth below base 2.756 per dimension. Romera-Paredes et al. (Nature '
+        '2023, DOI 10.1038/s41586-023-06924-6) reported the 512-point construction in eight '
+        'dimensions, and Novikov et al. (arXiv:2506.13131) reported 48 complex products against '
+        '49 from Strassen (1969, DOI 10.1007/BF02165411).'
     ),
     'act1_stakes': (
-        'Pairing a generative model with an arithmetic checker tests every candidate set against '
+        'Pairing a language model with an arithmetic checker tests every candidate against '
         'line avoidance before keeping it. Romera-Paredes et al. suggest discovered priority '
-        'programs may be easier for humans to inspect than raw coordinate lists, with the caveat '
-        'that transfer to other domains remains untested here.'
+        'programs may be easier to inspect than raw coordinate lists, with the caveat that '
+        'transfer to other domains remains untested here.'
     ),
     'pullquote': (
         'FunSearch searches for the program that builds a cap set rather than for the set '
@@ -301,38 +312,38 @@ LONGFORM_DATA = {
         (
             '1969',
             'Volker Strassen',
-            'Discovers 2x2 matrix multiplication in 7 scalar multiplications (49 for 4x4 via '
-            '2-level recursion, DOI 10.1007/BF02165411).',
+            'Multiplies two-by-two matrices in 7 scalar products, giving 49 for four-by-four '
+            'blocks by two-level recursion (DOI 10.1007/BF02165411).',
         ),
         (
             '1970',
             'Giuseppe Pellegrino',
-            'Shows the maximum cap in F_3^4 (the game Set) has 20 points.',
+            'Shows the maximum cap in four-dimensional ternary space (the game Set) has 20 points.',
         ),
         (
             '2016–2017',
             'Croot–Lev–Pach & Ellenberg–Gijswijt',
-            'Polynomial slice-rank method bounds cap sets in F_3^n by o(2.756^n) '
-            '(Ellenberg–Gijswijt, Corollary 5).',
+            'Polynomial method bounds ternary cap-set growth below base 2.756 per '
+            'dimension (Ellenberg–Gijswijt, Corollary 5).',
         ),
         (
             '2023',
             'Google DeepMind FunSearch',
             'Romera-Paredes et al. (DOI 10.1038/s41586-023-06924-6) report a 512-point cap set '
-            'in F_3^8 via evolved Python priority functions.',
+            'in eight ternary dimensions via evolved Python priority functions.',
         ),
         (
             '2025',
             'Google DeepMind AlphaEvolve',
-            'Novikov et al. (arXiv:2506.13131) report 48 scalar multiplications for 4x4 complex '
-            'matrix multiplication (48 < 49).',
+            'Novikov et al. (arXiv:2506.13131) report 48 scalar products for four-by-four '
+            'complex matrix multiplication, one below 49.',
         ),
     ],
     'act2_analogy': (
-        'Everyday analogy: planting apple saplings in an orchard so no three trunks share a '
-        'sightline. Haphazard digging quickly blocks open ground, whereas a simple placement '
-        'rule keeps sightlines open. Where it stops: orchard rows sit in flat Euclidean space, '
-        'whereas ternary coordinates wrap modulo three.'
+        'Planting apple saplings in an orchard so no three trunks share a sightline illustrates '
+        'why placement rules help. Haphazard digging quickly blocks open ground, whereas a simple '
+        'scoring rule keeps sightlines open. Where the analogy stops: orchard rows sit in flat '
+        'Euclidean space, whereas ternary coordinates wrap modulo three.'
     ),
     'act2_plain_primer': (
         'The first slider sets affine dimension from 3 to 8, updating Readout 1 with the ternary '
@@ -370,7 +381,7 @@ LONGFORM_DATA = {
         'the stated assumptions of non-commutative block recursion, log₄(48) ≈ 2.7925 (distinct '
         'from border rank or commutative-entry schemes that cannot recurse on matrix blocks). '
         'Values R < 48 on the slider illustrate hypothetical complex bilinear targets not '
-        'reported over ℂ.'
+        'yet reported over ℂ.'
     ),
     'walkthrough': [
         (
@@ -397,7 +408,7 @@ LONGFORM_DATA = {
         'In a program-search loop, a model proposes candidate functions while a deterministic '
         'evaluator rejects invalid outputs. Whether that loop helps on another problem could '
         'depend on problem structure and remains an empirical caveat; the asymptotic growth rate '
-        'of cap sets remains open.'
+        'of cap sets is not yet known.'
     ),
     'cf_bridge': (
         'Analogy only: avoiding forbidden codon triples in a sequence may be compared loosely in '
@@ -442,8 +453,8 @@ LONGFORM_DATA = {
             'DOI: 10.48550/arXiv.2305.01582.'
         ),
         (
-            'The mathlib Community (2020). The Lean mathematical library. CPP 2020, 367–381. '
-            'DOI: 10.1145/3372885.3373824.'
+            'The mathlib Community (2020). The Lean mathematical library. CPP 2020, '
+            '367–381. DOI: 10.1145/3372885.3373824.'
         ),
         (
             'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
@@ -453,39 +464,41 @@ LONGFORM_DATA = {
         ),
     ],
     'svg': (
-        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Cap set growth '
-        'corridor and 4x4 matrix multiplication product counts (illustration, not to scale)">\n'
-        '            <rect x="60" y="38" width="250" height="145" fill="none" '
+        '<svg id="tp-m03-svg-stage" class="tp-svg-stage" viewBox="0 0 680 220" role="img" '
+        'aria-label="Cap set growth corridor and 4x4 matrix multiplication product counts '
+        '(illustration, not to scale)">\n'
+        '            <rect x="52" y="34" width="268" height="154" fill="none" '
         'stroke="currentColor" stroke-opacity="0.3"/>\n'
-        '            <line x1="80" y1="160" x2="290" y2="62" stroke="var(--tp-minium)" '
+        '            <line x1="80" y1="148" x2="290" y2="62" stroke="var(--tp-minium)" '
         'stroke-width="2.5" stroke-dasharray="5,4"/>\n'
-        '            <line x1="80" y1="160" x2="290" y2="108" stroke="var(--tp-verdigris)" '
+        '            <line x1="80" y1="148" x2="290" y2="106" stroke="var(--tp-verdigris)" '
         'stroke-width="3"/>\n'
-        '            <text x="75" y="56" font-size="11" fill="var(--tp-minium)">Ellenberg-Gijswijt '
+        '            <circle id="tp-m03-upper-dot" cx="290.0" cy="62.0" r="5" fill="var(--tp-minium)"/>\n'
+        '            <circle id="tp-m03-lower-dot" cx="290.0" cy="106.0" r="5" fill="var(--tp-verdigris)"/>\n'
+        '            <text id="tp-m03-svg-upper" x="66" y="54" font-size="12" fill="var(--tp-minium)">Ellenberg-Gijswijt '
         'Upper: o(2.756^n)</text>\n'
-        '            <text x="75" y="146" font-size="11" fill="var(--tp-verdigris)">FunSearch '
+        '            <text id="tp-m03-svg-lower" x="66" y="164" font-size="12" fill="var(--tp-verdigris)">FunSearch '
         'n = 8: 512 (products: 2.1810^n)</text>\n'
-        '            <rect x="360" y="38" width="270" height="145" fill="none" '
+        '            <text id="tp-m03-svg-note" x="66" y="181" font-size="12" fill="currentColor" fill-opacity="0.75">Illustration, not to scale</text>\n'
+        '            <rect x="352" y="34" width="290" height="154" fill="none" '
         'stroke="currentColor" stroke-opacity="0.3"/>\n'
-        '            <rect x="390" y="65" width="48" height="100" fill="currentColor" '
+        '            <rect x="382" y="65" width="48" height="100" fill="currentColor" '
         'fill-opacity="0.2"/>\n'
-        '            <rect x="470" y="88" width="48" height="77" fill="var(--tp-prussian)" '
+        '            <rect x="472" y="88" width="48" height="77" fill="var(--tp-prussian)" '
         'fill-opacity="0.65"/>\n'
-        '            <rect x="550" y="91" width="48" height="74" fill="var(--tp-verdigris)"/>\n'
-        '            <text x="386" y="60" font-size="11" fill="currentColor">Naive: 64</text>\n'
-        '            <text x="460" y="82" font-size="11" fill="var(--tp-prussian)">Strassen: '
+        '            <rect id="tp-m03-alpha-bar" x="562" y="90" width="48" height="75" fill="var(--tp-verdigris)"/>\n'
+        '            <text id="tp-m03-svg-naive" x="406" y="57" text-anchor="middle" font-size="12" fill="currentColor">Naive: 64</text>\n'
+        '            <text id="tp-m03-svg-strassen" x="496" y="80" text-anchor="middle" font-size="12" fill="var(--tp-prussian)">Strassen: '
         '49</text>\n'
-        '            <text x="535" y="84" font-size="11" fill="var(--tp-verdigris)">AlphaEvolve: '
-        '48</text>\n'
+        '            <text id="tp-m03-svg-alpha" x="586" y="82" text-anchor="middle" font-size="12" fill="var(--tp-verdigris)">R = 48</text>\n'
         '          </svg>'
     ),
 }
 
 PLATE_CAPTION = {
     'alt': (
-        'Conceptual visualization imagining what a line-free F_3^n cap set lattice paired with '
-        'a 4x4 matrix multiplication tensor cube would look like (artistic impression, not a '
-        'formal plot)'
+        'Sculpture of strung red and blue threads, a slotted brass plate and a gold-and-silver '
+        'lattice, on a stone block.'
     ),
     'caption': (
         'Conceptual Vision Plate M.03-V (Imagining What It Would Look Like) · Artistic '
@@ -577,23 +590,22 @@ ES_TRANSLATION = {
      'crecimiento siguió abierta durante décadas.'
  ),
  'act1_body_es': (
-     'En 2023, un sistema de Google DeepMind llamado FunSearch reportó un conjunto de 512 puntos para la '
-     'versión con ocho rasgos. No buscó el conjunto directamente. Hizo evolucionar programas cortos en Python '
-     'que califican cada punto para decidir cuál agregar después, mientras un verificador aritmético descartaba cualquier candidato '
-     'que contuviera una línea. Un segundo sistema, AlphaEvolve, reportó una manera de multiplicar dos tablas '
-     'de cuatro por cuatro de números complejos con 48 multiplicaciones, donde un método de 1969 necesita 49. '
-     'Esta página reporta ambos resultados a partir de sus fuentes y no los ha verificado de forma '
-     'independiente.\n\nErnie Croot, Vsevolod Lev y Péter Pál Pach (2017, DOI 10.4007/annals.2017.185.1.7) '
-     'propusieron un método polinomial para conjuntos libres de progresiones en (Z/4Z)ⁿ. Jordan Ellenberg y '
-     'Dion Gijswijt (2017, DOI 10.4007/annals.2017.185.1.8) lo adaptaron a F_qⁿ, acotando los conjuntos cap en '
-     'F₃ⁿ por o(2.756ⁿ). Seis años después, Romera-Paredes et al. (Nature 2023, DOI '
-     '10.1038/s41586-023-06924-6) reportaron que FunSearch evolucionó funciones de prioridad en Python para '
-     'crear un conjunto cap de 512 puntos en F₃⁸. Novikov et al. (arXiv:2506.13131) informaron luego sobre 48 '
-     'productos complejos para matrices de 4×4, superando los 49 de Strassen (1969, DOI 10.1007/BF02165411).'
+     'En 2023, un sistema de Google DeepMind llamado FunSearch reportó un conjunto cap de 512 '
+     'puntos en ocho dimensiones ternarias. En vez de buscar puntos sueltos, evolucionó programas '
+     'cortos en Python evaluados por un verificador aritmético libre de rectas. Un segundo sistema, '
+     'AlphaEvolve, reportó multiplicar dos matrices complejas de cuatro por cuatro con 48 productos '
+     'escalares en lugar de 49. Esta página reporta ambos resultados externos desde sus fuentes sin '
+     'reproducirlos.\n\nErnie Croot, Vsevolod Lev y Péter Pál Pach (2017, DOI '
+     '10.4007/annals.2017.185.1.7) propusieron un método polinomial para conjuntos sin progresiones '
+     'módulo cuatro. Jordan Ellenberg y Dion Gijswijt (2017, DOI 10.4007/annals.2017.185.1.8) lo '
+     'adaptaron a cuerpos finitos, acotando el crecimiento ternario bajo la base 2.756 por dimensión. '
+     'Romera-Paredes et al. (Nature 2023, DOI 10.1038/s41586-023-06924-6) reportaron la construcción '
+     'de 512 puntos en ocho dimensiones, y Novikov et al. (arXiv:2506.13131) reportaron 48 productos '
+     'complejos frente a 49 de Strassen (1969, DOI 10.1007/BF02165411).'
  ),
- 'act1_stakes_es': 'Vincular un modelo generativo con un verificador aritmético permite validar que cada conjunto candidato evite líneas antes de conservarlo. Romera-Paredes et al. sugieren que los programas de prioridad son más fáciles de inspeccionar que las listas de coordenadas brutas, aunque la transferencia a otros dominios sigue sin probarse.',
+ 'act1_stakes_es': 'Vincular un modelo de lenguaje con un verificador aritmético comprueba cada candidato antes de conservarlo. Romera-Paredes et al. sugieren que los programas de prioridad son más fáciles de inspeccionar que las listas de coordenadas brutas, aunque su transferencia a otros dominios sigue sin probarse.',
  'pullquote_es': 'FunSearch busca el programa que construye el conjunto cap, no el conjunto mismo; sus autores indican que estos programas son más fáciles de interpretar que las soluciones brutas.',
- 'act2_analogy_es': 'Imagina plantar manzanos en un huerto sin que tres troncos compartan línea de visión. Cavar al azar bloquea el terreno, pero una regla de colocación simple mantiene la visibilidad. Límite de la analogía: las filas del huerto están en un espacio euclidiano plano, mientras que las coordenadas ternarias se envuelven módulo tres.',
+ 'act2_analogy_es': 'Plantar manzanos en un huerto sin que tres troncos compartan línea de visión muestra por qué ayuda una regla de colocación. Cavar al azar bloquea pronto el terreno, mientras que una regla simple mantiene despejada la visibilidad. Donde termina la analogía: las filas del huerto están en un espacio euclidiano plano, mientras que las coordenadas ternarias se envuelven módulo tres.',
  'act2_plain_primer_es': 'Usa el primer deslizador para ajustar la dimensión afín de 3 a 8; esto actualiza la Lectura 1 con el tamaño de la cuadrícula y el recuento de líneas afines. El segundo ajusta las multiplicaciones escalares (46 a 49) para matrices de 4×4, actualizando la Lectura 2 con el exponente de recursión de bloques en base cuatro. Ambos son independientes; las Lecturas 3 y 4 son texto fijo.',
  'act2_intuition_es': 'En F₃ⁿ hay 3ⁿ puntos y 3ⁿ(3ⁿ − 1)/6 rectas de tres puntos (6,561 puntos y 7,173,360 rectas para n = 8; 81 puntos y 1,080 rectas para n = 4). Elegir 512 puntos de 6,561 implica C(6561, 512) ≈ 7.15 × 10^778 (≈ 10^779) subconjuntos. FunSearch (DOI 10.1038/s41586-023-06924-6) evoluciona funciones de prioridad en Python, evaluadas por un constructor voraz libre de rectas. Ellenberg y Gijswijt (DOI 10.4007/annals.2017.185.1.8, Corolario 5) limitan |S| = o(2.756ⁿ) al minimizar (1 + x + x²)x^(−2/3) en x₀ = (√33 − 1)/8 ≈ 0.5931, resultando en una base ≈ 2.7551. Los productos tensoriales del conjunto de 512 puntos rinden al menos 512^(1/8) ≈ 2.1810 por dimensión (cálculo de este folio, no del artículo).',
  'act2_deepening_es': 'La multiplicación de matrices 4×4 estándar usa 64 productos; el método de Strassen (1969, DOI 10.1007/BF02165411) usa 7² = 49 productos bilineales (log₄ 49 = log₂ 7 ≈ 2.8074). AlphaEvolve (arXiv:2506.13131) reporta una descomposición de tensor bilineal de rango 48 sobre ℂ con factores (U, V, W) que cumplen las 4⁶ = 4,096 ecuaciones de Brent; bajo supuestos de recursión de bloques no conmutativa, log₄(48) ≈ 2.7925 (distinto del rango de borde o esquemas conmutativos). Valores R < 48 en el deslizador ilustran objetivos bilineales complejos hipotéticos no reportados sobre ℂ.',

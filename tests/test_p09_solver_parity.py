@@ -3,8 +3,10 @@ assumed readouts say so, and the not-a-device-design boundary appears in Act I,
 the Spanish summary and the skill rules."""
 from __future__ import annotations
 
+import json
 import math
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -103,6 +105,33 @@ class P09Numbers(unittest.TestCase):
             self.assertIn(token, block)
         values = {r["label"]: r["value"] for r in p09.FOLIO["readouts"]}
         self.assertEqual(values["Droplet-Size Window Verdict"], "INSIDE MODEL WINDOW")
+        for token in (
+            "isEs",
+            "DENTRO DE LA VENTANA DEL MODELO",
+            "tp-p09-op-dot",
+            "tp-p09-svg-cone-text",
+            "tp-p09-rayleigh-text",
+        ):
+            self.assertIn(token, block)
+
+    def test_standalone_verifier_passes_and_rejects_planted_defect(self):
+        script = ROOT / "skills" / "physics" / "p09" / "verify_p09_taylor_cone.py"
+        self.assertTrue(script.is_file(), f"missing verifier: {script}")
+        ok = subprocess.run([sys.executable, "-X", "utf8", str(script)], capture_output=True, text=True, check=False)
+        self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+        data = json.loads(ok.stdout)
+        self.assertEqual(data["status"], "PASS")
+        self.assertAlmostEqual(data["taylor_theta0_deg"], 130.709911, delta=1e-4)
+        self.assertAlmostEqual(data["taylor_theta0_elliptic_deg"], 130.709911, delta=1e-4)
+        self.assertAlmostEqual(data["bare_ganan_calvo_water_um"], 0.360260, delta=1e-4)
+        bad = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--planted-defect"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertEqual(json.loads(bad.stdout)["status"], "FAIL")
 
 
 class P09Grounding(unittest.TestCase):

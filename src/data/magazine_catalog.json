@@ -5616,7 +5616,7 @@
           "P.06"
         ],
         "pillar": "physics",
-        "primary_kernel": "src/modules/solvers.mjs",
+        "primary_kernel": "skills/physics/p09/verify_p09_taylor_cone.py",
         "reading_time": "11 MIN READ",
         "readouts": [
           {
@@ -5652,20 +5652,20 @@
         ],
         "scite": {
           "doi": "10.1098/rspa.1964.0151",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 3324,
-          "supporting": 14,
-          "mentioning": 677,
+          "fetched_on": "2027-01-01",
+          "citing_publications": 3703,
+          "supporting": 15,
+          "mentioning": 707,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 3,324 citing publications (14 supporting, 677 mentioning, 0 contrasting) on Sir Geoffrey Ingram Taylor's 1964 derivation of the 49.3-degree electrohydrodynamic equilibrium cone."
+          "summary": "Scite Smart Citation Index (verified 2027-01-01): 0 retractions; 3,703 citing publications (15 supporting, 707 mentioning, 0 contrasting) on Sir Geoffrey Ingram Taylor's 1964 derivation of the 49.3-degree cone."
         },
         "sidenote_1": {
-          "body": "Because capillary curvature scales as r⁻¹ and electric field E = −∇Φ must scale as r⁻¹/² so E² ∝ r⁻¹, Laplace's equation ∇²Φ = 0 forces the angular eigenfunction to be P_{1/2}(cos θ).",
+          "body": "Capillary curvature scales as r⁻¹. To match it, the electric field E = −∇Φ must scale as r⁻¹/² so E² ∝ r⁻¹. Laplace's equation ∇²Φ = 0 then fixes the angular factor to P_{1/2}(cos θ).",
           "kicker": "SIDENOTE P.09-A · WHY LEGENDRE ORDER ν = 1/2 FIXES 49.3 DEGREES"
         },
         "sidenote_2": {
-          "body": "This folio models droplet size and charge only. How much encapsulated mRNA survives spraying is not modeled; it has to be measured for each formulation and device.",
+          "body": "This folio covers droplet size and charge only. Whether encapsulated mRNA survives spraying must be measured for each formulation and device.",
           "kicker": "SIDENOTE P.09-B · WHAT THIS FOLIO DOES NOT MODEL"
         },
         "skill": {
@@ -5674,8 +5674,8 @@
           "name": "taylor-cone-ehd-rayleigh-aerosol",
           "rules": [
             "This folio is an explanation, not a device design or medical advice; none of its numbers may be used to build, test or dose an inhaler. Verify the equilibrium half-angle alpha_T = 49.29 deg from P_{1/2}(cos(pi - alpha_T)) = 0.",
-            "Compute the Ganan-Calvo scale d ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6) and state its assumed prefactor and fluid properties; with water (rho = 1000 kg/m^3, gamma = 0.072 N/m) and prefactor 1 it gives 0.36 um at Q = 1.20 uL/min, K = 0.45 S/m. The page's 2.42 um is a fixed reference, not this value.",
-            "Check Rayleigh stability q < q_R = 8 * pi * sqrt(epsilon_0 * gamma * R^3); the page holds q / q_R at an assumed 0.68 and does not compute it."
+            "Compute d ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6) with stated fluid properties and prefactor. For water (rho = 1000 kg/m^3, gamma = 0.072 N/m) and prefactor 1, it gives 0.36 um at Q = 1.20 uL/min, K = 0.45 S/m, not the page's fixed 2.42 um reference.",
+            "Check Rayleigh stability q < q_R = 8 * pi * sqrt(epsilon_0 * gamma * R^3). The page keeps q / q_R at an assumed 0.68 without computing it."
           ]
         },
         "sliders": [
@@ -5705,10 +5705,10 @@
         },
         "status_badge": "EHD AEROSOL PHYSICS · REV 1.1",
         "steps": [
-          "Stage 1 (Taylor Equipotential Cone Equilibrium, DOI 10.1098/rspa.1964.0151): Balancing Maxwell electrostatic stress ½ ε_0 E_n² against Laplace pressure γ cot α / r fixes P_{1/2}(cos 130.7°) = 0 and θ_T = 49.3°.",
-          "Stage 2 (Gañán-Calvo Apex Cone-Jet Necking, DOI 10.1103/PhysRevLett.79.217): Charge relaxation τ_e = ε / K sets how fast charge reaches the surface as a thin jet leaves the cone tip.",
-          "Stage 3 (Droplet Size in the 1.5–3.5 μm Window): At Q = 1.20 μL/min and K = 0.45 S/m the page sets a fixed reference droplet of 2.42 μm and rescales it as Q^(1/2) K^(-1/6). The scaling law itself, with water properties and a prefactor of one, gives about 0.36 μm here.",
-          "Stage 4 (Rayleigh Fission Guard, Continuing P.06): Holds an assumed droplet charge ratio q / q_R = 0.68 < 1.00, below the Rayleigh limit. How much encapsulated cargo survives spraying is not modeled here."
+          "Stage 1 (Taylor Cone, DOI 10.1098/rspa.1964.0151): Maxwell stress ½ ε_0 E_n² balances Laplace pressure γ cot α / r at P_{1/2}(cos 130.7°) = 0, fixing θ_T = 49.3°.",
+          "Stage 2 (Gañán-Calvo Cone-Jet Necking, DOI 10.1103/PhysRevLett.79.217): Charge relaxation τ_e = ε / K sets how fast free charge reaches the surface as a thin jet forms.",
+          "Stage 3 (Droplet Size Window, 1.5–3.5 μm): At Q = 1.20 μL/min and K = 0.45 S/m, the page fixes a 2.42 μm reference and scales it as Q^(1/2) K^(-1/6). With water and an assumed prefactor of 1, the bare scaling law gives about 0.36 μm.",
+          "Stage 4 (Rayleigh Fission Guard, Continuing P.06): The page keeps an assumed charge ratio q / q_R = 0.68 < 1.00 below fission. Cargo survival during spraying is not modeled."
         ],
         "subtitle": "Following Folios P.03, P.04, and P.06: how Sir Geoffrey Taylor's 49.3-degree equilibrium cone and Lord Rayleigh's charge limit govern electrospray droplet physics.",
         "title": "Electrohydrodynamic Taylor Cones (49.3°), Rayleigh Fission Limits & Precision Monodisperse Aerosol Jet Physics",
@@ -6518,26 +6518,34 @@
         ],
         "steps": [
           "Stage 1 (Affine Line-Free Constraint): A subset S ⊂ F₃ⁿ is a cap set when no three distinct vectors x, y, z ∈ S satisfy x + y + z = 0 (mod 3) across the 3ⁿ(3ⁿ − 1)/6 lines.",
-          "Stage 2 (Croot–Lev–Pach & Ellenberg–Gijswijt Polynomial Method): Slice-rank polynomial bounds give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).",
+          "Stage 2 (Croot–Lev–Pach & Ellenberg–Gijswijt Polynomial Method): Polynomial bounds (reformulated via slice rank) give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).",
           "Stage 3 (FunSearch Priority-Function Search): Romera-Paredes et al. (2023) report evolving Python priority functions to construct a 512-point cap set in F₃⁸.",
           "Stage 4 (AlphaEvolve 48-Product Tensor): Novikov et al. (arXiv:2506.13131) report 48 scalar multiplications for 4×4 complex matrices, vs 7² = 49 from Strassen (1969)."
         ],
         "readouts": [
           {
             "label": "Ternary Grid & Affine Lines (F₃ⁿ)",
-            "value": "6,561 points in F₃⁸ · 7,173,360 three-point lines"
+            "label_es": "Cuadrícula Ternaria y Rectas Afines (F₃ⁿ)",
+            "value": "6,561 points in F₃⁸ · 7,173,360 three-point lines",
+            "value_es": "6,561 puntos en F₃⁸ · 7,173,360 rectas de tres puntos"
           },
           {
             "label": "Block-Recursion Exponent (log₄ R)",
-            "value": "log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)"
+            "label_es": "Exponente de Recursión por Bloques (log₄ R)",
+            "value": "log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)",
+            "value_es": "log₄(48) = 2.7925 vs log₂(7) = 2.8074 (si es bilineal; R = 48 complejo reportado)"
           },
           {
             "label": "Reported Cap-Set Bounds (Fixed Text)",
-            "value": "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)"
+            "label_es": "Cotas de Conjuntos Cap Reportadas (Texto fijo)",
+            "value": "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)",
+            "value_es": "Texto fijo · 512 en F₃⁸ (FunSearch 2023); 20 en F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)"
           },
           {
             "label": "4×4 Tensor & Scope (Fixed Text)",
-            "value": "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)"
+            "label_es": "Tensor 4×4 y Alcance (Texto fijo)",
+            "value": "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)",
+            "value_es": "Texto fijo · 48 < 49 productos complejos (AlphaEvolve arXiv:2506.13131; no reproducido aquí)"
           }
         ],
         "sidenote_1": {
@@ -6597,13 +6605,15 @@
         "word_count": "2,320 WORDS",
         "scite": {
           "doi": "10.1038/s41586-023-06924-6",
-          "fetched_on": "2026-11-30",
-          "citing_publications": 1266,
+          "fetched_on": "2027-01-01",
+          "citing_publications": 2752,
+          "total_smart_citations": 763,
           "supporting": 0,
-          "mentioning": 472,
+          "mentioning": 763,
           "contrasting": 0,
+          "unclassified": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index for Romera-Paredes et al. (2023, DOI 10.1038/s41586-023-06924-6), fetched 2026-11-30 [observed: Scite ML citation classification, accessed 2026-11-30]: 1,266 citing publications (0 supporting, 472 mentioning, 0 contrasting statements) and no retraction notice. Counts describe that paper, not this folio."
+          "summary": "Scite Smart Citation Index for Romera-Paredes et al. (2023, DOI 10.1038/s41586-023-06924-6), fetched 2027-01-01 [observed: Scite ML citation classification, accessed 2027-01-01]: 2,752 citing publications and 763 classified citation statements (0 supporting, 763 mentioning, 0 contrasting, 0 unclassified) with no retraction notice. Counts describe that paper, not this folio."
         },
         "headline": "How many items before a pattern is unavoidable?",
         "headline_es": "¿Con cuántos objetos un patrón se vuelve inevitable?"

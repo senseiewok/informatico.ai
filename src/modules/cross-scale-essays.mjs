@@ -5005,6 +5005,230 @@ function initCapillaryKelvinSieve(root) {
   render();
 }
 
+export function esWaterHpaLab(tempC) {
+  const t = tempC + 273.15;
+  const lnP =
+    -5.8002206e3 / t
+    + 1.3914993
+    - 4.8640239e-2 * t
+    + 4.1764768e-5 * t * t
+    - 1.4452093e-8 * t * t * t
+    + 6.5459673 * Math.log(t);
+  return Math.exp(lnP) / 100.0;
+}
+
+export function esIceHpaLab(tempC) {
+  const t = tempC + 273.15;
+  const lnP =
+    -5.6745359e3 / t
+    + 6.3925247
+    - 9.6778430e-3 * t
+    + 6.2215701e-7 * t * t
+    + 2.0747825e-9 * t * t * t
+    - 9.4840240e-13 * t * t * t * t
+    + 4.1635019 * Math.log(t);
+  return Math.exp(lnP) / 100.0;
+}
+
+export function dewPointLab(tempC, rhPct) {
+  assertLabWetBulbInputs(tempC, rhPct, 1013.25);
+  if (rhPct <= 0) return -80.0;
+  if (rhPct >= 100) return tempC;
+  const e = (rhPct / 100.0) * esWaterHpaLab(tempC);
+  let lo = -80.0;
+  let hi = tempC;
+  for (let i = 0; i < 70; i += 1) {
+    const mid = 0.5 * (lo + hi);
+    if (esWaterHpaLab(mid) < e) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+function assertLabWetBulbInputs(tempC, rhPct, pressureHpa) {
+  if (!Number.isFinite(tempC) || tempC < -50 || tempC > 60) throw new RangeError("tempC out of range");
+  if (!Number.isFinite(rhPct) || rhPct < 0 || rhPct > 100) throw new RangeError("rhPct out of range");
+  if (!Number.isFinite(pressureHpa) || pressureHpa < 500 || pressureHpa > 1100) throw new RangeError("pressureHpa out of range");
+}
+
+export function wetBulbLab(tempC, rhPct, pressureHpa = 1013.25, iceWick = false) {
+  assertLabWetBulbInputs(tempC, rhPct, pressureHpa);
+  const e = (rhPct / 100.0) * esWaterHpaLab(tempC);
+  const w = (0.621945 * e) / (pressureHpa - e);
+  let useIce = iceWick && tempC <= 0.0;
+  if (iceWick && tempC > 0.0) {
+    const liq = wetBulbLab(tempC, rhPct, pressureHpa, false);
+    if (liq <= 0.0) useIce = true;
+  }
+  let lo = -80.0;
+  let hi = useIce ? Math.min(0.0, tempC + 2.0) : tempC;
+  for (let i = 0; i < 70; i += 1) {
+    const mid = 0.5 * (lo + hi);
+    const es = useIce && mid <= 0.0 ? esIceHpaLab(mid) : esWaterHpaLab(mid);
+    if (es >= pressureHpa) {
+      hi = mid;
+      continue;
+    }
+    const ws = (0.621945 * es) / (pressureHpa - es);
+    const lv = useIce ? (2834.0 + (1.86 - 2.11) * mid) : (2501.0 + (1.86 - 4.186) * mid);
+    const res = (1.006 + 1.86 * w) * (tempC - mid) - lv * (ws - w);
+    if (res > 0.0) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+export function wetBulbStullLab(tempC, rhPct) {
+  assertLabWetBulbInputs(tempC, rhPct, 1013.25);
+  return (
+    tempC * Math.atan(0.151977 * Math.sqrt(rhPct + 8.313659))
+    + Math.atan(tempC + rhPct)
+    - Math.atan(rhPct - 1.676331)
+    + 0.00391838 * Math.pow(rhPct, 1.5) * Math.atan(0.023101 * rhPct)
+    - 4.686035
+  );
+}
+
+function initWetBulbCurves(root) {
+  const tInput = root.querySelector('[data-cs-input="temp"]');
+  const rhInput = root.querySelector('[data-cs-input="rh"]');
+  const pInput = root.querySelector('[data-cs-input="pressure"]');
+  const phaseBtn = root.querySelector("[data-wb-phase]");
+  const balCurve = root.querySelector("[data-wb-bal-curve]");
+  const iceCurve = root.querySelector("[data-wb-ice-curve]");
+  const stuCurve = root.querySelector("[data-wb-stull-curve]");
+  const airLine = root.querySelector("[data-wb-air-line]");
+  const airLabel = root.querySelector("[data-wb-air-label]");
+  const ymaxEl = root.querySelector("[data-wb-ymax]");
+  const yminEl = root.querySelector("[data-wb-ymin]");
+  const rhLine = root.querySelector("[data-wb-rh-line]");
+  const balDot = root.querySelector("[data-wb-bal-dot]");
+  const stuDot = root.querySelector("[data-wb-stull-dot]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const setRead = (k, v) => {
+    const el = root.querySelector(`[data-cs-read="${k}"]`);
+    if (el) el.textContent = v;
+  };
+  let iceMode = false;
+
+  function render() {
+    const isEs = document.documentElement.lang.toLowerCase().startsWith("es");
+    const T = parseFloat(tInput?.value ?? "-10");
+    const rh = parseFloat(rhInput?.value ?? "30");
+    const P = parseFloat(pInput?.value ?? "1013");
+    const activeIce = iceMode && (T <= 0.0 || wetBulbLab(T, rh, P, false) <= 0.0);
+
+    const balPts = [];
+    const icePts = [];
+    const stuPts = [];
+    let yMin = Infinity;
+    let yMax = -Infinity;
+    const rhSamples = [];
+    for (let r = 5; r < 100; r += 2) rhSamples.push(r);
+    rhSamples.push(100);
+    for (const r of rhSamples) {
+      const vb = wetBulbLab(T, r, P, iceMode);
+      const vi = wetBulbLab(T, r, P, true);
+      const vs = wetBulbStullLab(T, r);
+      balPts.push([r, vb]);
+      icePts.push([r, vi]);
+      stuPts.push([r, vs]);
+      yMin = Math.min(yMin, vb, vi, vs);
+      yMax = Math.max(yMax, T, vb, vi, vs);
+    }
+    yMin -= 0.4;
+    yMax += 0.4;
+    const wx = (r) => 56.0 + ((r - 5.0) / 95.0) * 474.0;
+    const wy = (v) => 222.0 - ((v - yMin) / (yMax - yMin)) * 184.0;
+    const toPoly = (pts) => pts.map(([r, v]) => `${wx(r).toFixed(1)},${wy(v).toFixed(1)}`).join(" ");
+
+    if (balCurve) balCurve.setAttribute("points", toPoly(balPts));
+    if (iceCurve) iceCurve.setAttribute("points", toPoly(icePts));
+    if (stuCurve) stuCurve.setAttribute("points", toPoly(stuPts));
+    const ay = wy(T);
+    if (airLine) {
+      airLine.setAttribute("y1", ay.toFixed(1));
+      airLine.setAttribute("y2", ay.toFixed(1));
+    }
+    if (airLabel) {
+      airLabel.setAttribute("y", Math.max(48, ay - 6).toFixed(1));
+      airLabel.textContent = `T = ${T.toFixed(1)} °C`;
+    }
+    if (ymaxEl) ymaxEl.textContent = `${yMax.toFixed(1)}°`;
+    if (yminEl) yminEl.textContent = `${yMin.toFixed(1)}°`;
+
+    const twBal = wetBulbLab(T, rh, P, activeIce);
+    const twStu = wetBulbStullLab(T, rh);
+    const td = dewPointLab(T, rh);
+    const dx = wx(rh);
+    if (rhLine) {
+      rhLine.setAttribute("x1", dx.toFixed(1));
+      rhLine.setAttribute("x2", dx.toFixed(1));
+    }
+    if (balDot) {
+      balDot.setAttribute("cx", dx.toFixed(1));
+      balDot.setAttribute("cy", wy(twBal).toFixed(1));
+    }
+    if (stuDot) {
+      stuDot.setAttribute("cx", dx.toFixed(1));
+      stuDot.setAttribute("cy", wy(twStu).toFixed(1));
+    }
+
+    setRead("temp", `${T.toFixed(1)} °C`);
+    setRead("rh", `${Math.round(rh)}%`);
+    setRead("pressure", `${Math.round(P)} hPa`);
+    setRead("balance", `${twBal.toFixed(2)} °C`);
+    setRead("stull", `${twStu.toFixed(2)} °C`);
+    const diff = twStu - twBal;
+    setRead("diff", `${diff >= 0 ? "+" : ""}${diff.toFixed(2)} °C`);
+    setRead("dew", `${td.toFixed(2)} °C`);
+
+    if (phaseBtn) {
+      phaseBtn.setAttribute("aria-pressed", String(iceMode));
+      phaseBtn.textContent = isEs
+        ? (iceMode ? "Mecha Bajo 0 °C: Hielo (volver a Líquida)" : "Cambiar Mecha Bajo 0 °C: Líquida → Hielo")
+        : (iceMode ? "Below-0 °C Wick: Frozen Ice (switch to Liquid)" : "Switch Below-0 °C Wick: Liquid → Frozen Ice");
+    }
+
+    if (statusEl) {
+      const slopeStu = rh < 100 ? wetBulbStullLab(T, rh + 1) - twStu : twStu - wetBulbStullLab(T, rh - 1);
+      let st = "pass";
+      if (activeIce && twBal > T) {
+        statusEl.textContent = isEs
+          ? `Sobre mecha congelada a ${T.toFixed(1)} °C y ${Math.round(rh)}% HR, el aire supera la saturación sobre hielo y la escarcha calienta el bulbo a ${twBal.toFixed(2)} °C.`
+          : `On a frozen ice wick at ${T.toFixed(1)} °C and ${Math.round(rh)}% RH, the air is supersaturated over ice and frost deposition warms the bulb to ${twBal.toFixed(2)} °C.`;
+        st = "warn";
+      } else if (twStu > T) {
+        statusEl.textContent = isEs
+          ? `Stull arroja ${twStu.toFixed(2)} °C, ${(twStu - T).toFixed(2)} °C arriba del aire seco (${T.toFixed(1)} °C); el balance líquido marca ${twBal.toFixed(2)} °C.`
+          : `Stull outputs ${twStu.toFixed(2)} °C, ${(twStu - T).toFixed(2)} °C warmer than the air (${T.toFixed(1)} °C); the liquid heat balance reads ${twBal.toFixed(2)} °C.`;
+        st = "warn";
+      } else if (slopeStu < 0) {
+        statusEl.textContent = isEs
+          ? `Zona invertida de Stull: subir la humedad aquí hace bajar a Stull (${twStu.toFixed(2)} °C) mientras el balance de calor sube (${twBal.toFixed(2)} °C).`
+          : `Stull inverted slope: raising humidity here lowers Stull (${twStu.toFixed(2)} °C) while the heat balance rises (${twBal.toFixed(2)} °C).`;
+        st = "warn";
+      } else {
+        statusEl.textContent = isEs
+          ? `Lectura en vivo: balance ${twBal.toFixed(2)} °C, Stull ${twStu.toFixed(2)} °C (diferencia ${diff >= 0 ? "+" : ""}${diff.toFixed(2)} °C a ${Math.round(P)} hPa).`
+          : `Live readout: heat balance ${twBal.toFixed(2)} °C, Stull ${twStu.toFixed(2)} °C (difference ${diff >= 0 ? "+" : ""}${diff.toFixed(2)} °C at ${Math.round(P)} hPa).`;
+      }
+      statusEl.setAttribute("data-state", st);
+    }
+  }
+
+  [tInput, rhInput, pInput].forEach((el) => {
+    if (el) el.addEventListener("input", render);
+  });
+  if (phaseBtn) {
+    phaseBtn.addEventListener("click", () => {
+      iceMode = !iceMode;
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -5034,6 +5258,7 @@ export function initCrossScaleEssays(scope = document) {
   once("[data-cs-swipe]", initSwipeMap);
   once('[data-cs-instrument="fracture_fatigue_sieve"]', initFractureFatigueSieve);
   once('[data-cs-instrument="capillary_kelvin_sieve"]', initCapillaryKelvinSieve);
+  once('[data-cs-instrument="wet_bulb_curves"]', initWetBulbCurves);
 }
 
 if (typeof document !== "undefined") {
