@@ -9,7 +9,7 @@ compatibility: Plain Markdown and Python 3 standard library; no network or model
 
 > **Epistemic Boundary (`EN`):** Classical self-similar radiation collapse results (Misner & Zapolsky 1964; Ori & Piran 1990 `10.1103/PhysRevD.42.1068`; Evans & Coleman 1994 `10.1103/PhysRevLett.72.1782`; Koike, Hara & Adachi 1995 `10.1103/PhysRevLett.74.5170`; Goliath, Nilsson & Uggla 1998 `10.1088/0264-9381/15/9/028`; Gundlach 2002 `10.1103/PhysRevD.65.084021`; Clark & Pimentel Dec 2026 preprint `arXiv:2612.11898`, *"A Guide to the Critical Collapse of a Perfect Fluid"*) are established literature or cited preprints. Extended-digit Rung 1 shooting values and higher-rung values (`Q_2`–`Q_4` and mode enclosures) listed in the companion table are **UNVERIFIED** machine calculations awaiting independent human specialist review — **NOT A PROOF**.
 >
-> **Frontera Epistémica (`ES-MX`):** Los resultados clásicos del colapso autosimilar de radiación son literatura establecida o preprints citados. Los cálculos asistidos por computadora para los peldaños superiores (`Q_2`–`Q_4` y modos) están **sin verificar** por un especialista humano y **no son una demostración publicada**.
+> **Frontera Epistémica (`ES-MX`):** Los resultados clásicos del colapso autosimilar de radiación son literatura establecida o preprints citados. Los valores de disparo de dígitos extendidos del Peldaño 1 y los cálculos asistidos por computadora para los peldaños superiores (`Q_2`–`Q_4` y modos) están **sin verificar** por un especialista humano y **no son una demostración publicada**.
 
 ## 1. What This Verifier Checks (and Does Not Check)
 
