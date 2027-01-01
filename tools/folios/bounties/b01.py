@@ -12,10 +12,10 @@ FOLIO = {'slug': 'b01',
  'badge_es': 'GRAN RETO B.01 (M-1) · ERDŐS #30 (ABIERTO) · AIMO ARCHIVADO',
  'title': 'Erdős Sidon B₂ Sets, Golomb Rulers & Lean 4 Formalization',
  'title_es': 'Conjuntos de Sidon B₂ de Erdős, Reglas de Golomb y Formalización en Lean 4',
- 'subtitle': 'How greedy Mian–Chowla constructions, the Erdős–Turán–Lindström √N + N^(1/4) + 1 '
-             'upper bound, and Lean 4 blueprints frame pairwise-distinct sum sets, with an '
-             'offline Python worked example.',
- 'subtitle_es': 'Cómo la construcción voraz de Mian–Chowla, la cota √N + N^(1/4) + 1 de '
+ 'subtitle': 'How greedy Mian–Chowla constructions, the Erdős–Turán–Lindström upper bound, and '
+             'Lean 4 blueprints frame pairwise-distinct sum sets, with an offline Python worked '
+             'example.',
+ 'subtitle_es': 'Cómo la construcción voraz de Mian–Chowla, la cota superior de '
                 'Erdős–Turán–Lindström y los planos en Lean 4 enmarcan los conjuntos con sumas '
                 'por pares distintas, con un ejemplo resuelto en Python.',
  'why_en': 'The rule against repeated sums also rules out repeated distances. Radio astronomers use it to place receivers along a line so that every pair measures a different spacing.',
@@ -53,7 +53,15 @@ FOLIO = {'slug': 'b01',
                      'https://aimoprize.com/updates/2026-09-16-update-on-xtx-markets-ai-philanthropy'),
                     ('anthropics/formal-math (Lean 4)',
                      'https://github.com/anthropics/formal-math')],
- 'act1_dropcap': 'Write down 1, 2, 4 and 7, then add them in pairs, counting each number added to itself. Two of the sums collide: 1 + 7 and 4 + 4 both make 8. Change the 7 to an 8 and all ten sums are different. In 1932 Simon Sidon put the general question to Paul Erdős: how many whole numbers can you choose between 1 and N before two pairs must give the same sum? More than 90 years later it is still not fully answered. The count is known to be close to the square root of N, and how close is an open problem with a $1,000 prize listed on it.',
+ 'act1_dropcap': 'Write down 1, 2, 4 and 7, then add them in pairs, counting each number added '
+                 'to itself. Two of the sums collide: 1 + 7 and 4 + 4 both make 8. Change the 7 to '
+                 'an 8 and all ten sums are different. In 1932 Simon Sidon, studying trigonometric '
+                 'series in Budapest, put the general question to Paul Erdős: how many whole '
+                 'numbers can you choose between 1 and N before two pairs must give the same sum? '
+                 'More than 90 years later it is still not fully answered. The count is known to '
+                 'be close to the square root of N, and narrowing that gap remains an open problem '
+                 'with a $1,000 prize listed on it. Radio astronomers meet the same rule along '
+                 'linear arrays, spacing dishes so no baseline repeats.',
  'act1_body': "Two results fence the answer in from above. Erdős and Paul Turán showed in 1941 that any such set, called a Sidon or B₂ set, satisfies |A ∩ [1, N]| ≤ √N + O(N^(1/4)), and Bernt Lindström refined this in 1969 to |A ∩ [1, N]| < √N + N^(1/4) + 1. The $1,000 prize listed for Erdős Problem #30 asks whether the error term is O(N^ε) for every ε > 0, or even O(1); Thomas Bloom's erdosproblems.com registry tracks the question as Problem #30. For N = 500 the numbers are concrete. The ceiling is 28.0894, so no set of 29 can exist. The greedy rule this page runs, which always adds the smallest number that causes no collision, stops at 20. Better sets are known: a 26-mark Golomb ruler of length 492 fits, and exhaustive computer searches show that 27 marks need a length of 553, so the true answer at N = 500 is 26. Between 2024 and 2026, open Lean 4 projects, such as Terence Tao and collaborators' Polynomial Freiman–Ruzsa blueprint (teorth/pfr) and Anthropic's Lean 4 repositories (anthropics/fermats-last-theorem, anthropics/formal-math), showed how combinatorial lemmas can be checked by a type kernel. This folio does not run Lean 4, build those repositories, or address Problem #30: its check is an offline Python script.",
  'pullquote': 'Between 1 and 500, the greedy rule finds 20 numbers with no repeated sum, and no set of 29 can exist.',
  'act1_title': 'Act I — A 1932 question about sums that never repeat',
@@ -140,15 +148,17 @@ FOLIO = {'slug': 'b01',
              'Anthropic Formal Math & Lean 4 Repositories (2026): '
              'https://github.com/anthropics/formal-math and '
              'https://github.com/anthropics/fermats-last-theorem'],
- 'act1_plain_bridge': 'Imagine choosing a small list of whole numbers so that for every pair you '
-                      'pick (including the same number twice), their sum comes out different. For '
-                      '{1, 2, 4, 8}, the ten pairwise sums are 2, 3, 4, 5, 6, 8, 9, 10, 12, and '
-                      '16—all distinct. As you pack more integers into a span like 1 to 500, '
-                      'available totals run short and two pairs land on the same sum. Paul Erdős '
-                      'spent decades asking: what is the absolute maximum number of integers you '
-                      'can cram into a given interval without triggering a single sum collision? '
-                      'The same spacing rule defines Golomb rulers used to lay out linear '
-                      'radio-interferometer baselines without duplicate spatial frequencies.',
+ 'act1_plain_bridge': 'In plain words: Pick a list of whole numbers so that every pair—including a '
+                      'number added to itself—produces a different total. For {1, 2, 4, 8}, the ten '
+                      'pairwise sums are 2, 3, 4, 5, 6, 8, 9, 10, 12, and 16—all distinct. None of '
+                      'them repeat. As you pack more integers into a span like 1 to 500, available '
+                      'totals run short and two pairs soon collide. Paul Erdős spent decades asking: '
+                      'what is the absolute maximum number of integers you can cram into a given '
+                      'interval without triggering a single sum collision? A greedy rule picks the '
+                      'next safe number at each step and stops early. An upper ceiling shows where '
+                      'crowding forces a shared sum. The same spacing rule defines Golomb rulers '
+                      'used to lay out linear radio-interferometer baselines without duplicate '
+                      'spatial frequencies.',
  'act1_stakes': 'In linear radio interferometry, placing receivers at integer marks along a '
                 'baseline samples spatial frequencies given by pairwise position differences. '
                 'Distinct pairwise differences define a Golomb ruler—or Sidon B₂ set—so k '
@@ -164,13 +174,16 @@ FOLIO = {'slug': 'b01',
                 'checked in Lean 4, though neither targets Sidon sets. Meanwhile, the AIMO Prize '
                 'closed on 16 September 2026 (~$1.62M awarded) as XTX Markets redirected support '
                 'to Lean FRO, Mathlib, and SAIR.',
- 'act2_analogy': 'Picture a counter with pigeonholes numbered 2 to 2N and a '
-                 'pouch of brass weights stamped with distinct integers in [1, N]. Each pair of '
-                 'weights (or a weight paired with itself) drops a receipt into the pigeonhole '
-                 'for its total. The Sidon B₂ rule—for i ≤ j and k ≤ l, a_i + a_j = a_k + a_l '
-                 'implies (i, j) = (k, l)—allows at most one receipt per slot. Carrying k weights '
-                 'creates k(k+1)/2 receipts. At N = 500, √500 + 500^(1/4) + 1 ≈ 28.0894 shows '
-                 'that 29 or more weights in [1, 500] force two receipts into one slot.',
+ 'act2_analogy': 'A wooden sorting rack holds pigeonholes numbered 2 to 2N beside a pouch of brass '
+                 'weights stamped with distinct integers in [1, N]. Each pair of weights (or one '
+                 'weight paired with itself) drops a receipt into the slot for its total. The '
+                 'Sidon B₂ rule—for i ≤ j and k ≤ l, a_i + a_j = a_k + a_l implies (i, j) = '
+                 '(k, l)—allows at most one receipt per slot. Carrying k weights creates k(k+1)/2 '
+                 'receipts. At N = 500, √500 + 500^(1/4) + 1 ≈ 28.0894 shows that 29 or more '
+                 'weights in [1, 500] force two receipts into one slot. Where the analogy stops: '
+                 'counting the 2N − 1 sum pigeonholes by itself only yields k < 2√N, while '
+                 'deriving the tighter √N + N^(1/4) + 1 ceiling requires averaging over sliding '
+                 'windows of width near N^(3/4).',
  'act2_plain_primer': 'The console exposes two sliders. Interval Horizon N runs from 100 to 900, raising √N + N^(1/4) + 1 from 14.1623 (at N = 100) to 36.4772 (at N = 900). Candidate Set Cardinality |A| runs from 10 to 40 across three regimes. At or below the greedy Mian–Chowla count |A_MC(N)| (20 at N = 500, giving 210 distinct sums), the greedy prefix builds an explicit collision-free set. Between |A_MC(N)| and the upper bound (21 to 28 at N = 500), the greedy rule builds no set of that size, and the upper bound alone does not rule one out. Other methods settle it at N = 500: sets of 26 are known, and exhaustive searches rule out 27. Setting |A| to 29 or higher at N = 500 (or clicking [⚡ Counterfactual Axiom-Knockout] at |A| = 31) crosses 28.0894 and forces a pairwise sum collision.',
  'distill_diagram_es': {
      'analogy_title': 'El muro de casilleros de pesas de latón',
@@ -202,15 +215,12 @@ FOLIO = {'slug': 'b01',
                                 'search gap above greedy, and forced collisions above √N + '
                                 'N^(1/4) + 1.'},
  'act2_deepening': 'For a Sidon B₂ set A = {a_1 < ... < a_k} ⊂ [1, N], the k(k−1)/2 positive differences a_j − a_i are distinct integers in [1, N−1], giving k(k−1)/2 ≤ N − 1 and k ≤ √(2N). Erdős and Turán (1941) reduced the leading constant to 1 by averaging occupancy across sliding windows of width m ≈ ⌊N^(3/4)⌋ via Cauchy–Schwarz, yielding |A ∩ [1, N]| ≤ √N + O(N^(1/4)). Lindström (1969) refined the telescoping sum to |A ∩ [1, N]| < √N + N^(1/4) + 1 for all N ≥ 1. At N = 500, 22.3607 + 4.7287 + 1 = 28.0894, capping any Sidon subset at 28 elements (the true maximum at N = 500 is 26, from Golomb-ruler searches). Greedy Mian–Chowla generation yields the 20-element set {1, 2, 4, 8, 13, 21, 31, 45, 66, 81, 97, 123, 148, 182, 204, 252, 290, 361, 401, 475} at N = 500 and 25 elements (ending at 822) at N = 900, while Singer (1938) packed q + 1 marks into [1, q² + q + 1] for prime powers q.',
- 'act4_human_ai': 'Work on Sidon sets pairs finite backtrack search with analytic bounds. In '
-                  'Lean 4 (leanprover-community/mathlib4), the B₂ property on a finite set may be '
+ 'act4_human_ai': 'In Lean 4 (leanprover-community/mathlib4), the finite B₂ property may be '
                   'encoded as a decidable predicate on ordered pairs, separating search from '
-                  'kernel checking. Collaborative blueprints such as Terence Tao and coauthors\' '
-                  'Polynomial Freiman–Ruzsa project (teorth/pfr) break additive theorems into '
-                  'lemma graphs, while repositories such as anthropics/formal-math explore '
-                  'automated tactic search against Lean 4. Neither formalizes Erdős Problem #30, '
-                  'and this folio runs only an offline Python script; closing the gap between '
-                  'N^(1/4) and O(N^ε) still awaits a new mathematical argument.',
+                  'kernel checking. Projects such as teorth/pfr (additive lemma blueprints) and '
+                  'anthropics/formal-math (automated Lean 4 tactic search) do not formalize Erdős '
+                  'Problem #30; this folio runs only an offline Python script, and lowering '
+                  'N^(1/4) to O(N^ε) still awaits a new mathematical argument.',
  'act4_deepening': 'To keep this worked example checkable offline, Folio B.01 ships with a '
                    'standard-library Python script (bounties/bounty_m1_erdos_sidon_lean4.py) and '
                    'a companion skill (skills/bounties/b01/SKILL.md). Language models often '
@@ -221,39 +231,30 @@ FOLIO = {'slug': 'b01',
                    'runs three negative controls at N = 500: a 20-element set with collision 1 + '
                    '7 = 4 + 4 = 8, a 31-element subset exceeding 28.0894, and a 22-element '
                    'collision-free set reaching 593 > 500, exiting non-zero when all three fail.',
- 'plain_es': 'Un conjunto de Sidon es una lista de enteros dentro de un tramo—como del 1 al 500—donde ningún par repite la misma suma. Con {1, 2, 4, 8}, las diez sumas posibles (incluyendo dobles como 4 + 4 = 8) son distintas; con {1, 2, 4, 7} chocan 1 + 7 = 8 y 4 + 4 = 8. Al meter más números en el intervalo, las sumas disponibles se agotan. Paul Erdős ofreció premios a quien calculara cuántos números caben como máximo sin provocar un solo choque. Esa misma condición define las reglas de Golomb en interferometría de radio.',
+ 'plain_es': 'En palabras sencillas: Elige una lista de enteros para que cada par—incluido un '
+             'número sumado consigo mismo—dé una suma distinta. Con {1, 2, 4, 8}, las diez sumas '
+             'son 2, 3, 4, 5, 6, 8, 9, 10, 12 y 16, todas diferentes. Ninguna se repite. Al meter '
+             'más números en un tramo como del 1 al 500, las sumas disponibles se agotan y pronto '
+             'chocan dos pares. Paul Erdős ofreció premios a quien calculara cuántos números caben '
+             'como máximo sin provocar un solo choque. Una regla voraz toma el menor número seguro '
+             'en cada paso y se detiene antes. Una cota superior muestra cuándo, al llenarse el '
+             'intervalo, se fuerza una suma repetida. Esa misma condición define las reglas de '
+             'Golomb en interferometría de radio.',
  'deep_es': 'Un conjunto de Sidon B₂ con k elementos en [1, N] genera k(k+1)/2 sumas por pares en [2, 2N] y k(k−1)/2 diferencias positivas en [1, N−1], todas distintas. Erdős y Turán (1941) aplicaron Cauchy–Schwarz sobre ventanas de ancho m ≈ N^(3/4) para obtener |A ∩ [1, N]| ≤ √N + O(N^(1/4)), y Bernt Lindström derivó en 1969 |A ∩ [1, N]| < √N + N^(1/4) + 1 para todo N ≥ 1. En N = 500 esa cota vale 28.0894: Mian–Chowla construye 20 elementos con 210 sumas únicas revisadas en Python (este repositorio no ejecuta Lean 4), entre 21 y 28 la regla voraz no construye nada y la cota no descarta nada (por otros métodos se sabe que el máximo real es 26), y desde 29 elementos el techo fuerza colisión.',
  'easy_history_title_en': 'How Pioneers Framed This Question: From 1932 Fourier Series & Golomb '
                           'Rulers to Lean 4 Blueprints',
  'easy_history_title_es': 'Cómo se Forjó Esta Pregunta: De las Series de Fourier de 1932 a los '
                           'Planos en Lean 4',
- 'easy_history_en': 'In 1932, Simon Sidon was studying lacunary trigonometric series in Budapest '
-                    'when he asked Paul Erdős how many integers in [1, N] can avoid repeated '
-                    'pairwise sums. Powers of two (1, 2, 4, 8) avoid collisions but leave only '
-                    'O(log N) marks. In 1938, James Singer used finite projective planes over '
-                    'prime-power fields F_q to place q + 1 marks in [1, q² + q + 1], while Erdős '
-                    'and Turán (1941) and Lindström (1969) bounded every Sidon subset below √N + '
-                    'N^(1/4) + 1.\n\n'
-                    'Mid-century radio astronomers and Solomon Golomb linked these sets to '
-                    'non-redundant interferometer baselines. Despite decades of search and '
-                    "Erdős's $1,000 Problem #30 prize, lowering the 1/4 error exponent remains "
-                    'open. Between 2024 and 2026, Lean 4 blueprints (such as teorth/pfr) and '
-                    'formalization repositories (such as anthropics/formal-math) built workflows '
-                    'for checking additive-combinatorial lemmas.',
- 'easy_history_es': 'En 1932, Simon Sidon estudiaba series trigonométricas lacunarias en Budapest '
-                    'cuando preguntó a Paul Erdős cuántos enteros entre 1 y N evitan sumas por '
-                    'pares repetidas. Las potencias de dos (1, 2, 4, 8) evitan choques pero '
-                    'crecen muy rápido. En 1938, James Singer usó planos proyectivos sobre F_q '
-                    '(con q potencia prima) para colocar q + 1 marcas en [1, q² + q + 1], '
-                    'mientras Erdős y Turán (1941) y Lindström (1969) acotaron todo conjunto de '
-                    'Sidon bajo √N + N^(1/4) + 1.\n\n'
-                    'A mediados del siglo XX, la radioastronomía y Solomon Golomb vincularon '
-                    'estos conjuntos—reglas de Golomb—con arreglos lineales de antenas sin líneas '
-                    'base duplicadas. Pese a décadas de cómputo y al premio de $1,000 del '
-                    'Problema #30, bajar el exponente 1/4 sigue abierto. Entre 2024 y 2026, '
-                    'planos en Lean 4 (como teorth/pfr) y repositorios como '
-                    'anthropics/formal-math mostraron cómo revisar lemas combinatorios por '
-                    'máquina.',
+ 'easy_history_en': 'Powers of two (1, 2, 4, 8) avoid sum collisions but grow exponentially and '
+                    'leave only a logarithmic handful of marks. James Singer (1938) used finite '
+                    'projective planes of prime-power order to pack far denser sets, and '
+                    'mid-century radio astronomers linked these sets—Golomb rulers—to '
+                    'non-redundant linear antenna arrays.',
+ 'easy_history_es': 'Las potencias de dos (1, 2, 4, 8) evitan choques pero crecen tan rápido que '
+                    'solo dejan un puñado logarítmico de marcas. James Singer (1938) usó planos '
+                    'proyectivos finitos de orden potencia prima para empacar conjuntos mucho más '
+                    'densos, y la radioastronomía vinculó estos conjuntos—reglas de Golomb—con '
+                    'arreglos lineales de antenas sin redundancia.',
  'history_milestones': [{'year': '1932',
                          'who_en': 'Simon Sidon & Paul Erdős',
                          'who_es': 'Simon Sidon y Paul Erdős',
@@ -316,59 +317,75 @@ FOLIO = {'slug': 'b01',
  'toy_model_title_en': 'Try It in Your Head in 20 Seconds: A 4-Mark Ruler vs. a Sum Collision',
  'toy_model_title_es': 'Pruébalo en tu Cabeza en 20 Segundos: Una Regla de 4 Marcas frente a un '
                        'Choque de Sumas',
- 'toy_model_en': 'Test four consecutive integers: {1, 2, 3, 4}. The outer pair (1 + 4 = 5) and '
-                 'the inner pair (2 + 3 = 5) collide at 5, failing B₂. Now double each step: {1, '
-                 '2, 4, 8}. The 10 unordered pairwise sums—2, 3, 4, 5, 6, 8, 9, 10, 12, and '
-                 '16—are all distinct. Tightening 8 to 7 ({1, 2, 4, 7}) makes 4 + 4 = 8 and 1 + '
-                 '7 = 8 collide, so greedy Mian–Chowla skips 7 and picks 8. Our Python script '
-                 'applies this check up to N = 500.',
- 'toy_model_es': 'Prueba cuatro enteros consecutivos: {1, 2, 3, 4}. El par exterior (1 + 4 = 5) '
-                 'y el interior (2 + 3 = 5) chocan en 5 y fallan B₂. Duplicando cada paso ({1, '
-                 '2, 4, 8}), las 10 sumas por pares—2, 3, 4, 5, 6, 8, 9, 10, 12 y 16—son '
-                 'distintas. Si bajas 8 a 7 ({1, 2, 4, 7}), chocan 4 + 4 = 8 y 1 + 7 = 8; por '
-                 'eso Mian–Chowla descarta 7 y elige 8. Nuestro script en Python aplica ese '
-                 'chequeo hasta N = 500.',
- 'act1_dropcap_es': 'Escribe 1, 2, 4 y 7 y súmalos por pares, contando también cada número sumado consigo mismo. Dos sumas chocan: 1 + 7 y 4 + 4 dan 8. Cambia el 7 por un 8 y las diez sumas son distintas. En 1932, Simon Sidon le planteó la pregunta general a Paul Erdős: ¿cuántos números enteros puedes elegir entre 1 y N antes de que dos pares tengan que dar la misma suma? Más de 90 años después, sigue sin respuesta completa. Se sabe que la cantidad queda cerca de la raíz cuadrada de N; qué tan cerca es un problema abierto, con un premio de 1,000 dólares anunciado.',
- 'act1_body_es': 'Dos resultados acotan la respuesta por arriba. Erdős y Paul Turán mostraron en 1941 que todo conjunto de este tipo, llamado de Sidon o B₂, cumple |A ∩ [1, N]| ≤ √N + O(N^(1/4)), y Bernt Lindström lo afinó en 1969 a |A ∩ [1, N]| < √N + N^(1/4) + 1. El premio de $1,000 anunciado para el Problema #30 de Erdős pregunta si el término de error es O(N^ε) para todo ε > 0, o incluso O(1); el registro erdosproblems.com de Thomas Bloom lo sigue como Problema #30. Para N = 500 los números son concretos. El techo es 28.0894, así que no puede existir un conjunto de 29. La regla voraz que corre esta página, que siempre agrega el menor número que no provoca un choque, se detiene en 20. Se conocen conjuntos mejores: una regla de Golomb de 26 marcas y longitud 492 sí cabe, y búsquedas exhaustivas por computadora muestran que 27 marcas requieren una longitud de 553, así que la respuesta real en N = 500 es 26. Entre 2024 y 2026, proyectos abiertos en Lean 4, como Polynomial Freiman–Ruzsa de Terence Tao y coautores (teorth/pfr) y los repositorios de Anthropic (anthropics/fermats-last-theorem, anthropics/formal-math), mostraron cómo revisar lemas combinatorios con un núcleo de tipos. Este folio no ejecuta Lean 4, no compila esos repositorios ni aborda el Problema #30: su chequeo es un script local en Python.',
- 'act1_stakes_es': 'En interferometría lineal de radio, ubicar receptores en marcas enteras '
-                   'muestrea frecuencias espaciales dadas por diferencias entre pares. Si las '
-                   'diferencias por pares son distintas, forman una regla de Golomb—o conjunto de '
-                   'Sidon B₂—y k receptores miden k(k−1)/2 líneas base sin pares redundantes.\n'
-                   '\n'
-                   'Hallar la capacidad asintótica de estos conjuntos sigue abierto desde los '
-                   'años treinta. Erdős y Turán (1941) obtuvieron |A ∩ [1, N]| ≤ √N + O(N^(1/4)) '
-                   'y Lindström (1969) derivó |A ∩ [1, N]| < √N + N^(1/4) + 1 para todo N. '
-                   'Trabajos posteriores redujeron ligeramente la constante frente a N^(1/4) para '
-                   'N grande, pero rebajar el exponente 1/4 sigue siendo un reto abierto de '
-                   '$1,000 en erdosproblems.com (Problema #30). Durante 2024–2026, '
-                   'anthropics/formal-math y teorth/pfr mostraron cómo revisar argumentos '
-                   'combinatorios en Lean 4, aunque ninguno trata conjuntos de Sidon. El premio '
-                   'AIMO cerró el 16 de septiembre de 2026 (~$1.62M otorgados) al reorientar XTX '
-                   'Markets fondos hacia Lean FRO, Mathlib y SAIR.',
+ 'toy_model_en': 'Test four consecutive integers, {1, 2, 3, 4}: the outer pair (1 + 4 = 5) '
+                 'and inner pair (2 + 3 = 5) collide at 5, failing B₂. Replacing them with '
+                 '{1, 2, 4, 8} yields 10 distinct sums, and our Python script checks that same '
+                 'pairwise-sum rule for greedy Mian–Chowla sets up to N = 500.',
+ 'toy_model_es': 'Prueba cuatro enteros seguidos, {1, 2, 3, 4}: el par exterior (1 + 4 = 5) y el '
+                 'interior (2 + 3 = 5) chocan en 5 y fallan B₂. Con {1, 2, 4, 8} las 10 sumas son '
+                 'distintas, y nuestro script en Python aplica esa misma revisión de sumas por '
+                 'pares a la sucesión voraz de Mian–Chowla hasta N = 500.',
+ 'act1_dropcap_es': 'Escribe 1, 2, 4 y 7 y súmalos por pares, contando cada número sumado consigo '
+                    'mismo. Dos sumas chocan: 1 + 7 y 4 + 4 dan 8. Cambia el 7 por un 8 y las diez '
+                    'sumas son distintas. En 1932, mientras estudiaba series trigonométricas en '
+                    'Budapest, Simon Sidon preguntó a Paul Erdős cuántos enteros entre 1 y N evitan '
+                    'sumas repetidas. Más de 90 años después, sigue sin respuesta completa. Se sabe '
+                    'que la cantidad queda cerca de la raíz cuadrada de N, y estrechar esa brecha '
+                    'sigue abierto con un premio anunciado de 1,000 dólares. Los radioastrónomos '
+                    'topan con la misma regla en arreglos lineales. Colocar receptores con '
+                    'distancias distintas permite que cada par mida una frecuencia espacial propia '
+                    'sin repetir líneas base.',
+ 'act1_body_es': 'Dos resultados acotan la respuesta por arriba: Erdős y Paul Turán (1941) '
+                 'mostraron |A ∩ [1, N]| ≤ √N + O(N^(1/4)), y Bernt Lindström (1969) afinó la cota '
+                 'a |A ∩ [1, N]| < √N + N^(1/4) + 1. El Problema #30 de Erdős ($1,000 en el '
+                 'registro erdosproblems.com de Thomas Bloom) pregunta si el error baja a O(N^ε) '
+                 'para todo ε > 0 o a O(1). En N = 500 el techo vale 28.0894, así que no existe un '
+                 'conjunto de 29. La regla voraz se detiene en 20. Una regla de Golomb de 26 marcas '
+                 'y longitud 492 sí cabe, y búsquedas exhaustivas por computadora muestran que 27 '
+                 'marcas exigen longitud 553, de modo que el máximo real es 26. Entre 2024 y 2026, '
+                 'proyectos en Lean 4 como Polynomial Freiman–Ruzsa de Terence Tao y coautores '
+                 '(teorth/pfr) y los repositorios de Anthropic (anthropics/fermats-last-theorem, '
+                 'anthropics/formal-math) mostraron cómo revisar lemas combinatorios con un núcleo '
+                 'de tipos. Este folio no ejecuta Lean 4, no compila esos repositorios ni aborda el '
+                 'Problema #30: su chequeo es un script local en Python.',
+ 'act1_stakes_es': 'En interferometría lineal de radio, colocar k receptores como regla de Golomb '
+                   '(o conjunto de Sidon B₂) muestrea k(k−1)/2 líneas base sin pares redundantes. '
+                   'Tras las cotas de Erdős–Turán (1941) y Lindström (1969), trabajos posteriores '
+                   'redujeron algo la constante frente a N^(1/4) para N grande, pero bajar el '
+                   'exponente 1/4 sigue siendo un reto abierto de $1,000 en erdosproblems.com '
+                   '(Problema #30), y ni teorth/pfr ni anthropics/formal-math tratan conjuntos de '
+                   'Sidon. El premio AIMO cerró el 16 de septiembre de 2026 (~$1.62M otorgados) al '
+                   'reorientar XTX Markets apoyo hacia Lean FRO, Mathlib y SAIR.',
  'pullquote_es': 'Entre 1 y 500, la regla voraz encuentra 20 números sin sumas repetidas, y no puede existir un conjunto de 29.',
  'act1_title_es': 'Acto I — Una pregunta de 1932 sobre sumas que no se repiten',
  'act2_intuition_es': '¿Por qué un subconjunto de Sidon en {1, ..., N} no supera cerca de √N '
                       'elementos? Porque k elementos producen k(k−1)/2 diferencias positivas '
                       'a_j − a_i dentro de {1, ..., N−1} sin repetición. Promediar en ventanas '
                       'de ancho m ≈ N^(3/4) ajusta el techo a √N + N^(1/4) + 1.',
- 'act2_analogy_es': 'Imagina casilleros numerados del 2 al 2N y una bolsa de '
-                    'pesas con enteros distintos entre 1 y N. Cada par de pesas (o una pesa '
-                    'consigo misma) deja un recibo en el casillero de su suma. La regla B₂—para '
-                    'i ≤ j y k ≤ l, a_i + a_j = a_k + a_l implica (i, j) = (k, l)—permite a lo '
-                    'sumo un recibo por casillero. Con k pesas hay k(k+1)/2 recibos. En N = 500, '
-                    '√500 + 500^(1/4) + 1 ≈ 28.0894 muestra que 29 o más pesas en [1, 500] '
-                    'fuerzan recibos repetidos.',
- 'act2_plain_primer_es': 'La consola ofrece dos controles. El Horizonte N va de 100 a 900 y eleva √N + N^(1/4) + 1 de 14.1623 (en N = 100) a 36.4772 (en N = 900). La Cardinalidad |A| va de 10 a 40 en tres regímenes. Hasta el conteo voraz |A_MC(N)| (20 en N = 500, con 210 sumas distintas), el prefijo de Mian–Chowla entrega un conjunto explícito sin choques. Entre 21 y 28 (en N = 500), la regla voraz no construye ese tamaño y la cota superior por sí sola tampoco lo descarta. Otros métodos lo resuelven en N = 500: se conocen conjuntos de 26 y las búsquedas exhaustivas descartan 27. Con |A| en 29 o más en N = 500 (o pulsando [⚡ Counterfactual Axiom-Knockout] con |A| = 31), se rebasa 28.0894 y una colisión resulta forzosa.',
+ 'act2_analogy_es': 'Un casillero numerado del 2 al 2N espera junto a una bolsa de pesas de latón '
+                    'con enteros distintos entre 1 y N. Cada par de pesas (o una pesa consigo '
+                    'misma) deja un recibo en la casilla de su suma. La regla B₂—para i ≤ j y '
+                    'k ≤ l, a_i + a_j = a_k + a_l implica (i, j) = (k, l)—permite a lo sumo un '
+                    'recibo por casilla. Con k pesas hay k(k+1)/2 recibos, y en N = 500 la cota '
+                    '√500 + 500^(1/4) + 1 ≈ 28.0894 muestra que 29 o más pesas fuerzan recibos '
+                    'repetidos. Donde termina la analogía: contar las 2N − 1 casillas de suma por '
+                    'sí solo apenas da k < 2√N, mientras que derivar el techo √N + N^(1/4) + 1 '
+                    'exige promediar sobre ventanas deslizantes de ancho cercano a N^(3/4).',
+ 'act2_plain_primer_es': 'Dos controles mueven la consola. El Horizonte N va de 100 a 900 y eleva '
+                         '√N + N^(1/4) + 1 de 14.1623 a 36.4772. La Cardinalidad |A| va de 10 a 40 '
+                         'en tres regímenes: hasta |A_MC(N)| (20 en N = 500, 210 sumas distintas), '
+                         'el prefijo voraz entrega un conjunto sin choques; entre 21 y 28 en '
+                         'N = 500, la regla voraz no construye ninguno y la cota no descarta '
+                         'ninguno (se conocen conjuntos de 26 y las búsquedas exhaustivas descartan '
+                         '27); desde 29 (o [⚡ Counterfactual Axiom-Knockout] con |A| = 31), cruzar '
+                         '28.0894 fuerza colisión.',
  'act2_deepening_es': 'Si A = {a_1 < ... < a_k} ⊂ [1, N] es un conjunto de Sidon B₂, sus k(k−1)/2 diferencias positivas a_j − a_i son enteros distintos en [1, N−1], dando k(k−1)/2 ≤ N − 1 y k ≤ √(2N). Erdős y Turán (1941) bajaron la constante principal a 1 promediando en ventanas de ancho m ≈ ⌊N^(3/4)⌋ con Cauchy–Schwarz: |A ∩ [1, N]| ≤ √N + O(N^(1/4)). Lindström (1969) afinó la suma telescópica a |A ∩ [1, N]| < √N + N^(1/4) + 1 para todo N ≥ 1. En N = 500, 22.3607 + 4.7287 + 1 = 28.0894 limita todo conjunto de Sidon a 28 elementos (el máximo real en N = 500 es 26, según las búsquedas de reglas de Golomb). La sucesión voraz de Mian–Chowla da los 20 elementos {1, 2, 4, 8, 13, 21, 31, 45, 66, 81, 97, 123, 148, 182, 204, 252, 290, 361, 401, 475} en N = 500 y 25 elementos (hasta 822) en N = 900, mientras Singer (1938) colocó q + 1 marcas en [1, q² + q + 1] para potencias primas q.',
- 'act4_human_ai_es': 'El estudio de conjuntos de Sidon combina búsqueda finita con cotas '
-                     'analíticas. En Lean 4 (leanprover-community/mathlib4), la propiedad B₂ '
-                     'finita puede escribirse como predicado decidible sobre pares ordenados, '
-                     'separando búsqueda y núcleo. Planos colaborativos como teorth/pfr de '
-                     'Terence Tao y coautores dividen teoremas aditivos en grafos de lemas, '
-                     'mientras anthropics/formal-math explora tácticas automatizadas frente a '
-                     'Lean 4. Ninguno formaliza el Problema #30 de Erdős, y este folio solo '
-                     'ejecuta Python fuera de línea; bajar N^(1/4) a O(N^ε) requiere una idea '
-                     'matemática nueva.',
+ 'act4_human_ai_es': 'En Lean 4 (leanprover-community/mathlib4), la propiedad B₂ finita puede '
+                     'escribirse como predicado decidible sobre pares ordenados, separando '
+                     'búsqueda y núcleo. Proyectos como teorth/pfr (planos de lemas aditivos) y '
+                     'anthropics/formal-math (búsqueda automatizada de tácticas en Lean 4) no '
+                     'formalizan el Problema #30 de Erdős; este folio solo ejecuta Python fuera de '
+                     'línea y bajar N^(1/4) a O(N^ε) espera un nuevo argumento matemático.',
  'act4_deepening_es': 'Para mantener este ejemplo revisable fuera de línea, el Folio B.01 '
                       'incluye un script en Python estándar '
                       '(bounties/bounty_m1_erdos_sidon_lean4.py) y una guía '
