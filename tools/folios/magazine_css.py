@@ -1498,6 +1498,90 @@ MAGAZINE_CSS = """
     color: var(--tp-slate);
   }
 
+  .tp-space-film-links {
+    margin: 0 0 0.75rem;
+    font-family: var(--tp-font-ui);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  /* Runnable Frontier Simulation Lab & 3-way breadcrumb callouts */
+  .tp-space-sim {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    align-items: start;
+    padding: 1.7rem 0 2.2rem;
+    margin: 0 0 2.6rem;
+    border-bottom: 1px solid var(--tp-rule);
+  }
+
+  .tp-space-sim-heading {
+    font-family: var(--tp-font-ui);
+    font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+    line-height: 1.18;
+    margin: 0.3rem 0 0.65rem;
+    color: var(--tp-ink);
+  }
+
+  .tp-space-sim-dek {
+    color: var(--tp-graphite);
+    line-height: 1.56;
+    margin: 0 0 1rem;
+    max-width: 54ch;
+  }
+
+  .tp-space-sim-actions,
+  .tp-space-crumb-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    margin: 0;
+    font-family: var(--tp-font-ui);
+    font-size: 0.9rem;
+  }
+
+  .tp-space-sim-code {
+    min-width: 0;
+  }
+
+  .tp-space-sim-code .tp-code-block {
+    margin: 0 0 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  .tp-space-sim-crumbs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 1rem;
+    font-family: var(--tp-font-mono);
+    font-size: 0.75rem;
+  }
+
+  .tp-space-crumb-callout {
+    border-left: 3px solid var(--tp-prussian);
+    background-color: var(--tp-vellum);
+    padding: 0.95rem 1.15rem;
+    margin: 1.35rem 0 1.4rem;
+    font-family: var(--tp-font-ui);
+    font-size: 0.93rem;
+    line-height: 1.52;
+    color: var(--tp-graphite);
+  }
+
+  .tp-space-crumb-callout p {
+    margin: 0.35rem 0 0.65rem;
+  }
+
+  .tp-space-crumb-callout .tp-code-block {
+    margin: 0 0 0.7rem;
+    font-size: 0.8rem;
+  }
+
   .tp-space-svg-bg { fill: var(--tp-stone); }
   .tp-space-svg-panel { fill: var(--tp-vellum); stroke: var(--tp-rule-strong); stroke-width: 1.2; }
   .tp-space-svg-axis { stroke: var(--tp-rule-strong); stroke-width: 1.1; }
@@ -1608,7 +1692,8 @@ MAGAZINE_CSS = """
 
   @media (max-width: 960px) {
     .tp-space-flagship,
-    .tp-space-film {
+    .tp-space-film,
+    .tp-space-sim {
       grid-template-columns: minmax(0, 1fr);
     }
     .tp-space-grid {
@@ -1617,7 +1702,8 @@ MAGAZINE_CSS = """
   }
 
   @media (max-width: 640px) {
-    .tp-space-grid {
+    .tp-space-grid,
+    .tp-space-sim-crumbs {
       grid-template-columns: minmax(0, 1fr);
     }
     .tp-space-pill {

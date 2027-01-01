@@ -458,11 +458,16 @@ def render_space_film_card(lang: str = "en") -> str:
     priv_es = "No se carga nada del servidor de video hasta que oprimas reproducir."
     note_en = "In production now: this frontier physics and particle-simulation film sweeps from 1,309 unique zHD > 0.023 Pantheon+SH0ES supernovae (1,371 entries from 1,701 catalog rows) and 300,000-particle dwarf-halo recoil simulations through a 12 km neutron-star core, femtometer quark clouds, a 3D Skyrmion knot, the √47 radiation collapse spiral, and an unreviewed leading-order Planck-trace estimate (~tP*). Lunar Base S.02 stands beside it as a separate engineering monograph."
     note_es = "En producción ahora: este documental de física de frontera y simulaciones de partículas recorre 1,309 supernovas únicas Pantheon+SH0ES con zHD > 0.023 (1,371 entradas de 1,701 filas del catálogo) y simulaciones de halo enano de 300,000 partículas hasta un núcleo de estrella de neutrones de 12 km, nubes de quarks en femtómetros, un nudo Skyrmion 3D, la espiral √47 y una estimación sin revisión de la traza de Planck (~tP*). La base lunar S.02 permanece aparte como monografía de ingeniería."
-    return f"""    <section class="tp-space-film" aria-labelledby="space-film-heading">
+    return f"""    <section class="tp-space-film" id="space-film" aria-labelledby="space-film-heading">
       <div class="tp-space-film-copy">
         <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Frontier Physics Film in Production · Coming Soon" data-es="Documental de Física en Producción · Próximamente">Frontier Physics Film in Production · Coming Soon</span></p>
         {_bi("h2", "What Survives the Fire", "Lo que Sobrevive al Fuego", "tp-space-film-heading", 'id="space-film-heading"')}
         {_bi("p", note_en, note_es, "tp-space-film-dek")}
+        <p class="tp-space-film-links">
+          <a class="tp-text-link" href="#space-sim-lab" data-en="Run the film's physics locally (space_frontier_sim.py) ↓" data-es="Ejecuta la física del documental en local (space_frontier_sim.py) ↓">Run the film's physics locally (space_frontier_sim.py) ↓</a>
+          <span aria-hidden="true"> · </span>
+          <a class="tp-text-link" href="{MONOGRAPH_SLUG}/" data-en="Read S.01 →" data-es="Lee S.01 →">Read S.01 →</a>
+        </p>
         <p class="tp-space-film-status" data-en="Dormant privacy-enhanced player slot — zero tracking requests before playback." data-es="Reproductor latente de privacidad mejorada — cero rastreo antes de reproducir.">Dormant privacy-enhanced player slot — zero tracking requests before playback.</p>
       </div>
       <figure class="tp-space-film-figure">
@@ -477,6 +482,41 @@ def render_space_film_card(lang: str = "en") -> str:
           <span class="tp-film-privacy" id="film-privacy-space-cosmos" data-en="{B.esc(priv_en)}" data-es="{B.esc(priv_es)}" hidden>{B.esc(priv_en)}</span>
         </figcaption>
       </figure>
+    </section>"""
+
+
+def render_space_sim_card(lang: str = "en") -> str:
+    """Swiss-editorial runnable Python stdlib simulation lab with 3-way breadcrumbs."""
+    es = lang == "es"
+    # to_spanish_static() prepends one extra "../" on ES-MX pages
+    sim_href = "../space/files/space_frontier_sim.py.txt" if es else "./files/space_frontier_sim.py.txt"
+    repo_file = "https://github.com/senseiewok/informatico.ai/blob/main/simulations/space_frontier_sim.py"
+    repo_dir = "https://github.com/senseiewok/informatico.ai/tree/main/simulations"
+    return f"""    <section class="tp-space-sim" id="space-sim-lab" aria-labelledby="space-sim-heading">
+      <div class="tp-space-sim-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Runnable Simulation Lab · Zero Dependencies" data-es="Laboratorio Ejecutable · Cero Dependencias">Runnable Simulation Lab · Zero Dependencies</span></p>
+        {_bi("h2", "Run the Simulations Yourself", "Ejecuta las Simulaciones Tú Mismo", "tp-space-sim-heading", 'id="space-sim-heading"')}
+        {_bi("p", "One pure Python 3.10+ standard-library file connects the film shots, both flagship monographs, and the GitHub repository in a single 3-way breadcrumb trail. It runs all physics checks in under a second and exports 3D XYZRGB point clouds (.ply) for Blender or MeshLab plus standalone SVG charts.", "Un solo archivo en Python 3.10+ (solo librería estándar) conecta las tomas del documental, ambas monografías y el repositorio en GitHub en un recorrido de tres vías. Ejecuta las cuatro verificaciones en menos de un segundo y exporta nubes de puntos 3D (.ply) para Blender o MeshLab y gráficas SVG independientes.", "tp-space-sim-dek")}
+        <p class="tp-space-sim-actions">
+          <a class="tp-cta tp-cta-primary" href="{sim_href}" download="space_frontier_sim.py" data-en="Download space_frontier_sim.py ↓" data-es="Descargar space_frontier_sim.py ↓">Download space_frontier_sim.py ↓</a>
+          <a class="tp-text-link" href="{repo_file}" target="_blank" rel="noopener noreferrer" data-en="View on GitHub →" data-es="Ver en GitHub →">View on GitHub →</a>
+          <a class="tp-text-link" href="{repo_dir}" target="_blank" rel="noopener noreferrer" data-en="README &amp; shot index →" data-es="README e índice de tomas →">README &amp; shot index →</a>
+        </p>
+      </div>
+      <div class="tp-space-sim-code">
+        <pre class="tp-code-block"><code>python space_frontier_sim.py
+python space_frontier_sim.py --shot 1 --export-ply dwarf_halo_recoil.ply
+python space_frontier_sim.py --shot 2 --export-ply neutron_star_shell.ply
+python space_frontier_sim.py --shot 4 --export-ply sqrt47_spiral.ply
+python space_frontier_sim.py --mode lunar --export-svg space_results.svg
+python space_frontier_sim.py --planted-defect</code></pre>
+        <ul class="tp-space-sim-crumbs">
+          <li><a class="tp-text-link" href="#space-film" data-en="Shot 1 (--shot 1) · Dwarf-Halo 55 km/s Recoil" data-es="Toma 1 (--shot 1) · Retroceso de Halo 55 km/s">Shot 1 (--shot 1) · Dwarf-Halo 55 km/s Recoil</a></li>
+          <li><a class="tp-text-link" href="#space-film" data-en="Shot 2 (--shot 2) · TOV Neutron Star &amp; 0.841 fm Nucleon" data-es="Toma 2 (--shot 2) · Estrella de Neutrones y Nucleón 0.841 fm">Shot 2 (--shot 2) · TOV Neutron Star &amp; 0.841 fm Nucleon</a></li>
+          <li><a class="tp-text-link" href="{MONOGRAPH_SLUG}/" data-en="Shots 3 &amp; 4 (--shot 3 / 4) · Skyrmion &amp; S.01 √47 Spiral →" data-es="Tomas 3 y 4 (--shot 3 / 4) · Skyrmion y Espiral √47 S.01 →">Shots 3 &amp; 4 (--shot 3 / 4) · Skyrmion &amp; S.01 √47 Spiral →</a></li>
+          <li><a class="tp-text-link" href="{LUNAR_SLUG}/" data-en="Lunar (--mode lunar) · S.02 720-h Shackleton Month →" data-es="Lunar (--mode lunar) · S.02 Mes de 720 h en Shackleton →">Lunar (--mode lunar) · S.02 720-h Shackleton Month →</a></li>
+        </ul>
+      </div>
     </section>"""
 
 
@@ -574,6 +614,8 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
 
 {render_space_film_card(lang)}
 
+{render_space_sim_card(lang)}
+
 {render_group("orbits", "Orbits, Atmospheres & Earth Observation", "Órbitas, Atmósferas y Observación Terrestre")}
 {render_group("gravity", "Relativistic Clocks & Horizons", "Relojes Relativistas y Horizontes")}
 {render_group("hardware", "Sky Windows & Deployable Arrays", "Ventanas al Cielo y Estructuras Desplegables")}
@@ -590,6 +632,8 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
 def render_monograph(catalog: dict, lang: str = "en") -> str:
     rel = "../.."
     es = lang == "es"
+    # to_spanish_static() prepends one extra "../" on ES-MX pages
+    sim_href = "../../space/files/space_frontier_sim.py.txt" if es else "../files/space_frontier_sim.py.txt"
     t_en, d_en, t_es, d_es = MONOGRAPH_SEO
     seo_t, seo_d = (t_es, d_es) if es else (t_en, d_en)
     canon = B.page_url(MONOGRAPH_PATH, lang)
@@ -727,6 +771,20 @@ def render_monograph(catalog: dict, lang: str = "en") -> str:
           <p data-en="Run the standalone Python 3 standard-library checker and its planted-defect test from the repository root:" data-es="Ejecuta el verificador autónomo en Python 3 (solo librería estándar) y su prueba de defecto plantado desde la raíz del repositorio:">Run the standalone Python 3 standard-library checker and its planted-defect test from the repository root:</p>
           <pre class="tp-code-block"><code>python -X utf8 skills/space/radiation-collapse-spiral-ladder/verify_space_radiation_collapse_spiral_ladder.py
 python -X utf8 skills/space/radiation-collapse-spiral-ladder/verify_space_radiation_collapse_spiral_ladder.py --planted-defect</code></pre>
+          <aside class="tp-space-crumb-callout" aria-label="Companion simulation and film breadcrumb" data-aria-en="Companion simulation and film breadcrumb" data-aria-es="Simulación compañera y ruta al documental">
+            <span class="tp-kicker" data-en="Companion Simulation &amp; Film Breadcrumb" data-es="Simulación Compañera y Ruta al Documental">Companion Simulation &amp; Film Breadcrumb</span>
+            <p data-en="This monograph pairs directly with Shots 3 &amp; 4 of &quot;What Survives the Fire&quot;. Download the zero-dependency simulator to run the Derrick Skyrmion check, twin-stiffness symmetry, ASCII √47 spiral, and 3D .ply funnel locally." data-es="Esta monografía se enlaza directamente con las Tomas 3 y 4 de «Lo que Sobrevive al Fuego». Descarga el simulador sin dependencias para ejecutar el chequeo Skyrmion de Derrick, la simetría de rigidez gemela, la espiral √47 en ASCII y el embudo 3D .ply en local.">This monograph pairs directly with Shots 3 &amp; 4 of &quot;What Survives the Fire&quot;. Download the zero-dependency simulator to run the Derrick Skyrmion check, twin-stiffness symmetry, ASCII √47 spiral, and 3D .ply funnel locally.</p>
+            <pre class="tp-code-block"><code>python space_frontier_sim.py --shot 4 --export-ply sqrt47_spiral.ply</code></pre>
+            <p class="tp-space-crumb-links">
+              <a class="tp-text-link" href="{sim_href}" download="space_frontier_sim.py" data-en="Download space_frontier_sim.py ↓" data-es="Descargar space_frontier_sim.py ↓">Download space_frontier_sim.py ↓</a>
+              <span aria-hidden="true"> · </span>
+              <a class="tp-text-link" href="../#space-film" data-en="Film stage (#space-film) →" data-es="Escenario del documental (#space-film) →">Film stage (#space-film) →</a>
+              <span aria-hidden="true"> · </span>
+              <a class="tp-text-link" href="../#space-sim-lab" data-en="All simulation modes →" data-es="Todos los modos →">All simulation modes →</a>
+              <span aria-hidden="true"> · </span>
+              <a class="tp-text-link" href="https://github.com/senseiewok/informatico.ai/tree/main/simulations" target="_blank" rel="noopener noreferrer" data-en="GitHub simulations/ →" data-es="GitHub simulations/ →">GitHub simulations/ →</a>
+            </p>
+          </aside>
           <ul class="tp-sources-list">
 {cites_html}
           </ul>
@@ -821,6 +879,7 @@ def render_lunar_monograph(catalog: dict, lang: str = "en") -> str:
     head = B.render_head(seo_t, seo_d, LUNAR_PATH, "article", image, rel, rel, ld, lang)
     # to_spanish_static() prepends one extra "../" to relative links on ES-MX pages
     cad_base = f"../../space/{LUNAR_SLUG}/files/" if es else "./files/"
+    sim_href = "../../space/files/space_frontier_sim.py.txt" if es else "../files/space_frontier_sim.py.txt"
 
     cite_lis = []
     for auth_en, auth_es, ref, desc_en, desc_es in LUNAR_CITES:
@@ -934,6 +993,18 @@ def render_lunar_monograph(catalog: dict, lang: str = "en") -> str:
           </ul>
           <pre class="tp-code-block"><code>python -X utf8 skills/space/lunar-base-oxygen-vaults-mobility/verify_space_lunar_base_oxygen_vaults_mobility.py
 python -X utf8 skills/space/lunar-base-oxygen-vaults-mobility/verify_space_lunar_base_oxygen_vaults_mobility.py --planted-defect</code></pre>
+          <aside class="tp-space-crumb-callout" aria-label="Paired synodic-month simulation breadcrumb" data-aria-en="Paired synodic-month simulation breadcrumb" data-aria-es="Ruta a la simulación sinódica">
+            <span class="tp-kicker" data-en="Paired 720-Hour Synodic Simulation" data-es="Simulación Sinódica Emparejada de 720 Horas">Paired 720-Hour Synodic Simulation</span>
+            <p data-en="Run the coupled 720-hour Shackleton sunlit/eclipse battery cycle, MRE vs. ilmenite oxygen balance, Heyman vault kern, and Bekker 1/6-g mobility check locally, then export a standalone summary SVG." data-es="Ejecuta en local el ciclo solar/eclipse de 720 horas en Shackleton, el balance de oxígeno MRE frente a ilmenita, el núcleo funicular de Heyman y la movilidad Bekker 1/6 g, y exporta una gráfica SVG.">Run the coupled 720-hour Shackleton sunlit/eclipse battery cycle, MRE vs. ilmenite oxygen balance, Heyman vault kern, and Bekker 1/6-g mobility check locally, then export a standalone summary SVG.</p>
+            <pre class="tp-code-block"><code>python space_frontier_sim.py --mode lunar --export-svg lunar_synodic_month.svg</code></pre>
+            <p class="tp-space-crumb-links">
+              <a class="tp-text-link" href="{sim_href}" download="space_frontier_sim.py" data-en="Download space_frontier_sim.py ↓" data-es="Descargar space_frontier_sim.py ↓">Download space_frontier_sim.py ↓</a>
+              <span aria-hidden="true"> · </span>
+              <a class="tp-text-link" href="../#space-sim-lab" data-en="Space Simulation Lab (#space-sim-lab) →" data-es="Laboratorio Espacial (#space-sim-lab) →">Space Simulation Lab (#space-sim-lab) →</a>
+              <span aria-hidden="true"> · </span>
+              <a class="tp-text-link" href="https://github.com/senseiewok/informatico.ai/tree/main/simulations" target="_blank" rel="noopener noreferrer" data-en="GitHub simulations/ →" data-es="GitHub simulations/ →">GitHub simulations/ →</a>
+            </p>
+          </aside>
         </section>
 
         <section class="tp-prose" aria-labelledby="s02-sources-heading">
@@ -979,6 +1050,12 @@ def write_pages(catalog: dict | None = None) -> list[Path]:
     res = ROOT / "src"
     es_root = res / B.ES_PREFIX.strip("/")
     written: list[Path] = []
+
+    sim_src = ROOT / "simulations" / "space_frontier_sim.py"
+    sim_dst = res / "space" / "files" / "space_frontier_sim.py.txt"
+    if sim_src.is_file():
+        sim_dst.parent.mkdir(parents=True, exist_ok=True)
+        sim_dst.write_bytes(sim_src.read_bytes())
 
     for lang, base in (("en", res / "space"), ("es", es_root / "space")):
         base.mkdir(parents=True, exist_ok=True)
