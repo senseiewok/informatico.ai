@@ -14,7 +14,9 @@ LIST = ROOT / "tests" / "data" / "published_addresses.txt"
 FIRST_COUNT = 276
 FIRST_SHA256 = "8a404231a0a535c61456614b1450a8ad8172651a9a97734b9cdc6579c49af91c"
 ADDED_LATER = ("/specials/", "/es-mx/specials/",
-               "/essays/capillary-wicking-kelvin-hysteresis-sieve/", "/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/")  # add here and to the list
+               "/essays/capillary-wicking-kelvin-hysteresis-sieve/", "/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/",
+               "/space/", "/es-mx/space/",
+               "/space/radiation-collapse-spiral-ladder/", "/es-mx/space/radiation-collapse-spiral-ladder/")  # add here and to the list
 # Pages that pull requests in other projects link to, spelled out so an edit to the list cannot lose them.
 LINKED_FROM_OUTSIDE = ("essays/bigger-cooler-cools-less", "essays/satellite-that-never-set", "essays/air-pressure-rises-as-you-climb")
 

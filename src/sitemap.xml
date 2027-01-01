@@ -25,6 +25,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/specials/"/>
   </url>
   <url>
+    <loc>https://informatico.ai/space/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/space/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/space/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/space/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/space/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/space/radiation-collapse-spiral-ladder/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/space/radiation-collapse-spiral-ladder/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/space/radiation-collapse-spiral-ladder/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/space/radiation-collapse-spiral-ladder/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/space/radiation-collapse-spiral-ladder/"/>
+  </url>
+  <url>
     <loc>https://informatico.ai/engineering/</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/engineering/"/>
@@ -1143,6 +1159,22 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/specials/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/specials/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/specials/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/es-mx/space/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/space/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/space/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/space/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/space/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/es-mx/space/radiation-collapse-spiral-ladder/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/space/radiation-collapse-spiral-ladder/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/space/radiation-collapse-spiral-ladder/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/space/radiation-collapse-spiral-ladder/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/space/radiation-collapse-spiral-ladder/"/>
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/engineering/</loc>

@@ -1530,8 +1530,8 @@ def _verifier_count() -> int:
 
 
 def _defect_verifier_count() -> int:
-    """The verifiers of the three sections whose tests plant a defect and expect a failure."""
-    return sum(len(list((ROOT / "skills" / s).glob("*/verify_*.py"))) for s in ("toolchain", "timegravity", "essays"))
+    """The verifiers of the four sections whose tests plant a defect and expect a failure."""
+    return sum(len(list((ROOT / "skills" / s).glob("*/verify_*.py"))) for s in ("toolchain", "timegravity", "essays", "space"))
 
 
 _RULE_COUNT_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
@@ -2281,6 +2281,7 @@ PILLAR_NAV_LABELS = {
     "toolchain": ("Toolbox", "Herramientas"),
     "timegravity": ("Time & Gravity", "Tiempo y Gravedad"),
     "essays": ("Essays across scales", "Ensayos entre escalas"),
+    "space": ("Space & Cosmos", "Espacio y Cosmos"),
     "atlas": ("Frontier Atlas", "Atlas de Fronteras"),
     "about": ("About", "Acerca de"),
 }
@@ -2518,7 +2519,7 @@ def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> 
 # The bar has room for eight short names. The Contents dialog lists every section, so it also has the essays across
 # scales and About (which the footer links too).
 MASTHEAD_BAR = ("engineering", "architecture", "physics", "math", "latest", "bounties", "toolchain", "atlas")
-CONTENTS_SECTIONS = ("engineering", "architecture", "physics", "math", "latest", "essays", "bounties", "toolchain", "atlas", "about")
+CONTENTS_SECTIONS = ("engineering", "architecture", "physics", "math", "latest", "essays", "space", "bounties", "toolchain", "atlas", "about")
 SECTION_TILE_LABELS = {"atlas": ("Atlas", "Atlas")}
 
 # Everyday words a reader may type that are in neither title of a section's essay.
@@ -2728,7 +2729,7 @@ def render_breadcrumb(rel_res: str, pillar: str, folio: dict | None = None) -> s
 def render_site_footer(rel_res: str) -> str:
     links = " · ".join(
         f'<a href="{_href(rel_res, p + "/")}" data-en="{esc(PILLAR_NAV_LABELS[p][0])}" data-es="{esc(PILLAR_NAV_LABELS[p][1])}">{esc(PILLAR_NAV_LABELS[p][0])}</a>'
-        for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "bounties", "toolchain", "timegravity", "essays", "atlas", "about")
+        for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "space", "bounties", "toolchain", "timegravity", "essays", "atlas", "about")
     )
     return f"""    <footer class="tp-footer tp-site-footer">
       <nav aria-label="Footer" data-aria-en="Footer" data-aria-es="Pie de página"><a href="{_href(rel_res)}">Informatico.ai</a> · {links} · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
@@ -7573,6 +7574,9 @@ def render_research_sitemap(catalog: dict) -> str:
     import build_latest  # noqa: E402
     entries.append(("latest/", build_latest.latest_articles(catalog)[0]["date"]))
     entries.append(("specials/", "2026-12-25"))
+    import build_space_section  # noqa: E402
+    entries.append(("space/", build_space_section.SPACE_HUB_DATE))
+    entries.append((build_space_section.MONOGRAPH_PATH, build_space_section.MONOGRAPH_MODIFIED))
     for pillar, folios in catalog["pillars"].items():
         entries.append((f"{pillar}/", max(_folio_lastmod(f) for f in folios)))
         for f in folios:
@@ -7740,6 +7744,12 @@ def render_llms_txt(catalog: dict) -> str:
     lines.append(f"- [{CC02.CODE} {CC02.SEO[0]}]({page_url(SPECIAL_FEATURES[CC02.SLUG] + '/' + CC02.SLUG + '/')}): {CC02.SEO[1]}")
     lines.append(f"- [{CC03.CODE} {CC03.SEO[0]}]({page_url(SPECIAL_FEATURES[CC03.SLUG] + '/' + CC03.SLUG + '/')}): {CC03.SEO[1]}")
     lines.append("")
+    import build_space_section  # noqa: E402
+    lines.append("## Space & Cosmos · Orbits, Horizons & Collapse (/space/)")
+    lines.append("")
+    lines.append(f"- [Space & Cosmos]({page_url('space/')}): {PILLAR_SEO['space'][1]}")
+    lines.append(f"- [S.01 {build_space_section.MONOGRAPH_SEO[0].removesuffix(' | Informatico.ai')}]({page_url(build_space_section.MONOGRAPH_PATH)}): {build_space_section.MONOGRAPH_SEO[1]}")
+    lines.append("")
     import build_frontier_atlas  # noqa: E402
     lines.append("## The Frontier Atlas · Grounded Math & Physics Expedition Map (/atlas/)")
     lines.append("")
@@ -7760,10 +7770,10 @@ def render_llms_txt(catalog: dict) -> str:
 def render_not_found() -> str:
     """The informatico.ai 404 page. Served at any depth, so every address in it is absolute; never indexed."""
     links = " · ".join(
-        f'<a href="/{p}/">{esc(PILLAR_NAV_LABELS[p][0])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "bounties", "toolchain", "timegravity", "essays", "about")
+        f'<a href="/{p}/">{esc(PILLAR_NAV_LABELS[p][0])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "space", "bounties", "toolchain", "timegravity", "essays", "about")
     )
     links_es = " · ".join(
-        f'<a href="/{ES_PREFIX}{p}/">{esc(PILLAR_NAV_LABELS[p][1])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "bounties", "toolchain", "timegravity", "essays", "about")
+        f'<a href="/{ES_PREFIX}{p}/">{esc(PILLAR_NAV_LABELS[p][1])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "space", "bounties", "toolchain", "timegravity", "essays", "about")
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -8032,6 +8042,10 @@ def main() -> None:
     # Render the Specials page (/specials/ and /es-mx/specials/)
     import build_specials  # noqa: E402
     build_specials.write_pages(catalog)
+
+    # Render the Space & Cosmos section (/space/ and flagship monograph)
+    import build_space_section  # noqa: E402
+    build_space_section.write_pages(catalog)
 
     # Render About page (/about/ and /es-mx/about/)
     adir = res_dir / "about"
