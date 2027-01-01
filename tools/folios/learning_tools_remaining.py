@@ -108,3 +108,14 @@ LEARNING_TOOLS_REMAINING["capillary-wicking-kelvin-hysteresis-sieve"] = _mk(
         ("RH_evap", "Cohan emptying humidity", "Humedad de vaciado de Cohan", "Emptying humidity of a smooth open pore (θ = 0, no film): RH_cond², below RH_cond.", "Humedad donde vacía un poro abierto liso (θ = 0, sin película): RH_cond², menor a RH_cond."),
     ],
 )
+
+LEARNING_TOOLS_REMAINING["humid-air-cools-wet-cloth"] = _mk(
+    "humid-air-cools-wet-cloth",
+    "ES.25",
+    [
+        ("T_w", "Wet-bulb temperature", "Temperatura de bulbo húmedo", "Temperature of a wetted thermometer cooled by evaporation into passing air.", "Temperatura de un termómetro con mecha húmeda enfriado por evaporación."),
+        ("w_s", "Saturation humidity ratio", "Razón de humedad de saturación", "Mass of water vapor per kilogram of dry air at saturation: rises with temperature and falls with air pressure.", "Masa de vapor por kilogramo de aire seco en saturación: sube con la temperatura y baja con la presión."),
+        ("hPa", "Hectopascal", "Hectopascal", "Air pressure unit on weather maps: about 1013 at sea level and 774 in Mexico City.", "Unidad de presión en mapas del tiempo: cerca de 1013 al nivel del mar y 774 en Ciudad de México."),
+        ("Le", "Lewis number", "Número de Lewis", "Ratio of thermal diffusivity to vapor diffusivity; near 0.85 to 0.9 for water vapor in air.", "Razón entre difusividad térmica y de vapor; cercana a 0.85 a 0.9 para vapor de agua en aire."),
+    ],
+)

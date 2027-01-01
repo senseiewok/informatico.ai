@@ -1,0 +1,7 @@
+station,station_id,height_m,read_at_utc,air_temperature_c,dew_point_c,relative_humidity_pct,station_pressure_hpa,noaa_derived_tw_c,measurement_code,source
+Fairbanks International Airport,USW00026411,131.7,2026-03-17T21:00:00,-20.0,-30.6,38.4,996.5,-20.8,D,NOAA GHCNh 2026
+Fairbanks International Airport,USW00026411,131.7,2026-03-21T00:00:00,-12.8,-24.4,37.3,1002.8,-14.6,D,NOAA GHCNh 2026
+Denver International Airport,USW00003017,1647.1,2026-12-13T21:00:00,2.2,-24.4,12.0,829.6,-4.7,D,NOAA GHCNh 2026
+Albuquerque Sunport,USW00023050,1618.5,2026-12-24T21:00:00,0.6,-19.4,20.7,842.0,-5.1,D,NOAA GHCNh 2026
+Savannah International Airport,USW00003822,8.8,2026-05-18T08:53:00,19.4,19.4,100.0,1020.6,19.4,D,NOAA GHCNh 2026
+Phoenix Sky Harbor Airport,USW00023183,337.4,2026-07-02T20:51:00,37.8,-8.3,5.0,970.8,15.6,D,NOAA GHCNh 2026

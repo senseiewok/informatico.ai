@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bilingual (EN / ES-MX) Law 24 playground metadata for Informatico.ai Cross-Scale Essays (24 essays)."""
+"""Bilingual (EN / ES-MX) Law 24 playground metadata for Informatico.ai Cross-Scale Essays (25 essays)."""
 from __future__ import annotations
 
 ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
@@ -266,5 +266,16 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "prompt_es": "Alterna entre la carrera con gravedad entre tubo ancho y fino, succión Young–Laplace vs. rapidez Washburn e histéresis de Cohan RH_evap = RH_cond².",
         "aria_en": "Interactive capillarity comparator contrasting wide-versus-narrow capillary rise crossover, opposing pull and wicking speed curves, and Cohan squared condensation hysteresis.",
         "aria_es": "Comparador interactivo de capilaridad entre el cruce de ascenso ancho frente a fino, las curvas opuestas de succión y rapidez y la histéresis cuadrática de Cohan.",
+    },
+    "humid-air-cools-wet-cloth": {
+        "archetype": "comparator",
+        "kicker_en": "Try it · One wet cloth, two curves",
+        "kicker_es": "Pruébalo · Un paño húmedo, dos curvas",
+        "title_en": "Make the Air More Humid — Watch Which Curve Goes Backwards",
+        "title_es": "Haz el Aire Más Húmedo — Mira Qué Curva Va al Revés",
+        "prompt_en": "Slide relative humidity from 5% to 100%, or switch between winter air (-10 °C), snowmaking (-5 °C), Mexico City (25 °C, 774 hPa), and hot coastal air (35 °C).",
+        "prompt_es": "Desliza la humedad relativa de 5% a 100%, o cambia entre aire invernal (-10 °C), nieve (-5 °C), Ciudad de México (25 °C, 774 hPa) y aire costero cálido (35 °C).",
+        "aria_en": "Interactive wet-bulb temperature comparator showing the heat-balance curve rising smoothly to air temperature while Stull's shortcut formula dips backwards in winter or crosses above air temperature.",
+        "aria_es": "Comparador interactivo de temperatura de bulbo húmedo mostrando la curva de balance de calor subiendo con suavidad mientras la fórmula de Stull baja en invierno o rebasa la temperatura del aire.",
     },
 }

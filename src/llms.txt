@@ -2,7 +2,7 @@
 
 > 69 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (124 SKILL.md companions, 103 Python verifiers, 50 of which must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (125 SKILL.md companions, 104 Python verifiers, 51 of which must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -160,7 +160,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 
 ## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.24)
 
-- [Essays across scales](https://informatico.ai/essays/): Twenty-four long-form essays where quantum decoherence, formal proofs, buckling, fracture, capillarity and waves connect clocks, stone and living matter.
+- [Essays across scales](https://informatico.ai/essays/): Twenty-five long-form essays where quantum decoherence, formal proofs, buckling, fracture, capillarity and waves connect clocks, stone and living matter.
 - [ES.01 The Mesoscopic Floor: From Vacuum to Hydrogels](https://informatico.ai/essays/mesoscopic-floor/): How one thermal bath governs falling diamonds in ultra-high vacuum and hindered nanoparticles in polymer hydrogels across nineteen Knudsen decades.
 - [ES.02 Derived, Not Measured: Six Evidence Labels](https://informatico.ai/essays/derived-not-measured/): Why machine-precision math deduced from a measured law is still not a measurement: six evidence labels, parent provenance, and eight mutation tests.
 - [ES.03 Barriers, Pores, and Autonomous Clocks](https://informatico.ai/essays/barriers-pores-clocks/): How the thermodynamic uncertainty relation, Brinkman porous screening, and Kramers barrier escape govern clocks, stone mortar, and protein pores.
@@ -185,6 +185,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [ES.22 The Code Where Air Pressure Rises as You Climb](https://informatico.ai/essays/air-pressure-rises-as-you-climb/): Air gets thinner as you climb. One line of code said the opposite. Climb with it, then see satellite maps of water before and after the code is corrected.
 - [ES.23 Fracture, Size Effect & Fatigue-Life Sieves](https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/): How Inglis stress concentration, Griffith-Bazant size effect, and Paris fatigue bounds govern brittle rupture and cyclic life in a verified model.
 - [ES.24 Smaller Pores Pull Harder—Yet Wick Slower](https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/): Explore why cutting a pore radius by 4x multiplies Young-Laplace pull by 4x, slows Lucas-Washburn wicking by 2x, and locks open-cylinder Kelvin hysteresis.
+- [ES.25 The Formula Where Humid Air Cools a Wet Cloth](https://informatico.ai/essays/humid-air-cools-wet-cloth/): Evaporation cools a wet cloth; humid air should slow it down. A widely cited formula goes backwards in winter and misses mountain pressure.
 
 ## Specials · Engineering & Architecture Stories (CC.01–CC.03)
 

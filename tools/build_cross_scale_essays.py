@@ -1965,6 +1965,54 @@ def generate_essay_plates() -> dict[str, str]:
     p24_bytes = _encode_png(w, h, b24)
     (PLATES_DIR / "essay24.png").write_bytes(p24_bytes)
     hashes["essay24"] = hashlib.sha256(p24_bytes).hexdigest()[:8]
+
+    # Plate 25: essay25.png (The Formula Where Humid Air Cools a Wet Cloth; drawn from ES.25 equations at -10 C, zero text)
+    from folios.essays.e25_humid_air_cools_wet_cloth import (
+        wet_bulb as _wb25,
+        wet_bulb_ice as _wbi25,
+        wet_bulb_stull as _wbs25,
+    )
+    b25 = _make_canvas(w, h, (16, 25, 38))
+    ice25, copper25, teal25, slate25, amber25 = (232, 236, 241), (218, 112, 78), (94, 198, 174), (118, 146, 178), (236, 176, 84)
+    # Left panel: stylized thermometer bulb with mist droplets & evaporation waves (pure geometry)
+    bx25, by25 = 248.0, 420.0
+    _draw_line(b25, w, h, bx25, 118.0, bx25, by25, 22.0, (44, 62, 86), 1.0)
+    _draw_line(b25, w, h, bx25, 210.0, bx25, by25, 10.0, teal25, 1.0)
+    _draw_disc(b25, w, h, bx25, by25, 42.0, (44, 62, 86), 1.0)
+    _draw_disc(b25, w, h, bx25, by25, 30.0, teal25, 1.0)
+    _draw_ring(b25, w, h, bx25, by25, 56.0, 4.0, ice25, 0.72)
+    for ring_r in (78.0, 106.0, 134.0):
+        _draw_ring(b25, w, h, bx25, by25, ring_r, 2.0, slate25, 0.34)
+    # Right panel: Tw(RH) at T = -10 C, P = 1013.25 hPa, RH 5%..100%, Tw in [-13.5..-9.4 C]
+    px0, px1, py0, py1 = 500.0, 1136.0, 88.0, 548.0
+    def _p25x(rh_v: float) -> float:
+        return px0 + ((rh_v - 5.0) / 95.0) * (px1 - px0)
+    def _p25y(tw_v: float) -> float:
+        return py1 - ((tw_v - (-13.5)) / 4.1) * (py1 - py0)
+    # Shaded band where Stull slides downwards (14% to 46% RH)
+    _fill_rect(b25, w, h, int(_p25x(14.0)), int(py0), int(_p25x(46.0)), int(py1), copper25, 0.14)
+    _draw_line(b25, w, h, px0, py1, px1, py1, 2.4, ice25, 0.85)
+    _draw_line(b25, w, h, px0, py0, px0, py1, 2.4, ice25, 0.85)
+    # Dashed T = -10 C air-temperature ceiling
+    y_air25 = _p25y(-10.0)
+    for dx25 in range(int(px0), int(px1), 22):
+        _draw_line(b25, w, h, float(dx25), y_air25, float(min(dx25 + 11, int(px1))), y_air25, 2.0, slate25, 0.65)
+    # Curves: ice-bulb (amber thin), Stull (copper), liquid enthalpy balance (ice/light)
+    for fn25, col25, lw25 in ((_wbi25, amber25, 2.8), (_wbs25, copper25, 5.4), (_wb25, ice25, 5.4)):
+        prev25 = None
+        for i25 in range(191):
+            rh_v = 5.0 + 95.0 * i25 / 190.0
+            pt25 = (_p25x(rh_v), _p25y(fn25(-10.0, rh_v)))
+            if prev25 is not None:
+                _draw_line(b25, w, h, prev25[0], prev25[1], pt25[0], pt25[1], lw25, col25, 1.0)
+            prev25 = pt25
+    # Highlight markers at Stull local peak (14%) and trough (46%)
+    for rh_m in (14.0, 46.0):
+        _draw_disc(b25, w, h, _p25x(rh_m), _p25y(_wbs25(-10.0, rh_m)), 10.0, amber25, 1.0)
+        _draw_disc(b25, w, h, _p25x(rh_m), _p25y(_wb25(-10.0, rh_m)), 9.0, teal25, 1.0)
+    p25_bytes = _encode_png(w, h, b25)
+    (PLATES_DIR / "essay25.png").write_bytes(p25_bytes)
+    hashes["essay25"] = hashlib.sha256(p25_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -3485,6 +3533,78 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
             <div><span data-en="Gate 3 (Life ≥ 50%):" data-es="Compuerta 3 (Vida ≥ 50%):">Gate 3 (Life ≥ 50%):</span> <strong data-cs-read="paris_gate" data-en="40.96% &lt; 50% (FAIL · N_f = 3.69)" data-es="40.96% &lt; 50% (FALLA · N_f = 3.69)">40.96% &lt; 50% (FAIL · N_f = 3.69)</strong></div>
           </div>
           <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Nominal / Piecewise / Linear Planted Defect" data-es="Alternar Defecto Nominal / Lineal Ingenuo">Toggle Nominal / Piecewise / Linear Planted Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
+    if kind == "wet_bulb_curves":
+        from folios.essays.e25_humid_air_cools_wet_cloth import wet_bulb as _wb_i, wet_bulb_ice as _wbi_i, wet_bulb_stull as _wbs_i
+        svg_aria_en = "Wet-bulb temperature versus relative humidity: heat balance (liquid or ice wick) compared against Stull (2011) and the air-temperature ceiling"
+        svg_aria_es = "Temperatura de bulbo húmedo frente a la humedad relativa: balance de calor (mecha líquida o hielo) comparado con Stull (2011) y el techo de temperatura del aire"
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+        t0, rh0, p0 = -10.0, 30.0, 1013.25
+        y_min, y_max = -13.5, -9.2
+        def _wx(rv: float) -> float:
+            return 56.0 + ((rv - 5.0) / 95.0) * 474.0
+        def _wy(tv: float) -> float:
+            return 222.0 - ((tv - y_min) / (y_max - y_min)) * 184.0
+        rh_pts = list(range(5, 100, 2)) + [100]
+        bal_pts = " ".join(f"{_wx(rv):.1f},{_wy(_wb_i(t0, rv, p0)):.1f}" for rv in rh_pts)
+        ice_pts = " ".join(f"{_wx(rv):.1f},{_wy(_wbi_i(t0, rv, p0)):.1f}" for rv in rh_pts)
+        stu_pts = " ".join(f"{_wx(rv):.1f},{_wy(_wbs_i(t0, rv, p0)):.1f}" for rv in rh_pts)
+        dx0 = _wx(rh0)
+        by0 = _wy(_wb_i(t0, rh0, p0))
+        sy0 = _wy(_wbs_i(t0, rh0, p0))
+        ay0 = _wy(t0)
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="wet_bulb_curves" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        {bi("p", "Interactive Psychrometric Observatory · ES.25", "Observatorio Psicrométrico Interactivo · ES.25", "tp-kicker")}
+        {bi("h2", "Heat Balance vs. Stull Across Temperature, Humidity, Pressure & Wick Phase", "Balance de Calor frente a Stull Según Temperatura, Humedad, Presión y Fase de la Mecha", "tp-h2", 'id="inst-heading"')}
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 270" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="6" y="6" width="548" height="258" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <line x1="56" y1="222" x2="530" y2="222" stroke="var(--tp-ink)" stroke-width="1.4"/>
+          <line x1="56" y1="38" x2="56" y2="222" stroke="var(--tp-ink)" stroke-width="1.4"/>
+          <line data-wb-air-line x1="56" y1="{ay0:.1f}" x2="530" y2="{ay0:.1f}" stroke="var(--tp-slate)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text data-wb-air-label x="64" y="{ay0 - 6:.1f}" fill="var(--tp-slate)" font-size="10" font-family="monospace">T = -10.0 °C</text>
+          <text data-wb-ymax x="50" y="42" text-anchor="end" fill="var(--tp-ink)" font-size="10" font-family="monospace">-9.2°</text>
+          <text data-wb-ymin x="50" y="224" text-anchor="end" fill="var(--tp-ink)" font-size="10" font-family="monospace">-13.5°</text>
+          <text x="56" y="238" fill="var(--tp-ink)" font-size="10" font-family="monospace">5% RH</text>
+          <text x="293" y="238" text-anchor="middle" fill="var(--tp-ink)" font-size="10" font-family="monospace">50% RH</text>
+          <text x="530" y="238" text-anchor="end" fill="var(--tp-ink)" font-size="10" font-family="monospace">100% RH</text>
+          <polyline data-wb-ice-curve points="{ice_pts}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polyline data-wb-stull-curve points="{stu_pts}" fill="none" stroke="var(--tp-minium)" stroke-width="2.6"/>
+          <polyline data-wb-bal-curve points="{bal_pts}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <line data-wb-rh-line x1="{dx0:.1f}" y1="38" x2="{dx0:.1f}" y2="222" stroke="var(--tp-rule)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle data-wb-stull-dot cx="{dx0:.1f}" cy="{sy0:.1f}" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <circle data-wb-bal-dot cx="{dx0:.1f}" cy="{by0:.1f}" r="5.6" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="wb_legend" x="56" y="256" fill="var(--tp-ink)" font-size="10" font-family="monospace" data-en="Blue: Heat balance · Red: Stull (2011) · Dashed amber: Frozen ice wick (&lt;0 °C)" data-es="Azul: Balance de calor · Rojo: Stull (2011) · Ámbar punteada: Mecha congelada (&lt;0 °C)">Blue: Heat balance · Red: Stull (2011) · Dashed amber: Frozen ice wick (&lt;0 °C)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            {bi("span", "Air temperature T (-20 to 50 °C)", "Temperatura del aire T (-20 a 50 °C)")}
+            <strong data-cs-read="temp">-10.0 °C</strong>
+            <input type="range" min="-20" max="50" step="1" value="-10" data-cs-input="temp">
+          </label>
+          <label class="tp-essay-ctrl">
+            {bi("span", "Relative humidity RH (5 to 100%)", "Humedad relativa RH (5 a 100%)")}
+            <strong data-cs-read="rh">30%</strong>
+            <input type="range" min="5" max="100" step="1" value="30" data-cs-input="rh">
+          </label>
+          <label class="tp-essay-ctrl">
+            {bi("span", "Station pressure P (650 to 1050 hPa)", "Presión de estación P (650 a 1050 hPa)")}
+            <strong data-cs-read="pressure">1013 hPa</strong>
+            <input type="range" min="650" max="1050" step="5" value="1013" data-cs-input="pressure">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div>{bi("span", "Heat balance (active wick):", "Balance de calor (mecha activa):")} <strong data-cs-read="balance">-12.35 °C</strong></div>
+            <div>{bi("span", "Stull (2011) formula:", "Fórmula de Stull (2011):")} <strong data-cs-read="stull">-11.86 °C</strong></div>
+            <div>{bi("span", "Difference (Stull − balance):", "Diferencia (Stull − balance):")} <strong data-cs-read="diff">+0.49 °C</strong></div>
+            <div>{bi("span", "Dew point (liquid):", "Punto de rocío (líquido):")} <strong data-cs-read="dew">-24.21 °C</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-wb-phase aria-pressed="false" data-en="Switch Below-0 °C Wick: Liquid → Frozen Ice" data-es="Cambiar Mecha Bajo 0 °C: Líquida → Hielo">Switch Below-0 °C Wick: Liquid → Frozen Ice</button>
         </div>
       </div>
       <p class="tp-essay-status" data-cs-status role="status"></p>

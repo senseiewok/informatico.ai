@@ -1799,6 +1799,226 @@ function eCapillaryKelvin(pg) {
   });
 }
 
+export function esWaterHpa(tempC) {
+  const t = tempC + 273.15;
+  const lnP =
+    -5.8002206e3 / t
+    + 1.3914993
+    - 4.8640239e-2 * t
+    + 4.1764768e-5 * t * t
+    - 1.4452093e-8 * t * t * t
+    + 6.5459673 * Math.log(t);
+  return Math.exp(lnP) / 100.0;
+}
+
+export function esIceHpa(tempC) {
+  const t = tempC + 273.15;
+  const lnP =
+    -5.6745359e3 / t
+    + 6.3925247
+    - 9.6778430e-3 * t
+    + 6.2215701e-7 * t * t
+    + 2.0747825e-9 * t * t * t
+    - 9.4840240e-13 * t * t * t * t
+    + 4.1635019 * Math.log(t);
+  return Math.exp(lnP) / 100.0;
+}
+
+function assertWetBulbInputs(tempC, rhPct, pressureHpa) {
+  if (!Number.isFinite(tempC) || tempC < -50 || tempC > 60) throw new RangeError("tempC out of range");
+  if (!Number.isFinite(rhPct) || rhPct < 0 || rhPct > 100) throw new RangeError("rhPct out of range");
+  if (!Number.isFinite(pressureHpa) || pressureHpa < 500 || pressureHpa > 1100) throw new RangeError("pressureHpa out of range");
+}
+
+export function wetBulbLiquid(tempC, rhPct, pressureHpa = 1013.25) {
+  assertWetBulbInputs(tempC, rhPct, pressureHpa);
+  const e = (rhPct / 100.0) * esWaterHpa(tempC);
+  const w = (0.621945 * e) / (pressureHpa - e);
+  let lo = -80.0;
+  let hi = tempC;
+  for (let i = 0; i < 70; i += 1) {
+    const mid = 0.5 * (lo + hi);
+    const esw = esWaterHpa(mid);
+    if (esw >= pressureHpa) {
+      hi = mid;
+      continue;
+    }
+    const ws = (0.621945 * esw) / (pressureHpa - esw);
+    const res = (1.006 + 1.86 * w) * (tempC - mid) - (2501.0 + (1.86 - 4.186) * mid) * (ws - w);
+    if (res > 0.0) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+export function wetBulbIce(tempC, rhPct, pressureHpa = 1013.25) {
+  assertWetBulbInputs(tempC, rhPct, pressureHpa);
+  const liq = wetBulbLiquid(tempC, rhPct, pressureHpa);
+  if (tempC > 0.0 && liq > 0.0) return liq;
+  const e = (rhPct / 100.0) * esWaterHpa(tempC);
+  const w = (0.621945 * e) / (pressureHpa - e);
+  let lo = -80.0;
+  let hi = Math.min(0.0, tempC + 2.0);
+  for (let i = 0; i < 70; i += 1) {
+    const mid = 0.5 * (lo + hi);
+    const esi = mid <= 0.0 ? esIceHpa(mid) : esWaterHpa(mid);
+    if (esi >= pressureHpa) {
+      hi = mid;
+      continue;
+    }
+    const ws = (0.621945 * esi) / (pressureHpa - esi);
+    const res = (1.006 + 1.86 * w) * (tempC - mid) - (2834.0 + (1.86 - 2.11) * mid) * (ws - w);
+    if (res > 0.0) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+export function wetBulbStull(tempC, rhPct) {
+  assertWetBulbInputs(tempC, rhPct, 1013.25);
+  return (
+    tempC * Math.atan(0.151977 * Math.sqrt(rhPct + 8.313659))
+    + Math.atan(tempC + rhPct)
+    - Math.atan(rhPct - 1.676331)
+    + 0.00391838 * Math.pow(rhPct, 1.5) * Math.atan(0.023101 * rhPct)
+    - 4.686035
+  );
+}
+
+function eWetBulb(pg) {
+  const presets = [
+    { key: "winter", en: "Winter -10 °C", es: "Invierno -10 °C", t: -10.0, p: 1013.25 },
+    { key: "snow", en: "Snowmaking -5 °C", es: "Nieve -5 °C", t: -5.0, p: 830.0 },
+    { key: "cdmx", en: "Mexico City 25 °C", es: "CDMX 25 °C", t: 25.0, p: 774.3 },
+    { key: "coast", en: "Humid Coast 35 °C", es: "Costa 35 °C", t: 35.0, p: 1013.25 },
+  ];
+  let modeIdx = 0;
+  let rh = 30;
+  const ctrl = pg.addSlider({
+    labelEn: "Relative humidity (%)",
+    labelEs: "Humedad relativa (%)",
+    min: 5,
+    max: 100,
+    step: 1,
+    value: 30,
+    format: (v) => `${Math.round(v)}%`,
+    onChange: (v) => { rh = v; },
+  });
+  const modeBtns = presets.map((pr, idx) =>
+    pg.addButton(pr.en, pr.es, () => {
+      modeIdx = idx;
+      modeBtns.forEach((b, j) => b.setAttribute("aria-pressed", String(j === idx)));
+      pg.redraw();
+    }, idx === 0)
+  );
+  pg.onKey((key) => {
+    if (key === "ArrowLeft") { ctrl.setValue(Math.max(5, rh - 2)); return true; }
+    if (key === "ArrowRight") { ctrl.setValue(Math.min(100, rh + 2)); return true; }
+    return false;
+  });
+
+  pg.onDraw((c2d, pal) => {
+    const pr = presets[modeIdx];
+    const T = pr.t;
+    const P = pr.p;
+    const x0 = 64;
+    const x1 = 446;
+    const y0 = 64;
+    const y1 = 312;
+
+    const ysBal = [];
+    const ysStu = [];
+    for (let r = 5; r <= 100; r += 1) {
+      ysBal.push(wetBulbLiquid(T, r, P));
+      ysStu.push(wetBulbStull(T, r));
+    }
+    const yMin = Math.min(...ysBal, ...ysStu) - 0.6;
+    const yMax = Math.max(T, ...ysBal, ...ysStu) + 0.6;
+    const mapX = (r) => x0 + ((r - 5) / 95) * (x1 - x0);
+    const mapY = (v) => y1 - ((v - yMin) / (yMax - yMin)) * (y1 - y0);
+
+    drawPanel(pg, 22, 42, 438, 304, pg.L(`T = ${T} °C · P = ${P.toFixed(0)} hPa`, `T = ${T} °C · P = ${P.toFixed(0)} hPa`));
+    pg.line(x0, y1, x1, y1, pal.ink, 1.4);
+    pg.line(x0, y0, x0, y1, pal.ink, 1.4);
+    // Air temperature ceiling
+    const yAir = mapY(T);
+    pg.line(x0, yAir, x1, yAir, pal.slate, 1.3, [5, 4]);
+    pg.text(`T = ${T} °C`, x1 - 4, yAir - 8, { align: "right", size: 10, font: "mono", color: pal.slate });
+
+    // Stull curve (minium)
+    c2d.save();
+    c2d.beginPath();
+    for (let i = 0; i < ysStu.length; i += 1) {
+      const px = mapX(5 + i);
+      const py = mapY(ysStu[i]);
+      if (i === 0) c2d.moveTo(px, py); else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = pal.minium;
+    c2d.lineWidth = 2.8;
+    c2d.stroke();
+    c2d.restore();
+
+    // Heat-balance curve (prussian)
+    c2d.save();
+    c2d.beginPath();
+    for (let i = 0; i < ysBal.length; i += 1) {
+      const px = mapX(5 + i);
+      const py = mapY(ysBal[i]);
+      if (i === 0) c2d.moveTo(px, py); else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = pal.prussian;
+    c2d.lineWidth = 3.0;
+    c2d.stroke();
+    c2d.restore();
+
+    const twBal = wetBulbLiquid(T, rh, P);
+    const twStu = wetBulbStull(T, rh);
+    const slopeStu = rh < 100 ? wetBulbStull(T, rh + 1) - twStu : twStu - wetBulbStull(T, rh - 1);
+    const mx = mapX(rh);
+    pg.line(mx, y0, mx, y1, pal.rule, 1.2, [3, 3]);
+    pg.circle(mx, mapY(twStu), 6.0, pal.minium, pal.card, 1.5);
+    pg.circle(mx, mapY(twBal), 6.4, pal.prussian, pal.card, 1.5);
+    pg.text("5%", x0, y1 + 16, { align: "left", size: 10, font: "mono", color: pal.slate });
+    pg.text("50% RH", 0.5 * (x0 + x1), y1 + 16, { align: "center", size: 10, font: "mono", color: pal.slate });
+    pg.text("100%", x1, y1 + 16, { align: "right", size: 10, font: "mono", color: pal.slate });
+
+    drawPanel(pg, 476, 42, 238, 304, pg.L("TWO ANSWERS", "DOS RESPUESTAS"));
+    pg.text(`${twBal.toFixed(2)} °C`, 595, 118, { align: "center", size: 24, font: "mono", color: pal.prussian, readout: ["Heat balance Tw", "Balance de calor Tw"] });
+    pg.text(pg.L("Heat balance", "Balance de calor"), 595, 138, { align: "center", size: 11, color: pal.slate });
+    pg.text(`${twStu.toFixed(2)} °C`, 595, 186, { align: "center", size: 24, font: "mono", color: pal.minium, readout: ["Stull Tw", "Stull Tw"] });
+    pg.text("Stull (2011)", 595, 206, { align: "center", size: 11, color: pal.slate });
+    const diff = twStu - twBal;
+    pg.text(`Δ = ${diff >= 0 ? "+" : ""}${diff.toFixed(2)} °C`, 595, 236, { align: "center", size: 13, font: "mono", color: pal.ink });
+
+    let badgeEn = "RISING WITH HUMIDITY";
+    let badgeEs = "SUBE CON HUMEDAD";
+    let badgeCol = pal.verdigris;
+    if (twStu > T) {
+      badgeEn = "STULL ABOVE AIR TEMP";
+      badgeEs = "STULL ARRIBA DEL AIRE";
+      badgeCol = pal.minium;
+    } else if (slopeStu < 0) {
+      badgeEn = "STULL SLIDING DOWN";
+      badgeEs = "STULL BAJA AL SUBIR HR";
+      badgeCol = pal.minium;
+    } else if (Math.abs(diff) >= 0.8) {
+      badgeEn = "ALTITUDE BIAS";
+      badgeEs = "SESGO POR ALTITUD";
+      badgeCol = pal.sienna;
+    }
+    pg.pill(pg.L(badgeEn, badgeEs), 595, 294, { align: "center", fill: badgeCol, stroke: badgeCol, color: pal.card });
+
+    let msgEn = `At ${T} °C and ${Math.round(rh)}% RH (${P.toFixed(0)} hPa), the heat balance gives ${twBal.toFixed(2)} °C and Stull gives ${twStu.toFixed(2)} °C.`;
+    let msgEs = `A ${T} °C y ${Math.round(rh)}% HR (${P.toFixed(0)} hPa), el balance de calor da ${twBal.toFixed(2)} °C y Stull da ${twStu.toFixed(2)} °C.`;
+    if (twStu > T) {
+      msgEn += ` Stull sits ${(twStu - T).toFixed(2)} °C warmer than the dry air itself.`;
+      msgEs += ` Stull queda ${(twStu - T).toFixed(2)} °C más caliente que el propio aire seco.`;
+    } else if (slopeStu < 0) {
+      msgEn += " Adding humidity here makes Stull drop while the heat balance rises.";
+      msgEs += " Aquí, agregar humedad hace bajar a Stull mientras el balance de calor sube.";
+    }
+    pg.setInsight(msgEn, msgEs);
+  });
+}
+
 export const PLAYGROUNDS = {
   "air-pressure-rises-as-you-climb": eClimb,
   "barriers-pores-clocks": eBarriers,
@@ -1814,6 +2034,7 @@ export const PLAYGROUNDS = {
   "four-gate-operator-sieve": (pg) => makeGateSieve(pg, 4),
   "fracture-size-effect-fatigue-sieve": eFractureFatigue,
   "how-to-trust-this": eHowToTrustThis,
+  "humid-air-cools-wet-cloth": eWetBulb,
   "impedance-quarter-wave-bragg-sieve": eImpedanceBragg,
   "islands-blinders-conditional-survival": eIslands,
   "loophole-free-parallel-horizon": eParallel,

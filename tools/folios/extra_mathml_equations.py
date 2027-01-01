@@ -9,6 +9,10 @@ horizontal clipping on 375x812 mobile viewports, with zero negative-space ``\\!`
 from __future__ import annotations
 
 EXTRA_EQUATIONS: dict[str, str] = {
+    # ES.25 humid-air-cools-wet-cloth
+    "(c_p + w c_pv)(T − T_w) = L_v(T_w) · [w_s(T_w, P) − w]": (
+        r"(c_p + w\,c_{pv})(T - T_w) = L_v(T_w)\,\bigl[w_s(T_w, P) - w\bigr]"
+    ),
     # ES.24 capillary-wicking-kelvin-hysteresis-sieve
     "ΔP = 2 γ cos θ / r ,    h_eq = 2 γ cos θ / (ρ g r) ,    ΔP_bubble = 4 γ / r": (
         r"\Delta P = \frac{2\gamma\cos\theta}{r}, \quad h_{\mathrm{eq}} = \frac{2\gamma\cos\theta}{\rho g r}, \\ \Delta P_{\mathrm{bubble}} = \frac{4\gamma}{r}"

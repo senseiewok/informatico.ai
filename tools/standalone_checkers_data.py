@@ -345,6 +345,19 @@ CHECKERS: dict[str, dict] = {
             "skills/essays/capillary-wicking-kelvin-hysteresis-sieve/*.lean",
         ],
     },
+    "skills/essays/humid-air-cools-wet-cloth/verify_essay_wet_bulb.py": {
+        "title": 'The Formula Where Humid Air Cools a Wet Cloth',
+        "page": "essays/humid-air-cools-wet-cloth/",
+        "expected": [
+            ("mean absolute error on 14 NBS 1968 runs (°C)", "0.023", "nbs_restricted_mae_c", "{:.3f}"),
+            ("Stull backwards drop at -10 °C from 14% to 46% RH (°C)", "1.10", "stull_m10_drop_14_to_46_c", "{:.2f}"),
+            ("Mexico City Stull bias at 25 °C, 30% RH (°C)", "1.25", "mexico_city_stull_bias_c", "{:.2f}"),
+        ],
+        "files": [
+            "skills/essays/humid-air-cools-wet-cloth/*.lean",
+            "skills/essays/humid-air-cools-wet-cloth/*.csv",
+        ],
+    },
     "skills/essays/coupled-constraints-formal-proof/verify_essay_coupled_constraints.py": {
         "title": 'Coupled Timeless Constraints: Wheeler–DeWitt Clocks, 33 µm Torsion Walls, Bilateral Echoes, and Zero-Sorry Proof',
         "page": "essays/coupled-constraints-formal-proof/",

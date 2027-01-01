@@ -1,4 +1,4 @@
-"""Cross-Scale Featured Essays (ES.01–ES.24) for Informatico.ai."""
+"""Cross-Scale Featured Essays (ES.01–ES.25) for Informatico.ai."""
 from __future__ import annotations
 
 from .e01_mesoscopic import ESSAY as E01
@@ -25,15 +25,16 @@ from .e21_satellite_that_never_set import ESSAY as E21
 from .e22_air_pressure_rises_as_you_climb import ESSAY as E22
 from .e23_fracture_size_effect_fatigue_sieve import ESSAY as E23
 from .e24_capillary_wicking_kelvin_hysteresis_sieve import ESSAY as E24
+from .e25_humid_air_cools_wet_cloth import ESSAY as E25
 
-ESSAYS: tuple[dict, ...] = (E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21, E22, E23, E24)
+ESSAYS: tuple[dict, ...] = (E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21, E22, E23, E24, E25)
 
 # The section each essay belongs to: its mark in the menu, its name on the Latest page and the hub that lists it.
 _SECTIONS = {
     "physics": (E01, E03, E05, E06, E07, E09, E10, E11, E12, E17, E21, E22, E24),
     "math": (E02, E08, E13, E18),
     "architecture": (E04,),
-    "engineering": (E14, E15, E16, E19, E20, E23),
+    "engineering": (E14, E15, E16, E19, E20, E23, E25),
 }
 for _pillar, _essays in _SECTIONS.items():
     for _e in _essays:
@@ -71,4 +72,4 @@ def newest_first(essays=ESSAYS) -> list[dict]:
     return sorted(essays, key=lambda e: (first_published(e), -same_day_rank(e["slug"]), e["code"]), reverse=True)
 
 
-__all__ = ["essay_headline", "first_published", "newest_first", "same_day_rank", "E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19", "E20", "E21", "E22", "E23", "E24", "ESSAYS"]
+__all__ = ["essay_headline", "first_published", "newest_first", "same_day_rank", "E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19", "E20", "E21", "E22", "E23", "E24", "E25", "ESSAYS"]
