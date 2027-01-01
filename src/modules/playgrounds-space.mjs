@@ -133,18 +133,100 @@ function mountRadiationCollapse(pg) {
   let defectOn = false;
 
   const svgHost = pg.svgHost;
+  const stageStack = document.createElement("div");
+  stageStack.className = "tp-space-stage-stack tp-space-pg-stack";
   const svg = svgEl("svg", {
     class: "tp-space-svg-stage",
     viewBox: `0 0 ${VW} ${VH}`,
     role: "img",
     "aria-label": "Interactive radiation collapse spiral ladder figure",
   });
-  svgHost.replaceChildren(svg);
+  const glWrap = document.createElement("div");
+  glWrap.className = "tp-space-gl-wrap";
+  glWrap.setAttribute("tabindex", "0");
+  glWrap.setAttribute("role", "region");
+  glWrap.setAttribute("aria-label", "Interactive 3D radiation collapse metric and sonic cone");
+  glWrap.hidden = true;
+  const glCanvas = document.createElement("canvas");
+  glCanvas.className = "tp-space-gl-canvas";
+  glCanvas.setAttribute("width", String(VW));
+  glCanvas.setAttribute("height", String(VH));
+  glWrap.appendChild(glCanvas);
+  stageStack.appendChild(svg);
+  stageStack.appendChild(glWrap);
+  svgHost.replaceChildren(stageStack);
+
+  let viewMode = "2d"; // "2d" | "3d"
+  let glCtrl = null;
+  let glLoading = false;
+  let viewBtns = null;
 
   let modeBtns = null;
   let rungBtns = null;
   let kRange = null;
   let defectBtn = null;
+
+  function syncGlState() {
+    if (glCtrl && glCtrl.ready) {
+      glCtrl.setState({
+        mode: 0,
+        kVal,
+        rungIdx,
+        defectMix: defectOn ? 0.05 : 0.0,
+      });
+    }
+  }
+
+  function applyViewMode(next) {
+    viewMode = next === "3d" ? "3d" : "2d";
+    stageStack.setAttribute("data-space-view", viewMode);
+    if (viewBtns) viewBtns.setValue(viewMode);
+    const glAria = pg.L(
+      "Interactive 3D radiation collapse metric and sonic cone. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset.",
+      "Métrica 3D interactiva del colapso de radiación y cono sónico. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar."
+    );
+    glWrap.setAttribute("aria-label", glAria);
+    if (viewMode === "3d") {
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      glWrap.hidden = false;
+      svg.classList.add("is-stage-inactive");
+      if (glCtrl && glCtrl.ready) {
+        syncGlState();
+        glCtrl.setPaused(Boolean(prefersReduced) || glCtrl.isFrozen());
+      } else if (!glLoading) {
+        glLoading = true;
+        import("./space-observatory.mjs")
+          .then((mod) => {
+            glLoading = false;
+            if (viewMode !== "3d" || !glWrap.isConnected) return;
+            glCtrl = mod.mountSpaceObservatory(glWrap, {
+              mode: 0,
+              kVal,
+              rungIdx,
+              defectMix: defectOn ? 0.05 : 0.0,
+              paused: Boolean(prefersReduced),
+              onFallback: () => {
+                applyViewMode("2d");
+              },
+            });
+            if (!glCtrl.ready) {
+              applyViewMode("2d");
+            }
+          })
+          .catch(() => {
+            glLoading = false;
+            applyViewMode("2d");
+          });
+      }
+    } else {
+      glWrap.hidden = true;
+      svg.classList.remove("is-stage-inactive");
+      if (glCtrl && glCtrl.ready) glCtrl.setPaused(true);
+    }
+  }
 
   function updateControlsVisibility() {
     const showStiffness = mode === "stiffness";
@@ -480,9 +562,21 @@ function mountRadiationCollapse(pg) {
     if (mode === "stiffness") renderStiffness(pal);
     else if (mode === "rungs") renderRungs(pal);
     else renderSonic(pal);
+    syncGlState();
   }
 
   pg.clearBar();
+  viewBtns = pg.addToggleGroup({
+    options: [
+      { id: "2d", labelEn: "2D Exact Charts", labelEs: "Gráficas 2D Exactas" },
+      { id: "3d", labelEn: "3D Metric & Sonic Cone", labelEs: "Métrica 3D y Cono Sónico" },
+    ],
+    value: viewMode,
+    onChange: (next) => {
+      applyViewMode(next);
+    },
+  });
+
   modeBtns = pg.addToggleGroup({
     options: [
       { id: "stiffness", labelEn: "1 · Stiffness k", labelEs: "1 · Rigidez k" },
@@ -535,10 +629,21 @@ function mountRadiationCollapse(pg) {
     },
   });
 
-  pg.onLangChange(() => draw());
-  pg.onThemeChange(() => draw());
+  pg.onLangChange(() => {
+    const glAria = pg.L(
+      "Interactive 3D radiation collapse metric and sonic cone. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset.",
+      "Métrica 3D interactiva del colapso de radiación y cono sónico. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar."
+    );
+    glWrap.setAttribute("aria-label", glAria);
+    draw();
+  });
+  pg.onThemeChange(() => {
+    draw();
+    if (glCtrl && glCtrl.ready) glCtrl.redraw();
+  });
   updateControlsVisibility();
   draw();
+  applyViewMode("2d");
 }
 
 export const PLAYGROUNDS = {

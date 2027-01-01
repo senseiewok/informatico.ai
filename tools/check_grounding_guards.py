@@ -204,7 +204,12 @@ def main() -> int:
         for where, s in verdict_strings(mod):
             if VERDICT.search(s) and not VERDICT_OK.search(s):
                 findings.append(f"VERDICT {path.relative_to(ROOT).as_posix()} {where}: {s!r}")
-    for js_path in (SOLVERS, ROOT / "src" / "modules" / "playgrounds-space.mjs"):
+    for js_path in (
+        SOLVERS,
+        ROOT / "src" / "modules" / "playgrounds-space.mjs",
+        ROOT / "src" / "modules" / "space-observatory.mjs",
+        ROOT / "src" / "modules" / "space-sim-data.mjs",
+    ):
         lab = js_path.read_text(encoding="utf-8")
         rel_js = js_path.relative_to(ROOT).as_posix()
         for start_idx, s in iter_js_string_literals(lab):

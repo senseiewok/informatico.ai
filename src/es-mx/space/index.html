@@ -289,10 +289,24 @@
       <div class="tp-space-flagship-copy">
         <p class="tp-latest-meta"><span class="tp-latest-section" data-en="S.01 · Flagship Monograph" data-es="S.01 · Monografía Insignia">S.01 · Monografía Insignia</span></p>
         <h2 id="space-flagship-heading" class="tp-space-flagship-title"><a href="radiation-collapse-spiral-ladder/" data-en="The Radiation Collapse Threshold and the √47 Spiral Ladder" data-es="El umbral del colapso de radiación y la escalera espiral de √47">El umbral del colapso de radiación y la escalera espiral de √47</a></h2>
-        <p class="tp-space-flagship-dek" data-en="When a cloud of pure light teeters between bouncing back out and collapsing into a black hole, its center winds along a logarithmic spiral governed by √47. Explore the stiffness curve, rungs 0–4, and the sonic-horizon pole in a live SVG observatory." data-es="Cuando una nube de radiación oscila entre dispersarse o colapsar en un agujero negro, su centro gira por una espiral logarítmica regida por √47. Explora la curva de rigidez, los peldaños 0–4 y el polo del horizonte sónico en un observatorio SVG vivo.">Cuando una nube de radiación oscila entre dispersarse o colapsar en un agujero negro, su centro gira por una espiral logarítmica regida por √47. Explora la curva de rigidez, los peldaños 0–4 y el polo del horizonte sónico en un observatorio SVG vivo.</p>
-        <p class="tp-space-flagship-cta"><a class="tp-cta tp-cta-primary" href="radiation-collapse-spiral-ladder/" data-en="Read monograph &amp; open SVG lab →" data-es="Leer monografía y abrir laboratorio SVG →">Leer monografía y abrir laboratorio SVG →</a></p>
+        <p class="tp-space-flagship-dek" data-en="When a cloud of pure light teeters between bouncing back out and collapsing into a black hole, its center winds along a logarithmic spiral governed by √47. Explore the stiffness curve, rungs 0–4, and the sonic-horizon pole in a live 2D SVG and 3D WebGL2 observatory." data-es="Cuando una nube de radiación oscila entre dispersarse o colapsar en un agujero negro, su centro gira por una espiral logarítmica regida por √47. Explora la curva de rigidez, los peldaños 0–4 y el polo del horizonte sónico en un observatorio vivo SVG 2D y WebGL2 3D.">Cuando una nube de radiación oscila entre dispersarse o colapsar en un agujero negro, su centro gira por una espiral logarítmica regida por √47. Explora la curva de rigidez, los peldaños 0–4 y el polo del horizonte sónico en un observatorio vivo SVG 2D y WebGL2 3D.</p>
+        <p class="tp-space-flagship-cta"><a class="tp-cta tp-cta-primary" href="radiation-collapse-spiral-ladder/" data-en="Read monograph &amp; open live lab →" data-es="Leer monografía y abrir laboratorio vivo →">Leer monografía y abrir laboratorio vivo →</a></p>
       </div>
-      <div class="tp-space-flagship-art">
+      <div class="tp-space-flagship-art" data-space-hero-stage data-space-view="2d">
+        <div class="tp-space-stage-bar" role="toolbar" aria-label="Controles del observatorio espacial" data-aria-en="Space observatory controls" data-aria-es="Controles del observatorio espacial">
+          <div class="tp-space-stage-group" role="group" aria-label="Selector de escena" data-aria-en="Scene selector" data-aria-es="Selector de escena">
+            <button type="button" class="tp-space-pill" data-space-scene="0" aria-pressed="true" data-en="√47 Collapse Spiral" data-es="Espiral √47">Espiral √47</button>
+            <button type="button" class="tp-space-pill" data-space-scene="1" aria-pressed="false" data-en="Dwarf-Halo Recoil" data-es="Retroceso de Halo">Retroceso de Halo</button>
+            <button type="button" class="tp-space-pill" data-space-scene="2" aria-pressed="false" data-en="Supernova Sky &amp; CMB" data-es="Supernovas y CMB">Supernovas y CMB</button>
+          </div>
+          <div class="tp-space-stage-group" role="group" aria-label="Modo de vista" data-aria-en="View mode" data-aria-es="Modo de vista">
+            <button type="button" class="tp-space-pill" data-space-view="3d" aria-pressed="false" data-en="3D View" data-es="Vista 3D">Vista 3D</button>
+            <button type="button" class="tp-space-pill" data-space-view="2d" aria-pressed="true" data-en="2D Diagram" data-es="Diagrama 2D">Diagrama 2D</button>
+            <button type="button" class="tp-space-pill" data-space-pause aria-pressed="false" data-en="Pause" data-es="Pausar">Pausar</button>
+            <button type="button" class="tp-space-pill" data-space-reset data-en="Reset" data-es="Reiniciar">Reiniciar</button>
+          </div>
+        </div>
+        <div class="tp-space-stage-stack">
       <svg class="tp-space-plate-svg" viewBox="0 0 760 320" role="img" aria-label="Diagrama esquemático de la espiral del núcleo estático de radiación, el horizonte sónico y = 3 y la escalera de peldaños." data-aria-en="Schematic illustration of the static radiation core spiral, the y = 3 sonic horizon, and the rung ladder." data-aria-es="Diagrama esquemático de la espiral del núcleo estático de radiación, el horizonte sónico y = 3 y la escalera de peldaños.">
         <rect x="0" y="0" width="760" height="320" class="tp-space-svg-bg"/>
         <rect x="18" y="18" width="356" height="284" class="tp-space-svg-panel"/>
@@ -325,7 +339,70 @@
         <text x="408" y="42" class="tp-space-svg-kicker" data-en="Sonic horizon y = 3" data-es="Horizonte sónico y = 3">Horizonte sónico y = 3</text>
         <text x="408" y="294" class="tp-space-svg-mono" data-en="Density limit: exp(8π/√47) ≈ 39.0947" data-es="Límite de densidad: exp(8π/√47) ≈ 39.0947">Límite de densidad: exp(8π/√47) ≈ 39.0947</text>
       </svg>
+          <div class="tp-space-gl-wrap" tabindex="0" role="region" aria-label="Observatorio espacial 3D interactivo. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar, Espacio para pausar." data-aria-en="Interactive 3D space observatory. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset, Space to pause." data-aria-es="Observatorio espacial 3D interactivo. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar, Espacio para pausar." hidden>
+            <canvas class="tp-space-gl-canvas" width="760" height="400"></canvas>
+          </div>
+        </div>
+        <p class="tp-space-stage-caption" role="status" aria-live="polite" data-en="Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed)." data-es="Diagrama SVG 2D determinista: espiral del núcleo estático 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) y razones Q_n hacia exp(8π/√47) ≈ 39.0947 (peldaños 2–4 sin revisión).">Diagrama SVG 2D determinista: espiral del núcleo estático 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) y razones Q_n hacia exp(8π/√47) ≈ 39.0947 (peldaños 2–4 sin revisión).</p>
       </div>
+    </section>
+
+    <section class="tp-space-film" aria-labelledby="space-film-heading">
+      <div class="tp-space-film-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Frontier Film in Production · Coming Soon" data-es="Documental de Frontera en Producción · Próximamente">Documental de Frontera en Producción · Próximamente</span></p>
+        <h2 class="tp-space-film-heading" id="space-film-heading" data-en="Seven Scales, One Continuous Cut" data-es="Siete Escalas, Un Solo Plano Continuo">Siete Escalas, Un Solo Plano Continuo</h2>
+        <p class="tp-space-film-dek" data-en="In production now: real Pantheon+ supernovae, 300k-particle dwarf-halo recoil simulations, quark-cloud cores, a Skyrmion knot, the √47 radiation-collapse spiral, and the Planck trace horizon." data-es="En producción ahora: supernovas reales Pantheon+, simulaciones de halo enano con 300 mil partículas, núcleos de materia de quarks, un nudo Skyrmion, la espiral √47 de colapso de radiación y el horizonte de traza de Planck.">En producción ahora: supernovas reales Pantheon+, simulaciones de halo enano con 300 mil partículas, núcleos de materia de quarks, un nudo Skyrmion, la espiral √47 de colapso de radiación y el horizonte de traza de Planck.</p>
+        <p class="tp-space-film-status" data-en="Dormant privacy-enhanced player slot — zero tracking requests before playback." data-es="Reproductor latente de privacidad mejorada — cero rastreo antes de reproducir.">Reproductor latente de privacidad mejorada — cero rastreo antes de reproducir.</p>
+      </div>
+      <figure class="tp-space-film-figure">
+        <div class="tp-film-facade" data-yt="" data-title-en="From the Sky Down to the Core: seven scales in one frontier film" data-title-es="Del Cielo Profundo al Núcleo: siete escalas en un documental de frontera">
+        <svg class="tp-space-film-svg" viewBox="0 0 640 360" role="img" aria-label="Póster de escala cósmica que recorre siete escalas anidadas desde 67 millones de posiciones celestes hasta el horizonte de Planck." data-aria-en="Cosmic scale poster preview spanning seven nested scales from 67 million sky positions to the Planck horizon." data-aria-es="Póster de escala cósmica que recorre siete escalas anidadas desde 67 millones de posiciones celestes hasta el horizonte de Planck.">
+          <rect x="0" y="0" width="640" height="360" class="tp-space-film-bg"/>
+          <line x1="28" y1="178" x2="612" y2="178" class="tp-space-film-axis"/>
+          <line x1="28" y1="68" x2="612" y2="68" class="tp-space-film-rule"/>
+          <line x1="28" y1="294" x2="612" y2="294" class="tp-space-film-rule"/>
+          <path d="M580.0,178.0 L577.9,168.8 L574.5,160.2 L569.8,152.5 L564.0,145.8 L557.4,140.3 L550.1,136.0 L542.4,133.0 L534.5,131.4 L526.6,131.0 L519.0,132.0 L511.8,134.1 L505.2,137.3 L499.3,141.4 L494.3,146.3 L490.2,151.9 L487.2,157.9 L485.2,164.1 L484.3,170.5 L484.5,176.8 L485.6,182.8 L487.7,188.4 L490.6,193.5 L494.2,197.9 L498.3,201.7 L502.9,204.6 L507.8,206.7 L512.9,207.9 L518.0,208.3 L523.0,207.8 L527.7,206.6 L532.0,204.7 L535.9,202.1 L539.3,199.1 L542.0,195.6 L544.1,191.8 L545.5,187.8 L546.2,183.7 L546.2,179.6 L545.6,175.7 L544.4,172.0 L542.7,168.7 L540.4,165.7 L537.8,163.2 L534.9,161.2 L531.8,159.8 L528.5,158.9 L525.2,158.5 L522.0,158.7 L518.9,159.4 L516.1,160.5 L513.5,162.1 L511.3,164.0 L509.4,166.2 L508.0,168.6 L507.0,171.2 L506.5,173.8 L506.4,176.4 L506.7,179.0 L507.4,181.4 L508.4,183.6 L509.8,185.6 L511.4,187.2 L513.3,188.6 L515.3,189.6 L517.4,190.2 L519.5,190.5 L521.6,190.5 L523.6,190.1 L525.4,189.4 L527.1,188.5 L528.6,187.3 L529.9,185.9 L530.8,184.4 L531.5,182.7 L532.0,181.0 L532.1,179.3 L531.9,177.7 L531.5,176.1 L530.9,174.7 L530.0,173.4 L529.0,172.3 L527.9,171.3 L526.6,170.7 L525.3,170.2 L523.9,169.9 L522.5,169.9 L521.2,170.1 L520.0,170.5 L518.9,171.1 L517.9,171.9 L517.1,172.7 L516.4,173.7 L515.9,174.7 L515.6,175.8 L515.5,176.9 L515.6,178.0 L515.8,179.0 L516.2,180.0 L516.7,180.8 L517.3,181.6 L518.1,182.2 L518.9,182.7 L519.7,183.0 L520.6,183.2 L521.5,183.2 L522.3,183.1 L523.1,182.9 L523.9,182.5 L524.5,182.1 L525.1,181.5" class="tp-space-film-spiral"/>
+        <circle cx="56" cy="178" r="38" class="tp-space-film-ring tp-space-film-ring-0"/>
+        <circle cx="56" cy="178" r="12.0" class="tp-space-film-core tp-space-film-core-0"/>
+        <text x="56" y="112" text-anchor="middle" class="tp-space-film-val">67M</text>
+        <text x="56" y="258" text-anchor="middle" class="tp-space-film-lbl" data-en="sky" data-es="cielo">cielo</text>
+        <circle cx="140" cy="178" r="34" class="tp-space-film-ring tp-space-film-ring-1"/>
+        <circle cx="140" cy="178" r="10.5" class="tp-space-film-core tp-space-film-core-1"/>
+        <text x="140" y="128" text-anchor="middle" class="tp-space-film-val">1,309</text>
+        <text x="140" y="244" text-anchor="middle" class="tp-space-film-lbl" data-en="SNe Ia" data-es="SNe Ia">SNe Ia</text>
+        <circle cx="224" cy="178" r="30" class="tp-space-film-ring tp-space-film-ring-2"/>
+        <circle cx="224" cy="178" r="9.0" class="tp-space-film-core tp-space-film-core-2"/>
+        <text x="224" y="112" text-anchor="middle" class="tp-space-film-val">300k</text>
+        <text x="224" y="258" text-anchor="middle" class="tp-space-film-lbl" data-en="halo" data-es="halo">halo</text>
+        <circle cx="308" cy="178" r="26" class="tp-space-film-ring tp-space-film-ring-3"/>
+        <circle cx="308" cy="178" r="7.5" class="tp-space-film-core tp-space-film-core-0"/>
+        <text x="308" y="128" text-anchor="middle" class="tp-space-film-val">quarks</text>
+        <text x="308" y="244" text-anchor="middle" class="tp-space-film-lbl" data-en="NS core" data-es="núcleo EN">núcleo EN</text>
+        <circle cx="392" cy="178" r="22" class="tp-space-film-ring tp-space-film-ring-4"/>
+        <circle cx="392" cy="178" r="6.0" class="tp-space-film-core tp-space-film-core-1"/>
+        <text x="392" y="112" text-anchor="middle" class="tp-space-film-val">knot</text>
+        <text x="392" y="258" text-anchor="middle" class="tp-space-film-lbl" data-en="Skyrmion" data-es="Skyrmion">Skyrmion</text>
+        <circle cx="476" cy="178" r="18" class="tp-space-film-ring tp-space-film-ring-5"/>
+        <circle cx="476" cy="178" r="4.5" class="tp-space-film-core tp-space-film-core-2"/>
+        <text x="476" y="128" text-anchor="middle" class="tp-space-film-val">√47</text>
+        <text x="476" y="244" text-anchor="middle" class="tp-space-film-lbl" data-en="spiral" data-es="espiral">espiral</text>
+        <circle cx="564" cy="178" r="14" class="tp-space-film-ring tp-space-film-ring-6"/>
+        <circle cx="564" cy="178" r="3.0" class="tp-space-film-core tp-space-film-core-0"/>
+        <text x="564" y="112" text-anchor="middle" class="tp-space-film-val">1.14 tP</text>
+        <text x="564" y="258" text-anchor="middle" class="tp-space-film-lbl" data-en="trace" data-es="traza">traza</text>
+          <text x="28" y="48" class="tp-space-film-kicker" data-en="FRONTIER FILM · SEVEN SCALES" data-es="DOCUMENTAL DE FRONTERA · SIETE ESCALAS">DOCUMENTAL DE FRONTERA · SIETE ESCALAS</text>
+          <text x="28" y="328" class="tp-space-film-caption" data-en="From the Sky Down to the Core" data-es="Del Cielo Profundo al Núcleo">Del Cielo Profundo al Núcleo</text>
+          <text x="612" y="328" text-anchor="end" class="tp-space-film-meta" data-en="Coming soon · Zero requests before play" data-es="Próximamente · Cero peticiones previas">Próximamente · Cero peticiones previas</text>
+        </svg>
+          <button type="button" class="tp-film-play" aria-describedby="film-privacy-space-cosmos" hidden>
+            <span class="tp-film-play-glyph" aria-hidden="true"></span>
+            <span class="tp-sr-only" data-en="Play frontier film preview" data-es="Reproducir adelanto del documental">Reproducir adelanto del documental</span>
+          </button>
+        </div>
+        <figcaption class="tp-space-film-figcap">
+          <span class="tp-film-privacy" id="film-privacy-space-cosmos" data-en="Nothing from the video host loads until you press play." data-es="No se carga nada del servidor de video hasta que oprimas reproducir." hidden>No se carga nada del servidor de video hasta que oprimas reproducir.</span>
+        </figcaption>
+      </figure>
     </section>
 
       <section class="tp-space-group" aria-labelledby="space-orbits">

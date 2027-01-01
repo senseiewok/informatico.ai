@@ -25,6 +25,8 @@ MONOGRAPH_SLUG = "radiation-collapse-spiral-ladder"
 MONOGRAPH_PATH = f"space/{MONOGRAPH_SLUG}/"
 MONOGRAPH_DATE = "2027-01-01"
 MONOGRAPH_MODIFIED = "2027-01-01"
+# Populate with an 11-character video ID once uploaded to activate click-to-play playback via film-facade.mjs.
+SPACE_FILM_YT_ID = ""
 
 MONOGRAPH_SEO = (
     "Radiation Collapse & the √47 Spiral Ladder | Informatico.ai",
@@ -284,6 +286,89 @@ def render_hero_spiral_svg(lang: str = "en") -> str:
       </svg>"""
 
 
+def render_space_film_poster_svg(lang: str = "en") -> str:
+    """Deterministic inline SVG cosmic scale poster (7 nested physical scales)."""
+    es = lang == "es"
+    aria_en = "Cosmic scale poster preview spanning seven nested scales from 67 million sky positions to the Planck horizon."
+    aria_es = "Póster de escala cósmica que recorre siete escalas anidadas desde 67 millones de posiciones celestes hasta el horizonte de Planck."
+    aria = aria_es if es else aria_en
+    spiral_d = _spiral_points(522, 178, 58, 0.24, 1.7139, 10.5, 110)
+    scales = [
+        (56, "67M", "sky", "cielo"),
+        (140, "1,309", "SNe Ia", "SNe Ia"),
+        (224, "300k", "halo", "halo"),
+        (308, "quarks", "NS core", "núcleo EN"),
+        (392, "knot", "Skyrmion", "Skyrmion"),
+        (476, "√47", "spiral", "espiral"),
+        (564, "1.14 tP", "trace", "traza"),
+    ]
+    nodes = []
+    for idx, (cx, top_lbl, en_sub, es_sub) in enumerate(scales):
+        r = 38 - idx * 4
+        nodes.append(
+            f'        <circle cx="{cx}" cy="178" r="{r}" class="tp-space-film-ring tp-space-film-ring-{idx}"/>'
+        )
+        nodes.append(
+            f'        <circle cx="{cx}" cy="178" r="{max(3, 12 - idx * 1.5):.1f}" class="tp-space-film-core tp-space-film-core-{idx % 3}"/>'
+        )
+        nodes.append(
+            f'        <text x="{cx}" y="{112 + (idx % 2) * 16}" text-anchor="middle" class="tp-space-film-val">{B.esc(top_lbl)}</text>'
+        )
+        nodes.append(
+            f'        <text x="{cx}" y="{258 - (idx % 2) * 14}" text-anchor="middle" class="tp-space-film-lbl" data-en="{B.esc(en_sub)}" data-es="{B.esc(es_sub)}">{B.esc(en_sub)}</text>'
+        )
+    kicker_en, kicker_es = "FRONTIER FILM · SEVEN SCALES", "DOCUMENTAL DE FRONTERA · SIETE ESCALAS"
+    title_en, title_es = "From the Sky Down to the Core", "Del Cielo Profundo al Núcleo"
+    sub_en = "Coming soon · Zero requests before play"
+    sub_es = "Próximamente · Cero peticiones previas"
+    return f"""        <svg class="tp-space-film-svg" viewBox="0 0 640 360" role="img" aria-label="{B.esc(aria)}" data-aria-en="{B.esc(aria_en)}" data-aria-es="{B.esc(aria_es)}">
+          <rect x="0" y="0" width="640" height="360" class="tp-space-film-bg"/>
+          <line x1="28" y1="178" x2="612" y2="178" class="tp-space-film-axis"/>
+          <line x1="28" y1="68" x2="612" y2="68" class="tp-space-film-rule"/>
+          <line x1="28" y1="294" x2="612" y2="294" class="tp-space-film-rule"/>
+          <path d="{spiral_d}" class="tp-space-film-spiral"/>
+{chr(10).join(nodes)}
+          <text x="28" y="48" class="tp-space-film-kicker" data-en="{B.esc(kicker_en)}" data-es="{B.esc(kicker_es)}">{B.esc(kicker_en)}</text>
+          <text x="28" y="328" class="tp-space-film-caption" data-en="{B.esc(title_en)}" data-es="{B.esc(title_es)}">{B.esc(title_en)}</text>
+          <text x="612" y="328" text-anchor="end" class="tp-space-film-meta" data-en="{B.esc(sub_en)}" data-es="{B.esc(sub_es)}">{B.esc(sub_en)}</text>
+        </svg>"""
+
+
+def render_space_film_card(lang: str = "en") -> str:
+    """Dormant zero-tracking click-to-play film premiere showcase card."""
+    yt_id = SPACE_FILM_YT_ID.strip()
+    if yt_id and not B.YOUTUBE_ID_RE.fullmatch(yt_id):
+        raise ValueError(f"SPACE_FILM_YT_ID must be empty or 11 characters, got {yt_id!r}")
+    frame_en = "From the Sky Down to the Core: seven scales in one frontier film"
+    frame_es = "Del Cielo Profundo al Núcleo: siete escalas en un documental de frontera"
+    play_en = "Play frontier film preview"
+    play_es = "Reproducir adelanto del documental"
+    priv_en = "Nothing from the video host loads until you press play."
+    priv_es = "No se carga nada del servidor de video hasta que oprimas reproducir."
+    note_en = "In production now: real Pantheon+ supernovae, 300k-particle dwarf-halo recoil simulations, quark-cloud cores, a Skyrmion knot, the √47 radiation-collapse spiral, and the Planck trace horizon."
+    note_es = "En producción ahora: supernovas reales Pantheon+, simulaciones de halo enano con 300 mil partículas, núcleos de materia de quarks, un nudo Skyrmion, la espiral √47 de colapso de radiación y el horizonte de traza de Planck."
+    return f"""    <section class="tp-space-film" aria-labelledby="space-film-heading">
+      <div class="tp-space-film-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Frontier Film in Production · Coming Soon" data-es="Documental de Frontera en Producción · Próximamente">Frontier Film in Production · Coming Soon</span></p>
+        {_bi("h2", "Seven Scales, One Continuous Cut", "Siete Escalas, Un Solo Plano Continuo", "tp-space-film-heading", 'id="space-film-heading"')}
+        {_bi("p", note_en, note_es, "tp-space-film-dek")}
+        <p class="tp-space-film-status" data-en="Dormant privacy-enhanced player slot — zero tracking requests before playback." data-es="Reproductor latente de privacidad mejorada — cero rastreo antes de reproducir.">Dormant privacy-enhanced player slot — zero tracking requests before playback.</p>
+      </div>
+      <figure class="tp-space-film-figure">
+        <div class="tp-film-facade" data-yt="{B.esc(yt_id)}" data-title-en="{B.esc(frame_en)}" data-title-es="{B.esc(frame_es)}">
+{render_space_film_poster_svg(lang)}
+          <button type="button" class="tp-film-play" aria-describedby="film-privacy-space-cosmos" hidden>
+            <span class="tp-film-play-glyph" aria-hidden="true"></span>
+            <span class="tp-sr-only" data-en="{B.esc(play_en)}" data-es="{B.esc(play_es)}">{B.esc(play_en)}</span>
+          </button>
+        </div>
+        <figcaption class="tp-space-film-figcap">
+          <span class="tp-film-privacy" id="film-privacy-space-cosmos" data-en="{B.esc(priv_en)}" data-es="{B.esc(priv_es)}" hidden>{B.esc(priv_en)}</span>
+        </figcaption>
+      </figure>
+    </section>"""
+
+
 def render_space_hub(catalog: dict, lang: str = "en") -> str:
     rel = ".."
     es = lang == "es"
@@ -336,13 +421,34 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
       <div class="tp-space-flagship-copy">
         <p class="tp-latest-meta"><span class="tp-latest-section" data-en="S.01 · Flagship Monograph" data-es="S.01 · Monografía Insignia">S.01 · Flagship Monograph</span></p>
         <h2 id="space-flagship-heading" class="tp-space-flagship-title"><a href="{MONOGRAPH_SLUG}/" data-en="The Radiation Collapse Threshold and the √47 Spiral Ladder" data-es="El umbral del colapso de radiación y la escalera espiral de √47">The Radiation Collapse Threshold and the √47 Spiral Ladder</a></h2>
-        {_bi("p", "When a cloud of pure light teeters between bouncing back out and collapsing into a black hole, its center winds along a logarithmic spiral governed by √47. Explore the stiffness curve, rungs 0–4, and the sonic-horizon pole in a live SVG observatory.", "Cuando una nube de radiación oscila entre dispersarse o colapsar en un agujero negro, su centro gira por una espiral logarítmica regida por √47. Explora la curva de rigidez, los peldaños 0–4 y el polo del horizonte sónico en un observatorio SVG vivo.", "tp-space-flagship-dek")}
-        <p class="tp-space-flagship-cta"><a class="tp-cta tp-cta-primary" href="{MONOGRAPH_SLUG}/" data-en="Read monograph &amp; open SVG lab →" data-es="Leer monografía y abrir laboratorio SVG →">Read monograph &amp; open SVG lab →</a></p>
+        {_bi("p", "When a cloud of pure light teeters between bouncing back out and collapsing into a black hole, its center winds along a logarithmic spiral governed by √47. Explore the stiffness curve, rungs 0–4, and the sonic-horizon pole in a live 2D SVG and 3D WebGL2 observatory.", "Cuando una nube de radiación oscila entre dispersarse o colapsar en un agujero negro, su centro gira por una espiral logarítmica regida por √47. Explora la curva de rigidez, los peldaños 0–4 y el polo del horizonte sónico en un observatorio vivo SVG 2D y WebGL2 3D.", "tp-space-flagship-dek")}
+        <p class="tp-space-flagship-cta"><a class="tp-cta tp-cta-primary" href="{MONOGRAPH_SLUG}/" data-en="Read monograph &amp; open live lab →" data-es="Leer monografía y abrir laboratorio vivo →">Read monograph &amp; open live lab →</a></p>
       </div>
-      <div class="tp-space-flagship-art">
+      <div class="tp-space-flagship-art" data-space-hero-stage data-space-view="2d">
+        <div class="tp-space-stage-bar" role="toolbar" aria-label="Space observatory controls" data-aria-en="Space observatory controls" data-aria-es="Controles del observatorio espacial">
+          <div class="tp-space-stage-group" role="group" aria-label="Scene selector" data-aria-en="Scene selector" data-aria-es="Selector de escena">
+            <button type="button" class="tp-space-pill" data-space-scene="0" aria-pressed="true" data-en="√47 Collapse Spiral" data-es="Espiral √47">√47 Collapse Spiral</button>
+            <button type="button" class="tp-space-pill" data-space-scene="1" aria-pressed="false" data-en="Dwarf-Halo Recoil" data-es="Retroceso de Halo">Dwarf-Halo Recoil</button>
+            <button type="button" class="tp-space-pill" data-space-scene="2" aria-pressed="false" data-en="Supernova Sky &amp; CMB" data-es="Supernovas y CMB">Supernova Sky &amp; CMB</button>
+          </div>
+          <div class="tp-space-stage-group" role="group" aria-label="View mode" data-aria-en="View mode" data-aria-es="Modo de vista">
+            <button type="button" class="tp-space-pill" data-space-view="3d" aria-pressed="false" data-en="3D View" data-es="Vista 3D">3D View</button>
+            <button type="button" class="tp-space-pill" data-space-view="2d" aria-pressed="true" data-en="2D Diagram" data-es="Diagrama 2D">2D Diagram</button>
+            <button type="button" class="tp-space-pill" data-space-pause aria-pressed="false" data-en="Pause" data-es="Pausar">Pause</button>
+            <button type="button" class="tp-space-pill" data-space-reset data-en="Reset" data-es="Reiniciar">Reset</button>
+          </div>
+        </div>
+        <div class="tp-space-stage-stack">
 {render_hero_spiral_svg(lang)}
+          <div class="tp-space-gl-wrap" tabindex="0" role="region" aria-label="Interactive 3D space observatory. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset, Space to pause." data-aria-en="Interactive 3D space observatory. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset, Space to pause." data-aria-es="Observatorio espacial 3D interactivo. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar, Espacio para pausar." hidden>
+            <canvas class="tp-space-gl-canvas" width="760" height="400"></canvas>
+          </div>
+        </div>
+        <p class="tp-space-stage-caption" role="status" aria-live="polite" data-en="Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed)." data-es="Diagrama SVG 2D determinista: espiral del núcleo estático 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) y razones Q_n hacia exp(8π/√47) ≈ 39.0947 (peldaños 2–4 sin revisión).">Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed).</p>
       </div>
     </section>
+
+{render_space_film_card(lang)}
 
 {render_group("orbits", "Orbits, Atmospheres & Earth Observation", "Órbitas, Atmósferas y Observación Terrestre")}
 {render_group("gravity", "Relativistic Clocks & Horizons", "Relojes Relativistas y Horizontes")}
@@ -457,6 +563,7 @@ def render_monograph(catalog: dict, lang: str = "en") -> str:
           </div>
           <div class="tp-pg-bar" role="toolbar" aria-label="Interactive controls" data-aria-en="Interactive controls" data-aria-es="Controles interactivos"></div>
           <p class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p class="tp-space-pg-note" data-en="3D Metric &amp; Sonic Cone view renders the conformal gravitational funnel (2Gm/(rc^2) → 3/7), photon sphere ring, tilting acoustic sonic cone (tan α = √k), and Rung 1–4 velocity-zero shells directly in WebGL2; glow colors are schematic." data-es="La vista Métrica 3D y Cono Sónico dibuja en WebGL2 el embudo gravitacional conforme (2Gm/(rc^2) → 3/7), el anillo de fotones, el cono sónico (tan α = √k) y las capas de cero velocidad de los peldaños 1–4; los colores de brillo son esquemáticos.">3D Metric &amp; Sonic Cone view renders the conformal gravitational funnel (2Gm/(rc^2) → 3/7), photon sphere ring, tilting acoustic sonic cone (tan α = √k), and Rung 1–4 velocity-zero shells directly in WebGL2; glow colors are schematic.</p>
         </section>
 
         <section class="tp-prose" aria-labelledby="derivation-heading">

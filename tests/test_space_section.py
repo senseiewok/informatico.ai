@@ -213,6 +213,94 @@ class SpaceSectionTests(unittest.TestCase):
         import check_folio_citations as cfc  # noqa: E402
         self.assertTrue(any(f.get("id") == "S.01" for f in cfc.load_informatico_folios()))
 
+    def test_webgl2_observatory_csp_sim_data_and_dormant_film_card(self) -> None:
+        # 1. Zero .bin / .f32 binary sidecar files under src/
+        self.assertEqual(list(SRC.rglob("*.bin")), [])
+        self.assertEqual(list(SRC.rglob("*.f32")), [])
+
+        # 2. Static CSP / architecture contracts on space-observatory.mjs & space-sim-data.mjs
+        obs_src = (SRC / "modules" / "space-observatory.mjs").read_text(encoding="utf-8")
+        data_src = (SRC / "modules" / "space-sim-data.mjs").read_text(encoding="utf-8")
+        pg_src = (SRC / "modules" / "playgrounds-space.mjs").read_text(encoding="utf-8")
+        forbidden_dom = re.compile(
+            r"\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|\.style\.|\bstyle=|\beval\s*\(|new\s+Function\b|"
+            r"\bnew\s+Worker\b|trustedTypes\.createPolicy|\bdata:|\bblob:"
+        )
+        for name, txt in (("space-observatory.mjs", obs_src), ("space-sim-data.mjs", data_src), ("playgrounds-space.mjs", pg_src)):
+            self.assertIsNone(forbidden_dom.search(txt), name)
+        for name, txt in (("space-observatory.mjs", obs_src), ("space-sim-data.mjs", data_src)):
+            self.assertNotIn("NaN", txt, name)
+            self.assertNotIn("Infinity", txt, name)
+
+        for needle in (
+            "#version 300 es",
+            "layout(std140) uniform SpaceState",
+            "drawArraysInstanced",
+            "vertexAttribDivisor",
+            "checkFramebufferStatus",
+            "FRAMEBUFFER_COMPLETE",
+            "webglcontextlost",
+            "preventDefault()",
+            "webglcontextrestored",
+            "cloneNode(false)",
+            "prefers-reduced-motion: reduce",
+            "visibilitychange",
+            "IntersectionObserver",
+            "function destroy()",
+            "val > 3600",
+        ):
+            self.assertIn(needle, obs_src, needle)
+
+        # 3. Real SHA-256-documented datasets in space-sim-data.mjs
+        if shutil.which("node") is not None:
+            mod_uri = (SRC / "modules" / "space-sim-data.mjs").resolve().as_uri()
+            script = (
+                f'import {{ SIM_PROVENANCE, SPIRAL_RUNGS, HALO_RECOIL_SUBSET, PANTHEON_SKY_SUBSET }} from {json.dumps(mod_uri)};'
+                'const fin = (arr) => arr.every(Number.isFinite);'
+                'console.log(JSON.stringify({'
+                'rungs: SPIRAL_RUNGS.rungs.length,'
+                'spiralFin: fin(SPIRAL_RUNGS.points) && fin(SPIRAL_RUNGS.outerOdeRegular) && fin(SPIRAL_RUNGS.outerOdeIrregular),'
+                'haloN: HALO_RECOIL_SUBSET.meta.particleCount,'
+                'haloLen: HALO_RECOIL_SUBSET.positions.length,'
+                'haloVelLen: HALO_RECOIL_SUBSET.velocities.length,'
+                'haloFin: fin(HALO_RECOIL_SUBSET.positions) && fin(HALO_RECOIL_SUBSET.velocities),'
+                'snN: PANTHEON_SKY_SUBSET.meta.subsetCount,'
+                'snLen: PANTHEON_SKY_SUBSET.stars.length,'
+                'snFin: fin(PANTHEON_SKY_SUBSET.stars),'
+                'cmbZ: PANTHEON_SKY_SUBSET.cmbShellZ,'
+                'hasSha: SIM_PROVENANCE.assets.pantheonSkyCatalog.sha256.length === 64'
+                ' && SIM_PROVENANCE.assets.haloRecoilModel.sha256.length === 64'
+                ' && SIM_PROVENANCE.assets.spiralVerifier.sha256.length === 64,'
+                '}));'
+            )
+            res = subprocess.run(["node", "--input-type=module", "-e", script], capture_output=True, text=True, encoding="utf-8", check=True)
+            info = json.loads(res.stdout)
+            self.assertEqual(info["rungs"], 5)
+            self.assertEqual(info["haloN"], 480)
+            self.assertEqual(info["haloLen"], 480 * 4)
+            self.assertEqual(info["haloVelLen"], 480 * 4)
+            self.assertEqual(info["snN"], 360)
+            self.assertEqual(info["snLen"], 360 * 4)
+            self.assertEqual(info["cmbZ"], 1090)
+            self.assertTrue(info["spiralFin"] and info["haloFin"] and info["snFin"] and info["hasSha"])
+
+        # 4. Dormant zero-tracking film facade & hero stage on both /space/ hubs
+        for rel in ("space/index.html", "es-mx/space/index.html"):
+            html = (SRC / rel).read_text(encoding="utf-8")
+            low = html.lower()
+            self.assertIn("data-space-hero-stage", html, rel)
+            self.assertIn('class="tp-film-facade" data-yt=""', html, rel)
+            self.assertIn('class="tp-film-play" aria-describedby="film-privacy-space-cosmos" hidden', html, rel)
+            self.assertIn('class="tp-film-privacy" id="film-privacy-space-cosmos"', html, rel)
+            for banned in ("youtube", "youtube-nocookie", "ytimg", "<iframe", "preconnect", "dns-prefetch", "srcdoc"):
+                self.assertNotIn(banned, low, f"{rel}: {banned}")
+
+        # 5. S.01 keeps data-playground-mode="svg" and exposes 3D view toggle
+        mono_en = (SRC / "space" / space_builder.MONOGRAPH_SLUG / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-playground-mode="svg"', mono_en)
+        self.assertIn("3D Metric & Sonic Cone", pg_src)
+        self.assertIn("2D Exact Charts", pg_src)
+
 
 if __name__ == "__main__":
     unittest.main()
