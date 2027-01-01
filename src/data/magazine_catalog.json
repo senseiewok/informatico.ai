@@ -6211,9 +6211,9 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.5",
         "status_badge": "REDATED REV 1.5",
-        "primary_kernel": "skills/math/m01/verify_m01_modularity_genus.py",
-        "kernel_verdict": "Checked against stdlib Fermat exponent & Shimura genus script",
-        "kernel_verdict_es": "Comprobado con el script stdlib de exponentes de Fermat y género de Shimura",
+        "primary_kernel": "tools/folios/math/m01.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "colophon": {
           "identifier": "M.01 · Modularity & Counting",
           "kernels": "FLT · Taylor-Wiles R=T · #3-SAT sparsification",
@@ -6239,10 +6239,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Frey Curve & Semistability): For odd prime p ≥ 5 with primitive a^p + b^p = c^p normalized so 2 | b and a ≡ -1 (mod 4), Frey's semistable curve E/Q has minimal discriminant Δ_E = 2^(-8)(abc)^(2p). Fermat descent covers d = 4 and Euler's cubic descent covers p = 3.",
-          "Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p representation ρ_{E,p} is modular, it arises at level N = 2. Modularity comes from Wiles and Taylor–Wiles (Stage 3).",
-          "Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary primes Q_N balance generators and relations across R and T. The p = 3 <-> p = 5 switch is Wiles's argument (Wiles 1995). Barrier heights 8.39 and 3.59 are illustrative model values, not paper quantities.",
-          "Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into S_2(Γ_0(2)), where Shimura's genus formula gives dim S_2(Γ_0(2)) = 0; nonzero forms start at N = 11."
+          "Stage 1 (Frey Curve & Semistability): For odd prime p ≥ 5 with primitive a^p + b^p = c^p normalized so 2 | b and a ≡ -1 (mod 4), Frey's semistable curve E/Q has minimal discriminant Δ_E = 2^(-8)(abc)^(2p). Classical descent covers d = 4 and p = 3.",
+          "Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p Galois representation ρ_{E,p} is modular, it arises at level N = 2. Modularity comes from Wiles and Taylor–Wiles (Stage 3).",
+          "Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary primes Q_N balance generators and relations across R and T. The p = 3 <-> p = 5 switch is Wiles's own argument (Wiles 1995). Barrier heights 8.39 and 3.59 are illustrative model values, not paper quantities.",
+          "Stage 4 (Cusp Form Contradiction): Sends ρ_{E,p} into S_2(Γ_0(2)), where Shimura's genus formula gives dim S_2(Γ_0(2)) = 0; nonzero forms start at N = 11."
         ],
         "readouts": [
           {
@@ -6283,9 +6283,9 @@
           "name": "formal-math-modularity",
           "description": "AI-agnostic formal mathematics skill for Fermat exponent reduction, Taylor-Wiles modularity lifting (R=T), Shimura weight-2 cusp-space dimension dim S_2(Gamma_0(N)), and worst-case #3-SAT sparsification.",
           "rules": [
-            "Separate p = 2 (Pythagorean 3^2 + 4^2 = 5^2), d = 4 (Fermat descent), and p = 3 (cubic descent; 16 does not divide 2^3 when 2 || b) from odd primes p >= 5 normalized with gcd(a,b,c)=1, 2 | b, a == -1 (mod 4), where Frey curve semistability gives minimal discriminant 2^(-8)(abc)^(2p).",
-            "Compute dim S_2(Gamma_0(N)) via Shimura genus 1 + mu(N)/12 - nu_2(N)/4 - nu_3(N)/3 - nu_inf(N)/2, giving 0 at Ribet target level N = 2 and 1 first at N = 11.",
-            "Treat s_3 in the Impagliazzo-Paturi-Zane sparsification bound 2^(s_3 * n) as a worst-case constant; the random 3-SAT threshold alpha_c = 4.26 plays no role in ETH."
+            "Separate p = 2 (Pythagorean 3^2 + 4^2 = 5^2), d = 4 (Fermat descent), and p = 3 (cubic descent; 16 does not divide 2^3 when 2 || b). For odd primes p >= 5 under gcd(a,b,c)=1, 2 | b, a == -1 (mod 4), Frey's semistable curve has minimal discriminant 2^(-8)(abc)^(2p).",
+            "Compute dim S_2(Gamma_0(N)) via Shimura genus 1 + mu(N)/12 - nu_2(N)/4 - nu_3(N)/3 - nu_inf(N)/2. It gives 0 at level N = 2 and 1 first at N = 11.",
+            "Treat s_3 in the Impagliazzo-Paturi-Zane bound 2^(s_3 * n) as a worst-case constant; the random 3-SAT threshold alpha_c = 4.26 plays no role in ETH."
           ]
         },
         "revisions": [
@@ -6330,8 +6330,8 @@
         "governing_law_latex": "a^p + b^p = c^p \\;(p \\ge 3) \\;\\Longrightarrow\\; R_{\\mathbb{Q}} \\cong \\mathbb{T}_{\\mathbb{Q}}, \\\\ \\dim\\,S_2(\\Gamma_0(2)) = 0",
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "12 MIN READ",
-        "word_count": "3,100 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,750 WORDS",
         "scite": {
           "doi": "10.2307/2118559",
           "fetched_on": "2026-11-30",

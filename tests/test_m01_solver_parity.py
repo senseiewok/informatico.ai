@@ -312,7 +312,9 @@ console.log(JSON.stringify(out));
         self.assertEqual(m01.FOLIO["date_published"], "2026-10-18")
         self.assertEqual(m01.FOLIO["current_edition"], "REV 1.5")
         self.assertEqual(m01.FOLIO["date_redated"], "2026-11-14")
-        self.assertEqual(m01.FOLIO["primary_kernel"], "skills/math/m01/verify_m01_modularity_genus.py")
+        self.assertEqual(m01.FOLIO["primary_kernel"], "tools/folios/math/m01.py")
+        self.assertEqual(m01.FOLIO["kernel_verdict"], "Not independently verified")
+        self.assertEqual(m01.FOLIO["kernel_verdict_es"], "Sin verificación independiente")
         self.assertTrue(VERIFIER.is_file())
         self.assertTrue(CHECKER_TXT.is_file())
         self.assertEqual(m01.PLATE_CAPTION["alt"], PLATE_ALTS["m01"])
@@ -374,15 +376,19 @@ console.log(JSON.stringify(out));
         self.assertIn("verify_m01_modularity_genus.py", skill_txt)
         self.assertNotIn("No script in this repository recomputes them yet", skill_txt)
 
-        en_paras = re.findall(r"<p[^>]*>(.*?)</p>", en_html, re.S)
-        es_paras = re.findall(r"<p[^>]*>(.*?)</p>", es_html, re.S)
+        en_clean = re.sub(r"<(script|style|svg|pre|math)\b.*?</\1>", " ", en_html, flags=re.S)
+        es_clean = re.sub(r"<(script|style|svg|pre|math)\b.*?</\1>", " ", es_html, flags=re.S)
+        en_paras = re.findall(r"<p\b[^>]*>(.*?)</p>", en_clean, re.S)
+        es_paras = re.findall(r"<p\b[^>]*>(.*?)</p>", es_clean, re.S)
         en_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in en_paras)
         es_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in es_paras)
-        # Improve mode: strictly shorter than pre-run baselines (4,058 EN / 4,035 ES) and >= 2,700 floor
+        # <p\b> boundary and <pre>/<svg> stripping prevent non-prose blocks from inflating en_words
+        self.assertLess(en_words, sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in re.findall(r"<p[^>]*>(.*?)</p>", en_html, re.S)))
+        # Improve mode: strictly shorter than pre-run <p\b> baselines (2,889 EN / 2,903 ES) and >= 2,700 floor
         self.assertGreaterEqual(en_words, 2700)
-        self.assertLess(en_words, 4058, f"EN <p> words ({en_words}) must be strictly shorter than 4,058")
+        self.assertLess(en_words, 2889, f"EN <p> words ({en_words}) must be strictly shorter than 2,889")
         self.assertGreaterEqual(es_words, 2700)
-        self.assertLess(es_words, 4035, f"ES <p> words ({es_words}) must be strictly shorter than 4,035")
+        self.assertLess(es_words, 2903, f"ES <p> words ({es_words}) must be strictly shorter than 2,903")
         self.assertGreaterEqual(len(en_paras), 52)
         self.assertGreaterEqual(len(es_paras), 52)
 
