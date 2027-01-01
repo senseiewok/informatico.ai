@@ -7812,16 +7812,16 @@
     "year": 2022
   },
   "scite:10.1098/rspa.1964.0151": {
-    "citing_publications": 3324,
+    "citing_publications": 3703,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2027-01-01",
     "found": true,
     "journal": "Proceedings of the Royal Society of London a Mathematical and Physical Sciences",
-    "mentioning": 677,
+    "mentioning": 707,
     "retracted": false,
-    "supporting": 14,
+    "supporting": 15,
     "title": "Disintegration of water drops in an electric field",
-    "total_smart_citations": 705,
+    "total_smart_citations": 736,
     "unclassified": 14,
     "year": 1964
   },

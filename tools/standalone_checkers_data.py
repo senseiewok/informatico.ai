@@ -772,6 +772,17 @@ CHECKERS: dict[str, dict] = {
             ("normal-incidence air–TiO₂ Fresnel reflectance F_0", "0.18", "default_summary.fresnel_air_tio2_f0", "{:.2f}"),
         ],
     },
+    "skills/physics/p09/verify_p09_taylor_cone.py": {
+        "title": 'Electrohydrodynamic Taylor Cones (49.3°), Rayleigh Fission Limits & Precision Monodisperse Aerosol Jet Physics',
+        "page": "physics/p09/",
+        "expected": [
+            ("Taylor equilibrium half-angle (°)", "49.29", "taylor_half_angle_deg", "{:.2f}"),
+            ("external polar root θ_0 (°)", "130.7099", "taylor_theta0_deg", "{:.4f}"),
+            ("bare Gañán-Calvo water scale at 1.20 μL/min, 0.45 S/m (μm)", "0.36", "bare_ganan_calvo_water_um", "{:.2f}"),
+            ("Rayleigh charge limit at d = 2.42 μm (C)", "2.67e-14", "rayleigh_limit_c_at_2p42um", "{:.2e}"),
+            ("water charge relaxation time τ_e at 0.45 S/m (ns)", "1.57", "tau_e_ns_at_k045", "{:.2f}"),
+        ],
+    },
     "skills/physics/p10/verify_p10_haldane_chern.py": {
         "title": 'Topological Photonics, Haldane–Raghu Photonic Chern Insulators, Berry Curvature & Backscatter-Free Chiral Edge Waveguides',
         "page": "physics/p10/",

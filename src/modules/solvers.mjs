@@ -6776,19 +6776,74 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "p09") {
+        // Folio P.09: Taylor 49.29° cone, Gañán-Calvo rescaling & assumed Rayleigh ratio
+        // (checked by skills/physics/p09/verify_p09_taylor_cone.py).
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
         const qFlow = v0;
         const kCond = v1;
         if (atpOut) atpOut.textContent = `Q = ${qFlow.toFixed(2)} μL/min`;
         if (vmOut) vmOut.textContent = `K = ${kCond.toFixed(2)} S/m`;
-        if (inlineAtp) inlineAtp.textContent = `Q = ${qFlow.toFixed(2)} μL/min`;
+        if (inlineAtp) {
+          inlineAtp.textContent = `Q = ${qFlow.toFixed(2)} μL/min`;
+          inlineAtp.setAttribute("aria-valuenow", qFlow.toFixed(2));
+          inlineAtp.setAttribute(
+            "aria-valuetext",
+            isEs ? `Caudal volumétrico Q = ${qFlow.toFixed(2)} μL/min` : `Liquid volumetric flow rate Q = ${qFlow.toFixed(2)} μL/min`
+          );
+        }
         // 2.42 μm is a fixed reference at Q = 1.20 μL/min, K = 0.45 S/m, rescaled by the Gañán-Calvo exponents.
         const dDrop = 2.42 * Math.pow(qFlow / 1.20, 0.5) * Math.pow(0.45 / Math.max(0.04, kCond), 1 / 6);
         const qRatio = 0.68; // assumed, not computed
         const inWindow = dDrop >= 1.5 && dDrop <= 3.5;
-        if (effOut) effOut.textContent = `49.29° (P_{1/2} Zero)`;
-        if (ratioOut) ratioOut.textContent = `${dDrop.toFixed(2)} μm (${Math.abs(qFlow - 1.20) < 1e-9 && Math.abs(kCond - 0.45) < 1e-9 ? "fixed reference, " : ""}${inWindow ? "in" : "outside"} 1.5–3.5 μm window)`;
-        if (outR2) outR2.textContent = `${qRatio.toFixed(2)} (assumed, not computed)`;
-        if (statusOut) statusOut.textContent = inWindow ? "INSIDE MODEL WINDOW" : "OUTSIDE MODEL WINDOW";
+        const atRef = Math.abs(qFlow - 1.20) < 1e-9 && Math.abs(kCond - 0.45) < 1e-9;
+        if (effOut) effOut.textContent = isEs ? `49.29° (cero de P_{1/2})` : `49.29° (P_{1/2} Zero)`;
+        if (ratioOut) {
+          ratioOut.textContent = isEs
+            ? `${dDrop.toFixed(2)} μm (${atRef ? "referencia fija, " : ""}${inWindow ? "en" : "fuera de"} ventana 1.5–3.5 μm)`
+            : `${dDrop.toFixed(2)} μm (${atRef ? "fixed reference, " : ""}${inWindow ? "in" : "outside"} 1.5–3.5 μm window)`;
+        }
+        if (outR2) {
+          outR2.textContent = isEs
+            ? `${qRatio.toFixed(2)} (supuesta, sin calcular)`
+            : `${qRatio.toFixed(2)} (assumed, not computed)`;
+        }
+        if (statusOut) {
+          statusOut.textContent = isEs
+            ? (inWindow ? "DENTRO DE LA VENTANA DEL MODELO" : "FUERA DE LA VENTANA DEL MODELO")
+            : (inWindow ? "INSIDE MODEL WINDOW" : "OUTSIDE MODEL WINDOW");
+        }
+        const statusBox = findEl("out-status-box");
+        if (statusBox) statusBox.setAttribute("data-alert", inWindow ? "false" : "true");
+        // Live-sync Plate P.09-A along quadratic Bézier M 380 165 Q 485 115 625 58
+        // calibrated so d = 1.5 μm -> y = 136 (t = 0.284342) and d = 3.5 μm -> y = 92 (t = 0.696058).
+        const opDot = findEl("tp-p09-op-dot");
+        if (opDot) {
+          const tLow = 0.284342;
+          const tHigh = 0.696058;
+          const t = Math.min(1.0, Math.max(0.0, tLow + ((dDrop - 1.5) / 2.0) * (tHigh - tLow)));
+          const omt = 1.0 - t;
+          const bx = omt * omt * 380.0 + 2.0 * omt * t * 485.0 + t * t * 625.0;
+          const by = omt * omt * 165.0 + 2.0 * omt * t * 115.0 + t * t * 58.0;
+          opDot.setAttribute("cx", bx.toFixed(1));
+          opDot.setAttribute("cy", by.toFixed(1));
+          opDot.setAttribute("fill", inWindow ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        }
+        const coneText = findEl("tp-p09-svg-cone-text");
+        if (coneText) {
+          const refLabel = atRef
+            ? (isEs ? "referencia fija" : "fixed reference")
+            : (isEs ? "reescalado del modelo" : "model rescaled");
+          coneText.textContent = `P_{1/2}(cos 130.7°) = 0 · d_drop = ${dDrop.toFixed(2)} μm (${refLabel})`;
+        }
+        const rayleighText = findEl("tp-p09-rayleigh-text");
+        if (rayleighText) {
+          rayleighText.textContent = isEs
+            ? `Razón de carga q / q_R = ${qRatio.toFixed(2)} (supuesta, < 1.00)`
+            : `Charge Ratio q / q_R = ${qRatio.toFixed(2)} (assumed, < 1.00)`;
+        }
         return;
       }
       if (slug === "p10") {
