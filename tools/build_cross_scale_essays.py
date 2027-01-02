@@ -4561,6 +4561,7 @@ def write_essay_pages(catalog: dict | None = None) -> list[Path]:
     generate_essay_plates()
     essays = load_essays()
     catalog = catalog or B.update_catalogs()
+    B.write_contents_index_module(catalog)
     written: list[Path] = []
     standalone_checkers.write("skills/essays/")
 

@@ -10,12 +10,15 @@
  * keyboard and a fine pointer.
  */
 
+import { CONTENTS_INDEX } from "./contents-index.mjs";
+
 const KEY_LENS = "informatico.contents.lens.v1";
 const KEY_UNREAD = "informatico.contents.unread.v1";
 const KEY_READ = "informatico.read.v1";
 const KEY_LAST = "informatico.last.v1";
 const VALID_LENSES = new Set(["all", "build", "ai", "classics"]);
 const SAFE_ITEM_KEY_RE = /^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/;
+const SAFE_REL_PREFIX_RE = /^(?:|\.\/|(?:\.\.\/)+)$/;
 const MAX_READ_ITEMS = 120;
 
 const LENS_DEFS = [
@@ -198,6 +201,80 @@ function buildChooserControls(doc, isEs) {
   return { controls, lensBtns, unreadBtn, continueBox, continueLink, clearMemoryBtn, statusEl };
 }
 
+function resolveDialogRelPrefix(dialog) {
+  const secLink = dialog.querySelector('a[data-contents-section="engineering"]');
+  const rawHref = secLink ? secLink.getAttribute("href") || "" : "";
+  if (rawHref.endsWith("engineering/")) {
+    const candidate = rawHref.slice(0, -"engineering/".length);
+    if (SAFE_REL_PREFIX_RE.test(candidate)) return candidate;
+  }
+  return "./";
+}
+
+export function hydrateContentsDialog(dialog, doc = document, index = CONTENTS_INDEX) {
+  if (!dialog || !doc || !Array.isArray(index)) return;
+  const groupLists = dialog.querySelectorAll("ol[data-contents-group]");
+  if (!groupLists || !groupLists.length) return;
+
+  const basePrefix = resolveDialogRelPrefix(dialog);
+  const rawActive = dialog.getAttribute("data-active-item") || "";
+  const activeItem = SAFE_ITEM_KEY_RE.test(rawActive) ? rawActive : "";
+  const isEs = Boolean(doc.documentElement && doc.documentElement.lang === "es-MX");
+
+  const byGroup = new Map();
+  for (const entry of index) {
+    if (!entry || typeof entry.group !== "string" || typeof entry.path !== "string") continue;
+    if (!SAFE_ITEM_KEY_RE.test(entry.path)) continue;
+    let bucket = byGroup.get(entry.group);
+    if (!bucket) {
+      bucket = [];
+      byGroup.set(entry.group, bucket);
+    }
+    bucket.push(entry);
+  }
+
+  let markedActive = false;
+  groupLists.forEach((ol) => {
+    if (ol.querySelector("li")) return;
+    const groupKey = ol.getAttribute("data-contents-group") || "";
+    const entries = byGroup.get(groupKey) || [];
+    for (const entry of entries) {
+      const li = doc.createElement("li");
+      li.setAttribute(entry.kind === "item" ? "data-contents-item" : "data-contents-bounty-item", "");
+      li.setAttribute("data-search", String(entry.search || ""));
+
+      const link = doc.createElement("a");
+      link.setAttribute("href", basePrefix + entry.path);
+      if (!markedActive && activeItem && entry.path === activeItem) {
+        link.setAttribute("aria-current", "page");
+        markedActive = true;
+      }
+
+      const idSpan = doc.createElement("span");
+      idSpan.className = "tp-contents-id";
+      idSpan.setAttribute("class", "tp-contents-id");
+      idSpan.textContent = String(entry.id || "");
+
+      const titleSpan = doc.createElement("span");
+      titleSpan.className = "tp-contents-title";
+      titleSpan.setAttribute("class", "tp-contents-title");
+      const titleEn = String(entry.en || "");
+      const titleEs = String(entry.es || titleEn);
+      titleSpan.setAttribute("data-en", titleEn);
+      titleSpan.setAttribute("data-es", titleEs);
+      titleSpan.textContent = isEs ? titleEs : titleEn;
+
+      link.appendChild(idSpan);
+      if (typeof doc.createTextNode === "function") {
+        link.appendChild(doc.createTextNode(" "));
+      }
+      link.appendChild(titleSpan);
+      li.appendChild(link);
+      ol.appendChild(li);
+    }
+  });
+}
+
 // Search ignores capitals and accents: "calefaccion" finds "calefacción".
 export function foldText(text) {
   return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -207,6 +284,8 @@ export function initFolioRouter() {
   const dialog = document.getElementById("tp-contents");
   if (!dialog || dialog.dataset.bound === "true") return;
   dialog.dataset.bound = "true";
+
+  hydrateContentsDialog(dialog, document, CONTENTS_INDEX);
 
   const openers = document.querySelectorAll("[data-open-contents]");
   const search = document.getElementById("tp-contents-search");
@@ -300,6 +379,9 @@ export function initFolioRouter() {
 
   function syncControlText(isEs) {
     controls.querySelectorAll("[data-en][data-es]").forEach((el) => {
+      el.textContent = el.getAttribute(isEs ? "data-es" : "data-en") || "";
+    });
+    dialog.querySelectorAll(".tp-contents-title[data-en][data-es]").forEach((el) => {
       el.textContent = el.getAttribute(isEs ? "data-es" : "data-en") || "";
     });
   }

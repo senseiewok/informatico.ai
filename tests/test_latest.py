@@ -136,7 +136,12 @@ class ContentsTests(unittest.TestCase):
         dialog = self._dialog("math/m01")
         heads = re.findall(r'<section class="tp-contents-bounties" aria-label="([^"]+)"', dialog)
         self.assertEqual(heads[0], "Essays across scales")
-        slugs = re.findall(r'href="\.\./\.\./essays/([\w-]+)/"', dialog)
+        self.assertIn('data-contents-group="essays"', dialog)
+        raw_idx = (SRC / "modules" / "contents-index.mjs").read_text(encoding="utf-8")
+        m_idx = re.search(r"export const CONTENTS_INDEX = (\[.*\]);\s*\Z", raw_idx, re.S)
+        self.assertIsNotNone(m_idx)
+        rows = json.loads(m_idx.group(1))
+        slugs = [r["path"].rstrip("/").rsplit("/", 1)[1] for r in rows if r["group"] == "essays"]
         self.assertEqual(slugs, [e["slug"] for e in newest_first()])
 
     def test_search_box_speaks_the_language_of_the_page_without_scripts(self) -> None:
@@ -165,8 +170,10 @@ class ContentsTests(unittest.TestCase):
                 self.assertNotIn(f' aria-label="{english}"', text, path)
 
     def test_everyday_words_find_the_newest_stories(self) -> None:
-        rows = dict(re.findall(r'data-search="([^"]*)"><a href="\./([^"]+)"', self._dialog("")))
-        by_path = {v: k for k, v in rows.items()}
+        raw_idx = (SRC / "modules" / "contents-index.mjs").read_text(encoding="utf-8")
+        m_idx = re.search(r"export const CONTENTS_INDEX = (\[.*\]);\s*\Z", raw_idx, re.S)
+        self.assertIsNotNone(m_idx)
+        by_path = {r["path"]: r["search"] for r in json.loads(m_idx.group(1))}
         for path, words in (("engineering/e18/", ("heating", "calefacción")),
                             ("essays/bigger-cooler-cools-less/", ("fan", "ventilador", "heat exchanger")),
                             ("essays/satellite-that-never-set/", ("orbit", "órbita", "gps")),
