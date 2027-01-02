@@ -66,13 +66,10 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "Bajo una sobrecarga sobre arcilla saturada, el agua casi incompresible recibe primero el peso porque los poros frenan su salida; conforme drena, los granos se reacomodan y producen asentamiento.",
     },
     "e06": {
-        "headline_en": "Giving a building something like bent knees",
-        "headline_es": "Darle a un edificio algo parecido a rodillas flexionadas",
-        "support_en": "Base isolation gives a building something like bent knees: it sits on rubber-and-lead bearings that are stiff under its weight and soft sideways, so the ground can move more beneath it while the floors above move less.",
-        "support_es": (
-            "con las rodillas flexionadas, el piso se mueve debajo y el cuerpo se mueve menos.",
-            "Los aisladores dan al edificio algo parecido a esas rodillas: son rígidos bajo su peso y flexibles en dirección horizontal, así que el suelo puede moverse más abajo mientras los pisos de arriba se mueven menos.",
-        ),
+        "headline_en": "Pads that let a building sway slowly in a quake",
+        "headline_es": "Apoyos flexibles para que un edificio se meza despacio",
+        "support_en": "In an earthquake, rubber and lead pads carry the building's weight yet flex sideways, letting it sway slowly while absorbing motion.",
+        "support_es": "En un sismo, apoyos flexibles de caucho y plomo cargan el edificio y ceden de lado, dejando que se meza despacio.",
     },
     "e07": {
         "headline_en": "Why do bridges twist in the wind?",

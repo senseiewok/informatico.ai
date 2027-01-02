@@ -18,10 +18,10 @@ A plain-text companion to the essay at https://informatico.ai/engineering/e06/ (
 4. Check that D_M = (g * S * T_M) / (4 * pi^2 * B_M) stays within the moat clearance and that story drift meets governing code limits; take S, B_M, and drift limits from the current standard, not from this skill.
 
 ## How it works, in four stages
-- Stage 1 (Fixed-Base Response): Assuming S_D1 = 0.60 S_DS at S_DS = 1.00 g, the plateau ends at T_s = 0.60 s; a fixed-base frame at T_fixed = 0.65 s sits at S_a = 0.60/0.65 = 0.92 g.
-- Stage 2 (Period Lengthening, T_M = 2.85 s): Shifting to 2.85 s on the 1/T branch cuts S_a to 0.60/2.85 = 0.21 g, about 77% below the fixed-base value before damping.
-- Stage 3 (Bilinear Hysteretic Damping): Lead-core yielding dissipates E_loop = 4 Q_d (D_M − D_y) per cycle. Here β_eff = 22% comes from the slider, giving B_M = 1.54 by interpolating 1.5 (20%) and 1.7 (30%).
-- Stage 4 (Model Check, Not a Code Check): D_M = g S_D1 T_M / (4π² B_M) = 276 mm (inside the assumed 400 mm moat) and C_s = S_D1 / (T_M B_M) = 0.137. Drift, floor acceleration, and ASCE/SEI 7-22 Chapter 17 design were not checked.
+- Stage 1 (Fixed-Base Response): Assuming S_D1 = 0.60 S_DS at S_DS = 1.00 g, the plateau ends at T_s = 0.60 s. A fixed-base frame at T_fixed = 0.65 s sits at S_a = 0.60/0.65 = 0.92 g.
+- Stage 2 (Period Lengthening, T_M = 2.85 s): Shifting to 2.85 s on the 1/T branch cuts S_a to 0.60/2.85 = 0.21 g, about 77% below fixed-base acceleration before damping.
+- Stage 3 (Bilinear Hysteretic Damping): Lead-core yielding dissipates E_loop = 4 Q_d (D_M − D_y) per cycle. Slider input β_eff = 22% gives B_M = 1.54 by interpolating 1.5 (20%) and 1.7 (30%).
+- Stage 4 (Model Check, Not a Code Check): D_M = g S_D1 T_M / (4π² B_M) = 276 mm (inside the assumed 400 mm moat) and C_s = S_D1 / (T_M B_M) = 0.137. Drift, floor acceleration, and ASCE/SEI 7-22 Chapter 17 rules were not checked.
 
 ## Reference values stated in the essay
 - **Isolated Period & Damping**: `T_M = 2.85 s (B_M = 1.54)`
@@ -42,4 +42,4 @@ python skills/engineering/e06/verify_e06_seismic_isolation.py --planted-defect
 - What the essay compares against: Model values: D_M = 276 mm and C_s = 0.137 at S_DS = 1.00 g, S_D1 = 0.60 g, B_M = 1.54
 
 ## Recent research context
-- **ASCE 7-22 Chapter 17 Multi-Period MCE_R Spectra & Bilinear Lead-Rubber Hospital Isolation**: Building on Biot's 1932 response spectrum and Robinson's lead-rubber bearing tests (1982, DOI 10.1002/eqe.4290100408), ASCE/SEI 7-22 Chapter 17 (DOI 10.1061/9780784415788) sets rules for isolated buildings. In this page's equivalent-linear model, T_M = 2.85 s with 22% damping cuts the base shear coefficient from 0.92 to 0.137.
+- **ASCE 7-22 Chapter 17 Multi-Period MCE_R Spectra & Bilinear Lead-Rubber Hospital Isolation**: Building on Biot's 1932 response spectrum and Robinson's lead-rubber bearing tests (1982, DOI 10.1002/eqe.4290100408), ASCE/SEI 7-22 Chapter 17 (DOI 10.1061/9780784415788) sets rules for isolated buildings. In this page's equivalent-linear model, T_M = 2.85 s with 22% damping cuts the estimated base shear coefficient from about 0.92 to 0.137.
