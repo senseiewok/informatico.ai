@@ -288,3 +288,5 @@
 /essays/humid-air-cools-wet-cloth/
 /es-mx/space/relativistic-starflight-starbow-metric-shells/
 /space/relativistic-starflight-starbow-metric-shells/
+/es-mx/essays/stronger-wind-feels-warmer/
+/essays/stronger-wind-feels-warmer/

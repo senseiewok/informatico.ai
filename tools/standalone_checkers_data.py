@@ -359,6 +359,20 @@ CHECKERS: dict[str, dict] = {
             "skills/essays/humid-air-cools-wet-cloth/*.csv",
         ],
     },
+    "skills/essays/stronger-wind-feels-warmer/verify_essay_wind_chill.py": {
+        "title": 'The Formula Where Stronger Wind Feels Warmer',
+        "page": "essays/stronger-wind-feels-warmer/",
+        "expected": [
+            ("Siple & Passel calm reading at -20 °C (°C)", "7.86", "siple_m20_calm_c", "{:.2f}"),
+            ("Siple & Passel warming from 25.2 to 36.0 m/s at -20 °C (°C)", "2.40", "siple_m20_rise_25_to_36_c", "{:.2f}"),
+            ("two-resistance cylinder cooling over the same Mt. Washington ramp (°C)", "1.92", "cylinder_m20_drop_25_to_36_c", "{:.2f}"),
+            ("Fairbanks calm (-45 °C) Siple & Passel bias (°C)", "41.01", "fairbanks_calm_siple_bias_c", "{:.2f}"),
+        ],
+        "files": [
+            "skills/essays/stronger-wind-feels-warmer/*.lean",
+            "skills/essays/stronger-wind-feels-warmer/*.csv",
+        ],
+    },
     "skills/essays/coupled-constraints-formal-proof/verify_essay_coupled_constraints.py": {
         "title": 'Coupled Timeless Constraints: Wheeler–DeWitt Clocks, 33 µm Torsion Walls, Bilateral Echoes, and Zero-Sorry Proof',
         "page": "essays/coupled-constraints-formal-proof/",

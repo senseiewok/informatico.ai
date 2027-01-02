@@ -1,0 +1,10 @@
+station,station_id,elevation_m,read_at_utc,air_temperature_c,wind_speed_ms,temp_qc,wind_qc,source
+Mount Washington Observatory,USW00014755,1911.7,2026-01-25T17:58:00,-20.0,2.6,1,1,NOAA GHCNh 2026
+Mount Washington Observatory,USW00014755,1911.7,2026-02-07T20:53:00,-20.0,9.8,1,1,NOAA GHCNh 2026
+Mount Washington Observatory,USW00014755,1911.7,2026-01-05T10:55:00,-20.0,25.2,1,1,NOAA GHCNh 2026
+Mount Washington Observatory,USW00014755,1911.7,2026-01-04T00:57:00,-20.0,34.0,1,1,NOAA GHCNh 2026
+Mount Washington Observatory,USW00014755,1911.7,2026-01-12T06:58:00,-20.0,36.0,1,1,NOAA GHCNh 2026
+Mount Washington Observatory,USW00014755,1911.7,2026-01-24T02:50:00,-28.0,39.6,1,1,NOAA GHCNh 2026
+Fairbanks International Airport,USW00026411,131.1,2026-01-04T16:05:00,-45.0,0.0,1,1,NOAA GHCNh 2026
+Utqiagvik (Barrow) Airport,USW00027502,8.2,2026-01-11T23:53:00,-36.0,0.0,1,1,NOAA GHCNh 2026
+Fargo Hector International Airport,USW00014914,272.8,2026-01-01T08:53:00,-18.9,0.0,1,1,NOAA GHCNh 2026

@@ -559,6 +559,14 @@
     "title": "The Chromatic Number of the Plane is At Least 5: A New Proof",
     "year": 2019
   },
+  "doi:10.1007/s00484-011-0453-2": {
+    "fetched": "2027-01-02",
+    "first_author": "Blazejczyk",
+    "found": true,
+    "journal": "International Journal of Biometeorology",
+    "title": "Comparison of UTCI to selected thermal indices",
+    "year": 2012
+  },
   "doi:10.1007/s00493-008-2099-1": {
     "fetched": "2026-12-01",
     "first_author": "Solymosi",
@@ -1878,6 +1886,14 @@
     "journal": "Nature Machine Intelligence",
     "title": "Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators",
     "year": 2021
+  },
+  "doi:10.1038/s43247-025-02193-5": {
+    "fetched": "2027-01-02",
+    "first_author": "Kim",
+    "found": true,
+    "journal": "Communications Earth & Environment",
+    "title": "Climate change reduces the wind chill hazard across Alaska",
+    "year": 2025
   },
   "doi:10.1038/scientificamerican0278-144": {
     "fetched": "2026-11-21",
@@ -4455,6 +4471,22 @@
     "title": "Improved Magnus Form Approximation of Saturation Vapor Pressure",
     "year": 1996
   },
+  "doi:10.1175/1520-0450(2002)041<1241:dmofc>2.0.co;2": {
+    "fetched": "2027-01-02",
+    "first_author": "Tikuisis",
+    "found": true,
+    "journal": "Journal of Applied Meteorology",
+    "title": "Dynamic Model of Facial Cooling",
+    "year": 2002
+  },
+  "doi:10.1175/1520-0477(1999)080<1893:anataa>2.0.co;2": {
+    "fetched": "2027-01-02",
+    "first_author": "Bluestein",
+    "found": true,
+    "journal": "Bulletin of the American Meteorological Society",
+    "title": "A New Approach to an Accurate Wind Chill Factor",
+    "year": 1999
+  },
   "doi:10.1175/2007mwr2224.1": {
     "fetched": "2027-01-01",
     "first_author": "Davies-Jones",
@@ -4462,6 +4494,14 @@
     "journal": "Monthly Weather Review",
     "title": "An Efficient and Accurate Method for Computing the Wet-Bulb Temperature along Pseudoadiabats",
     "year": 2008
+  },
+  "doi:10.1175/bams-86-10-1453": {
+    "fetched": "2027-01-02",
+    "first_author": "Osczevski",
+    "found": true,
+    "journal": "Bulletin of the American Meteorological Society",
+    "title": "THE NEW WIND CHILL EQUIVALENT TEMPERATURE CHART",
+    "year": 2005
   },
   "doi:10.1175/jamc-d-11-0143.1": {
     "fetched": "2027-01-01",
@@ -4494,6 +4534,14 @@
     "journal": "BMC Pulmonary Medicine",
     "title": "Acute effects of combined exercise and oscillatory positive expiratory pressure therapy on sputum properties and lung diffusing capacity in cystic fibrosis: a randomized, controlled, crossover trial",
     "year": 2018
+  },
+  "doi:10.1186/s40101-025-00419-1": {
+    "fetched": "2027-01-02",
+    "first_author": "Kim",
+    "found": true,
+    "journal": "Journal of Physiological Anthropology",
+    "title": "Thermoregulatory responses to air temperature of −5 °C at different wind speeds: significance of strong wind in a mild cold environment",
+    "year": 2026
   },
   "doi:10.1201/9780429506208-91": {
     "fetched": "2026-11-20",
@@ -4670,6 +4718,14 @@
     "journal": "ACI Journal Proceedings",
     "title": "Hyperbolic Paraboloidal Umbrella Shells under Vertical Loads",
     "year": 1960
+  },
+  "doi:10.14430/arctic1262": {
+    "fetched": "2027-01-02",
+    "first_author": "Osczevski",
+    "found": true,
+    "journal": "ARCTIC",
+    "title": "The Basis of Wind Chill",
+    "year": 1995
   },
   "doi:10.1515/crll.1989.399.1": {
     "fetched": "2026-11-04",

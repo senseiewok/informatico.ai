@@ -9,6 +9,13 @@ horizontal clipping on 375x812 mobile viewports, with zero negative-space ``\\!`
 from __future__ import annotations
 
 EXTRA_EQUATIONS: dict[str, str] = {
+    # ES.26 stronger-wind-feels-warmer
+    "K_SP(v) = 10 √v + 10.45 − v = 35.45 − (√v − 5)²": (
+        r"K_{\mathrm{SP}}(v) = 10\sqrt{v} + 10.45 - v = 35.45 - \bigl(\sqrt{v} - 5\bigr)^2"
+    ),
+    "T_core − T_eq = [ (R_t + R_0) / (R_t + R_ext(v)) ] · (T_core − T_a)": (
+        r"T_{\mathrm{core}} - T_{\mathrm{eq}} = \frac{R_t + R_0}{R_t + R_{\mathrm{ext}}(v)}\,(T_{\mathrm{core}} - T_a)"
+    ),
     # ES.25 humid-air-cools-wet-cloth
     "(c_p + w c_pv)(T − T_w) = L_v(T_w) · [w_s(T_w, P) − w]": (
         r"(c_p + w\,c_{pv})(T - T_w) = L_v(T_w)\,\bigl[w_s(T_w, P) - w\bigr]"
