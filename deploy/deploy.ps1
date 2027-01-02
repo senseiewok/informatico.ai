@@ -59,8 +59,8 @@ if (Test-Path -LiteralPath $localFile) {
     }
     if (-not $PSBoundParameters.ContainsKey('Port') -and $local.port) { $Port = [int]$local.port }
 }
-$curl = (Get-Command curl.exe -ErrorAction SilentlyContinue).Source
-if (-not $curl) { throw 'curl.exe not found. It ships with Windows 10/11 in C:\Windows\System32.' }
+$curlExe = (Get-Command curl.exe -ErrorAction SilentlyContinue).Source
+if (-not $curlExe) { throw 'curl.exe not found. It ships with Windows 10/11 in C:\Windows\System32.' }
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $gitExe = (Get-Command git -ErrorAction SilentlyContinue).Source
 if ($gitExe) {
@@ -135,7 +135,7 @@ function Invoke-Curl([string[]] $curlArgs) {
     # Pin FTPS to TLS 1.2 (--tlsv1.2 --tls-max 1.2) so Windows Schannel avoids TLS 1.3 NewSessionTicket /
     # data-channel close_notify races that trigger spurious Pure-FTPd 451 (curl exit 18) after file write.
     $common = @('-K', '-', '-sS', '--ssl-reqd', '--tlsv1.2', '--tls-max', '1.2', '--ssl-revoke-best-effort', '--connect-timeout', '20', '--max-time', '600') + $resolve
-    $psi = [System.Diagnostics.ProcessStartInfo]::new($curl)
+    $psi = [System.Diagnostics.ProcessStartInfo]::new($curlExe)
     $psi.Arguments = (@($common + $curlArgs) | ForEach-Object { ConvertTo-ProcessArgument $_ }) -join ' '
     $psi.UseShellExecute = $false
     $psi.RedirectStandardInput = $true; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
@@ -333,8 +333,8 @@ if ($manifestMap.Count -gt 0 -and $SiteUrl) {
                 $canaryBust = [Guid]::NewGuid().ToString('N')
                 foreach ($cRel in $canaryCandidates) {
                     try {
-                        $cUrl = Get-LiveFileUrl $baseSiteUrl $cRel
-                        $cBytes = $hcCanary.GetByteArrayAsync("$($cUrl)?nocache=$canaryBust").GetAwaiter().GetResult()
+                        $canaryLiveUrl = Get-LiveFileUrl $baseSiteUrl $cRel
+                        $cBytes = $hcCanary.GetByteArrayAsync("$($canaryLiveUrl)?nocache=$canaryBust").GetAwaiter().GetResult()
                         $cLiveHash = Get-NormalizedBytesSha256 $cBytes ([bool]$localIsTextByRel[$cRel])
                         if ($cLiveHash -cne $manifestMap[$cRel].sha256) {
                             Write-Host "Live canary '$cRel' differs from local deploy manifest -- running full live verification." -ForegroundColor Yellow
