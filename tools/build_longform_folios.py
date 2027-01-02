@@ -4293,20 +4293,21 @@ def render_bounty_crucible_svg(bounty: dict) -> str:
       <rect x="10" y="10" width="295" height="288" rx="8" fill="var(--tp-stone)" stroke="var(--tp-rule-strong)" stroke-width="1.2"/>
       <text x="157" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tp-prussian)">B.05 · BURGERS SHOCK &amp; OPERATOR LIBRARY Θ(u)</text>
       <path data-bw-b05-wave d="M 32 76 C 110 76 135 78 158 111 C 181 144 206 146 282 146" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.6"/>
-      <line data-bw-b05-lambda x1="32" y1="242" x2="282" y2="242" stroke="var(--tp-minium)" stroke-width="1.8" stroke-dasharray="5,4"/>
-      <!-- 6 operator bars: [1, u, u_x, u*u_x, u_xx, u^3] -->
-      <rect x="38" y="226" width="24" height="10" rx="2" fill="var(--tp-rule-strong)"/>
-      <rect x="78" y="224" width="24" height="12" rx="2" fill="var(--tp-rule-strong)"/>
-      <rect x="118" y="222" width="24" height="14" rx="2" fill="var(--tp-rule-strong)"/>
-      <rect x="158" y="182" width="24" height="54" rx="2" fill="var(--tp-verdigris)"/>
-      <rect x="198" y="196" width="24" height="40" rx="2" fill="var(--tp-verdigris)"/>
-      <rect x="238" y="228" width="24" height="8" rx="2" fill="var(--tp-rule-strong)"/>
-      <text x="50" y="252" text-anchor="middle" font-size="7.5" fill="var(--tp-graphite)">1</text>
-      <text x="90" y="252" text-anchor="middle" font-size="7.5" fill="var(--tp-graphite)">u</text>
-      <text x="130" y="252" text-anchor="middle" font-size="7.5" fill="var(--tp-graphite)">u_x</text>
-      <text x="170" y="252" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--tp-verdigris)">uu_x</text>
-      <text x="210" y="252" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--tp-verdigris)">u_xx</text>
-      <text x="250" y="252" text-anchor="middle" font-size="7.5" fill="var(--tp-graphite)">u³</text>
+      <line x1="32" y1="236" x2="282" y2="236" stroke="currentColor" stroke-opacity="0.35"/>
+      <!-- 6 operator bars: [1, u, u_x, u*u_x, u_xx, u^3] at default sigma=0.02, lambda=0.05 (baseline y=236, 400 px/unit, capped at 84 px) -->
+      <rect data-bw-b05-op="0" data-weight="0.0036" data-kept="false" data-clipped="false" x="38" y="234.56" width="24" height="1.44" rx="2" fill="var(--tp-rule-strong)" opacity="0.55"/>
+      <rect data-bw-b05-op="1" data-weight="-0.0044" data-kept="false" data-clipped="false" x="78" y="234.24" width="24" height="1.76" rx="2" fill="var(--tp-rule-strong)" opacity="0.55"/>
+      <rect data-bw-b05-op="2" data-weight="0.003" data-kept="false" data-clipped="false" x="118" y="234.8" width="24" height="1.2" rx="2" fill="var(--tp-rule-strong)" opacity="0.55"/>
+      <rect data-bw-b05-op="3" data-weight="-0.9992" data-kept="true" data-clipped="true" x="158" y="152" width="24" height="84" rx="2" fill="var(--tp-verdigris)" opacity="0.95"/>
+      <rect data-bw-b05-op="4" data-weight="0.0996" data-kept="true" data-clipped="false" x="198" y="196.16" width="24" height="39.84" rx="2" fill="var(--tp-verdigris)" opacity="0.95"/>
+      <rect data-bw-b05-op="5" data-weight="0.005" data-kept="false" data-clipped="false" x="238" y="234" width="24" height="2" rx="2" fill="var(--tp-rule-strong)" opacity="0.55"/>
+      <line data-bw-b05-lambda x1="32" y1="216" x2="282" y2="216" stroke="var(--tp-minium)" stroke-width="1.8" stroke-dasharray="5,4"/>
+      <text data-bw-b05-op-label="0" x="50" y="252" text-anchor="middle" font-size="7.5" font-weight="400" fill="var(--tp-graphite)">1</text>
+      <text data-bw-b05-op-label="1" x="90" y="252" text-anchor="middle" font-size="7.5" font-weight="400" fill="var(--tp-graphite)">u</text>
+      <text data-bw-b05-op-label="2" x="130" y="252" text-anchor="middle" font-size="7.5" font-weight="400" fill="var(--tp-graphite)">u_x</text>
+      <text data-bw-b05-op-label="3" x="170" y="252" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--tp-verdigris)">uu_x</text>
+      <text data-bw-b05-op-label="4" x="210" y="252" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--tp-verdigris)">u_xx</text>
+      <text data-bw-b05-op-label="5" x="250" y="252" text-anchor="middle" font-size="7.5" font-weight="400" fill="var(--tp-graphite)">u³</text>
       <text data-bw-b05-badge x="157" y="278" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--tp-verdigris)">STLSQ TARGET · {u·u_x, u_xx} · MDL = -1073.5</text>"""
 
     else:

@@ -285,8 +285,8 @@ class BountyBoundaryTests(unittest.TestCase):
         es_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", es_html, re.S))
         self.assertGreaterEqual(en_words, 4100, f"EN <p> words fell below 4,100 floor (got {en_words})")
         self.assertGreaterEqual(es_words, 4100, f"ES-MX <p> words fell below 4,100 floor (got {es_words})")
-        self.assertLess(en_words, 5677, f"improve pass must shorten EN <p> words (< 5677, got {en_words})")
-        self.assertLess(es_words, 5760, f"improve pass must shorten ES-MX <p> words (< 5760, got {es_words})")
+        self.assertLess(en_words, 5167, f"improve pass must shorten EN <p> words (< 5167, got {en_words})")
+        self.assertLess(es_words, 5601, f"improve pass must shorten ES-MX <p> words (< 5601, got {es_words})")
         self.assertNotIn("demuestran el descubrimiento automatizado", es_html)
         for path in (
             SRC / "bounties" / "b05" / "index.html",
@@ -353,6 +353,8 @@ function runWorkbench(lang) {{
   const wave = makeNode("path");
   const badge = makeNode("text");
   const caption = makeNode("p");
+  const opBars = [0, 1, 2, 3, 4, 5].map(() => makeNode("rect"));
+  const opLabels = [0, 1, 2, 3, 4, 5].map(() => makeNode("text"));
   const bars = [0, 1, 2, 3].map(() => makeNode("rect"));
   const barVals = [0, 1, 2, 3].map(() => makeNode("text"));
   const btnBench = makeNode("button", {{ "data-bounty-mode": "benchmark" }});
@@ -371,6 +373,10 @@ function runWorkbench(lang) {{
     '[data-bw-bar-val="0"]': barVals[0], '[data-bw-bar-val="1"]': barVals[1],
     '[data-bw-bar-val="2"]': barVals[2], '[data-bw-bar-val="3"]': barVals[3],
   }};
+  for (let k = 0; k < 6; k += 1) {{
+    selMap[`[data-bw-b05-op="${{k}}"]`] = opBars[k];
+    selMap[`[data-bw-b05-op-label="${{k}}"]`] = opLabels[k];
+  }}
   const wb = makeNode("section", {{ "data-bounty-workbench": "b05" }});
   wb.querySelector = (q) => selMap[q] || null;
   wb.querySelectorAll = (q) => (q === "[data-bounty-mode]" ? [btnBench, btnKnock] : []);
@@ -386,19 +392,53 @@ function runWorkbench(lang) {{
     badge: badge.textContent,
     caption: caption.textContent,
     barFills: bars.map((b) => b.getAttribute("fill")),
+    opBars: opBars.map((b) => ({{
+      y: b.getAttribute("y"),
+      height: b.getAttribute("height"),
+      fill: b.getAttribute("fill"),
+      opacity: b.getAttribute("opacity"),
+      kept: b.getAttribute("data-kept"),
+      clipped: b.getAttribute("data-clipped"),
+      weight: b.getAttribute("data-weight"),
+    }})),
+    opLabels: opLabels.map((t) => ({{
+      fill: t.getAttribute("fill"),
+      weight: t.getAttribute("font-weight"),
+    }})),
   }});
-  const setSliders = (sv, lv) => {{
+  const setSliders = (sv, lv, useS1 = false) => {{
     s0.value = String(sv);
     s1.value = String(lv);
-    s0.listeners.get("input")();
+    (useS1 ? s1 : s0).listeners.get("input")();
     return snap();
   }};
   const defSnap = snap();
-  const underSnap = setSliders(0.02, 0.10);
+  const zeroNoiseSnap = setSliders(0.0, 0.05);
+  const edgePassSnap = setSliders(0.02, 0.0996);
+  const underSnap = setSliders(0.02, 0.10, true);
+  const plantedOverSnap = setSliders(0.22, 0.05);
   btnKnock.listeners.get("click")();
   const knockSnap = snap();
   const highPassSnap = setSliders(0.24, 0.08);
   const lowMdlSnap = setSliders(0.01, 0.05);
+  const grid = [];
+  for (let si = 0; si <= 25; si += 1) {{
+    const sv = Number((si * 0.01).toFixed(2));
+    for (let li = 1; li <= 20; li += 1) {{
+      const lv = Number((li * 0.01).toFixed(2));
+      const g = setSliders(sv, lv);
+      grid.push({{
+        sv,
+        lv,
+        ly: Number(g.ly),
+        out0: g.out[0],
+        ys: g.opBars.map((b) => Number(b.y)),
+        hs: g.opBars.map((b) => Number(b.height)),
+        fills: g.opBars.map((b) => b.fill),
+        lblFills: g.opLabels.map((t) => t.fill),
+      }});
+    }}
+  }}
   btnBench.listeners.get("click")();
   docEl.setAttribute("lang", lang === "en" ? "es-MX" : "en");
   winListeners.get("tp-lang-change")();
@@ -406,7 +446,7 @@ function runWorkbench(lang) {{
   docEl.setAttribute("lang", lang);
   lastObsCb();
   const toggledBack = snap();
-  return {{ defSnap, underSnap, knockSnap, highPassSnap, lowMdlSnap, toggled, toggledBack }};
+  return {{ defSnap, zeroNoiseSnap, edgePassSnap, underSnap, plantedOverSnap, knockSnap, highPassSnap, lowMdlSnap, grid, toggled, toggledBack }};
 }}
 
 console.log(JSON.stringify({{ en: runWorkbench("en"), es: runWorkbench("es-MX") }}));
@@ -447,6 +487,119 @@ console.log(JSON.stringify({{ en: runWorkbench("en"), es: runWorkbench("es-MX") 
                 f"−{abs(low_noise['pysr_mdl_score']):.2f} nats (C_tree = 11)",
             )
             self.assertIn("PARETO", js_out["en"]["lowMdlSnap"]["out"][3])
+
+            # Panel 1 operator bars, threshold line & active terms parity (static HTML + 520-state grid + planted control)
+            library_terms = ["1", "u", "u_x", "u*u_x", "u_xx", "u^3"]
+            old_static_heights = [10.0, 12.0, 14.0, 54.0, 40.0, 8.0]
+            old_static_ys = [236.0 - h for h in old_static_heights]
+            # Positive control: old static bars disagreed with threshold line and active_pde_terms
+            self.assertNotEqual(
+                [t for t, y_old in zip(library_terms, old_static_ys) if y_old <= 236.0 - 0.15 * 400.0],
+                mod.evaluate_pysr_pysindy_discovery(0.02, 0.15)["active_pde_terms"],
+            )
+            self.assertNotEqual(
+                [t for t, y_old in zip(library_terms, old_static_ys) if y_old <= 236.0 - 0.05 * 400.0],
+                mod.evaluate_pysr_pysindy_discovery(0.22, 0.05)["active_pde_terms"],
+            )
+
+            class _B05Panel1Parser(HTMLParser):
+                def __init__(self) -> None:
+                    super().__init__(convert_charrefs=True)
+                    self.order: list[str] = []
+                    self.ops: dict[int, dict[str, str]] = {}
+                    self.labels: dict[int, dict[str, str]] = {}
+                    self.lam: dict[str, str] | None = None
+
+                def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+                    ad = {k: (v or "") for k, v in attrs}
+                    if "data-bw-b05-op" in ad:
+                        idx = int(ad["data-bw-b05-op"])
+                        self.ops[idx] = ad
+                        self.order.append(f"op:{idx}")
+                    elif "data-bw-b05-op-label" in ad:
+                        self.labels[int(ad["data-bw-b05-op-label"])] = ad
+                    elif "data-bw-b05-lambda" in ad:
+                        self.lam = ad
+                        self.order.append("lambda")
+
+                def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+                    self.handle_starttag(tag, attrs)
+
+            for html_txt, label in ((en_html, "en"), (es_html, "es")):
+                p1 = _B05Panel1Parser()
+                p1.feed(html_txt)
+                p1.close()
+                self.assertIsNotNone(p1.lam, label)
+                assert p1.lam is not None
+                self.assertEqual(p1.lam["y1"], "216", label)
+                self.assertEqual(p1.lam["y2"], "216", label)
+                self.assertEqual(sorted(p1.ops), [0, 1, 2, 3, 4, 5], label)
+                self.assertEqual(sorted(p1.labels), [0, 1, 2, 3, 4, 5], label)
+                self.assertEqual(len(p1.order), 7, label)
+                self.assertEqual(p1.order[-1], "lambda", f"{label}: dashed cutoff line must paint above operator bars")
+                for k in range(6):
+                    ref_bar = js_out[label]["defSnap"]["opBars"][k]
+                    ref_lbl = js_out[label]["defSnap"]["opLabels"][k]
+                    self.assertEqual(p1.ops[k]["y"], ref_bar["y"], f"{label} op {k} y")
+                    self.assertEqual(p1.ops[k]["height"], ref_bar["height"], f"{label} op {k} h")
+                    self.assertEqual(p1.ops[k]["fill"], ref_bar["fill"], f"{label} op {k} fill")
+                    self.assertEqual(p1.ops[k]["opacity"], ref_bar["opacity"], f"{label} op {k} opacity")
+                    self.assertEqual(p1.ops[k]["data-kept"], ref_bar["kept"], f"{label} op {k} kept")
+                    self.assertEqual(p1.ops[k]["data-clipped"], ref_bar["clipped"], f"{label} op {k} clipped")
+                    self.assertEqual(p1.ops[k]["data-weight"], ref_bar["weight"], f"{label} op {k} weight")
+                    self.assertEqual(p1.labels[k]["fill"], ref_lbl["fill"], f"{label} lbl {k}")
+                    self.assertEqual(p1.labels[k]["font-weight"], ref_lbl["weight"], f"{label} lbl {k} weight")
+
+            # Spot-check boundary regimes: zero noise, 0.0996 survival edge vs 0.10 underfit, planted overfit, knockout
+            self.assertEqual([b["height"] for b in js_out["en"]["zeroNoiseSnap"]["opBars"]], ["0", "0", "0", "84", "40", "0"])
+            self.assertEqual(js_out["en"]["defSnap"]["opBars"][3]["clipped"], "true")
+            self.assertEqual(js_out["en"]["defSnap"]["opBars"][4]["clipped"], "false")
+            self.assertEqual(js_out["en"]["edgePassSnap"]["opBars"][4]["kept"], "true")
+            self.assertLessEqual(float(js_out["en"]["edgePassSnap"]["opBars"][4]["y"]), float(js_out["en"]["edgePassSnap"]["ly"]))
+            self.assertEqual(js_out["en"]["underSnap"]["opBars"][4]["kept"], "false")
+            self.assertGreater(float(js_out["en"]["underSnap"]["opBars"][4]["y"]), float(js_out["en"]["underSnap"]["ly"]))
+            self.assertEqual(js_out["en"]["plantedOverSnap"]["opBars"][5]["fill"], "var(--tp-minium)")
+            self.assertEqual(js_out["en"]["plantedOverSnap"]["opBars"][1]["fill"], "var(--tp-rule-strong)")
+            self.assertEqual(
+                [b["fill"] for b in js_out["en"]["knockSnap"]["opBars"]],
+                [
+                    "var(--tp-minium)",
+                    "var(--tp-minium)",
+                    "var(--tp-minium)",
+                    "var(--tp-verdigris)",
+                    "var(--tp-verdigris)",
+                    "var(--tp-minium)",
+                ],
+            )
+
+            # Full 26 x 20 = 520 slider-grid parity against Python evaluate_pysr_pysindy_discovery
+            self.assertEqual(len(js_out["en"]["grid"]), 520)
+            for row in js_out["en"]["grid"]:
+                py_rep = mod.evaluate_pysr_pysindy_discovery(row["sv"], row["lv"])
+                bars_above_line = [
+                    library_terms[k] for k in range(6) if row["ys"][k] <= row["ly"]
+                ]
+                self.assertEqual(
+                    bars_above_line,
+                    py_rep["active_pde_terms"],
+                    f"bar-vs-line mismatch at sigma={row['sv']}, lambda={row['lv']}",
+                )
+                for k, term in enumerate(library_terms):
+                    self.assertAlmostEqual(row["ys"][k] + row["hs"][k], 236.0, places=6)
+                    is_active = term in py_rep["active_pde_terms"]
+                    is_phys = k in (3, 4)
+                    want_bar_fill = (
+                        ("var(--tp-verdigris)" if is_phys else "var(--tp-minium)")
+                        if is_active
+                        else "var(--tp-rule-strong)"
+                    )
+                    want_lbl_fill = (
+                        ("var(--tp-verdigris)" if is_phys else "var(--tp-minium)")
+                        if is_active
+                        else "var(--tp-graphite)"
+                    )
+                    self.assertEqual(row["fills"][k], want_bar_fill)
+                    self.assertEqual(row["lblFills"][k], want_lbl_fill)
 
     def test_b04_matches_verifier_tolerances_and_rejects_planted_defect_and_bad_inputs(self) -> None:
         import importlib.util
