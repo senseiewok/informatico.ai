@@ -82,14 +82,34 @@ class StaticTests(unittest.TestCase):
 
     def test_every_scene_button_has_a_caption_and_a_camera(self) -> None:
         caps = OBS[OBS.index("const HERO_CAPTIONS = ["):OBS.index("];", OBS.index("const HERO_CAPTIONS = ["))]
-        self.assertEqual((caps.count("    en: "), caps.count("    es: ")), (5, 5))
+        self.assertEqual((caps.count("    en: "), caps.count("    es: ")), (7, 7))
         cams = OBS[OBS.index("const SCENE_VIEW = ["):OBS.index("];", OBS.index("const SCENE_VIEW = ["))]
-        self.assertEqual(cams.count("zoom:"), 5)
+        self.assertEqual(cams.count("zoom:"), 7)
         for lang in LANGS:
-            self.assertEqual(re.findall(r'data-space-scene="(\d)"', page(lang + "space")), list("01234"))
+            self.assertEqual(re.findall(r'data-space-scene="(\d)"', page(lang + "space")), list("0461235"))  # look inside, look out, travel
 
 
 class PhysicsTests(unittest.TestCase):
+    def test_near_light_sky_uses_the_article_formulas(self) -> None:
+        b = 0.994
+        self.assertAlmostEqual(math.degrees(math.acos(b)), 6.28, places=2)  # a star at the side
+        self.assertAlmostEqual(math.sqrt((1 + b) / (1 - b)), 18.230, places=3)
+        for text in ("6.3° from ahead at top speed", "no rainbow forms", "a 6.3° del frente", "no se forma un arcoíris"):
+            self.assertIn(text, OBS)
+        self.assertNotIn("18.257", OBS)
+
+    def test_knot_needs_its_ruler(self) -> None:
+        """Derrick 1964: E(L) = L E2 + E4/L has its lowest point at sqrt(E4/E2); without E4 it has none."""
+        e = lambda size, ruler: size + ruler / size
+        self.assertEqual(min((e(k / 100, 1.0), k / 100) for k in range(20, 400))[1], 1.0)
+        self.assertEqual(min((e(k / 100, 0.0), k / 100) for k in range(20, 400))[1], 0.2)  # always the smallest size tried
+        for lang in LANGS:
+            html = page(lang + "space")
+            self.assertEqual(html.count("data-space-ruler"), 1)
+            self.assertEqual(len(re.findall(r'data-ruler-state="(?:on|off)"', html)), 2)
+        self.assertIn("Nobody has shown that a proton is a knot", OBS)
+        self.assertIn("Nadie ha demostrado que un protón sea un nudo", OBS)
+
     def test_ring_spacing(self) -> None:
         self.assertAlmostEqual(math.exp(4 * math.pi / math.sqrt(47)), 6.2526, places=4)
         self.assertIn("/ 1.7139137;", OBS)
@@ -284,13 +304,13 @@ class BrowserTests(unittest.TestCase):
           const p = new Uint8Array(4 * c.width * c.height); gl.readPixels(0, 0, c.width, c.height, gl.RGBA, gl.UNSIGNED_BYTE, p);
           let lit = 0; for (let i = 0; i < p.length; i += 4) lit += p[i] + p[i + 1] + p[i + 2] > 120; return [lit, gl.getError()]; }"""
         seen = []
-        for mode in range(5):
+        for mode in range(7):
             # Click and read in one task: the drawing buffer is cleared once the frame is shown.
             lit, err = pg.evaluate(f"""() => {{ document.querySelector('[data-space-scene="{mode}"]').click(); return ({read})(); }}""")
             self.assertEqual(err, 0, mode)
             self.assertGreater(lit, 400, mode)
             seen.append(lit)
-        self.assertEqual(len(set(seen)), 5, seen)
+        self.assertEqual(len(set(seen)), 7, seen)
         back = pg.evaluate("""() => new Promise((ok) => { const c = document.querySelector('.tp-space-gl-canvas');
           const x = c.getContext('webgl2').getExtension('WEBGL_lose_context');
           c.addEventListener('webglcontextrestored', () => setTimeout(() => ok(!c.getContext('webgl2').isContextLost()), 50));

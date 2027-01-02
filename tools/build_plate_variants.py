@@ -97,7 +97,7 @@ THUMB_WIDTH = 560
 THUMB_CEILING_KB = 30
 THUMB_LEDGER = ROOT / "data" / "plate-thumbs.json"
 # Shown 1200 px wide as the still of the cover's live Space picture, so it also gets a full-width copy.
-POSTERS = ("s01",)
+POSTERS = ("s01", "s03")
 POSTER_WIDTH = 1200
 POSTER_CEILING_KB = 110
 

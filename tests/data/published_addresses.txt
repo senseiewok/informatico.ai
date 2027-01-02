@@ -286,3 +286,5 @@
 /toolchain/x08/
 /es-mx/essays/humid-air-cools-wet-cloth/
 /essays/humid-air-cools-wet-cloth/
+/es-mx/space/relativistic-starflight-starbow-metric-shells/
+/space/relativistic-starflight-starbow-metric-shells/

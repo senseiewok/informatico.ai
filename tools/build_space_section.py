@@ -19,6 +19,19 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import build_longform_folios as B  # noqa: E402
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
+from space_starflight import (  # noqa: E402
+    STARFLIGHT_CITES,
+    STARFLIGHT_DATE,
+    STARFLIGHT_FOLIO,
+    STARFLIGHT_PATH,
+    STARFLIGHT_SEO,
+    STARFLIGHT_SLUG,
+    plate_picture,
+    render_record,
+    render_ruler_plate_svg,
+    render_sky_plate_svg,
+    render_starflight,
+)
 
 SPACE_HUB_DATE = "2027-01-01"
 MONOGRAPH_SLUG = "radiation-collapse-spiral-ladder"
@@ -330,6 +343,7 @@ SPACE_FOLIOS = [
         "sources_es": LUNAR_SOURCES_ES,
         "search_words": "space lunar moon shackleton oxygen isru mre ilmenite funicular vault farming radiator rover mobility cad glb 3mf luna oxigeno boveda cultivo",
     },
+    STARFLIGHT_FOLIO,
 ]
 
 
@@ -404,20 +418,20 @@ def render_hero_spiral_svg(lang: str = "en") -> str:
 
 
 def render_space_film_poster_svg(lang: str = "en") -> str:
-    """Deterministic inline SVG cosmic scale poster (7 frontier physics & particle simulation scales)."""
+    """Deterministic inline SVG cosmic scale poster (the seven stops of the film)."""
     es = lang == "es"
-    aria_en = "Poster preview for What Survives the Fire, spanning seven frontier physics and particle simulation scales from 1,309 zHD > 0.023 supernovae and a 300,000-particle dwarf-halo recoil down to a 12 km neutron-star core, femtometer quark cloud, 3D Skyrmion knot, √47 collapse spiral, and leading-order Planck-trace estimate."
-    aria_es = "Póster de Lo que Sobrevive al Fuego: siete escalas de física de frontera y simulaciones de partículas desde 1,309 supernovas zHD > 0.023 y un halo enano de 300,000 partículas hasta un núcleo de estrella de neutrones de 12 km, nube de quarks en femtómetros, nudo Skyrmion 3D, espiral √47 y estimación de la traza de Planck."
+    aria_en = "Poster for What Survives the Fire: seven stops from a Moon base and a warp bubble on paper to the near-light sky, a dark-matter halo, a neutron star, a proton and a spiral of collapsing light."
+    aria_es = "Póster de Lo que Sobrevive al Fuego: siete paradas, de una base lunar y una burbuja de curvatura en papel al cielo casi a la luz, un halo de materia oscura, una estrella de neutrones, un protón y una espiral de luz que colapsa."
     aria = aria_es if es else aria_en
-    spiral_d = _spiral_points(522, 178, 58, 0.24, 1.7139, 10.5, 110)
+    spiral_d = _spiral_points(564, 178, 44, 0.24, 1.7139, 10.5, 110)
     scales = [
-        (56, "1,309", "1,309", "SNe (z>0.023)", "SNe (z>0.023)"),
-        (140, "300k", "300 mil", "halo sim", "halo sim"),
-        (224, "12 km", "12 km", "NS core", "núcleo EN"),
-        (308, "fm", "fm", "quark cloud", "nube quark"),
-        (392, "knot", "nudo", "Skyrmion", "Skyrmion"),
-        (476, "√47", "√47", "spiral", "espiral"),
-        (564, "~tP*", "~tP*", "trace (est.)", "traza (est.)"),
+        (56, "1/6 g", "1/6 g", "Moon base", "base lunar"),
+        (140, "paper", "papel", "warp bubble", "burbuja"),
+        (224, "99.4% c", "99.4% c", "sky", "cielo"),
+        (308, "55 km/s", "55 km/s", "dark halo", "halo oscuro"),
+        (392, "12 km", "12 km", "neutron star", "est. neutrones"),
+        (476, "0.84 fm", "0.84 fm", "proton", "protón"),
+        (564, "√47", "√47", "spiral", "espiral"),
     ]
     nodes = []
     for idx, (cx, top_en, top_es, en_sub, es_sub) in enumerate(scales):
@@ -434,10 +448,10 @@ def render_space_film_poster_svg(lang: str = "en") -> str:
         nodes.append(
             f'        <text x="{cx}" y="{258 - (idx % 2) * 14}" text-anchor="middle" class="tp-space-film-lbl" data-en="{B.esc(en_sub)}" data-es="{B.esc(es_sub)}">{B.esc(en_sub)}</text>'
         )
-    kicker_en, kicker_es = "FRONTIER PHYSICS FILM · SEVEN SCALES", "DOCUMENTAL DE FÍSICA · SIETE ESCALAS"
+    kicker_en, kicker_es = "A FILM IN SEVEN STOPS", "UNA PELÍCULA EN SIETE PARADAS"
     title_en, title_es = "What Survives the Fire", "Lo que Sobrevive al Fuego"
-    sub_en = "Coming soon · Zero requests before play"
-    sub_es = "Próximamente · Cero peticiones previas"
+    sub_en = "Coming soon"
+    sub_es = "Próximamente"
     return f"""        <svg class="tp-space-film-svg" viewBox="0 0 640 360" role="img" aria-label="{B.esc(aria)}" data-aria-en="{B.esc(aria_en)}" data-aria-es="{B.esc(aria_es)}">
           <rect x="0" y="0" width="640" height="360" class="tp-space-film-bg"/>
           <line x1="28" y1="178" x2="612" y2="178" class="tp-space-film-axis"/>
@@ -456,25 +470,31 @@ def render_space_film_card(lang: str = "en") -> str:
     yt_id = SPACE_FILM_YT_ID.strip()
     if yt_id and not B.YOUTUBE_ID_RE.fullmatch(yt_id):
         raise ValueError(f"SPACE_FILM_YT_ID must be empty or 11 characters, got {yt_id!r}")
-    frame_en = "What Survives the Fire: seven frontier physics and particle simulation scales"
-    frame_es = "Lo que Sobrevive al Fuego: siete escalas de física de frontera y simulaciones de partículas"
+    frame_en = "What Survives the Fire, our film about space"
+    frame_es = "Lo que Sobrevive al Fuego, nuestra película sobre el espacio"
     play_en = "Play frontier film preview"
     play_es = "Reproducir adelanto del documental"
     priv_en = "Nothing from the video host loads until you press play."
     priv_es = "No se carga nada del servidor de video hasta que oprimas reproducir."
-    note_en = "In production now: this frontier physics and particle-simulation film sweeps from 1,309 unique zHD > 0.023 Pantheon+SH0ES supernovae (1,371 entries from 1,701 catalog rows) and 300,000-particle dwarf-halo recoil simulations through a 12 km neutron-star core, femtometer quark clouds, a 3D Skyrmion knot, the √47 radiation collapse spiral, and an unreviewed leading-order Planck-trace estimate (~tP*). Lunar Base S.02 stands beside it as a separate engineering monograph."
-    note_es = "En producción ahora: este documental de física de frontera y simulaciones de partículas recorre 1,309 supernovas únicas Pantheon+SH0ES con zHD > 0.023 (1,371 entradas de 1,701 filas del catálogo) y simulaciones de halo enano de 300,000 partículas hasta un núcleo de estrella de neutrones de 12 km, nubes de quarks en femtómetros, un nudo Skyrmion 3D, la espiral √47 y una estimación sin revisión de la traza de Planck (~tP*). La base lunar S.02 permanece aparte como monografía de ingeniería."
+    note_en = "Our narrated film, about four minutes long in 4K, is being finished now. It follows a rocket through a twilight sky to a base at the Moon's south pole, looks at a warp bubble that exists only on paper, and then at the real sky at 99.4% of light speed. Four particle simulations follow, and the ideas that failed our own limits stay in. It closes by saying what we made up."
+    note_es = "Nuestra película narrada, de unos cuatro minutos en 4K, está por terminarse. Sigue a un cohete por un cielo de atardecer hasta una base en el polo sur de la Luna, mira una burbuja de curvatura que solo existe en papel y luego el cielo real al 99.4% de la velocidad de la luz. Siguen cuatro simulaciones de partículas, y las ideas que no pasaron nuestros propios límites se quedan. Cierra diciendo qué inventamos."
     return f"""    <section class="tp-space-film" id="space-film" aria-labelledby="space-film-heading">
       <div class="tp-space-film-copy">
-        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Frontier Physics Film in Production · Coming Soon" data-es="Documental de Física en Producción · Próximamente">Frontier Physics Film in Production · Coming Soon</span></p>
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Film · coming soon" data-es="Película · próximamente">Film · coming soon</span></p>
         {_bi("h2", "What Survives the Fire", "Lo que Sobrevive al Fuego", "tp-space-film-heading", 'id="space-film-heading"')}
         {_bi("p", note_en, note_es, "tp-space-film-dek")}
         <p class="tp-space-film-links">
-          <a class="tp-text-link" href="#space-sim-lab" data-en="Run the film's physics locally (space_frontier_sim.py) ↓" data-es="Ejecuta la física del documental en local (space_frontier_sim.py) ↓">Run the film's physics locally (space_frontier_sim.py) ↓</a>
+          <a class="tp-text-link" href="{LUNAR_SLUG}/" data-en="The Moon base" data-es="La base lunar">The Moon base</a>
           <span aria-hidden="true"> · </span>
-          <a class="tp-text-link" href="{MONOGRAPH_SLUG}/" data-en="Read S.01 →" data-es="Lee S.01 →">Read S.01 →</a>
+          <a class="tp-text-link" href="{STARFLIGHT_SLUG}/" data-en="The near-light sky" data-es="El cielo casi a la luz">The near-light sky</a>
+          <span aria-hidden="true"> · </span>
+          <a class="tp-text-link" href="{MONOGRAPH_SLUG}/" data-en="The collapsing light" data-es="La luz que colapsa">The collapsing light</a>
+          <span aria-hidden="true"> · </span>
+          <a class="tp-text-link" href="#space-falsification-ledger" data-en="What failed" data-es="Lo que falló">What failed</a>
+          <span aria-hidden="true"> · </span>
+          <a class="tp-text-link" href="#space-sim-lab" data-en="Run the physics" data-es="Corre la física">Run the physics</a>
         </p>
-        <p class="tp-space-film-status" data-en="Dormant privacy-enhanced player slot — zero tracking requests before playback." data-es="Reproductor latente de privacidad mejorada — cero rastreo antes de reproducir.">Dormant privacy-enhanced player slot — zero tracking requests before playback.</p>
+        <p class="tp-space-film-status" data-en="The player stays off until the film is out. Nothing loads from a video site before you press play." data-es="El reproductor está apagado hasta que salga la película. Nada se carga de un sitio de video antes de que oprimas reproducir.">The player stays off until the film is out. Nothing loads from a video site before you press play.</p>
       </div>
       <figure class="tp-space-film-figure">
         <div class="tp-film-facade" data-yt="{B.esc(yt_id)}" data-title-en="{B.esc(frame_en)}" data-title-es="{B.esc(frame_es)}">
@@ -502,7 +522,7 @@ def render_space_sim_card(lang: str = "en") -> str:
       <div class="tp-space-sim-copy">
         <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Runnable Simulation Lab · Zero Dependencies" data-es="Laboratorio Ejecutable · Cero Dependencias">Runnable Simulation Lab · Zero Dependencies</span></p>
         {_bi("h2", "Run the Simulations Yourself", "Ejecuta las Simulaciones Tú Mismo", "tp-space-sim-heading", 'id="space-sim-heading"')}
-        {_bi("p", "One pure Python 3.10+ standard-library file connects the film shots, both flagship monographs, and the GitHub repository in a single 3-way breadcrumb trail. It runs all physics checks in under a second and exports 3D XYZRGB point clouds (.ply) for Blender or MeshLab plus standalone SVG charts.", "Un solo archivo en Python 3.10+ (solo librería estándar) conecta las tomas del documental, ambas monografías y el repositorio en GitHub en un recorrido de tres vías. Ejecuta las cuatro verificaciones en menos de un segundo y exporta nubes de puntos 3D (.ply) para Blender o MeshLab y gráficas SVG independientes.", "tp-space-sim-dek")}
+        {_bi("p", "One pure Python 3.10+ standard-library file connects the film, the three articles and the code on GitHub. It runs every check in about a second and exports 3D XYZRGB point clouds (.ply) for Blender or MeshLab plus standalone SVG charts.", "Un solo archivo en Python 3.10+ (solo librería estándar) conecta la película, los tres artículos y el código en GitHub. Ejecuta todas las verificaciones en cerca de un segundo y exporta nubes de puntos 3D (.ply) para Blender o MeshLab y gráficas SVG independientes.", "tp-space-sim-dek")}
         <p class="tp-space-sim-actions">
           <a class="tp-cta tp-cta-primary" href="{sim_href}" download="space_frontier_sim.py" data-en="Download space_frontier_sim.py ↓" data-es="Descargar space_frontier_sim.py ↓">Download space_frontier_sim.py ↓</a>
           <a class="tp-text-link" href="{repo_file}" target="_blank" rel="noopener noreferrer" data-en="View on GitHub →" data-es="Ver en GitHub →">View on GitHub →</a>
@@ -510,20 +530,42 @@ def render_space_sim_card(lang: str = "en") -> str:
         </p>
       </div>
       <div class="tp-space-sim-code">
-        <pre class="tp-code-block"><code>python space_frontier_sim.py
+        <pre class="tp-code-block" tabindex="0" role="region" aria-label="Commands to run" data-aria-en="Commands to run" data-aria-es="Comandos para correr"><code>python space_frontier_sim.py
 python space_frontier_sim.py --shot 1 --export-ply dwarf_halo_recoil.ply
 python space_frontier_sim.py --shot 2 --export-ply neutron_star_shell.ply
 python space_frontier_sim.py --shot 4 --export-ply sqrt47_spiral.ply
 python space_frontier_sim.py --mode lunar --export-svg space_results.svg
-python space_frontier_sim.py --planted-defect</code></pre>
+python space_frontier_sim.py --mode starbow
+python space_frontier_sim.py --falsify</code></pre>
         <ul class="tp-space-sim-crumbs">
           <li><a class="tp-text-link" href="#space-film" data-en="Shot 1 (--shot 1) · Dwarf-Halo 55 km/s Recoil" data-es="Toma 1 (--shot 1) · Retroceso de Halo 55 km/s">Shot 1 (--shot 1) · Dwarf-Halo 55 km/s Recoil</a></li>
           <li><a class="tp-text-link" href="#space-film" data-en="Shot 2 (--shot 2) · TOV Neutron Star &amp; 0.841 fm Nucleon" data-es="Toma 2 (--shot 2) · Estrella de Neutrones y Nucleón 0.841 fm">Shot 2 (--shot 2) · TOV Neutron Star &amp; 0.841 fm Nucleon</a></li>
           <li><a class="tp-text-link" href="{MONOGRAPH_SLUG}/" data-en="Shots 3 &amp; 4 (--shot 3 / 4) · Skyrmion &amp; S.01 √47 Spiral →" data-es="Tomas 3 y 4 (--shot 3 / 4) · Skyrmion y Espiral √47 S.01 →">Shots 3 &amp; 4 (--shot 3 / 4) · Skyrmion &amp; S.01 √47 Spiral →</a></li>
           <li><a class="tp-text-link" href="{LUNAR_SLUG}/" data-en="Lunar (--mode lunar) · S.02 720-h Shackleton Month →" data-es="Lunar (--mode lunar) · S.02 Mes de 720 h en Shackleton →">Lunar (--mode lunar) · S.02 720-h Shackleton Month →</a></li>
+          <li><a class="tp-text-link" href="{STARFLIGHT_SLUG}/" data-en="Near-light sky (--mode starbow) · S.03 →" data-es="Cielo casi a la luz (--mode starbow) · S.03 →">Near-light sky (--mode starbow) · S.03 →</a></li>
+          <li><a class="tp-text-link" href="#space-falsification-ledger" data-en="Break it on purpose (--falsify) · What failed →" data-es="Rómpelo a propósito (--falsify) · Lo que falló →">Break it on purpose (--falsify) · What failed →</a></li>
         </ul>
       </div>
     </section>"""
+
+
+# The seven live scenes, grouped by where you look. The number is the scene's mode in space-observatory.mjs.
+SCENE_GROUPS = (
+    ("Look inside", "Mira adentro", ((0, "Collapsing light", "Luz que colapsa"), (4, "Neutron star", "Estrella de neutrones"), (6, "Proton", "Protón"))),
+    ("Look out", "Mira lejos", ((1, "Dark matter", "Materia oscura"), (2, "Exploding stars", "Estrellas que explotan"))),
+    ("Travel", "Viaja", ((3, "Moon base", "Base lunar"), (5, "Near-light sky", "Cielo casi a la luz"))),
+)
+
+
+def render_scene_buttons() -> str:
+    out = []
+    for g_en, g_es, scenes in SCENE_GROUPS:
+        out.append(f'          <div class="tp-space-stage-group tp-space-scene-row" role="group" aria-label="{g_en}" data-aria-en="{g_en}" data-aria-es="{g_es}">')
+        out.append(f'            {_bi("span", g_en, g_es, "tp-space-row-name", 'aria-hidden="true"')}')
+        for mode, en, es in scenes:
+            out.append(f'            {_bi("button", en, es, "tp-space-pill", f'type="button" data-space-scene="{mode}" aria-pressed="{"true" if mode == 0 else "false"}"')}')
+        out.append("          </div>")
+    return "\n".join(out)
 
 
 def render_space_hub(catalog: dict, lang: str = "en") -> str:
@@ -583,23 +625,20 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
       </div>
       <div class="tp-space-flagship-art" data-space-hero-stage data-space-view="2d">
         <div class="tp-space-stage-bar" role="toolbar" aria-label="Space observatory controls" data-aria-en="Space observatory controls" data-aria-es="Controles del observatorio espacial">
-          <div class="tp-space-stage-group" role="group" aria-label="Scene selector" data-aria-en="Scene selector" data-aria-es="Selector de escena">
-            <button type="button" class="tp-space-pill" data-space-scene="0" aria-pressed="true" data-en="Collapsing light" data-es="Luz que colapsa">Collapsing light</button>
-            <button type="button" class="tp-space-pill" data-space-scene="1" aria-pressed="false" data-en="Dark matter" data-es="Materia oscura">Dark matter</button>
-            <button type="button" class="tp-space-pill" data-space-scene="2" aria-pressed="false" data-en="Exploding stars" data-es="Estrellas que explotan">Exploding stars</button>
-            <button type="button" class="tp-space-pill" data-space-scene="3" aria-pressed="false" data-en="Moon base" data-es="Base lunar">Moon base</button>
-            <button type="button" class="tp-space-pill" data-space-scene="4" aria-pressed="false" data-en="Neutron star" data-es="Estrella de neutrones">Neutron star</button>
-          </div>
+{render_scene_buttons()}
           <div class="tp-space-stage-group" role="group" aria-label="View mode" data-aria-en="View mode" data-aria-es="Modo de vista">
             <button type="button" class="tp-space-pill" data-space-view="3d" aria-pressed="false" data-en="3D View" data-es="Vista 3D">3D View</button>
             <button type="button" class="tp-space-pill" data-space-view="2d" aria-pressed="true" data-en="2D Diagram" data-es="Diagrama 2D">2D Diagram</button>
             <button type="button" class="tp-space-pill" data-space-pause aria-pressed="false" data-en="Pause" data-es="Pausar">Pause</button>
             <button type="button" class="tp-space-pill" data-space-hop aria-pressed="true" data-en="Rover hop" data-es="Salto del vehículo" hidden>Rover hop</button>
+            <button type="button" class="tp-space-pill" data-space-ruler aria-pressed="true" data-en="Ruler" data-es="Regla" hidden>Ruler</button>
             <button type="button" class="tp-space-pill" data-space-reset data-en="Reset" data-es="Reiniciar">Reset</button>
           </div>
         </div>
         <div class="tp-space-stage-stack">
 {render_hero_spiral_svg(lang)}
+{render_sky_plate_svg(lang)}
+{render_ruler_plate_svg(lang)}
           <div class="tp-space-gl-wrap" tabindex="0" role="region" aria-label="Interactive 3D space observatory. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset, Space to pause." data-aria-en="Interactive 3D space observatory. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset, Space to pause." data-aria-es="Observatorio espacial 3D interactivo. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar, Espacio para pausar." hidden>
             <canvas class="tp-space-gl-canvas" width="760" height="400"></canvas>
           </div>
@@ -621,7 +660,21 @@ def render_space_hub(catalog: dict, lang: str = "en") -> str:
       </div>
     </section>
 
+    <section class="tp-space-flagship tp-space-flagship-s02" aria-labelledby="space-s03-heading">
+      <div class="tp-space-flagship-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section">S.03</span></p>
+        <h2 id="space-s03-heading" class="tp-space-flagship-title"><a href="{STARFLIGHT_SLUG}/" data-en="{STARFLIGHT_FOLIO['title']}" data-es="{STARFLIGHT_FOLIO['title_es']}">{STARFLIGHT_FOLIO['title']}</a></h2>
+        {_bi("p", "Near light speed the stars crowd ahead and change color and brightness. Why can no rocket take you there, what would a bubble of bent space show you, and why is there no rainbow? Move the speed yourself and compare two skies.", "Casi a la velocidad de la luz, las estrellas se juntan al frente y cambian de color y brillo. ¿Por qué ningún cohete puede llevarte, qué te mostraría una burbuja de espacio curvado y por qué no hay arcoíris? Mueve tú la velocidad y compara dos cielos.", "tp-space-flagship-dek")}
+        <p class="tp-space-flagship-cta"><a class="tp-cta tp-cta-primary" href="{STARFLIGHT_SLUG}/" data-en="Read and move the speed →" data-es="Lee y mueve la velocidad →">Read and move the speed →</a></p>
+      </div>
+      <div class="tp-space-flagship-art">
+        {plate_picture(rel, lang, "tp-starflight-picture")}
+      </div>
+    </section>
+
 {render_space_film_card(lang)}
+
+{render_record()}
 
 {render_space_sim_card(lang)}
 
@@ -656,6 +709,14 @@ HOW_DRAWN = (
      "Inside the light cylinder R = c/Ω, field lines follow r = L sin²θ around a magnet tilted 40°. Outside it, the current sheet sits where cos α cos θ + sin α sin θ cos(φ − Ωt + Ω(r − R)/v) = 0. Brightness goes as δ³/γ with δ = 1/(γ(1 − β cos θ)), the rule for thin glowing gas seen at one moment.",
      "Dentro del cilindro de luz R = c/Ω, las líneas de campo siguen r = L sen²θ alrededor de un imán inclinado 40°. Afuera, la lámina de corriente está donde cos α cos θ + sen α sen θ cos(φ − Ωt + Ω(r − R)/v) = 0. El brillo va como δ³/γ con δ = 1/(γ(1 − β cos θ)), la regla para un gas tenue que brilla, visto en un instante.",
      ("https://arxiv.org/abs/astro-ph/9907051", "Bogovalov, 1999", "Bogovalov, 1999")),
+    ("Near-light sky", "Cielo casi a la luz",
+     "A star at angle θ from ahead is seen at cos θ′ = (cos θ + β)/(1 + β cos θ), and its light gains δ = γ(1 + β cos θ). A hot body at temperature T becomes one at δT, so its color never splits into bands. Its brightness in green light follows from that, divided by δ² because its picture shrinks. The stars and their band are random.",
+     "Una estrella a un ángulo θ del frente se ve en cos θ′ = (cos θ + β)/(1 + β cos θ), y su luz gana δ = γ(1 + β cos θ). Un cuerpo caliente a temperatura T pasa a ser uno a δT, así que su color nunca se separa en bandas. De ahí sale su brillo en luz verde, dividido entre δ² porque su imagen se encoge. Las estrellas y su banda son al azar.",
+     (f"{STARFLIGHT_SLUG}/", "Our article", "Nuestro artículo")),
+    ("Proton", "Protón",
+     "The circles are the Hopf map's fibers, brought into ordinary space by stereographic projection; any two link once. The Y joins three quarks at 120°, as computer studies of the strong force support. A knot of size L has energy L·E₂ + E₄/L, lowest at L = √(E₄/E₂). Remove E₄ and there is no lowest point. This shows a preferred size under stretching, not full stability.",
+     "Los círculos son las fibras del mapa de Hopf, llevadas al espacio común con proyección estereográfica; cada par se enlaza una vez. La Y une tres quarks a 120°, como apoyan los estudios por computadora de la fuerza fuerte. Un nudo de tamaño L tiene energía L·E₂ + E₄/L, mínima en L = √(E₄/E₂). Quita E₄ y no hay punto más bajo. Esto muestra un tamaño preferido al estirarlo, no estabilidad completa.",
+     ("https://doi.org/10.1103/PhysRevLett.86.18", "Takahashi and others, 2001", "Takahashi y otros, 2001")),
 )
 
 
@@ -857,12 +918,12 @@ def render_monograph(catalog: dict, lang: str = "en") -> str:
         <section class="tp-prose" aria-labelledby="sources-heading">
           <h2 id="sources-heading" data-en="V · Independent Python check &amp; primary sources" data-es="V · Verificación independiente en Python y fuentes">V · Independent Python check &amp; primary sources</h2>
           <p data-en="Run the standalone Python 3 standard-library checker and its planted-defect test from the repository root:" data-es="Ejecuta el verificador autónomo en Python 3 (solo librería estándar) y su prueba de defecto plantado desde la raíz del repositorio:">Run the standalone Python 3 standard-library checker and its planted-defect test from the repository root:</p>
-          <pre class="tp-code-block"><code>python -X utf8 skills/space/radiation-collapse-spiral-ladder/verify_space_radiation_collapse_spiral_ladder.py
+          <pre class="tp-code-block" tabindex="0" role="region" aria-label="Commands to run" data-aria-en="Commands to run" data-aria-es="Comandos para correr"><code>python -X utf8 skills/space/radiation-collapse-spiral-ladder/verify_space_radiation_collapse_spiral_ladder.py
 python -X utf8 skills/space/radiation-collapse-spiral-ladder/verify_space_radiation_collapse_spiral_ladder.py --planted-defect</code></pre>
           <aside class="tp-space-crumb-callout" aria-label="Companion simulation and film breadcrumb" data-aria-en="Companion simulation and film breadcrumb" data-aria-es="Simulación compañera y ruta al documental">
             <span class="tp-kicker" data-en="Companion Simulation &amp; Film Breadcrumb" data-es="Simulación Compañera y Ruta al Documental">Companion Simulation &amp; Film Breadcrumb</span>
             <p data-en="This monograph pairs directly with Shots 3 &amp; 4 of &quot;What Survives the Fire&quot;. Download the zero-dependency simulator to run the Derrick Skyrmion check, twin-stiffness symmetry, ASCII √47 spiral, and 3D .ply funnel locally." data-es="Esta monografía se enlaza directamente con las Tomas 3 y 4 de «Lo que Sobrevive al Fuego». Descarga el simulador sin dependencias para ejecutar el chequeo Skyrmion de Derrick, la simetría de rigidez gemela, la espiral √47 en ASCII y el embudo 3D .ply en local.">This monograph pairs directly with Shots 3 &amp; 4 of &quot;What Survives the Fire&quot;. Download the zero-dependency simulator to run the Derrick Skyrmion check, twin-stiffness symmetry, ASCII √47 spiral, and 3D .ply funnel locally.</p>
-            <pre class="tp-code-block"><code>python space_frontier_sim.py --shot 4 --export-ply sqrt47_spiral.ply</code></pre>
+            <pre class="tp-code-block" tabindex="0" role="region" aria-label="Commands to run" data-aria-en="Commands to run" data-aria-es="Comandos para correr"><code>python space_frontier_sim.py --shot 4 --export-ply sqrt47_spiral.ply</code></pre>
             <p class="tp-space-crumb-links">
               <a class="tp-text-link" href="{sim_href}" download="space_frontier_sim.py" data-en="Download space_frontier_sim.py ↓" data-es="Descargar space_frontier_sim.py ↓">Download space_frontier_sim.py ↓</a>
               <span aria-hidden="true"> · </span>
@@ -879,6 +940,7 @@ python -X utf8 skills/space/radiation-collapse-spiral-ladder/verify_space_radiat
           <nav class="tp-space-back-nav" aria-label="Space navigation" data-aria-en="Space navigation" data-aria-es="Navegación de Espacio">
             <a class="tp-text-link" href="../" data-en="← All Space &amp; Cosmos" data-es="← Todo Espacio y Cosmos">← All Space &amp; Cosmos</a>
             <a class="tp-text-link" href="../../timegravity/t09/" data-en="Related: T.09 Horizon Ringdown →" data-es="Relacionado: T.09 Oscilación del Horizonte →">Related: T.09 Horizon Ringdown →</a>
+            <a class="tp-text-link" href="../{STARFLIGHT_SLUG}/" data-en="S.03 The rainbow a starship would not see →" data-es="S.03 El arcoíris que una nave no vería →">S.03 The rainbow a starship would not see →</a>
           </nav>
         </section>
       </div>
@@ -1079,12 +1141,12 @@ def render_lunar_monograph(catalog: dict, lang: str = "en") -> str:
             <li><a class="tp-text-link" href="{cad_base}lunar_base_rover_kit.3mf" download data-en="lunar_base_rover_kit.3mf (7.5 KB · 3MF, Z-up millimeters)" data-es="lunar_base_rover_kit.3mf (7.5 KB · 3MF, milímetros Z arriba)">lunar_base_rover_kit.3mf (7.5 KB · 3MF, Z-up millimeters)</a></li>
             <li><a class="tp-text-link" href="{cad_base}manifest.json" download data-en="manifest.json (SHA-256 digests, per-body Euler &amp; volume stats)" data-es="manifest.json (resúmenes SHA-256 y estadísticas Euler por cuerpo)">manifest.json (SHA-256 digests, per-body Euler &amp; volume stats)</a></li>
           </ul>
-          <pre class="tp-code-block"><code>python -X utf8 skills/space/lunar-base-oxygen-vaults-mobility/verify_space_lunar_base_oxygen_vaults_mobility.py
+          <pre class="tp-code-block" tabindex="0" role="region" aria-label="Commands to run" data-aria-en="Commands to run" data-aria-es="Comandos para correr"><code>python -X utf8 skills/space/lunar-base-oxygen-vaults-mobility/verify_space_lunar_base_oxygen_vaults_mobility.py
 python -X utf8 skills/space/lunar-base-oxygen-vaults-mobility/verify_space_lunar_base_oxygen_vaults_mobility.py --planted-defect</code></pre>
           <aside class="tp-space-crumb-callout" aria-label="Paired synodic-month simulation breadcrumb" data-aria-en="Paired synodic-month simulation breadcrumb" data-aria-es="Ruta a la simulación sinódica">
             <span class="tp-kicker" data-en="Paired 720-Hour Synodic Simulation" data-es="Simulación Sinódica Emparejada de 720 Horas">Paired 720-Hour Synodic Simulation</span>
             <p data-en="Run the coupled 720-hour Shackleton sunlit/eclipse battery cycle, MRE vs. ilmenite oxygen balance, Heyman vault kern, and Bekker 1/6-g mobility check locally, then export a standalone summary SVG." data-es="Ejecuta en local el ciclo solar/eclipse de 720 horas en Shackleton, el balance de oxígeno MRE frente a ilmenita, el núcleo funicular de Heyman y la movilidad Bekker 1/6 g, y exporta una gráfica SVG.">Run the coupled 720-hour Shackleton sunlit/eclipse battery cycle, MRE vs. ilmenite oxygen balance, Heyman vault kern, and Bekker 1/6-g mobility check locally, then export a standalone summary SVG.</p>
-            <pre class="tp-code-block"><code>python space_frontier_sim.py --mode lunar --export-svg lunar_synodic_month.svg</code></pre>
+            <pre class="tp-code-block" tabindex="0" role="region" aria-label="Commands to run" data-aria-en="Commands to run" data-aria-es="Comandos para correr"><code>python space_frontier_sim.py --mode lunar --export-svg lunar_synodic_month.svg</code></pre>
             <p class="tp-space-crumb-links">
               <a class="tp-text-link" href="{sim_href}" download="space_frontier_sim.py" data-en="Download space_frontier_sim.py ↓" data-es="Descargar space_frontier_sim.py ↓">Download space_frontier_sim.py ↓</a>
               <span aria-hidden="true"> · </span>
@@ -1103,6 +1165,7 @@ python -X utf8 skills/space/lunar-base-oxygen-vaults-mobility/verify_space_lunar
           <nav class="tp-space-back-nav" aria-label="Space navigation" data-aria-en="Space navigation" data-aria-es="Navegación de Espacio">
             <a class="tp-text-link" href="../" data-en="← All Space &amp; Cosmos" data-es="← Todo Espacio y Cosmos">← All Space &amp; Cosmos</a>
             <a class="tp-text-link" href="../{MONOGRAPH_SLUG}/" data-en="← S.01 √47 Collapse Spiral" data-es="← S.01 Espiral √47">← S.01 √47 Collapse Spiral</a>
+            <a class="tp-text-link" href="../{STARFLIGHT_SLUG}/" data-en="S.03 The rainbow a starship would not see →" data-es="S.03 El arcoíris que una nave no vería →">S.03 The rainbow a starship would not see →</a>
           </nav>
         </section>
       </div>
@@ -1132,6 +1195,9 @@ python -X utf8 skills/space/lunar-base-oxygen-vaults-mobility/verify_space_lunar
     return page
 
 
+PAGE_RENDERERS = {MONOGRAPH_SLUG: render_monograph, LUNAR_SLUG: render_lunar_monograph, STARFLIGHT_SLUG: render_starflight}
+
+
 def write_pages(catalog: dict | None = None) -> list[Path]:
     if catalog is None:
         catalog = B.update_catalogs()
@@ -1155,7 +1221,7 @@ def write_pages(catalog: dict | None = None) -> list[Path]:
         for sp in SPACE_FOLIOS:
             mdir = base / sp["slug"]
             mdir.mkdir(parents=True, exist_ok=True)
-            mono = render_lunar_monograph(catalog, lang) if sp["slug"] == LUNAR_SLUG else render_monograph(catalog, lang)
+            mono = PAGE_RENDERERS[sp["slug"]](catalog, lang)
             mono_path = mdir / "index.html"
             mono_path.write_text(B.to_spanish_static(mono) if lang == "es" else mono, encoding="utf-8", newline="\n")
             written.append(mono_path)

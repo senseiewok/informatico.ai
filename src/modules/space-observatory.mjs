@@ -21,6 +21,11 @@
  * - Scene 3: drag-free hops and dust under g = 1.625 m/s^2.
  * - Scene 4: dipole lines r = L sin^2(theta) inside the light cylinder R_L = c / Omega, and the
  *   split-monopole current sheet cos(a) cos(th) + sin(a) sin(th) cos(ph - Omega (t - (r - R_L) / v)) = 0.
+ * - Scene 5: made-up stars seen from a ship at speed beta. cos(ship) = (cos(star) + beta) / (1 + beta cos(star)),
+ *   light shifts by delta = gamma (1 + beta cos(star)), and a star stays a black body, at delta T.
+ *   Optional second sky: the thin-wall limit of a warp bubble, stars in place, delta = 1 + beta cos(star).
+ * - Scene 6: two textbook pictures of a proton drawn together, circles that link once (stereographic Hopf
+ *   fibers, for the B = 1 knot) and a Y-shaped tube, scaled by L in E(L) = L E2 + E4 / L.
  *
  * Strict CSP & Trusted Types: declarative DOM only, zero markup injection,
  * zero inline style mutations, zero workers, zero data or blob URLs.
@@ -46,7 +51,16 @@ const SCENE_VIEW = [
   { yaw: DEFAULT_YAW, pitch: DEFAULT_PITCH, zoom: DEFAULT_ZOOM },
   { yaw: 0.42, pitch: 0.17, zoom: 5.6 },
   { yaw: DEFAULT_YAW, pitch: 0.42, zoom: 4.9 },
+  { yaw: 0, pitch: 0, zoom: DEFAULT_ZOOM }, // looking straight ahead
+  { yaw: DEFAULT_YAW, pitch: 0.92, zoom: 4.5 },
 ];
+// Scene 5: the speed climbs to 0.994 c in equal steps of rapidity, holds, and comes back.
+export const BETA_MAX = 0.994;
+const RAPIDITY_MAX = Math.atanh(BETA_MAX);
+const SKY_FOV = 0.95; // wider than the other scenes: this one looks out, not at an object
+const SKY_CYCLE_S = 30.0;
+// Scene 6, with the ruler off: the knot shrinks, rests small, and starts again.
+const KNOT_CYCLE_S = 9.0;
 // Lunar hop of S.02 (6 m/s at 35 degrees, g = 1.625 m/s^2), drawn at 0.145 units per meter in real time.
 const M_UNIT = 0.145;
 const HOP_G = 1.625;
@@ -70,8 +84,8 @@ const SHEET_END = 0.6;
 const STATE_BLOCK_GLSL = `
 layout(std140) uniform SpaceState {
   vec4 u_pack0; // x: width, y: height, z: timeSec, w: zoom
-  vec4 u_pack1; // x: yawRad, y: pitchRad, z: theme (0=Limestone, 1=Blueprint), w: sceneMode (0..4)
-  vec4 u_pack2; // x: stiffness k, y: scene 1 cycle phase or scene 3 hop flag, z: defectMix, w: directPass
+  vec4 u_pack1; // x: yawRad, y: pitchRad, z: theme (0=Limestone, 1=Blueprint), w: sceneMode (0..6)
+  vec4 u_pack2; // x: stiffness k, speed beta (scene 5) or size L (scene 6), y: scene 1 cycle phase, scene 3 hop flag or scene 5 bubble flag, z: defectMix, w: directPass
   vec4 u_pack3; // x: fovScale, y: hop cycle time, z: compactFlag, w: brightness share of one particle
   vec4 u_pack4; // rover: xyz position, w: heading (+1 or -1 along x, 0 parked facing +z)
 };
@@ -530,6 +544,42 @@ vec3 renderPulsar(vec3 ro, vec3 rd, float tSec, float theme) {
   return col;
 }
 
+// The ship's sky is nearly all stars: a faint ring where a star at 90 degrees is seen, and a small cross straight ahead.
+vec3 renderShipSky(vec3 rd) {
+  vec3 col = vec3(0.0016, 0.0022, 0.0042);
+  float ahead = dot(rd, vec3(0.0, 0.0, -1.0));
+  float ang = acos(clamp(ahead, -1.0, 1.0));
+  float side = u_pack2.y > 0.5 ? 1.5707963 : acos(clamp(u_pack2.x, 0.0, 1.0));
+  float w = 0.0035;
+  col += vec3(0.95, 0.62, 0.30) * exp(-(ang - side) * (ang - side) / (w * w)) * 0.34;
+  return col;
+}
+
+vec3 renderKnot(vec3 ro, vec3 rd) {
+  vec3 col = vec3(0.004, 0.007, 0.016); // no stars: this is smaller than an atom
+  float L = u_pack2.x;
+  // The energy is gathered near the middle: a soft glow of the knot's own size.
+  float d0 = rayClosestDist(ro, rd, vec3(0.0));
+  col += vec3(0.22, 0.46, 0.86) * exp(-d0 * d0 * 2.6 / (L * L)) * 0.15;
+  // Y-shaped tube: three arms at 120 degrees from the middle to the quarks.
+  for (int i = 0; i < 3; i++) {
+    float a = 1.5707963 + 2.0943951 * float(i);
+    vec3 q = 0.62 * L * vec3(cos(a), 0.0, sin(a));
+    // Closest approach of the view ray to the arm.
+    vec3 u = normalize(q);
+    float b = dot(rd, u), dd = dot(rd, -ro), e = dot(u, -ro);
+    float den = max(1.0e-4, 1.0 - b * b);
+    float sArm = clamp((b * dd - e) / den, 0.0, length(q));
+    float dArm = rayClosestDist(ro, rd, u * sArm);
+    float rT = 0.070 * L;
+    col += vec3(1.0, 0.56, 0.22) * exp(-dArm * dArm / (rT * rT)) * 0.42;
+    float dQ = rayClosestDist(ro, rd, q);
+    float rQ = 0.085 * L;
+    col += vec3(1.0, 0.86, 0.66) * exp(-dQ * dQ / (rQ * rQ)) * 1.1;
+  }
+  return col;
+}
+
 void main() {
   vec2 res = u_pack0.xy;
   float tSec = u_pack0.z;
@@ -549,7 +599,9 @@ void main() {
   else if (mode < 1.5) col = renderHaloWell(ro, rd, tSec, theme);
   else if (mode < 2.5) col = renderSupernovaSky(ro, rd, tSec, theme);
   else if (mode < 3.5) col = renderLunarCrater(ro, rd, tSec, theme);
-  else col = renderPulsar(ro, rd, tSec, theme);
+  else if (mode < 4.5) col = renderPulsar(ro, rd, tSec, theme);
+  else if (mode < 5.5) col = renderShipSky(rd);
+  else col = renderKnot(ro, rd);
 
   if (directPass > 0.5) {
     col = clamp((col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14), 0.0, 1.0);
@@ -837,6 +889,59 @@ void pulsarWind(uint id, float t, vec3 eye, out vec3 p, out float rad, out vec3 
   c *= ends * beamed(n, BETA, normalize(eye - p));
 }
 
+// Color of a black body of temperature T (kelvin), from Planck's law at 610, 550 and 465 nm, peak set to one.
+vec3 bodyColor(float T) {
+  vec3 x = vec3(23587.0, 26160.0, 30942.0) / T;
+  vec3 lum = vec3(0.3553, 0.5956, 1.3777) / (exp(min(x, vec3(60.0))) - 1.0);
+  return lum / max(lum.r, max(lum.g, lum.b));
+}
+// Scene 5: one made-up star. Places are random; a third sit along a tilted band, like the Milky Way's.
+void shipSky(uint id, vec3 eye, out vec3 p, out float rad, out vec3 c) {
+  vec3 h = rnd(id, 9u), g = rnd(id, 10u);
+  vec3 n = onSphere(h.xy);
+  if (g.x < 0.34) {
+    float az = TAU * h.x, off = 0.16 * (h.y + h.z - 1.0);
+    vec3 e1 = vec3(1.0, 0.0, 0.0), e2 = vec3(0.0, 0.5150, 0.8572), e3 = vec3(0.0, 0.8572, -0.5150);
+    n = normalize(cos(az) * e1 + sin(az) * e2 + off * e3);
+  }
+  float T = mix(3000.0, 11000.0, g.y * g.y);
+  float flux = 0.011 * pow(1.0 - 0.9985 * g.z, -0.72);   // many faint stars, few bright ones
+  float beta = u_pack2.x, cs = -n.z;                     // straight ahead is -z
+  float delta, seen, sky;
+  if (u_pack2.y > 0.5) { delta = 1.0 + beta * cs; seen = cs; sky = 1.0; }
+  else {
+    delta = (1.0 + beta * cs) / sqrt(1.0 - beta * beta);
+    seen = (cs + beta) / (1.0 + beta * cs);
+    sky = 1.0 / (delta * delta);                         // the star's image shrinks by delta squared
+  }
+  float side = length(n.xy);
+  vec2 dir = side > 1.0e-5 ? n.xy / side : vec2(1.0, 0.0);
+  float sn = sqrt(max(0.0, 1.0 - seen * seen));
+  p = eye + 9.0 * vec3(dir * sn, -seen);
+  float gain = (exp(26160.0 / T) - 1.0) / max(1.0e-6, exp(min(60.0, 26160.0 / (delta * T))) - 1.0) * sky;
+  float stop = 2.6 * pow(1.0 - beta * beta, 0.36);       // like a camera, take in less light as the sky crowds
+  float see = flux * gain * stop;
+  rad = 9.0 * (0.0019 + 0.0030 * clamp(log(1.0 + 9.0 * see) * 0.5, 0.0, 1.0));
+  rad *= pow(0.95 / u_pack3.x, 0.8);                     // zooming in separates the stars more than it fattens them
+  c = bodyColor(delta * T) * min(see * 5.0, 2.6);
+}
+// Scene 6: points running along circles in space that link with each other exactly once: stereographic
+// images of the fibers of the Hopf map. L is the size of the knot.
+void knotFibers(uint id, float t, out vec3 p, out float rad, out vec3 c) {
+  vec3 h = rnd(id, 11u), g = rnd(id, 12u);
+  float shell = floor(h.x * 3.0);
+  float eta = 0.52 + 0.30 * shell;                       // which torus
+  float xi = TAU * floor(h.y * 12.0) / 12.0 + 0.3 * shell + 0.018 * (g.x - 0.5);
+  float s = TAU * h.z + 0.22 * t;
+  eta += 0.014 * (g.y - 0.5);
+  vec4 q = vec4(cos(eta) * cos(s + xi), cos(eta) * sin(s + xi), sin(eta) * cos(s), sin(eta) * sin(s));
+  float w = 1.0 - q.w * 0.94;                            // just short of the pole, so no circle runs off the picture
+  p = u_pack2.x * 0.58 * vec3(q.x, q.z, q.y) / w;
+  rad = 0.0070 * mix(0.55, 1.0, u_pack2.x);
+  float hue = h.y;
+  c = mix(vec3(0.34, 0.62, 1.0), vec3(0.36, 0.92, 0.82), hue) * 0.34;
+}
+
 void main() {
   Cam cam = spaceCam();
   uint id = uint(gl_InstanceID);
@@ -846,7 +951,9 @@ void main() {
   if (mode < 0.5) collapseGas(id, t, cam.ro, p, rad, c);
   else if (mode < 1.5) { if (u_pack2.y < 0.60) foldedSheet(id, u_pack2.y, p, rad, c); else recoilHalo(id, u_pack2.y, p, rad, c); }
   else if (mode < 3.5) regolithDust(id, p, rad, c);
-  else pulsarWind(id, t, cam.ro, p, rad, c);
+  else if (mode < 4.5) pulsarWind(id, t, cam.ro, p, rad, c);
+  else if (mode < 5.5) shipSky(id, cam.ro, p, rad, c);
+  else knotFibers(id, t, p, rad, c);
   vec3 rel = p - cam.ro;
   float z = dot(rel, cam.f);
   v_local = a_quad;
@@ -1097,11 +1204,14 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   }
 
   const state = {
-    mode: opts.mode ?? 0, // 0 = collapse, 1 = dark matter, 2 = supernovae, 3 = Moon base, 4 = neutron star
+    mode: opts.mode ?? 0, // 0 = collapse, 1 = dark matter, 2 = supernovae, 3 = Moon base, 4 = neutron star, 5 = ship's sky, 6 = proton
     kVal: opts.kVal ?? 1 / 3,
     rungIdx: opts.rungIdx ?? 1,
     defectMix: opts.defectMix ?? 0,
     hop: opts.hop ?? true,
+    beta: opts.beta ?? -1, // scene 5 speed as a share of c; below zero the scene sweeps it
+    bubble: opts.bubble ?? false,
+    ruler: opts.ruler ?? true,
     yaw: 0,
     pitch: 0,
     zoom: 0,
@@ -1610,6 +1720,19 @@ export function mountSpaceObservatory(wrap, opts = {}) {
         pushArc(x0, HOP.rangeM, HOP.heightM, 44, 1.0, 0.72, 0.36, 0.75);
         pushArc(x0, HOP.earthRangeM, HOP.earthHeightM, 16, 0.70, 0.78, 0.90, 0.62);
       }
+    } else if (state.mode === 5) {
+      // Straight ahead: a small cross, far away.
+      const d = uboData[3];
+      const cx = d * Math.cos(state.pitch) * Math.sin(state.yaw);
+      const cy = d * Math.sin(state.pitch);
+      const cz = d * Math.cos(state.pitch) * Math.cos(state.yaw) - 9.0;
+      lineVerts = pushLine(lineVerts, cx - 0.16, cy, cz, cx + 0.16, cy, cz, 0.95, 0.72, 0.42, 0.7);
+      lineVerts = pushLine(lineVerts, cx, cy - 0.16, cz, cx, cy + 0.16, cz, 0.95, 0.72, 0.42, 0.7);
+    } else if (state.mode === 6) {
+      // The ruler: a fixed bar of 0.84 fm, the proton's charge radius, measured out from the middle.
+      if (state.ruler) {
+        for (let i = 0; i <= 24; i++) pushPoint(0.84 * (i / 24), 0, 0, i % 24 === 0 ? 0.045 : 0.018, 1.0, 0.84, 0.50, 0.95);
+      }
     } else {
       // Neutron star: light cylinder, spin axis (gray) and magnetic axis (blue)
       const ph = 0.9 * t;
@@ -1624,6 +1747,19 @@ export function mountSpaceObservatory(wrap, opts = {}) {
   function smooth(a, b, x) {
     const k = Math.max(0, Math.min(1, (x - a) / (b - a)));
     return k * k * (3 - 2 * k);
+  }
+
+  function sweptBeta() {
+    const u = (simTime % SKY_CYCLE_S) / SKY_CYCLE_S;
+    return Math.tanh(RAPIDITY_MAX * smooth(0.04, 0.44, u) * (1 - smooth(0.80, 0.98, u)));
+  }
+
+  // With the ruler the knot settles at L = 1, where E(L) = L E2 + E4 / L is least. Without it the energy only falls
+  // as L shrinks, so nothing stops it; the pace is drawn.
+  function knotSize() {
+    if (state.ruler) return 1.0 + 0.035 * Math.sin(1.3 * simTime);
+    const u = (simTime % KNOT_CYCLE_S) / KNOT_CYCLE_S;
+    return 1.0 - 0.9 * smooth(0.05, 0.62, u) + 0.9 * smooth(0.90, 1.0, u);
   }
 
   function haloPhase() {
@@ -1704,12 +1840,16 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     uboData[8] = state.kVal;
     uboData[10] = state.defectMix;
     uboData[11] = fboOk ? 0.0 : 1.0;
-    uboData[12] = FOV_SCALE;
+    uboData[12] = state.mode === 5 ? (SKY_FOV * DEFAULT_ZOOM) / state.zoom : FOV_SCALE;
     uboData[14] = isCompact;
     syncParticleCount(isCompact > 0.5);
     uboData[15] = Math.pow(PARTICLES_DESKTOP / particleCount, 0.7);
     placeRover();
     if (state.mode === 1) uboData[9] = haloPhase();
+    else if (state.mode === 5) {
+      uboData[8] = state.beta >= 0 ? state.beta : sweptBeta();
+      uboData[9] = state.bubble ? 1.0 : 0.0;
+    } else if (state.mode === 6) uboData[8] = knotSize();
 
     gl.bindBuffer(gl.UNIFORM_BUFFER, ubo);
     gl.bufferSubData(gl.UNIFORM_BUFFER, 0, uboData);
@@ -1814,7 +1954,7 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     const dt = Math.min(0.05, Math.max(0.0, (now - lastNow) * 0.001));
     lastNow = now;
     simTime += dt;
-    if (!dragging) {
+    if (!dragging && state.mode !== 5) { // the ship keeps facing forward
       state.yaw += dt * (state.mode === 2 || state.mode === 3 ? 0.04 : 0.08);
     }
     drawFrame();
@@ -1895,6 +2035,7 @@ export function mountSpaceObservatory(wrap, opts = {}) {
 
   const onContextLostFn = (e) => {
     e.preventDefault();
+    disposeGLResources(); // the old objects die with the lost context; letting go now keeps the restore clean
     glLost = true;
     stopLoop();
   };
@@ -2072,7 +2213,27 @@ const HERO_CAPTIONS = [
     en: "A spinning neutron star. Its tilted magnet turns with it, and a wavy sheet of current (amber) streams out past the light cylinder, the distance where turning with the star would mean moving at light speed. The side flowing toward you looks brighter. Shapes follow textbook formulas: dipole field lines and the split-monopole sheet. The star is drawn much too large, and the wind is slowed to 0.6 of light speed so the brightening is easy to see.",
     es: "Una estrella de neutrones que gira. Su imán inclinado gira con ella, y una lámina ondulada de corriente (ámbar) sale más allá del cilindro de luz, la distancia a la que girar con la estrella sería moverse a la velocidad de la luz. El lado que fluye hacia ti se ve más brillante. Las formas siguen fórmulas de libro: líneas de campo de un dipolo y la lámina del monopolo dividido. La estrella está dibujada demasiado grande y el viento va a 0.6 de la velocidad de la luz para que el brillo se note.",
   },
+  {
+    en: "The sky from a ship that climbs to 99.4% of light speed and back, looking straight ahead. Stars crowd toward the front, and the ring shows where a star that was straight to the side is now seen: 6.3° from ahead at top speed. Each star keeps the color of a hot body, hotter ahead and cooler behind, so no rainbow forms. Computed: places, color shift and brightness for ideal stars, at green light. Made up: the stars themselves and their band. The picture takes in less light as the sky crowds, like a camera.",
+    es: "El cielo desde una nave que sube al 99.4% de la velocidad de la luz y regresa, mirando justo al frente. Las estrellas se juntan hacia adelante, y el anillo muestra dónde se ve ahora una estrella que estaba justo a un lado: a 6.3° del frente a la velocidad máxima. Cada estrella conserva el color de un cuerpo caliente, más caliente al frente y más frío atrás, así que no se forma un arcoíris. Calculado: los lugares, el cambio de color y el brillo de estrellas ideales, en luz verde. Inventado: las estrellas y su banda. La imagen deja entrar menos luz cuando el cielo se junta, como una cámara.",
+  },
+  {
+    en: "Two ways physicists picture a proton, drawn on top of each other. Blue: a knot in a field, with circles that each link once with every other. Amber: three quarks joined by a Y-shaped tube, the shape computer studies of the strong force support. The bright bar is the proton's measured size, 0.84 fm. Switch the ruler off and nothing holds the knot at one size, so it shrinks. Nobody has shown that a proton is a knot; this is a scaling argument, and the shapes and pace are drawn.",
+    es: "Dos formas en que la física imagina un protón, dibujadas una sobre otra. Azul: un nudo en un campo, con círculos que se enlazan una vez con cada uno de los demás. Ámbar: tres quarks unidos por un tubo en forma de Y, la forma que apoyan los estudios por computadora de la fuerza fuerte. La barra brillante es el tamaño medido del protón, 0.84 fm. Apaga la regla y nada mantiene al nudo en un tamaño, así que se encoge. Nadie ha demostrado que un protón sea un nudo; es un argumento de escala, y las formas y el ritmo son dibujados.",
+  },
 ];
+
+// The two scenes that have a flat diagram of their own, besides the collapse.
+const FLAT_CAPTIONS = {
+  5: {
+    en: "The same 36 stars, seen standing still and at 99.4% of light speed. Dot size follows the brightness of a Sun-like star in green light, and its color follows the shifted temperature. Hollow dots are too dim to see. Computed from the formulas in our article S.03.",
+    es: "Las mismas 36 estrellas, vistas sin moverse y al 99.4% de la velocidad de la luz. El tamaño del punto sigue el brillo de una estrella como el Sol en luz verde, y su color sigue la temperatura desplazada. Los puntos huecos son demasiado tenues para verse. Calculado con las fórmulas de nuestro artículo S.03.",
+  },
+  6: {
+    en: "The energy of a knot of size L has two parts, one that grows with L and one that grows as L shrinks. With the ruler on, their sum has a lowest point, so the knot has a size. With it off, smaller is always cheaper and nothing stops the shrinking. Known physics, Derrick 1964.",
+    es: "La energía de un nudo de tamaño L tiene dos partes, una que crece con L y otra que crece cuando L se encoge. Con la regla encendida, su suma tiene un punto más bajo y el nudo tiene un tamaño. Sin ella, más chico siempre cuesta menos y nada detiene el encogimiento. Física conocida, Derrick 1964.",
+  },
+};
 
 /**
  * Hydrate every space stage (`[data-space-hero-stage]`): the full one on /space/ and the short one on the homepage.
@@ -2086,7 +2247,10 @@ export function initSpaceHero(scope = document) {
     stage.dataset.spaceHeroBound = "true";
 
     const glWrap = stage.querySelector(".tp-space-gl-wrap");
-    const svgEl = stage.querySelector(".tp-space-plate-svg, .tp-space-poster");
+    // One flat diagram per scene that has one; the first belongs to scene 0.
+    const plates = [...stage.querySelectorAll(".tp-space-plate-svg, .tp-space-poster")];
+    const svgEl = plates[0];
+    const plateFor = (m) => plates.find((p) => p.getAttribute("data-space-plate") === String(m)) || null;
     const captionEl = stage.querySelector(".tp-space-stage-caption");
     const sceneBtns = [...stage.querySelectorAll("[data-space-scene]")];
     const view3dBtn = stage.querySelector("[data-space-view='3d']");
@@ -2094,6 +2258,7 @@ export function initSpaceHero(scope = document) {
     const pauseBtn = stage.querySelector("[data-space-pause]");
     const resetBtn = stage.querySelector("[data-space-reset]");
     const hopBtn = stage.querySelector("[data-space-hop]");
+    const rulerBtn = stage.querySelector("[data-space-ruler]");
     const hasViewSwitch = Boolean(view3dBtn && view2dBtn);
     if (!glWrap || !svgEl) return;
 
@@ -2104,16 +2269,22 @@ export function initSpaceHero(scope = document) {
 
     let activeMode = Number(stage.getAttribute("data-space-first")) || 0;
     let hop = true;
+    let ruler = true;
     let viewMode = reduceQuery.matches ? "2d" : "3d";
     let userPaused = reduceQuery.matches || readFrozenTime() !== null;
     let ctrl = null;
 
     function syncCaption() {
       if (!captionEl) return;
+      if (viewMode === "2d" && activeMode > 4) {
+        const flat = FLAT_CAPTIONS[activeMode];
+        captionEl.textContent = isEsDoc() ? flat.es : flat.en;
+        return;
+      }
       if (viewMode === "2d") {
         captionEl.textContent = isEsDoc()
-          ? "Diagrama SVG 2D determinista: espiral del núcleo estático 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) y razones Q_n hacia exp(8π/√47) ≈ 39.0947 (peldaños 2–4 sin revisión). Cambia a Vista 3D para explorar el cono sónico, el halo enano y el catálogo de supernovas."
-          : "Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed). Switch to 3D View to explore the sonic cone, dwarf halo, and supernova sky.";
+          ? "Diagrama SVG 2D determinista: espiral del núcleo estático 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) y razones Q_n hacia exp(8π/√47) ≈ 39.0947 (peldaños 2–4 sin revisión). Cambia a Vista 3D para ver las siete escenas."
+          : "Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed). Switch to 3D View to see all seven scenes.";
         return;
       }
       const entry = HERO_CAPTIONS[activeMode] || HERO_CAPTIONS[0];
@@ -2154,6 +2325,20 @@ export function initSpaceHero(scope = document) {
         hopBtn.hidden = activeMode !== 3 || viewMode !== "3d";
         hopBtn.setAttribute("aria-pressed", hop ? "true" : "false");
       }
+      if (rulerBtn) {
+        rulerBtn.hidden = activeMode !== 6;
+        rulerBtn.setAttribute("aria-pressed", ruler ? "true" : "false");
+      }
+      // A scene without its own flat diagram does not offer one.
+      if (view2dBtn) view2dBtn.hidden = viewMode === "3d" && activeMode > 0 && !plateFor(activeMode);
+    }
+
+    function syncPlates() {
+      const show = viewMode === "3d" ? null : plateFor(activeMode) || svgEl;
+      plates.forEach((p) => p.classList.toggle("is-stage-inactive", p !== show));
+      stage.querySelectorAll("[data-ruler-state]").forEach((g) => {
+        g.setAttribute("visibility", (g.getAttribute("data-ruler-state") === "on") === ruler ? "inherit" : "hidden");
+      });
     }
 
     function ensureCtrl() {
@@ -2180,22 +2365,20 @@ export function initSpaceHero(scope = document) {
       stage.setAttribute("data-space-view", show3d ? "3d" : "2d");
       if (show3d) {
         glWrap.hidden = false;
-        svgEl.classList.add("is-stage-inactive");
         const c = ensureCtrl();
         if (!c.ready) {
           glWrap.hidden = true;
-          svgEl.classList.remove("is-stage-inactive");
           viewMode = "2d";
           stage.setAttribute("data-space-view", "2d");
         } else {
-          c.setState({ mode: activeMode, hop });
+          c.setState({ mode: activeMode, hop, ruler });
           c.setPaused(userPaused);
         }
       } else {
         glWrap.hidden = true;
-        svgEl.classList.remove("is-stage-inactive");
         if (ctrl) ctrl.setPaused(true);
       }
+      syncPlates();
       syncCaption();
       syncButtons();
     }
@@ -2237,6 +2420,14 @@ export function initSpaceHero(scope = document) {
       hopBtn.addEventListener("click", () => {
         hop = !hop;
         if (ctrl) ctrl.setState({ hop });
+        syncButtons();
+      });
+    }
+    if (rulerBtn) {
+      rulerBtn.addEventListener("click", () => {
+        ruler = !ruler;
+        if (ctrl) ctrl.setState({ ruler });
+        syncPlates();
         syncButtons();
       });
     }

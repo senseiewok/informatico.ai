@@ -39,6 +39,15 @@ class SpaceFrontierSimTests(unittest.TestCase):
         self.assertIn("https://informatico.ai/space/#space-film", data["breadcrumbs"]["film_stage"])
         self.assertIn("https://informatico.ai/space/radiation-collapse-spiral-ladder/", data["breadcrumbs"]["s01"])
         self.assertIn("https://informatico.ai/space/lunar-base-oxygen-vaults-mobility/", data["breadcrumbs"]["s02"])
+        self.assertIn("https://informatico.ai/space/relativistic-starflight-starbow-metric-shells/", data["breadcrumbs"]["s03"])
+
+        st = data["starbow"]
+        self.assertEqual((st["gamma"], st["delta_forward"], st["cone_90deg_star_deg"]), (9.1424, 18.23, 6.28))
+        self.assertAlmostEqual(st["light_rocket_mass_ratio"], st["delta_forward"], places=2)
+        self.assertIn("does not appear", st["note"])
+        for ray in st["bubble"]:
+            thick, thin = abs(ray["seen_deg"] - ray["star_deg"]), abs(ray["seen_deg"] - ray["star_deg_thin_wall"])
+            self.assertLessEqual(thin, 0.5 * thick + 0.01, ray)  # a thinner wall moves the star less
 
         sp = data["spiral"]
         self.assertAlmostEqual(sp["compactness_2Gm_over_r"], 3.0 / 7.0, places=10)
@@ -132,7 +141,19 @@ class SpaceFrontierSimTests(unittest.TestCase):
             self.assertNotIn("Kelly", src_txt)
             self.assertIn("CODATA 0.841 fm", src_txt)
 
-    def test_planted_defect_fails_all_four_physics_blocks(self) -> None:
+    def test_falsify_is_the_planted_defect_and_starbow_fails_closed(self) -> None:
+        def run(*args: str) -> tuple[int, dict]:
+            p = subprocess.run([sys.executable, "-X", "utf8", str(SIM_SRC), "--mode", "starbow", "--json", *args], capture_output=True, text=True, encoding="utf-8", timeout=30)
+            return p.returncode, json.loads(p.stdout)
+
+        self.assertEqual(run()[0], 0)
+        (c1, d1), (c2, d2) = run("--falsify"), run("--planted-defect")
+        self.assertEqual((c1, d1["status"], d1["planted_defect"]), (c2, d2["status"], d2["planted_defect"]))
+        self.assertEqual((d1["status"], c1 != 0), ("FAIL", True))
+        self.assertEqual(d1["failures"], d2["failures"])
+        self.assertTrue(d1["failures"] and all(f.startswith("starbow:") for f in d1["failures"]))
+
+    def test_planted_defect_fails_all_five_physics_blocks(self) -> None:
         proc = subprocess.run(
             [sys.executable, "-X", "utf8", str(SIM_SRC), "--mode", "all", "--particles", "400", "--planted-defect", "--json"],
             capture_output=True,
@@ -144,7 +165,7 @@ class SpaceFrontierSimTests(unittest.TestCase):
         data = json.loads(proc.stdout)
         self.assertEqual(data["status"], "FAIL")
         joined = "\n".join(data["failures"])
-        for prefix in ("halo:", "neutron:", "spiral:", "lunar:"):
+        for prefix in ("halo:", "neutron:", "spiral:", "lunar:", "starbow:"):
             self.assertIn(prefix, joined, joined)
 
     def test_three_way_breadcrumbs_across_all_space_pages(self) -> None:
@@ -155,6 +176,14 @@ class SpaceFrontierSimTests(unittest.TestCase):
         s02_en = (SRC / "space" / "lunar-base-oxygen-vaults-mobility" / "index.html").read_text(encoding="utf-8")
         s02_es = (SRC / "es-mx" / "space" / "lunar-base-oxygen-vaults-mobility" / "index.html").read_text(encoding="utf-8")
 
+        s03_en = (SRC / "space" / "relativistic-starflight-starbow-metric-shells" / "index.html").read_text(encoding="utf-8")
+        s03_es = (SRC / "es-mx" / "space" / "relativistic-starflight-starbow-metric-shells" / "index.html").read_text(encoding="utf-8")
+        for doc in (hub_en, hub_es):
+            self.assertIn('id="space-falsification-ledger"', doc)
+            self.assertIn('href="relativistic-starflight-starbow-metric-shells/"', doc)
+        for doc in (s01_en, s01_es, s02_en, s02_es):
+            self.assertIn('href="../relativistic-starflight-starbow-metric-shells/"', doc)
+
         for doc in (hub_en, hub_es):
             self.assertIn('id="space-film"', doc)
             self.assertIn('id="space-sim-lab"', doc)
@@ -163,14 +192,16 @@ class SpaceFrontierSimTests(unittest.TestCase):
         self.assertIn('href="./files/space_frontier_sim.py.txt" download="space_frontier_sim.py"', hub_en)
         self.assertIn('href="../../space/files/space_frontier_sim.py.txt" download="space_frontier_sim.py"', hub_es)
 
-        for doc in (s01_en, s02_en):
+        for doc in (s01_en, s02_en, s03_en):
             self.assertIn('href="../files/space_frontier_sim.py.txt" download="space_frontier_sim.py"', doc)
             self.assertIn('href="../#space-sim-lab"', doc)
-        for doc in (s01_es, s02_es):
+        for doc in (s01_es, s02_es, s03_es):
             self.assertIn('href="../../../space/files/space_frontier_sim.py.txt" download="space_frontier_sim.py"', doc)
             self.assertIn('href="../#space-sim-lab"', doc)
         self.assertIn('href="../#space-film"', s01_en)
         self.assertIn('href="../#space-film"', s01_es)
+        self.assertIn('href="../#space-film"', s03_en)
+        self.assertIn('href="../#space-film"', s03_es)
 
 
 if __name__ == "__main__":

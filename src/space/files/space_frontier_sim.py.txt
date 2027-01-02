@@ -9,6 +9,7 @@ Zero third-party packages, zero network calls, zero file writes unless
   Sim Lab    : https://informatico.ai/space/#space-sim-lab
   S.01       : https://informatico.ai/space/radiation-collapse-spiral-ladder/
   S.02       : https://informatico.ai/space/lunar-base-oxygen-vaults-mobility/
+  S.03       : https://informatico.ai/space/relativistic-starflight-starbow-metric-shells/
   Repo Source: https://github.com/senseiewok/informatico.ai/blob/main/simulations/space_frontier_sim.py
 
 Modes & Film Shot Aliases ("What Survives the Fire"):
@@ -35,6 +36,15 @@ Modes & Film Shot Aliases ("What Survives the Fire"):
                               ilmenite H2 O2 yield, decoupled funicular vault
                               Heyman |e| <= t/6, farming O2/radiator balance, and
                               1/6-g rover Bekker n=1 2/3 sinkage + crest hop).
+  --mode starbow            : S.03 near-light sky at v = 0.994 c (gamma = 9.1424,
+                              a star at 90 deg is seen at 6.28 deg, light from
+                              straight ahead shifts by gamma (1 + beta) = 18.230),
+                              rocket mass ratios, and light traced through a
+                              warp bubble on paper. McKinley & Doherty 1979
+                              looked for a rainbow "starbow": it does not appear.
+
+--falsify is the same switch as --planted-defect: it plants one error in every
+selected mode, and the run must end with status FAIL and exit code 1.
 
 Educational physics and engineering simulation — not flight, structural,
 pressure-vessel, radiation-protection, or life-support design guidance.
@@ -57,6 +67,7 @@ URL_FILM_STAGE = "https://informatico.ai/space/#space-film"
 URL_SIM_LAB = "https://informatico.ai/space/#space-sim-lab"
 URL_S01 = "https://informatico.ai/space/radiation-collapse-spiral-ladder/"
 URL_S02 = "https://informatico.ai/space/lunar-base-oxygen-vaults-mobility/"
+URL_S03 = "https://informatico.ai/space/relativistic-starflight-starbow-metric-shells/"
 URL_REPO_SIM = "https://github.com/senseiewok/informatico.ai/blob/main/simulations/space_frontier_sim.py"
 
 # --- Shared physical constants (units noted per block) ---
@@ -769,6 +780,169 @@ def run_lunar(planted_defect: bool = False) -> tuple[dict[str, object], list[str
 # ---------------------------------------------------------------------------
 # Exporters: ASCII PLY (XYZRGB) & Standalone 2-Panel SVG (CSP-safe)
 # ---------------------------------------------------------------------------
+# Mode: starbow (S.03) — the sky at 0.994 c, rocket mass ratios, paper bubble
+# ---------------------------------------------------------------------------
+# Angles are measured from straight ahead. "star" angle: as seen by someone at
+# rest among the stars. "ship" angle: as seen from the ship.
+
+BETA_S03 = 0.994
+H_OVER_K_550NM = 26160.0  # h c / (k_B * 550 nm) in kelvin
+C_KM_S = 299792.458
+
+
+def _ship_cos(cos_star: float, beta: float, drop_denominator: bool = False) -> float:
+    return (cos_star + beta) / (1.0 if drop_denominator else 1.0 + beta * cos_star)
+
+
+def _doppler_from_star(cos_star: float, beta: float) -> float:
+    return (1.0 + beta * cos_star) / math.sqrt(1.0 - beta * beta)
+
+
+def _doppler_from_ship(cos_ship: float, beta: float) -> float:
+    return math.sqrt(1.0 - beta * beta) / (1.0 - beta * cos_ship)
+
+
+def visible_gain(temp_k: float, delta: float) -> float:
+    """How much brighter a star looks at 550 nm. A black body stays one, at delta * T; its image shrinks by delta^2."""
+    return (math.exp(H_OVER_K_550NM / temp_k) - 1.0) / (math.exp(H_OVER_K_550NM / (delta * temp_k)) - 1.0) / (delta * delta)
+
+
+def rocket_log10_mass_ratio(beta: float, exhaust_over_c: float) -> float:
+    """log10(start mass / end mass) for a rocket starting at rest (exact in special relativity)."""
+    return math.atanh(beta) / exhaust_over_c / math.log(10.0)
+
+
+def trace_bubble_ray(deg_seen: float, v: float, sigma: float = 8.0) -> tuple[float, float]:
+    """Trace light from the center of a warp bubble of radius 1 back out to the stars (RK4 on Hamilton's equations).
+
+    H = |p| - v (1 - f(r)) p_x in the bubble's own coordinates. Returns the star's angle and seen energy / sent energy."""
+    den = 2.0 * math.tanh(sigma)
+
+    def rate(u: tuple[float, ...]) -> tuple[float, ...]:
+        x, y, px, py = u
+        r = math.hypot(x, y)
+        p = math.hypot(px, py)
+        a, b = math.tanh(sigma * (r + 1.0)), math.tanh(sigma * (r - 1.0))
+        slope = sigma * (b * b - a * a) / den
+        k = v * px * slope / r if r > 1.0e-12 else 0.0
+        return (px / p - v * (1.0 - (a - b) / den), py / p, -k * x, -k * y)
+
+    th = math.radians(deg_seen)
+    u: tuple[float, ...] = (0.0, 0.0, -math.cos(th), -math.sin(th))
+    h = -0.02 / sigma
+    for _ in range(200000):
+        if math.hypot(u[0], u[1]) > 1.0 + 20.0 / sigma:
+            break
+        k1 = rate(u)
+        k2 = rate(tuple(q + 0.5 * h * w for q, w in zip(u, k1)))
+        k3 = rate(tuple(q + 0.5 * h * w for q, w in zip(u, k2)))
+        k4 = rate(tuple(q + h * w for q, w in zip(u, k3)))
+        u = tuple(q + h / 6.0 * (a + 2.0 * b + 2.0 * c + d) for q, a, b, c, d in zip(u, k1, k2, k3, k4))
+    return math.degrees(math.atan2(-u[3], -u[2])), 1.0 / math.hypot(u[2], u[3])
+
+
+def run_starbow(planted_defect: bool = False) -> tuple[dict[str, object], list[str], list[tuple[float, float, float, int, int, int]]]:
+    failures: list[str] = []
+    beta = BETA_S03
+    gamma = 1.0 / math.sqrt(1.0 - beta * beta)
+    fwd = _doppler_from_star(1.0, beta)
+    back = _doppler_from_star(-1.0, beta)
+    cone_deg = math.degrees(math.acos(_ship_cos(0.0, beta, planted_defect)))
+    for name, got, want, tol in (("gamma", gamma, 9.1424, 5.0e-5), ("cone", cone_deg, 6.28, 5.0e-3), ("forward shift", fwd, 18.230, 5.0e-4)):
+        if abs(got - want) > tol:
+            failures.append(f"{name} = {got:.5f}, expected {want}")
+
+    # 1. The angle formula against a plain Lorentz boost of the light's energy and momentum.
+    # Dropping 1 + beta cos(theta) leaves a star at 90 degrees unmoved by the error, so other angles are needed to catch it.
+    worst = 0.0
+    for i in range(1, 36):
+        c = math.cos(math.radians(5.0 * i))
+        s = math.sqrt(1.0 - c * c)
+        energy, along = gamma * (1.0 + beta * c), gamma * (c + beta)
+        cs = _ship_cos(c, beta, planted_defect)
+        worst = max(worst, abs(cs - along / energy), abs(math.hypot(along, s) / energy - 1.0))
+    if worst > 1.0e-12:
+        failures.append(f"star angles disagree with a Lorentz boost by up to {worst:.3f}")
+
+    # 2. The color shift written with either angle must be one number.
+    worst_d = 0.0
+    for i in range(1, 36):
+        c = math.cos(math.radians(5.0 * i))
+        ship = _ship_cos(c, beta, planted_defect)
+        worst_d = max(worst_d, abs(_doppler_from_ship(ship, beta) / _doppler_from_star(c, beta) - 1.0))
+    if worst_d > 1.0e-12:
+        failures.append(f"color shift differs between the two angle forms by up to {worst_d:.3f}")
+
+    # 3. Whole-sky budget: the mean of delta^4 over the ship's sky is gamma^2 (1 + beta^2 / 3).
+    n = 4000
+    total = 0.0
+    for i in range(n):  # midpoint rule in star angle, where the integrand is smooth: d(ship area) = d(star area) / delta^2
+        c = -1.0 + 2.0 * (i + 0.5) / n
+        total += _doppler_from_star(c, beta) ** 2 / n
+    budget = gamma * gamma * (1.0 + beta * beta / 3.0)
+    if abs(total / budget - 1.0) > 1.0e-6:
+        failures.append(f"sky energy budget {total:.4f} vs {budget:.4f}")
+
+    # 4. What an eye sees at 550 nm, by star temperature.
+    gains = {str(t): {"ahead": round(visible_gain(t, fwd), 3), "peak": round(max(visible_gain(t, 1.0 + 0.01 * j) for j in range(1724)), 2),
+                      "half_shift": round(visible_gain(t, 0.5), 4)} for t in (3000, 5800, 9500)}
+
+    # 5. A warp bubble on paper at the same speed: ray tracing against 1 + v cos(star angle).
+    bubble = []
+    for seen in (30.0, 90.0, 150.0):
+        star, ratio = trace_bubble_ray(seen, beta)
+        bubble.append({"seen_deg": seen, "star_deg": round(star, 2), "energy_ratio": round(ratio, 4)})
+        law = 1.0 + beta * math.cos(math.radians(star))
+        if abs(ratio - law) > 1.0e-6:
+            failures.append(f"bubble ray at {seen} deg: energy ratio {ratio:.6f} vs {law:.6f}")
+        # A wall four times thinner must at least halve the shift. Traced from sigma 8 to 128 the shift keeps falling
+        # toward zero: in step with the wall for stars ahead, more slowly near the back (5.4, 2.1, 0.6 deg at 150 deg).
+        sharp, _ = trace_bubble_ray(seen, beta, 32.0)
+        if abs(sharp - seen) > 0.5 * abs(star - seen) + 1.0e-6:
+            failures.append(f"bubble star at {seen} deg: the shift does not fade with a thinner wall")
+        bubble[-1]["star_deg_thin_wall"] = round(sharp, 2)
+
+    # 6. Rockets. Exhaust speeds as fractions of c; only the first is flown hardware.
+    rockets = []
+    for name, ve in (("chemical, 450 s (flown)", 450.0 * 9.80665 / 1000.0 / C_KM_S), ("fission fragments, 3% c (ideal)", 0.03), ("fusion, 8% c (ideal)", 0.08), ("light itself (ideal)", 1.0)):
+        rockets.append({"engine": name, "log10_ratio_0.1c": round(rocket_log10_mass_ratio(0.1, ve), 2), "log10_ratio_0.994c": round(rocket_log10_mass_ratio(beta, ve), 2)})
+    moon_ratio = math.exp(5.9 / (450.0 * 9.80665 / 1000.0))
+    photon_ratio = 10.0 ** rocket_log10_mass_ratio(beta, 1.0)
+    if abs(photon_ratio - fwd) > 1.0e-9:
+        failures.append(f"light rocket mass ratio {photon_ratio:.4f} is not the forward color shift {fwd:.4f}")
+
+    # The ship's sky as a globe of points for --export-ply: blue where light is raised, red where it is lowered.
+    cloud: list[tuple[float, float, float, int, int, int]] = []
+    for i in range(1200):
+        c = 1.0 - 2.0 * (i + 0.5) / 1200
+        az = i * 2.399963
+        cs = max(-1.0, min(1.0, _ship_cos(c, beta, planted_defect)))
+        sn = math.sqrt(1.0 - cs * cs)
+        lift = max(-1.0, min(1.0, math.log(_doppler_from_star(c, beta)) / math.log(fwd)))
+        rgb = (int(235 - 130 * lift), int(225 - 40 * lift), 250) if lift > 0 else (int(235 + 150 * lift), int(225 + 205 * lift), int(250 + 240 * lift))
+        cloud.append((sn * math.cos(az), sn * math.sin(az), cs, *rgb))
+
+    return {
+        "monograph": "S.03",
+        "note": "No rainbow: McKinley & Doherty 1979 (10.1119/1.11834) report that a starbow does not appear.",
+        "beta": beta,
+        "gamma": round(gamma, 4),
+        "cone_90deg_star_deg": round(cone_deg, 3),
+        "delta_forward": round(fwd, 3),
+        "delta_backward": round(back, 4),
+        "delta_star_at_90deg": round(_doppler_from_star(0.0, beta), 4),
+        "sky_energy_gain": round(total, 2),
+        "visible_gain_550nm": gains,
+        "bubble": bubble,
+        "moon_trip_mass_ratio": round(moon_ratio, 2),
+        "rockets": rockets,
+        "light_rocket_mass_ratio": round(photon_ratio, 3),
+        "one_kg_kinetic_twh": round((gamma - 1.0) * 8.987551787e16 / 3.6e15, 1),
+        "light_sail_mw_per_newton": round(C_KM_S * 1000.0 / 2.0 / 1.0e6, 1),
+    }, failures, cloud
+
+
+# ---------------------------------------------------------------------------
 
 def write_ply(path: Path, points: list[tuple[float, float, float, int, int, int]], breadcrumb_url: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -988,6 +1162,21 @@ def _print_human(payload: dict[str, object]) -> None:
         print(f"    Vault: Sigma={lu['shield_g_cm2']} g/cm^2, q_reg={lu['q_reg_kpa']} kPa, net_uplift={lu['net_uplift_kpa']} kPa, |e|={lu['ecc_m']} / {lu['kern_limit_m']} m (ok={lu['middle_third_ok']})")
         print(f"    Farming & 1/6-g rover: O2 closure {lu['farming_o2_closure']*100:.0f}%, radiator {lu['radiator_area_m2']} m^2, sinkage {lu['sinkage_mm']} mm, v_crit {lu['v_crit_m_s']} m/s, hop {lu['hop_range_m']} m")
         print(f"    Breadcrumb -> {URL_S02}")
+    if "starbow" in payload:
+        sb = payload["starbow"]
+        assert isinstance(sb, dict)
+        print(f"\n[S.03 / --mode starbow] The Sky at {sb['beta']} c")
+        print(f"    gamma = {sb['gamma']}  |  a star at 90 deg is seen at {sb['cone_90deg_star_deg']} deg  |  color shift: ahead x{sb['delta_forward']}, behind x{sb['delta_backward']}")
+        print(f"    {sb['note']}")
+        for t, g in sb["visible_gain_550nm"].items():
+            print(f"    {t} K star at 550 nm: straight ahead x{g['ahead']}, brightest anywhere x{g['peak']}, where light drops by half x{g['half_shift']}")
+        for b in sb["bubble"]:
+            print(f"    paper bubble, same speed: seen at {b['seen_deg']} deg, star at {b['star_deg']} deg (wall 4x thinner: {b['star_deg_thin_wall']}), light energy x{b['energy_ratio']}")
+        print(f"    rockets: low Earth orbit to the Moon's surface (5.9 km/s, one way), chemical start/end mass {sb['moon_trip_mass_ratio']}")
+        for r in sb["rockets"]:
+            print(f"      {r['engine']}: 0.1 c needs 10^{r['log10_ratio_0.1c']}, {sb['beta']} c needs 10^{r['log10_ratio_0.994c']}")
+        print(f"    1 kg at {sb['beta']} c carries {sb['one_kg_kinetic_twh']} TWh  |  a perfect light sail takes {sb['light_sail_mw_per_newton']} MW per newton")
+        print(f"    Breadcrumb -> {URL_S03}")
     print(f"\nBreadcrumbs: {URL_SIM_LAB}  |  Source: {URL_REPO_SIM}")
     if payload["failures"]:
         print("\nFailures:")
@@ -997,14 +1186,14 @@ def _print_human(payload: dict[str, object]) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Runnable Frontier Space & Physics Simulation Lab (stdlib only).")
-    ap.add_argument("--mode", choices=("all", "spiral", "halo", "neutron", "lunar"), default="all", help="Which simulation to run.")
+    ap.add_argument("--mode", choices=("all", "spiral", "halo", "neutron", "lunar", "starbow"), default="all", help="Which simulation to run.")
     ap.add_argument("--shot", choices=("1", "2", "3", "4"), default=None, help="Film shot alias ('What Survives the Fire'): 1=halo, 2=neutron, 3=Skyrmion/spiral, 4=spiral.")
     ap.add_argument("--particles", type=int, default=2400, help="Number of 3D halo particles (default 2400).")
     ap.add_argument("--seed", type=int, default=2027, help="RNG seed for deterministic runs.")
     ap.add_argument("--export-ply", type=Path, default=None, help="Export ASCII XYZRGB .ply point cloud.")
     ap.add_argument("--export-svg", type=Path, default=None, help="Export standalone 2-panel .svg chart.")
     ap.add_argument("--json", action="store_true", help="Print machine-readable JSON output.")
-    ap.add_argument("--planted-defect", action="store_true", help="Inject physical defects across selected modes (must exit 1).")
+    ap.add_argument("--planted-defect", "--falsify", dest="planted_defect", action="store_true", help="Inject physical defects across selected modes (must exit 1).")
     args = ap.parse_args(argv)
 
     if args.particles < 64 or args.particles > 50000:
@@ -1034,6 +1223,7 @@ def main(argv: list[str] | None = None) -> int:
             "sim_lab": URL_SIM_LAB,
             "s01": URL_S01,
             "s02": URL_S02,
+            "s03": URL_S03,
             "source": URL_REPO_SIM,
         },
     }
@@ -1042,6 +1232,7 @@ def main(argv: list[str] | None = None) -> int:
     neutron_cloud: list[tuple[float, float, float, int, int, int]] = []
     lunar_cloud: list[tuple[float, float, float, int, int, int]] = []
     lunar_plot: dict[str, object] | None = None
+    starbow_cloud: list[tuple[float, float, float, int, int, int]] = []
 
     if mode in ("all", "halo"):
         hd_res, hd_fail, halo_cloud = run_halo(n_particles=args.particles, seed=args.seed, planted_defect=args.planted_defect)
@@ -1060,6 +1251,11 @@ def main(argv: list[str] | None = None) -> int:
         payload["lunar"] = lu_res
         failures.extend(f"lunar: {f}" for f in lu_fail)
 
+    if mode in ("all", "starbow"):
+        st_res, st_fail, starbow_cloud = run_starbow(planted_defect=args.planted_defect)
+        payload["starbow"] = st_res
+        failures.extend(f"starbow: {f}" for f in st_fail)
+
     payload["elapsed_s"] = round(time.perf_counter() - t0, 4)
     payload["status"] = "PASS" if not failures else "FAIL"
     payload["failures"] = failures
@@ -1071,6 +1267,8 @@ def main(argv: list[str] | None = None) -> int:
             write_ply(args.export_ply, neutron_cloud, URL_FILM_STAGE)
         elif mode == "lunar":
             write_ply(args.export_ply, lunar_cloud, URL_S02)
+        elif mode == "starbow":
+            write_ply(args.export_ply, starbow_cloud, URL_S03)
         else:
             write_ply(args.export_ply, halo_cloud, URL_FILM_STAGE)
         payload["exported_ply"] = str(args.export_ply)

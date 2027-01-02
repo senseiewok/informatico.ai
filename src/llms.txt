@@ -2,7 +2,7 @@
 
 > 69 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (127 SKILL.md companions, 107 Python verifiers, 53 of which must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (128 SKILL.md companions, 108 Python verifiers, 54 of which must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -198,6 +198,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [Space & Cosmos](https://informatico.ai/space/): Explore orbits, planetary air, relativistic clocks, gravitational-wave horizons and radiation collapse models with live interactive tools and checks.
 - [S.01 Radiation Collapse & the √47 Spiral Ladder](https://informatico.ai/space/radiation-collapse-spiral-ladder/): An interactive guide to the self-similar radiation collapse threshold, the spiral eigenvalue ladder, sonic-horizon regularity and open checks.
 - [S.02 Lunar Base, Oxygen ISRU & 1/6-g Mobility](https://informatico.ai/space/lunar-base-oxygen-vaults-mobility/): An interactive systems guide to lunar oxygen ISRU, funicular farming vaults, vacuum radiators, 1/6-g rover mobility, and a 2-manifold CAD kit.
+- [S.03 The Sky Near Light Speed Has No Rainbow](https://informatico.ai/space/relativistic-starflight-starbow-metric-shells/): What would you see near light speed? Stars crowd ahead and change color, but no rainbow forms. Move the speed and compare a warp bubble on paper.
 
 ## The Frontier Atlas · Grounded Math & Physics Expedition Map (/atlas/)
 

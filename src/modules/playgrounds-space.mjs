@@ -1238,7 +1238,245 @@ function mountLunarBase(pg) {
   applyViewMode("2d");
 }
 
+// ---------- S.03: the sky from a near-light ship, next to the sky inside a warp bubble on paper ----------
+// Angles are measured from straight ahead: cosStar for someone at rest among the stars, cosShip for the ship.
+
+export const STAR_BETA_MAX = 0.994;
+const STAR_RAPIDITY_MAX = Math.atanh(STAR_BETA_MAX);
+const HC_K_550NM = 26160; // h c / (k_B * 550 nm), kelvin
+
+export function shipCos(cosStar, beta) {
+  return (cosStar + beta) / (1 + beta * cosStar);
+}
+
+export function shipShift(cosStar, beta) {
+  return (1 + beta * cosStar) / Math.sqrt(1 - beta * beta);
+}
+
+// Inside an ideal bubble with a very thin wall the stars stay where they were; only their light's energy changes.
+export function bubbleShift(cosStar, beta) {
+  return 1 + beta * cosStar;
+}
+
+// How much brighter a star of temperature tempK looks at 550 nm once its light is shifted by delta.
+// imageShrink: the star's picture covers delta^2 times less sky for the ship, and the same sky in the bubble.
+export function visibleGain(tempK, delta, imageShrink = true) {
+  const num = Math.expm1(HC_K_550NM / tempK);
+  const den = Math.expm1(Math.min(700, HC_K_550NM / (Math.max(delta, 1e-4) * tempK)));
+  return num / den / (imageShrink ? delta * delta : 1);
+}
+
+export function betaFromSlider(u) {
+  return Math.tanh((u / 100) * STAR_RAPIDITY_MAX);
+}
+
+function bodyColorCss(tempK) {
+  const lum = [
+    [23587, 0.3553],
+    [26160, 0.5956],
+    [30942, 1.3777],
+  ].map(([x, a]) => a / Math.expm1(Math.min(60, x / tempK)));
+  const top = Math.max(...lum);
+  return `rgb(${lum.map((v) => Math.round(255 * Math.pow(v / top, 1 / 2.2))).join(",")})`;
+}
+
+const SUNLIKE_K = 5800;
+
+function mountStarflight(pg) {
+  let u = 100;
+  let viewMode = "2d";
+  let bubble = false;
+  let userPaused = true; // the stars do not move on their own here, only with the speed
+  let glCtrl = null;
+  let glLoading = false;
+  const narrow = window.matchMedia("(max-width: 720px)");
+
+  const stageStack = document.createElement("div");
+  stageStack.className = "tp-space-stage-stack tp-space-pg-stack tp-space-pg-sky";
+  const svg = svgEl("svg", { class: "tp-space-svg-stage", role: "img" });
+  const glWrap = document.createElement("div");
+  glWrap.className = "tp-space-gl-wrap";
+  glWrap.setAttribute("tabindex", "0");
+  glWrap.setAttribute("role", "region");
+  glWrap.hidden = true;
+  const glCanvas = document.createElement("canvas");
+  glCanvas.className = "tp-space-gl-canvas";
+  glCanvas.setAttribute("width", String(VW));
+  glCanvas.setAttribute("height", String(VH));
+  glWrap.appendChild(glCanvas);
+  stageStack.append(svg, glWrap);
+  pg.svgHost.replaceChildren(stageStack);
+
+  let viewBtns = null;
+  let skyBtns = null;
+  let aheadBtn = null;
+
+  function skyDisc(cx, cy, R, beta, isBubble, fs) {
+    const pal = pg.pal;
+    const name = isBubble ? pg.L("Bubble, on paper", "Burbuja, en papel") : pg.L("Ship", "Nave");
+    svg.appendChild(svgEl("text", { x: cx, y: cy - R - 1.9 * fs, "text-anchor": "middle", fill: pal.ink, "font-size": fs * 1.25, "font-weight": 600 }, name));
+    svg.appendChild(svgEl("circle", { cx, cy, r: R, fill: "#0b101b" }));
+    svg.appendChild(svgEl("circle", { cx, cy, r: R * 0.84, fill: "none", stroke: "#31405c", "stroke-width": 1 }));
+    svg.appendChild(svgEl("text", { x: cx, y: cy - R - 0.45 * fs, "text-anchor": "middle", fill: pal.slate, "font-size": fs * 0.95 }, pg.L("ahead ↑", "al frente ↑")));
+    const at = (deg, sgn) => {
+      const c = Math.cos((deg * Math.PI) / 180);
+      const seen = Math.acos(Math.max(-1, Math.min(1, isBubble ? c : shipCos(c, beta))));
+      return [cx + sgn * R * 0.84 * Math.sin(seen), cy - R * 0.84 * Math.cos(seen), c, seen];
+    };
+    const [mx, my, , seen90] = at(90, 1);
+    svg.appendChild(svgEl("line", { x1: cx, y1: cy, x2: mx, y2: my, stroke: "#ffb46b", "stroke-width": 1.6 }));
+    for (let deg = 0; deg <= 180; deg += 10) {
+      for (const sgn of deg % 180 === 0 ? [1] : [1, -1]) {
+        const [x, y, c] = at(deg, sgn);
+        const delta = isBubble ? bubbleShift(c, beta) : shipShift(c, beta);
+        const gain = visibleGain(SUNLIKE_K, delta, !isBubble);
+        if (gain < 0.02) svg.appendChild(svgEl("circle", { cx: x, cy: y, r: 2.2, fill: "none", stroke: "#8a97ad", "stroke-width": 0.9 }));
+        else svg.appendChild(svgEl("circle", { cx: x, cy: y, r: Math.min(8, 2.9 * Math.pow(gain, 0.4)), fill: bodyColorCss(SUNLIKE_K * delta) }));
+      }
+    }
+    svg.appendChild(svgEl("circle", { cx: mx, cy: my, r: 11, fill: "none", stroke: "#ffb46b", "stroke-width": 1.8 }));
+    svg.appendChild(isBubble
+      ? svgEl("circle", { cx, cy, r: 13, fill: "none", stroke: "#e8edf6", "stroke-width": 1.2, "stroke-dasharray": "3 3" })
+      : svgEl("path", { d: `M${cx},${cy - 11} L${cx + 7},${cy + 9} L${cx},${cy + 5} L${cx - 7},${cy + 9} Z`, fill: "#e8edf6" }));
+    const degs = (seen90 * 180) / Math.PI;
+    svg.appendChild(svgEl("text", { x: cx, y: cy + R + 1.55 * fs, "text-anchor": "middle", fill: pal.ink, "font-size": fs },
+      pg.L(`circled star: ${degs.toFixed(1)}° from ahead`, `estrella en círculo: a ${degs.toFixed(1)}° del frente`)));
+    return degs;
+  }
+
+  function draw() {
+    const beta = betaFromSlider(u);
+    const stacked = narrow.matches;
+    svg.setAttribute("viewBox", stacked ? "0 0 380 720" : `0 0 ${VW} ${VH}`);
+    svg.replaceChildren(svgEl("rect", { x: 0, y: 0, width: stacked ? 380 : VW, height: stacked ? 720 : VH, fill: pg.pal.bg }));
+    const fs = stacked ? 15 : 13;
+    const shipDeg = stacked ? skyDisc(190, 192, 138, beta, false, fs) : skyDisc(196, 196, 142, beta, false, fs);
+    if (stacked) skyDisc(190, 548, 138, beta, true, fs);
+    else skyDisc(564, 196, 142, beta, true, fs);
+    const pct = (beta * 100).toFixed(1);
+    const label = pg.L(
+      `Two skies at ${pct}% of light speed. From the ship, a star that was straight to the side is seen ${shipDeg.toFixed(1)} degrees from ahead. Inside the bubble it stays at 90 degrees.`,
+      `Dos cielos al ${pct}% de la velocidad de la luz. Desde la nave, una estrella que estaba justo a un lado se ve a ${shipDeg.toFixed(1)} grados del frente. Dentro de la burbuja se queda a 90 grados.`
+    );
+    svg.setAttribute("aria-label", label);
+    glWrap.setAttribute("aria-label", pg.L(
+      "Live 3D view looking ahead. Drag or use the arrow keys to look around, plus or minus to zoom, R to look ahead.",
+      "Vista 3D en vivo mirando al frente. Arrastra o usa las flechas para mirar alrededor, más o menos para acercar, R para mirar al frente."
+    ));
+    const gamma = 1 / Math.sqrt(1 - beta * beta);
+    const ahead = shipShift(1, beta);
+    pg.setReadout([
+      ["Speed", "Velocidad", pg.L(`${pct}% of light speed`, `${pct}% de la luz`), ""],
+      ["Ship clock runs slower by", "El reloj de la nave va más lento", `${gamma.toFixed(2)}×`, ""],
+      ["Light from ahead, ship", "Luz del frente, nave", `${ahead.toFixed(2)}×`, ""],
+      ["Light from ahead, bubble", "Luz del frente, burbuja", `${bubbleShift(1, beta).toFixed(2)}×`, ""],
+    ]);
+    if (beta < 0.005) pg.setInsight("Standing still, both skies are the same.", "Sin moverse, los dos cielos son iguales.");
+    else
+      pg.setInsight(
+        "At the same speed, the ship's sky crowds ahead. The stars seen from the paper bubble barely move.",
+        "A la misma velocidad, el cielo de la nave se junta al frente. Las estrellas vistas desde la burbuja de papel casi no se mueven."
+      );
+    if (glCtrl && glCtrl.ready) glCtrl.setState({ beta, bubble });
+  }
+
+  function applyViewMode(next) {
+    viewMode = next === "3d" ? "3d" : "2d";
+    stageStack.setAttribute("data-space-view", viewMode);
+    if (viewBtns) viewBtns.setValue(viewMode);
+    const show3d = viewMode === "3d";
+    glWrap.hidden = !show3d;
+    svg.classList.toggle("is-stage-inactive", show3d);
+    if (skyBtns) skyBtns.buttons.forEach((b) => { b.hidden = !show3d; });
+    if (aheadBtn) aheadBtn.el.hidden = !show3d;
+    if (!show3d) return;
+    if (glCtrl && glCtrl.ready) {
+      draw();
+      glCtrl.redraw();
+      return;
+    }
+    if (glLoading) return;
+    glLoading = true;
+    import("./space-observatory.mjs")
+      .then((mod) => {
+        glLoading = false;
+        if (viewMode !== "3d" || !glWrap.isConnected) return;
+        glCtrl = mod.mountSpaceObservatory(glWrap, {
+          mode: 5,
+          beta: betaFromSlider(u),
+          bubble,
+          paused: userPaused,
+          onPauseChange: (p) => { userPaused = Boolean(p); },
+          onFallback: () => applyViewMode("2d"),
+        });
+        if (!glCtrl.ready) applyViewMode("2d");
+      })
+      .catch(() => {
+        glLoading = false;
+        applyViewMode("2d");
+      });
+  }
+
+  pg.clearBar();
+  const range = pg.addRange({
+    labelEn: "Speed",
+    labelEs: "Velocidad",
+    min: 0,
+    max: 100,
+    step: 1,
+    value: u,
+    formatValue: (v, es) => `${(betaFromSlider(v) * 100).toFixed(1)}% ${es ? "de la velocidad de la luz" : "of light speed"}`,
+    onInput: (v) => {
+      u = v;
+      syncSpeech();
+      draw();
+    },
+  });
+  function syncSpeech() {
+    range.input.setAttribute("aria-valuetext", `${(betaFromSlider(u) * 100).toFixed(1)}% ${pg.L("of light speed", "de la velocidad de la luz")}`);
+  }
+  syncSpeech();
+  viewBtns = pg.addToggleGroup({
+    options: [
+      { id: "2d", labelEn: "Diagram", labelEs: "Diagrama" },
+      { id: "3d", labelEn: "3D", labelEs: "3D" },
+    ],
+    value: viewMode,
+    onChange: applyViewMode,
+  });
+  skyBtns = pg.addToggleGroup({
+    options: [
+      { id: "ship", labelEn: "Ship", labelEs: "Nave" },
+      { id: "bubble", labelEn: "Bubble, on paper", labelEs: "Burbuja, en papel" },
+    ],
+    value: "ship",
+    onChange: (next) => {
+      bubble = next === "bubble";
+      draw();
+    },
+  });
+  aheadBtn = pg.addButton({
+    labelEn: "Look ahead",
+    labelEs: "Mira al frente",
+    onClick: () => {
+      if (glCtrl && glCtrl.ready) glCtrl.resetCamera();
+    },
+  });
+  for (const b of pg.svgHost.closest(".tp-playground").querySelectorAll(".tp-pg-bar button")) b.classList.add("tp-space-pill");
+  skyBtns.buttons.forEach((b) => { b.hidden = true; });
+  aheadBtn.el.hidden = true;
+
+  narrow.addEventListener("change", draw);
+  pg.onLangChange(() => {
+    syncSpeech();
+    draw();
+  });
+  pg.onThemeChange(draw);
+  draw();
+}
+
 export const PLAYGROUNDS = {
   "radiation-collapse-spiral-ladder": mountRadiationCollapse,
   "lunar-base-oxygen-vaults-mobility": mountLunarBase,
+  "relativistic-starflight-starbow-metric-shells": mountStarflight,
 };
