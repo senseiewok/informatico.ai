@@ -2,7 +2,12 @@
 #
 #   daily at 23:07 UTC (5:07 PM in Monterrey) -> skip if main has not changed since the last scheduled deploy,
 #                                              otherwise run the grounding checks, then upload src/ (the tip of main)
-#   manual run (Actions tab or gh)           -> grounding checks, then a dry run unless dry_run is unticked
+#   manual run (Actions tab or gh)           -> grounding checks, then a dry run unless dry_run is unticked;
+#                                              set commit to an older commit of main to roll the site back to it
+#
+# Before anything uploads, deploy/check-target.sh proves the upload folder is the one the live site serves.
+# Plain FTP hosting cannot swap a whole site at once: if an upload stops partway, the run fails, the next daily
+# run uploads again, and a manual run with commit set puts back the last good version.
 #
 # Merging to main deploys nothing at once: the next daily run picks it up. deploy/deploy.ps1 stays as the local
 # way to deploy from the lab computer. Setup (secrets, variables, the production environment): deploy/CI.md.
@@ -18,6 +23,10 @@ on:
         description: "Dry run: connect and list what would change, upload nothing"
         type: boolean
         default: true
+      commit:
+        description: "Optional: an older commit of main to redeploy (full 40-character SHA), to roll back. Empty = the tip of main."
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -85,6 +94,40 @@ jobs:
       - name: Check out the site
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Rollback: a manual run may name an older commit; it must be on main. The checks above ran on the tip of main;
+      # the older commit passed them when it was merged.
+      - name: Switch to the commit to roll back to
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ inputs.commit }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ] && [ -n "$COMMIT" ]; then
+            if ! printf '%s' "$COMMIT" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "::error::commit must be a full 40-character lowercase SHA"; exit 1
+            fi
+            status=$(gh api "repos/$REPO/compare/$COMMIT...main" --jq .status) || { echo "::error::Could not compare $COMMIT with main"; exit 1; }
+            case "$status" in
+              identical|ahead) echo "$COMMIT is on main." ;;
+              *) echo "::error::$COMMIT is not on main ($status)"; exit 1 ;;
+            esac
+            git checkout "$COMMIT"
+          fi
+
+      # The helper scripts come from this workflow's own commit, so a rollback to a commit that predates them still has them.
+      - name: Check out the deploy helpers
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: deploy-helper
+          sparse-checkout: |
+            deploy/map-cert-name.sh
+            deploy/check-target.sh
+          sparse-checkout-cone-mode: false
           persist-credentials: false
 
       - name: Check the settings
@@ -127,13 +170,27 @@ jobs:
       - name: Map the certificate name to the server
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_CONNECT_TO: ${{ vars.DEPLOY_CONNECT_TO }}
-        run: bash deploy/map-cert-name.sh
+          DEPLOY_CONNECT_TO: ${{ secrets.DEPLOY_CONNECT_TO }}
+        run: bash deploy-helper/deploy/map-cert-name.sh
+
+      # Stops the run before any upload unless the upload folder is the one https://informatico.ai/ serves.
+      # A dry run only lists the folder; a real run also round-trips a test file through the live site.
+      - name: Prove the upload folder is the live site
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+          PORT: ${{ steps.settings.outputs.port }}
+          PROTOCOL: ${{ steps.settings.outputs.protocol }}
+          DIR: ${{ steps.settings.outputs.dir }}
+          MODE: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'list' || 'probe' }}
+        run: bash deploy-helper/deploy/check-target.sh
 
       # Third-party action, pinned to the full commit of its v4.4.0 release (the same pin as senseiewok/.ai).
       # It uploads only files that changed since its last run, using a sync-state file it keeps in the server folder;
       # deploy/htaccess.txt (sections 4 and 4a) hides that file from visitors, and the last step fails if it is served.
       - name: Upload src/
+        id: upload
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: ${{ secrets.DEPLOY_HOST }}
@@ -192,6 +249,11 @@ jobs:
             echo "::error::The sync-state file is publicly readable. Add the deploy/htaccess.txt rules on the server (sections 4 and 4a)."
             exit 1
           fi
+
+      - name: What to do after a failed upload
+        if: ${{ failure() && steps.upload.outcome == 'failure' }}
+        run: |
+          echo "::error::The upload stopped partway, so the live site may mix old and new files. The next daily run uploads again; to go back now, run Deploy by hand with dry_run unticked and commit set to the last good commit of main."
 
       # A short report on the run's summary page: what went up, from which commit, and whether it was a dry run.
       - name: Deploy summary

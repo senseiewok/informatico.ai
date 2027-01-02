@@ -4,7 +4,7 @@
 # because the upload action has no --resolve setting.
 #
 #   DEPLOY_HOST        (secret)   a name the server certificate covers; the upload connects to this name
-#   DEPLOY_CONNECT_TO  (variable) a name whose DNS answer is the server's address; empty = no mapping
+#   DEPLOY_CONNECT_TO  (secret in this repository; a variable in senseiewok/.ai) a name whose DNS answer is the server's address; empty = no mapping
 #
 # A shared server presents a wildcard certificate for the host's domain, not for the site's own domain.
 # This adds one line "<ip> <DEPLOY_HOST>" to /etc/hosts on the runner (an ephemeral GitHub-hosted VM).
@@ -88,8 +88,11 @@ if ! [[ "$ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]; then
   echo "::error::The DNS answer for DEPLOY_CONNECT_TO is not an IPv4 address."; exit 1
 fi
 if ! public_ipv4 "$ip"; then
-  echo "::error::DEPLOY_CONNECT_TO resolves to $ip, which is not a public IPv4 address; refusing to map."; exit 1
+  echo "::error::DEPLOY_CONNECT_TO does not resolve to a public IPv4 address; refusing to map."; exit 1
 fi
+
+# This repository is public, so its Actions logs are too: keep the server's address out of them.
+if [ -z "${DRY_HOSTS_FILE:-}" ]; then echo "::add-mask::$ip"; fi
 
 line="$ip $host"
 if [ -n "${DRY_HOSTS_FILE:-}" ]; then
@@ -97,4 +100,4 @@ if [ -n "${DRY_HOSTS_FILE:-}" ]; then
 else
   printf '%s\n' "$line" | sudo tee -a /etc/hosts > /dev/null
 fi
-echo "Mapped the certificate name to $ip (the address of DEPLOY_CONNECT_TO). The certificate is still verified against the certificate name."
+echo "Mapped the certificate name to the address of DEPLOY_CONNECT_TO. The certificate is still verified against the certificate name."
