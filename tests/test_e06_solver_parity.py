@@ -17,9 +17,15 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tools.check_folio_citations import INLINE_DOI_RE, _clean_doi  # noqa: E402
 from tools.folios.engineering import e06  # noqa: E402
+from tools.folios.headlines import EN_MAX, ES_MAX, HEADLINES, SUPPORT_MIN, supports  # noqa: E402
+from tests.test_headlines import BANNED_EN, BANNED_ES, SUPPORT_HYPE, quoted_in, support_zones  # noqa: E402
+from tests.test_magazine_cover import Node, page  # noqa: E402
 
 VERIFIER = ROOT / "skills" / "engineering" / "e06" / "verify_e06_seismic_isolation.py"
+CITATION_CACHE = ROOT / "data" / "folio-citations.cache.json"
+CHRONOLOGY_ES = ROOT / "data" / "chronology-es.json"
 SOLVERS_MJS = ROOT / "src" / "modules" / "solvers.mjs"
 PLAYGROUNDS_ENG_MJS = ROOT / "src" / "modules" / "playgrounds-engineering.mjs"
 EN_HTML = ROOT / "src" / "engineering" / "e06" / "index.html"
@@ -334,10 +340,23 @@ console.log(JSON.stringify({{ en: enRes, es: esRes }}));
 
 class E06Boundary(unittest.TestCase):
     def test_source_boundary(self):
+        self.assertIn(BOUNDARY_EN, e06.LONGFORM_DATA["act1_plain_bridge"])
         self.assertIn(BOUNDARY_EN, e06.LONGFORM_DATA["act1_body"])
+        self.assertNotIn(BOUNDARY_EN, e06.LONGFORM_DATA["act1_dropcap"])
+        dropcap_words = len(e06.LONGFORM_DATA["act1_dropcap"].split())
+        self.assertGreaterEqual(dropcap_words, 130)
+        self.assertLessEqual(dropcap_words, 165)
         self.assertIn(BOUNDARY_ES, e06.ES_TRANSLATION["plain_es"])
+        self.assertIn(BOUNDARY_ES, e06.ES_TRANSLATION["act1_body_es"])
+        self.assertIn("sistemas no estructurales", e06.ES_TRANSLATION["act1_body_es"])
+        self.assertIn("sus equipos", e06.ES_TRANSLATION["plain_es"])
+        self.assertIn("floor acceleration", e06.FOLIO["steps"][3])
+        self.assertIn("corrimiento residual", e06.ES_TRANSLATION["act4_human_ai_es"])
         self.assertIn("not a design method", e06.FOLIO["skill"]["rules"][0])
         self.assertIn("Where the analogy stops:", e06.LONGFORM_DATA["act2_analogy"])
+        stop_tail = e06.LONGFORM_DATA["act2_analogy"].split("Where the analogy stops:", 1)[1]
+        self.assertLess(len(stop_tail.split()), 26)
+        self.assertIn("if ", stop_tail)
         self.assertIn("Dónde termina la analogía:", e06.ES_TRANSLATION["act2_analogy_es"])
         self.assertNotIn("EXCEEDS ASSUMED MOAT", " ".join(e06.ES_TRANSLATION["walkthrough_es"]))
         self.assertNotIn("al fluencia", e06.ES_TRANSLATION["act2_intuition_es"])
@@ -353,16 +372,145 @@ class E06Boundary(unittest.TestCase):
         for text in (en, es, skill):
             self.assertNotRegex(text, r"(?i)design sketch|screening|recrystalliz")
 
-        # Confirm bilingual contraction relative to pre-improve counts (EN 3584, ES 3993) using
+        # Confirm bilingual contraction relative to pre-improve counts (EN 3297, ES 3480) using
         # the same visible <p> word metric as test_informatico_public.py while honoring its 2700 floor
         en_paras = re.findall(r"<p[^>]*>(.*?)</p>", en, re.S)
         es_paras = re.findall(r"<p[^>]*>(.*?)</p>", es, re.S)
+        self.assertGreaterEqual(len(en_paras), 52)
+        self.assertGreaterEqual(len(es_paras), 52)
         en_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in en_paras)
         es_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in es_paras)
-        self.assertLess(en_words, 3584)
-        self.assertLess(es_words, 3993)
+        self.assertLess(en_words, 3297)
+        self.assertLess(es_words, 3480)
         self.assertGreaterEqual(en_words, 2700)
         self.assertGreaterEqual(es_words, 2700)
+
+    def test_word_count_reading_time_and_citation_parity(self):
+        self.assertEqual(e06.FOLIO["word_count"], e06.LONGFORM_DATA["word_count"])
+        self.assertEqual(e06.FOLIO["reading_time"], e06.LONGFORM_DATA["reading_time"])
+        declared = int(re.sub(r"\D", "", e06.FOLIO["word_count"]))
+        minutes = int(re.sub(r"\D", "", e06.FOLIO["reading_time"]))
+        self.assertLessEqual(abs(minutes - declared / 250), 0.51)
+
+        def gather_prose(node: Node) -> str:
+            parts: list[str] = []
+            for child in node.children:
+                if isinstance(child, str):
+                    parts.append(child)
+                elif child.tag not in ("script", "style", "svg", "pre", "math"):
+                    parts.append(gather_prose(child))
+            return " ".join(" ".join(parts).split())
+
+        def has_excluded_ancestor(node: Node) -> bool:
+            cur = node.parent
+            while cur is not None:
+                if cur.tag in ("script", "style", "svg"):
+                    return True
+                cur = cur.parent
+            return False
+
+        en_root = page("engineering/e06/index.html")
+        ntf_words = sum(
+            len(gather_prose(p).split())
+            for p in en_root.find_all("p")
+            if not has_excluded_ancestor(p)
+        )
+        self.assertLessEqual(abs(ntf_words - declared), 0.1 * ntf_words)
+        self.assertLess(ntf_words, 2353)
+
+        scite_meta = e06.FOLIO["scite"]
+        self.assertEqual(scite_meta["doi"], "10.1061/9780784415788")
+        self.assertEqual(scite_meta["fetched_on"], "2027-01-02")
+        self.assertEqual(scite_meta["citing_publications"], 431)
+        self.assertEqual(scite_meta["mentioning"], 75)
+        self.assertFalse(scite_meta["retracted"])
+
+        sources_joined = " ".join(e06.LONGFORM_DATA["sources"])
+        self.assertIn("Brunton", sources_joined)
+        self.assertNotIn("Constantinou", sources_joined)
+
+        def extract_dois(blobs: list[str]) -> set[str]:
+            return {
+                _clean_doi(m).lower()
+                for blob in blobs
+                for m in INLINE_DOI_RE.findall(str(blob))
+            }
+
+        en_blobs = [
+            e06.FOLIO["scite"]["summary"],
+            e06.DISPATCH["body"],
+            e06.LONGFORM_DATA["act1_dropcap"],
+            e06.LONGFORM_DATA["act1_plain_bridge"],
+            e06.LONGFORM_DATA["act1_body"],
+            e06.LONGFORM_DATA["act1_stakes"],
+            e06.LONGFORM_DATA["act2_analogy"],
+            e06.LONGFORM_DATA["act2_plain_primer"],
+            e06.LONGFORM_DATA["act2_intuition"],
+            e06.LONGFORM_DATA["act2_deepening"],
+            e06.LONGFORM_DATA["act4_human_ai"],
+            e06.LONGFORM_DATA["act4_deepening"],
+            *e06.LONGFORM_DATA["walkthrough"],
+            *(row[1] for row in e06.LONGFORM_DATA["chronology"]),
+        ]
+        chron_es = json.loads(CHRONOLOGY_ES.read_text(encoding="utf-8")).get("e06", {})
+        es_blobs = [
+            *(v for v in e06.ES_TRANSLATION.values() if isinstance(v, str)),
+            *e06.ES_TRANSLATION["steps_es"],
+            *e06.ES_TRANSLATION["rules_es"],
+            *e06.ES_TRANSLATION["walkthrough_es"],
+            e06.ES_TRANSLATION["sidenote_1_es"]["body"],
+            e06.ES_TRANSLATION["sidenote_2_es"]["body"],
+            *chron_es.values(),
+        ]
+        en_inline_dois = extract_dois(en_blobs)
+        es_inline_dois = extract_dois(es_blobs)
+        source_dois = extract_dois(e06.LONGFORM_DATA["sources"])
+        self.assertEqual(len(source_dois), 6)
+        self.assertEqual(en_inline_dois, source_dois)
+        self.assertEqual(es_inline_dois, source_dois)
+
+        cache = json.loads(CITATION_CACHE.read_text(encoding="utf-8"))
+        for key in sorted(source_dois):
+            self.assertTrue(cache[f"doi:{key}"]["found"], key)
+            self.assertTrue(cache[f"scite:{key}"]["found"], key)
+            self.assertFalse(cache[f"scite:{key}"]["retracted"], key)
+            self.assertEqual(cache[f"scite:{key}"]["fetched"], "2027-01-02", key)
+        self.assertEqual(cache["scite:10.1061/9780784415788"]["citing_publications"], 431)
+        self.assertEqual(cache["scite:10.1061/9780784415788"]["mentioning"], 75)
+
+    def test_static_svg_matches_default_solver_state(self):
+        v = _load_verifier()
+        exp = v.evaluate_e06_state(1.0, 0.22)
+        for rel in ("engineering/e06/index.html", "es-mx/engineering/e06/index.html"):
+            root = page(rel)
+            drift = root.by_id("tp-e06-svg-drift")
+            loop = root.by_id("tp-e06-svg-loop")
+            label = root.by_id("tp-e06-svg-label")
+            self.assertIsNotNone(drift, rel)
+            self.assertIsNotNone(loop, rel)
+            self.assertIsNotNone(label, rel)
+            self.assertEqual(drift.attrs.get("cy"), str(exp["svg_drift_cy"]), rel)
+            self.assertEqual(loop.attrs.get("points"), exp["svg_loop_points"], rel)
+            self.assertEqual(label.text(), exp["svg_label_en"], rel)
+
+    def test_headline_supports_and_spanish_primer_grounding(self):
+        entry = HEADLINES["e06"]
+        self.assertLessEqual(len(entry["headline_en"]), EN_MAX)
+        self.assertLessEqual(len(entry["headline_es"]), ES_MAX)
+        self.assertIsNone(BANNED_EN.search(entry["headline_en"]))
+        self.assertIsNone(BANNED_ES.search(entry["headline_es"]))
+        for lang, prefix in (("en", ""), ("es", "es-mx/")):
+            zones = support_zones("e06", prefix)
+            for quote in supports("e06", lang):
+                self.assertGreaterEqual(len(quote), SUPPORT_MIN)
+                self.assertIsNone(SUPPORT_HYPE.search(quote))
+                self.assertTrue(any(quoted_in(quote, z) for z in zones), f"{lang}: {quote}")
+
+        self.assertFalse(e06.LONGFORM_DATA["act2_plain_primer"].lstrip().lower().startswith("two "))
+        self.assertFalse(e06.ES_TRANSLATION["act2_plain_primer_es"].lstrip().lower().startswith("dos "))
+        primer_symbol_rx = r"[_=^√∑Σ∂≤≥≈→←±×÷α-ωΑ-Ω]|\bbeta\b"
+        self.assertNotRegex(e06.LONGFORM_DATA["act2_plain_primer"], primer_symbol_rx)
+        self.assertNotRegex(e06.ES_TRANSLATION["act2_plain_primer_es"], primer_symbol_rx)
 
 
 if __name__ == "__main__":

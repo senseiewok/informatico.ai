@@ -692,10 +692,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Fixed-Base Response): Assuming S_D1 = 0.60 S_DS at S_DS = 1.00 g, the plateau ends at T_s = 0.60 s; a fixed-base frame at T_fixed = 0.65 s sits at S_a = 0.60/0.65 = 0.92 g.",
-          "Stage 2 (Period Lengthening, T_M = 2.85 s): Shifting to 2.85 s on the 1/T branch cuts S_a to 0.60/2.85 = 0.21 g, about 77% below the fixed-base value before damping.",
-          "Stage 3 (Bilinear Hysteretic Damping): Lead-core yielding dissipates E_loop = 4 Q_d (D_M − D_y) per cycle. Here β_eff = 22% comes from the slider, giving B_M = 1.54 by interpolating 1.5 (20%) and 1.7 (30%).",
-          "Stage 4 (Model Check, Not a Code Check): D_M = g S_D1 T_M / (4π² B_M) = 276 mm (inside the assumed 400 mm moat) and C_s = S_D1 / (T_M B_M) = 0.137. Drift, floor acceleration, and ASCE/SEI 7-22 Chapter 17 design were not checked."
+          "Stage 1 (Fixed-Base Response): Assuming S_D1 = 0.60 S_DS at S_DS = 1.00 g, the plateau ends at T_s = 0.60 s. A fixed-base frame at T_fixed = 0.65 s sits at S_a = 0.60/0.65 = 0.92 g.",
+          "Stage 2 (Period Lengthening, T_M = 2.85 s): Shifting to 2.85 s on the 1/T branch cuts S_a to 0.60/2.85 = 0.21 g, about 77% below fixed-base acceleration before damping.",
+          "Stage 3 (Bilinear Hysteretic Damping): Lead-core yielding dissipates E_loop = 4 Q_d (D_M − D_y) per cycle. Slider input β_eff = 22% gives B_M = 1.54 by interpolating 1.5 (20%) and 1.7 (30%).",
+          "Stage 4 (Model Check, Not a Code Check): D_M = g S_D1 T_M / (4π² B_M) = 276 mm (inside the assumed 400 mm moat) and C_s = S_D1 / (T_M B_M) = 0.137. Drift, floor acceleration, and ASCE/SEI 7-22 Chapter 17 rules were not checked."
         ],
         "readouts": [
           {
@@ -723,7 +723,7 @@
         },
         "sidenote_1": {
           "kicker": "SIDENOTE E.06-A · DAMPING FACTOR B_M & DISPLACEMENT",
-          "body": "In the damping table, B_M = 1.0 at 5%, 1.5 at 20%, and 1.7 at 30%; interpolation gives B_M ≈ 1.54 at 22%, cutting D_M = (g S T_M)/(4π² B_M) by 1 − 1/1.54 ≈ 35%. Take the exact table and spectral input from the current standard."
+          "body": "In the damping table, B_M = 1.0 at 5%, 1.5 at 20%, and 1.7 at 30%. Linear interpolation gives B_M = 1.54 at 22%, cutting estimated D_M = (g S T_M)/(4π² B_M) by about 35% (1 − 1/1.54). Take the table values and spectral input from the current standard."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE E.06-B · SPECIFICATION PLATE · CSI 13 48 00 (SEISMIC ISOLATION)",
@@ -763,19 +763,19 @@
         "volume": 3,
         "volume_code": "VOL. 03",
         "reading_time": "9 MIN READ",
-        "word_count": "2,420 WORDS",
+        "word_count": "2,290 WORDS",
         "scite": {
           "doi": "10.1061/9780784415788",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 445,
+          "fetched_on": "2027-01-02",
+          "citing_publications": 431,
           "supporting": 0,
-          "mentioning": 57,
+          "mentioning": 75,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for ASCE/SEI 7-22 (DOI 10.1061/9780784415788), as recorded 2026-11-08: 445 citing publications (0 supporting, 57 mentioning, 0 contrasting) and no retraction notice. These counts describe that one standard, not this folio."
+          "summary": "Scite tally checked 2027-01-02 for ASCE/SEI 7-22 (DOI 10.1061/9780784415788): 431 citing publications (0 supporting, 75 mentioning, 0 contrasting) and no retraction notice. Distinct citing papers are counted rather than statement sums, and describe that standard, not this folio."
         },
-        "headline": "Giving a building something like bent knees",
-        "headline_es": "Darle a un edificio algo parecido a rodillas flexionadas"
+        "headline": "Pads that let a building sway slowly in a quake",
+        "headline_es": "Apoyos flexibles para que un edificio se meza despacio"
       },
       {
         "folio_id": "E.07",

@@ -5821,6 +5821,21 @@
     "unclassified": 19,
     "year": 1991
   },
+  "scite:10.1002/eqe.4290100408": {
+    "citing_publications": 380,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2027-01-02",
+    "found": true,
+    "journal": "Earthquake Engineering & Structural Dynamics",
+    "mentioning": 134,
+    "retracted": false,
+    "supporting": 5,
+    "title": "Lead‐rubber hysteretic bearings suitable for protecting structures during earthquakes",
+    "total_smart_citations": 141,
+    "unclassified": 2,
+    "year": 1982
+  },
   "scite:10.1002/jgt.3190120406": {
     "citing_publications": 85,
     "contrasting": 0,
@@ -7466,16 +7481,17 @@
     "year": 2014
   },
   "scite:10.1061/9780784415788": {
-    "citing_publications": 445,
+    "citing_publications": 431,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2027-01-02",
     "found": true,
     "journal": "",
-    "mentioning": 57,
+    "mentioning": 75,
     "retracted": false,
     "supporting": 0,
     "title": "Minimum Design Loads and Associated Criteria for Buildings and Other Structures",
-    "total_smart_citations": 57,
+    "total_smart_citations": 75,
     "unclassified": 0,
     "year": 2021
   },
@@ -7576,17 +7592,18 @@
     "year": 2013
   },
   "scite:10.1073/pnas.1517384113": {
-    "citing_publications": 7384,
+    "citing_publications": 7643,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 1,
-    "fetched": "2026-12-19",
+    "fetched": "2027-01-02",
     "found": true,
     "journal": "Proceedings of the National Academy of Sciences",
-    "mentioning": 5136,
+    "mentioning": 5321,
     "retracted": false,
     "supporting": 26,
     "title": "Discovering governing equations from data by sparse identification of nonlinear dynamical systems",
-    "total_smart_citations": 5186,
-    "unclassified": 23,
+    "total_smart_citations": 5372,
+    "unclassified": 24,
     "year": 2016
   },
   "scite:10.1073/pnas.1815287115": {
@@ -9416,16 +9433,17 @@
     "year": 2020
   },
   "scite:10.1145/3524456": {
-    "citing_publications": 285,
+    "citing_publications": 365,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2027-01-02",
     "found": true,
     "journal": "Acm Transactions on Mathematical Software",
-    "mentioning": 107,
+    "mentioning": 114,
     "retracted": false,
     "supporting": 0,
     "title": "Construction of Arbitrary Order Finite Element Degree-of-Freedom Maps on Polygonal and Polyhedral Cell Meshes",
-    "total_smart_citations": 108,
+    "total_smart_citations": 115,
     "unclassified": 1,
     "year": 2022
   },
@@ -9514,16 +9532,17 @@
     "year": 2020
   },
   "scite:10.1162/qss_a_00146": {
-    "citing_publications": 261,
+    "citing_publications": 263,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
-    "fetched": "2026-12-26",
+    "fetched": "2027-01-02",
     "found": true,
     "journal": "Quantitative Science Studies",
-    "mentioning": 88,
+    "mentioning": 90,
     "retracted": false,
     "supporting": 1,
     "title": "scite: A smart citation index that displays the context of citations and classifies their intent using deep learning",
-    "total_smart_citations": 91,
+    "total_smart_citations": 93,
     "unclassified": 2,
     "year": 2021
   },
@@ -9940,6 +9959,21 @@
     "supporting": 0,
     "total_smart_citations": 9,
     "unclassified": 0
+  },
+  "scite:10.3390/polym18111306": {
+    "citing_publications": 1,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2027-01-02",
+    "found": true,
+    "journal": "Polymers",
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Influence of Temperature on the Mechanical Behavior of Lead/Rubber Bearings",
+    "total_smart_citations": 0,
+    "unclassified": 0,
+    "year": 2026
   },
   "scite:10.3758/brm.40.1.304": {
     "citing_publications": 29,
