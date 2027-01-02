@@ -23,7 +23,8 @@ if str(ROOT / "tools") not in sys.path:
 
 from tools.folios import PLATE_CAPTIONS, headlines  # noqa: E402
 from tools.folios.math import m06  # noqa: E402
-from tools.folios.plate_alts import PLATE_ALTS  # noqa: E402
+from tools.folios.plate_alts import PLATE_ALTS, PLATE_CAPTION_OVERRIDES  # noqa: E402
+from tools.folios.playgrounds_meta import PLAYGROUNDS_META  # noqa: E402
 
 VERIFIER = ROOT / "skills" / "math" / "m06" / "verify_m06_minplus_razborov_prm.py"
 SKILL_MD = ROOT / "skills" / "math" / "m06" / "SKILL.md"
@@ -163,18 +164,8 @@ class M06SolverParityTests(unittest.TestCase):
         node_cmd, env = found
 
         solvers_uri = (ROOT / "src" / "modules" / "solvers.mjs").resolve().as_uri()
-        cases = [
-            (5, 20),
-            (1, 5),
-            (2, 10),
-            (3, 12),
-            (4, 15),
-            (6, 25),
-            (7, 30),
-            (8, 35),
-            (9, 38),
-            (10, 40),
-        ]
+        cases = [(r_val, l_val) for r_val in range(1, 11) for l_val in range(5, 41)]
+        self.assertEqual(len(cases), 360)
         harness = f"""
 class El {{
   constructor(id, val = '', step = '1', attrs = {{}}) {{
@@ -214,7 +205,7 @@ for (const [lang, sliderRole] of [['en', 'slider'], ['es-MX', 'slider'], ['en', 
     'tp-readout-qed-box': new El('tp-readout-qed-box'),
     'tp-readout-qed': new El('tp-readout-qed', {json.dumps(readouts[3]["value"])}),
     'tp-m06-svg-stage': new El('tp-m06-svg-stage', '', '1', {{
-      'aria-label': 'Razborov F2 parity miss decay and independent step-chain survival curves (illustration, not data)',
+      'aria-label': 'Independent step-chain survival curves with Razborov F2 parity trial summary (illustration, not data)',
     }}),
     'tp-m06-high-dot': new El('tp-m06-high-dot'),
     'tp-m06-low-dot': new El('tp-m06-low-dot'),
@@ -252,6 +243,7 @@ for (const [lang, sliderRole] of [['en', 'slider'], ['es-MX', 'slider'], ['en', 
     alert: nodes['tp-readout-qed-box'].getAttribute('data-alert'),
     highCx: nodes['tp-m06-high-dot'].getAttribute('cx'),
     highCy: nodes['tp-m06-high-dot'].getAttribute('cy'),
+    lowCx: nodes['tp-m06-low-dot'].getAttribute('cx'),
     lowCy: nodes['tp-m06-low-dot'].getAttribute('cy'),
     svgAria: nodes['tp-m06-svg-stage'].getAttribute('aria-label'),
     svgNote: nodes['tp-m06-svg-note'].textContent,
@@ -315,16 +307,38 @@ console.log(JSON.stringify(out));
                 self.assertEqual(got["alert"], "false")
                 self.assertEqual(got["highCx"], want["marker_cx"])
                 self.assertEqual(got["highCy"], want["high_cy"])
+                self.assertEqual(got["lowCx"], want["marker_cx"])
                 self.assertEqual(got["lowCy"], want["low_cy"])
                 self.assertEqual(got["badge"], want["badge_es" if is_es else "badge_en"])
+                high_str = self.v._js_to_fixed(100.0 * (self.v.P_STEP_HIGH ** want["L"]), 1)
+                low_str = self.v._js_to_fixed(100.0 * (self.v.P_STEP_LOW ** want["L"]), 1)
+                miss_str = self.v._js_to_fixed(want["miss_pct"], 3)
+                sup_r = self.v._to_sup(want["r"])
+                span_fmt = f"{want['monomial_span_b10']:,}"
                 if is_es:
-                    self.assertIn("(ilustración, no datos)", got["svgAria"])
+                    self.assertEqual(
+                        got["svgAria"],
+                        "Curvas de supervivencia de cadena independiente con resumen de paridad F2 de Razborov (ilustración, no datos)",
+                    )
                     self.assertEqual(got["svgNote"], "Ilustración, no datos")
-                    self.assertIn("Supuesto 0.99723^L", got["svgHigh"])
+                    self.assertEqual(got["svgHigh"], f"Supuesto 0.99723^L: {high_str}% en L = {want['L']}")
+                    self.assertEqual(got["svgLow"], f"Supuesto 0.9566^L: {low_str}% en L = {want['L']}")
+                    self.assertEqual(
+                        got["svgFoot"],
+                        f"Razborov F₂ r = {want['r']} (2⁻{sup_r} = {miss_str}% fallo · {span_fmt} / 1,023 términos B=10) · 5 ciudades D⁽⁴⁾ = 8 min",
+                    )
                 else:
-                    self.assertIn("(illustration, not data)", got["svgAria"])
+                    self.assertEqual(
+                        got["svgAria"],
+                        "Independent step-chain survival curves with Razborov F2 parity trial summary (illustration, not data)",
+                    )
                     self.assertEqual(got["svgNote"], "Illustration, not data")
-                    self.assertIn("Assumed 0.99723^L", got["svgHigh"])
+                    self.assertEqual(got["svgHigh"], f"Assumed 0.99723^L: {high_str}% at L = {want['L']}")
+                    self.assertEqual(got["svgLow"], f"Assumed 0.9566^L: {low_str}% at L = {want['L']}")
+                    self.assertEqual(
+                        got["svgFoot"],
+                        f"Razborov F₂ r = {want['r']} (2⁻{sup_r} = {miss_str}% miss · {span_fmt} / 1,023 B=10 terms) · 5-city D⁽⁴⁾ = 8 min",
+                    )
 
     def test_scite_cache_headlines_analogy_limits_and_improve_word_budget(self) -> None:
         self.assertEqual(m06.FOLIO["date_published"], "2026-11-01")
@@ -336,7 +350,11 @@ console.log(JSON.stringify(out));
         self.assertTrue(CHECKER_TXT.is_file())
         self.assertEqual(m06.PLATE_CAPTION["alt"], PLATE_ALTS["m06"])
         self.assertEqual(PLATE_CAPTIONS["m06"]["alt"], PLATE_ALTS["m06"])
+        self.assertEqual(m06.PLATE_CAPTION["caption"], PLATE_CAPTION_OVERRIDES["m06"])
+        self.assertEqual(PLATE_CAPTIONS["m06"]["caption"], m06.PLATE_CAPTION["caption"])
         self.assertLessEqual(len(m06.PLATE_CAPTION["alt"]), 125)
+        self.assertEqual(m06.FOLIO["word_count"], m06.LONGFORM_DATA["word_count"])
+        self.assertEqual(m06.FOLIO["reading_time"], m06.LONGFORM_DATA["reading_time"])
 
         self.assertEqual(m06.FOLIO["scite"], m06.LONGFORM_DATA["scite"])
         self.assertEqual(m06.FOLIO["scite"]["fetched_on"], "2026-12-29")
@@ -344,6 +362,27 @@ console.log(JSON.stringify(out));
         self.assertEqual(m06.FOLIO["scite"]["mentioning"], 115)
         self.assertIn("(illustration, not data)", m06.META_3D[0])
         self.assertIn("(illustration, not data)", m06.LONGFORM_DATA["svg"])
+        self.assertTrue(
+            m06.LONGFORM_DATA["svg"].startswith('<svg class="tp-svg-stage" id="tp-m06-svg-stage"'),
+            "class='tp-svg-stage' must lead <svg> so plain-chart detection and tests match",
+        )
+        self.assertNotIn("parity miss decay", m06.LONGFORM_DATA["svg"])
+        self.assertNotIn('font-size="10"', m06.LONGFORM_DATA["svg"])
+        self.assertNotIn('font-size="11"', m06.LONGFORM_DATA["svg"])
+        self.assertIn('id="tp-m06-svg-low" x="335" y="114"', m06.LONGFORM_DATA["svg"])
+
+        pg_meta = PLAYGROUNDS_META["m06"]
+        self.assertNotIn("Two-Hop", pg_meta["title_en"])
+        self.assertNotIn("Dos Tramos", pg_meta["title_es"])
+        self.assertIn("Multi-Hop", pg_meta["title_en"])
+        self.assertIn("Varios Tramos", pg_meta["title_es"])
+        self.assertIn("click two towns", pg_meta["prompt_en"])
+        self.assertIn("elige dos ciudades", pg_meta["prompt_es"])
+        self.assertIn("varios tramos", pg_meta["prompt_es"])
+        # Positive control: on the 5-city graph, 2-hop W^(2)[0][4] stays 15 min while 3-hop W^(4)[0][4] is 8 min
+        apsp_ref = self.v.evaluate_five_city_minplus(planted_defect=False)
+        self.assertEqual(apsp_ref["two_hop_a_to_e_min"], apsp_ref["direct_a_to_e_min"])
+        self.assertLess(apsp_ref["a_to_e_shortest_min"], apsp_ref["two_hop_a_to_e_min"])
         self.assertIn("Where the analogy stops:", m06.LONGFORM_DATA["act2_analogy"])
         self.assertIn("Donde termina la analogía:", m06.ES_TRANSLATION["act2_analogy_es"])
         self.assertNotIn("nineteen-seventies", m06.LONGFORM_DATA["act1_dropcap"])
@@ -395,6 +434,23 @@ console.log(JSON.stringify(out));
         self.assertIn("(illustration, not data)", en_html)
         self.assertIn("Where the analogy stops:", en_html)
         self.assertIn("Donde termina la analogía:", es_html)
+        for page_label, page_txt in (("en", en_html), ("es-mx", es_html)):
+            stage_match = re.search(r'<svg class="tp-svg-stage"[^>]*>', page_txt)
+            self.assertIsNotNone(stage_match, f"{page_label} missing leading <svg class='tp-svg-stage'>")
+            assert stage_match is not None
+            self.assertIn('data-plain-chart="1"', stage_match.group(0))
+
+        import html as _html
+
+        chron_rows = [" — ".join(r[1:]) for r in m06.LONGFORM_DATA["chronology"]]
+        chron_es = json.loads((ROOT / "data" / "chronology-es.json").read_text(encoding="utf-8"))["m06"]
+        self.assertEqual(set(chron_rows), set(chron_es))
+        es_no_badges = re.sub(r'\s*<a class="tp-scite-badge-link"[^>]*>.*?</a>', "", es_html)
+        es_visible = " ".join(_html.unescape(re.sub(r"<[^>]+>", "", es_no_badges)).split())
+        for en_line, es_line in chron_es.items():
+            self.assertNotEqual(en_line, es_line)
+            self.assertEqual(sorted(re.findall(r"\d+", en_line)), sorted(re.findall(r"\d+", es_line)))
+            self.assertIn(es_line, es_visible)
 
         skill_txt = SKILL_MD.read_text(encoding="utf-8")
         self.assertIn("verify_m06_minplus_razborov_prm.py", skill_txt)
@@ -404,11 +460,35 @@ console.log(JSON.stringify(out));
         es_paras = re.findall(r"<p[^>]*>(.*?)</p>", es_html, re.S)
         en_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in en_paras)
         es_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in es_paras)
-        # Improve mode: strictly shorter than pre-run baselines (3,776 EN / 4,086 ES) and >= 2,700 floor
+        # Strict <p\b> visible prose words: shorter than pre-run baselines (2,820 EN / 2,996 ES; 2,804 stripped EN)
+        en_clean = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", en_html, flags=re.S)
+        es_clean = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", es_html, flags=re.S)
+        en_p_only = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", en_clean, re.S))
+        es_p_only = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", es_clean, re.S))
+        en_stripped = sum(
+            len(
+                " ".join(
+                    _html.unescape(
+                        re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style|svg|pre|math)\b.*?</\1>", " ", p, flags=re.S))
+                    ).split()
+                ).split()
+            )
+            for p in re.findall(r"<p\b[^>]*>(.*?)</p>", en_clean, re.S)
+        )
+        declared_wc = int(re.sub(r"\D", "", m06.FOLIO["word_count"]))
+        declared_min = int(re.sub(r"\D", "", m06.FOLIO["reading_time"]))
+        self.assertLessEqual(abs(declared_min - declared_wc / 250.0), 0.51)
+        self.assertLessEqual(abs(en_stripped - declared_wc), 0.05 * en_stripped, f"declared {declared_wc} vs {en_stripped}")
+        self.assertGreaterEqual(en_stripped, 2400)
+        self.assertLess(en_stripped, 2804, f"EN stripped <p> words ({en_stripped}) must be shorter than 2,804")
+        self.assertGreaterEqual(en_p_only, 2400)
+        self.assertLess(en_p_only, 2820, f"EN <p\\b> words ({en_p_only}) must be shorter than 2,820")
+        self.assertGreaterEqual(es_p_only, 2500)
+        self.assertLess(es_p_only, 2996, f"ES <p\\b> words ({es_p_only}) must be shorter than 2,996")
         self.assertGreaterEqual(en_words, 2700)
-        self.assertLess(en_words, 3776, f"EN <p> words ({en_words}) must be strictly shorter than 3,776")
+        self.assertLess(en_words, 3745, f"EN <p> words ({en_words}) must be strictly shorter than 3,745")
         self.assertGreaterEqual(es_words, 2700)
-        self.assertLess(es_words, 4086, f"ES <p> words ({es_words}) must be strictly shorter than 4,086")
+        self.assertLess(es_words, 3927, f"ES <p> words ({es_words}) must be strictly shorter than 3,927")
         self.assertGreaterEqual(len(en_paras), 52)
         self.assertGreaterEqual(len(es_paras), 52)
 
