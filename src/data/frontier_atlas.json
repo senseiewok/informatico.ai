@@ -3253,8 +3253,8 @@
       "from": "m12",
       "to": "m04",
       "edge_type": "FORMALIZES",
-      "note_en": "Lean 4 type-kernel replay verified the PFR entropy proof and the 22M equational magma implications.",
-      "note_es": "La reproducción en Lean 4 verificó la prueba entrópica de PFR y el grafo de 22M de leyes de magmas.",
+      "note_en": "teorth/pfr reports PFR formalized in Lean 4; teorth/equational_theories tracks 22M magma pairs.",
+      "note_es": "teorth/pfr reporta PFR en Lean 4; teorth/equational_theories sigue 22M de pares entre leyes.",
       "citation_ref": "DOI 10.4007/annals.2025.201.2.5"
     },
     {

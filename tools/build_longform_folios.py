@@ -1315,7 +1315,8 @@ def render_multi_chapter_monograph_sections(
     kernels_c = esc(decf_title(col.get("kernels", "")))
     bench_c = esc(decf_title(col.get("benchmarks", "")))
     bridge_note = decf(col.get("bridge", ""))
-    transfer_note = decf((es_meta or {}).get("bridge_es", "") if es else lf.get("cf_bridge", ""))
+    en_cf_bridge = decf(lf.get("cf_bridge", ""))
+    transfer_note = decf((es_meta or {}).get("bridge_es", "")) if es else en_cf_bridge
     doi_str = esc(scite.get("doi", ""))
     _ver_name, _ver_src = _existing_skill_verifier(ROOT / "skills" / pillar / slug)
     py_ver_rel = f"skills/{pillar}/{slug}/{_ver_name}" if _ver_name else ""
@@ -1489,7 +1490,8 @@ def render_multi_chapter_monograph_sections(
     if plain:
         iv3_paras = [plain["iv3"][0], plain["iv3"][1].replace("{rev}", f"{latest_rev_summary} {latest_rev_opus}")]
     elif transfer_note and transfer_note not in bridge_note:
-        iv3_paras = [f"<strong>{esc(bridge_note)}:</strong> {linkify_citations(esc(transfer_note))}" if bridge_note else linkify_citations(esc(transfer_note))]
+        prefix = bool(bridge_note) and (not es or (bool(en_cf_bridge) and en_cf_bridge not in bridge_note))
+        iv3_paras = [f"<strong>{esc(bridge_note)}:</strong> {linkify_citations(esc(transfer_note))}" if prefix else linkify_citations(esc(transfer_note))]
     else:
         iv3_paras = [esc(bridge_note)] if bridge_note else []
     iv3_html = "\n          ".join(para(p) for p in iv3_paras)
@@ -3223,14 +3225,14 @@ def render_frontier_atlas_callout(rel_res: str) -> str:
         _n_edges = len(_ad.get("edges", []))
         _n_quests = len(_ad.get("quests", []))
     except (OSError, json.JSONDecodeError):
-        _n_nodes, _n_edges, _n_quests = 47, 43, 5
+        _n_nodes, _n_edges, _n_quests = 48, 43, 5
     dek_en = (
         f"Explore Field Territories, Discovery × Applications, and Epistemic Elevation: "
-        f"{_n_edges} typed dependencies, Squeeze Bars, and {_n_quests} guided quests across {_n_nodes} Math & Physics landmarks and open frontiers."
+        f"{_n_edges} typed dependencies, Squeeze Bars, and {_n_quests} guided quests across {_n_nodes} landmarks and open frontiers."
     )
     dek_es = (
         f"Explora Territorios, Descubrimiento × Aplicaciones y Elevación epistémica: "
-        f"{_n_edges} dependencias tipadas, barras de acotación y {_n_quests} rutas guiadas en {_n_nodes} hitos y fronteras abiertas de matemáticas y física."
+        f"{_n_edges} dependencias tipadas, barras de acotación y {_n_quests} rutas guiadas en {_n_nodes} hitos y fronteras abiertas."
     )
     return f"""    <aside class="fa-hub-callout" aria-labelledby="fa-hub-callout-title">
       <div class="fa-hub-callout-copy">
@@ -7734,7 +7736,7 @@ def render_research_sitemap(catalog: dict) -> str:
     entries.append((f"architecture/{CC02.SLUG}/", CC02.DATE))
     entries.append((f"engineering/{CC03.SLUG}/", CC03.DATE))
     import build_frontier_atlas  # noqa: E402
-    entries.append(("atlas/", build_frontier_atlas.ATLAS_DATE))
+    entries.append(("atlas/", build_frontier_atlas._load_atlas_modified(ROOT / "data" / "frontier_atlas.json")))
     import build_fool_our_checker  # noqa: E402
     entries.append((f"{build_fool_our_checker.SLUG}/", build_fool_our_checker.DATE))
     entries.append(("about/", newest_all))
