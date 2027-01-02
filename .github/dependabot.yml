@@ -1,0 +1,12 @@
+# Keeps the pinned GitHub Actions in .github/workflows current: once a month, one grouped pull request that moves each
+# pinned commit (and its "# vX.Y.Z" comment) to the action's latest release. Nothing else is updated here.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 1
