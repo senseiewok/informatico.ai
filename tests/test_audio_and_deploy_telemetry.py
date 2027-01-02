@@ -171,7 +171,7 @@ if (mounted.length !== 1 || mounted[0].getAttribute('src') !== '../../audio/m02-
         env["DEPLOY_PS1_PATH"] = str(DEPLOY_PS1)
         ps_check = r"""
 $tokens = $null; $errors = $null
-[void][System.Management.Automation.Language.Parser]::ParseFile($env:DEPLOY_PS1_PATH, [ref]$tokens, [ref]$errors)
+$ast = [System.Management.Automation.Language.Parser]::ParseFile($env:DEPLOY_PS1_PATH, [ref]$tokens, [ref]$errors)
 if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Error $_.ToString() }; exit 1 }
 $hostRx = '\A[A-Za-z0-9](?:[A-Za-z0-9.\-]*[A-Za-z0-9])?\z'
 $dirRx  = '\A[A-Za-z0-9._][A-Za-z0-9._/\-]*\z'
@@ -183,6 +183,45 @@ foreach ($goodHost in @("ftp.example.net", "a", "sub-1.host2.org")) {
 }
 foreach ($badDir in @("informatico.ai`n", "-flag", "--option")) {
     if ($badDir -match $dirRx) { throw "Accepted hostile dir: $badDir" }
+}
+
+# Guard against PowerShell case-insensitive variable collisions (e.g. $curl vs $cUrl overwriting curl.exe path).
+function Get-CaseInsensitiveVarCollisions($targetAst) {
+    $vars = $targetAst.FindAll({ param($n) $n -is [System.Management.Automation.Language.VariableExpressionAst] }, $true)
+    $byLower = @{}
+    foreach ($v in $vars) {
+        $name = $v.VariablePath.UserPath -replace '^(?:script|global|local|private):', ''
+        $low = $name.ToLowerInvariant()
+        if (-not $byLower.ContainsKey($low)) {
+            $byLower[$low] = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+        }
+        [void]$byLower[$low].Add($name)
+    }
+    $found = @()
+    foreach ($kv in $byLower.GetEnumerator()) {
+        if ($kv.Value.Count -gt 1) {
+            $found += ($kv.Value -join ' vs ')
+        }
+    }
+    return $found
+}
+$collisions = @(Get-CaseInsensitiveVarCollisions $ast)
+if ($collisions.Count -gt 0) {
+    throw "Case-insensitive PowerShell variable collision(s) in deploy.ps1: $($collisions -join '; ')"
+}
+$curlAssigns = @(
+    $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.AssignmentStatementAst] }, $true) |
+    Where-Object { $_.Left -is [System.Management.Automation.Language.VariableExpressionAst] -and ($_.Left.VariablePath.UserPath -replace '^(?:script|global|local|private):', '') -ieq 'curlExe' }
+)
+if ($curlAssigns.Count -ne 1) {
+    throw "Expected exactly 1 assignment to `$curlExe in deploy.ps1, found $($curlAssigns.Count)"
+}
+
+# Positive control (planted defect): verify Get-CaseInsensitiveVarCollisions catches $curl vs $cUrl directly.
+$badAst = [System.Management.Automation.Language.Parser]::ParseInput('$curl = "curl.exe"; $cUrl = "https://informatico.ai/"', [ref]$null, [ref]$null)
+$badCollisions = @(Get-CaseInsensitiveVarCollisions $badAst)
+if ($badCollisions.Count -ne 1 -or $badCollisions[0] -notmatch 'curl') {
+    throw "Planted-defect canary failed to detect `$curl vs `$cUrl: $($badCollisions -join '; ')"
 }
 """
         res = subprocess.run(
