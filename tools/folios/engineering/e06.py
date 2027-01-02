@@ -6,6 +6,22 @@ SLUG = 'e06'
 
 PILLAR = 'engineering'
 
+_SCITE_RECORD = {
+    'doi': '10.1061/9780784415788',
+    'fetched_on': '2027-01-02',
+    'citing_publications': 431,
+    'supporting': 0,
+    'mentioning': 75,
+    'contrasting': 0,
+    'retracted': False,
+    'summary': (
+        'Scite tally checked 2027-01-02 for ASCE/SEI 7-22 (DOI 10.1061/9780784415788): 431 '
+        'citing publications (0 supporting, 75 mentioning, 0 contrasting) and no retraction '
+        'notice. Distinct citing papers are counted rather than statement sums, and describe that '
+        'standard, not this folio.'
+    ),
+}
+
 FOLIO = {'folio_id': 'E.06',
  'slug': 'e06',
  'pillar': 'engineering',
@@ -40,16 +56,16 @@ FOLIO = {'folio_id': 'E.06',
               'value': 0.22,
               'unit': ' (22%)'}],
  'steps': ['Stage 1 (Fixed-Base Response): Assuming S_D1 = 0.60 S_DS at S_DS = 1.00 g, the '
-           'plateau ends at T_s = 0.60 s; a fixed-base frame at T_fixed = 0.65 s sits at '
+           'plateau ends at T_s = 0.60 s. A fixed-base frame at T_fixed = 0.65 s sits at '
            'S_a = 0.60/0.65 = 0.92 g.',
            'Stage 2 (Period Lengthening, T_M = 2.85 s): Shifting to 2.85 s on the 1/T branch cuts '
-           'S_a to 0.60/2.85 = 0.21 g, about 77% below the fixed-base value before damping.',
+           'S_a to 0.60/2.85 = 0.21 g, about 77% below fixed-base acceleration before damping.',
            'Stage 3 (Bilinear Hysteretic Damping): Lead-core yielding dissipates '
-           'E_loop = 4 Q_d (D_M − D_y) per cycle. Here β_eff = 22% comes from the slider, giving '
+           'E_loop = 4 Q_d (D_M − D_y) per cycle. Slider input β_eff = 22% gives '
            'B_M = 1.54 by interpolating 1.5 (20%) and 1.7 (30%).',
            'Stage 4 (Model Check, Not a Code Check): D_M = g S_D1 T_M / (4π² B_M) = 276 mm '
            '(inside the assumed 400 mm moat) and C_s = S_D1 / (T_M B_M) = 0.137. Drift, floor '
-           'acceleration, and ASCE/SEI 7-22 Chapter 17 design were not checked.'],
+           'acceleration, and ASCE/SEI 7-22 Chapter 17 rules were not checked.'],
  'readouts': [{'label': 'Isolated Period & Damping', 'value': 'T_M = 2.85 s (B_M = 1.54)'},
               {'label': 'Isolator Displacement D_M', 'value': '276 mm (assumed moat 400 mm)'},
               {'label': 'Seismic Base Shear Ratio', 'value': 'V_b / W = 0.137 (−86% vs S_DS)'},
@@ -62,10 +78,10 @@ FOLIO = {'folio_id': 'E.06',
                 'meta': 'Illustration · ASCE/SEI 7-22 Chapter 17 requires prototype testing; '
                         'none was done for this page'},
  'sidenote_1': {'kicker': 'SIDENOTE E.06-A · DAMPING FACTOR B_M & DISPLACEMENT',
-                'body': 'In the damping table, B_M = 1.0 at 5%, 1.5 at 20%, and 1.7 at 30%; '
-                        'interpolation gives B_M ≈ 1.54 at 22%, cutting D_M = (g S T_M)/(4π² B_M) '
-                        'by 1 − 1/1.54 ≈ 35%. Take the exact table and spectral input from the '
-                        'current standard.'},
+                'body': 'In the damping table, B_M = 1.0 at 5%, 1.5 at 20%, and 1.7 at 30%. '
+                        'Linear interpolation gives B_M = 1.54 at 22%, cutting estimated '
+                        'D_M = (g S T_M)/(4π² B_M) by about 35% (1 − 1/1.54). Take the table '
+                        'values and spectral input from the current standard.'},
  'sidenote_2': {'kicker': 'SIDENOTE E.06-B · SPECIFICATION PLATE · CSI 13 48 00 (SEISMIC '
                           'ISOLATION)',
                 'body': 'Illustrative 950 mm lead-rubber bearing (170 mm lead core, 32 rubber '
@@ -124,71 +140,54 @@ FOLIO = {'folio_id': 'E.06',
                         'β_eff = 22.0%, and ASCE 7-22 spectral displacement D_M = 232 mm.'}],
  'volume': 3,
  'volume_code': 'VOL. 03',
- 'reading_time': '10 MIN READ',
- 'word_count': '2,610 WORDS',
- 'scite': {'doi': '10.1061/9780784415788',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 445,
-           'supporting': 0,
-           'mentioning': 57,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index entry for ASCE/SEI 7-22 (DOI 10.1061/9780784415788), as '
-                      'recorded 2026-11-08: 445 citing publications (0 supporting, 57 '
-                      'mentioning, 0 contrasting) and no retraction notice. These counts '
-                      'describe that one standard, not this folio.'}}
+ 'reading_time': '9 MIN READ',
+ 'word_count': '2,290 WORDS',
+ 'scite': dict(_SCITE_RECORD)}
 
 LONGFORM_DATA = {'reading_time': '9 MIN READ',
- 'word_count': '2,420 WORDS',
- 'scite': {'doi': '10.1061/9780784415788',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 445,
-           'supporting': 0,
-           'mentioning': 57,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index entry for ASCE/SEI 7-22 (DOI 10.1061/9780784415788), as '
-                      'recorded 2026-11-08: 445 citing publications (0 supporting, 57 '
-                      'mentioning, 0 contrasting) and no retraction notice. These counts '
-                      'describe that one standard, not this folio.'},
+ 'word_count': '2,290 WORDS',
+ 'scite': dict(_SCITE_RECORD),
  'act1_title': 'Act I — From an earthquake curve to lead-rubber bearings',
- 'act1_dropcap': 'In 1932 Maurice Biot drew a single curve that changed earthquake engineering: '
-                 'the earthquake response spectrum, a plot showing how strongly simple structures '
-                 'with different natural sway periods react to the same shaking ground. Fifty '
-                 'years later, a hospital still faced a stubborn trap. A frame built stiff enough '
-                 'to survive collapse could still slam instruments, pipes, and ceilings hard '
-                 'enough to shut the building down. Newmark and Hall\'s 1982 monograph Earthquake '
-                 'Spectra and Design set out design spectra for structures allowed to yield under '
-                 'strong shaking. That same year, William Robinson reported tests of laminated '
-                 'lead-rubber bearings already used beneath structures in New Zealand. His unit '
-                 'combined vertical load support, horizontal flexibility, and plastic energy '
-                 'absorption inside one pad. Together, those three ideas asked whether engineers '
-                 'could let the ground move instead of fighting every jolt.',
- 'act1_plain_bridge': 'An earthquake does not push a building steadily like wind. '
-                      'It jerks the soil back and forth several times a second. A stiff building '
-                      'tries to follow every sudden reversal, so its upper floors whip hard even '
-                      'when its columns stay standing. Base isolation changes that match. '
-                      'Engineers place thick pads of alternating rubber and steel, each holding a '
-                      'soft lead plug at its center, beneath the lowest slab. Those pads hold the '
-                      'building\'s weight without sagging, yet stretch easily sideways. Instead of '
-                      'snapping along with rapid ground jerks, the whole structure drifts in one '
-                      'slow, gentle swing while the lead plug warms and absorbs motion. The '
-                      'building still needs a wide open gap around its base so it does not strike '
-                      'the surrounding soil wall. How much the floors calm down depends on the '
-                      'structure and the quake, and this page is an explanation, not a design '
-                      'method.',
- 'act1_body': 'ASCE/SEI 7-22 Chapter 17 (DOI 10.1061/9780784415788) sets requirements for '
-              'seismically isolated buildings. Here the bearings lengthen an assumed fixed-base '
-              'period of 0.65 s to 2.85 s on the falling (1/T) spectral branch while the lead '
-              'core dissipates energy in bilinear hysteresis loops. Together those effects lower '
-              'the modeled base shear coefficient from 0.92 to 0.137, about 85%. This folio is an '
-              'explanation, not a design method, and none of its numbers may be used on a real '
-              'structure. Real floor accelerations and continued operation depend on the building, '
-              'the earthquake, and non-structural systems.',
- 'act1_stakes': 'Yielding can prevent collapse and still leave a hospital unusable. In this model '
-                'the fixed-base frame sees 0.92 g spectral acceleration, versus 0.21 g isolated '
-                'before damping. ASCE/SEI 7-22 Chapter 17 requires isolator testing and a check '
-                'that displacements stay inside the moat clearance; this page did neither.',
+ 'act1_dropcap': (
+     'In 1932 Maurice Biot drew a single curve that reshaped earthquake engineering. His '
+     'earthquake response spectrum showed how strongly simple frames of different natural sway '
+     'periods react to the same ground motion. Fifty years later, hospitals still faced a hard '
+     'trap. A frame built stiff enough to stand could still whip instruments, pipes, and '
+     'ceilings hard enough to shut the building down. In 1982 Nathan Newmark and William Hall '
+     'published Earthquake Spectra and Design for frames allowed to yield during strong '
+     'shaking. That same year, William Robinson reported tests on laminated rubber bearings '
+     'with a central lead plug already installed in New Zealand. One pad carried vertical '
+     'weight, flexed sideways, and absorbed energy as its lead core deformed. Together, those '
+     'three advances let the ground shift beneath a hospital or laboratory frame instead of '
+     'fighting every jolt head-on.'
+ ),
+ 'act1_plain_bridge': (
+     'An earthquake does not push a building steadily like wind. It jerks the soil back and '
+     'forth several times each second. A stiff building follows every sudden reversal, so upper '
+     'floors whip hard even when columns stay upright. Seismic base isolation changes how the '
+     'building meets the shaking ground. In an earthquake, rubber and lead pads carry the '
+     "building's weight yet flex sideways, letting it sway slowly while absorbing motion. A "
+     'wide perimeter gap, called a seismic moat, gives the isolated base room to move sideways. '
+     'If ground motion exceeds that clearance, the slab can strike the retaining wall. How much '
+     'the upper floors calm down depends on the building, its equipment, and the specific '
+     'earthquake. This page offers a plain physical explanation, not a design method, and none '
+     'of its numbers belong on real buildings.'
+ ),
+ 'act1_body': (
+     'ASCE/SEI 7-22 Chapter 17 (DOI 10.1061/9780784415788) sets requirements for seismically '
+     'isolated buildings. In this model, bearings lengthen an assumed fixed-base period of '
+     '0.65 s to 2.85 s on the falling (1/T) branch while the lead core dissipates energy in '
+     'bilinear loops. Together they cut the modeled base shear coefficient from 0.92 to 0.137, '
+     'about 85%. This folio is an explanation, not a design method, and none of its numbers '
+     'may be used on a real structure. Real floor accelerations depend on the building, the '
+     'quake, and non-structural systems.'
+ ),
+ 'act1_stakes': (
+     'Yielding can prevent collapse and still leave a hospital unusable. Under the stated '
+     'assumptions, the fixed-base frame sees 0.92 g spectral acceleration, versus about 0.21 g '
+     'isolated before damping. ASCE/SEI 7-22 Chapter 17 requires prototype testing and moat '
+     'clearance checks; this page did neither.'
+ ),
  'pullquote': '"Isolation does not make the ground move less. It lets the ground move beneath the '
               'building, so the floors above can move less."',
  'chronology': [('1932',
@@ -204,20 +203,22 @@ LONGFORM_DATA = {'reading_time': '9 MIN READ',
                  'isolated structures.')],
  'act2_title': 'Act II — How It Actually Works: Equation of Motion, Effective Period T_M & '
                'Bilinear Hysteresis',
- 'act2_analogy': 'Standing stiff-legged on a braking subway car throws you off balance because '
-                 'the jolt travels straight up your spine. Flex your knees, and the floor lurches '
-                 'beneath you while your upper body stays calmer. Seismic base isolation gives a '
-                 'building flexible knees so the ground shifts below while upper floors move less. '
-                 'Where the analogy stops: your muscles adjust on every jolt, whereas a '
-                 'rubber-and-lead bearing has fixed stiffness, heats up under repeated cycles, and '
-                 'hits a hard stop if ground motion exceeds the surrounding moat.',
- 'act2_plain_primer': 'Two controls steer this model. Design Spectral Acceleration sets how '
-                      'strongly the ground shakes. Effective Hysteretic Damping sets how much '
-                      'energy the bearings dissipate each cycle; here it is a slider input, not '
-                      'computed from a bearing. Raise shaking and isolator displacement grows in '
-                      'proportion; raise damping and the damping factor rises, so displacement '
-                      'shrinks. The readout checks displacement against an assumed 400 mm moat. '
-                      'It is a model check, not a code check.',
+ 'act2_analogy': (
+     'Standing stiff-legged on a braking subway car throws you off balance because the jolt '
+     'travels straight up your spine. Flex your knees, and the floor lurches beneath you while '
+     'your torso stays calmer. Base isolation gives a building flexible knees so the ground '
+     'shifts below while upper floors move less. Where the analogy stops: muscles adapt on '
+     'every jolt, while a bearing has fixed geometry, heats under cyclic shear, and hits the '
+     'wall if travel exceeds the moat.'
+ ),
+ 'act2_plain_primer': (
+     'Design Spectral Acceleration sets ground-shaking strength. Effective Hysteretic Damping '
+     'sets how much energy the bearings dissipate per cycle, entered directly here rather than '
+     'computed from bearing dimensions. Stronger shaking pushes the base farther; higher damping '
+     'raises the damping factor and trims travel. Readout 4 checks estimated travel against an '
+     'assumed 400 mm moat as a model check, not a code check. Neither slider checks a real '
+     'building.'
+ ),
  'distill_diagram': {'analogy_title': 'Subway Rider Knees & Seismic Bearings',
                      'analogy_sub': 'Flexible bearings let the ground move while the floors above '
                                     'move less.',
@@ -228,24 +229,25 @@ LONGFORM_DATA = {'reading_time': '9 MIN READ',
                      'threshold_title': 'Isolation Moat Clearance Limit',
                      'threshold_pass': 'Within model: D_M inside the assumed 400 mm moat.',
                      'threshold_fail': 'Outside model: D_M exceeds the assumed 400 mm moat.'},
- 'act2_intuition': 'An isolated building follows M * u_ddot + C * u_dot + F_s(u, u_dot) = '
-                   '-M * r * u_ddot_g(t), where bilinear restoring force F_s(u) combines lead '
-                   'yield strength Q_d and post-yield rubber stiffness k_d * u. At peak '
-                   'displacement D_M, secant stiffness k_eff = Q_d / D_M + k_d sets isolated '
-                   'period T_M = 2 * pi * sqrt(W / (g * k_eff)), and loop damping '
-                   'beta_eff = E_loop / (2 * pi * k_eff * D_M^2) raises factor B_M. Under the '
-                   'stated assumptions (S_D1 = 0.60 S_DS = 0.60 g, T_M = 2.85 s, B_M = 1.54), '
-                   'equivalent-linear estimates give D_M = 9.81 × 0.60 × 2.85 / (4π² × 1.54) m = '
-                   '276 mm and C_s = 0.60 / (2.85 × 1.54) = 0.137. Both S_D1 = 0.60 S_DS and '
-                   'C_s = S_D1 / (T_M B_M) are simplifications of this page, not the standard\'s '
-                   'design procedure; real projects run nonlinear response-history analyses, '
-                   'and none was run here.',
- 'act2_deepening': 'Robinson (1982, DOI 10.1002/eqe.4290100408) found that lead plugs yield in '
-                   'shear at about 10.5 MPa, converting cyclic work into heat. Yang et al. (2026, '
-                   'DOI 10.3390/polym18111306) tested full-scale bearings and measured sharp early '
-                   'drops in strength and loop energy, citing lead-core temperatures of 150–200 °C. '
-                   'Nonlinear response-history models could track that heating; this '
-                   'equivalent-linear estimate does not.',
+ 'act2_intuition': (
+     'An isolated building follows M * u_ddot + C * u_dot + F_s(u, u_dot) = -M * r * u_ddot_g(t). '
+     'Bilinear restoring force F_s(u) combines lead yield strength Q_d with post-yield rubber '
+     'stiffness k_d * u. At peak displacement D_M, secant stiffness k_eff = Q_d / D_M + k_d sets '
+     'period T_M = 2 * pi * sqrt(W / (g * k_eff)). Loop damping '
+     'beta_eff = E_loop / (2 * pi * k_eff * D_M^2) raises factor B_M. Under the stated '
+     'assumptions (S_D1 = 0.60 S_DS = 0.60 g, T_M = 2.85 s, B_M = 1.54), equivalent-linear '
+     'formulas give '
+     'D_M = 9.81 × 0.60 × 2.85 / (4π² × 1.54) m = 276 mm and C_s = 0.60 / (2.85 × 1.54) = 0.137. '
+     "Both S_D1 = 0.60 S_DS and C_s = S_D1 / (T_M B_M) are simplifications of this page, not "
+     'ASCE/SEI 7-22 design rules, and no nonlinear response-history analysis was run.'
+ ),
+ 'act2_deepening': (
+     'Robinson (1982, DOI 10.1002/eqe.4290100408) reported lead-plug shear yielding near '
+     '10.5 MPa, turning cyclic work into heat. Yang et al. (2026, DOI 10.3390/polym18111306) '
+     'tested full-scale bearings and measured early drops in strength and loop energy, citing '
+     'lead-core temperatures of 150–200 °C. Nonlinear history simulations could track that '
+     'heating; this equivalent-linear estimate does not.'
+ ),
  'walkthrough': ['Experiment 1 (Spectral Demand): Sweep S_DS from 0.60 g to 1.60 g. D_M scales '
                  'with S_DS; at 22% damping it crosses the assumed 400 mm moat at S_DS = 1.45 g '
                  '(D_M = 400.1 mm), switching the readout to EXCEEDS ASSUMED MOAT.',
@@ -255,18 +257,21 @@ LONGFORM_DATA = {'reading_time': '9 MIN READ',
                  'response, period lengthening, lead hysteresis, and the non-code moat check.'],
  'act4_title': 'Act IV — Real-Time Structural Health Monitoring & the Structural & Civil '
                'Engineering Specification Bridge',
- 'act4_human_ai': 'Proposal, not a deployed system: accelerometers across the isolation plane '
-                  'could feed a Bouc–Wen model to estimate post-quake displacement before '
-                  'inspection. Readers could explore sparse identification (dynamicslab/pysindy, '
-                  'https://github.com/dynamicslab/pysindy, DOI 10.1073/pnas.1517384113) or '
-                  'FEniCS/dolfinx (DOI 10.1145/3524456); neither was run here, and post-quake '
-                  'safety decisions belong to qualified engineers. Citations were checked via '
-                  'Scite (DOI 10.1162/qss_a_00146).',
- 'act4_deepening': 'As a research direction, accelerometers and displacement sensors could '
-                   'estimate peak floor accelerations, bearing shifts, and residual offsets right '
-                   'after shaking. Those estimates could help prioritize inspections, though they '
-                   'may not replace physical inspection or a qualified engineer\'s clearance. No '
-                   'system removes seismic risk.',
+ 'act4_human_ai': (
+     'Untested proposal: accelerometers across the isolation plane could feed a Bouc–Wen model '
+     'to estimate post-quake offset before inspection. Readers could explore sparse '
+     'identification (Brunton, Proctor & Kutz 2016, DOI 10.1073/pnas.1517384113; '
+     'dynamicslab/pysindy, https://github.com/dynamicslab/pysindy) or FEniCS/dolfinx (Scroggs '
+     'et al. 2022, DOI 10.1145/3524456). Neither ran here, Scite tallies were checked on '
+     '2027-01-02 (DOI 10.1162/qss_a_00146), and post-quake safety decisions belong to licensed '
+     'engineers.'
+ ),
+ 'act4_deepening': (
+     'Sensors across an isolation plane might estimate peak floor accelerations and residual '
+     'bearing offsets right after shaking to help prioritize inspections. Untested sensor '
+     'estimates may guide triage, yet cannot replace physical inspection or a licensed engineer, '
+     'and no system removes seismic risk.'
+ ),
  'sources': ['ASCE/SEI 7-22 (2022). Minimum Design Loads and Associated Criteria for Buildings and '
              'Other Structures, Chapter 17: Seismic Design Requirements for Seismically Isolated '
              'Structures. American Society of Civil Engineers. DOI: 10.1061/9780784415788.',
@@ -278,9 +283,11 @@ LONGFORM_DATA = {'reading_time': '9 MIN READ',
              '10.3390/polym18111306.',
              'Newmark, N. M., & Hall, W. J. (1982). Earthquake Spectra and Design. Earthquake '
              'Engineering Research Institute (EERI).',
-             'Constantinou, M. C., Kalpakidis, I., Filiatrault, A., & Ecker Lay, R. A. (2011). '
-             'LRFD-Based Analysis and Design Procedures for Bridge Bearings and Seismic Isolators. '
-             'MCEER-11-0004.',
+             'Brunton, S. L., Proctor, J. L., & Kutz, J. N. (2016). Discovering governing '
+             'equations from data by sparse identification of nonlinear dynamical systems. '
+             'Proceedings of the National Academy of Sciences, 113(15), 3932–3937. DOI: '
+             '10.1073/pnas.1517384113. (Cited for the SINDy method; dynamicslab/pysindy, '
+             'https://github.com/dynamicslab/pysindy, is a separate open-source Python package.)',
              'Scroggs, M. W., Dokken, J. S., Richardson, C. N., & Wells, G. N. (2022). Construction of Arbitrary Order Finite Element Degree-of-Freedom Maps on Polygonal and Polyhedral Cell Meshes (FEniCS/dolfinx, https://github.com/FEniCS/dolfinx). ACM Transactions on Mathematical Software, 48(2), 18:1–18:23. DOI: 10.1145/3524456.',
              'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
              'context of citations and classifies their intent using deep learning '
@@ -297,7 +304,7 @@ LONGFORM_DATA = {'reading_time': '9 MIN READ',
         'stroke="var(--tp-minium)" stroke-width="2.2" stroke-dasharray="5,4"/>\n'
         '            <path d="M 55 145 L 95 95 L 145 95 Q 205 152 305 178" fill="none" '
         'stroke="var(--tp-verdigris)" stroke-width="2.8"/>\n'
-        '            <circle id="tp-e06-svg-drift" cx="245" cy="162" r="6.5" '
+        '            <circle id="tp-e06-svg-drift" cx="245" cy="163" r="6.5" '
         'fill="var(--tp-verdigris)" stroke="var(--tp-prussian)" stroke-width="1.8"/>\n'
         '            <text x="58" y="20" font-size="11" font-weight="600" fill="currentColor">ASCE '
         '7-22 Response Spectrum S_a(T)</text>\n'
@@ -311,13 +318,13 @@ LONGFORM_DATA = {'reading_time': '9 MIN READ',
         'stroke-opacity="0.35"/>\n'
         '            <line x1="505" y1="28" x2="505" y2="192" stroke="currentColor" '
         'stroke-opacity="0.35"/>\n'
-        '            <polygon id="tp-e06-svg-loop" points="405,165 445,78 605,48 565,135" '
+        '            <polygon id="tp-e06-svg-loop" points="400,151 447,87 610,69 563,133" '
         'fill="var(--tp-prussian)" fill-opacity="0.16" stroke="var(--tp-prussian)" '
         'stroke-width="2.6"/>\n'
         '            <text x="380" y="20" font-size="11" font-weight="600" '
         'fill="currentColor">Lead-Rubber Bearing Hysteresis F_s(u)</text>\n'
         '            <text id="tp-e06-svg-label" x="395" y="206" font-size="10" '
-        'fill="var(--tp-prussian)">Bilinear Energy Dissipation E_loop · β_eff = 22.0%</text>\n'
+        'fill="var(--tp-prussian)">Bilinear LRB Loop · D_M = 276 mm · β_eff = 22.0%</text>\n'
         '          </svg>'}
 
 PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a Lead-Rubber Bearing seismic base isolator and '
@@ -333,8 +340,8 @@ DISPATCH = {'kicker': 'FRONTIER SEISMIC DISPATCH · ASCE/SEI 7-22 MULTI-PERIOD S
  'body': "Building on Biot's 1932 response spectrum and Robinson's lead-rubber bearing tests "
          '(1982, DOI 10.1002/eqe.4290100408), ASCE/SEI 7-22 Chapter 17 '
          '(DOI 10.1061/9780784415788) sets rules for isolated buildings. In this page\'s '
-         'equivalent-linear model, T_M = 2.85 s with 22% damping cuts the base shear coefficient '
-         'from 0.92 to 0.137.'}
+         'equivalent-linear model, T_M = 2.85 s with 22% damping cuts the estimated base shear '
+         'coefficient from about 0.92 to 0.137.'}
 
 META_3D = ('ASCE 7-22 Lead-Rubber Isolator Hysteretic Bowl',
  'X/Z: Biaxial Horizontal Shear Displacement D_M · Y: Bilinear Restoring Potential & Lead Core')
@@ -349,97 +356,98 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — De una curva para sismos a los ap
  'why_es': 'Viajar de pie con las rodillas rígidas en el metro te derriba al primer frenazo, '
            'mientras que flexionar las piernas deja que el piso se mueva debajo de ti con menos '
            'sacudida en el torso.',
- 'plain_es': 'Un sismo no empuja un edificio de forma constante como el '
-             'viento. Sacude el suelo de un lado a otro varias veces por segundo. Un edificio '
-             'rígido intenta seguir cada tirón brusco, así que sus pisos altos se azotan aunque '
-             'sus columnas sigan en pie. El aislamiento de base cambia ese acople. Los ingenieros '
-             'colocan apoyos gruesos de caucho y acero, con un núcleo blando de plomo en el '
-             'centro, debajo de la losa inferior. Esos apoyos cargan el peso del edificio sin '
-             'aplastarse, pero se deforman con facilidad hacia los lados. En lugar de brincar al '
-             'ritmo rápido del suelo, la estructura se mece despacio mientras el plomo absorbe '
-             'energía. Aun así requiere una fosa libre alrededor para no chocar con el muro del '
-             'terreno. Cuánto se calma un edificio depende de la obra y del sismo; esta página '
-             'explica la idea, no es un método de diseño, y ninguno de sus números puede usarse '
-             'en una estructura real.',
+ 'plain_es': (
+     'Un sismo no empuja un edificio de forma constante como el viento. Sacude el suelo de un '
+     'lado a otro varias veces por segundo. Un edificio rígido sigue cada tirón brusco, así que '
+     'sus pisos altos se azotan aunque las columnas resistan. El aislamiento sísmico de base '
+     'cambia ese acoplamiento con el terreno. En un sismo, apoyos flexibles de caucho y plomo '
+     'cargan el edificio y ceden de lado, dejando que se meza despacio. El núcleo de plomo se '
+     'deforma en cada vaivén y disipa energía mecánica en calor. Aun así hace falta una fosa '
+     'perimetral libre para que la base no choque contra el muro de contención. Cuánto se calman '
+     'los pisos depende del edificio, sus equipos y cada sismo. Esta página ofrece una '
+     'explicación física, no es un método de diseño, y ninguno de sus números aplica a '
+     'estructuras reales.'
+ ),
  'deep_es': 'En este modelo, los apoyos alargan un periodo supuesto de 0.65 s a 2.85 s en la rama '
-            'descendente (1/T), y el plomo disipa energía por histéresis bilineal. El coeficiente '
-            'de cortante basal baja de 0.92 a 0.137 y el desplazamiento es de 276 mm, dentro de '
-            'la fosa supuesta de 400 mm. Es una estimación lineal equivalente: no se corrió '
-            'análisis no lineal ni verificación normativa según ASCE/SEI 7-22.',
- 'act1_dropcap_es': 'En 1932, Maurice Biot trazó una sola curva que transformó la ingeniería '
-                    'sísmica: el espectro de respuesta sísmica, una gráfica que muestra con qué '
-                    'fuerza reaccionan estructuras sencillas de distintos periodos naturales ante '
-                    'un mismo sismo. Cincuenta años después, un hospital aún enfrentaba un dilema '
-                    'difícil. Un marco lo bastante rígido para evitar el colapso todavía podía '
-                    'sacudir equipos, tuberías y plafones hasta dejar el edificio fuera de '
-                    'servicio. En 1982, Nathan Newmark y William Hall publicaron Earthquake '
-                    'Spectra and Design, estableciendo espectros de diseño para estructuras que '
-                    'fluyen ante sismos intensos. Ese mismo año, William Robinson reportó pruebas '
-                    'de apoyos laminados de caucho y plomo que ya operaban en Nueva Zelanda. Su '
-                    'unidad reunió soporte vertical, flexibilidad horizontal y absorción plástica '
-                    'de energía en una sola pieza. Juntas, estas tres ideas preguntaron si se '
-                    'podía dejar mover el suelo en vez de pelear contra cada sacudida.',
- 'act1_body_es': 'El Capítulo 17 de ASCE/SEI 7-22 (DOI 10.1061/9780784415788) establece requisitos '
-                 'para edificios aislados. Aquí los apoyos alargan un periodo supuesto de 0.65 s a '
-                 '2.85 s en la rama (1/T) mientras el núcleo de plomo disipa energía en ciclos '
-                 'bilineales. Juntos bajan el cortante basal modelado de 0.92 a 0.137 (alrededor '
-                 'de 85%). Este folio es una explicación, no un método de diseño, y ninguno de sus '
-                 'valores puede usarse en una estructura real. El desempeño real depende del '
-                 'edificio, del sismo y de los elementos no estructurales.',
- 'act1_stakes_es': 'Fluir evita el colapso, pero puede dejar inutilizable a un hospital. En este '
-                   'modelo el marco de base fija recibe 0.92 g de aceleración espectral frente a '
-                   '0.21 g aislado antes del amortiguamiento. ASCE/SEI 7-22 Capítulo 17 exige '
-                   'ensayar los aisladores y revisar la holgura de la fosa; esta página no hace '
-                   'ninguna de las dos cosas.',
+            '(1/T) y el plomo disipa energía por histéresis bilineal. El cortante basal baja de '
+            '0.92 a 0.137 y el desplazamiento es de 276 mm (fosa supuesta de 400 mm). Es una '
+            'estimación lineal equivalente sin verificación ASCE/SEI 7-22.',
+ 'act1_dropcap_es': (
+     'En 1932, Maurice Biot trazó una curva que transformó la ingeniería sísmica. Su espectro '
+     'de respuesta mostró con qué fuerza reaccionan marcos sencillos de distintos periodos '
+     'naturales ante un mismo movimiento del terreno. Cincuenta años después, los hospitales '
+     'seguían frente a un dilema difícil. Un marco rígido podía evitar el colapso y aun así '
+     'sacudir equipos, tuberías y plafones hasta frenar el servicio. En 1982, Nathan Newmark y '
+     'William Hall publicaron Earthquake Spectra and Design para estructuras que fluyen bajo '
+     'sismos fuertes. Ese mismo año, William Robinson reportó pruebas de apoyos laminados de '
+     'caucho con núcleo de plomo ya instalados en Nueva Zelanda. Una sola pieza reunió carga '
+     'vertical, flexibilidad lateral y disipación plástica. Juntas, esas tres ideas permitieron '
+     'que el suelo se desplazara debajo de un hospital o laboratorio en vez de pelear contra cada '
+     'sacudida.'
+ ),
+ 'act1_body_es': (
+     'El Capítulo 17 de ASCE/SEI 7-22 (DOI 10.1061/9780784415788) fija requisitos para '
+     'edificios aislados. Aquí los apoyos alargan un periodo supuesto de 0.65 s a 2.85 s en la '
+     'rama (1/T) mientras el plomo disipa energía en lazos bilineales, reduciendo el cortante '
+     'basal modelado de 0.92 a 0.137 (cerca de 85%). Este folio es una explicación, no es un '
+     'método de diseño, y ninguno de sus valores aplica a estructuras reales. Las aceleraciones '
+     'reales de piso dependen del edificio, del sismo y de los sistemas no estructurales.'
+ ),
+ 'act1_stakes_es': (
+     'Fluir evita el colapso, pero puede dejar inoperante un hospital. Aquí el marco fijo '
+     'recibe 0.92 g frente a 0.21 g aislado antes del amortiguamiento. ASCE/SEI 7-22 Capítulo 17 '
+     'exige ensayar prototipos y revisar la fosa; esta página no hace ninguna de las dos cosas.'
+ ),
  'pullquote_es': '"El aislamiento no hace que el suelo se mueva menos. Permite que el suelo se '
                  'mueva debajo del edificio, para que los pisos superiores se muevan menos".',
- 'act2_analogy_es': 'Si te paras con las piernas rígidas en un vagón de metro que frena de golpe, '
-                    'pierdes el equilibrio porque el tirón sube directo por tu columna. Flexiona '
-                    'las rodillas y el piso se sacude abajo mientras tu torso se mantiene más '
-                    'calmo. El aislamiento sísmico da al edificio rodillas flexibles para que el '
-                    'suelo se desplace abajo y los pisos altos se muevan menos. Dónde termina la '
-                    'analogía: tus músculos se ajustan en cada sacudida, mientras que un apoyo de '
-                    'caucho y plomo tiene rigidez fija, se calienta con ciclos repetidos y topa '
-                    'si el movimiento rebasa la fosa perimetral.',
- 'act2_plain_primer_es': 'Dos controles mueven este modelo. La Aceleración Espectral de Diseño '
-                         'fija qué tan fuerte se sacude el suelo. El Amortiguamiento Histerético '
-                         'Efectivo fija cuánta energía disipan los apoyos en cada ciclo; aquí es '
-                         'un deslizador directo, no un cálculo del apoyo. Sube la sacudida y el '
-                         'desplazamiento crece en proporción; sube el amortiguamiento y el factor '
-                         'sube, reduciendo el desplazamiento. La lectura compara ese valor con una '
-                         'fosa asumida de 400 mm. Es una verificación del modelo, no normativa.',
- 'act2_intuition_es': 'Un edificio aislado sigue M * u_ddot + C * u_dot + F_s(u, u_dot) = '
-                      '-M * r * u_ddot_g(t), donde la fuerza bilineal F_s(u) suma la resistencia '
-                      'a la fluencia del plomo Q_d y la rigidez post-fluencia k_d * u. En el '
-                      'desplazamiento pico D_M, la rigidez secante k_eff = Q_d / D_M + k_d fija el '
-                      'periodo T_M = 2 * pi * sqrt(W / (g * k_eff)), y el amortiguamiento '
-                      'beta_eff = E_loop / (2 * pi * k_eff * D_M^2) eleva B_M. Con los supuestos '
-                      'de esta página (S_D1 = 0.60 S_DS = 0.60 g, T_M = 2.85 s, B_M = 1.54), '
-                      'D_M = 9.81 × 0.60 × 2.85 / (4π² × 1.54) m = 276 mm y '
-                      'C_s = 0.60 / (2.85 × 1.54) = 0.137. Tanto S_D1 = 0.60 S_DS como '
-                      'C_s = S_D1 / (T_M B_M) son simplificaciones propias, no el procedimiento '
-                      'normativo; un diseño real exige análisis no lineales de historia de '
-                      'respuesta, y aquí no se ejecutó ninguno.',
- 'act2_deepening_es': 'Robinson (1982, DOI 10.1002/eqe.4290100408) halló que el plomo fluye por '
-                      'cortante cerca de 10.5 MPa, convirtiendo el trabajo cíclico en calor. Yang '
-                      'et al. (2026, DOI 10.3390/polym18111306) probaron apoyos a escala real y '
-                      'midieron caídas rápidas de resistencia y energía disipada, citando '
-                      'temperaturas de 150–200 °C en el núcleo de plomo. Los modelos no lineales '
-                      'pueden incluir este calentamiento; este modelo lineal equivalente no lo '
-                      'hace.',
- 'act4_human_ai_es': 'Propuesta, no un sistema instalado: acelerómetros a ambos lados del plano '
-                     'de aislamiento podrían alimentar un modelo de Bouc–Wen para estimar el '
-                     'desplazamiento antes de inspeccionar. Puedes explorar identificación dispersa '
-                     '(dynamicslab/pysindy, https://github.com/dynamicslab/pysindy, '
-                     'DOI 10.1073/pnas.1517384113) o FEniCS/dolfinx (DOI 10.1145/3524456); '
-                     'ninguno se corrió aquí, y las decisiones tras un sismo corresponden a '
-                     'ingenieros calificados. Las citas se revisaron en Scite '
-                     '(DOI 10.1162/qss_a_00146).',
- 'act4_deepening_es': 'Como línea de investigación, acelerómetros y sensores de desplazamiento '
-                      'podrían estimar aceleraciones de piso, corrimientos y desplazamientos '
-                      'residuales tras un sismo para priorizar inspecciones. No sustituyen la '
-                      'inspección física ni el dictamen de un ingeniero calificado. Ningún sistema '
-                      'elimina el riesgo sísmico.',
+ 'act2_analogy_es': (
+     'Pararte con las piernas rígidas en el metro cuando frena de golpe te desequilibra porque '
+     'el tirón sube directo por tu columna. Si flexionas las rodillas, el vagón se sacude abajo '
+     'mientras tu torso se mueve menos. El aislamiento sísmico da al edificio esa flexibilidad '
+     'lateral en la base. Dónde termina la analogía: tus músculos se ajustan en cada frenazo, '
+     'mientras un apoyo de caucho y plomo tiene geometría fija, se calienta con ciclos repetidos '
+     'y topa si rebasa la fosa.'
+ ),
+ 'act2_plain_primer_es': (
+     'La Aceleración Espectral de Diseño fija qué tan fuerte se sacude el suelo. El '
+     'Amortiguamiento Histerético Efectivo fija cuánta energía disipa el apoyo por ciclo, '
+     'ingresado aquí directamente sin calcularlo desde las dimensiones del apoyo. Más sacudida '
+     'empuja más lejos la base; más amortiguamiento eleva el factor de amortiguamiento y recorta '
+     'ese recorrido. La cuarta lectura compara ese valor con una fosa asumida de 400 mm como '
+     'revisión del modelo, no normativa.'
+ ),
+ 'act2_intuition_es': (
+     'Un edificio aislado sigue M * u_ddot + C * u_dot + F_s(u, u_dot) = -M * r * u_ddot_g(t). '
+     'La fuerza bilineal F_s(u) suma la fluencia del plomo Q_d y la rigidez post-fluencia '
+     'k_d * u. En D_M, la rigidez secante k_eff = Q_d / D_M + k_d fija '
+     'T_M = 2 * pi * sqrt(W / (g * k_eff)) y beta_eff = E_loop / (2 * pi * k_eff * D_M^2) eleva '
+     'B_M. Con S_D1 = 0.60 S_DS = 0.60 g, T_M = 2.85 s y B_M = 1.54, resulta '
+     'D_M = 9.81 × 0.60 × 2.85 / (4π² × 1.54) m = 276 mm y C_s = 0.60 / (2.85 × 1.54) = 0.137. '
+     'Ambas fórmulas son simplificaciones propias, no el diseño normativo, y no se corrió '
+     'historia de respuesta no lineal.'
+ ),
+ 'act2_deepening_es': (
+     'Robinson (1982, DOI 10.1002/eqe.4290100408) reportó fluencia por cortante del plomo cerca '
+     'de 10.5 MPa, disipando trabajo cíclico en calor. Yang et al. (2026, DOI '
+     '10.3390/polym18111306) ensayaron apoyos a escala real y midieron caídas tempranas de '
+     'resistencia y energía, citando 150–200 °C en el plomo. Este modelo lineal equivalente '
+     'omite ese calentamiento.'
+ ),
+ 'act4_human_ai_es': (
+     'Propuesta no probada: acelerómetros a ambos lados del plano de aislamiento podrían '
+     'alimentar un modelo de Bouc–Wen para estimar el corrimiento residual antes de inspeccionar. '
+     'Se puede explorar identificación dispersa '
+     '(Brunton, Proctor y Kutz 2016, DOI 10.1073/pnas.1517384113; dynamicslab/pysindy, '
+     'https://github.com/dynamicslab/pysindy) o FEniCS/dolfinx (Scroggs et al. 2022, DOI '
+     '10.1145/3524456). Ninguno se corrió aquí, las citas se revisaron en Scite el 2027-01-02 '
+     '(DOI 10.1162/qss_a_00146) y el dictamen tras un sismo corresponde a ingenieros con '
+     'licencia.'
+ ),
+ 'act4_deepening_es': (
+     'Sensores en la base podrían estimar aceleraciones de piso y corrimientos residuales tras '
+     'un sismo para priorizar revisiones. Esas lecturas no sustituyen la inspección física ni '
+     'el dictamen profesional, y ningún sistema elimina el riesgo sísmico.'
+ ),
  'disc_body_es': 'A partir del espectro de Biot (1932) y las pruebas de apoyos de caucho y plomo '
                  'de Robinson (1982, DOI 10.1002/eqe.4290100408), ASCE/SEI 7-22 Capítulo 17 '
                  '(DOI 10.1061/9780784415788) regula edificios aislados. En el modelo lineal '
@@ -491,9 +499,10 @@ ES_TRANSLATION = {'act1_title_es': 'Acto I — De una curva para sismos a los ap
  },
  'sidenote_1_es': {
      'kicker': 'NOTA E.06-A · FACTOR DE AMORTIGUAMIENTO B_M Y DESPLAZAMIENTO',
-     'body': 'En la tabla de amortiguamiento, B_M = 1.0 al 5%, 1.5 al 20% y 1.7 al 30%; interpolar '
-             'da B_M ≈ 1.54 al 22%, reduciendo D_M = (g S T_M)/(4π² B_M) en 1 − 1/1.54 ≈ 35%. '
-             'Toma la tabla exacta y el valor espectral de la norma vigente.',
+     'body': 'En la tabla de amortiguamiento, B_M = 1.0 al 5%, 1.5 al 20% y 1.7 al 30%. La '
+             'interpolación lineal da B_M = 1.54 al 22%, reduciendo D_M = (g S T_M)/(4π² B_M) en '
+             '1 − 1/1.54 ≈ 35%. Toma los valores tabulados y la entrada espectral de la norma '
+             'vigente.',
  },
  'sidenote_2_es': {
      'kicker': 'NOTA E.06-B · PLACA DE ESPECIFICACIONES · CSI 13 48 00 (AISLAMIENTO SÍSMICO)',
