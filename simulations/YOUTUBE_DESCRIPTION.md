@@ -29,8 +29,9 @@ Run the physics on your own computer (Python 3.10 or newer, nothing to install):
   `python simulations/space_frontier_sim.py --shot 3`
 - `0:00` **Collapsing light and the √47 spiral** (S.01) https://informatico.ai/space/radiation-collapse-spiral-ladder/
   `python simulations/space_frontier_sim.py --shot 4 --export-ply sqrt47_spiral.ply`
-- `0:00` **What failed, and what we made up**
-  `python simulations/space_frontier_sim.py --falsify` (breaks the formulas on purpose; the program must fail)
+- `0:00` **What failed, and what we made up** https://informatico.ai/space/#space-falsification-ledger
+
+To test the program itself, run `python simulations/space_frontier_sim.py --falsify`. It breaks the formulas on purpose, and the program must fail.
 
 What is known, what is ours: the rocket and near-light formulas are tested physics. The warp bubble is a mathematical solution nobody knows how to build. The higher steps of the √47 spiral and the rough first estimate of about 1.14 Planck times (scaled by the number of kinds of matter) are our own and have not been reviewed. The program runs light teaching models, not the film's own simulations. Educational; not flight, structural or medical advice.
 
@@ -61,7 +62,8 @@ Corre la física en tu computadora (Python 3.10 o más nuevo, sin instalar nada)
   `python simulations/space_frontier_sim.py --shot 3`
 - `0:00` **Luz que colapsa y la espiral √47** (S.01) https://informatico.ai/es-mx/space/radiation-collapse-spiral-ladder/
   `python simulations/space_frontier_sim.py --shot 4 --export-ply sqrt47_spiral.ply`
-- `0:00` **Lo que falló y lo que inventamos**
-  `python simulations/space_frontier_sim.py --falsify` (rompe las fórmulas a propósito; el programa debe fallar)
+- `0:00` **Lo que falló y lo que inventamos** https://informatico.ai/es-mx/space/#space-falsification-ledger
+
+Para probar el programa mismo, corre `python simulations/space_frontier_sim.py --falsify`. Rompe las fórmulas a propósito y el programa debe fallar.
 
 Qué se sabe y qué es nuestro: las fórmulas del cohete y del cielo casi a la luz son física comprobada. La burbuja de curvatura es una solución matemática que nadie sabe construir. Los pasos más altos de la espiral √47 y la primera estimación burda de unos 1.14 tiempos de Planck (ajustados por el número de tipos de materia) son nuestros y no han sido revisados. El programa corre modelos ligeros para enseñar, no las simulaciones de la película. Material educativo; no es asesoría de vuelo, estructural ni médica.

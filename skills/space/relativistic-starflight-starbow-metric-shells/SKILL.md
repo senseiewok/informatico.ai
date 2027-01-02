@@ -22,7 +22,7 @@ Common mistake: using `theta` in the second form. At `beta = 0.994` a star at th
 
 ## 2. Why there is no rainbow
 
-A boost keeps `I / nu^3`. A black body at temperature `T` shifted by `delta` is therefore a black body at `delta T`. Each star keeps an ordinary star color. Dust and spectral lines change details.
+A boost keeps `I / nu^3`. A black body at temperature `T` shifted by `delta` is therefore a black body at `delta T`. Each star keeps an ordinary star color. The checker counts photons (energy, arrival rate, band width, image size) and compares the result with a hotter black body. Dust and spectral lines change details.
 
 ## 3. The bubble
 

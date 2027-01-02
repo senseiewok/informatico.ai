@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -45,6 +46,18 @@ class SpaceFrontierSimTests(unittest.TestCase):
         self.assertEqual((st["gamma"], st["delta_forward"], st["cone_90deg_star_deg"]), (9.1424, 18.23, 6.28))
         self.assertAlmostEqual(st["light_rocket_mass_ratio"], st["delta_forward"], places=2)
         self.assertIn("does not appear", st["note"])
+        beta, kt = 0.994, 26160.0  # h c / (k 550 nm), kelvin
+        fwd = math.sqrt((1 + beta) / (1 - beta))
+        for temp, want in (("3000", 30.04), ("5800", 0.964), ("9500", 0.271)):
+            got = math.expm1(kt / float(temp)) / math.expm1(kt / (fwd * float(temp))) / fwd**2
+            self.assertAlmostEqual(got / want, 1, delta=0.002)
+            self.assertAlmostEqual(st["visible_gain_550nm"][temp]["ahead"] / want, 1, delta=0.002)
+        for row, exhaust in zip(st["rockets"], (450 * 9.80665 / 299792458, 0.03, 0.08, 1.0)):
+            for key, b in (("log10_ratio_0.1c", 0.1), ("log10_ratio_0.994c", beta)):
+                self.assertAlmostEqual(row[key], math.log10((1 + b) / (1 - b)) / (2 * exhaust), places=5)
+        self.assertAlmostEqual(st["moon_trip_mass_ratio"], math.exp(5900 / (450 * 9.80665)), places=2)
+        self.assertAlmostEqual(st["light_sail_mw_per_newton"], 149.9, places=1)
+        self.assertAlmostEqual(st["beam_weakening"], 332.3, places=1)
         for ray in st["bubble"]:
             thick, thin = abs(ray["seen_deg"] - ray["star_deg"]), abs(ray["seen_deg"] - ray["star_deg_thin_wall"])
             self.assertLessEqual(thin, 0.5 * thick + 0.01, ray)  # a thinner wall moves the star less

@@ -905,7 +905,7 @@ def run_starbow(planted_defect: bool = False) -> tuple[dict[str, object], list[s
     # 6. Rockets. Exhaust speeds as fractions of c; only the first is flown hardware.
     rockets = []
     for name, ve in (("chemical, 450 s (flown)", 450.0 * 9.80665 / 1000.0 / C_KM_S), ("fission fragments, 3% c (ideal)", 0.03), ("fusion, 8% c (ideal)", 0.08), ("light itself (ideal)", 1.0)):
-        rockets.append({"engine": name, "log10_ratio_0.1c": round(rocket_log10_mass_ratio(0.1, ve), 2), "log10_ratio_0.994c": round(rocket_log10_mass_ratio(beta, ve), 2)})
+        rockets.append({"engine": name, "log10_ratio_0.1c": round(rocket_log10_mass_ratio(0.1, ve), 6), "log10_ratio_0.994c": round(rocket_log10_mass_ratio(beta, ve), 6)})
     moon_ratio = math.exp(5.9 / (450.0 * 9.80665 / 1000.0))
     photon_ratio = 10.0 ** rocket_log10_mass_ratio(beta, 1.0)
     if abs(photon_ratio - fwd) > 1.0e-9:
@@ -939,6 +939,7 @@ def run_starbow(planted_defect: bool = False) -> tuple[dict[str, object], list[s
         "light_rocket_mass_ratio": round(photon_ratio, 3),
         "one_kg_kinetic_twh": round((gamma - 1.0) * 8.987551787e16 / 3.6e15, 1),
         "light_sail_mw_per_newton": round(C_KM_S * 1000.0 / 2.0 / 1.0e6, 1),
+        "beam_weakening": round(((1.0 + beta) / (1.0 - beta)), 1),  # power on a receding mirror falls by the shift squared
     }, failures, cloud
 
 

@@ -17,7 +17,6 @@ python simulations/space_frontier_sim.py
 | **Shot 4** — `√47` Collapse Spiral & Horizon | [S.01 Monograph](https://informatico.ai/space/radiation-collapse-spiral-ladder/) | `python simulations/space_frontier_sim.py --shot 4 --export-ply sqrt47_spiral.ply` |
 | **S.02** — 720-h Lunar South Pole Synodic Month | [S.02 Monograph](https://informatico.ai/space/lunar-base-oxygen-vaults-mobility/) | `python simulations/space_frontier_sim.py --mode lunar --export-svg lunar_synodic_month.svg` |
 | **S.03** — Sky at `0.994c`, warp bubble on paper, rocket wall | [S.03](https://informatico.ai/space/relativistic-starflight-starbow-metric-shells/) | `python simulations/space_frontier_sim.py --mode starbow` |
-| **What held, what failed** | [informatico.ai/space/#space-falsification-ledger](https://informatico.ai/space/#space-falsification-ledger) | `python simulations/space_frontier_sim.py --falsify` |
 | **Sim Lab Card** (1-click download) | [informatico.ai/space/#space-sim-lab](https://informatico.ai/space/#space-sim-lab) | [`YOUTUBE_DESCRIPTION.md`](YOUTUBE_DESCRIPTION.md) |
 
 ## Exporters & Planted-Defect Check

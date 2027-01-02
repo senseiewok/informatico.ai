@@ -2,7 +2,7 @@
 """Check the numbers in S.03, "The rainbow a starship would not see". Python 3 standard library, no network.
 
 Written apart from simulations/space_frontier_sim.py and by other routes: light as an energy-momentum vector
-boosted step by step, a numerical integral of Planck's law, a rocket burned in small steps, and a bubble ray
+boosted step by step, photons counted one band at a time, a rocket burned in small steps, and a bubble ray
 followed with finite-difference slopes. --planted-defect drops 1 + beta cos(theta) from the star-angle formula.
 """
 from __future__ import annotations
@@ -32,14 +32,20 @@ def planck(x: float) -> float:
     return x**3 / math.expm1(x)
 
 
-def shifted_spectrum_error(delta: float) -> float:
-    """A black body shifted by delta, against a black body delta times hotter. I/nu^3 is what a boost keeps."""
+def shifted_spectrum_error(deg: float, broken: bool) -> float:
+    """Count photons from a star at rest as the ship meets them, against a hotter star's own spectrum.
+
+    Each photon gains energy by g, they arrive g times as often, they spread over a band g times as wide, and the
+    star's image shrinks as the star-angle formula says. If that adds up to another black body, no rainbow forms."""
+    c, h = math.cos(math.radians(deg)), 1.0e-5
+    g = boosted(c)[1]
+    image = (star_angle_formula(c + h, BETA, broken) - star_angle_formula(c - h, BETA, broken)) / (2.0 * h)
     worst = 0.0
     for i in range(1, 60):
-        nu = 0.25 * i * delta
-        moved = delta**3 * planck(nu / delta)
-        hotter = nu**3 / math.expm1(nu / delta)
-        worst = max(worst, abs(moved / hotter - 1.0))
+        nu = 0.25 * i * g
+        seen = planck(nu / g) * g * g / g / image
+        hotter = nu**3 / math.expm1(nu / g)
+        worst = max(worst, abs(seen / hotter - 1.0))
     return worst
 
 
@@ -98,7 +104,8 @@ def run(broken: bool = False) -> tuple[dict[str, object], int]:
     need("gamma", gamma, 9.1424, 5.0e-5)
     need("side star, degrees from ahead", cone, 6.28, 5.0e-3)
     need("gain straight ahead", ahead, 18.230, 5.0e-4)
-    need("shifted black body", shifted_spectrum_error(ahead), 0.0, 1.0e-12)
+    for deg in (30.0, 60.0, 90.0, 120.0, 150.0):
+        need(f"no rainbow: star at {deg:g} degrees against a hotter black body", shifted_spectrum_error(deg, broken), 0.0, 1.0e-5)
     ratio = light_rocket_ratio()
     need("light rocket start/end mass", ratio, ahead, 1.0e-3)
 

@@ -190,7 +190,7 @@ class SpaceSectionTests(unittest.TestCase):
         s6 = next(r for r in ev["sentences"] if r["id"] == "s6")
         self.assertIn("Space and Cosmos", s6["sentence_en"])
         self.assertIn("Espacio y Cosmos", s6["sentence_es"])
-        self.assertEqual(s6["value"], "127")
+        self.assertEqual(s6["value"], "128")
 
         # 4. Contents dialog includes S.01 for search & reading memory
         cover_en = (SRC / "index.html").read_text(encoding="utf-8")
@@ -410,8 +410,12 @@ class SpaceSectionTests(unittest.TestCase):
             record = hub.split('id="space-falsification-ledger"', 1)[1].split("</section>", 1)[0]
             for doi in ("10.1126/science.1078070", "10.1126/science.1233232", "10.1088/1361-6382/ac69a3", "10.1088/1475-7516/2019/03/013"):
                 self.assertIn("https://doi.org/" + doi, record)
+        for page_rel, cells in (("space", ("28.3", "3.5", "1.1", "18.2")), ("es-mx/space", ("28.3", "3.5", "1.1", "18.2"))):
+            table = (SRC / page_rel / STARFLIGHT_SLUG / "index.html").read_text(encoding="utf-8")
+            for cell in cells:
+                self.assertIn(f"<td>{cell}</td>", table)
         if shutil.which("node") is None:
-            return
+            self.skipTest("needs node for the JavaScript half")
         uri = (SRC / "modules" / "playgrounds-space.mjs").resolve().as_uri()
         out = subprocess.run(["node", "--input-type=module", "-e", f"""import * as p from {json.dumps(uri)};
           const b = p.STAR_BETA_MAX; console.log(JSON.stringify([-1,-0.5,0,0.5,1].map(c => [c, p.shipCos(c,b), p.shipShift(c,b), p.bubbleShift(c,b), p.visibleGain(5800, p.shipShift(c,b))]).concat([[p.betaFromSlider(0), p.betaFromSlider(100)]])));"""],

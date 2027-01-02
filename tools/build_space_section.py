@@ -181,6 +181,13 @@ SPACE_CITES = [
         "compacidad 2Gm/r = 3/7 de la esfera estática singular de radiación.",
     ),
     (
+        "Chavanis (2008), Astron. Astrophys. 483, 673, ",
+        "Chavanis (2008), Astron. Astrophys. 483, 673, ",
+        "10.1051/0004-6361:20078287",
+        "static spheres of light and other stiff matter: the spiral and the published spacing of its crossings.",
+        "esferas estáticas de luz y otra materia rígida: la espiral y la separación publicada de sus cruces.",
+    ),
+    (
         "Ori & Piran (1990), Phys. Rev. D 42, 1068, ",
         "Ori y Piran (1990), Phys. Rev. D 42, 1068, ",
         "10.1103/PhysRevD.42.1068",
@@ -543,7 +550,7 @@ python space_frontier_sim.py --falsify</code></pre>
           <li><a class="tp-text-link" href="{MONOGRAPH_SLUG}/" data-en="Shots 3 &amp; 4 (--shot 3 / 4) · Skyrmion &amp; S.01 √47 Spiral →" data-es="Tomas 3 y 4 (--shot 3 / 4) · Skyrmion y Espiral √47 S.01 →">Shots 3 &amp; 4 (--shot 3 / 4) · Skyrmion &amp; S.01 √47 Spiral →</a></li>
           <li><a class="tp-text-link" href="{LUNAR_SLUG}/" data-en="Lunar (--mode lunar) · S.02 720-h Shackleton Month →" data-es="Lunar (--mode lunar) · S.02 Mes de 720 h en Shackleton →">Lunar (--mode lunar) · S.02 720-h Shackleton Month →</a></li>
           <li><a class="tp-text-link" href="{STARFLIGHT_SLUG}/" data-en="Near-light sky (--mode starbow) · S.03 →" data-es="Cielo casi a la luz (--mode starbow) · S.03 →">Near-light sky (--mode starbow) · S.03 →</a></li>
-          <li><a class="tp-text-link" href="#space-falsification-ledger" data-en="Break it on purpose (--falsify) · What failed →" data-es="Rómpelo a propósito (--falsify) · Lo que falló →">Break it on purpose (--falsify) · What failed →</a></li>
+          <li><a class="tp-text-link" href="#space-falsification-ledger" data-en="What held, what failed →" data-es="Lo que se sostuvo y lo que falló →">What held, what failed →</a></li>
         </ul>
       </div>
     </section>"""
@@ -714,8 +721,8 @@ HOW_DRAWN = (
      "Una estrella a un ángulo θ del frente se ve en cos θ′ = (cos θ + β)/(1 + β cos θ), y su luz gana δ = γ(1 + β cos θ). Un cuerpo caliente a temperatura T pasa a ser uno a δT, así que su color nunca se separa en bandas. De ahí sale su brillo en luz verde, dividido entre δ² porque su imagen se encoge. Las estrellas y su banda son al azar.",
      (f"{STARFLIGHT_SLUG}/", "Our article", "Nuestro artículo")),
     ("Proton", "Protón",
-     "The circles are the Hopf map's fibers, brought into ordinary space by stereographic projection; any two link once. The Y joins three quarks at 120°, as computer studies of the strong force support. A knot of size L has energy L·E₂ + E₄/L, lowest at L = √(E₄/E₂). Remove E₄ and there is no lowest point. This shows a preferred size under stretching, not full stability.",
-     "Los círculos son las fibras del mapa de Hopf, llevadas al espacio común con proyección estereográfica; cada par se enlaza una vez. La Y une tres quarks a 120°, como apoyan los estudios por computadora de la fuerza fuerte. Un nudo de tamaño L tiene energía L·E₂ + E₄/L, mínima en L = √(E₄/E₂). Quita E₄ y no hay punto más bajo. Esto muestra un tamaño preferido al estirarlo, no estabilidad completa.",
+     "The circles are the Hopf map's fibers, brought into ordinary space by a nearly stereographic projection, so they look slightly oval; any two link once. The Y joins three quarks at 120°, as computer studies of the strong force support. A knot of size L has energy L·E₂ + E₄/L, lowest at L = √(E₄/E₂). Remove E₄ and there is no lowest point. This shows a preferred size under stretching, not full stability.",
+     "Los círculos son las fibras del mapa de Hopf, llevadas al espacio común con una proyección casi estereográfica, por eso se ven un poco ovalados; cada par se enlaza una vez. La Y une tres quarks a 120°, como apoyan los estudios por computadora de la fuerza fuerte. Un nudo de tamaño L tiene energía L·E₂ + E₄/L, mínima en L = √(E₄/E₂). Quita E₄ y no hay punto más bajo. Esto muestra un tamaño preferido al estirarlo, no estabilidad completa.",
      ("https://doi.org/10.1103/PhysRevLett.86.18", "Takahashi and others, 2001", "Takahashi y otros, 2001")),
 )
 

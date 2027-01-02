@@ -1931,9 +1931,17 @@
     "fetched": "2026-11-10",
     "first_author": "Planck Collaboration",
     "found": true,
-    "journal": "Astronomy &amp; Astrophysics",
+    "journal": "Astronomy & Astrophysics",
     "title": "<i>Planck</i>\n                    2018 results",
     "year": 2020
+  },
+  "doi:10.1051/0004-6361:20078287": {
+    "fetched": "2027-01-01",
+    "first_author": "Chavanis",
+    "found": true,
+    "journal": "Astronomy & Astrophysics",
+    "title": "Relativistic stars with a linear equation of state: analogy with classical isothermal spheres and black holes",
+    "year": 2008
   },
   "doi:10.1051/epjconf/201714302080": {
     "fetched": "2026-11-14",
@@ -3134,6 +3142,14 @@
     "journal": "Physical Review Letters",
     "title": "Tests of General Relativity with GW150914",
     "year": 2016
+  },
+  "doi:10.1103/physrevlett.119.161101": {
+    "fetched": "2027-01-01",
+    "first_author": "Abbott",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral",
+    "year": 2017
   },
   "doi:10.1103/physrevlett.119.240401": {
     "fetched": "2026-11-09",
@@ -5046,6 +5062,14 @@
     "journal": "Behavior Research Methods",
     "title": "Creating physically accurate visual stimuli for free: Spectral rendering with RADIANCE",
     "year": 2008
+  },
+  "doi:10.3847/2041-8213/ab481c": {
+    "fetched": "2027-01-01",
+    "first_author": "Riley",
+    "found": true,
+    "journal": "The Astrophysical Journal Letters",
+    "title": "A NICER View of PSR J0030+0451: Millisecond Pulsar Parameter Estimation",
+    "year": 2019
   },
   "doi:10.3989/ic.10.040": {
     "fetched": "2026-11-21",

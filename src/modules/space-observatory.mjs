@@ -24,7 +24,7 @@
  * - Scene 5: made-up stars seen from a ship at speed beta. cos(ship) = (cos(star) + beta) / (1 + beta cos(star)),
  *   light shifts by delta = gamma (1 + beta cos(star)), and a star stays a black body, at delta T.
  *   Optional second sky: the thin-wall limit of a warp bubble, stars in place, delta = 1 + beta cos(star).
- * - Scene 6: two textbook pictures of a proton drawn together, circles that link once (stereographic Hopf
+ * - Scene 6: two textbook pictures of a proton drawn together, circles that link once (nearly stereographic Hopf
  *   fibers, for the B = 1 knot) and a Y-shaped tube, scaled by L in E(L) = L E2 + E4 / L.
  *
  * Strict CSP & Trusted Types: declarative DOM only, zero markup injection,
@@ -61,6 +61,27 @@ const SKY_FOV = 0.95; // wider than the other scenes: this one looks out, not at
 const SKY_CYCLE_S = 30.0;
 // Scene 6, with the ruler off: the knot shrinks, rests small, and starts again.
 const KNOT_CYCLE_S = 9.0;
+
+function smooth(a, b, x) {
+  const k = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return k * k * (3 - 2 * k);
+}
+
+// Speed of the near-light scene, as a share of light speed. It opens at top speed, so a picture that never moves
+// (reduced motion) shows the sky its caption describes; then it slows to rest and climbs back.
+export function skyBetaAt(t) {
+  const u = (t / SKY_CYCLE_S + 0.55) % 1;
+  return Math.tanh(RAPIDITY_MAX * smooth(0.04, 0.44, u) * (1 - smooth(0.80, 0.98, u)));
+}
+
+// With the ruler the knot settles at L = 1, where E(L) = L E2 + E4 / L is least. Without it the energy only falls
+// as L shrinks, so nothing stops it; the pace is drawn. A picture that has not moved yet shows it already small.
+export function knotSizeAt(t, ruler, still) {
+  if (ruler) return 1.0 + 0.035 * Math.sin(1.3 * t);
+  if (still) return 0.3;
+  const u = (t % KNOT_CYCLE_S) / KNOT_CYCLE_S;
+  return 1.0 - 0.9 * smooth(0.05, 0.62, u) + 0.9 * smooth(0.90, 1.0, u);
+}
 // Lunar hop of S.02 (6 m/s at 35 degrees, g = 1.625 m/s^2), drawn at 0.145 units per meter in real time.
 const M_UNIT = 0.145;
 const HOP_G = 1.625;
@@ -919,14 +940,15 @@ void shipSky(uint id, vec3 eye, out vec3 p, out float rad, out vec3 c) {
   float sn = sqrt(max(0.0, 1.0 - seen * seen));
   p = eye + 9.0 * vec3(dir * sn, -seen);
   float gain = (exp(26160.0 / T) - 1.0) / max(1.0e-6, exp(min(60.0, 26160.0 / (delta * T))) - 1.0) * sky;
-  float stop = 2.6 * pow(1.0 - beta * beta, 0.36);       // like a camera, take in less light as the sky crowds
+  // Like a camera, take in less light as the ship's sky crowds. The bubble's sky does not crowd, so its stop stays put.
+  float stop = u_pack2.y > 0.5 ? 2.6 : 2.6 * pow(1.0 - beta * beta, 0.36);
   float see = flux * gain * stop;
   rad = 9.0 * (0.0019 + 0.0030 * clamp(log(1.0 + 9.0 * see) * 0.5, 0.0, 1.0));
   rad *= pow(0.95 / u_pack3.x, 0.8);                     // zooming in separates the stars more than it fattens them
   c = bodyColor(delta * T) * min(see * 5.0, 2.6);
 }
-// Scene 6: points running along circles in space that link with each other exactly once: stereographic
-// images of the fibers of the Hopf map. L is the size of the knot.
+// Scene 6: points running along circles in space that link with each other exactly once: the
+// fibers of the Hopf map in a nearly stereographic projection, so they look slightly oval. L is the size of the knot.
 void knotFibers(uint id, float t, out vec3 p, out float rad, out vec3 c) {
   vec3 h = rnd(id, 11u), g = rnd(id, 12u);
   float shell = floor(h.x * 3.0);
@@ -1744,24 +1766,6 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     }
   }
 
-  function smooth(a, b, x) {
-    const k = Math.max(0, Math.min(1, (x - a) / (b - a)));
-    return k * k * (3 - 2 * k);
-  }
-
-  function sweptBeta() {
-    const u = (simTime % SKY_CYCLE_S) / SKY_CYCLE_S;
-    return Math.tanh(RAPIDITY_MAX * smooth(0.04, 0.44, u) * (1 - smooth(0.80, 0.98, u)));
-  }
-
-  // With the ruler the knot settles at L = 1, where E(L) = L E2 + E4 / L is least. Without it the energy only falls
-  // as L shrinks, so nothing stops it; the pace is drawn.
-  function knotSize() {
-    if (state.ruler) return 1.0 + 0.035 * Math.sin(1.3 * simTime);
-    const u = (simTime % KNOT_CYCLE_S) / KNOT_CYCLE_S;
-    return 1.0 - 0.9 * smooth(0.05, 0.62, u) + 0.9 * smooth(0.90, 1.0, u);
-  }
-
   function haloPhase() {
     return ((simTime + HALO_START_S) % HALO_CYCLE_S) / HALO_CYCLE_S;
   }
@@ -1847,9 +1851,9 @@ export function mountSpaceObservatory(wrap, opts = {}) {
     placeRover();
     if (state.mode === 1) uboData[9] = haloPhase();
     else if (state.mode === 5) {
-      uboData[8] = state.beta >= 0 ? state.beta : sweptBeta();
+      uboData[8] = state.beta >= 0 ? state.beta : skyBetaAt(simTime);
       uboData[9] = state.bubble ? 1.0 : 0.0;
-    } else if (state.mode === 6) uboData[8] = knotSize();
+    } else if (state.mode === 6) uboData[8] = knotSizeAt(simTime, state.ruler, isPaused && simTime < 0.01);
 
     gl.bindBuffer(gl.UNIFORM_BUFFER, ubo);
     gl.bufferSubData(gl.UNIFORM_BUFFER, 0, uboData);
@@ -2218,8 +2222,8 @@ const HERO_CAPTIONS = [
     es: "El cielo desde una nave que sube al 99.4% de la velocidad de la luz y regresa, mirando justo al frente. Las estrellas se juntan hacia adelante, y el anillo muestra dónde se ve ahora una estrella que estaba justo a un lado: a 6.3° del frente a la velocidad máxima. Cada estrella conserva el color de un cuerpo caliente, más caliente al frente y más frío atrás, así que no se forma un arcoíris. Calculado: los lugares, el cambio de color y el brillo de estrellas ideales, en luz verde. Inventado: las estrellas y su banda. La imagen deja entrar menos luz cuando el cielo se junta, como una cámara.",
   },
   {
-    en: "Two ways physicists picture a proton, drawn on top of each other. Blue: a knot in a field, with circles that each link once with every other. Amber: three quarks joined by a Y-shaped tube, the shape computer studies of the strong force support. The bright bar is the proton's measured size, 0.84 fm. Switch the ruler off and nothing holds the knot at one size, so it shrinks. Nobody has shown that a proton is a knot; this is a scaling argument, and the shapes and pace are drawn.",
-    es: "Dos formas en que la física imagina un protón, dibujadas una sobre otra. Azul: un nudo en un campo, con círculos que se enlazan una vez con cada uno de los demás. Ámbar: tres quarks unidos por un tubo en forma de Y, la forma que apoyan los estudios por computadora de la fuerza fuerte. La barra brillante es el tamaño medido del protón, 0.84 fm. Apaga la regla y nada mantiene al nudo en un tamaño, así que se encoge. Nadie ha demostrado que un protón sea un nudo; es un argumento de escala, y las formas y el ritmo son dibujados.",
+    en: "Two ways physicists picture a proton, drawn on top of each other. Blue: a knot in a field, with loops that each link once with every other. Amber: three quarks joined by a Y-shaped tube, the shape computer studies of the strong force support. The bright bar is the proton's measured size, 0.84 fm. Switch the ruler off and nothing holds the knot at one size, so it shrinks. Nobody has shown that a proton is a knot; this is a scaling argument, and the shapes and pace are drawn.",
+    es: "Dos formas en que la física imagina un protón, dibujadas una sobre otra. Azul: un nudo en un campo, con lazos que se enlazan una vez con cada uno de los demás. Ámbar: tres quarks unidos por un tubo en forma de Y, la forma que apoyan los estudios por computadora de la fuerza fuerte. La barra brillante es el tamaño medido del protón, 0.84 fm. Apaga la regla y nada mantiene al nudo en un tamaño, así que se encoge. Nadie ha demostrado que un protón sea un nudo; es un argumento de escala, y las formas y el ritmo son dibujados.",
   },
 ];
 

@@ -61,7 +61,7 @@ class StaticTests(unittest.TestCase):
         self.assertIn("export const PARTICLES_DESKTOP = 32768;", OBS)
         self.assertIn("export const PARTICLES_COMPACT = 8192;", OBS)
         self.assertIn("gl_InstanceID", OBS)
-        fill = OBS[OBS.index("  function fillGeometryBuffers"):OBS.index("  function smooth(")]
+        fill = OBS[OBS.index("  function fillGeometryBuffers"):OBS.index("  function haloPhase(")]
         draw = OBS[OBS.index("  function drawFrame()"):OBS.index("  function stopLoop()")]
         for name, block in (("fill", fill), ("draw", draw)):
             self.assertNotRegex(block, r"\bnew \w+|\.subarray\(|\.slice\(|\.map\(|= \[|return \{|of \[", name)
@@ -97,12 +97,38 @@ class PhysicsTests(unittest.TestCase):
         for text in ("6.3° from ahead at top speed", "no rainbow forms", "a 6.3° del frente", "no se forma un arcoíris"):
             self.assertIn(text, OBS)
         self.assertNotIn("18.257", OBS)
+        # The shader's own lines: where a star is seen, its shift, the shrunken image, and a camera stop for the ship only.
+        for line in ("delta = (1.0 + beta * cs) / sqrt(1.0 - beta * beta);", "seen = (cs + beta) / (1.0 + beta * cs);", "sky = 1.0 / (delta * delta);",
+                     "{ delta = 1.0 + beta * cs; seen = cs; sky = 1.0; }", "float stop = u_pack2.y > 0.5 ? 2.6 :"):
+            self.assertIn(line, OBS)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_scene_clocks(self) -> None:
+        """At time zero (all a reader with reduced motion sees) the sky is at top speed and an unruled knot is small."""
+        uri = (SRC / "modules" / "space-observatory.mjs").resolve().as_uri()
+        js = (f'import {{ skyBetaAt as b, knotSizeAt as k }} from "{uri}"; const t = [...Array(300).keys()].map((i) => i / 10);'
+              "console.log(JSON.stringify([b(0), Math.min(...t.map(b)), Math.max(...t.map(b)), k(0, false, true), k(0, true, true), Math.min(...t.map((x) => k(x, false, false)))]));")
+        out = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        start, low, high, still, ruled, small = json.loads(out)
+        self.assertAlmostEqual(start, 0.994, places=9)
+        self.assertAlmostEqual(high, 0.994, places=9)
+        self.assertLess(low, 0.01)
+        self.assertLess(still, 0.5)
+        self.assertAlmostEqual(ruled, 1.0, places=9)
+        self.assertLess(small, 0.15)
 
     def test_knot_needs_its_ruler(self) -> None:
         """Derrick 1964: E(L) = L E2 + E4/L has its lowest point at sqrt(E4/E2); without E4 it has none."""
-        e = lambda size, ruler: size + ruler / size
-        self.assertEqual(min((e(k / 100, 1.0), k / 100) for k in range(20, 400))[1], 1.0)
-        self.assertEqual(min((e(k / 100, 0.0), k / 100) for k in range(20, 400))[1], 0.2)  # always the smallest size tried
+        for lang in LANGS:
+            plate = re.search(r'<svg[^>]*data-space-plate="6"[\s\S]*?</svg>', page(lang + "space"))[0]
+            on, off = (re.search(rf'<g data-ruler-state="{state}"[\s\S]*?</g>', plate)[0] for state in ("on", "off"))
+            curve = lambda g: [tuple(map(float, xy.split(","))) for xy in re.search(r'd="M([^"]+)" class="tp-space-svg-curve"|class="tp-space-svg-curve" d="M([^"]+)"', g)[1].split(" L")]
+            dot = re.search(r'<circle cx="([\d.]+)" cy="([\d.]+)"', on)
+            low = max(curve(on), key=lambda xy: xy[1])  # y grows downward, so the largest y is the lowest energy
+            self.assertAlmostEqual(low[0], float(dot[1]), delta=4)
+            self.assertAlmostEqual(low[1], float(dot[2]), delta=1)
+            bare = curve(off)
+            self.assertEqual(max(bare, key=lambda xy: xy[1]), bare[0])  # without the ruler the lowest point is size zero
         for lang in LANGS:
             html = page(lang + "space")
             self.assertEqual(html.count("data-space-ruler"), 1)
