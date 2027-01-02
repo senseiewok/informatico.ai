@@ -439,6 +439,28 @@ class FrontierAtlasMarkupTests(unittest.TestCase):
                 f"Disallowed URL in ESM: {u}",
             )
 
+    def test_edge_e3_attributes_external_lean_repos_without_unattributed_verified(self) -> None:
+        verif_en_rx = re.compile(r"\bverif(?:y|ies|ied)\b", re.I)
+        verif_es_rx = re.compile(r"\bverific(?:a|ó|o|aron|ad[oa]s?)\b", re.I)
+        for sample_en in ("Verified PFR", "verifies PFR", "verify PFR"):
+            self.assertRegex(sample_en, verif_en_rx)
+        for sample_es in ("Verificó PFR", "Repositorios verificaron PFR", "verificada", "verificados"):
+            self.assertRegex(sample_es, verif_es_rx)
+
+        data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+        e3 = next((e for e in data["edges"] if e.get("id") == "e3"), None)
+        self.assertIsNotNone(e3, "Missing edge e3 in frontier_atlas.json")
+        self.assertIn("teorth/pfr", e3["note_en"])
+        self.assertIn("teorth/equational_theories", e3["note_en"])
+        self.assertIn("teorth/pfr", e3["note_es"])
+        self.assertIn("teorth/equational_theories", e3["note_es"])
+        self.assertIn("pairs", e3["note_en"])
+        self.assertIn("22M de pares", e3["note_es"])
+        self.assertNotRegex(e3["note_en"], verif_en_rx, "Edge e3 must not use unattributed 'verified'")
+        self.assertNotRegex(e3["note_es"], verif_es_rx, "Edge e3 must not use unattributed 'verificó'")
+        self.assertNotRegex(e3["note_en"], re.compile(r"\b(?:checked|reviewed)\b[^.;]*\b22M\b", re.I))
+        self.assertNotRegex(e3["note_es"], re.compile(r"\b(?:revisaron|revisó)\b[^.;]*\b22M\b", re.I))
+
 
 @unittest.skipIf(shutil.which("node") is None, "Node.js is not installed")
 class FrontierAtlasNodeModuleTests(unittest.TestCase):

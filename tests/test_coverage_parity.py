@@ -77,6 +77,56 @@ class DynamicCoverageParityTests(unittest.TestCase):
             self.assertIn(str(n_nodes), block, f"{rel} Atlas callout node count stale (expected {n_nodes})")
             self.assertIn(str(n_edges), block, f"{rel} Atlas callout edge count stale (expected {n_edges})")
             self.assertIn(str(n_quests), block, f"{rel} Atlas callout quest count stale (expected {n_quests})")
+            if any(node.get("domain") not in ("math", "physics") for node in atlas["nodes"]):
+                self.assertNotIn(f"{n_nodes} Math &amp; Physics landmarks", block)
+                self.assertNotIn(f"{n_nodes} hitos y fronteras abiertas de matemáticas y física", block)
+
+        sitemap = (SRC / "sitemap.xml").read_text(encoding="utf-8")
+        updated = atlas["updated"]
+        for url in ("https://informatico.ai/atlas/", "https://informatico.ai/es-mx/atlas/"):
+            m_url = re.search(rf"<loc>{re.escape(url)}</loc>\s*<lastmod>([^<]+)</lastmod>", sitemap)
+            self.assertIsNotNone(m_url, f"sitemap.xml missing {url}")
+            self.assertEqual(m_url.group(1), updated, f"sitemap.xml lastmod for {url} stale vs frontier_atlas.json updated")
+
+    def test_es_transfer_chapter_omits_english_bridge_prefix_when_cf_bridge_empty(self) -> None:
+        import build_longform_folios as blf
+
+        checked = 0
+        for pillar in ("engineering", "architecture", "physics", "math"):
+            for folio in FOLIOS_BY_PILLAR[pillar]:
+                slug = folio["slug"]
+                mod = __import__(f"folios.{pillar}.{slug}", fromlist=["LONGFORM_DATA", "ES_TRANSLATION"])
+                lf = getattr(mod, "LONGFORM_DATA", {})
+                es_meta = getattr(mod, "ES_TRANSLATION", {})
+                if (lf.get("plain_spine") or {}).get("es"):
+                    continue
+                bridge_note = blf.decf((folio.get("colophon") or {}).get("bridge", ""))
+                en_cf_bridge = blf.decf(lf.get("cf_bridge", ""))
+                bridge_es = blf.decf(es_meta.get("bridge_es", ""))
+                if not bridge_es or (en_cf_bridge and en_cf_bridge not in bridge_note):
+                    continue
+                es_html = (SRC / "es-mx" / pillar / slug / "index.html").read_text(encoding="utf-8")
+                m = re.search(rf'<section class="tp-transfer-chapter" id="ch-iv-3-{re.escape(slug)}".*?</section>', es_html, re.S)
+                self.assertIsNotNone(m, f"es-mx/{pillar}/{slug}/index.html missing ch-iv-3-{slug}")
+                self.assertNotIn("<strong>", m.group(0), f"es-mx/{pillar}/{slug} leaked bold English bridge prefix")
+                checked += 1
+        self.assertGreaterEqual(checked, 12)
+
+    def test_render_research_sitemap_loads_atlas_updated_from_root(self) -> None:
+        import tempfile
+        from unittest import mock
+        import build_frontier_atlas as bfa
+
+        with tempfile.TemporaryDirectory() as td:
+            fake_atlas = Path(td) / "frontier_atlas.json"
+            fake_atlas.write_text('{"updated": "2099-12-31"}', encoding="utf-8")
+            self.assertEqual(bfa._load_atlas_modified(fake_atlas), "2099-12-31")
+            with mock.patch.object(bfa, "_load_atlas_modified", return_value="2099-12-31") as m_load:
+                import build_longform_folios as blf
+                catalog = {"pillars": FOLIOS_BY_PILLAR}
+                xml = blf.render_research_sitemap(catalog)
+                m_load.assert_called_with(blf.ROOT / "data" / "frontier_atlas.json")
+                self.assertIn("<loc>https://informatico.ai/atlas/</loc>\n    <lastmod>2099-12-31</lastmod>", xml)
 
 
 if __name__ == "__main__":
