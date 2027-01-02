@@ -82,9 +82,9 @@ ESSAY: dict = {
     "reading_time_es": "9 min de lectura",
     "seo": (
         "The Satellite That Never Set",
-        "One formula kept every satellite in the sky all day. We checked it against a GPS receiver at NASA Goddard and proved the correction.",
+        "One formula kept every satellite in the sky all day. We checked the fix against a NASA Goddard GPS receiver and in Lean.",
         "El Satélite Que Nunca Se Ocultaba",
-        "Una fórmula dejaba a cada satélite en el cielo todo el día. La comparamos con un receptor GPS en NASA Goddard y demostramos la corrección.",
+        "Una fórmula dejaba a cada satélite en el cielo todo el día. Revisamos el arreglo con un receptor GPS en NASA Goddard y en Lean.",
     ),
     "title_en": "The Satellite That Never Set",
     "title_es": "El Satélite Que Nunca Se Ocultaba",
@@ -130,14 +130,14 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "The angle matters because the signal of a low satellite crosses much more air and rain than that of a high one. itur is a free Python package that "
-                        "estimates how much signal is lost on the way. It is careful work, and it includes a small helper that works out the angle. We asked the helper an extreme question: "
-                        "how high is a satellite that is exactly on the other side of the planet?"
+                        "Low satellites send signals through more air and rain than high ones, so the angle matters. The free Python package itur "
+                        "estimates that signal loss and includes a small angle helper. We gave the helper an extreme test: "
+                        "how high is a satellite on the opposite side of the Earth?"
                     ),
                     "es": (
-                        "El ángulo importa porque la señal de un satélite bajo cruza mucho más aire y lluvia que la de uno alto. itur es un paquete gratuito de Python que "
-                        "estima cuánta señal se pierde en el camino. Es un trabajo cuidadoso e incluye una pequeña función que calcula el ángulo. Le hicimos una pregunta extrema: "
-                        "¿qué tan alto está un satélite que se encuentra justo del otro lado del planeta?"
+                        "La señal de un satélite bajo cruza más aire y lluvia que la de uno alto, así que el ángulo importa. El paquete gratuito de Python itur "
+                        "estima esa pérdida de señal e incluye una función para el ángulo. Le hicimos una prueba extrema: "
+                        "¿qué tan alto está un satélite en el lado opuesto de la Tierra?"
                     ),
                 },
                 {
@@ -230,12 +230,12 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "Silence alone proves little, because trees, hills or the receiver's own settings can hide a satellite too. Hearing one is the strong evidence, "
-                        "and in these checks every satellite they heard was one the corrected formula had in the sky. You can step through that day over Maryland in the Deep Lab on this page."
+                        "Silence by itself shows little: trees, hills, or receiver settings can block a satellite too. Hearing one is stronger evidence, "
+                        "and every satellite heard here sat above the horizon under the corrected formula. Step through that Maryland day in the Deep Lab below."
                     ),
                     "es": (
-                        "El silencio por sí solo prueba poco, porque los árboles, los cerros o los ajustes del propio receptor también pueden esconder un satélite. Escuchar uno es la evidencia fuerte, "
-                        "y en estas revisiones todos los que escucharon eran satélites que la fórmula corregida tenía en el cielo. Puedes recorrer ese día sobre Maryland en el Laboratorio Profundo de esta página."
+                        "El silencio por sí solo dice poco: árboles, cerros o ajustes del receptor también pueden tapar un satélite. Escuchar uno pesa más, "
+                        "y cada satélite escuchado aquí estaba sobre el horizonte con la fórmula corregida. Recorre ese día sobre Maryland en el Laboratorio Profundo."
                     ),
                 },
             ],
@@ -376,12 +376,12 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "If you point a dish at a television satellite that hangs in one place, and you can see that place, nothing changes. The package's answer is right. The trouble starts when a program has to find out whether a satellite is up at all: "
-                        "planning when a small satellite can send down its photos, counting how many satellites of a fleet cover a town, or drawing a map that reaches past the edge of the coverage."
+                        "If you aim a dish at a fixed television satellite you can see, nothing changes; the package's answer holds. Trouble starts when code must check whether a satellite is up at all. "
+                        "That affects photo downlinks, fleet coverage counts over a town, and maps extending past the horizon."
                     ),
                     "es": (
-                        "Si apuntas una antena a un satélite de televisión que se queda en un mismo lugar, y puedes ver ese lugar, nada cambia. La respuesta del paquete es correcta. El problema empieza cuando un programa tiene que averiguar si el satélite siquiera está arriba: "
-                        "planear cuándo puede un satélite pequeño enviar sus fotos, contar cuántos satélites de una flota cubren un pueblo o dibujar un mapa que va más allá de la zona de cobertura."
+                        "Si apuntas una antena a un satélite de televisión fijo que puedes ver, nada cambia; la respuesta del paquete sirve. El problema llega cuando un programa decide si el satélite está arriba. "
+                        "Eso afecta descargas de fotos, conteos de cobertura de una flota sobre un pueblo y mapas más allá del horizonte."
                     ),
                 },
                 {
