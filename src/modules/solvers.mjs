@@ -3453,8 +3453,8 @@ export function initPlateSolvers(scope = document) {
           svgStage.setAttribute(
             "aria-label",
             isEs
-              ? "Decaimiento de fallo por paridad F2 de Razborov y curvas de supervivencia de cadena independiente (ilustración, no datos)"
-              : "Razborov F2 parity miss decay and independent step-chain survival curves (illustration, not data)"
+              ? "Curvas de supervivencia de cadena independiente con resumen de paridad F2 de Razborov (ilustración, no datos)"
+              : "Independent step-chain survival curves with Razborov F2 parity trial summary (illustration, not data)"
           );
         }
         if (highDot) {

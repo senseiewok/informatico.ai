@@ -6896,10 +6896,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Min-Plus Semiring & Missing Inverse): Formulates All-Pairs Shortest Paths as (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}). Because min has no additive inverse (min(a, x) = b has no solution when b > a), ring matrix-multiplication identities do not apply directly; on the 5-city map, direct A→E takes 15 min whereas 3-hop A→C→D→E takes 8 min.",
-          "Stage 2 (Razborov–Smolensky Polynomials over F₂): Williams (SIAM J. Comput. 2018, DOI 10.1137/15M1024524, abstract) uses Razborov–Smolensky polynomials over F₂ to reduce min-plus blocks to rectangular matrix products. In our B = 10 toy block, r = 5 random F₂ parity checks give degree ≤ 5 (637 of 1,023 non-constant F₂ terms) and nonzero miss 2⁻⁵ = 3.125% under the stated assumptions.",
-          "Stage 3 (Step-Level Process Scoring): A process reward model scores each step of a solution. Lightman et al. report that process supervision outperformed outcome supervision on problems from the MATH dataset (arXiv:2305.20050).",
-          "Stage 4 (Toy Chain Arithmetic): At n = 4,096, a naive cubic loop does 4,096³ = 6.87 × 10^10 operations. In this folio's independent-step model with assumed per-step probabilities 0.99723 and 0.9566, an L = 20 chain holds at 0.99723²⁰ ≈ 94.6% versus 0.9566²⁰ ≈ 41.2% (not measured values from Lightman et al.)."
+          "Stage 1 (Min-Plus Semiring & Missing Inverse): Formulates All-Pairs Shortest Paths as (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}). Because min has no additive inverse (min(a, x) = b has no solution when b > a), ring identities with subtraction do not apply. On the 5-city map, direct A→E takes 15 min whereas 3-hop A→C→D→E takes 8 min.",
+          "Stage 2 (Razborov–Smolensky Polynomials over F₂): Williams (2018, DOI 10.1137/15M1024524, abstract) reduces min-plus blocks to rectangular F₂ matrix products. In our B = 10 toy block, r = 5 parity checks give degree ≤ 5 (637 of 1,023 non-constant F₂ terms) and miss 2⁻⁵ = 3.125% under the stated assumptions.",
+          "Stage 3 (Step-Level Process Scoring): A process reward model scores each step of a solution. Lightman et al. report that process supervision outperformed outcome supervision on MATH problems (arXiv:2305.20050).",
+          "Stage 4 (Toy Chain Arithmetic): At n = 4,096, a cubic loop takes 4,096³ = 6.87 × 10^10 operations. With assumed per-step rates 0.99723 and 0.9566, an independent L = 20 chain gives 0.99723²⁰ ≈ 94.6% versus 0.9566²⁰ ≈ 41.2% (not measured values from Lightman et al.)."
         ],
         "readouts": [
           {
@@ -6969,8 +6969,8 @@
         "governing_law_latex": "O\\left(\\frac{n^3}{2^{\\Omega(\\sqrt{\\log n})}}\\right)\\;\\text{APSP (randomized)}, \\\\ \\text{Step-Level PRM}",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "10 MIN READ",
-        "word_count": "3,520 WORDS",
+        "reading_time": "11 MIN READ",
+        "word_count": "2,680 WORDS",
         "scite": {
           "doi": "10.1137/15M1024524",
           "fetched_on": "2026-12-29",

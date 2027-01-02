@@ -72,27 +72,25 @@ FOLIO = {
         (
             'Stage 1 (Min-Plus Semiring & Missing Inverse): Formulates All-Pairs Shortest Paths '
             'as (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}). Because min has no additive inverse '
-            '(min(a, x) = b has no solution when b > a), ring matrix-multiplication identities '
-            'do not apply directly; on the 5-city map, direct A→E takes 15 min whereas 3-hop '
-            'A→C→D→E takes 8 min.'
+            '(min(a, x) = b has no solution when b > a), ring identities with subtraction do not '
+            'apply. On the 5-city map, direct A→E takes 15 min whereas 3-hop A→C→D→E takes 8 min.'
         ),
         (
-            'Stage 2 (Razborov–Smolensky Polynomials over F₂): Williams (SIAM J. Comput. 2018, '
-            'DOI 10.1137/15M1024524, abstract) uses Razborov–Smolensky polynomials over F₂ to '
-            'reduce min-plus blocks to rectangular matrix products. In our B = 10 toy block, r = 5 '
-            'random F₂ parity checks give degree ≤ 5 (637 of 1,023 non-constant F₂ terms) and '
-            'nonzero miss 2⁻⁵ = 3.125% under the stated assumptions.'
+            'Stage 2 (Razborov–Smolensky Polynomials over F₂): Williams (2018, DOI '
+            '10.1137/15M1024524, abstract) reduces min-plus blocks to rectangular F₂ matrix '
+            'products. In our B = 10 toy block, r = 5 parity checks give degree ≤ 5 (637 of '
+            '1,023 non-constant F₂ terms) and miss 2⁻⁵ = 3.125% under the stated assumptions.'
         ),
         (
             'Stage 3 (Step-Level Process Scoring): A process reward model scores each step of a '
             'solution. Lightman et al. report that process supervision outperformed outcome '
-            'supervision on problems from the MATH dataset (arXiv:2305.20050).'
+            'supervision on MATH problems (arXiv:2305.20050).'
         ),
         (
-            "Stage 4 (Toy Chain Arithmetic): At n = 4,096, a naive cubic loop does 4,096³ = "
-            "6.87 × 10^10 operations. In this folio's independent-step model with assumed per-step "
-            'probabilities 0.99723 and 0.9566, an L = 20 chain holds at 0.99723²⁰ ≈ 94.6% versus '
-            '0.9566²⁰ ≈ 41.2% (not measured values from Lightman et al.).'
+            'Stage 4 (Toy Chain Arithmetic): At n = 4,096, a cubic loop takes 4,096³ = '
+            '6.87 × 10^10 operations. With assumed per-step rates 0.99723 and 0.9566, an '
+            'independent L = 20 chain gives 0.99723²⁰ ≈ 94.6% versus 0.9566²⁰ ≈ 41.2% (not '
+            'measured values from Lightman et al.).'
         ),
     ],
     'readouts': [
@@ -225,19 +223,18 @@ FOLIO = {
     'governing_law_latex': r"O\left(\frac{n^3}{2^{\Omega(\sqrt{\log n})}}\right)\;\text{APSP (randomized)}, \\ \text{Step-Level PRM}",
     'volume': 3,
     'volume_code': 'VOL. 03',
-    'reading_time': '10 MIN READ',
-    'word_count': '3,520 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,680 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '10 MIN READ',
-    'word_count': '3,520 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,680 WORDS',
     'scite': dict(_SCITE),
     'why_it_matters': (
-        'A direct 15-minute highway can lose to an 8-minute three-town detour, yet checking '
-        'every intermediate stop across thousands of junctions grows with the cube of the '
-        'network unless comparison blocks compress into finite-field algebra.'
+        'A direct 15-minute highway can lose to an 8-minute detour, yet checking every '
+        'intermediate stop grows with the cube of the network.'
     ),
     'act1_title': 'Act I — Twenty steps and one long chain',
     'act1_dropcap': (
@@ -250,7 +247,8 @@ LONGFORM_DATA = {
         'than laboratory measurements, yet they suggest why long chains fail fast without step '
         'checks. Beside that model sits a classic road-map question in computer science: '
         'finding the quickest route between every pair of towns when detours might beat a '
-        'direct highway. The link between the two topics is only an analogy.'
+        'direct highway. The link between the two topics on this page is only a loose teaching '
+        'analogy.'
     ),
     'act1_plain_bridge': (
         'This research is about the shortest route between every pair of towns in a large road '
@@ -268,21 +266,18 @@ LONGFORM_DATA = {
     'act1_body': (
         'In the early 1970s Stephen Cook and Richard Karp separated polynomial-time problems '
         'from NP-complete ones. Within polynomial time, fine-grained complexity asks whether '
-        'specific exponents such as n^3 for All-Pairs Shortest Paths (APSP) or n^2 for 3SUM can '
-        'be lowered. In 2010 Virginia Vassilevska Williams and Ryan Williams showed subcubic '
-        'equivalences around APSP and triangle detection (DOI 10.1145/3186893).\n\n'
-        "Ryan Williams's paper in the SIAM Journal on Computing (2018, DOI 10.1137/15M1024524) "
-        'gives a randomized min-plus product algorithm running in time n^3/2^(Ω(√log n)) on the '
-        'real RAM, improving on O(n^3/log^c n) for c ≤ 2 via Razborov–Smolensky polynomials and '
-        'rectangular matrix products over F_2. The README of anthropics/formal-math lists a '
-        '3sum-apsp project whose stated result, by Alman and Vassilevska Williams '
-        '(arXiv:2610.06783), solves 3SUM in O(n^1.9992) and APSP in O(n^2.99942) steps on '
-        'polynomially bounded integers, while the preprint abstract gives O(n^1.9992) and '
-        'O(n^2.9995). A preprint by Chan, Itakura, Ma and Yu (arXiv:2610.42012) notes that '
-        'these algorithms "were found by Anthropic, as reported by Alman and Vassilevska '
-        'Williams (2026)". Both are reported statements not built or checked here. Separately, '
-        'Lightman et al. (arXiv:2305.20050) compare step-level process supervision against '
-        'final-answer outcome supervision on the MATH dataset.'
+        'cubic time for All-Pairs Shortest Paths (APSP) or quadratic time for 3SUM can drop. '
+        'In 2010 Virginia Vassilevska Williams and Ryan Williams linked APSP and triangle '
+        'detection under subcubic reductions (DOI 10.1145/3186893).\n\n'
+        "Ryan Williams's 2018 paper (DOI 10.1137/15M1024524) trims a faster-than-logarithmic "
+        'factor from cubic APSP time using Razborov–Smolensky polynomials and rectangular '
+        'matrix products over the two-element field. The anthropics/formal-math README lists a '
+        '3sum-apsp project by Alman and Vassilevska Williams (arXiv:2610.06783) stating '
+        'polynomial exponent drops below two for 3SUM and below three for APSP. Chan, Itakura, '
+        'Ma and Yu (arXiv:2610.42012) note that those algorithms "were found by Anthropic, as '
+        'reported by Alman and Vassilevska Williams (2026)". Both external statements remain '
+        'not verified and not built here. Separately, Lightman et al. (arXiv:2305.20050) '
+        'compare step-level process supervision against outcome supervision on MATH.'
     ),
     'act1_stakes': (
         'Gajentaan and Overmars showed that many geometric problems are 3SUM-hard '
@@ -308,8 +303,8 @@ LONGFORM_DATA = {
         ),
         (
             '2018',
-            'Ryan Williams gives a randomized O(n^3 / 2^{Omega(sqrt(log n))}) algorithm for '
-            'APSP using Razborov–Smolensky polynomials (DOI 10.1137/15M1024524).',
+            'Ryan Williams trims a super-polylogarithmic divisor from cubic APSP time using '
+            'Razborov–Smolensky polynomials (DOI 10.1137/15M1024524).',
         ),
         (
             '2023',
@@ -318,29 +313,26 @@ LONGFORM_DATA = {
         ),
         (
             '2026',
-            'Alman & Vassilevska Williams (arXiv:2610.06783) give O(n^1.9992) for 3SUM and '
-            'O(n^2.9995) for APSP in their abstract; the formal-math README states '
-            'O(n^2.99942) for APSP. Chan, Itakura, Ma and Yu (arXiv:2610.42012) say the '
-            'algorithms were "found by Anthropic". Not checked by this site.',
+            'Alman & Vassilevska Williams (arXiv:2610.06783) state exponents 1.9992 for 3SUM '
+            'and 2.9995 for APSP (2.99942 in the formal-math README). Chan, Itakura, Ma and Yu '
+            '(arXiv:2610.42012) say the algorithms were "found by Anthropic"; not checked here.',
         ),
     ],
     'act2_title': 'Act II — Min-Plus Algebra, Razborov F₂ Parity Trials & Chain Survival',
     'act2_analogy': (
-        'A regional rail timetable dispatcher comparing four thousand stations can bundle ten '
-        'candidate transfer corridors onto punch cards and test even-or-odd parity across a '
-        'stack in one pass instead of timing every pair separately. Where the analogy stops: a '
-        'paper punch-card stack inspects one fixed schedule, whereas Razborov–Smolensky '
-        'polynomials approximate a Boolean OR gate probabilistically over the two-element field '
-        'so matrix algebra can batch blocks.'
+        'A rail timetable dispatcher comparing four thousand stations can bundle ten transfer '
+        'corridors onto punch cards and check stack parity in one pass. Where the analogy '
+        'stops: paper cards inspect one fixed schedule, whereas Razborov–Smolensky polynomials '
+        'approximate a Boolean OR gate probabilistically over the two-element field to batch '
+        'matrix blocks.'
     ),
     'act2_plain_primer': (
-        'In the Deep Lab below, two sliders drive our finite teaching models. The first slider '
-        'sets Razborov F₂ Parity Trials from 1 to 10 (default r = 5) on a 10-wire toy OR block, '
-        'halving the nonzero miss rate 2⁻ʳ at each step (3.125% at r = 5, spanning 637 of 1,023 '
-        'non-constant F₂ terms). The second slider sets Independent Reasoning Chain Length from '
-        '5 to 40 steps (default L = 20), comparing assumed per-step probabilities 0.99723^L and '
-        '0.9566^L (94.6% versus 41.2% at L = 20). Neither slider runs Williams\'s full APSP '
-        'reduction; Readouts 3 and 4 stay fixed reference text.'
+        'In the Deep Lab below, two sliders drive our finite teaching models. The first sets '
+        'Razborov F₂ Parity Trials r from 1 to 10 (default 5) on a 10-wire toy block, halving '
+        'nonzero miss 2⁻ʳ (3.125%, 637 of 1,023 terms). The second sets Independent Reasoning '
+        'Chain Length L from 5 to 40 steps (default 20), comparing assumed 0.99723^L and '
+        "0.9566^L (94.6% versus 41.2%). Neither slider runs Williams's full APSP reduction, "
+        'and Readouts 3 and 4 stay fixed text.'
     ),
     'distill_diagram': {
         'analogy_title': 'Parity-Batched Corridor Cards',
@@ -354,25 +346,23 @@ LONGFORM_DATA = {
         'threshold_fail': 'No min-plus inverse (min(3,x)=7 unsolvable); naive n=4,096³ is 6.87×10¹⁰ ops',
     },
     'act2_intuition': (
-        'Why do fast ring matrix algorithms such as Strassen fail on shortest paths? In the '
-        'tropical min-plus semiring (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}), min has no additive '
-        'inverse: min(3, x) = 7 has no solution. On our 5-city map, direct A→E costs 15 min and '
-        'two-hop D⁽²⁾ keeps 15 min, while D⁽⁴⁾ finds the 3-hop detour A→C→D→E in 8 min. '
-        'Williams (DOI 10.1137/15M1024524) reduces min-plus blocks to Boolean circuits and '
-        'applies Razborov–Smolensky polynomials over F₂, where 1 + 1 = 0 restores subtraction. '
-        'In our B = 10 toy OR block, r independent parity checks miss any nonzero input with '
-        'probability 2⁻ʳ (3.125% at r = 5, spanning 637 of 1,023 non-constant F₂ terms). '
-        'Separately, under the stated assumptions of independent steps, L = 20 gives '
-        'approximately 94.6% (0.99723²⁰) versus about 41.2% (0.9566²⁰), both model estimates.'
+        'Why do fast ring matrix algorithms fail on shortest paths? In the tropical min-plus '
+        'semiring (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}), min has no additive inverse: '
+        'min(3, x) = 7 has no solution. On our 5-city map, direct A→E and two-hop D⁽²⁾ both '
+        'cost 15 min, while D⁽⁴⁾ finds 3-hop A→C→D→E in 8 min. Williams (DOI 10.1137/15M1024524) '
+        'reduces min-plus blocks to Boolean circuits and Razborov–Smolensky polynomials over '
+        'F₂, where 1 + 1 = 0 restores cancellation. In our B = 10 toy block, r parity checks '
+        'miss any nonzero input with probability 2⁻ʳ (3.125% and 637 of 1,023 terms at r = 5). '
+        'Under the stated assumptions of independent steps, L = 20 gives approximately 94.6% '
+        '(0.99723²⁰) versus about 41.2% (0.9566²⁰), both model estimates.'
     ),
     'act2_deepening': (
         'Fine-grained reductions link 3SUM, APSP, and the Strong Exponential Time Hypothesis. '
-        "Williams's factor 2^(Ω(√log n)) is sub-polynomial, so it leaves the cubic APSP "
-        'exponent 3 intact and suggests no concrete speedup at n = 4,096. Even at r = 10 where '
-        'degree-≤10 polynomials span all 1,023 non-constant B = 10 terms, a random 10-trial draw '
-        'still carries nonzero miss 2⁻¹⁰ (about 0.098%). By contrast, the 3sum-apsp project '
-        'README states a polynomial exponent drop for APSP that is not verified and not yet '
-        'checked by this site.'
+        "Williams's factor 2^(Ω(√log n)) is sub-polynomial, so it keeps cubic exponent 3 and "
+        'suggests no concrete speedup at n = 4,096. Even at r = 10 (spanning all 1,023 '
+        'non-constant B = 10 terms), a random draw keeps miss 2⁻¹⁰ (about 0.098%). By contrast, '
+        'arXiv:2610.06783 states O(n^2.9995) for APSP (O(n^2.99942) in the 3sum-apsp README), '
+        'which remains not verified and not yet checked here.'
     ),
     'walkthrough': [
         (
@@ -459,13 +449,13 @@ LONGFORM_DATA = {
         ),
     ],
     'svg': (
-        '<svg id="tp-m06-svg-stage" class="tp-svg-stage" viewBox="0 0 680 220" role="img" '
-        'aria-label="Razborov F2 parity miss decay and independent step-chain survival curves '
-        '(illustration, not data)" data-aria-en="Razborov F2 parity miss decay and independent '
-        'step-chain survival curves (illustration, not data)" data-aria-es="Decaimiento de '
-        'fallo por paridad F2 de Razborov y curvas de supervivencia de cadena independiente '
-        '(ilustración, no datos)">\n'
-        '            <text id="tp-m06-svg-note" x="70" y="18" font-size="10" fill="currentColor" '
+        '<svg class="tp-svg-stage" id="tp-m06-svg-stage" viewBox="0 0 680 220" role="img" '
+        'aria-label="Independent step-chain survival curves with Razborov F2 parity trial '
+        'summary (illustration, not data)" data-aria-en="Independent step-chain survival '
+        'curves with Razborov F2 parity trial summary (illustration, not data)" '
+        'data-aria-es="Curvas de supervivencia de cadena independiente con resumen de paridad '
+        'F2 de Razborov (ilustración, no datos)">\n'
+        '            <text id="tp-m06-svg-note" x="70" y="18" font-size="12" fill="currentColor" '
         'fill-opacity="0.7" data-en="Illustration, not data" data-es="Ilustración, no datos">'
         'Illustration, not data</text>\n'
         '            <line x1="60" y1="185" x2="620" y2="185" stroke="currentColor" '
@@ -483,13 +473,13 @@ LONGFORM_DATA = {
         'fill="var(--tp-verdigris)"/>\n'
         '            <circle id="tp-m06-low-dot" cx="314.3" cy="127.4" r="5.5" '
         'fill="var(--tp-minium)"/>\n'
-        '            <text id="tp-m06-svg-high" x="235" y="40" font-size="11" '
+        '            <text id="tp-m06-svg-high" x="235" y="40" font-size="12" '
         'fill="var(--tp-verdigris)" data-en="Assumed 0.99723^L: 94.6% at L = 20" '
         'data-es="Supuesto 0.99723^L: 94.6% en L = 20">Assumed 0.99723^L: 94.6% at L = 20</text>\n'
-        '            <text id="tp-m06-svg-low" x="235" y="114" font-size="11" '
+        '            <text id="tp-m06-svg-low" x="335" y="114" font-size="12" '
         'fill="var(--tp-minium)" data-en="Assumed 0.9566^L: 41.2% at L = 20" '
         'data-es="Supuesto 0.9566^L: 41.2% en L = 20">Assumed 0.9566^L: 41.2% at L = 20</text>\n'
-        '            <text id="tp-m06-svg-foot" x="125" y="204" font-size="11" '
+        '            <text id="tp-m06-svg-foot" x="66" y="206" font-size="12" '
         'fill="currentColor" data-en="Razborov F₂ r = 5 (2⁻⁵ = 3.125% miss · 637 / 1,023 B=10 terms) · 5-city D⁽⁴⁾ = 8 min" '
         'data-es="Razborov F₂ r = 5 (2⁻⁵ = 3.125% fallo · 637 / 1,023 términos B=10) · 5 ciudades D⁽⁴⁾ = 8 min">'
         'Razborov F₂ r = 5 (2⁻⁵ = 3.125% miss · 637 / 1,023 B=10 terms) · '
@@ -502,9 +492,8 @@ PLATE_CAPTION = {
     'alt': 'Robot arm with a fine blade cutting a branch from a tree of teal glass on a white plinth.',
     'caption': (
         'Conceptual Vision Plate M.06-V (Imagining What It Would Look Like) · AI-generated '
-        'illustration of a robot arm cutting one branch from a tree of glass branches: a loose '
-        'picture of pruning unverified branches to leave a verified tree. It is not a result '
-        'about any proof system.'
+        'illustration of a robot arm trimming one branch from a glass tree. It pictures '
+        'pruning search branches and is not a result about any proof system.'
     ),
 }
 
@@ -546,9 +535,8 @@ ES_TRANSLATION = {
         'este folio.'
     ),
     'why_es': (
-        'Una autopista directa de 15 minutos puede perder frente a un desvío de 8 minutos por '
-        'tres pueblos, pero revisar cada parada intermedia en miles de cruces crece con el cubo '
-        'de la red salvo que los bloques de comparación se compriman con álgebra sobre campos finitos.'
+        'Una autopista directa de 15 minutos puede perder frente a un desvío de 8 minutos, pero '
+        'revisar cada parada intermedia crece con el cubo de la red.'
     ),
     'bridge_es': (
         'Es solo una analogía de este folio: Bulcaen et al. (2024, Cell Reports Medicine, DOI '
@@ -599,21 +587,20 @@ ES_TRANSLATION = {
     'act1_body_es': (
         'A inicios de los años 70, Stephen Cook y Richard Karp separaron los problemas de '
         'tiempo polinomial de los NP-completos. Dentro del tiempo polinomial, la complejidad de '
-        'grano fino pregunta si exponentes como n^3 en Caminos Más Cortos entre Todos los Pares '
-        '(APSP) o n^2 en 3SUM admiten rebajas. En 2010, Virginia Vassilevska Williams y Ryan '
-        'Williams mostraron equivalencias subcúbicas alrededor de APSP y detección de triángulos '
-        '(DOI 10.1145/3186893).\n\n'
-        'El artículo de Ryan Williams en SIAM Journal on Computing (2018, DOI '
-        '10.1137/15M1024524) presenta un algoritmo aleatorizado para el producto min-plus en '
-        'tiempo n^3/2^(Ω(√log n)) sobre la RAM real, mejorando O(n^3/log^c n) para c ≤ 2 con '
-        'polinomios de Razborov–Smolensky y productos matriciales rectangulares sobre F_2. El '
+        'grano fino pregunta si el tiempo cúbico de Caminos Más Cortos entre Todos los Pares '
+        '(APSP) o el cuadrático de 3SUM admiten rebajas. En 2010, Virginia Vassilevska Williams '
+        'y Ryan Williams enlazaron APSP y detección de triángulos mediante reducciones '
+        'subcúbicas (DOI 10.1145/3186893).\n\n'
+        'El artículo de Ryan Williams de 2018 (DOI 10.1137/15M1024524) recorta un factor más '
+        'rápido que logarítmico al tiempo cúbico de APSP mediante polinomios de '
+        'Razborov–Smolensky y productos matriciales rectangulares sobre el campo de dos '
+        'elementos. El '
         'README de anthropics/formal-math lista un proyecto 3sum-apsp de Alman y Vassilevska '
-        'Williams (arXiv:2610.06783) con cotas O(n^1.9992) para 3SUM y O(n^2.99942) para APSP '
-        '(O(n^2.9995) en el resumen del preprint). Un preprint de Chan, Itakura, Ma y Yu '
-        '(arXiv:2610.42012) señala que esos algoritmos fueron hallados por Anthropic según '
-        'Alman y Vassilevska Williams (2026); este sitio no compiló ni revisó esas pruebas. Por '
-        'separado, Lightman et al. (arXiv:2305.20050) comparan supervisión paso a paso frente a '
-        'supervisión del resultado final en MATH.'
+        'Williams (arXiv:2610.06783) que afirma exponentes bajo dos para 3SUM y bajo tres para '
+        'APSP. Chan, Itakura, Ma y Yu (arXiv:2610.42012) señalan que esos algoritmos fueron '
+        'hallados por Anthropic según Alman y Vassilevska Williams (2026); este sitio no '
+        'compiló ni revisó esas pruebas. Por separado, Lightman et al. (arXiv:2305.20050) '
+        'comparan supervisión paso a paso frente a la del resultado final en MATH.'
     ),
     'act1_stakes_es': (
         'Gajentaan y Overmars mostraron que muchos problemas geométricos son 3SUM-hard (DOI '
@@ -628,41 +615,38 @@ ES_TRANSLATION = {
     ),
     'act2_analogy_es': (
         'Un despachador ferroviario que compara cuatro mil estaciones puede agrupar diez '
-        'corredores de transbordo en tarjetas perforadas y revisar la paridad par o impar del '
-        'lote en una pasada en vez de cronometrar cada par por separado. Donde termina la '
-        'analogía: un mazo de tarjetas revisa un horario fijo, mientras que los polinomios de '
-        'Razborov–Smolensky aproximan una compuerta OR de forma probabilística sobre el campo '
-        'de dos elementos para agrupar bloques matriciales.'
+        'corredores en tarjetas perforadas y revisar la paridad del lote en una pasada. Donde '
+        'termina la analogía: las tarjetas revisan un horario fijo, mientras que los polinomios '
+        'de Razborov–Smolensky aproximan una compuerta OR probabilísticamente sobre el campo de '
+        'dos elementos para agrupar bloques matriciales.'
     ),
     'act2_plain_primer_es': (
         'En el Deep Lab de abajo, dos deslizadores controlan nuestros modelos finitos de '
-        'enseñanza. El primero ajusta las Pruebas de Paridad F₂ de Razborov de 1 a 10 (por '
-        'defecto r = 5) sobre un bloque OR de juguete de 10 entradas, reduciendo a la mitad el '
-        'fallo no nulo 2⁻ʳ en cada paso (3.125% en r = 5, cubriendo 637 de 1,023 términos F₂ no '
-        'constantes). El segundo ajusta la Longitud de Cadena Independiente de 5 a 40 pasos '
-        '(por defecto L = 20), comparando las tasas supuestas 0.99723^L y 0.9566^L (94.6% frente '
-        'a 41.2% en L = 20). Ningún deslizador ejecuta la reducción completa de Williams; las '
-        'tarjetas 3 y 4 son texto fijo de referencia.'
+        'enseñanza. El primero ajusta las Pruebas de Paridad F₂ de Razborov r de 1 a 10 (por '
+        'defecto 5) en un bloque de juguete de 10 entradas, reduciendo a la mitad el fallo 2⁻ʳ '
+        '(3.125%, 637 de 1,023 términos). El segundo ajusta la Longitud de Cadena Independiente '
+        'L de 5 a 40 pasos (por defecto 20), comparando 0.99723^L y 0.9566^L supuestos (94.6% '
+        'frente a 41.2%). Ninguno ejecuta la reducción completa de Williams, y las tarjetas 3 y '
+        '4 quedan como texto fijo.'
     ),
     'act2_intuition_es': (
-        '¿Por qué los algoritmos matriciales de anillos como el de Strassen no se aplican '
-        'directo a rutas mínimas? En el semianillo tropical min-plus (A ⋆ B)_{ij} = min_k '
-        '(A_{ik} + B_{kj}), min carece de inverso aditivo: min(3, x) = 7 no tiene solución. En '
-        'nuestro mapa de 5 ciudades, A→E directo toma 15 min y D⁽²⁾ conserva 15 min, mientras '
-        'que D⁽⁴⁾ halla el desvío de tres tramos A→C→D→E en 8 min. Williams (DOI '
-        '10.1137/15M1024524) lleva bloques min-plus a circuitos booleanos y usa polinomios de '
-        'Razborov–Smolensky sobre F₂, donde 1 + 1 = 0 devuelve la cancelación. En nuestro '
-        'bloque OR de juguete B = 10, r pruebas independientes fallan con probabilidad 2⁻ʳ '
-        '(3.125% en r = 5, con 637 de 1,023 términos F₂ no constantes). Por separado, con pasos '
-        'independientes, L = 20 da 0.99723²⁰ ≈ 94.6% frente a 0.9566²⁰ ≈ 41.2%.'
+        '¿Por qué los algoritmos matriciales de anillos fallan en rutas mínimas? En el '
+        'semianillo tropical min-plus (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}), min carece de '
+        'inverso aditivo: min(3, x) = 7 no tiene solución. En nuestro mapa de 5 ciudades, A→E '
+        'directo y D⁽²⁾ de dos tramos toman 15 min, mientras que D⁽⁴⁾ halla A→C→D→E en 8 min. '
+        'Williams (DOI 10.1137/15M1024524) lleva bloques min-plus a circuitos booleanos y '
+        'polinomios de Razborov–Smolensky sobre F₂, donde 1 + 1 = 0 devuelve la cancelación. '
+        'En nuestro bloque B = 10, r pruebas fallan con probabilidad 2⁻ʳ (3.125% y 637 de '
+        '1,023 términos en r = 5). Con pasos independientes, L = 20 da 0.99723²⁰ ≈ 94.6% frente '
+        'a 0.9566²⁰ ≈ 41.2%.'
     ),
     'act2_deepening_es': (
         'Las reducciones de grano fino enlazan 3SUM, APSP y la Hipótesis del Tiempo Exponencial '
-        'Fuerte. El ahorro 2^(Ω(√log n)) de Williams es subpolinomial, deja intacto el exponente '
-        'cúbico 3 y no fija una aceleración concreta en n = 4,096. Incluso en r = 10, donde los '
-        'polinomios de grado ≤ 10 cubren los 1,023 términos no constantes de B = 10, un sorteo '
-        'aleatorio de 10 pruebas aún deja un fallo no nulo 2⁻¹⁰ ≈ 0.098%. En cambio, el README '
-        'de 3sum-apsp afirma una rebaja polinomial del exponente de APSP, no revisada aquí.'
+        'Fuerte. El ahorro 2^(Ω(√log n)) de Williams es subpolinomial, conserva el exponente '
+        'cúbico 3 y no fija aceleración concreta en n = 4,096. Incluso en r = 10, que cubre los '
+        '1,023 términos no constantes de B = 10, un sorteo aleatorio deja fallo 2⁻¹⁰ ≈ 0.098%. '
+        'En cambio, arXiv:2610.06783 afirma O(n^2.9995) para APSP (O(n^2.99942) en el README de '
+        '3sum-apsp), no revisado aquí.'
     ),
     'act4_human_ai_es': (
         'Los modelos que proponen pasos de demostración pueden evaluarse paso a paso mientras '
@@ -688,26 +672,25 @@ ES_TRANSLATION = {
         (
             'Etapa 1 (Semianillo Min-Plus y falta de inverso): Formula APSP como (A ⋆ B)_{ij} = '
             'min_k (A_{ik} + B_{kj}). Como min carece de inverso aditivo (min(a, x) = b no tiene '
-            'solución si b > a), las identidades matriciales con resta no aplican directo; en las '
-            '5 ciudades, A→E directo toma 15 min y el desvío de 3 tramos A→C→D→E baja a 8 min.'
+            'solución si b > a), las identidades con resta no aplican. En las 5 ciudades, A→E '
+            'directo toma 15 min y el desvío de 3 tramos A→C→D→E baja a 8 min.'
         ),
         (
-            'Etapa 2 (Polinomios de Razborov–Smolensky sobre F₂): Williams (SIAM J. Comput. '
-            '2018, DOI 10.1137/15M1024524, resumen) usa polinomios sobre F₂ para reducir '
-            'bloques min-plus a productos matriciales rectangulares. En nuestro bloque B = 10, '
-            'r = 5 pruebas de paridad dan grado ≤ 5 (637 de 1,023 términos F₂ no constantes) y '
-            'fallo no nulo 2⁻⁵ = 3.125%.'
+            'Etapa 2 (Polinomios de Razborov–Smolensky sobre F₂): Williams (2018, DOI '
+            '10.1137/15M1024524, resumen) reduce bloques min-plus a productos matriciales '
+            'rectangulares sobre F₂. En nuestro bloque B = 10, r = 5 pruebas dan grado ≤ 5 (637 '
+            'de 1,023 términos F₂ no constantes) y fallo 2⁻⁵ = 3.125%.'
         ),
         (
             'Etapa 3 (Calificación paso a paso): Un modelo de recompensa de proceso califica '
             'cada paso intermedio. Lightman et al. reportan que la supervisión de proceso superó '
-            'a la de resultado final en problemas de MATH (arXiv:2305.20050).'
+            'a la de resultado final en MATH (arXiv:2305.20050).'
         ),
         (
-            'Etapa 4 (Aritmética de cadena de juguete): En n = 4,096, un ciclo cúbico hace '
-            '4,096³ = 6.87 × 10^10 operaciones. En nuestro modelo independiente con tasas '
-            'supuestas 0.99723 y 0.9566, una cadena de L = 20 pasos da 0.99723²⁰ ≈ 94.6% frente '
-            'a 0.9566²⁰ ≈ 41.2% (no son mediciones de Lightman et al.).'
+            'Etapa 4 (Aritmética de cadena de juguete): En n = 4,096, un ciclo cúbico toma '
+            '4,096³ = 6.87 × 10^10 operaciones. Con tasas supuestas 0.99723 y 0.9566, una cadena '
+            'independiente de L = 20 pasos da 0.99723²⁰ ≈ 94.6% frente a 0.9566²⁰ ≈ 41.2% (no '
+            'son mediciones de Lightman et al.).'
         ),
     ],
     'rules_es': [
