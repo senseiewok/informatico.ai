@@ -565,15 +565,9 @@ vec3 renderPulsar(vec3 ro, vec3 rd, float tSec, float theme) {
   return col;
 }
 
-// The ship's sky is nearly all stars: a faint ring where a star at 90 degrees is seen, and a small cross straight ahead.
-vec3 renderShipSky(vec3 rd) {
-  vec3 col = vec3(0.0016, 0.0022, 0.0042);
-  float ahead = dot(rd, vec3(0.0, 0.0, -1.0));
-  float ang = acos(clamp(ahead, -1.0, 1.0));
-  float side = u_pack2.y > 0.5 ? 1.5707963 : acos(clamp(u_pack2.x, 0.0, 1.0));
-  float w = 0.0035;
-  col += vec3(0.95, 0.62, 0.30) * exp(-(ang - side) * (ang - side) / (w * w)) * 0.34;
-  return col;
+// The ship's sky is all stars. The ring and the cross are lines laid over them (see fillGeometryBuffers).
+vec3 renderShipSky() {
+  return vec3(0.0016, 0.0022, 0.0042);
 }
 
 vec3 renderKnot(vec3 ro, vec3 rd) {
@@ -621,7 +615,7 @@ void main() {
   else if (mode < 2.5) col = renderSupernovaSky(ro, rd, tSec, theme);
   else if (mode < 3.5) col = renderLunarCrater(ro, rd, tSec, theme);
   else if (mode < 4.5) col = renderPulsar(ro, rd, tSec, theme);
-  else if (mode < 5.5) col = renderShipSky(rd);
+  else if (mode < 5.5) col = renderShipSky();
   else col = renderKnot(ro, rd);
 
   if (directPass > 0.5) {
@@ -692,7 +686,7 @@ precision highp float;
 in vec4 v_col;
 out vec4 fragColor;
 void main() {
-  fragColor = vec4(v_col.rgb * v_col.a * v_col.a, 1.0);
+  fragColor = vec4(v_col.rgb * v_col.a * v_col.a, v_col.a * v_col.a); // only the ship's sky uses this alpha, to cover stars
 }
 `;
 
@@ -1743,13 +1737,27 @@ export function mountSpaceObservatory(wrap, opts = {}) {
         pushArc(x0, HOP.earthRangeM, HOP.earthHeightM, 16, 0.70, 0.78, 0.90, 0.62);
       }
     } else if (state.mode === 5) {
-      // Straight ahead: a small cross, far away.
       const d = uboData[3];
-      const cx = d * Math.cos(state.pitch) * Math.sin(state.yaw);
-      const cy = d * Math.sin(state.pitch);
-      const cz = d * Math.cos(state.pitch) * Math.cos(state.yaw) - 9.0;
-      lineVerts = pushLine(lineVerts, cx - 0.16, cy, cz, cx + 0.16, cy, cz, 0.95, 0.72, 0.42, 0.7);
-      lineVerts = pushLine(lineVerts, cx, cy - 0.16, cz, cx, cy + 0.16, cz, 0.95, 0.72, 0.42, 0.7);
+      const ex = d * Math.cos(state.pitch) * Math.sin(state.yaw);
+      const ey = d * Math.sin(state.pitch);
+      const ez = d * Math.cos(state.pitch) * Math.cos(state.yaw);
+      // The ring: where a star at 90 degrees is now seen. Three lines a pixel apart, so it reads over crowded stars.
+      const side = uboData[9] > 0.5 ? 0.5 * Math.PI : Math.acos(uboData[8]);
+      const pixel = 1 / (uboData[12] * Math.max(1, Math.min(uboData[0], uboData[1])));
+      for (let k = -1; k <= 1; k++) {
+        const rho = 9 * Math.sin(side + k * pixel);
+        const z = ez - 9 * Math.cos(side + k * pixel);
+        for (let i = 0; i < 128; i++) {
+          const a = (i / 128) * 2 * Math.PI;
+          const b = ((i + 1) / 128) * 2 * Math.PI;
+          lineVerts = pushLine(lineVerts, ex + rho * Math.cos(a), ey + rho * Math.sin(a), z, ex + rho * Math.cos(b), ey + rho * Math.sin(b), z, 0.95, 0.36, 0.06, 1.0);
+        }
+      }
+      // Straight ahead: a small cross, unless the reader is looking back.
+      if (ez > 0) {
+        lineVerts = pushLine(lineVerts, ex - 0.16, ey, ez - 9, ex + 0.16, ey, ez - 9, 0.95, 0.36, 0.06, 1.0);
+        lineVerts = pushLine(lineVerts, ex, ey - 0.16, ez - 9, ex, ey + 0.16, ez - 9, 0.95, 0.36, 0.06, 1.0);
+      }
     } else if (state.mode === 6) {
       // The ruler: a fixed bar of 0.84 fm, the proton's charge radius, measured out from the middle.
       if (state.ruler) {
@@ -1904,7 +1912,9 @@ export function mountSpaceObservatory(wrap, opts = {}) {
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, linePosData, 0, lineVerts * 3);
       gl.bindBuffer(gl.ARRAY_BUFFER, lineColVbo);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, lineColData, 0, lineVerts * 4);
+      if (state.mode === 5) gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); // marks cover the stars instead of adding to them
       gl.drawArrays(gl.LINES, 0, lineVerts);
+      gl.blendFunc(gl.ONE, gl.ONE);
     }
 
     if (instCount > 0) {
@@ -2135,7 +2145,10 @@ export function mountSpaceObservatory(wrap, opts = {}) {
 
   function setState(patch) {
     const was = state.mode;
+    const ruled = state.ruler;
     Object.assign(state, patch);
+    // Each scene, and each setting of the ruler, starts its own story from the beginning, moving or still.
+    if ((state.mode !== was || state.ruler !== ruled) && frozenTime === null) simTime = 0.0;
     if (state.mode !== was) homeCamera();
     if (!wrap.hidden) drawFrame();
   }

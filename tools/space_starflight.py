@@ -419,8 +419,8 @@ KNOWN = ("Known physics", "Física conocida")
 OURS = ("Ours, not reviewed", "Nuestro, sin revisar")
 
 HELD = [
-    (KNOWN, "A ball of light at rest has one fixed ratio of mass to size, 2Gm/(rc²) = 3/7, at every depth. It has no ring where light circles, because that needs a slope of 1 and this one has 1/2.",
-     "Una bola de luz en reposo tiene una razón fija de masa a tamaño, 2Gm/(rc²) = 3/7, a cualquier profundidad. No tiene un anillo donde la luz dé vueltas, porque eso pide una pendiente de 1 y esta tiene 1/2.", "10.1103/PhysRevLett.12.635"),
+    (KNOWN, "One special ball of light at rest has the same ratio of mass to size, 2Gm/(rc²) = 3/7, at every depth. It has no ring where light circles, because that needs a slope of 1 and this one has 1/2.",
+     "Una bola de luz en reposo muy especial tiene la misma razón de masa a tamaño, 2Gm/(rc²) = 3/7, a cualquier profundidad. No tiene un anillo donde la luz dé vueltas, porque eso pide una pendiente de 1 y esta tiene 1/2.", "10.1103/PhysRevLett.12.635"),
     (KNOWN, "A collapsing cloud of light can pass smoothly through the point where it falls at the speed of sound (y = 3).",
      "Una nube de luz que colapsa puede pasar sin saltos por el punto donde cae a la velocidad del sonido (y = 3).", "10.1103/PhysRevLett.72.1782"),
     (KNOWN, "Any other ball of light at rest settles toward that shape in ripples as you move outward, λ = (−3 ± i√47)/4. One full ripple spans a factor of 39.0947 in distance.",
@@ -431,13 +431,13 @@ HELD = [
 
 FAILED = [
     (("Neutron stars held up by crowded matter alone", "Estrellas de neutrones sostenidas solo por materia amontonada"),
-     ("A star of 1.4 suns must be 11.5 to 13.9 km in radius, the range measured for one pulsar", "Una estrella de 1.4 soles debe medir de 11.5 a 13.9 km de radio, el rango medido en un pulsar"),
+     ("A star of 1.4 suns should be about 11.5 to 13.9 km in radius, the 68% range for one pulsar of about 1.34 suns", "Una estrella de 1.4 soles debería medir de unos 11.5 a 13.9 km de radio, el rango del 68% para un pulsar de unos 1.34 soles"),
      ("Too big: 15.3 to 18.8 km", "Demasiado grande: de 15.3 a 18.8 km"), "10.3847/2041-8213/ab481c"),
     (("The same stars with a softer push, at the top of the range heavy-ion collisions allow", "Las mismas estrellas con un empuje más suave, en lo más alto que permiten los choques de iones pesados"),
      ("Must hold up 2.01 suns, like a pulsar we can see", "Debe sostener 2.01 soles, como un pulsar que podemos ver"),
      ("Gives way at 1.74 suns", "Cede a los 1.74 soles"), "10.1126/science.1078070 10.1126/science.1233232"),
     (("A second, long-range voice of gravity", "Una segunda voz de la gravedad, de largo alcance"),
-     ("Must stay silent up to 1.6 suns, the heavier star in the first merger we heard", "Debe callar hasta 1.6 soles, la estrella más pesada del primer choque que oímos"),
+     ("We asked for silence up to 1.6 suns, the top of the range for the heavier star in the first neutron-star merger heard in gravitational waves", "Pedimos silencio hasta 1.6 soles, lo más alto del rango para la estrella más pesada del primer choque de estrellas de neutrones oído en ondas gravitacionales"),
      ("Wakes at 1.43 to 1.51 suns", "Despierta entre 1.43 y 1.51 soles"), "10.1103/PhysRevLett.119.161101"),
     (("How strong that voice would be", "Qué tan fuerte sería esa voz"),
      ("At most about 0.006, from pulsar timing", "Cuando mucho 0.006, por el ritmo de los pulsares"),
