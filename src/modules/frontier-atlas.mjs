@@ -1122,7 +1122,7 @@ export async function initFrontierAtlas(scope = document) {
   const svg = svgEl("svg", {
     id: "fa-atlas-svg",
     class: "fa-svg",
-    viewBox: "0 0 960 880",
+    viewBox: "0 0 960 912",
     role: "region",
     "aria-label": t.svgAriaTerritories,
   });

@@ -190,7 +190,7 @@ class SpaceSectionTests(unittest.TestCase):
         s6 = next(r for r in ev["sentences"] if r["id"] == "s6")
         self.assertIn("Space and Cosmos", s6["sentence_en"])
         self.assertIn("Espacio y Cosmos", s6["sentence_es"])
-        self.assertEqual(s6["value"], "127")
+        self.assertEqual(s6["value"], "128")
 
         # 4. Contents dialog includes S.01 for search & reading memory
         cover_en = (SRC / "index.html").read_text(encoding="utf-8")
@@ -215,10 +215,10 @@ class SpaceSectionTests(unittest.TestCase):
         self.assertGreaterEqual(hub_en.count("<picture><source type=\"image/avif\""), 4)
         self.assertGreaterEqual(hub_es.count("<picture><source type=\"image/avif\""), 4)
 
-        # 7. check_folio_citations audits S.01 & S.02 (85 essays total)
+        # 7. check_folio_citations audits S.01, S.02 & S.03 (86 essays total)
         import check_folio_citations as cfc  # noqa: E402
         ids = {f.get("id") for f in cfc.load_informatico_folios()}
-        self.assertTrue({"S.01", "S.02"}.issubset(ids))
+        self.assertTrue({"S.01", "S.02", "S.03"}.issubset(ids))
 
     def test_webgl2_observatory_csp_sim_data_and_dormant_film_card(self) -> None:
         # 1. Zero .bin / .f32 binary sidecar files under src/
@@ -342,17 +342,20 @@ class SpaceSectionTests(unittest.TestCase):
         # 7. Bilingual /es-mx/space/ film poster labels (frontier physics & particle simulations)
         hub_en = (SRC / "space" / "index.html").read_text(encoding="utf-8")
         hub_es = (SRC / "es-mx" / "space" / "index.html").read_text(encoding="utf-8")
-        for es_tok in (">nudo<", ">300 mil<", ">1,309<", ">12 km<", ">fm<", "nube quark", ">~tP*<", "Lo que Sobrevive al Fuego"):
+        for es_tok in (">base lunar<", ">burbuja<", ">99.4% c<", ">cielo<", ">halo oscuro<", ">12 km<", ">protón<", ">espiral<", ">UNA PELÍCULA EN SIETE PARADAS<", "Lo que Sobrevive al Fuego"):
             self.assertIn(es_tok, hub_es, es_tok)
         self.assertNotIn("67 million", hub_en.lower())
         self.assertNotIn("67 millones", hub_es.lower())
         self.assertIn("What Survives the Fire", hub_en)
-        self.assertIn("quark cloud", hub_en)
+        self.assertIn(">A FILM IN SEVEN STOPS<", hub_en)
         film_en_sec = hub_en.split('<section class="tp-space-film"', 1)[1].split("</section>", 1)[0]
+        for stop in ("Moon", "rocket", "99.4%", "made up"):
+            self.assertIn(stop, film_en_sec, stop)
+        self.assertNotIn("18,000,000", film_en_sec)  # no run in this repository shows that count
         self.assertNotIn("lunar rim", film_en_sec.lower())
         self.assertNotIn("rover", film_en_sec.lower())
 
-        # 8. Every relative ./ and ../ href/src across all 6 Space HTML pages resolves inside src/
+        # 8. Every relative ./ and ../ href/src across all 8 Space HTML pages resolves inside src/
         from html.parser import HTMLParser
 
         class _RelRefParser(HTMLParser):
@@ -373,6 +376,8 @@ class SpaceSectionTests(unittest.TestCase):
             SRC / "es-mx" / "space" / space_builder.MONOGRAPH_SLUG / "index.html",
             SRC / "space" / space_builder.LUNAR_SLUG / "index.html",
             SRC / "es-mx" / "space" / space_builder.LUNAR_SLUG / "index.html",
+            SRC / "space" / "relativistic-starflight-starbow-metric-shells" / "index.html",
+            SRC / "es-mx" / "space" / "relativistic-starflight-starbow-metric-shells" / "index.html",
         ]
         for page in space_pages:
             parser = _RelRefParser()
@@ -383,6 +388,48 @@ class SpaceSectionTests(unittest.TestCase):
                 resolved = (page.parent / clean).resolve()
                 self.assertTrue(resolved.is_relative_to(src_root), f"{page}: {attr}={val!r} escapes src/ -> {resolved}")
                 self.assertTrue(resolved.exists(), f"{page}: {attr}={val!r} missing -> {resolved}")
+
+    def test_s03_verifier_js_parity_and_record(self) -> None:
+        import math
+        from space_starflight import STARFLIGHT_CITES, STARFLIGHT_SLUG
+        verifier = ROOT / "skills" / "space" / STARFLIGHT_SLUG / "verify_space_relativistic_starflight_starbow_metric_shells.py"
+        run = lambda *a: subprocess.run([sys.executable, "-X", "utf8", str(verifier), *a], capture_output=True, text=True, encoding="utf-8", timeout=30)
+        clean, broken = run(), run("--planted-defect")
+        self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+        ok = json.loads(clean.stdout)
+        self.assertEqual((ok["status"], ok["gain_ahead"], ok["side_star_deg"]), ("PASS", 18.23, 6.28))
+        self.assertEqual((broken.returncode, json.loads(broken.stdout)["status"]), (1, "FAIL"))
+        for lang in ("", "es-mx/"):
+            html = (SRC / lang / "space" / STARFLIGHT_SLUG / "index.html").read_text(encoding="utf-8")
+            for cite in STARFLIGHT_CITES:
+                doi = re.search(r"10\.\d{4,9}/\S+", cite[2])
+                if doi:
+                    self.assertIn("https://doi.org/" + doi.group(0).rstrip(").,;"), html)
+            self.assertNotIn("18.257", html)
+            hub = (SRC / lang / "space" / "index.html").read_text(encoding="utf-8")
+            record = hub.split('id="space-falsification-ledger"', 1)[1].split("</section>", 1)[0]
+            for doi in ("10.1126/science.1078070", "10.1126/science.1233232", "10.1088/1361-6382/ac69a3", "10.1088/1475-7516/2019/03/013"):
+                self.assertIn("https://doi.org/" + doi, record)
+        for page_rel, cells in (("space", ("28.3", "3.5", "1.1", "18.2")), ("es-mx/space", ("28.3", "3.5", "1.1", "18.2"))):
+            table = (SRC / page_rel / STARFLIGHT_SLUG / "index.html").read_text(encoding="utf-8")
+            for cell in cells:
+                self.assertIn(f"<td>{cell}</td>", table)
+        if shutil.which("node") is None:
+            self.skipTest("needs node for the JavaScript half")
+        uri = (SRC / "modules" / "playgrounds-space.mjs").resolve().as_uri()
+        out = subprocess.run(["node", "--input-type=module", "-e", f"""import * as p from {json.dumps(uri)};
+          const b = p.STAR_BETA_MAX; console.log(JSON.stringify([-1,-0.5,0,0.5,1].map(c => [c, p.shipCos(c,b), p.shipShift(c,b), p.bubbleShift(c,b), p.visibleGain(5800, p.shipShift(c,b))]).concat([[p.betaFromSlider(0), p.betaFromSlider(100)]])));"""],
+                             capture_output=True, text=True, encoding="utf-8", check=True, timeout=30).stdout
+        *rows, ends = json.loads(out)
+        b = 0.994
+        for c, seen, shift, bubble, gain in rows:
+            self.assertAlmostEqual(seen, (c + b) / (1 + b * c), places=12)
+            self.assertAlmostEqual(shift, (1 + b * c) / math.sqrt(1 - b * b), places=9)
+            self.assertAlmostEqual(bubble, 1 + b * c, places=12)
+            want = math.expm1(26160 / 5800) / math.expm1(min(700, 26160 / (shift * 5800))) / shift**2
+            self.assertAlmostEqual(gain / want, 1, places=6)
+        self.assertEqual(ends[0], 0)
+        self.assertAlmostEqual(ends[1], b, places=12)
 
     def test_s02_lunar_verifier_js_parity_and_cad_kit(self) -> None:
         import hashlib

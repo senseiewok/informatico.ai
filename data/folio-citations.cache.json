@@ -1931,9 +1931,17 @@
     "fetched": "2026-11-10",
     "first_author": "Planck Collaboration",
     "found": true,
-    "journal": "Astronomy &amp; Astrophysics",
+    "journal": "Astronomy & Astrophysics",
     "title": "<i>Planck</i>\n                    2018 results",
     "year": 2020
+  },
+  "doi:10.1051/0004-6361:20078287": {
+    "fetched": "2027-01-01",
+    "first_author": "Chavanis",
+    "found": true,
+    "journal": "Astronomy & Astrophysics",
+    "title": "Relativistic stars with a linear equation of state: analogy with classical isothermal spheres and black holes",
+    "year": 2008
   },
   "doi:10.1051/epjconf/201714302080": {
     "fetched": "2026-11-14",
@@ -2511,6 +2519,14 @@
     "title": "Stochastic thermodynamics, fluctuation theorems and molecular machines",
     "year": 2012
   },
+  "doi:10.1088/0264-9381/11/5/001": {
+    "fetched": "2027-01-01",
+    "first_author": "Alcubierre",
+    "found": true,
+    "journal": "Classical and Quantum Gravity",
+    "title": "The warp drive: hyper-fast travel within general relativity",
+    "year": 1994
+  },
   "doi:10.1088/0264-9381/15/9/028": {
     "fetched": "2027-01-01",
     "first_author": "Goliath",
@@ -2518,6 +2534,14 @@
     "journal": "Classical and Quantum Gravity",
     "title": "Timelike self-similar spherically symmetric perfect-fluid models",
     "year": 1998
+  },
+  "doi:10.1088/0264-9381/16/12/313": {
+    "fetched": "2027-01-01",
+    "first_author": "Clark",
+    "found": true,
+    "journal": "Classical and Quantum Gravity",
+    "title": "Null geodesics in the Alcubierre warp-drive spacetime: the view from the bridge",
+    "year": 1999
   },
   "doi:10.1088/0959-5309/58/1/305": {
     "fetched": "2026-11-21",
@@ -2527,6 +2551,14 @@
     "title": "A modified Helmholtz line-element in brightness-colour space",
     "year": 1946
   },
+  "doi:10.1088/1361-6382/abdf6e": {
+    "fetched": "2027-01-01",
+    "first_author": "Bobrick",
+    "found": true,
+    "journal": "Classical and Quantum Gravity",
+    "title": "Introducing physical warp drives",
+    "year": 2021
+  },
   "doi:10.1088/1361-6382/abebf2": {
     "fetched": "2026-11-09",
     "first_author": "Lee",
@@ -2534,6 +2566,22 @@
     "journal": "Classical and Quantum Gravity",
     "title": "The Fourier–Bessel expansion: application to experimental probes of gravity and feeble short-range interactions",
     "year": 2021
+  },
+  "doi:10.1088/1361-6382/ac69a3": {
+    "fetched": "2027-01-01",
+    "first_author": "Zhao",
+    "found": true,
+    "journal": "Classical and Quantum Gravity",
+    "title": "Closing a spontaneous-scalarization window with binary pulsars",
+    "year": 2022
+  },
+  "doi:10.1088/1361-6382/ad26aa": {
+    "fetched": "2027-01-01",
+    "first_author": "Fuchs",
+    "found": true,
+    "journal": "Classical and Quantum Gravity",
+    "title": "Constant velocity physical warp drive solution",
+    "year": 2024
   },
   "doi:10.1088/1361-6382/ae6f62": {
     "fetched": "2026-11-09",
@@ -2574,6 +2622,14 @@
     "journal": "New Journal of Physics",
     "title": "Decoherence effects in non-classicality tests of gravity",
     "year": 2021
+  },
+  "doi:10.1088/1475-7516/2019/03/013": {
+    "fetched": "2027-01-01",
+    "first_author": "Rezaei",
+    "found": true,
+    "journal": "Journal of Cosmology and Astroparticle Physics",
+    "title": "Ferromagnetic neutron stars in scalar-tensor theories of gravity",
+    "year": 2019
   },
   "doi:10.1088/1742-5468/2004/06/p06002": {
     "fetched": "2026-11-10",
@@ -3087,6 +3143,14 @@
     "title": "Tests of General Relativity with GW150914",
     "year": 2016
   },
+  "doi:10.1103/physrevlett.119.161101": {
+    "fetched": "2027-01-01",
+    "first_author": "Abbott",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral",
+    "year": 2017
+  },
   "doi:10.1103/physrevlett.119.240401": {
     "fetched": "2026-11-09",
     "first_author": "Bose",
@@ -3102,6 +3166,14 @@
     "journal": "Physical Review Letters",
     "title": "Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity",
     "year": 2017
+  },
+  "doi:10.1103/physrevlett.12.635": {
+    "fetched": "2027-01-01",
+    "first_author": "Misner",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "High-Density Behavior and Dynamical Stability of Neutron Star Models",
+    "year": 1964
   },
   "doi:10.1103/physrevlett.123.111102": {
     "fetched": "2026-11-10",
@@ -3374,6 +3446,14 @@
     "journal": "Physical Review Letters",
     "title": "Efficient Monte Carlo Algorithm and High-Precision Results for Percolation",
     "year": 2000
+  },
+  "doi:10.1103/physrevlett.86.18": {
+    "fetched": "2027-01-01",
+    "first_author": "Takahashi",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "Three-Quark Potential in SU(3) Lattice QCD",
+    "year": 2001
   },
   "doi:10.1103/physrevlett.90.160401": {
     "fetched": "2026-11-09",
@@ -3759,6 +3839,14 @@
     "title": "Comparing the Buckling Strength of Spherical Shells With Dimpled Versus Bumpy Defects",
     "year": 2023
   },
+  "doi:10.1119/1.11834": {
+    "fetched": "2027-01-01",
+    "first_author": "McKinley",
+    "found": true,
+    "journal": "American Journal of Physics",
+    "title": "In search of the ’’starbow’’: The appearance of the starfield from a relativistic spaceship",
+    "year": 1979
+  },
   "doi:10.1119/1.16590": {
     "fetched": "2026-11-21",
     "first_author": "Billah",
@@ -3911,6 +3999,14 @@
     "title": "Phototransduction by Retinal Ganglion Cells That Set the Circadian Clock",
     "year": 2002
   },
+  "doi:10.1126/science.1078070": {
+    "fetched": "2027-01-01",
+    "first_author": "Danielewicz",
+    "found": true,
+    "journal": "Science",
+    "title": "Determination of the Equation of State of Dense Matter",
+    "year": 2002
+  },
   "doi:10.1126/science.1192720": {
     "fetched": "2026-11-08",
     "first_author": "Chou",
@@ -3949,6 +4045,14 @@
     "found": true,
     "journal": "Science",
     "title": "Minimal \"Self\" Peptides That Inhibit Phagocytic Clearance and Enhance Delivery of Nanoparticles",
+    "year": 2013
+  },
+  "doi:10.1126/science.1233232": {
+    "fetched": "2027-01-01",
+    "first_author": "Antoniadis",
+    "found": true,
+    "journal": "Science",
+    "title": "A Massive Pulsar in a Compact Relativistic Binary",
     "year": 2013
   },
   "doi:10.1126/science.159.3821.1319": {
@@ -4815,6 +4919,14 @@
     "title": "Does an Armor Layer Control Clear-Water Scour at Cylindrical Bridge Piers? A Comprehensive Experimental Assessment under Steady and Unsteady Flow Conditions",
     "year": 2026
   },
+  "doi:10.2514/3.8632": {
+    "fetched": "2027-01-01",
+    "first_author": "Forward",
+    "found": true,
+    "journal": "Journal of Spacecraft and Rockets",
+    "title": "Roundtrip interstellar travel using laser-pushed lightsails",
+    "year": 1984
+  },
   "doi:10.2749/101686611x13049248220564": {
     "fetched": "2026-11-21",
     "first_author": "Garlock",
@@ -4950,6 +5062,14 @@
     "journal": "Behavior Research Methods",
     "title": "Creating physically accurate visual stimuli for free: Spectral rendering with RADIANCE",
     "year": 2008
+  },
+  "doi:10.3847/2041-8213/ab481c": {
+    "fetched": "2027-01-01",
+    "first_author": "Riley",
+    "found": true,
+    "journal": "The Astrophysical Journal Letters",
+    "title": "A NICER View of PSR J0030+0451: Millisecond Pulsar Parameter Estimation",
+    "year": 2019
   },
   "doi:10.3989/ic.10.040": {
     "fetched": "2026-11-21",

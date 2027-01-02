@@ -61,7 +61,7 @@ class StaticTests(unittest.TestCase):
         self.assertIn("export const PARTICLES_DESKTOP = 32768;", OBS)
         self.assertIn("export const PARTICLES_COMPACT = 8192;", OBS)
         self.assertIn("gl_InstanceID", OBS)
-        fill = OBS[OBS.index("  function fillGeometryBuffers"):OBS.index("  function smooth(")]
+        fill = OBS[OBS.index("  function fillGeometryBuffers"):OBS.index("  function haloPhase(")]
         draw = OBS[OBS.index("  function drawFrame()"):OBS.index("  function stopLoop()")]
         for name, block in (("fill", fill), ("draw", draw)):
             self.assertNotRegex(block, r"\bnew \w+|\.subarray\(|\.slice\(|\.map\(|= \[|return \{|of \[", name)
@@ -82,14 +82,60 @@ class StaticTests(unittest.TestCase):
 
     def test_every_scene_button_has_a_caption_and_a_camera(self) -> None:
         caps = OBS[OBS.index("const HERO_CAPTIONS = ["):OBS.index("];", OBS.index("const HERO_CAPTIONS = ["))]
-        self.assertEqual((caps.count("    en: "), caps.count("    es: ")), (5, 5))
+        self.assertEqual((caps.count("    en: "), caps.count("    es: ")), (7, 7))
         cams = OBS[OBS.index("const SCENE_VIEW = ["):OBS.index("];", OBS.index("const SCENE_VIEW = ["))]
-        self.assertEqual(cams.count("zoom:"), 5)
+        self.assertEqual(cams.count("zoom:"), 7)
         for lang in LANGS:
-            self.assertEqual(re.findall(r'data-space-scene="(\d)"', page(lang + "space")), list("01234"))
+            self.assertEqual(re.findall(r'data-space-scene="(\d)"', page(lang + "space")), list("0461235"))  # look inside, look out, travel
 
 
 class PhysicsTests(unittest.TestCase):
+    def test_near_light_sky_uses_the_article_formulas(self) -> None:
+        b = 0.994
+        self.assertAlmostEqual(math.degrees(math.acos(b)), 6.28, places=2)  # a star at the side
+        self.assertAlmostEqual(math.sqrt((1 + b) / (1 - b)), 18.230, places=3)
+        for text in ("6.3° from ahead at top speed", "no rainbow forms", "a 6.3° del frente", "no se forma un arcoíris"):
+            self.assertIn(text, OBS)
+        self.assertNotIn("18.257", OBS)
+        # The shader's own lines: where a star is seen, its shift, the shrunken image, and a camera stop for the ship only.
+        for line in ("delta = (1.0 + beta * cs) / sqrt(1.0 - beta * beta);", "seen = (cs + beta) / (1.0 + beta * cs);", "sky = 1.0 / (delta * delta);",
+                     "{ delta = 1.0 + beta * cs; seen = cs; sky = 1.0; }", "float stop = u_pack2.y > 0.5 ? 2.6 :"):
+            self.assertIn(line, OBS)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_scene_clocks(self) -> None:
+        """At time zero (all a reader with reduced motion sees) the sky is at top speed and an unruled knot is small."""
+        uri = (SRC / "modules" / "space-observatory.mjs").resolve().as_uri()
+        js = (f'import {{ skyBetaAt as b, knotSizeAt as k }} from "{uri}"; const t = [...Array(300).keys()].map((i) => i / 10);'
+              "console.log(JSON.stringify([b(0), Math.min(...t.map(b)), Math.max(...t.map(b)), k(0, false, true), k(0, true, true), Math.min(...t.map((x) => k(x, false, false)))]));")
+        out = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        start, low, high, still, ruled, small = json.loads(out)
+        self.assertAlmostEqual(start, 0.994, places=9)
+        self.assertAlmostEqual(high, 0.994, places=9)
+        self.assertLess(low, 0.01)
+        self.assertLess(still, 0.5)
+        self.assertAlmostEqual(ruled, 1.0, places=9)
+        self.assertLess(small, 0.15)
+
+    def test_knot_needs_its_ruler(self) -> None:
+        """Derrick 1964: E(L) = L E2 + E4/L has its lowest point at sqrt(E4/E2); without E4 it has none."""
+        for lang in LANGS:
+            plate = re.search(r'<svg[^>]*data-space-plate="6"[\s\S]*?</svg>', page(lang + "space"))[0]
+            on, off = (re.search(rf'<g data-ruler-state="{state}"[\s\S]*?</g>', plate)[0] for state in ("on", "off"))
+            curve = lambda g: [tuple(map(float, xy.split(","))) for xy in re.search(r'd="M([^"]+)" class="tp-space-svg-curve"|class="tp-space-svg-curve" d="M([^"]+)"', g)[1].split(" L")]
+            dot = re.search(r'<circle cx="([\d.]+)" cy="([\d.]+)"', on)
+            low = max(curve(on), key=lambda xy: xy[1])  # y grows downward, so the largest y is the lowest energy
+            self.assertAlmostEqual(low[0], float(dot[1]), delta=4)
+            self.assertAlmostEqual(low[1], float(dot[2]), delta=1)
+            bare = curve(off)
+            self.assertEqual(max(bare, key=lambda xy: xy[1]), bare[0])  # without the ruler the lowest point is size zero
+        for lang in LANGS:
+            html = page(lang + "space")
+            self.assertEqual(html.count("data-space-ruler"), 1)
+            self.assertEqual(len(re.findall(r'data-ruler-state="(?:on|off)"', html)), 2)
+        self.assertIn("Nobody has shown that a proton is a knot", OBS)
+        self.assertIn("Nadie ha demostrado que un protón sea un nudo", OBS)
+
     def test_ring_spacing(self) -> None:
         self.assertAlmostEqual(math.exp(4 * math.pi / math.sqrt(47)), 6.2526, places=4)
         self.assertIn("/ 1.7139137;", OBS)
@@ -284,13 +330,13 @@ class BrowserTests(unittest.TestCase):
           const p = new Uint8Array(4 * c.width * c.height); gl.readPixels(0, 0, c.width, c.height, gl.RGBA, gl.UNSIGNED_BYTE, p);
           let lit = 0; for (let i = 0; i < p.length; i += 4) lit += p[i] + p[i + 1] + p[i + 2] > 120; return [lit, gl.getError()]; }"""
         seen = []
-        for mode in range(5):
+        for mode in range(7):
             # Click and read in one task: the drawing buffer is cleared once the frame is shown.
             lit, err = pg.evaluate(f"""() => {{ document.querySelector('[data-space-scene="{mode}"]').click(); return ({read})(); }}""")
             self.assertEqual(err, 0, mode)
             self.assertGreater(lit, 400, mode)
             seen.append(lit)
-        self.assertEqual(len(set(seen)), 5, seen)
+        self.assertEqual(len(set(seen)), 7, seen)
         back = pg.evaluate("""() => new Promise((ok) => { const c = document.querySelector('.tp-space-gl-canvas');
           const x = c.getContext('webgl2').getExtension('WEBGL_lose_context');
           c.addEventListener('webglcontextrestored', () => setTimeout(() => ok(!c.getContext('webgl2').isContextLost()), 50));

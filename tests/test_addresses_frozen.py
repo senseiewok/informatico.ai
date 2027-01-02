@@ -18,7 +18,8 @@ ADDED_LATER = ("/specials/", "/es-mx/specials/",
                "/essays/humid-air-cools-wet-cloth/", "/es-mx/essays/humid-air-cools-wet-cloth/",
                "/space/", "/es-mx/space/",
                "/space/radiation-collapse-spiral-ladder/", "/es-mx/space/radiation-collapse-spiral-ladder/",
-               "/space/lunar-base-oxygen-vaults-mobility/", "/es-mx/space/lunar-base-oxygen-vaults-mobility/")  # add here and to the list
+               "/space/lunar-base-oxygen-vaults-mobility/", "/es-mx/space/lunar-base-oxygen-vaults-mobility/",
+               "/space/relativistic-starflight-starbow-metric-shells/", "/es-mx/space/relativistic-starflight-starbow-metric-shells/")  # add here and to the list
 # Pages that pull requests in other projects link to, spelled out so an edit to the list cannot lose them.
 LINKED_FROM_OUTSIDE = ("essays/bigger-cooler-cools-less", "essays/satellite-that-never-set", "essays/air-pressure-rises-as-you-climb")
 

@@ -77,7 +77,7 @@ class AntiChimeraAndCitationGateTests(unittest.TestCase):
 
     def test_folio_citation_checker_passes_all_60_folios(self) -> None:
         folios = check_folio_citations.load_informatico_folios()
-        self.assertEqual(len(folios), 85)  # 69 pillar + 6 bounty + 8 toolchain + 2 space (+S.01, +S.02)
+        self.assertEqual(len(folios), 86)  # 69 pillar + 6 bounty + 8 toolchain + 3 space (+S.01, +S.02, +S.03)
         findings = check_folio_citations.check(folios)
         self.assertEqual(findings, [])
 

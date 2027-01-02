@@ -31,6 +31,7 @@ function initSpaceStages(scope) {
   const stages = [...scope.querySelectorAll("[data-space-hero-stage]")];
   if (stages.some((s) => !s.hasAttribute("data-space-lazy"))) {
     loadSpace(scope).catch(() => {});
+    import("./space-record.mjs").then((r) => r.initSpaceRecord(scope)).catch(() => {});
     return;
   }
   stages.forEach((stage) => {

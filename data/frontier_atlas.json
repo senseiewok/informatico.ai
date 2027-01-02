@@ -3162,6 +3162,71 @@
       "ty": 808,
       "qx": 208,
       "qy": 236
+    },
+    {
+      "id": "s03",
+      "code": "S.03",
+      "domain": "physics",
+      "x": 332,
+      "y": 236,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "The Rainbow a Starship Would Not See",
+      "title_es": "El arcoíris que una nave no vería",
+      "short_en": "Starbow?",
+      "short_es": "¿Starbow?",
+      "summary_en": "Computes how the stars crowd ahead and change color at 99.4% of light speed, why no rainbow forms, and how different the view from a warp bubble on paper would be.",
+      "summary_es": "Calcula cómo las estrellas se juntan al frente y cambian de color al 99.4% de la velocidad de la luz, por qué no se forma un arcoíris y qué distinta sería la vista desde una burbuja en papel.",
+      "href": "space/relativistic-starflight-starbow-metric-shells/",
+      "primary_doi": "10.1119/1.11834",
+      "source_ref": "McKinley & Doherty (1979) · Am. J. Phys.",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1119/1.11834"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/space/relativistic-starflight-starbow-metric-shells/verify_space_relativistic_starflight_starbow_metric_shells.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 30,
+        "checker_coverage": 80,
+        "note_en": "Star angles and color shift are checked two ways in code; the bubble result has no outside review.",
+        "note_es": "Los ángulos y el cambio de color se comprueban de dos maneras en código; el resultado de la burbuja no tiene revisión externa."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Drop the denominator of the star-angle formula",
+        "title_es": "Quitar el denominador de la fórmula del ángulo",
+        "shallow_claim_en": "A star's angle near light speed can be found by adding the ship's speed to the cosine.",
+        "shallow_claim_es": "El ángulo de una estrella casi a la velocidad de la luz se obtiene sumando la velocidad de la nave al coseno.",
+        "defect_kind": "missing 1 + beta cos(theta)",
+        "verifier_catches_en": "The broken formula disagrees with a step-by-step boost by up to 0.990 in the cosine, and the program exits with an error.",
+        "verifier_catches_es": "La fórmula rota difiere de un impulso paso a paso hasta en 0.990 en el coseno, y el programa termina con error.",
+        "cli_command": "python skills/space/relativistic-starflight-starbow-metric-shells/verify_space_relativistic_starflight_starbow_metric_shells.py --planted-defect"
+      },
+      "waits_on": "THEORY",
+      "barrier_en": "Nobody knows how to make a warp bubble or set one moving, and our result on its view is unreviewed.",
+      "barrier_es": "Nadie sabe cómo hacer una burbuja de curvatura ni ponerla en marcha, y nuestro resultado sobre su vista no está revisado.",
+      "failures": [
+        {
+          "label_en": "The starbow",
+          "label_es": "El starbow",
+          "detail_en": "A popular idea promised a ring of rainbow color; the 1979 calculation found none.",
+          "detail_es": "Una idea popular prometía un anillo con colores de arcoíris; el cálculo de 1979 no encontró ninguno."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 728,
+      "ty": 856,
+      "qx": 530,
+      "qy": 330
     }
   ],
   "edges": [
@@ -3710,7 +3775,7 @@
       "x": 16,
       "y": 336,
       "w": 302,
-      "h": 530,
+      "h": 562,
       "tone": "geometry",
       "glyph": "fa-glyph-geometry"
     },
@@ -3722,7 +3787,7 @@
       "x": 326,
       "y": 336,
       "w": 308,
-      "h": 530,
+      "h": 562,
       "tone": "analysis",
       "glyph": "fa-glyph-analysis"
     },
@@ -3734,7 +3799,7 @@
       "x": 642,
       "y": 282,
       "w": 302,
-      "h": 584,
+      "h": 616,
       "tone": "gravity",
       "glyph": "fa-glyph-gravity"
     }
