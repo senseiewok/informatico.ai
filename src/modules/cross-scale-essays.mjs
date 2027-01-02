@@ -5229,6 +5229,203 @@ function initWetBulbCurves(root) {
   render();
 }
 
+function airPropsWcLab(tempC) {
+  const tk = tempC + 273.15;
+  const k = 0.0241 + 7.5e-5 * tempC;
+  const mu = 1.716e-5 * Math.pow(tk / 273.15, 1.5) * (273.15 + 110.4) / (tk + 110.4);
+  const rho = 101325.0 / (287.058 * tk);
+  return { k, nu: mu / rho, pr: 0.71 };
+}
+
+function assertWcLabInputs(tempC, windMs) {
+  if (!Number.isFinite(tempC) || tempC < -60 || tempC > 35) throw new RangeError("tempC out of range");
+  if (!Number.isFinite(windMs) || windMs < 0 || windMs > 150) throw new RangeError("windMs out of range");
+}
+
+function skinTempCylinderLabRaw(tempC, v10Ms, rTissue = 0.091, tCore = 38.0, vWalk = 1.34) {
+  const vFace = vWalk + (2.0 / 3.0) * v10Ms;
+  const angleFactor = 1.0 - Math.pow(50.0 / 90.0, 3);
+  const sigma = 5.670374419e-8;
+  let ts = 0.5 * (tCore + tempC);
+  for (let i = 0; i < 50; i += 1) {
+    const tf = 0.5 * (ts + tempC);
+    const { k, nu, pr } = airPropsWcLab(tf);
+    const re = (Math.max(vFace, 1e-6) * 0.18) / nu;
+    const hc = 1.14 * (k / 0.18) * Math.sqrt(re) * Math.pow(pr, 0.4) * angleFactor;
+    const tsk = ts + 273.15;
+    const tak = tempC + 273.15;
+    const hr = 0.98 * sigma * (tsk * tsk + tak * tak) * (tsk + tak);
+    const rExt = 1.0 / (hc + hr);
+    ts = tCore - (rTissue / (rTissue + rExt)) * (tCore - tempC);
+  }
+  return ts;
+}
+
+export function wcetCylinderLab(tempC, v10Ms, rTissue = 0.091, tCore = 38.0, vWalk = 1.34) {
+  assertWcLabInputs(tempC, v10Ms);
+  if (v10Ms === 0.0) return tempC;
+  const targetTs = skinTempCylinderLabRaw(tempC, v10Ms, rTissue, tCore, vWalk);
+  let lo = -160.0;
+  let hi = tCore;
+  for (let i = 0; i < 70; i += 1) {
+    const mid = 0.5 * (lo + hi);
+    if (skinTempCylinderLabRaw(mid, 0.0, rTissue, tCore, vWalk) < targetTs) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+const SIPLE_K0_LAB = 10.0 * Math.sqrt(1.78816) + 10.45 - 1.78816;
+
+export function wcetSipleLab(tempC, windMs) {
+  assertWcLabInputs(tempC, windMs);
+  const k = 10.0 * Math.sqrt(windMs) + 10.45 - windMs;
+  return 33.0 - (k / SIPLE_K0_LAB) * (33.0 - tempC);
+}
+
+export function wcetNwsLab(tempC, v10Ms, clamped = true) {
+  assertWcLabInputs(tempC, v10Ms);
+  const vKmh = v10Ms * 3.6;
+  if (clamped && vKmh < 4.8) return tempC;
+  const vp = Math.pow(vKmh, 0.16);
+  return 13.12 + 0.6215 * tempC - 11.37 * vp + 0.3965 * tempC * vp;
+}
+
+function initWindChillCurves(root) {
+  const tInput = root.querySelector('[data-cs-input="temp"]');
+  const wInput = root.querySelector('[data-cs-input="wind"]');
+  const clampBtn = root.querySelector("[data-wc-clamp]");
+  const cylCurve = root.querySelector("[data-wc-cyl-curve]");
+  const nwsCurve = root.querySelector("[data-wc-nws-curve]");
+  const sipCurve = root.querySelector("[data-wc-siple-curve]");
+  const airLine = root.querySelector("[data-wc-air-line]");
+  const airLabel = root.querySelector("[data-wc-air-label]");
+  const ymaxEl = root.querySelector("[data-wc-ymax]");
+  const yminEl = root.querySelector("[data-wc-ymin]");
+  const vLine = root.querySelector("[data-wc-v-line]");
+  const cylDot = root.querySelector("[data-wc-cyl-dot]");
+  const sipDot = root.querySelector("[data-wc-siple-dot]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const setRead = (k, v) => {
+    const el = root.querySelector(`[data-cs-read="${k}"]`);
+    if (el) el.textContent = v;
+  };
+  let clamped = true;
+
+  function render() {
+    const isEs = document.documentElement.lang.toLowerCase().startsWith("es");
+    const T = parseFloat(tInput?.value ?? "-20");
+    const v = parseFloat(wInput?.value ?? "36");
+    const vSamples = [0.0, 0.5, 1.0, 1.33, 1.34, 2.0];
+    for (let x = 3; x <= 55; x += 1) vSamples.push(x);
+
+    const cylPts = [];
+    const nwsPts = [];
+    const sipPts = [];
+    let yMin = Infinity;
+    let yMax = -Infinity;
+    for (const vv of vSamples) {
+      const vc = wcetCylinderLab(T, vv);
+      const vn = wcetNwsLab(T, vv, clamped);
+      const vs = wcetSipleLab(T, vv);
+      cylPts.push([vv, vc]);
+      nwsPts.push([vv, vn]);
+      sipPts.push([vv, vs]);
+      yMin = Math.min(yMin, vc, vn, vs);
+      yMax = Math.max(yMax, T, vc, vn, vs);
+    }
+    yMin -= 2.0;
+    yMax += 2.0;
+    const wx = (vv) => 56.0 + (vv / 55.0) * 474.0;
+    const wy = (val) => 222.0 - ((val - yMin) / (yMax - yMin)) * 184.0;
+    const toPoly = (pts) => pts.map(([vv, val]) => `${wx(vv).toFixed(1)},${wy(val).toFixed(1)}`).join(" ");
+
+    if (cylCurve) cylCurve.setAttribute("points", toPoly(cylPts));
+    if (nwsCurve) nwsCurve.setAttribute("points", toPoly(nwsPts));
+    if (sipCurve) sipCurve.setAttribute("points", toPoly(sipPts));
+    const ay = wy(T);
+    if (airLine) {
+      airLine.setAttribute("y1", ay.toFixed(1));
+      airLine.setAttribute("y2", ay.toFixed(1));
+    }
+    if (airLabel) {
+      airLabel.setAttribute("y", Math.max(48, ay - 6).toFixed(1));
+      airLabel.textContent = `T = ${T.toFixed(1)} °C`;
+    }
+    if (ymaxEl) ymaxEl.textContent = `${yMax >= 0 ? "+" : ""}${yMax.toFixed(0)}°`;
+    if (yminEl) yminEl.textContent = `${yMin.toFixed(0)}°`;
+
+    const wCyl = wcetCylinderLab(T, v);
+    const wNws = wcetNwsLab(T, v, clamped);
+    const wSip = wcetSipleLab(T, v);
+    const kVal = 10.0 * Math.sqrt(v) + 10.45 - v;
+    const dx = wx(v);
+    if (vLine) {
+      vLine.setAttribute("x1", dx.toFixed(1));
+      vLine.setAttribute("x2", dx.toFixed(1));
+    }
+    if (cylDot) {
+      cylDot.setAttribute("cx", dx.toFixed(1));
+      cylDot.setAttribute("cy", wy(wCyl).toFixed(1));
+    }
+    if (sipDot) {
+      sipDot.setAttribute("cx", dx.toFixed(1));
+      sipDot.setAttribute("cy", wy(wSip).toFixed(1));
+    }
+
+    setRead("temp", `${T.toFixed(1)} °C`);
+    setRead("wind", `${v.toFixed(1)} m/s (${(v * 3.6).toFixed(1)} km/h)`);
+    setRead("cylinder", `${wCyl.toFixed(2)} °C`);
+    setRead("nws", `${wNws.toFixed(2)} °C`);
+    setRead("siple", `${wSip.toFixed(2)} °C`);
+    setRead("kfactor", kVal.toFixed(2));
+
+    if (clampBtn) {
+      clampBtn.setAttribute("aria-pressed", String(clamped));
+      clampBtn.textContent = isEs
+        ? (clamped ? "Modo NWS 2001: Acotada (<4.8 km/h → T)" : "Modo NWS 2001: Sin acotar (ver inversión en calma)")
+        : (clamped ? "NWS 2001 Mode: Clamped (<4.8 km/h → T)" : "NWS 2001 Mode: Unclamped (show calm inversion)");
+    }
+
+    if (statusEl) {
+      let st = "pass";
+      if (!clamped && wNws > T) {
+        statusEl.textContent = isEs
+          ? `NWS 2001 sin acotar marca ${wNws.toFixed(2)} °C, ${(wNws - T).toFixed(2)} °C arriba del aire (${T.toFixed(1)} °C); el cilindro marca ${wCyl.toFixed(2)} °C.`
+          : `Unclamped NWS 2001 outputs ${wNws.toFixed(2)} °C, ${(wNws - T).toFixed(2)} °C warmer than the air (${T.toFixed(1)} °C); the cylinder balance reads ${wCyl.toFixed(2)} °C.`;
+        st = "warn";
+      } else if (wSip > T) {
+        statusEl.textContent = isEs
+          ? `Inversión en calma de Siple y Passel: marca ${wSip.toFixed(2)} °C, ${(wSip - T).toFixed(2)} °C arriba del aire (${T.toFixed(1)} °C).`
+          : `Siple & Passel calm inversion: outputs ${wSip.toFixed(2)} °C, ${(wSip - T).toFixed(2)} °C warmer than the air (${T.toFixed(1)} °C).`;
+        st = "warn";
+      } else if (v > 25.0) {
+        statusEl.textContent = isEs
+          ? `Zona invertida arriba de 25 m/s: Siple y Passel sube a ${wSip.toFixed(2)} °C (K = ${kVal.toFixed(2)}) mientras el cilindro sigue enfriando a ${wCyl.toFixed(2)} °C.`
+          : `Turnaround zone above 25 m/s: Siple & Passel warms to ${wSip.toFixed(2)} °C (K = ${kVal.toFixed(2)}) while the cylinder balance keeps cooling to ${wCyl.toFixed(2)} °C.`;
+        st = "warn";
+      } else {
+        statusEl.textContent = isEs
+          ? `Lectura en vivo: cilindro ${wCyl.toFixed(2)} °C, NWS 2001 ${wNws.toFixed(2)} °C, Siple y Passel ${wSip.toFixed(2)} °C (K = ${kVal.toFixed(2)}).`
+          : `Live readout: cylinder ${wCyl.toFixed(2)} °C, NWS 2001 ${wNws.toFixed(2)} °C, Siple & Passel ${wSip.toFixed(2)} °C (K = ${kVal.toFixed(2)}).`;
+      }
+      statusEl.setAttribute("data-state", st);
+    }
+  }
+
+  [tInput, wInput].forEach((el) => {
+    if (el) el.addEventListener("input", render);
+  });
+  if (clampBtn) {
+    clampBtn.addEventListener("click", () => {
+      clamped = !clamped;
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -5259,6 +5456,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="fracture_fatigue_sieve"]', initFractureFatigueSieve);
   once('[data-cs-instrument="capillary_kelvin_sieve"]', initCapillaryKelvinSieve);
   once('[data-cs-instrument="wet_bulb_curves"]', initWetBulbCurves);
+  once('[data-cs-instrument="wind_chill_curves"]', initWindChillCurves);
 }
 
 if (typeof document !== "undefined") {

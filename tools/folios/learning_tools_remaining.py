@@ -119,3 +119,14 @@ LEARNING_TOOLS_REMAINING["humid-air-cools-wet-cloth"] = _mk(
         ("Le", "Lewis number", "Número de Lewis", "Ratio of thermal diffusivity to vapor diffusivity; near 0.85 to 0.9 for water vapor in air.", "Razón entre difusividad térmica y de vapor; cercana a 0.85 a 0.9 para vapor de agua en aire."),
     ],
 )
+
+LEARNING_TOOLS_REMAINING["stronger-wind-feels-warmer"] = _mk(
+    "stronger-wind-feels-warmer",
+    "ES.26",
+    [
+        ("R_t", "Cheek tissue thermal resistance", "Resistencia térmica del tejido facial", "Internal insulation between 38 °C core blood and cheek skin (0.091 m² K/W at the 95th percentile in Osczevski & Bluestein 2005).", "Aislamiento interno entre sangre profunda a 38 °C y la piel de la mejilla (0.091 m² K/W en el percentil 95 en Osczevski y Bluestein 2005)."),
+        ("h_c", "Convective heat transfer coefficient", "Coeficiente de convección", "Rate of heat transfer from skin to moving air per square meter per degree; grows with wind speed rather than peaking.", "Ritmo de pérdida de calor de la piel al aire en movimiento por metro cuadrado y por grado; crece con el viento sin invertirse."),
+        ("Re", "Reynolds number", "Número de Reynolds", "Dimensionless ratio of inertial air flow to viscosity across the 0.18 m face cylinder; crosses 220,000 on Mount Washington gales.", "Razón adimensional entre inercia y viscosidad del aire en el cilindro facial de 0.18 m; rebasa 220,000 en ventiscas del Monte Washington."),
+        ("WCT", "Wind-chill equivalent temperature", "Temperatura equivalente por viento", "Still-walk air temperature that produces the same steady cheek skin temperature as the windy air.", "Temperatura de aire quieto al caminar que produce la misma temperatura estacionaria de mejilla que el aire con viento."),
+    ],
+)

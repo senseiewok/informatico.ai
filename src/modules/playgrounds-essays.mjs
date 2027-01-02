@@ -2019,6 +2019,224 @@ function eWetBulb(pg) {
   });
 }
 
+function airPropsWc(tempC) {
+  const tk = tempC + 273.15;
+  const k = 0.0241 + 7.5e-5 * tempC;
+  const mu = 1.716e-5 * Math.pow(tk / 273.15, 1.5) * (273.15 + 110.4) / (tk + 110.4);
+  const rho = 101325.0 / (287.058 * tk);
+  return { k, nu: mu / rho, pr: 0.71 };
+}
+
+function assertWcInputs(tempC, windMs) {
+  if (!Number.isFinite(tempC) || tempC < -60 || tempC > 35) throw new RangeError("tempC out of range");
+  if (!Number.isFinite(windMs) || windMs < 0 || windMs > 150) throw new RangeError("windMs out of range");
+}
+
+function skinTempRaw(tempC, v10Ms, rTissue = 0.091, tCore = 38.0, vWalk = 1.34) {
+  const vFace = vWalk + (2.0 / 3.0) * v10Ms;
+  const angleFactor = 1.0 - Math.pow(50.0 / 90.0, 3);
+  const sigma = 5.670374419e-8;
+  let ts = 0.5 * (tCore + tempC);
+  for (let i = 0; i < 50; i += 1) {
+    const tf = 0.5 * (ts + tempC);
+    const { k, nu, pr } = airPropsWc(tf);
+    const re = (Math.max(vFace, 1e-6) * 0.18) / nu;
+    const hc = 1.14 * (k / 0.18) * Math.sqrt(re) * Math.pow(pr, 0.4) * angleFactor;
+    const tsk = ts + 273.15;
+    const tak = tempC + 273.15;
+    const hr = 0.98 * sigma * (tsk * tsk + tak * tak) * (tsk + tak);
+    const rExt = 1.0 / (hc + hr);
+    ts = tCore - (rTissue / (rTissue + rExt)) * (tCore - tempC);
+  }
+  return ts;
+}
+
+export function skinTempCylinder(tempC, v10Ms, rTissue = 0.091, tCore = 38.0, vWalk = 1.34) {
+  assertWcInputs(tempC, v10Ms);
+  return skinTempRaw(tempC, v10Ms, rTissue, tCore, vWalk);
+}
+
+export function wcetCylinder(tempC, v10Ms, rTissue = 0.091, tCore = 38.0, vWalk = 1.34) {
+  assertWcInputs(tempC, v10Ms);
+  if (v10Ms === 0.0) return tempC;
+  const targetTs = skinTempRaw(tempC, v10Ms, rTissue, tCore, vWalk);
+  let lo = -160.0;
+  let hi = tCore;
+  for (let i = 0; i < 70; i += 1) {
+    const mid = 0.5 * (lo + hi);
+    if (skinTempRaw(mid, 0.0, rTissue, tCore, vWalk) < targetTs) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+const SIPLE_K0_PG = 10.0 * Math.sqrt(1.78816) + 10.45 - 1.78816;
+
+export function wcetSiple(tempC, windMs) {
+  assertWcInputs(tempC, windMs);
+  const k = 10.0 * Math.sqrt(windMs) + 10.45 - windMs;
+  return 33.0 - (k / SIPLE_K0_PG) * (33.0 - tempC);
+}
+
+export function wcetNwsRaw(tempC, v10Ms) {
+  assertWcInputs(tempC, v10Ms);
+  const vKmh = v10Ms * 3.6;
+  const vp = Math.pow(vKmh, 0.16);
+  return 13.12 + 0.6215 * tempC - 11.37 * vp + 0.3965 * tempC * vp;
+}
+
+export function wcetNwsClamped(tempC, v10Ms) {
+  assertWcInputs(tempC, v10Ms);
+  if (v10Ms * 3.6 < 4.8) return tempC;
+  return wcetNwsRaw(tempC, v10Ms);
+}
+
+function eWindChill(pg) {
+  const presets = [
+    { key: "mw20", en: "Mt. Washington -20 °C", es: "Mte. Washington -20 °C", t: -20.0, v: 36.0 },
+    { key: "mw28", en: "Summit Gale -28 °C", es: "Ventisca -28 °C", t: -28.0, v: 39.5 },
+    { key: "fb45", en: "Fairbanks Calm -45 °C", es: "Fairbanks Calma -45 °C", t: -45.0, v: 0.0 },
+    { key: "zero", en: "Freezing 0 °C", es: "Cero 0 °C", t: 0.0, v: 25.0 },
+  ];
+  let modeIdx = 0;
+  let wind = 36.0;
+  const ctrl = pg.addSlider({
+    labelEn: "Wind speed v (m/s)",
+    labelEs: "Velocidad del viento v (m/s)",
+    min: 0,
+    max: 55,
+    step: 0.5,
+    value: 36.0,
+    format: (v) => `${Number(v).toFixed(1)} m/s`,
+    onChange: (v) => { wind = v; },
+  });
+  const modeBtns = presets.map((pr, idx) =>
+    pg.addButton(pr.en, pr.es, () => {
+      modeIdx = idx;
+      wind = pr.v;
+      ctrl.setValue(wind);
+      modeBtns.forEach((b, j) => b.setAttribute("aria-pressed", String(j === idx)));
+      pg.redraw();
+    }, idx === 0)
+  );
+  pg.onKey((key) => {
+    if (key === "ArrowLeft") { ctrl.setValue(Math.max(0, wind - 1)); return true; }
+    if (key === "ArrowRight") { ctrl.setValue(Math.min(55, wind + 1)); return true; }
+    return false;
+  });
+
+  pg.onDraw((c2d, pal) => {
+    const pr = presets[modeIdx];
+    const T = pr.t;
+    const x0 = 64;
+    const x1 = 446;
+    const y0 = 64;
+    const y1 = 312;
+
+    const vs = [];
+    for (let v = 0; v <= 55; v += 1) vs.push(v);
+    const ysCyl = vs.map((v) => wcetCylinder(T, v));
+    const ysNws = vs.map((v) => wcetNwsClamped(T, v));
+    const ysSip = vs.map((v) => wcetSiple(T, v));
+    const yMin = Math.min(...ysCyl, ...ysNws, ...ysSip) - 2.0;
+    const yMax = Math.max(T, ...ysCyl, ...ysNws, ...ysSip) + 2.0;
+    const mapX = (v) => x0 + (v / 55.0) * (x1 - x0);
+    const mapY = (val) => y1 - ((val - yMin) / (yMax - yMin)) * (y1 - y0);
+
+    drawPanel(pg, 22, 42, 438, 304, pg.L(`T = ${T} °C · v = ${wind.toFixed(1)} m/s (${(wind * 3.6).toFixed(0)} km/h)`, `T = ${T} °C · v = ${wind.toFixed(1)} m/s (${(wind * 3.6).toFixed(0)} km/h)`));
+    pg.line(x0, y1, x1, y1, pal.ink, 1.4);
+    pg.line(x0, y0, x0, y1, pal.ink, 1.4);
+    const x25 = mapX(25.0);
+    pg.line(x25, y0, x25, y1, pal.sienna, 1.3, [4, 3]);
+    pg.text("25 m/s", x25, y0 - 6, { align: "center", size: 10, font: "mono", color: pal.sienna });
+    const yAir = mapY(T);
+    pg.line(x0, yAir, x1, yAir, pal.slate, 1.3, [5, 4]);
+    pg.text(`T = ${T} °C`, x1 - 4, yAir - 8, { align: "right", size: 10, font: "mono", color: pal.slate });
+
+    // NWS 2001 curve (sienna dashed)
+    c2d.save();
+    c2d.beginPath();
+    c2d.setLineDash([5, 3]);
+    for (let i = 0; i < vs.length; i += 1) {
+      const px = mapX(vs[i]);
+      const py = mapY(ysNws[i]);
+      if (i === 0) c2d.moveTo(px, py); else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = pal.sienna;
+    c2d.lineWidth = 2.0;
+    c2d.stroke();
+    c2d.restore();
+
+    // Siple & Passel curve (minium)
+    c2d.save();
+    c2d.beginPath();
+    for (let i = 0; i < vs.length; i += 1) {
+      const px = mapX(vs[i]);
+      const py = mapY(ysSip[i]);
+      if (i === 0) c2d.moveTo(px, py); else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = pal.minium;
+    c2d.lineWidth = 2.8;
+    c2d.stroke();
+    c2d.restore();
+
+    // Two-resistance cylinder curve (prussian)
+    c2d.save();
+    c2d.beginPath();
+    for (let i = 0; i < vs.length; i += 1) {
+      const px = mapX(vs[i]);
+      const py = mapY(ysCyl[i]);
+      if (i === 0) c2d.moveTo(px, py); else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = pal.prussian;
+    c2d.lineWidth = 3.0;
+    c2d.stroke();
+    c2d.restore();
+
+    const wCyl = wcetCylinder(T, wind);
+    const wNws = wcetNwsClamped(T, wind);
+    const wSip = wcetSiple(T, wind);
+    const mx = mapX(wind);
+    pg.line(mx, y0, mx, y1, pal.rule, 1.2, [3, 3]);
+    pg.circle(mx, mapY(wSip), 6.0, pal.minium, pal.card, 1.5);
+    pg.circle(mx, mapY(wCyl), 6.4, pal.prussian, pal.card, 1.5);
+    pg.text("0 m/s", x0, y1 + 16, { align: "left", size: 10, font: "mono", color: pal.slate });
+    pg.text("25 m/s", x25, y1 + 16, { align: "center", size: 10, font: "mono", color: pal.sienna });
+    pg.text("55 m/s", x1, y1 + 16, { align: "right", size: 10, font: "mono", color: pal.slate });
+
+    drawPanel(pg, 476, 42, 238, 304, pg.L("THREE ANSWERS", "TRES RESPUESTAS"));
+    pg.text(`${wCyl.toFixed(2)} °C`, 595, 114, { align: "center", size: 23, font: "mono", color: pal.prussian, readout: ["Two-res. cylinder", "Cilindro 2 res."] });
+    pg.text(pg.L("Two-res. cylinder", "Cilindro 2 res."), 595, 134, { align: "center", size: 11, color: pal.slate });
+    pg.text(`${wSip.toFixed(2)} °C`, 595, 178, { align: "center", size: 23, font: "mono", color: pal.minium, readout: ["Siple & Passel", "Siple y Passel"] });
+    pg.text("Siple & Passel (1945)", 595, 198, { align: "center", size: 11, color: pal.slate });
+    pg.text(`NWS 2001: ${wNws.toFixed(2)} °C`, 595, 232, { align: "center", size: 12, font: "mono", color: pal.sienna });
+
+    let badgeEn = "COOLING WITH WIND";
+    let badgeEs = "ENFRÍA CON EL VIENTO";
+    let badgeCol = pal.verdigris;
+    if (wSip > T) {
+      badgeEn = "SIPLE ABOVE AIR TEMP";
+      badgeEs = "SIPLE ARRIBA DEL AIRE";
+      badgeCol = pal.minium;
+    } else if (wind > 25.0) {
+      badgeEn = "SIPLE WARMING PAST 25 M/S";
+      badgeEs = "SIPLE SUBE ARRIBA DE 25 M/S";
+      badgeCol = pal.minium;
+    }
+    pg.pill(pg.L(badgeEn, badgeEs), 595, 294, { align: "center", fill: badgeCol, stroke: badgeCol, color: pal.card });
+
+    let msgEn = `At ${T} °C and ${wind.toFixed(1)} m/s (${(wind * 3.6).toFixed(1)} km/h), the two-resistance cylinder gives ${wCyl.toFixed(2)} °C, NWS 2001 gives ${wNws.toFixed(2)} °C, and Siple & Passel gives ${wSip.toFixed(2)} °C.`;
+    let msgEs = `A ${T} °C y ${wind.toFixed(1)} m/s (${(wind * 3.6).toFixed(1)} km/h), el cilindro de dos resistencias da ${wCyl.toFixed(2)} °C, NWS 2001 da ${wNws.toFixed(2)} °C y Siple y Passel da ${wSip.toFixed(2)} °C.`;
+    if (wSip > T) {
+      msgEn += ` Siple & Passel sits ${(wSip - T).toFixed(2)} °C warmer than the air itself.`;
+      msgEs += ` Siple y Passel queda ${(wSip - T).toFixed(2)} °C más cálido que el propio aire.`;
+    } else if (wind > 25.0) {
+      msgEn += " Past 25 m/s, faster wind makes Siple & Passel climb warmer while the cylinder balance keeps cooling.";
+      msgEs += " Arriba de 25 m/s, más viento hace subir a Siple y Passel mientras el balance cilíndrico sigue enfriando.";
+    }
+    pg.setInsight(msgEn, msgEs);
+  });
+}
+
 export const PLAYGROUNDS = {
   "air-pressure-rises-as-you-climb": eClimb,
   "barriers-pores-clocks": eBarriers,
@@ -2044,5 +2262,6 @@ export const PLAYGROUNDS = {
   "satellite-that-never-set": eSatellite,
   "schur-complements-nuisance-identifiability": eSchur,
   "seven-gate-crown-sieve": (pg) => makeGateSieve(pg, 7),
+  "stronger-wind-feels-warmer": eWindChill,
   "tensegrity-microcausality-zero-modes": eTensegrity,
 };

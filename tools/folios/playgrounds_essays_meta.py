@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bilingual (EN / ES-MX) Law 24 playground metadata for Informatico.ai Cross-Scale Essays (25 essays)."""
+"""Bilingual (EN / ES-MX) Law 24 playground metadata for Informatico.ai Cross-Scale Essays (26 essays)."""
 from __future__ import annotations
 
 ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
@@ -277,5 +277,16 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "prompt_es": "Desliza la humedad relativa de 5% a 100%, o cambia entre aire invernal (-10 °C), nieve (-5 °C), Ciudad de México (25 °C, 774 hPa) y aire costero cálido (35 °C).",
         "aria_en": "Interactive wet-bulb temperature comparator showing the heat-balance curve rising smoothly to air temperature while Stull's shortcut formula dips backwards in winter or crosses above air temperature.",
         "aria_es": "Comparador interactivo de temperatura de bulbo húmedo mostrando la curva de balance de calor subiendo con suavidad mientras la fórmula de Stull baja en invierno o rebasa la temperatura del aire.",
+    },
+    "stronger-wind-feels-warmer": {
+        "archetype": "comparator",
+        "kicker_en": "Try it · One freezing wind, three curves",
+        "kicker_es": "Pruébalo · Un viento helado, tres curvas",
+        "title_en": "Turn Up the Wind — Watch Which Formula Reverses at 25 m/s",
+        "title_es": "Sube el Viento — Mira Qué Fórmula Se Invierte en 25 m/s",
+        "prompt_en": "Slide wind speed from dead calm (0 m/s) past 25 m/s to hurricane force (50 m/s), or switch between Mount Washington (-20 °C), deep blizzard (-28 °C), Fairbanks (-45 °C), and freezing rain (0 °C).",
+        "prompt_es": "Desliza el viento desde calma total (0 m/s) pasando 25 m/s hasta fuerza de huracán (50 m/s), o cambia entre Monte Washington (-20 °C), ventisca (-28 °C), Fairbanks (-45 °C) y 0 °C.",
+        "aria_en": "Interactive wind-chill comparator contrasting the two-resistance cheek balance and the 2001 operational curve against Siple and Passel's parabola that warms above 25 m/s and in calm air.",
+        "aria_es": "Comparador interactivo de sensación térmica por viento entre el balance de dos resistencias, la curva de 2001 y la parábola de Siple y Passel que sube arriba de 25 m/s y en calma.",
     },
 }

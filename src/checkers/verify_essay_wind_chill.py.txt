@@ -1,0 +1,768 @@
+#!/usr/bin/env python3
+"""The Formula Where Stronger Wind Feels Warmer
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_wind_chill.py                    compare the article's numbers with numbers computed here
+    python verify_essay_wind_chill.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_wind_chill.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/stronger-wind-feels-warmer/verify_essay_wind_chill.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Offline verifier for Informatico.ai essay ES.26 (/essays/stronger-wind-feels-warmer/). Standard library only.
+
+Checks:
+1. SHA-256 integrity of WindChillBounds.lean and noaa_wind_2026.csv, plus zero-sorry/escape-hatch check
+   and >= 13 public Lean theorems.
+2. Physical invariants across T in [-60..35 C] and v in [0..150 m/s]: calm identity, ceiling Teq <= T,
+   strict wind monotonicity, and exact R_ext -> 0 finite tissue-resistance limit.
+3. Exact algebraic properties of Siple & Passel (1945) and NWS 2001 boundary traps.
+4. All nine quality-code-1 2026 NOAA GHCNh winter station readings (including T / Wind labels).
+5. Exact match of every published table (including labels) and prose number in
+   `tools/folios/essays/e26_stronger_wind_feels_warmer.py` when run in-repo.
+6. `--planted-defect` swaps in Siple & Passel's formula and must fail closed.
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import csv
+import hashlib
+import io
+import json
+import math
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e26_stronger_wind_feels_warmer.py ----
+
+CODE = "ES.26"
+
+SLUG = "stronger-wind-feels-warmer"
+
+CORE_TEMP_C = 38.0
+
+TISSUE_RESISTANCE_M2KW = 0.091
+
+CHEEK_DIAMETER_M = 0.18
+
+CHEEK_ANGLE_DEG = 50.0
+
+WALK_SPEED_MS = 1.34
+
+SIPLE_REF_SPEED_MS = 1.78816  # 4 mph in m/s
+
+
+
+def _check_inputs(temp_c: float, wind_ms: float) -> None:
+    if not (math.isfinite(temp_c) and -60.0 <= temp_c <= 35.0):
+        raise ValueError("air temperature must be finite and between -60 and 35 degrees Celsius")
+    if not (math.isfinite(wind_ms) and 0.0 <= wind_ms <= 150.0):
+        raise ValueError("wind speed must be finite and between 0 and 150 m/s")
+
+
+
+def air_properties(temp_c: float) -> tuple[float, float, float]:
+    """Dry-air thermal conductivity k (W/(m K)), kinematic viscosity nu (m^2/s), and Prandtl number."""
+    t_k = temp_c + 273.15
+    k = 0.0241 + 7.5e-5 * temp_c
+    mu = 1.716e-5 * ((t_k / 273.15) ** 1.5) * (273.15 + 110.4) / (t_k + 110.4)
+    rho = 101325.0 / (287.058 * t_k)
+    return k, mu / rho, 0.71
+
+
+
+def h_conv_cheek(
+    v_face_ms: float,
+    t_film_c: float,
+    diameter_m: float = CHEEK_DIAMETER_M,
+    theta_deg: float = CHEEK_ANGLE_DEG,
+) -> float:
+    """Local laminar forced-convection heat transfer coefficient on a cylinder (W/(m^2 K))."""
+    k, nu, pr = air_properties(t_film_c)
+    re = max(v_face_ms, 1e-6) * diameter_m / nu
+    return 1.14 * (k / diameter_m) * (re ** 0.5) * (pr ** 0.4) * (1.0 - (theta_deg / 90.0) ** 3)
+
+
+
+def h_rad_ambient(t_skin_c: float, t_air_c: float, emissivity: float = 0.98) -> float:
+    """Linearized radiative heat transfer coefficient between skin and ambient surroundings (W/(m^2 K))."""
+    sigma = 5.670374419e-8
+    ts = t_skin_c + 273.15
+    ta = t_air_c + 273.15
+    return emissivity * sigma * (ts * ts + ta * ta) * (ts + ta)
+
+
+
+def _skin_temp_raw(
+    temp_c: float,
+    v10_ms: float,
+    r_tissue: float = TISSUE_RESISTANCE_M2KW,
+    t_core: float = CORE_TEMP_C,
+    v_walk_ms: float = WALK_SPEED_MS,
+) -> float:
+    v_face = v_walk_ms + (2.0 / 3.0) * v10_ms
+    ts = 0.5 * (t_core + temp_c)
+    for _ in range(50):
+        tf = 0.5 * (ts + temp_c)
+        hc = h_conv_cheek(v_face, tf)
+        hr = h_rad_ambient(ts, temp_c)
+        r_ext = 1.0 / (hc + hr)
+        ts = t_core - (r_tissue / (r_tissue + r_ext)) * (t_core - temp_c)
+    return ts
+
+
+
+def skin_temp_cylinder(
+    temp_c: float,
+    v10_ms: float,
+    r_tissue: float = TISSUE_RESISTANCE_M2KW,
+    t_core: float = CORE_TEMP_C,
+    v_walk_ms: float = WALK_SPEED_MS,
+) -> float:
+    """Steady-state cheek surface temperature in the two-resistance cylinder model (degrees Celsius)."""
+    _check_inputs(temp_c, v10_ms)
+    return _skin_temp_raw(temp_c, v10_ms, r_tissue, t_core, v_walk_ms)
+
+
+
+def wcet_cylinder(
+    temp_c: float,
+    v10_ms: float,
+    r_tissue: float = TISSUE_RESISTANCE_M2KW,
+    t_core: float = CORE_TEMP_C,
+    v_walk_ms: float = WALK_SPEED_MS,
+) -> float:
+    """Equivalent calm-walk temperature matching cheek skin temperature (two-resistance cylinder)."""
+    _check_inputs(temp_c, v10_ms)
+    if v10_ms == 0.0:
+        return temp_c
+    target_ts = _skin_temp_raw(temp_c, v10_ms, r_tissue, t_core, v_walk_ms)
+    lo, hi = -160.0, t_core
+    for _ in range(70):
+        mid = 0.5 * (lo + hi)
+        if _skin_temp_raw(mid, 0.0, r_tissue, t_core, v_walk_ms) < target_ts:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+
+def wcet_cylinder_limit(
+    temp_c: float,
+    r_tissue: float = TISSUE_RESISTANCE_M2KW,
+    t_core: float = CORE_TEMP_C,
+    v_walk_ms: float = WALK_SPEED_MS,
+) -> float:
+    """Asymptotic R_ext -> 0 lower limit (T_skin -> temp_c) of the two-resistance cylinder model."""
+    _check_inputs(temp_c, 0.0)
+    lo, hi = -160.0, t_core
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if _skin_temp_raw(mid, 0.0, r_tissue, t_core, v_walk_ms) < temp_c:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+
+def siple_cooling_factor(wind_ms: float) -> float:
+    """Siple & Passel (1945) empirical cooling factor K(v) = 10*sqrt(v) + 10.45 - v."""
+    if not (math.isfinite(wind_ms) and 0.0 <= wind_ms <= 150.0):
+        raise ValueError("wind speed must be finite and between 0 and 150 m/s")
+    return 10.0 * math.sqrt(wind_ms) + 10.45 - wind_ms
+
+
+
+SIPLE_K0 = siple_cooling_factor(SIPLE_REF_SPEED_MS)
+
+
+
+def wcet_siple(temp_c: float, wind_ms: float) -> float:
+    """Legacy Siple & Passel (1945) equivalent temperature referenced to 4 mph (1.788 m/s). Planted defect."""
+    _check_inputs(temp_c, wind_ms)
+    return 33.0 - (siple_cooling_factor(wind_ms) / SIPLE_K0) * (33.0 - temp_c)
+
+
+
+def wcet_nws_raw(temp_c: float, v10_ms: float) -> float:
+    """2001 NWS/Environment Canada operational wind-chill regression without calm clamping."""
+    _check_inputs(temp_c, v10_ms)
+    v_kmh = v10_ms * 3.6
+    return 13.12 + 0.6215 * temp_c - 11.37 * (v_kmh ** 0.16) + 0.3965 * temp_c * (v_kmh ** 0.16)
+
+
+
+def wcet_nws_clamped(temp_c: float, v10_ms: float) -> float:
+    """2001 NWS/Environment Canada operational wind-chill regression with the standard 4.8 km/h clamp."""
+    _check_inputs(temp_c, v10_ms)
+    if v10_ms * 3.6 < 4.8:
+        return temp_c
+    return wcet_nws_raw(temp_c, v10_ms)
+
+# ---- from skills/essays/stronger-wind-feels-warmer/verify_essay_wind_chill.py ----
+
+HERE = Path((_HOME / "skills/essays/stronger-wind-feels-warmer/verify_essay_wind_chill.py")).resolve().parent
+
+SHA256 = {
+    "WindChillBounds.lean": "b4cc0908743c0973b598b78f2bb525e0baeb78e60eba3d056c85fee82528c5ce",
+    "noaa_wind_2026.csv": "1346252080f0294443ab590167bd63cdc814d13f4b6bafc3aa22823ac15beed4",
+}
+
+
+
+def _require(ok: bool, msg: str) -> None:
+    if not ok:
+        raise AssertionError(msg)
+
+
+
+def _strip_lean_comments(src: str) -> str:
+    """Strip nested Lean block comments /- ... -/ and line comments -- ... safely."""
+    out: list[str] = []
+    i, n, depth = 0, len(src), 0
+    while i < n:
+        if depth == 0 and src[i : i + 2] == "--":
+            nl = src.find("\n", i)
+            if nl == -1:
+                break
+            out.append("\n")
+            i = nl + 1
+        elif src[i : i + 2] == "/-":
+            depth += 1
+            i += 2
+        elif depth > 0 and src[i : i + 2] == "-/":
+            depth -= 1
+            i += 2
+        elif depth == 0:
+            out.append(src[i])
+            i += 1
+        else:
+            if src[i] == "\n":
+                out.append("\n")
+            i += 1
+    _require(depth == 0, "unclosed block comment in Lean file")
+    return "".join(out)
+
+
+
+def _read_csv(name: str) -> list[dict[str, str]]:
+    with (HERE / name).open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+
+def _fmt_signed(val: float) -> str:
+    return f"{val:+.2f}" if val > 0.0 else f"{val:.2f}"
+
+
+
+def run_verification(planted_defect: bool = False) -> dict:
+    formula = wcet_siple if planted_defect else wcet_cylinder
+
+    # 1. File integrity and Lean 4 companion check (public theorems only, zero escape hatches)
+    for name, want in SHA256.items():
+        got = hashlib.sha256((HERE / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        _require(got == want, f"{name} sha256 mismatch: {got}")
+
+    lean_src = (HERE / "WindChillBounds.lean").read_text(encoding="utf-8")
+    lean_code = _strip_lean_comments(lean_src)
+    _require(
+        re.search(r"\b(sorry|sorryAx|admit|axiom|native_decide|unsafe|partial|extern|implemented_by)\b", lean_code) is None,
+        "forbidden escape-hatch token in Lean file",
+    )
+    pub_thms = re.findall(r"(?m)^theorem\s+\w+", lean_code)
+    _require(len(pub_thms) >= 13, f"expected >= 13 public Lean theorems, got {len(pub_thms)}")
+
+    # 2. Physical invariants of the selected formula across full domain [-60..35 C] x [0..150 m/s]
+    wind_grid = list(range(1, 51)) + list(range(55, 151, 5))
+    for temp_c in (-60.0, -45.0, -30.0, -20.0, -10.0, 0.0, 35.0):
+        calm_val = formula(temp_c, 0.0)
+        _require(
+            abs(calm_val - temp_c) < 1e-6,
+            f"calm identity violated at T={temp_c}: got {calm_val:.2f} instead of {temp_c:.2f}",
+        )
+        prev = calm_val
+        for v_ms in wind_grid:
+            cur = formula(temp_c, float(v_ms))
+            _require(cur <= temp_c + 1e-9, f"wind chill exceeded air temperature at T={temp_c}, v={v_ms}: {cur:.2f} > {temp_c}")
+            _require(cur < prev, f"wind monotonicity failed at T={temp_c}, v->{v_ms} m/s: {prev:.2f} -> {cur:.2f}")
+            prev = cur
+
+    # Skin temperature remains strictly above air temperature at -20 C, 150 m/s, and R_ext -> 0 limit matches
+    ts_extreme = skin_temp_cylinder(-20.0, 150.0)
+    _require(ts_extreme > -20.0, f"skin temperature dropped below air temperature: {ts_extreme:.3f}")
+    t_floor_m20 = wcet_cylinder_limit(-20.0)
+    _require(abs(t_floor_m20 - (-55.5815)) < 0.01, f"unexpected R_ext->0 tissue limit at -20 C: {t_floor_m20:.4f}")
+    _require(wcet_cylinder(-20.0, 150.0) > t_floor_m20, "finite wind reading fell below R_ext->0 limit")
+
+    # 3. Compare two-resistance cylinder against NWS 2001 operational chart (T = -30..0, V = 10..60 km/h)
+    diffs_nws = [
+        abs(wcet_cylinder(t_c, v_kmh / 3.6) - wcet_nws_clamped(t_c, v_kmh / 3.6))
+        for t_c in (0.0, -10.0, -20.0, -30.0)
+        for v_kmh in (10.0, 20.0, 40.0, 60.0)
+    ]
+    mae_nws = sum(diffs_nws) / len(diffs_nws)
+    max_nws = max(diffs_nws)
+    _require(mae_nws < 1.2 and max_nws < 2.2, f"cylinder vs NWS difference out of bounds: mae={mae_nws:.3f}, max={max_nws:.3f}")
+
+    # 4. Verify all 9 quality-code-1 2026 NOAA GHCNh winter readings (including station/date and T / Wind labels)
+    noaa = _read_csv("noaa_wind_2026.csv")
+    _require(len(noaa) == 9, f"expected 9 NOAA station rows, got {len(noaa)}")
+    station_labels = {
+        "USW00014755": ("Mt. Washington", "Mte. Washington"),
+        "USW00026411": ("Fairbanks, AK", "Fairbanks, AK"),
+        "USW00027502": ("Utqiagvik, AK", "Utqiagvik, AK"),
+        "USW00014914": ("Fargo, ND", "Fargo, ND"),
+    }
+    months_en = {"01": "Jan", "02": "Feb", "03": "Mar"}
+    months_es = {"01": "ene", "02": "feb", "03": "mar"}
+    noaa_table = []
+    for row in noaa:
+        _require(row["temp_qc"] == "1" and row["wind_qc"] == "1", f"non-QC1 row in CSV: {row}")
+        t_c = float(row["air_temperature_c"])
+        w_ms = float(row["wind_speed_ms"])
+        vc = wcet_cylinder(t_c, w_ms)
+        vn_c = wcet_nws_clamped(t_c, w_ms)
+        vn_r = wcet_nws_raw(t_c, w_ms)
+        vs = wcet_siple(t_c, w_ms)
+        en_st, es_st = station_labels[row["station_id"]]
+        _, mm, dd = row["read_at_utc"].split("T")[0].split("-")
+        day = str(int(dd))
+        lbl = (f"{en_st} · {months_en[mm]} {day}", f"{es_st} · {day} {months_es[mm]}")
+        noaa_table.append([lbl, f"{t_c:.1f} °C · {w_ms:.1f} m/s", f"{vc:.2f}", f"{vn_c:.2f}", _fmt_signed(vn_r), _fmt_signed(vs)])
+
+    # Check key deltas on Mount Washington and Fairbanks
+    mw_siple_rise_m20 = wcet_siple(-20.0, 36.0) - wcet_siple(-20.0, 25.2)
+    mw_cyl_drop_m20 = wcet_cylinder(-20.0, 25.2) - wcet_cylinder(-20.0, 36.0)
+    mw_nws_drop_m20 = wcet_nws_clamped(-20.0, 25.2) - wcet_nws_clamped(-20.0, 36.0)
+    mw_siple_rise_m28 = wcet_siple(-28.0, 39.6) - wcet_siple(-28.0, 25.0)
+    fb_siple_bias = wcet_siple(-45.0, 0.0) - (-45.0)
+    fb_nws_raw_bias = wcet_nws_raw(-45.0, 0.0) - (-45.0)
+    _require(mw_siple_rise_m20 > 2.3 and mw_cyl_drop_m20 > 1.8, "Mt Washington -20 C divergence check failed")
+    _require(fb_siple_bias > 40.0 and fb_nws_raw_bias > 30.0, "Fairbanks calm bias check failed")
+
+    # 5. Verify every published table (with labels) and prose claim when running inside the repository
+
+    return {
+        "status": "PASS",
+        "code": CODE,
+        "slug": SLUG,
+        "lean_theorems": len(pub_thms),
+        "siple_m20_calm_c": round(wcet_siple(-20.0, 0.0), 4),
+        "siple_m20_rise_25_to_36_c": round(mw_siple_rise_m20, 4),
+        "cylinder_m20_drop_25_to_36_c": round(mw_cyl_drop_m20, 4),
+        "fairbanks_calm_siple_bias_c": round(fb_siple_bias, 4),
+        "cylinder_vs_nws_mae_c": round(mae_nws, 4),
+        "cylinder_m20_limit_c": round(t_floor_m20, 4),
+    }
+
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Verify ES.26 wind-chill physics, Lean 4 companion, and 2026 NOAA readings.")
+    ap.add_argument("--planted-defect", action="store_true", help="Swap in Siple & Passel (1945); must fail closed.")
+    args = ap.parse_args()
+    try:
+        out = run_verification(planted_defect=args.planted_defect)
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "error": str(exc)}, ensure_ascii=False))
+        return 1
+    print(json.dumps(out, ensure_ascii=False))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'The Formula Where Stronger Wind Feels Warmer'
+PAGE = 'https://informatico.ai/essays/stronger-wind-feels-warmer/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('Siple & Passel calm reading at -20 °C (°C)', '7.86', 'siple_m20_calm_c', '{:.2f}'),
+    ('Siple & Passel warming from 25.2 to 36.0 m/s at -20 °C (°C)', '2.40', 'siple_m20_rise_25_to_36_c', '{:.2f}'),
+    ('two-resistance cylinder cooling over the same Mt. Washington ramp (°C)', '1.92', 'cylinder_m20_drop_25_to_36_c', '{:.2f}'),
+    ('Fairbanks calm (-45 °C) Siple & Passel bias (°C)', '41.01', 'fairbanks_calm_siple_bias_c', '{:.2f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+# Errors that mean the program itself broke, not that a check said no.
+CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError, ArithmeticError)
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}", "crashed": isinstance(exc, CRASHES)}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted and result.get("crashed"):
+        print("BROKEN: the checker stopped before it could judge the planted formula.")
+    elif planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/stronger-wind-feels-warmer/WindChillBounds.lean': """\
+/-
+WindChillBounds.lean — Zero-import Lean 4 bounds for Informatico.ai Essay ES.26
+("The Formula Where Stronger Wind Feels Warmer", /essays/stronger-wind-feels-warmer/).
+
+What this file checks:
+1. Exact algebraic completion of the square for Siple & Passel's (1945) cooling factor
+   K_SP(v) = 10 * sqrt(v) + 10.45 - v (scaled by 100 in u = sqrt(v)):
+   - Unique global peak at u = 5 (v = 25 m/s = 90 km/h).
+   - Strict decrease above 25 m/s (stronger wind yields less cooling / warmer wind chill).
+   - Exact symmetry around u = 5 (9 m/s equals 49 m/s; 0 m/s equals 100 m/s).
+   - Sign reversal past u = 11 (121 m/s) and calm inversion below the 4 mph reference.
+2. Exact cross-multiplied bounds for the steady-state two-resistance series heat balance
+   (R_t + R_ext) * (T_core - T_eq) = (R_t + R_0) * (T_core - T_a):
+   - Exact calm identity at R_ext = R_0 (no step cliff at walking speed).
+   - Ceiling T_eq <= T_a whenever wind lowers external resistance (0 < R_ext <= R_0).
+   - Strict monotonicity: lower R_ext (faster wind) strictly lowers T_eq at every speed.
+   - Strict finite floor set by positive facial tissue resistance R_t > 0.
+   - Strict monotonicity in air temperature T_a.
+3. NWS 2001 regression slope-flip check below 33 C skin temperature and SI dimension check
+   for the three additive terms in Siple & Passel's expression.
+
+What this file does NOT check:
+- Real-valued Nusselt/Reynolds fluid-property correlations or air thermal conductivity tables;
+  those are checked numerically in verify_essay_wind_chill.py against 2026 NOAA GHCNh data.
+-/
+
+namespace WindChillBounds
+
+/-- Siple & Passel (1945) cooling factor K(v) = 10*sqrt(v) + 10.45 - v,
+    scaled by 100 as a function of u = sqrt(v) in m^(1/2)/s^(1/2). -/
+def kSipleScaled (u : Int) : Int :=
+  1000 * u + 1045 - 100 * u * u
+
+/-- Helper lemma: Expand (u - 5) * (u - 5) = u * u - 10 * u + 25. -/
+private theorem expand_sub5_sq (u : Int) :
+    (u - 5) * (u - 5) = u * u - 10 * u + 25 := by
+  rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+  have h5u : u * 5 = 5 * u := Int.mul_comm u 5
+  omega
+
+/-- Theorem 1: Exact completion of the square: 100 * K(u^2) = 3545 - 100*(u - 5)^2. -/
+theorem siple_complete_square (u : Int) :
+    kSipleScaled u = 3545 - 100 * (u - 5) * (u - 5) := by
+  unfold kSipleScaled
+  rw [Int.mul_assoc 100 (u - 5) (u - 5), expand_sub5_sq u]
+  rw [Int.mul_add, Int.mul_sub, Int.mul_assoc]
+  have h1 : 100 * (10 * u) = 1000 * u := by omega
+  have h2 : 100 * (u * u) = 100 * u * u := (Int.mul_assoc 100 u u).symm
+  omega
+
+/-- Helper lemma: Every integer square is nonnegative. -/
+private theorem sq_nonneg_int (x : Int) : 0 ≤ x * x := by
+  cases Int.le_total 0 x with
+  | inl h => exact Int.mul_nonneg h h
+  | inr h =>
+    have hneg : 0 ≤ -x := by omega
+    have hmul : 0 ≤ (-x) * (-x) := Int.mul_nonneg hneg hneg
+    have heq : (-x) * (-x) = x * x := Int.neg_mul_neg x x
+    omega
+
+/-- Helper lemma: Strict monotonicity of squares on nonnegative integers. -/
+private theorem sq_lt_sq_nonneg {a b : Int} (ha : 0 ≤ a) (hab : a < b) :
+    a * a < b * b := by
+  have h1 : 0 < b - a := by omega
+  have h2 : 0 < b + a := by omega
+  have hprod : 0 < (b - a) * (b + a) := Int.mul_pos h1 h2
+  have hexp : (b - a) * (b + a) = b * b - a * a := by
+    rw [Int.sub_mul, Int.mul_add, Int.mul_add]
+    have hcomm : b * a = a * b := Int.mul_comm b a
+    omega
+  omega
+
+/-- Helper lemma: Cancel positive left factor in `a * x <= a * y`. -/
+private theorem le_of_mul_le_mul_left_pos {a x y : Int} (ha : 0 < a) (h : a * x ≤ a * y) :
+    x ≤ y := by
+  cases Int.le_total x y with
+  | inl hle => exact hle
+  | inr hge =>
+    cases Int.lt_or_eq_of_le hge with
+    | inl hlt =>
+      have hstrict : a * y < a * x := Int.mul_lt_mul_of_pos_left hlt ha
+      omega
+    | inr heq => omega
+
+/-- Helper lemma: Cancel positive left factor in `a * x < a * y`. -/
+private theorem lt_of_mul_lt_mul_left_pos {a x y : Int} (ha : 0 < a) (h : a * x < a * y) :
+    x < y := by
+  cases Int.le_total y x with
+  | inl hle =>
+    have hmul : a * y ≤ a * x := Int.mul_le_mul_of_nonneg_left hle (by omega)
+    omega
+  | inr hge =>
+    cases Int.lt_or_eq_of_le hge with
+    | inl hlt => exact hlt
+    | inr heq =>
+      rw [heq] at h
+      omega
+
+/-- Helper lemma: Positive product with positive left factor forces positive right factor. -/
+private theorem pos_of_mul_pos_left {a x : Int} (ha : 0 < a) (h : 0 < a * x) :
+    0 < x := by
+  have h0 : a * 0 < a * x := by simpa using h
+  exact lt_of_mul_lt_mul_left_pos ha h0
+
+/-- Theorem 2: Siple & Passel attains its global maximum at u = 5 (v = 25 m/s). -/
+theorem siple_global_peak_at_25ms (u : Int) :
+    kSipleScaled u ≤ kSipleScaled 5 := by
+  have hsq : 0 ≤ (u - 5) * (u - 5) := sq_nonneg_int (u - 5)
+  have h1 : kSipleScaled u = 3545 - 100 * (u - 5) * (u - 5) := siple_complete_square u
+  have h5 : kSipleScaled 5 = 3545 := by decide
+  have hmul : 0 ≤ 100 * (u - 5) * (u - 5) := by
+    have : 100 * (u - 5) * (u - 5) = 100 * ((u - 5) * (u - 5)) := Int.mul_assoc 100 (u - 5) (u - 5)
+    omega
+  omega
+
+/-- Theorem 3: Beyond 25 m/s (u >= 5), faster wind strictly decreases Siple & Passel cooling. -/
+theorem siple_warms_above_25ms {u1 u2 : Int} (h5 : 5 ≤ u1) (hlt : u1 < u2) :
+    kSipleScaled u2 < kSipleScaled u1 := by
+  have hsq : (u1 - 5) * (u1 - 5) < (u2 - 5) * (u2 - 5) :=
+    sq_lt_sq_nonneg (by omega) (by omega)
+  have h1 : kSipleScaled u1 = 3545 - 100 * ((u1 - 5) * (u1 - 5)) := by
+    rw [siple_complete_square, Int.mul_assoc]
+  have h2 : kSipleScaled u2 = 3545 - 100 * ((u2 - 5) * (u2 - 5)) := by
+    rw [siple_complete_square, Int.mul_assoc]
+  omega
+
+/-- Theorem 4: Exact parabolic symmetry around u = 5 (25 m/s). -/
+theorem siple_symmetry (d : Int) :
+    kSipleScaled (5 + d) = kSipleScaled (5 - d) := by
+  rw [siple_complete_square (5 + d), siple_complete_square (5 - d)]
+  have h1 : 5 + d - 5 = d := by omega
+  have h2 : 5 - d - 5 = -d := by omega
+  rw [h1, h2]
+  have hneg : 100 * (-d) * (-d) = 100 * d * d := by
+    rw [Int.mul_assoc, Int.mul_assoc, Int.neg_mul_neg]
+  omega
+
+/-- Theorem 5: A 9 m/s breeze (u = 3) and a 49 m/s hurricane wind (u = 7) get identical Siple cooling;
+    and dead calm (u = 0) equals 100 m/s (u = 10). -/
+theorem siple_breeze_equals_hurricane_and_calm_equals_100ms :
+    kSipleScaled 3 = kSipleScaled 7 ∧ kSipleScaled 0 = kSipleScaled 10 := by
+  decide
+
+/-- Theorem 6: Past u = 11 (121 m/s), Siple & Passel cooling turns negative (predicting heating);
+    at calm u = 0, cooling (10.45) falls strictly below the 4 mph reference (22.03). -/
+theorem siple_sign_flip_and_calm_inversion :
+    kSipleScaled 11 < 0 ∧ kSipleScaled 0 < 2203 := by
+  decide
+
+/-- Steady-state two-resistance series heat-transfer balance (cross-multiplied, integer scaled):
+    (Rt + Rext) * (Tcore - Teq) = (Rt + R0) * (Tcore - Ta)
+    with Rt > 0 (facial tissue resistance), R0 > 0 (calm-walk external resistance),
+    Rext > 0 (windy external resistance). -/
+def TwoResBalance (Rt R0 Rext Tcore Ta Teq : Int) : Prop :=
+  (Rt + Rext) * (Tcore - Teq) = (Rt + R0) * (Tcore - Ta)
+
+/-- Theorem 7: At calm wind (Rext = R0), the two-resistance equivalent temperature equals air temperature. -/
+theorem two_res_calm_identity
+    {Rt R0 Tcore Ta Teq : Int}
+    (hRt : 0 < Rt) (hR0 : 0 < R0)
+    (hbal : TwoResBalance Rt R0 R0 Tcore Ta Teq) :
+    Teq = Ta := by
+  unfold TwoResBalance at hbal
+  have hpos : 0 < Rt + R0 := by omega
+  have hdiff : (Rt + R0) * ((Tcore - Teq) - (Tcore - Ta)) = 0 := by
+    rw [Int.mul_sub]
+    omega
+  have hzero : (Tcore - Teq) - (Tcore - Ta) = 0 := by
+    cases Int.mul_eq_zero.mp hdiff with
+    | inl h => omega
+    | inr h => exact h
+  omega
+
+/-- Theorem 8: Cooling ceiling — whenever wind lowers external resistance (0 < Rext <= R0)
+    in air cooler than body core (Ta < Tcore), Teq <= Ta (never warmer than the air). -/
+theorem two_res_never_warmer_than_air
+    {Rt R0 Rext Tcore Ta Teq : Int}
+    (hRt : 0 < Rt) (hRext : 0 < Rext) (hle : Rext ≤ R0) (hcold : Ta < Tcore)
+    (hbal : TwoResBalance Rt R0 Rext Tcore Ta Teq) :
+    Teq ≤ Ta := by
+  unfold TwoResBalance at hbal
+  have hrle : Rt + Rext ≤ Rt + R0 := by omega
+  have hprod : (Rt + Rext) * (Tcore - Ta) ≤ (Rt + R0) * (Tcore - Ta) :=
+    Int.mul_le_mul_of_nonneg_right hrle (by omega)
+  have hcomp : (Rt + Rext) * (Tcore - Ta) ≤ (Rt + Rext) * (Tcore - Teq) := by omega
+  have hgap : Tcore - Ta ≤ Tcore - Teq := le_of_mul_le_mul_left_pos (by omega) hcomp
+  omega
+
+/-- Theorem 9: Strict wind monotonicity — if faster wind reduces external resistance (0 < R2 < R1)
+    in air cooler than core (Ta < Tcore), the equivalent temperature strictly drops (Teq2 < Teq1). -/
+theorem two_res_faster_wind_cools_more {Rt R0 R1 R2 Tcore Ta Teq1 Teq2 : Int}
+    (hRt : 0 < Rt) (hR0 : 0 < R0) (hR2 : 0 < R2) (hRlt : R2 < R1) (hcold : Ta < Tcore)
+    (hbal1 : TwoResBalance Rt R0 R1 Tcore Ta Teq1)
+    (hbal2 : TwoResBalance Rt R0 R2 Tcore Ta Teq2) :
+    Teq2 < Teq1 := by
+  unfold TwoResBalance at hbal1 hbal2
+  have hrhs_pos : 0 < (Rt + R0) * (Tcore - Ta) := Int.mul_pos (by omega) (by omega)
+  have hlhs1_pos : 0 < (Rt + R1) * (Tcore - Teq1) := by omega
+  have hgap1_pos : 0 < Tcore - Teq1 := pos_of_mul_pos_left (by omega) hlhs1_pos
+  have hstrict : (Rt + R2) * (Tcore - Teq1) < (Rt + R1) * (Tcore - Teq1) :=
+    Int.mul_lt_mul_of_pos_right (by omega) hgap1_pos
+  have hcmp : (Rt + R2) * (Tcore - Teq1) < (Rt + R2) * (Tcore - Teq2) := by omega
+  have hgap : Tcore - Teq1 < Tcore - Teq2 := lt_of_mul_lt_mul_left_pos (by omega) hcmp
+  omega
+
+/-- Theorem 10: Finite tissue-resistance floor — because facial tissue resistance Rt > 0 sits in
+    series with Rext > 0, wind chill depression (Tcore - Teq) stays strictly bounded above by
+    ((Rt + R0) / Rt) * (Tcore - Ta) at every wind speed. -/
+theorem two_res_tissue_resistance_floor
+    {Rt R0 Rext Tcore Ta Teq : Int}
+    (hRt : 0 < Rt) (hR0 : 0 < R0) (hRext : 0 < Rext) (hcold : Ta < Tcore)
+    (hbal : TwoResBalance Rt R0 Rext Tcore Ta Teq) :
+    Rt * (Tcore - Teq) < (Rt + R0) * (Tcore - Ta) := by
+  unfold TwoResBalance at hbal
+  have hrhs_pos : 0 < (Rt + R0) * (Tcore - Ta) := Int.mul_pos (by omega) (by omega)
+  have hlhs_pos : 0 < (Rt + Rext) * (Tcore - Teq) := by omega
+  have hgap_pos : 0 < Tcore - Teq := pos_of_mul_pos_left (by omega) hlhs_pos
+  have hlt : Rt * (Tcore - Teq) < (Rt + Rext) * (Tcore - Teq) :=
+    Int.mul_lt_mul_of_pos_right (by omega) hgap_pos
+  omega
+
+/-- Theorem 11: Colder air at fixed wind strictly lowers equivalent temperature. -/
+theorem two_res_colder_air_cools_more
+    {Rt R0 Rext Tcore Ta1 Ta2 Teq1 Teq2 : Int}
+    (hRt : 0 < Rt) (hR0 : 0 < R0) (hRext : 0 < Rext) (hlt : Ta2 < Ta1)
+    (hbal1 : TwoResBalance Rt R0 Rext Tcore Ta1 Teq1)
+    (hbal2 : TwoResBalance Rt R0 Rext Tcore Ta2 Teq2) :
+    Teq2 < Teq1 := by
+  unfold TwoResBalance at hbal1 hbal2
+  have hgap : Tcore - Ta1 < Tcore - Ta2 := by omega
+  have hrhs : (Rt + R0) * (Tcore - Ta1) < (Rt + R0) * (Tcore - Ta2) :=
+    Int.mul_lt_mul_of_pos_left hgap (by omega)
+  have hlhs : (Rt + Rext) * (Tcore - Teq1) < (Rt + Rext) * (Tcore - Teq2) := by omega
+  have hlt_gap : Tcore - Teq1 < Tcore - Teq2 := lt_of_mul_lt_mul_left_pos (by omega) hlhs
+  omega
+
+/-- Theorem 12: In the 2001 NWS/EC regression 13.12 + 0.6215*T + (0.3965*T - 11.37)*V^0.16,
+    the wind coefficient flips positive past 28.68 C (first integer T = 29 C, below 33 C skin temperature),
+    and at V = 0 the unclamped output rises strictly above T for every integer air temperature T <= 34 C. -/
+theorem nws_regression_boundary_traps (T : Int) (hcap : T ≤ 34) :
+    (3965 * 29 > 113700) ∧ (131200 + 6215 * T > 10000 * T) := by
+  omega
+
+/-- SI velocity exponents scaled by 2: (2 * length_exp, 2 * time_exp). -/
+structure VelDim where
+  len2 : Int
+  time2 : Int
+  deriving DecidableEq
+
+/-- Theorem 13: The three additive terms in Siple & Passel (10*sqrt(v), 10.45, -v) carry
+    three pairwise distinct velocity dimensions unless hidden dimensional constants are carried. -/
+theorem siple_terms_distinct_velocity_dimensions :
+    let dSqrtV : VelDim := ⟨1, -1⟩
+    let dConst : VelDim := ⟨0, 0⟩
+    let dV     : VelDim := ⟨2, -2⟩
+    dSqrtV ≠ dConst ∧ dSqrtV ≠ dV ∧ dConst ≠ dV := by
+  decide
+
+end WindChillBounds
+""",
+    'skills/essays/stronger-wind-feels-warmer/noaa_wind_2026.csv': """\
+station,station_id,elevation_m,read_at_utc,air_temperature_c,wind_speed_ms,temp_qc,wind_qc,source
+Mount Washington Observatory,USW00014755,1911.7,2026-01-25T17:58:00,-20.0,2.6,1,1,NOAA GHCNh 2026
+Mount Washington Observatory,USW00014755,1911.7,2026-02-07T20:53:00,-20.0,9.8,1,1,NOAA GHCNh 2026
+Mount Washington Observatory,USW00014755,1911.7,2026-01-05T10:55:00,-20.0,25.2,1,1,NOAA GHCNh 2026
+Mount Washington Observatory,USW00014755,1911.7,2026-01-04T00:57:00,-20.0,34.0,1,1,NOAA GHCNh 2026
+Mount Washington Observatory,USW00014755,1911.7,2026-01-12T06:58:00,-20.0,36.0,1,1,NOAA GHCNh 2026
+Mount Washington Observatory,USW00014755,1911.7,2026-01-24T02:50:00,-28.0,39.6,1,1,NOAA GHCNh 2026
+Fairbanks International Airport,USW00026411,131.1,2026-01-04T16:05:00,-45.0,0.0,1,1,NOAA GHCNh 2026
+Utqiagvik (Barrow) Airport,USW00027502,8.2,2026-01-11T23:53:00,-36.0,0.0,1,1,NOAA GHCNh 2026
+Fargo Hector International Airport,USW00014914,272.8,2026-01-01T08:53:00,-18.9,0.0,1,1,NOAA GHCNh 2026
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

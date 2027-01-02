@@ -2013,6 +2013,57 @@ def generate_essay_plates() -> dict[str, str]:
     p25_bytes = _encode_png(w, h, b25)
     (PLATES_DIR / "essay25.png").write_bytes(p25_bytes)
     hashes["essay25"] = hashlib.sha256(p25_bytes).hexdigest()[:8]
+
+    # Plate 26: essay26.png (The Formula Where Stronger Wind Feels Warmer; drawn from ES.26 equations at -20 C, zero text)
+    from folios.essays.e26_stronger_wind_feels_warmer import (
+        wcet_cylinder as _wc26,
+        wcet_nws_clamped as _wn26,
+        wcet_siple as _ws26,
+    )
+    b26 = _make_canvas(w, h, (14, 23, 36))
+    ice26, copper26, teal26, slate26, amber26 = (232, 238, 245), (218, 112, 78), (94, 198, 174), (118, 146, 178), (236, 176, 84)
+    # Left panel: cylinder cross-section facing horizontal wind streamlines (pure geometry)
+    cx26, cy26 = 256.0, 324.0
+    for sy26 in (148.0, 210.0, 268.0, 324.0, 380.0, 438.0, 500.0):
+        _draw_line(b26, w, h, 52.0, sy26, 152.0, sy26, 3.0, slate26, 0.45)
+    _draw_ring(b26, w, h, cx26, cy26, 108.0, 3.0, slate26, 0.35)
+    _draw_disc(b26, w, h, cx26, cy26, 84.0, (44, 62, 86), 1.0)
+    _draw_disc(b26, w, h, cx26, cy26, 56.0, copper26, 0.85)
+    _draw_ring(b26, w, h, cx26, cy26, 84.0, 6.0, teal26, 0.92)
+    # Right panel: WCT(v) at T = -20 C, v in [0..55 m/s], WCT in [-56..+10 C]
+    px0, px1, py0, py1 = 480.0, 1144.0, 82.0, 552.0
+    def _p26x(v_ms: float) -> float:
+        return px0 + (v_ms / 55.0) * (px1 - px0)
+    def _p26y(t_val: float) -> float:
+        return py1 - ((t_val - (-56.0)) / 66.0) * (py1 - py0)
+    # Shaded turnaround region beyond v = 25 m/s where Siple & Passel warms up
+    _fill_rect(b26, w, h, int(_p26x(25.0)), int(py0), int(px1), int(py1), copper26, 0.13)
+    _draw_line(b26, w, h, px0, py1, px1, py1, 2.4, ice26, 0.85)
+    _draw_line(b26, w, h, px0, py0, px0, py1, 2.4, ice26, 0.85)
+    # Vertical dashed turnaround guide at v = 25 m/s
+    x_25 = _p26x(25.0)
+    for dy26 in range(int(py0), int(py1), 22):
+        _draw_line(b26, w, h, x_25, float(dy26), x_25, float(min(dy26 + 11, int(py1))), 2.2, amber26, 0.72)
+    # Horizontal dashed air temperature ceiling T = -20 C
+    y_air26 = _p26y(-20.0)
+    for dx26 in range(int(px0), int(px1), 22):
+        _draw_line(b26, w, h, float(dx26), y_air26, float(min(dx26 + 11, int(px1))), y_air26, 2.0, slate26, 0.65)
+    # Curves: NWS 2001 (amber dashed-like thin), Siple & Passel (copper), two-resistance cylinder (ice/light)
+    for fn26, col26, lw26 in ((_wn26, amber26, 2.8), (_ws26, copper26, 5.4), (_wc26, ice26, 5.4)):
+        prev26 = None
+        for i26 in range(221):
+            v_ms = 55.0 * i26 / 220.0
+            pt26 = (_p26x(v_ms), _p26y(fn26(-20.0, v_ms)))
+            if prev26 is not None:
+                _draw_line(b26, w, h, prev26[0], prev26[1], pt26[0], pt26[1], lw26, col26, 1.0)
+            prev26 = pt26
+    # Markers at 9 m/s, 25 m/s peak, and 49 m/s symmetric twin
+    for v_m in (9.0, 25.0, 49.0):
+        _draw_disc(b26, w, h, _p26x(v_m), _p26y(_ws26(-20.0, v_m)), 10.0, amber26, 1.0)
+        _draw_disc(b26, w, h, _p26x(v_m), _p26y(_wc26(-20.0, v_m)), 9.0, teal26, 1.0)
+    p26_bytes = _encode_png(w, h, b26)
+    (PLATES_DIR / "essay26.png").write_bytes(p26_bytes)
+    hashes["essay26"] = hashlib.sha256(p26_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -3533,6 +3584,79 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
             <div><span data-en="Gate 3 (Life ≥ 50%):" data-es="Compuerta 3 (Vida ≥ 50%):">Gate 3 (Life ≥ 50%):</span> <strong data-cs-read="paris_gate" data-en="40.96% &lt; 50% (FAIL · N_f = 3.69)" data-es="40.96% &lt; 50% (FALLA · N_f = 3.69)">40.96% &lt; 50% (FAIL · N_f = 3.69)</strong></div>
           </div>
           <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Nominal / Piecewise / Linear Planted Defect" data-es="Alternar Defecto Nominal / Lineal Ingenuo">Toggle Nominal / Piecewise / Linear Planted Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
+    if kind == "wind_chill_curves":
+        from folios.essays.e26_stronger_wind_feels_warmer import (
+            wcet_cylinder as _wc_i,
+            wcet_nws_clamped as _wn_i,
+            wcet_siple as _ws_i,
+        )
+        svg_aria_en = "Wind-chill equivalent temperature versus wind speed: two-resistance cheek balance and 2001 operational curve compared against Siple and Passel (1945) and the air-temperature ceiling"
+        svg_aria_es = "Temperatura equivalente por viento frente a velocidad del viento: balance de dos resistencias y curva operativa de 2001 frente a Siple y Passel (1945) y el techo del aire"
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+        t0, v0 = -20.0, 36.0
+        y_min, y_max = -56.0, 12.0
+        def _wx26(vv: float) -> float:
+            return 56.0 + (vv / 55.0) * 474.0
+        def _wy26(tv: float) -> float:
+            return 222.0 - ((tv - y_min) / (y_max - y_min)) * 184.0
+        v_pts = [0.0, 0.5, 1.0, 1.33, 1.34, 2.0] + [float(x) for x in range(3, 56)]
+        cyl_pts = " ".join(f"{_wx26(vv):.1f},{_wy26(_wc_i(t0, vv)):.1f}" for vv in v_pts)
+        nws_pts = " ".join(f"{_wx26(vv):.1f},{_wy26(_wn_i(t0, vv)):.1f}" for vv in v_pts)
+        sip_pts = " ".join(f"{_wx26(vv):.1f},{_wy26(_ws_i(t0, vv)):.1f}" for vv in v_pts)
+        vx0 = _wx26(v0)
+        x25 = _wx26(25.0)
+        cy0 = _wy26(_wc_i(t0, v0))
+        sy0 = _wy26(_ws_i(t0, v0))
+        ay0 = _wy26(t0)
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="wind_chill_curves" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        {bi("p", "Interactive Wind-Chill Observatory · ES.26", "Observatorio Interactivo de Sensación Térmica · ES.26", "tp-kicker")}
+        {bi("h2", "Two-Resistance Cheek Balance vs. 2001 NWS & Siple–Passel Across Wind Speed", "Balance de Dos Resistencias frente a NWS 2001 y Siple–Passel Según el Viento", "tp-h2", 'id="inst-heading"')}
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 270" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="6" y="6" width="548" height="258" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <line x1="56" y1="222" x2="530" y2="222" stroke="var(--tp-ink)" stroke-width="1.4"/>
+          <line x1="56" y1="38" x2="56" y2="222" stroke="var(--tp-ink)" stroke-width="1.4"/>
+          <line x1="{x25:.1f}" y1="38" x2="{x25:.1f}" y2="222" stroke="var(--tp-sienna)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <line data-wc-air-line x1="56" y1="{ay0:.1f}" x2="530" y2="{ay0:.1f}" stroke="var(--tp-slate)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text data-wc-air-label x="64" y="{ay0 - 6:.1f}" fill="var(--tp-slate)" font-size="10" font-family="monospace">T = -20.0 °C</text>
+          <text data-wc-ymax x="50" y="42" text-anchor="end" fill="var(--tp-ink)" font-size="10" font-family="monospace">+12°</text>
+          <text data-wc-ymin x="50" y="224" text-anchor="end" fill="var(--tp-ink)" font-size="10" font-family="monospace">-56°</text>
+          <text x="56" y="238" fill="var(--tp-ink)" font-size="10" font-family="monospace">0 m/s</text>
+          <text x="{x25:.1f}" y="238" text-anchor="middle" fill="var(--tp-sienna)" font-size="10" font-family="monospace">25 m/s</text>
+          <text x="530" y="238" text-anchor="end" fill="var(--tp-ink)" font-size="10" font-family="monospace">55 m/s</text>
+          <polyline data-wc-nws-curve points="{nws_pts}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.9" stroke-dasharray="5 3"/>
+          <polyline data-wc-siple-curve points="{sip_pts}" fill="none" stroke="var(--tp-minium)" stroke-width="2.6"/>
+          <polyline data-wc-cyl-curve points="{cyl_pts}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <line data-wc-v-line x1="{vx0:.1f}" y1="38" x2="{vx0:.1f}" y2="222" stroke="var(--tp-rule)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle data-wc-siple-dot cx="{vx0:.1f}" cy="{sy0:.1f}" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <circle data-wc-cyl-dot cx="{vx0:.1f}" cy="{cy0:.1f}" r="5.6" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="wc_legend" x="56" y="256" fill="var(--tp-ink)" font-size="10" font-family="monospace" data-en="Blue: Two-resistance cylinder · Red: Siple &amp; Passel (1945) · Dashed amber: NWS (2001)" data-es="Azul: Cilindro 2 resistencias · Rojo: Siple y Passel (1945) · Ámbar punteada: NWS (2001)">Blue: Two-resistance cylinder · Red: Siple &amp; Passel (1945) · Dashed amber: NWS (2001)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            {bi("span", "Air temperature T (-45 to 5 °C)", "Temperatura del aire T (-45 a 5 °C)")}
+            <strong data-cs-read="temp">-20.0 °C</strong>
+            <input type="range" min="-45" max="5" step="1" value="-20" data-cs-input="temp">
+          </label>
+          <label class="tp-essay-ctrl">
+            {bi("span", "10 m wind speed v (0 to 55 m/s)", "Velocidad del viento a 10 m v (0 a 55 m/s)")}
+            <strong data-cs-read="wind">36.0 m/s (129.6 km/h)</strong>
+            <input type="range" min="0" max="55" step="0.5" value="36" data-cs-input="wind">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div>{bi("span", "Two-resistance cylinder:", "Cilindro de dos resistencias:")} <strong data-cs-read="cylinder">-42.05 °C</strong></div>
+            <div>{bi("span", "NWS (2001, active mode):", "NWS (2001, modo activo):")} <strong data-cs-read="nws">-41.34 °C</strong></div>
+            <div>{bi("span", "Siple & Passel (1945):", "Siple y Passel (1945):")} <strong data-cs-read="siple">-49.86 °C</strong></div>
+            <div>{bi("span", "Siple factor K(v):", "Factor K(v) de Siple:")} <strong data-cs-read="kfactor">34.45</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-wc-clamp aria-pressed="true" data-en="NWS 2001 Mode: Clamped (<4.8 km/h → T)" data-es="Modo NWS 2001: Acotada (<4.8 km/h → T)">NWS 2001 Mode: Clamped (&lt;4.8 km/h → T)</button>
         </div>
       </div>
       <p class="tp-essay-status" data-cs-status role="status"></p>
