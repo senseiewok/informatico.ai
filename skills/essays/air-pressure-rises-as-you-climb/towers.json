@@ -1,0 +1,6 @@
+{
+ "table": "JET3 validation table, commit ff51185, 1059 rows at 63 flux towers, as published",
+ "error": "root-mean-square error of latent heat against the towers, W/m2, by the table's own benchmark",
+ "model_before": 106.1, "model_after": 110.9,
+ "four_models_before": 93.0, "four_models_after": 92.3
+}

@@ -22,7 +22,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 
 ## 3. 4-Stage Formal Proof & Benchmark Mechanism
 - Stage 1: Active-Space Problem Framing (External PySCF Context) — In electronic-structure workflows, packages such as PySCF extract the 54-electron, 54-orbital FeMoCo active-space integrals for qubitized walk operators (not executed by this folio's Python script).
-- Stage 2: Threshold Scaling Context (External Stim / Fowler Model) — Stabilizer simulators such as Stim sample syndrome circuits; this harness evaluates Fowler et al. (2012)'s phenomenological ratio (p_phys / p_th) = 0.10 at p_phys = 10⁻³ and p_th = 10⁻².
+- Stage 2: Threshold Scaling Context (External Stim / Fowler Model) — Stabilizer simulators such as Stim sample syndrome circuits; this harness evaluates the ratio (p_phys / p_th) from the formula in Fowler et al. (2012), which is 0.10 at p_phys = 10⁻³ with this page’s rounded p_th = 10⁻² (the paper reports 0.57%).
 - Stage 3: Code Distance Selection for Deep Toffoli Circuits — Choose odd code distance d = 27 so the exponent (d+1)/2 = 14 drives P_L = 0.03 × 10⁻¹⁴ = 3.00 × 10⁻¹⁶ below this folio's 10⁻¹² per-round logical error ceiling.
 - Stage 4: Illustrative Tile & Magic-State Footprint — Sum this folio's illustrative 114 logical data/routing tiles and 180 magic-state distillation tiles (294 tiles × 2d² = 428,652 physical qubits).
 
@@ -39,5 +39,5 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - Suitable as an open educational resource-estimation example, for instance for Unitary Foundation's Metriq.info registry.
 
 ### Open Global Prize Horizon (T2/T3)
-- XPRIZE Quantum Applications ($5M purse, closed to new entrants May 2026): Only the 12 Phase I and Wildcard finalists remain eligible to compete in the competition itself; this page stands as a reference resource study.
+- XPRIZE Quantum Applications ($5M purse; Wildcard registration closed in March 2026): Only the 12 Phase I and Wildcard finalists remain eligible to compete in the competition itself; this page stands as a reference resource study.
 - Active open participation routes: Submit rolling Unitary Foundation microgrant proposals (up to $4,000 via unitary.foundation/grants/), log reproducible benchmarks directly at metriq.info, or contribute open issues/PRs to quantumlib/Stim and pyscf/pyscf (annual unitaryHACK 2026 ran 3–17 June 2026).

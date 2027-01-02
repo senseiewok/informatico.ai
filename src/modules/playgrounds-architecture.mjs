@@ -369,7 +369,7 @@ function a01(pg) {
       stroke: hinged ? pal.minium : outsideKern ? pal.sienna : pal.verdigris,
       color: pal.card,
     });
-    pg.text(`H ≈ ${(sol.H * 42).toFixed(0)} kN`, 66, 375, { size: 11, font: "mono", color: pal.slate });
+    pg.text(`H ≈ ${(sol.H * 42).toFixed(0)} kN`, 66, 375, { readout: ["Side thrust H", "Empuje lateral H"], size: 11, font: "mono", color: pal.slate });
   });
 }
 
@@ -377,7 +377,9 @@ function a01(pg) {
 // A.02: Woven Reciprocal Timber Gridshell (Nexorade)
 // =========================================================================
 function a02(pg) {
+  if (!pg.canvas.hasAttribute("tabindex")) pg.canvas.setAttribute("tabindex", "0");
   const N = 8;
+  const totalBeams = 2 * N;
   const cx = 250;
   const cy = 204;
   const rOuter = 166;
@@ -386,7 +388,7 @@ function a02(pg) {
 
   // 16 beams: 0..7 outer ring, 8..15 inner ring
   let overlap = 0.30;
-  const removed = new Array(16).fill(false);
+  const removed = new Array(totalBeams).fill(false);
 
   const overlapSlider = pg.addRange({
     labelEn: "Overlap Ratio λ",
@@ -456,7 +458,10 @@ function a02(pg) {
       if (i < 8) {
         const prev = (i + 7) % 8;
         const next = (i + 1) % 8;
-        if (active[prev]) load[prev] += 0.52;
+        if (active[prev]) {
+          load[prev] += 0.52;
+          unsupported[prev] = true;
+        }
         if (active[next]) load[next] += 0.52;
         if (active[8 + i]) unsupported[8 + i] = true;
       } else {
@@ -494,7 +499,7 @@ function a02(pg) {
 
     const util = load.map((v, i) => {
       if (!active[i]) return 0;
-      const base = v * (0.44 + 0.52 * leverFactor);
+      const base = v * (0.26 + 0.22 * leverFactor);
       return unsupported[i] ? Math.max(1.25, base * 1.45) : base;
     });
     return { util, unsupported };
@@ -503,8 +508,13 @@ function a02(pg) {
   function syncInsight() {
     const removedCount = removed.filter(Boolean).length;
     const { util } = solveLoads();
-    const maxU = Math.max(...util);
-    if (removedCount === 0) {
+    const maxU = Math.max(0, ...util);
+    if (removedCount === totalBeams) {
+      pg.setInsight(
+        "All 16 beams removed: no reciprocal ring remains to carry roof load.",
+        "Las 16 vigas retiradas: no queda anillo recíproco para sostener el techo."
+      );
+    } else if (removedCount === 0) {
       pg.setInsight(
         `All 16 timber sticks lock around an open oculus — overlap λ = ${overlap.toFixed(2)} controls lever-arm bending.`,
         `Las 16 vigas de madera se traban formando un óculo sin columna central — el traslape λ = ${overlap.toFixed(2)} controla la flexión.`
@@ -545,9 +555,21 @@ function a02(pg) {
     },
   });
 
+  function announceFocusedBeam() {
+    const ringEn = cursorBeam < N ? "outer ring" : "inner ring";
+    const ringEs = cursorBeam < N ? "anillo exterior" : "anillo interior";
+    const stateEn = removed[cursorBeam] ? "removed (press Space or Enter to restore)" : "active (press Space or Enter to remove)";
+    const stateEs = removed[cursorBeam] ? "retirada (Espacio o Enter para restaurar)" : "activa (Espacio o Enter para retirar)";
+    pg.setInsight(
+      `Beam ${cursorBeam + 1} of ${totalBeams} (${ringEn}) — ${stateEn}.`,
+      `Viga ${cursorBeam + 1} de ${totalBeams} (${ringEs}) — ${stateEs}.`
+    );
+  }
+
   pg.onKey((ev) => {
-    if (ev.key === "ArrowRight" || ev.key === "ArrowUp") { cursorBeam = (cursorBeam + 1) % N; return true; }
-    if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") { cursorBeam = (cursorBeam + N - 1) % N; return true; }
+    if (ev.key === "ArrowRight") { cursorBeam = (cursorBeam + 1) % totalBeams; announceFocusedBeam(); return true; }
+    if (ev.key === "ArrowLeft") { cursorBeam = (cursorBeam + totalBeams - 1) % totalBeams; announceFocusedBeam(); return true; }
+    if (ev.key === "ArrowUp" || ev.key === "ArrowDown") { cursorBeam = (cursorBeam + N) % totalBeams; announceFocusedBeam(); return true; }
     if (ev.key === "Enter" || ev.key === " ") {
       removed[cursorBeam] = !removed[cursorBeam];
       syncInsight();
@@ -567,8 +589,8 @@ function a02(pg) {
 
     pg.text(
       pg.L(
-        "CLICK ANY TIMBER BEAM TO REMOVE / RESTORE IT · ZERO CENTRAL COLUMNS",
-        "HAZ CLIC EN CUALQUIER VIGA PARA QUITARLA O RESTAURARLA · CERO COLUMNAS CENTRALES"
+        "CLICK OR USE ARROWS + SPACE ON ANY BEAM (16 BEAMS) · ZERO CENTRAL COLUMNS",
+        "HAZ CLIC O USA FLECHAS + ESPACIO EN CUALQUIER VIGA (16 VIGAS) · CERO COLUMNAS CENTRALES"
       ),
       pg.W / 2,
       24,
@@ -595,6 +617,9 @@ function a02(pg) {
     // Draw beams in weave order: outer first, then inner with gap outlines for over/under clarity
     for (const b of beams) {
       if (removed[b.id]) {
+        if (focused && b.id === cursorBeam) {
+          pg.line(b.x0, b.y0, b.x1, b.y1, pal.ink, 6.5, [6, 4]);
+        }
         pg.line(b.x0, b.y0, b.x1, b.y1, pal.ruleStrong, 2, [5, 5]);
         continue;
       }
@@ -634,32 +659,38 @@ function a02(pg) {
       pg.text(pg.L(item.en, item.es), 536, ly + 4, { size: 11, color: pal.graphite });
     });
 
-    const activeCount = 16 - removed.filter(Boolean).length;
+    const activeCount = totalBeams - removed.filter(Boolean).length;
     const maxUtil = Math.max(0, ...util);
-    const leverFactor = 1.493 * overlap * (1 - overlap);
+    const noRing = activeCount === 0;
+    const failedEquilibrium = noRing || maxUtil > 1.0;
+    const effMomentArmM = 1.493 * overlap * (1 - overlap);
     pg.line(495, 198, 709, 198, pal.rule, 1);
-    pg.text(pg.L(`Active Beams: ${activeCount} / 16`, `Vigas Activas: ${activeCount} / 16`), 498, 224, { size: 12, font: "mono", color: pal.ink });
+    pg.text(pg.L(`Active Beams: ${activeCount} / ${totalBeams}`, `Vigas Activas: ${activeCount} / ${totalBeams}`), 498, 224, { size: 12, font: "mono", color: pal.ink });
     pg.text(pg.L(`Peak Utilization: ${maxUtil.toFixed(2)}`, `Uso Máximo: ${maxUtil.toFixed(2)}`), 498, 250, {
+      readout: true,
       size: 12,
       font: "mono",
-      color: maxUtil > 1.0 ? pal.minium : pal.verdigris,
+      color: failedEquilibrium ? pal.minium : pal.verdigris,
     });
-    pg.text(pg.L(`Notch Lever Arm: ${leverFactor.toFixed(3)} L`, `Brazo de Traslape: ${leverFactor.toFixed(3)} L`), 498, 276, {
+    pg.text(pg.L(`Effective Arm: ${effMomentArmM.toFixed(3)} m`, `Brazo Efectivo: ${effMomentArmM.toFixed(3)} m`), 498, 276, {
+      readout: true,
       size: 12,
       font: "mono",
       color: pal.slate,
     });
 
     pg.pill(
-      maxUtil > 1.0
-        ? pg.L("OVERLOAD ON NEIGHBORS", "SOBRECARGA EN VECINAS")
-        : pg.L("RECIPROCAL EQUILIBRIUM", "EQUILIBRIO RECÍPROCO"),
+      noRing
+        ? pg.L("NO ACTIVE ROOF RING", "SIN ANILLO ACTIVO")
+        : maxUtil > 1.0
+          ? pg.L("OVERLOAD ON NEIGHBORS", "SOBRECARGA EN VECINAS")
+          : pg.L("RECIPROCAL EQUILIBRIUM", "EQUILIBRIO RECÍPROCO"),
       602,
       332,
       {
         align: "center",
-        fill: maxUtil > 1.0 ? pal.minium : pal.verdigris,
-        stroke: maxUtil > 1.0 ? pal.minium : pal.verdigris,
+        fill: failedEquilibrium ? pal.minium : pal.verdigris,
+        stroke: failedEquilibrium ? pal.minium : pal.verdigris,
         color: pal.card,
       }
     );
@@ -670,7 +701,9 @@ function a02(pg) {
 // A.03: Double-Skin Glass Solar Chimney Facade
 // =========================================================================
 function a03(pg) {
-  let sun = 780;
+  const SUN_REF = 650;
+  const DT_REF = 11.2;
+  let sun = SUN_REF;
   let bottomOpen = true;
   let topOpen = true;
 
@@ -686,7 +719,7 @@ function a03(pg) {
     labelEs: "Intensidad Solar",
     min: 50,
     max: 1000,
-    step: 25,
+    step: 50,
     value: sun,
     formatValue: (v) => `${Math.round(v)} W/m²`,
     onInput: (v) => {
@@ -741,11 +774,17 @@ function a03(pg) {
 
   function computeFlow() {
     const bothOpen = bottomOpen && topOpen;
-    const baseDt = (sun / 1000) * 14.2;
+    const baseDt = DT_REF * (sun / SUN_REF);
     const dT = bothOpen ? baseDt : baseDt * 1.65;
-    const dp = bothOpen ? 3.92 * (dT / 11.2) : 0;
-    const vel = bothOpen ? 0.84 * Math.sqrt(Math.max(0.02, dp / 3.92)) : 0;
-    const ach = bothOpen ? 24.2 * (vel / 0.84) : 0;
+    const rho0 = 1.2;
+    const g = 9.81;
+    const hRef = 9.0;
+    const tExt = 303.0;
+    const zetaTot = 9.3;
+    const dp = bothOpen ? rho0 * g * hRef * (dT / tExt) : 0;
+    const vel = bothOpen && dp > 0 ? Math.sqrt((2.0 * dp) / (zetaTot * rho0)) : 0;
+    const vRef = Math.sqrt((2.0 * g * hRef * DT_REF) / (zetaTot * tExt));
+    const ach = bothOpen ? 24.21 * (vel / vRef) : 0;
     return { bothOpen, dT, dp, vel, ach };
   }
 
@@ -783,7 +822,8 @@ function a03(pg) {
         return;
       }
       if (pt.x > 540 && pt.y < 160) {
-        sun = clamp(Math.round(((pt.x - 540) / 190) * 950 + 50), 50, 1000);
+        const rawSun = ((pt.x - 540) / 190) * 950 + 50;
+        sun = clamp(Math.round(rawSun / 50) * 50, 50, 1000);
         sunSlider.setValue(sun);
         syncInsight();
       }
@@ -905,11 +945,11 @@ function a03(pg) {
 
     // Right readout panel
     pg.roundRect(532, 166, 200, 182, 10, pal.card, pal.ruleStrong, 1.4);
-    pg.text(pg.L("STACK DRAFT TELEMETRY", "TELEMETRÍA DE TIRO SOLAR"), 632, 192, { align: "center", size: 11, color: pal.ink });
+    pg.text(pg.L("STACK DRAFT (MODEL)", "TIRO SOLAR (MODELO)"), 632, 192, { align: "center", size: 11, color: pal.ink });
     pg.text(`ΔT: +${dT.toFixed(1)} K`, 550, 222, { size: 12, font: "mono", color: pal.sienna });
-    pg.text(`ΔP: ${dp.toFixed(2)} Pa`, 550, 246, { size: 12, font: "mono", color: pal.ink });
-    pg.text(`v: ${vel.toFixed(2)} m/s`, 550, 270, { size: 12, font: "mono", color: pal.prussian });
-    pg.text(`${ach.toFixed(1)} ${pg.L("ACH", "ren/h")}`, 550, 294, { size: 12, font: "mono", color: bothOpen ? pal.verdigris : pal.minium });
+    pg.text(`ΔP: ${dp.toFixed(2)} Pa`, 550, 246, { readout: ["Pressure difference ΔP", "Diferencia de presión ΔP"], size: 12, font: "mono", color: pal.ink });
+    pg.text(`v: ${vel.toFixed(2)} m/s`, 550, 270, { readout: ["Air speed v", "Velocidad del aire v"], size: 12, font: "mono", color: pal.prussian });
+    pg.text(`${ach.toFixed(1)} ${pg.L("ACH", "ren/h")}`, 550, 294, { readout: ["Air changes", "Renovaciones de aire"], size: 12, font: "mono", color: bothOpen ? pal.verdigris : pal.minium });
 
     pg.pill(
       bothOpen ? pg.L("SOLAR CHIMNEY ACTIVE", "CHIMENEA SOLAR ACTIVA") : pg.L("FLOW BLOCKED", "FLUJO BLOQUEADO"),
@@ -929,6 +969,9 @@ function a03(pg) {
 // A.04: Pompidou-Style High-Tech Gerberette Cantilever
 // =========================================================================
 function a04(pg) {
+  if (!pg.canvas.hasAttribute("tabindex")) {
+    pg.canvas.setAttribute("tabindex", "0");
+  }
   let loadDist = 0.45; // 0..1 along interior museum floor truss
   let loadKn = 1400;
   let dragging = false;
@@ -962,11 +1005,11 @@ function a04(pg) {
   });
 
   function calcForces() {
-    // Seesaw geometry: outer tie at a = 2.0m, inner pin at c = 1.6m
-    // Pin reaction increases as load approaches the pin (1 - loadDist), plus self-weight
+    // Folio A.04 reference seesaw geometry: inner floor-truss arm a = 1.60 m, outer tie back-span c = 6.00 m
+    // Pin reaction increases as load approaches the pin (1 - 0.55 * loadDist), plus self-weight
     const selfPin = 950;
     const vp = selfPin + loadKn * (1.0 - 0.55 * loadDist);
-    const ratioAC = 1.6 / 2.0; // inner arm / outer arm
+    const ratioAC = 1.60 / 6.00; // inner arm a / outer back-span c
     const tieT = vp * ratioAC;
     const colC = vp + tieT;
     return { vp, tieT, colC };
@@ -975,15 +1018,15 @@ function a04(pg) {
   function syncInsight() {
     const { vp, tieT, colC } = calcForces();
     pg.setInsight(
-      `Pin load ${Math.round(vp)} kN tilts the gerberette seesaw: outer rod pulls down ${Math.round(tieT)} kN while column pushes up ${Math.round(colC)} kN.`,
-      `La carga de ${Math.round(vp)} kN inclina la ménsula balancín: el tirante exterior jala ${Math.round(tieT)} kN y la columna comprime ${Math.round(colC)} kN.`
+      `Pin load ${Math.round(vp)} kN tilts the gerberette seesaw (a/c = 1.60/6.00): outer rod pulls down ${Math.round(tieT)} kN while column pushes up ${Math.round(colC)} kN.`,
+      `La carga de ${Math.round(vp)} kN inclina la ménsula balancín (a/c = 1.60/6.00): el tirante exterior jala ${Math.round(tieT)} kN y la columna comprime ${Math.round(colC)} kN.`
     );
   }
   syncInsight();
 
-  const xTie = 92;
-  const xCol = 198;
-  const xPin = 282;
+  const xTie = 82;
+  const xCol = 214;
+  const xPin = 274;
   const xRightEnd = 682;
 
   function setDistFromX(px) {
@@ -1033,28 +1076,28 @@ function a04(pg) {
 
     // Ground datum line
     pg.line(42, 344, 718, 344, pal.ruleStrong, 2.2);
-    pg.roundRect(70, 344, 44, 14, 3, pal.deep, pal.ruleStrong, 1.2);
-    pg.roundRect(174, 344, 48, 16, 3, pal.deep, pal.ruleStrong, 1.2);
+    pg.roundRect(60, 344, 44, 14, 3, pal.deep, pal.ruleStrong, 1.2);
+    pg.roundRect(190, 344, 48, 16, 3, pal.deep, pal.ruleStrong, 1.2);
     pg.roundRect(664, 344, 38, 16, 3, pal.deep, pal.ruleStrong, 1.2);
 
     // Exoskeleton vertical zone shading
     c2d.save();
     c2d.fillStyle = pal.dark ? "rgba(138, 200, 255, 0.06)" : "rgba(21, 53, 86, 0.05)";
-    c2d.fillRect(62, 56, 178, 288);
+    c2d.fillRect(54, 56, 202, 288);
     c2d.restore();
-    pg.text(pg.L("EXOSKELETON", "EXOESQUELETO"), 151, 74, { align: "center", size: 10, color: pal.slate });
+    pg.text(pg.L("EXOSKELETON", "EXOESQUELETO"), 155, 74, { align: "center", size: 10, color: pal.slate });
 
-    // Outer tension tie rod (scales glow & arrow with tieT)
-    const tieWidth = 3 + (tieT / 2600) * 4;
+    // Outer tension tie rod (scales glow & arrow with tieT across [306, 865] kN range)
+    const tieWidth = 3 + (tieT / 900) * 4;
     pg.line(xTie, 344, xTie, tiePinY, pal.minium, tieWidth);
-    const arrowLenT = 22 + (tieT / 2600) * 42;
+    const arrowLenT = 22 + (tieT / 900) * 42;
     pg.arrow(xTie - 18, 270 - arrowLenT / 2, xTie - 18, 270 + arrowLenT / 2, pal.minium, 2.6, 8);
     pg.text(`T = ${Math.round(tieT)} kN`, xTie, 368, { align: "center", size: 11, font: "mono", color: pal.minium });
 
-    // Main compression column (thick cast-steel cylinder)
-    const colWidth = 10 + (colC / 5400) * 8;
+    // Main compression column (thick cast-steel cylinder across [1454, 4110] kN range)
+    const colWidth = 10 + (colC / 4200) * 8;
     pg.line(xCol, 344, xCol, 92, pal.prussian, colWidth);
-    const arrowLenC = 24 + (colC / 5400) * 46;
+    const arrowLenC = 24 + (colC / 4200) * 46;
     pg.arrow(xCol + 22, 275 + arrowLenC / 2, xCol + 22, 275 - arrowLenC / 2, pal.prussian, 2.6, 8);
     pg.text(`C = ${Math.round(colC)} kN`, xCol, 368, { align: "center", size: 11, font: "mono", color: pal.prussian });
 
@@ -1112,8 +1155,8 @@ function a04(pg) {
     // Readout box top-right
     pg.roundRect(450, 44, 270, 88, 8, pal.card, pal.ruleStrong, 1.2);
     pg.text(pg.L("CLEAR 48m MUSEUM FLOOR (COLUMN-FREE)", "PISO DE 48m LIBRE DE COLUMNAS"), 585, 65, { align: "center", size: 10, color: pal.slate });
-    pg.text(pg.L(`Pin Reaction Vp: ${Math.round(vp)} kN`, `Reacción en Perno Vp: ${Math.round(vp)} kN`), 466, 90, { size: 11, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Rocker Tilt: ${(tiltRad * 180 / Math.PI).toFixed(1)}° (exaggerated)`, `Inclinación Balancín: ${(tiltRad * 180 / Math.PI).toFixed(1)}°`), 466, 114, { size: 11, font: "mono", color: pal.verdigris });
+    pg.text(pg.L(`Pin Reaction Vp: ${Math.round(vp)} kN`, `Reacción en Perno Vp: ${Math.round(vp)} kN`), 466, 90, { readout: true, size: 11, font: "mono", color: pal.ink });
+    pg.text(pg.L(`Rocker Tilt: ${(tiltRad * 180 / Math.PI).toFixed(1)}° (exaggerated)`, `Inclinación Balancín: ${(tiltRad * 180 / Math.PI).toFixed(1)}°`), 466, 114, { readout: true, size: 11, font: "mono", color: pal.verdigris });
   });
 }
 
@@ -1121,33 +1164,36 @@ function a04(pg) {
 // A.05: Sensory Concert Hall Clap Lab
 // =========================================================================
 function a05(pg) {
+  function evalA05Room(alpha) {
+    const t60 = (0.161 * 2400.0) / (-1075.0 * Math.log(1.0 - alpha));
+    const sti = clamp(0.74 - 0.22 * (t60 - 0.62), 0.42, 0.88);
+    return { t60, sti };
+  }
+
   const materials = {
     concrete: {
-      rt60: 2.65,
-      alpha: 0.04,
+      alpha: 0.18,
       scatter: 0.05,
-      en: "Bare Concrete",
-      es: "Concreto Desnudo",
-      descEn: "Long bright echo (RT60 = 2.65 s) — hard walls bounce sound back cleanly.",
-      descEs: "Eco largo y brillante (RT60 = 2.65 s): muros duros reflejan casi toda la energía.",
+      en: "Untreated Hall",
+      es: "Sala sin Tratar",
+      descEn: "Reflective room average (ᾱ = 0.18 → Eyring T_60 = 1.81 s, linear STI = 0.48) — lingering echo blurs syllables.",
+      descEs: "Promedio reflectante (ᾱ = 0.18 → Eyring T_60 = 1.81 s, STI lineal = 0.48): el eco largo mezcla las sílabas.",
     },
     wood: {
-      rt60: 1.15,
-      alpha: 0.22,
+      alpha: 0.44,
       scatter: 0.72,
       en: "Wood Diffusers",
       es: "Difusores de Madera",
-      descEn: "Warm balanced hall (RT60 = 1.15 s) — carved timber scatters rays smoothly without harsh slap.",
-      descEs: "Sala cálida y equilibrada (RT60 = 1.15 s): los difusores de madera dispersan el sonido.",
+      descEn: "Folio reference room (ᾱ = 0.44 → Eyring T_60 = 0.62 s, linear STI = 0.74) — perforated coffers absorb and scatter.",
+      descEs: "Sala de referencia (ᾱ = 0.44 → Eyring T_60 = 0.62 s, STI lineal = 0.74): los casetones absorben y dispersan.",
     },
     velvet: {
-      rt60: 0.35,
-      alpha: 0.65,
+      alpha: 0.64,
       scatter: 0.25,
       en: "Heavy Velvet",
       es: "Terciopelo Pesado",
-      descEn: "Dry quiet room (RT60 = 0.35 s) — soft folds soak up sound energy in milliseconds.",
-      descEs: "Sala muy apagada (RT60 = 0.35 s): las cortinas absorben la energía en milisegundos.",
+      descEn: "High-absorption lining (ᾱ = 0.64 → Eyring T_60 = 0.35 s, linear STI = 0.80) — rapid decay (over-dead losses unmodeled).",
+      descEs: "Alta absorción (ᾱ = 0.64 → Eyring T_60 = 0.35 s, STI lineal = 0.80): caída rápida (sin modelar sala sorda).",
     },
   };
 
@@ -1161,9 +1207,9 @@ function a05(pg) {
 
   pg.addToggleGroup({
     options: [
-      { id: "concrete", labelEn: "Concrete", labelEs: "Concreto" },
-      { id: "wood", labelEn: "Wood Diffusers", labelEs: "Madera" },
-      { id: "velvet", labelEn: "Velvet", labelEs: "Terciopelo" },
+      { id: "concrete", labelEn: "Untreated (ᾱ = 0.18)", labelEs: "Sin tratar (ᾱ = 0.18)" },
+      { id: "wood", labelEn: "Wood Diffusers (ᾱ = 0.44)", labelEs: "Madera (ᾱ = 0.44)" },
+      { id: "velvet", labelEn: "Velvet (ᾱ = 0.64)", labelEs: "Terciopelo (ᾱ = 0.64)" },
     ],
     value: finish,
     onChange: (next) => {
@@ -1174,11 +1220,12 @@ function a05(pg) {
 
   function triggerClap(playSound = true) {
     const m = materials[finish];
+    const { t60 } = evalA05Room(m.alpha);
     if (playSound) {
-      pg.audio.playClap({ rt60: m.rt60 });
+      pg.audio.playClap({ rt60: t60 });
     }
     if (pg.reducedMotion()) {
-      clapAge = Math.min(0.45, m.rt60 * 0.25);
+      clapAge = Math.min(0.45, t60 * 0.25);
       clapping = false;
     } else {
       clapAge = 0;
@@ -1227,9 +1274,10 @@ function a05(pg) {
     pg.clear();
 
     const m = materials[finish];
+    const { t60: rt60, sti } = evalA05Room(m.alpha);
     if (clapping && dt > 0 && !pg.reducedMotion()) {
       clapAge += dt;
-      if (clapAge > m.rt60 + 0.3) clapping = false;
+      if (clapAge > rt60 + 0.3) clapping = false;
     }
 
     pg.text(
@@ -1368,7 +1416,7 @@ function a05(pg) {
     c2d.beginPath();
     for (let s = 0; s <= 60; s++) {
       const t = (s / 60) * 3.0;
-      const db = Math.min(65, (60 * t) / m.rt60);
+      const db = Math.min(65, (60 * t) / rt60);
       const sx = lerp(px0, px1, t / 3.0);
       const sy = lerp(py0, py1, db / 65);
       if (s === 0) c2d.moveTo(sx, sy);
@@ -1384,9 +1432,8 @@ function a05(pg) {
     const curX = lerp(px0, px1, tCur / 3.0);
     pg.line(curX, py0, curX, py1, pal.verdigris, 1.5);
 
-    const sti = clamp(0.86 - 0.14 * m.rt60, 0.38, 0.92);
-    pg.text(`RT60: ${m.rt60.toFixed(2)} s`, gx + 20, gy + 244, { size: 12, font: "mono", color: pal.ink });
-    pg.text(`ᾱ = ${m.alpha.toFixed(2)} · STI = ${sti.toFixed(2)}`, gx + 20, gy + 266, { size: 11, font: "mono", color: pal.slate });
+    pg.text(`T_60: ${rt60.toFixed(2)} s`, gx + 20, gy + 244, { readout: true, size: 12, font: "mono", color: pal.ink });
+    pg.text(`ᾱ = ${m.alpha.toFixed(2)} · ${pg.L("STI (lin.)", "STI lineal")} = ${sti.toFixed(2)}`, gx + 20, gy + 266, { readout: true, size: 11, font: "mono", color: pal.slate });
     pg.pill(pg.L(m.en, m.es), gx + gw / 2, gy + 286, {
       align: "center",
       fill: finish === "concrete" ? pal.prussian : finish === "wood" ? pal.sienna : pal.verdigris,
@@ -1400,7 +1447,7 @@ function a05(pg) {
 // A.06: Constructed Wetland Living Filter
 // =========================================================================
 function a06(pg) {
-  let flowMode = "slow"; // slow (3.2d) vs fast (0.6d)
+  let flowMode = "slow"; // slow (3.2 d, the default) or fast (0.8 d, the shortest stay the article covers)
   let pulseProgress = 0.88; // 0..1 across x
   let running = false;
 
@@ -1413,7 +1460,7 @@ function a06(pg) {
   pg.addToggleGroup({
     options: [
       { id: "slow", labelEn: "Slow Flow (3.2 days)", labelEs: "Flujo Lento (3.2 días)" },
-      { id: "fast", labelEn: "Fast Flow (0.6 days)", labelEs: "Flujo Rápido (0.6 días)" },
+      { id: "fast", labelEn: "Fast Flow (0.8 days)", labelEs: "Flujo Rápido (0.8 días)" },
     ],
     value: flowMode,
     onChange: (next) => {
@@ -1438,30 +1485,26 @@ function a06(pg) {
     },
   });
 
-  function stageClarities() {
-    if (flowMode === "slow") return [12, 38, 69, 92, 98];
-    return [12, 24, 41, 56, 68];
-  }
-
-  function currentClarity(p) {
-    const c = stageClarities();
-    const scaled = clamp(p, 0, 1) * 4;
-    const idx = Math.min(3, Math.floor(scaled));
-    const frac = scaled - idx;
-    return Math.round(lerp(c[idx], c[idx + 1], frac));
+  // Percent of the organic load removed after a fraction p of the stay, by the article's model:
+  // C = C* + (C_in − C*)·e^(−k·τ), with C_in = 140 mg/L, C* = 3 mg/L and k = 1.12 per day (assumed values).
+  function removed(p) {
+    const days = (flowMode === "slow" ? 3.2 : 0.8) * clamp(p, 0, 1);
+    return Math.round(100 * (1 - (3 + 137 * Math.exp(-1.12 * days)) / 140));
   }
 
   function syncInsight() {
-    const clar = currentClarity(pulseProgress);
+    const now = removed(pulseProgress);
+    const end = removed(1);
+    const done = pulseProgress >= 1;
     if (flowMode === "slow") {
       pg.setInsight(
-        `Slow residence (3.2 days) gives roots, biofilm microbes, and UV-C enough contact time to raise clarity to ${clar}%.`,
-        `El flujo lento (3.2 días) da tiempo a las raíces, biopelícula y luz UV-C para llevar la claridad a ${clar}%.`
+        `Slow flow (3.2 days) gives the microbes on gravel and roots time to eat the organic load. ${done ? "" : `${now}% is gone so far. `}At the outlet, ${end}% is gone (model).`,
+        `El flujo lento (3.2 días) da tiempo a los microbios de la grava y las raíces de comerse la carga orgánica. ${done ? "" : `Hasta aquí ya desapareció ${now}%. `}A la salida, desapareció ${end}% (modelo).`
       );
     } else {
       pg.setInsight(
-        `Fast flow (0.6 days) rushes water past microbes and UV-C — outlet clarity stalls near ${clar}%.`,
-        `El flujo rápido (0.6 días) arrastra el agua sin dar tiempo a los microbios ni al UV-C — la claridad baja a ${clar}%.`
+        `Fast flow (0.8 days) rushes past the microbes. ${done ? "" : `${now}% of the organic load is gone so far. `}At the outlet, only ${end}% of the load is gone (model).`,
+        `El flujo rápido (0.8 días) casi no da tiempo a los microbios. ${done ? "" : `Hasta aquí ya desapareció ${now}% de la carga orgánica. `}A la salida, solo desapareció ${end}% (modelo).`
       );
     }
   }
@@ -1483,7 +1526,7 @@ function a06(pg) {
     }
 
     pg.text(
-      pg.L("CONSTRUCTED WETLAND STAGES · RESIDENCE TIME DRIVES WATER CLARITY", "ETAPAS DEL HUMEDAL ARTIFICIAL · EL TIEMPO DE RESIDENCIA DEFINE LA CLARIDAD"),
+      pg.L("ORGANIC LOAD REMOVED AT EACH STEP · MORE TIME, CLEANER WATER", "CARGA ORGÁNICA ELIMINADA EN CADA PASO · MÁS TIEMPO, AGUA MÁS LIMPIA"),
       pg.W / 2,
       22,
       { align: "center", size: 11, color: pal.slate }
@@ -1494,11 +1537,10 @@ function a06(pg) {
     const wTot = xEnd - x0;
     const stages = [
       { x: x0, w: wTot * 0.25, en: "1. Gravel Bed", es: "1. Lecho de Grava" },
-      { x: x0 + wTot * 0.25, w: wTot * 0.28, en: "2. Reed Roots", es: "2. Raíces de Juncos" },
+      { x: x0 + wTot * 0.25, w: wTot * 0.28, en: "2. Reed Roots", es: "2. Raíces de Carrizo" },
       { x: x0 + wTot * 0.53, w: wTot * 0.25, en: "3. Biofilm", es: "3. Biopelícula" },
-      { x: x0 + wTot * 0.78, w: wTot * 0.22, en: "4. UV-C Lamp", es: "4. Lámpara UV-C" },
+      { x: x0 + wTot * 0.78, w: wTot * 0.22, en: "4. Outlet Gravel", es: "4. Grava de Salida" },
     ];
-    const clars = stageClarities();
 
     // Trough bed & background gradient from muddy amber to clear teal
     const topY = 148;
@@ -1542,27 +1584,27 @@ function a06(pg) {
       pg.circle(bx - 3, by - 2, 2.5, pal.card, null, 0);
     }
 
-    // Stage 4: UV-C lamp and rays
-    const uvX = stages[3].x + stages[3].w * 0.5;
-    pg.roundRect(uvX - 38, topY - 12, 76, 14, 6, "#a855f7", pal.ink, 1.4);
-    for (let k = -2; k <= 2; k++) {
-      pg.line(uvX + k * 14, topY + 2, uvX + k * 20, botY - 8, "rgba(192, 132, 252, 0.55)", 2, [4, 4]);
+    // Stage 4: Outlet gravel
+    for (let i = 0; i < 16; i++) {
+      const gx = stages[3].x + 20 + (i % 4) * 33 + ((i * 7) % 9);
+      const gy = topY + 34 + Math.floor(i / 4) * 30 + ((i * 5) % 8);
+      pg.circle(gx, gy, 7 + (i % 3) * 2, pal.mortar, pal.ruleStrong, 1.2);
     }
 
-    // Stage dividers and clarity bars
+    // Stage dividers and the share removed by the end of each stage, once the pulse has passed it
     stages.forEach((st, idx) => {
       if (idx > 0) pg.line(st.x, topY, st.x, botY, pal.ruleStrong, 1.5, [4, 4]);
-      const reached = pulseProgress * 4 >= idx + 0.35;
-      const val = reached ? clars[idx + 1] : clars[idx];
+      const val = removed(Math.min(pulseProgress, (st.x + st.w - x0) / wTot));
+      const entered = pulseProgress >= (st.x - x0) / wTot;
       const cxMid = st.x + st.w / 2;
       pg.text(pg.L(st.en, st.es), cxMid, botY + 24, { align: "center", size: 11, color: pal.ink });
-      // Clarity meter pill
       const ok = val >= 85;
-      pg.pill(`${val}%`, cxMid, botY + 48, {
+      pg.pill(entered ? `${val}%` : "—", cxMid, botY + 48, {
+        readout: [st.en, st.es],
         align: "center",
-        fill: ok ? pal.verdigris : val >= 50 ? pal.sienna : pal.minium,
+        fill: !entered ? pal.card : ok ? pal.verdigris : val >= 50 ? pal.sienna : pal.minium,
         stroke: pal.ruleStrong,
-        color: pal.card,
+        color: entered ? pal.card : pal.ink,
       });
     });
 
@@ -1572,15 +1614,15 @@ function a06(pg) {
       const px = clamp(frontX - d.offset * wTot, x0, xEnd);
       const localProg = (px - x0) / wTot;
       const py = topY + 26 + d.yFrac * (botY - topY - 46);
-      const cleanFrac = flowMode === "slow" ? localProg : localProg * 0.55;
+      const cleanFrac = removed(localProg) / 100;
       const col = cleanFrac < 0.32 ? "#92400e" : cleanFrac < 0.65 ? pal.sienna : pal.prussian;
       pg.circle(px, py, d.size * (1 - 0.35 * cleanFrac), col, null, 0);
     });
 
     pg.line(frontX, topY - 8, frontX, botY + 6, pal.ink, 2.2, [5, 3]);
-    const liveClarity = currentClarity(pulseProgress);
+    const gone = removed(pulseProgress);
     pg.pill(
-      pg.L(`Clarity Front: ${liveClarity}%`, `Claridad del Frente: ${liveClarity}%`),
+      pg.L(`Removed so far: ${gone}%`, `Eliminado hasta aquí: ${gone}%`),
       clamp(frontX, 110, pg.W - 110),
       128,
       { align: "center", fill: pal.card, stroke: pal.ink, color: pal.ink }
@@ -2027,10 +2069,11 @@ function a08(pg) {
     // Right energy balance & ΔT panel
     pg.roundRect(502, 26, 224, 342, 10, pal.card, pal.ruleStrong, 1.5);
     pg.text(pg.L("RADIATIVE BALANCE", "BALANCE RADIATIVO"), 614, 52, { align: "center", size: 12, color: pal.ink });
-    pg.text(pg.L(`Solar Gain: ${pSun.toFixed(0)} W/m²`, `Calor Solar: ${pSun.toFixed(0)} W/m²`), 520, 88, { size: 11, font: "mono", color: pal.sienna });
-    pg.text(pg.L(`8–13 μm Out: ${pSky.toFixed(0)} W/m²`, `Emisión IR: ${pSky.toFixed(0)} W/m²`), 520, 114, { size: 11, font: "mono", color: pal.prussian });
+    pg.text(pg.L(`Solar Gain: ${pSun.toFixed(0)} W/m²`, `Calor Solar: ${pSun.toFixed(0)} W/m²`), 520, 88, { readout: true, size: 11, font: "mono", color: pal.sienna });
+    pg.text(pg.L(`8–13 μm Out: ${pSky.toFixed(0)} W/m²`, `Emisión IR: ${pSky.toFixed(0)} W/m²`), 520, 114, { readout: true, size: 11, font: "mono", color: pal.prussian });
     const netSign = pNet > 0 ? "+" : "";
     pg.text(pg.L(`Net Cooling: ${netSign}${pNet.toFixed(1)} W/m²`, `Enfriam. Neto: ${netSign}${pNet.toFixed(1)} W/m²`), 520, 140, {
+      readout: true,
       size: 11,
       font: "mono",
       color: pNet > 0 ? pal.verdigris : pal.minium,
@@ -2039,7 +2082,7 @@ function a08(pg) {
     // Roof temperature thermometer visual
     pg.line(520, 162, 706, 162, pal.rule, 1);
     const dtSign = dT > 0 ? "+" : "−";
-    pg.text(pg.L(`Roof: ${tRoof.toFixed(1)} °C`, `Techo: ${tRoof.toFixed(1)} °C`), 614, 198, { align: "center", size: 17, color: dT < 0 ? pal.verdigris : pal.minium });
+    pg.text(pg.L(`Roof: ${tRoof.toFixed(1)} °C`, `Techo: ${tRoof.toFixed(1)} °C`), 614, 198, { readout: true, align: "center", size: 17, color: dT < 0 ? pal.verdigris : pal.minium });
     pg.text(`${dtSign}${Math.abs(dT).toFixed(1)} °C ${pg.L("vs Air", "vs Aire")}`, 614, 226, {
       align: "center",
       size: 13,
@@ -2065,13 +2108,30 @@ function a08(pg) {
 // A.09: Zero-Motor Hygroscopic Timber Skin
 // =========================================================================
 function a09(pg) {
+  if (pg.canvas && typeof pg.canvas.hasAttribute === "function" && !pg.canvas.hasAttribute("tabindex")) {
+    pg.canvas.setAttribute("tabindex", "0");
+  }
+
   let targetRh = 30;
   let currentRh = 30;
+  const geomF = 3180.0 / 6881.0; // exact f(m = 2, n = 10.6) from Timoshenko (1925)
+  const deltaAlpha = 0.0032 - 0.00012; // assumed European beech (alpha_T - alpha_L) per %MC
 
   const drops = Array.from({ length: 24 }, (_, i) => ({
     x: 56 + ((i * 53) % 390),
     y: 44 + ((i * 61) % 280),
   }));
+
+  function computeBilayer(rhVal) {
+    const rh = clamp(rhVal, 25, 95);
+    const wetFrac = (rh - 25) / 70; // 0 = 25% RH dry open, 1 = 95% RH wet flat
+    const mcPct = 6.0 + 7.0 * wetFrac; // 6.0%..13.0% below fiber saturation (35% RH -> dMc = 6.0% -> kappa = 1.42 m^-1)
+    const dMcDesorp = Math.max(0.0, 13.0 - mcPct);
+    const kappa = (geomF * deltaAlpha * dMcDesorp) / 0.006;
+    const openDeg = lerp(62, 5, wetFrac);
+    const curlAmt = lerp(1.0, 0.08, wetFrac);
+    return { rh, wetFrac, mcPct, dMcDesorp, kappa, openDeg, curlAmt };
+  }
 
   const modeToggle = pg.addToggleGroup({
     options: [
@@ -2082,7 +2142,7 @@ function a09(pg) {
     onChange: (next) => {
       targetRh = next === "dry" ? 30 : 92;
       rhSlider.setValue(targetRh);
-      if (pg.reducedMotion()) currentRh = targetRh;
+      if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
       syncInsight();
     },
   });
@@ -2094,47 +2154,84 @@ function a09(pg) {
     max: 95,
     step: 1,
     value: targetRh,
-    formatValue: (v) => `${Math.round(v)}% RH`,
+    formatValue: (v, isEs) => `${Math.round(v)}% ${isEs ? "HR" : "RH"}`,
     onInput: (v) => {
-      targetRh = v;
-      if (pg.reducedMotion()) currentRh = v;
-      modeToggle.setValue(v >= 65 ? "rain" : "dry");
+      targetRh = clamp(Math.round(v), 25, 95);
+      if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
+      modeToggle.setValue(targetRh >= 60 ? "rain" : "dry");
       syncInsight();
     },
   });
 
   function syncInsight() {
-    if (targetRh < 55) {
+    const st = computeBilayer(targetRh);
+    if (st.rh < 60) {
       pg.setInsight(
-        `Low humidity (${Math.round(targetRh)}% RH) shrinks the active wood layer, curling louvers open for daylight with zero motors.`,
-        `La baja humedad (${Math.round(targetRh)}% HR) contrae la capa activa y abre las celosías sin motores ni electricidad.`
+        `Low humidity (${Math.round(st.rh)}% RH, model ΔMC = ${st.dMcDesorp.toFixed(1)}%) dries the active beech ply, curling louvers open (κ = ${st.kappa.toFixed(2)} m⁻¹) with zero motors.`,
+        `La baja humedad (${Math.round(st.rh)}% HR, ΔMC modelo = ${st.dMcDesorp.toFixed(1)}%) seca la capa activa de haya y abre las celosías (κ = ${st.kappa.toFixed(2)} m⁻¹) sin motores.`
       );
     } else {
       pg.setInsight(
-        `High moisture (${Math.round(targetRh)}% RH) swells the active spruce grain, curling fins shut like pine-cone scales.`,
-        `La humedad alta (${Math.round(targetRh)}% HR) hincha la madera activa y cierra las láminas como escamas de piña.`
+        `High moisture (${Math.round(st.rh)}% RH, model ΔMC = ${st.dMcDesorp.toFixed(1)}%) swells the active beech ply toward its wet-bonded state (κ = ${st.kappa.toFixed(2)} m⁻¹), closing the fins.`,
+        `La humedad alta (${Math.round(st.rh)}% HR, ΔMC modelo = ${st.dMcDesorp.toFixed(1)}%) hincha la capa activa de haya hacia su estado plano (κ = ${st.kappa.toFixed(2)} m⁻¹) y cierra las láminas.`
       );
     }
   }
   syncInsight();
 
-  pg.startLoop((dt, elapsed) => {
+  if (typeof pg.onKey === "function") {
+    pg.onKey((ev) => {
+      if (ev.key === "ArrowRight" || ev.key === "ArrowUp") {
+        targetRh = clamp(targetRh + 5, 25, 95);
+        rhSlider.setValue(targetRh);
+        if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
+        modeToggle.setValue(targetRh >= 60 ? "rain" : "dry");
+        syncInsight();
+        return true;
+      }
+      if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") {
+        targetRh = clamp(targetRh - 5, 25, 95);
+        rhSlider.setValue(targetRh);
+        if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
+        modeToggle.setValue(targetRh >= 60 ? "rain" : "dry");
+        syncInsight();
+        return true;
+      }
+      if (ev.key === "d" || ev.key === "D") {
+        targetRh = 30;
+        rhSlider.setValue(targetRh);
+        if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
+        modeToggle.setValue("dry");
+        syncInsight();
+        return true;
+      }
+      if (ev.key === "r" || ev.key === "R") {
+        targetRh = 92;
+        rhSlider.setValue(targetRh);
+        if (pg.reducedMotion && pg.reducedMotion()) currentRh = targetRh;
+        modeToggle.setValue("rain");
+        syncInsight();
+        return true;
+      }
+      return false;
+    });
+  }
+
+  pg.startLoop((dt) => {
     const pal = pg.pal;
     const c2d = pg.c2d;
     pg.clear();
 
-    if (dt > 0 && !pg.reducedMotion()) {
+    if (dt > 0 && !(pg.reducedMotion && pg.reducedMotion())) {
       currentRh += (targetRh - currentRh) * Math.min(1, dt * 4.5);
     } else {
       currentRh = targetRh;
     }
 
-    const wetFrac = clamp((currentRh - 25) / 70, 0, 1); // 0=dry open, 1=wet shut
-    const openDeg = lerp(62, 5, wetFrac);
-    const curlAmt = lerp(1.0, 0.08, wetFrac);
+    const { wetFrac, kappa, openDeg, curlAmt } = computeBilayer(currentRh);
 
     pg.text(
-      pg.L("BILAYER TIMBER LOUVERS · ZERO MOTORS · ZERO WIRES", "CELOSÍAS BIMATERIAL DE MADERA · CERO MOTORES · CERO CABLES"),
+      pg.L("BILAYER BEECH LOUVERS · ZERO MOTORS · ZERO WIRES", "CELOSÍAS BICAPA DE HAYA · CERO MOTORES · CERO CABLES"),
       pg.W / 2,
       22,
       { align: "center", size: 11, color: pal.slate }
@@ -2173,7 +2270,6 @@ function a09(pg) {
       const ctrlX = 210 + Math.sin((openDeg * Math.PI) / 180) * finLen * 0.42 + curlAmt * 18;
       const ctrlY = anchorY + finLen * 0.46;
 
-      // Active swelling layer (outer)
       c2d.save();
       c2d.beginPath();
       c2d.moveTo(210, anchorY);
@@ -2183,7 +2279,6 @@ function a09(pg) {
       c2d.lineCap = "round";
       c2d.stroke();
 
-      // Passive backing layer (inner)
       c2d.beginPath();
       c2d.moveTo(210, anchorY);
       c2d.quadraticCurveTo(ctrlX - 2, ctrlY + 1, tipX - 1, tipY + 1);
@@ -2196,12 +2291,12 @@ function a09(pg) {
     }
 
     // Weather outside (x = 240..448)
-    if (wetFrac < 0.45) {
+    if (currentRh < 60) {
       pg.circle(394, 86, 20, "#fde047", "#d97706", 2);
       pg.text(pg.L("DRY SUN", "SOL SECO"), 394, 122, { align: "center", size: 10, color: pal.sienna });
     } else {
       drops.forEach((d) => {
-        if (dt > 0 && !pg.reducedMotion()) {
+        if (dt > 0 && !(pg.reducedMotion && pg.reducedMotion())) {
           d.y += 170 * dt;
           if (d.y > 346) d.y = 48;
         }
@@ -2214,9 +2309,8 @@ function a09(pg) {
 
     // Right Bilayer Cross-Section + Metrics Card
     pg.roundRect(472, 44, 256, 306, 10, pal.card, pal.ruleStrong, 1.5);
-    pg.text(pg.L("HYGROMORPHIC BILAYER", "BIMATERIAL HIGROSCÓPICO"), 600, 72, { align: "center", size: 12, color: pal.ink });
+    pg.text(pg.L("BEECH BILAYER (MODEL)", "BICAPA DE HAYA (MODELO)"), 600, 72, { align: "center", size: 12, color: pal.ink });
 
-    // Magnified single bilayer schematic
     const mx = 524;
     const my = 152;
     const mTipX = mx + 44 + curlAmt * 72;
@@ -2238,21 +2332,26 @@ function a09(pg) {
     c2d.stroke();
     c2d.restore();
 
-    pg.text(pg.L("Active layer (swells)", "Capa activa (se hincha)"), 600, 198, { align: "center", size: 10, color: pal.sienna });
-    pg.text(pg.L("Passive grain backing", "Base pasiva rígida"), 600, 214, { align: "center", size: 10, color: pal.slate });
+    pg.text(pg.L("Active beech ply (swells)", "Capa activa de haya (se hincha)"), 600, 198, { align: "center", size: 10, color: pal.sienna });
+    pg.text(pg.L("Passive lengthwise backing", "Base longitudinal pasiva"), 600, 214, { align: "center", size: 10, color: pal.slate });
 
     pg.line(492, 232, 708, 232, pal.rule, 1);
-    pg.text(pg.L(`Humidity: ${Math.round(currentRh)}% RH`, `Humedad: ${Math.round(currentRh)}% HR`), 500, 258, { size: 12, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Fin Opening: ${openDeg.toFixed(0)}°`, `Apertura: ${openDeg.toFixed(0)}°`), 500, 282, { size: 12, font: "mono", color: pal.verdigris });
-    pg.text(pg.L("Motor Power: 0 W", "Consumo Motor: 0 W"), 500, 306, { size: 12, font: "mono", color: pal.slate });
+    pg.text(pg.L(`Humidity: ${Math.round(currentRh)}% RH`, `Humedad: ${Math.round(currentRh)}% HR`), 500, 256, { readout: true, size: 12, font: "mono", color: pal.ink });
+    pg.text(
+      pg.L(`κ = ${kappa.toFixed(2)} m⁻¹ · Fin: ${openDeg.toFixed(0)}°`, `κ = ${kappa.toFixed(2)} m⁻¹ · Apertura: ${openDeg.toFixed(0)}°`),
+      500,
+      280,
+      { readout: true, size: 12, font: "mono", color: pal.verdigris }
+    );
+    pg.text(pg.L("Motor Power: 0 W", "Consumo Motor: 0 W"), 500, 304, { size: 12, font: "mono", color: pal.slate });
 
     pg.pill(
-      openDeg > 25 ? pg.L("CURLED OPEN · DAYLIGHT", "ABIERTA · LUZ NATURAL") : pg.L("SEALED SHUT · RAIN SHIELD", "CERRADA · ESCUDO LLUVIA"),
+      currentRh < 60 ? pg.L("CURLED OPEN · DAYLIGHT", "ABIERTA · LUZ NATURAL") : pg.L("FLAT SHUT · SHADED (MODEL)", "PLANA Y CERRADA (MODELO)"),
       600,
       332,
       {
         align: "center",
-        fill: openDeg > 25 ? pal.verdigris : pal.prussian,
+        fill: currentRh < 60 ? pal.verdigris : pal.prussian,
         stroke: pal.ruleStrong,
         color: pal.card,
       }
@@ -2519,12 +2618,17 @@ function a11(pg) {
 
   function syncInsight() {
     const sol = solveVault();
+    const thrustRatio = sol.totalW > 0 ? sol.H / sol.totalW : 0;
     pg.setInsight(
-      `Zero steel rebar: the thin clay vault shifts its compression curve to match the reciprocal force polygon on the right (H = ${(sol.H * 14).toFixed(0)} kN).`,
-      `Sin varillas de acero: la bóveda delgada de ladrillo reacomoda su arco de compresión igual que el polígono de fuerzas a la derecha.`
+      `Illustrative 2D polygon: the curve shifts with the reciprocal force diagram (dimensionless thrust ratio H/W = ${thrustRatio.toFixed(2)} for this one load case).`,
+      `Polígono 2D ilustrativo: la curva se ajusta al diagrama recíproco de fuerzas (razón adimensional de empuje H/W = ${thrustRatio.toFixed(2)} para esta sola carga).`
     );
   }
   syncInsight();
+
+  if (pg.canvas && typeof pg.canvas.setAttribute === "function") {
+    pg.canvas.setAttribute("tabindex", "0");
+  }
 
   pg.onPointer({
     down: (pt) => {
@@ -2623,8 +2727,7 @@ function a11(pg) {
     }
     pg.circle(loadX, accY, 2.5, pal.card, pal.ink, 1);
 
-    // Force pole O shifted left by H * scaleY * dx? Use exact slope parity!
-    // Segment i has dy/dx = -shears[i] / H => slope angle in force diagram matches!
+    // Force pole O: segment i slope dy/dx = -shears[i] / H matches force ray angle
     const poleY = yTop + sol.rLeft * scaleY;
     const poleX = clamp(loadX - sol.H * scaleY, fx + 34, loadX - 38);
 
@@ -2636,7 +2739,7 @@ function a11(pg) {
     pg.line(poleX, poleY, loadX, poleY, pal.slate, 1.2, [4, 4]);
     pg.text("H", (poleX + loadX) / 2, poleY - 6, { align: "center", size: 10, font: "mono", color: pal.slate });
 
-    pg.pill(pg.L("ZERO STEEL REBAR · PURE TILE ARCH", "SIN ACERO · BÓVEDA PURA DE LADRILLO"), pg.W / 2, 374, {
+    pg.pill(pg.L("IDEALIZED COMPRESSION ARCH · ONE LOAD CASE", "ARCO EN COMPRESIÓN IDEALIZADO · UNA CARGA"), pg.W / 2, 374, {
       align: "center",
       fill: pal.verdigris,
       stroke: pal.verdigris,
@@ -2649,6 +2752,9 @@ function a11(pg) {
 // A.12: Snip-a-Cable Tensegrity Dome
 // =========================================================================
 function a12(pg) {
+  if (pg.canvas && typeof pg.canvas.hasAttribute === "function" && !pg.canvas.hasAttribute("tabindex")) {
+    pg.canvas.setAttribute("tabindex", "0");
+  }
   let prestress = 75; // 15..120 kN
   const N = 6;
   // 18 clickable cables: 0..5 top ring, 6..11 outer suspension, 12..17 lower brace
@@ -2814,6 +2920,7 @@ function a12(pg) {
       if (isCut) {
         const mx = (c.p1.x + c.p2.x) / 2;
         const my = (c.p1.y + c.p2.y) / 2 + 12;
+        if (focused && c.id === cursorCable) pg.circle(mx, my, 10, "none", pal.ink, 2);
         pg.line(c.p1.x, c.p1.y, mx - 5, my, pal.minium, 1.6, [4, 4]);
         pg.line(c.p2.x, c.p2.y, mx + 5, my, pal.minium, 1.6, [4, 4]);
         pg.text("✂", mx, my + 2, { align: "center", baseline: "middle", size: 11, color: pal.minium });
@@ -2834,7 +2941,7 @@ function a12(pg) {
 
     // Right status readout panel
     pg.roundRect(508, 60, 220, 270, 10, pal.card, pal.ruleStrong, 1.5);
-    pg.text(pg.L("TENSEGRITY STATE", "ESTADO TENSEGRITY"), 618, 86, { align: "center", size: 12, color: pal.ink });
+    pg.text(pg.L("TENSEGRITY STATE", "ESTADO DE TENSEGRIDAD"), 618, 86, { align: "center", size: 12, color: pal.ink });
     pg.line(528, 122, 566, 122, pal.sienna, 6);
     pg.text(pg.L("Compression Struts (6)", "Barras Compresión (6)"), 576, 126, { size: 11, color: pal.ink });
     pg.line(528, 152, 566, 152, pal.prussian, 2);
@@ -2843,8 +2950,9 @@ function a12(pg) {
     pg.text(pg.L("Snipped Wire", "Cable Cortado"), 576, 186, { size: 11, color: pal.minium });
 
     pg.line(524, 206, 710, 206, pal.rule, 1);
-    pg.text(pg.L(`Intact Wires: ${18 - cutCount} / 18`, `Cables Sanos: ${18 - cutCount} / 18`), 526, 234, { size: 12, font: "mono", color: pal.ink });
+    pg.text(pg.L(`Intact Wires: ${18 - cutCount} / 18`, `Cables Sanos: ${18 - cutCount} / 18`), 526, 234, { readout: true, size: 12, font: "mono", color: pal.ink });
     pg.text(pg.L(`Dome Stiffness: ${stiffnessPct}%`, `Rigidez Domo: ${stiffnessPct}%`), 526, 260, {
+      readout: true,
       size: 12,
       font: "mono",
       color: cutCount > 0 ? pal.minium : pal.verdigris,
@@ -3044,9 +3152,9 @@ function a13(pg) {
     pg.text(pg.L("ISLER SHELL PHYSICS", "FÍSICA CASCARÓN ISLER"), 616, 82, { align: "center", size: 12, color: pal.ink });
     pg.text(pg.L(`Span L: ${spanM.toFixed(1)} m`, `Claro L: ${spanM.toFixed(1)} m`), 522, 118, { size: 12, font: "mono", color: pal.ink });
     pg.text(pg.L(`Rise / Sag: ${sagM.toFixed(1)} m`, `Flecha f: ${sagM.toFixed(1)} m`), 522, 144, { size: 12, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Curvature R: ${radM.toFixed(1)} m`, `Radio R: ${radM.toFixed(1)} m`), 522, 170, { size: 12, font: "mono", color: pal.slate });
+    pg.text(pg.L(`Curvature R: ${radM.toFixed(1)} m`, `Radio R: ${radM.toFixed(1)} m`), 522, 170, { readout: true, size: 12, font: "mono", color: pal.slate });
     pg.text(pg.L("Thickness t: 90 mm", "Espesor t: 90 mm"), 522, 196, { size: 12, font: "mono", color: pal.slate });
-    pg.text(`R / t = ${Math.round((radM * 1000) / 90)}`, 522, 222, { size: 12, font: "mono", color: pal.verdigris });
+    pg.text(`R / t = ${Math.round((radM * 1000) / 90)}`, 522, 222, { readout: true, size: 12, font: "mono", color: pal.verdigris });
 
     pg.pill(
       isDome ? pg.L("PURE COMPRESSION SHELL", "CASCARÓN EN COMPRESIÓN") : pg.L("HANGING TENSION CLOTH", "TELA COLGANTE EN TENSIÓN"),
@@ -3282,6 +3390,23 @@ function a15(pg) {
       cornerH = [96, 18, 102, 22];
       qBase = 10;
       qSlider.setValue(qBase);
+      mastSlider.setValue(cornerH[cursorMast]);
+      syncInsight();
+    },
+  });
+
+  // The masts move up and down, and on a phone that finger scrolls the page: tap a mast, then use this slider.
+  let cursorMast = 0;
+  const mastSlider = pg.addRange({
+    labelEn: "Mast height",
+    labelEs: "Altura del mástil",
+    min: 10,
+    max: 132,
+    step: 1,
+    value: cornerH[cursorMast],
+    formatValue: (v, es) => `${(v / 9).toFixed(1)} m (${es ? "mástil" : "mast"} ${cursorMast + 1})`,
+    onInput: (v) => {
+      cornerH[cursorMast] = v;
       syncInsight();
     },
   });
@@ -3374,7 +3499,6 @@ function a15(pg) {
   }
   syncInsight();
 
-  let cursorMast = 0;
 
   pg.onPointer({
     down: (pt) => {
@@ -3390,7 +3514,10 @@ function a15(pg) {
         }
       });
       activeMast = best;
-      if (best >= 0) cursorMast = best;
+      if (best >= 0) {
+        cursorMast = best;
+        mastSlider.setValue(cornerH[best]);
+      }
     },
     move: (pt, active) => {
       if (active && activeMast >= 0) {
@@ -3400,6 +3527,7 @@ function a15(pg) {
           0
         );
         cornerH[activeMast] = clamp(Math.round(base[1] - pt.y), 10, 132);
+        mastSlider.setValue(cornerH[activeMast]);
         syncInsight();
       }
     },
@@ -3409,11 +3537,11 @@ function a15(pg) {
   });
 
   pg.onKey((ev) => {
-    if (ev.key >= "1" && ev.key <= "4") { cursorMast = parseInt(ev.key, 10) - 1; return true; }
-    if (ev.key === "ArrowLeft") { cursorMast = (cursorMast + 3) % 4; return true; }
-    if (ev.key === "ArrowRight") { cursorMast = (cursorMast + 1) % 4; return true; }
-    if (ev.key === "ArrowUp") { cornerH[cursorMast] = clamp(cornerH[cursorMast] + 10, 10, 132); syncInsight(); return true; }
-    if (ev.key === "ArrowDown") { cornerH[cursorMast] = clamp(cornerH[cursorMast] - 10, 10, 132); syncInsight(); return true; }
+    if (ev.key >= "1" && ev.key <= "4") { cursorMast = parseInt(ev.key, 10) - 1; mastSlider.setValue(cornerH[cursorMast]); return true; }
+    if (ev.key === "ArrowLeft") { cursorMast = (cursorMast + 3) % 4; mastSlider.setValue(cornerH[cursorMast]); return true; }
+    if (ev.key === "ArrowRight") { cursorMast = (cursorMast + 1) % 4; mastSlider.setValue(cornerH[cursorMast]); return true; }
+    if (ev.key === "ArrowUp") { cornerH[cursorMast] = clamp(cornerH[cursorMast] + 10, 10, 132); mastSlider.setValue(cornerH[cursorMast]); syncInsight(); return true; }
+    if (ev.key === "ArrowDown") { cornerH[cursorMast] = clamp(cornerH[cursorMast] - 10, 10, 132); mastSlider.setValue(cornerH[cursorMast]); syncInsight(); return true; }
     return false;
   });
 
@@ -3494,8 +3622,8 @@ function a15(pg) {
     pg.text("D · z = p − D_f z_f", 633, 114, { align: "center", size: 13, font: "mono", color: pal.prussian });
     pg.line(554, 134, 712, 134, pal.rule, 1);
     pg.text(pg.L(`Grid: 7 × 7 (25 free)`, `Red: 7 × 7 (25 libres)`), 552, 160, { size: 11, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Center Height: ${(centerZ / 9).toFixed(1)} m`, `Altura Centro: ${(centerZ / 9).toFixed(1)} m`), 552, 186, { size: 11, font: "mono", color: pal.verdigris });
-    pg.text(pg.L(`Relief Span: ${((maxZ - minZ) / 9).toFixed(1)} m`, `Desnivel: ${((maxZ - minZ) / 9).toFixed(1)} m`), 552, 212, { size: 11, font: "mono", color: pal.slate });
+    pg.text(pg.L(`Center Height: ${(centerZ / 9).toFixed(1)} m`, `Altura Centro: ${(centerZ / 9).toFixed(1)} m`), 552, 186, { readout: true, size: 11, font: "mono", color: pal.verdigris });
+    pg.text(pg.L(`Relief Span: ${((maxZ - minZ) / 9).toFixed(1)} m`, `Desnivel: ${((maxZ - minZ) / 9).toFixed(1)} m`), 552, 212, { readout: true, size: 11, font: "mono", color: pal.slate });
     pg.text(`q = ${qBase} kN/m`, 552, 238, { size: 11, font: "mono", color: pal.sienna });
 
     pg.pill(
@@ -3958,12 +4086,12 @@ function a17(pg) {
 
     pg.line(rx + 18, ry + 162, rx + rw - 18, ry + 162, pal.rule, 1);
     pg.text(pg.L(`Squeeze: ${Math.round(squeeze * 100)}%`, `Compresión: ${Math.round(squeeze * 100)}%`), rx + 18, ry + 190, { size: 11, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Arch Rise: ${(archRise / 22).toFixed(1)} m`, `Flecha Domo: ${(archRise / 22).toFixed(1)} m`), rx + 18, ry + 214, { size: 11, font: "mono", color: pal.verdigris });
+    pg.text(pg.L(`Arch Rise: ${(archRise / 22).toFixed(1)} m`, `Flecha Domo: ${(archRise / 22).toFixed(1)} m`), rx + 18, ry + 214, { readout: true, size: 11, font: "mono", color: pal.verdigris });
     pg.text(
       `σ_max: ${maxStressMpa.toFixed(1)} MPa`,
       rx + 18,
       ry + 238,
-      { size: 11, font: "mono", color: maxStressMpa > 20.8 ? pal.minium : pal.ink }
+      { readout: ["Peak stress σ_max", "Esfuerzo máximo σ_max"], size: 11, font: "mono", color: maxStressMpa > 20.8 ? pal.minium : pal.ink }
     );
     pg.text(pg.L("Timber Bound: 20.8 MPa", "Límite Madera: 20.8 MPa"), rx + 18, ry + 258, { size: 10, color: pal.slate });
 
@@ -4604,7 +4732,7 @@ function a18(pg) {
       pg.L(`Floor Shade: ${res.shadePct.toFixed(1)}%`, `Sombra en Piso: ${res.shadePct.toFixed(1)}%`),
       rx + 16,
       ry + 62,
-      { size: 11, font: "mono", color: pal.ink }
+      { readout: true, size: 11, font: "mono", color: pal.ink }
     );
     pg.text(
       `Floor SVF ψ_sky: ${res.svfFloor.toFixed(3)}`,
@@ -4616,7 +4744,7 @@ function a18(pg) {
       `Walkway T_mrt: ${res.tmrtC.toFixed(1)} °C`,
       rx + 16,
       ry + 118,
-      { size: 12, font: "mono", color: res.tmrtC > 50.0 ? pal.minium : pal.verdigris }
+      { readout: ["Walkway T_mrt", "T_mrt en el pasillo"], size: 12, font: "mono", color: res.tmrtC > 50.0 ? pal.minium : pal.verdigris }
     );
     pg.text(
       pg.L("Day Model Bound: ≤ 50.0 °C", "Tope Diurno Modelo: ≤ 50.0 °C"),
@@ -4631,7 +4759,7 @@ function a18(pg) {
       ),
       rx + 16,
       ry + 168,
-      { size: 11, font: "mono", color: pal.sienna }
+      { readout: true, size: 11, font: "mono", color: pal.sienna }
     );
     pg.text(
       pg.L(
@@ -4640,7 +4768,7 @@ function a18(pg) {
       ),
       rx + 16,
       ry + 198,
-      { size: 11, font: "mono", color: res.qNight < 30.0 ? pal.minium : pal.verdigris }
+      { readout: true, size: 11, font: "mono", color: res.qNight < 30.0 ? pal.minium : pal.verdigris }
     );
     pg.text(
       pg.L("Night Model Bound: ≥ 30.0 W/m²", "Piso Nocturno Modelo: ≥ 30.0 W/m²"),
@@ -4655,7 +4783,7 @@ function a18(pg) {
       ),
       rx + 16,
       ry + 246,
-      { size: 11, font: "mono", color: pal.ink }
+      { readout: true, size: 11, font: "mono", color: pal.ink }
     );
 
     const dayOk = res.tmrtC <= 50.0;
@@ -4672,6 +4800,443 @@ function a18(pg) {
     pg.pill(statusLabel, rx + rw / 2, ry + 292, {
       align: "center",
       fill: dayOk && nightOk ? pal.verdigris : pal.minium,
+      stroke: pal.ruleStrong,
+      color: pal.card,
+    });
+  });
+}
+
+// =========================================================================
+// A.19: Woven & Dowel-Yielding Bamboo-Timber Wind Frame Comparator
+// =========================================================================
+function a19(pg) {
+  const H_EAVE = 2.6;
+  const A_EAVE = 2.6;
+  const RHO_AIR = 1.225;
+  const CP_NET = 1.15;
+  const KF_CORNER = 25.0;
+  const KJ_INIT = 120.0;
+  const ALPHA_H = 0.06;
+  const M_SPLIT = 1.6;
+  const M_RES = 0.4;
+  const THETA_LIM = 0.05;
+  const XI_BASE = 0.02;
+
+  let gustMps = 42;
+  let yieldKnm = 1.15;
+  let preset = "woven";
+  let dragActive = false;
+
+  function solveFrame(vg, my) {
+    const qPa = 0.5 * RHO_AIR * vg * vg;
+    const fKn = (CP_NET * qPa * A_EAVE) / 1000.0;
+    const mTot = fKn * H_EAVE;
+    const mCorner = mTot / 4.0;
+    const thetaY = my / KJ_INIT;
+    const thetaEl = mCorner / (KF_CORNER + KJ_INIT);
+    const mjEl = KJ_INIT * thetaEl;
+
+    let split = false;
+    let splitMode = "none";
+    let thSplitMrad = 0.0;
+    let yielded = false;
+    let theta = thetaEl;
+    let mj = mjEl;
+
+    if (my >= M_SPLIT && mjEl >= M_SPLIT) {
+      split = true;
+      splitMode = "pre_yield";
+      thSplitMrad = (M_SPLIT / KJ_INIT) * 1000.0;
+    } else if (mjEl > my) {
+      yielded = true;
+      const kPost = KF_CORNER + ALPHA_H * KJ_INIT;
+      const thetaDuct = (mCorner - my * (1.0 - ALPHA_H)) / kPost;
+      const mjDuct = my + ALPHA_H * KJ_INIT * (thetaDuct - thetaY);
+      if (mjDuct >= M_SPLIT) {
+        split = true;
+        splitMode = "post_yield";
+        thSplitMrad = (thetaY + (M_SPLIT - my) / (ALPHA_H * KJ_INIT)) * 1000.0;
+      } else {
+        theta = thetaDuct;
+        mj = mjDuct;
+      }
+    }
+
+    let edBayJ = 0.0;
+    let xiEq = XI_BASE;
+    if (split) {
+      mj = M_RES;
+      theta = Math.max(0.0, (mCorner - M_RES) / KF_CORNER);
+      yielded = false;
+    } else {
+      const plasticRot = Math.max(0.0, theta - thetaY);
+      edBayJ = 16.0 * my * (1.0 - ALPHA_H) * plasticRot * 1000.0;
+      const esBayJ = 0.5 * mTot * theta * 1000.0;
+      xiEq = XI_BASE + (esBayJ > 0.0 ? edBayJ / (4.0 * Math.PI * esBayJ) : 0.0);
+    }
+
+    return {
+      qPa,
+      fKn,
+      mTot,
+      mCorner,
+      theta,
+      thetaMrad: theta * 1000.0,
+      thetaY,
+      thetaYMrad: thetaY * 1000.0,
+      swayMm: theta * H_EAVE * 1000.0,
+      mj,
+      split,
+      splitMode,
+      thSplitMrad,
+      yielded,
+      edBayJ,
+      xiPct: xiEq * 100.0,
+      withinDrift: theta <= THETA_LIM,
+    };
+  }
+
+  let modeToggle = null;
+  let gustSlider = null;
+  let yieldSlider = null;
+
+  function syncInsight() {
+    const r = solveFrame(gustMps, yieldKnm);
+    if (r.split) {
+      pg.setInsight(
+        `Brittle culm split! At ${gustMps} m/s, fastener M_y = ${yieldKnm.toFixed(2)} kN·m drives M_j past the 1.60 kN·m hollow-culm wall limit, snapping to 0.40 kN·m residual (${r.thetaMrad.toFixed(1)} mrad sway).`,
+        `¡Rajadura frágil del culmo! A ${gustMps} m/s, M_y = ${yieldKnm.toFixed(2)} kN·m empuja M_j sobre el límite de 1.60 kN·m de la caña hueca y cae a 0.40 kN·m (${r.thetaMrad.toFixed(1)} mrad).`
+      );
+    } else if (!r.withinDrift) {
+      pg.setInsight(
+        `Unsplit, but too much sway: M_y = ${yieldKnm.toFixed(2)} kN·m yields too early, letting bay drift reach ${r.thetaMrad.toFixed(1)} mrad (> 50.0 mrad model ceiling).`,
+        `Sin rajadura, pero con deriva excesiva: M_y = ${yieldKnm.toFixed(2)} kN·m cede muy pronto y lleva el giro a ${r.thetaMrad.toFixed(1)} mrad (> 50.0 mrad del modelo).`
+      );
+    } else if (r.yielded) {
+      pg.setInsight(
+        `Ductile fuse active: joint yields at ${yieldKnm.toFixed(2)} kN·m (capping M_j = ${r.mj.toFixed(2)} ≤ 1.60 kN·m), holding drift to ${r.thetaMrad.toFixed(1)} mrad and dissipating ${r.edBayJ.toFixed(0)} J/cycle (ξ_eq = ${r.xiPct.toFixed(1)}%).`,
+        `Fusible dúctil activo: la junta fluye en ${yieldKnm.toFixed(2)} kN·m (topando M_j = ${r.mj.toFixed(2)} ≤ 1.60 kN·m), limita el giro a ${r.thetaMrad.toFixed(1)} mrad y disipa ${r.edBayJ.toFixed(0)} J/ciclo (ξ_eq = ${r.xiPct.toFixed(1)}%).`
+      );
+    } else {
+      pg.setInsight(
+        `Elastic range at ${gustMps} m/s: joint moment M_j = ${r.mj.toFixed(2)} kN·m stays below yield (${yieldKnm.toFixed(2)} kN·m) with ${r.thetaMrad.toFixed(1)} mrad sway.`,
+        `Rango elástico a ${gustMps} m/s: el momento M_j = ${r.mj.toFixed(2)} kN·m sigue debajo de la fluencia (${yieldKnm.toFixed(2)} kN·m) con ${r.thetaMrad.toFixed(1)} mrad de giro.`
+      );
+    }
+  }
+
+  function applyPreset(id) {
+    preset = id;
+    yieldKnm = id === "slack" ? 0.5 : id === "rigid" ? 2.2 : 1.15;
+    if (yieldSlider) yieldSlider.setValue(yieldKnm);
+    if (modeToggle) modeToggle.setValue(id);
+    syncInsight();
+  }
+
+  modeToggle = pg.addToggleGroup({
+    options: [
+      { id: "woven", labelEn: "Woven Fuse (1.15)", labelEs: "Fusible Tejido (1.15)" },
+      { id: "rigid", labelEn: "Rigid Bolt (2.20)", labelEs: "Perno Rígido (2.20)" },
+      { id: "slack", labelEn: "Slack Lashing (0.50)", labelEs: "Amarre Flojo (0.50)" },
+    ],
+    value: preset,
+    onChange: (id) => applyPreset(id),
+  });
+
+  gustSlider = pg.addRange({
+    labelEn: "Peak Wind Gust Speed",
+    labelEs: "Ráfaga Máxima de Viento",
+    min: 15,
+    max: 55,
+    step: 1,
+    value: gustMps,
+    formatValue: (v) => `${Math.round(v)} m/s`,
+    onInput: (v) => {
+      gustMps = Math.round(v);
+      syncInsight();
+    },
+  });
+
+  function syncPresetFromYield() {
+    preset =
+      Math.abs(yieldKnm - 1.15) < 0.01
+        ? "woven"
+        : Math.abs(yieldKnm - 2.2) < 0.01
+          ? "rigid"
+          : Math.abs(yieldKnm - 0.5) < 0.01
+            ? "slack"
+            : "custom";
+    if (modeToggle) modeToggle.setValue(preset);
+  }
+
+  yieldSlider = pg.addRange({
+    labelEn: "Joint Yield Moment",
+    labelEs: "Momento de Fluencia",
+    min: 0.5,
+    max: 2.4,
+    step: 0.05,
+    value: yieldKnm,
+    formatValue: (v) => `${v.toFixed(2)} kN·m`,
+    onInput: (v) => {
+      yieldKnm = Math.round(v * 20) / 20;
+      syncPresetFromYield();
+      syncInsight();
+    },
+  });
+
+  syncInsight();
+
+  pg.onPointer({
+    down: (pt) => {
+      if (pt.x > 390) return;
+      dragActive = true;
+      gustMps = clamp(Math.round(15 + ((pt.x - 40) / 300) * 40), 15, 55);
+      gustSlider.setValue(gustMps);
+      syncInsight();
+    },
+    move: (pt, active) => {
+      if (!active || !dragActive) return;
+      gustMps = clamp(Math.round(15 + ((pt.x - 40) / 300) * 40), 15, 55);
+      gustSlider.setValue(gustMps);
+      syncInsight();
+    },
+    up: () => {
+      dragActive = false;
+    },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return false;
+    if (ev.key === "ArrowRight") {
+      gustMps = clamp(gustMps + 1, 15, 55);
+      gustSlider.setValue(gustMps);
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowLeft") {
+      gustMps = clamp(gustMps - 1, 15, 55);
+      gustSlider.setValue(gustMps);
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowUp") {
+      yieldKnm = clamp(Math.round((yieldKnm + 0.05) * 20) / 20, 0.5, 2.4);
+      yieldSlider.setValue(yieldKnm);
+      syncPresetFromYield();
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowDown") {
+      yieldKnm = clamp(Math.round((yieldKnm - 0.05) * 20) / 20, 0.5, 2.4);
+      yieldSlider.setValue(yieldKnm);
+      syncPresetFromYield();
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "b" || ev.key === "B") {
+      const next = preset === "woven" ? "rigid" : preset === "rigid" ? "slack" : "woven";
+      applyPreset(next);
+      return true;
+    }
+    return false;
+  });
+
+  pg.startLoop((_dt, elapsed) => {
+    const pal = pg.pal;
+    const c2d = pg.c2d;
+    pg.clear();
+
+    const r = solveFrame(gustMps, yieldKnm);
+    const pulse = pg.reducedMotion() ? 1.0 : 0.86 + 0.14 * Math.sin(elapsed * 2.6);
+    const swayPx = Math.min(72, r.thetaMrad * 0.92 * pulse);
+
+    pg.text(
+      pg.L(
+        "DRAG HORIZONTALLY FOR WIND GUST · FLIP WOVEN FUSE VS. RIGID BOLT (MODEL ONLY)",
+        "ARRASTRA EN HORIZONTAL LA RÁFAGA · ALTERNA FUSIBLE TEJIDO Y PERNO RÍGIDO (MODELO)"
+      ),
+      pg.W / 2,
+      20,
+      { align: "center", size: 11, color: pal.slate }
+    );
+
+    // Wind-stream ribbons entering left
+    const windAlpha = 0.22 + ((gustMps - 15) / 40) * 0.45;
+    for (let w = 0; w < 4; w++) {
+      const wy = 92 + w * 54;
+      const shift = pg.reducedMotion() ? 0 : ((elapsed * (45 + gustMps * 1.5) + w * 28) % 52);
+      pg.arrow(24 + shift * 0.35, wy, 96 + swayPx * 0.35, wy, pal.prussian, 2.0 + windAlpha, 7);
+    }
+    pg.text(`${gustMps} m/s`, 56, 72, { align: "center", size: 11, font: "mono", color: pal.prussian });
+
+    // Closed 4-corner portal bay (sill beam + 2 posts + eave beam + 4 knee braces)
+    const baseLx = 112;
+    const baseRx = 312;
+    const baseY = 322;
+    const topY = 104;
+    const topLx = baseLx + swayPx;
+    const topRx = baseRx + swayPx;
+
+    // Ground datum & pinned sill shoes
+    pg.line(76, baseY + 12, 376, baseY + 12, pal.ruleStrong, 2);
+    pg.roundRect(baseLx - 10, baseY + 2, 20, 10, 2, pal.slate, pal.ink, 1.2);
+    pg.roundRect(baseRx - 10, baseY + 2, 20, 10, 2, pal.slate, pal.ink, 1.2);
+
+    // Sill beam, posts, and eave beam (bamboo-gold / timber-sienna)
+    const postCol = r.split ? pal.minium : pal.sienna;
+    pg.line(baseLx, baseY, baseRx, baseY, pal.sienna, 6);
+    pg.line(baseLx, baseY, topLx, topY, postCol, 7);
+    pg.line(baseRx, baseY, topRx, topY, postCol, 7);
+    pg.line(topLx, topY, topRx, topY, pal.sienna, 6.5);
+
+    // 4 Diagonal knee braces
+    const kb = 44;
+    const braces = [
+      [topLx + (baseLx - topLx) * 0.22, topY + 48, topLx + kb, topY],
+      [topRx + (baseRx - topRx) * 0.22, topY + 48, topRx - kb, topY],
+      [baseLx + (topLx - baseLx) * 0.22, baseY - 48, baseLx + kb, baseY],
+      [baseRx + (topRx - baseRx) * 0.22, baseY - 48, baseRx - kb, baseY],
+    ];
+    braces.forEach(([x1, y1, x2, y2]) => {
+      pg.line(x1, y1, x2, y2, r.split ? pal.minium : pal.verdigris, r.split ? 2.0 : 4.2, r.split ? [5, 4] : null);
+    });
+
+    // 4 Corner joint markers (shape + color coded for colorblind clarity)
+    const corners = [
+      [topLx, topY],
+      [topRx, topY],
+      [baseLx, baseY],
+      [baseRx, baseY],
+    ];
+    corners.forEach(([cx, cy]) => {
+      if (r.split) {
+        // Jagged crack bolt-split glyph
+        pg.circle(cx, cy, 11, pal.card, pal.minium, 2.4);
+        c2d.save();
+        c2d.strokeStyle = pal.minium;
+        c2d.lineWidth = 2.4;
+        c2d.beginPath();
+        c2d.moveTo(cx - 6, cy - 8);
+        c2d.lineTo(cx + 2, cy - 1);
+        c2d.lineTo(cx - 3, cy + 2);
+        c2d.lineTo(cx + 6, cy + 9);
+        c2d.stroke();
+        c2d.restore();
+      } else if (r.yielded) {
+        // Diamond woven lashing fuse collar (energy-absorbing state)
+        c2d.save();
+        c2d.translate(cx, cy);
+        c2d.rotate(Math.PI / 4);
+        c2d.fillStyle = r.withinDrift ? pal.verdigris : pal.sienna;
+        c2d.strokeStyle = pal.ink;
+        c2d.lineWidth = 1.5;
+        c2d.fillRect(-8, -8, 16, 16);
+        c2d.strokeRect(-8, -8, 16, 16);
+        c2d.restore();
+      } else {
+        pg.circle(cx, cy, 8, pal.prussian, pal.card, 1.5);
+      }
+    });
+
+    pg.text(
+      pg.L(
+        `Sway Δ = ${r.swayMm.toFixed(1)} mm (${r.thetaMrad.toFixed(1)} mrad)`,
+        `Deriva Δ = ${r.swayMm.toFixed(1)} mm (${r.thetaMrad.toFixed(1)} mrad)`
+      ),
+      218,
+      352,
+      { readout: true, align: "center", size: 11, font: "mono", color: r.withinDrift && !r.split ? pal.ink : pal.minium }
+    );
+
+    // Right panel: (theta, M_j) Hysteresis Loop vs. Culm-Split Ceiling
+    const px = 406;
+    const py = 36;
+    const pw = 330;
+    const ph = 324;
+    pg.roundRect(px, py, pw, ph, 10, pal.card, pal.ruleStrong, 1.5);
+    pg.text(
+      pg.L("JOINT HYSTERESIS LOOP (θ vs. M_j)", "LAZO HISTERÉTICO DE JUNTA (θ vs. M_j)"),
+      px + pw / 2,
+      py + 22,
+      { align: "center", size: 11, color: pal.ink }
+    );
+
+    const gx0 = px + 44;
+    const gx1 = px + pw - 22;
+    const gyMid = py + 152;
+    const gxMid = 0.5 * (gx0 + gx1);
+    const halfW = 0.5 * (gx1 - gx0);
+    const halfH = 88;
+    const maxThScale = Math.max(70.0, Math.ceil(Math.max(r.thetaMrad, r.thSplitMrad || 0.0) / 10.0) * 10.0);
+    const mapX = (thMrad) => gxMid + clamp(thMrad / maxThScale, -1.0, 1.0) * halfW;
+    const mapY = (mVal) => gyMid - clamp(mVal / 2.0, -1.0, 1.0) * halfH;
+
+    // Axes & M_split = 1.60 kN*m dashed limit
+    pg.line(gx0, gyMid, gx1, gyMid, pal.rule, 1);
+    pg.line(gxMid, gyMid - halfH - 8, gxMid, gyMid + halfH + 8, pal.rule, 1);
+    const ySplitTop = mapY(M_SPLIT);
+    pg.line(gx0, ySplitTop, gx1, ySplitTop, pal.minium, 1.6, [5, 4]);
+    pg.text(pg.L("Culm Split 1.60 kN·m", "Rajadura 1.60 kN·m"), gx1 - 4, ySplitTop - 6, {
+      align: "end",
+      size: 10,
+      font: "mono",
+      color: pal.minium,
+    });
+    const xLimR = mapX(50.0);
+    pg.line(xLimR, gyMid - halfH, xLimR, gyMid + halfH, pal.sienna, 1.3, [3, 4]);
+    pg.text("50 mrad", xLimR - 3, gyMid + halfH + 13, { align: "end", size: 9.5, font: "mono", color: pal.sienna });
+
+    // Draw hysteresis loop or brittle fracture cliff
+    if (r.split) {
+      c2d.save();
+      c2d.strokeStyle = pal.minium;
+      c2d.lineWidth = 2.6;
+      c2d.beginPath();
+      c2d.moveTo(mapX(0), mapY(0));
+      if (r.splitMode === "post_yield") {
+        c2d.lineTo(mapX(r.thetaYMrad), mapY(yieldKnm));
+      }
+      c2d.lineTo(mapX(r.thSplitMrad), mapY(M_SPLIT));
+      c2d.lineTo(mapX(r.thSplitMrad), mapY(M_RES));
+      c2d.lineTo(mapX(r.thetaMrad), mapY(M_RES));
+      c2d.stroke();
+      c2d.restore();
+    } else if (r.yielded) {
+      const thM = r.thetaMrad;
+      const thY = r.thetaYMrad;
+      const mPeak = r.mj;
+      const mDrop = 2.0 * yieldKnm * (1.0 - ALPHA_H);
+      const pts = [
+        [mapX(thM), mapY(mPeak)],
+        [mapX(thM - 2.0 * thY * (1.0 - ALPHA_H)), mapY(mPeak - mDrop)],
+        [mapX(-thM), mapY(-mPeak)],
+        [mapX(-thM + 2.0 * thY * (1.0 - ALPHA_H)), mapY(-mPeak + mDrop)],
+      ];
+      fillPoly(c2d, pts, r.withinDrift ? "rgba(99, 230, 190, 0.24)" : "rgba(255, 180, 107, 0.24)", r.withinDrift ? pal.verdigris : pal.sienna, 2.3);
+    } else {
+      pg.line(mapX(-r.thetaMrad), mapY(-r.mj), mapX(r.thetaMrad), mapY(r.mj), pal.prussian, 2.4);
+    }
+
+    // Telemetry lines below chart
+    pg.text(
+      `M_j = ${r.mj.toFixed(2)} kN·m · E_D = ${r.edBayJ.toFixed(0)} J/cycle · ξ_eq = ${r.xiPct.toFixed(1)}%`,
+      px + pw / 2,
+      py + 274,
+      { align: "center", size: 11, font: "mono", color: pal.ink }
+    );
+
+    const ok = !r.split && r.withinDrift;
+    const pillTxt = r.split
+      ? pg.L("BRITTLE CULM SPLIT", "RAJADURA FRÁGIL DEL CULMO")
+      : !r.withinDrift
+        ? pg.L("EXCESSIVE BAY SWAY", "DERIVA EXCESIVA DEL MARCO")
+        : r.yielded
+          ? pg.L("DUCTILE FUSE ABSORBING GUST", "FUSIBLE DÚCTIL DISIPANDO")
+          : pg.L("ELASTIC · UNYIELDED", "ELÁSTICO · SIN FLUENCIA");
+
+    pg.pill(pillTxt, px + pw / 2, py + 302, {
+      align: "center",
+      fill: ok ? pal.verdigris : pal.minium,
       stroke: pal.ruleStrong,
       color: pal.card,
     });
@@ -4697,4 +5262,5 @@ export const PLAYGROUNDS = {
   a16,
   a17,
   a18,
+  a19,
 };

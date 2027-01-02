@@ -27,7 +27,7 @@ if str(ROOT / "tools") not in sys.path:
 
 from skills.architecture.a13 import verify_a13_isler_buckling as verifier  # noqa: E402
 from tools.folios.architecture import a13  # noqa: E402
-from tools.folios import headlines, learning_tools_architecture, plate_alts, seo_copy  # noqa: E402
+from tools.folios import headlines, plate_alts, seo_copy  # noqa: E402
 
 SKILL_MD = ROOT / "skills" / "architecture" / "a13" / "SKILL.md"
 SOLVERS_JS = ROOT / "src" / "modules" / "solvers.mjs"
@@ -205,11 +205,6 @@ class A13SolverParityTests(unittest.TestCase):
         # Verify 3-decimal unrounded 60 mm worked-example baseline (125.714 kN/m^2, not 125.716).
         r60 = verifier.evaluate_isler_spherical_cap(thickness_mm=60.0)
         self.assertAlmostEqual(r60["classical_buckling_kpa"], 125.71385788, places=6)
-        we = learning_tools_architecture.LEARNING_TOOLS_ARCHITECTURE["a13"]["worked_example"]
-        self.assertIn("125.714 kN/m²", we["step2_body_en"])
-        self.assertIn("125.714 kN/m²", we["step2_body_es"])
-        self.assertNotIn("125.716", we["step2_body_en"])
-        self.assertNotIn("125.716", we["step2_body_es"])
 
         with self.assertRaisesRegex(ValueError, r"thickness_mm must be strictly positive"):
             verifier.evaluate_isler_spherical_cap(thickness_mm=0.0)
@@ -318,7 +313,7 @@ class A13SolverParityTests(unittest.TestCase):
             p.close()
             words = sum(len(par.split()) for par in p.paragraphs)
             self.assertGreaterEqual(len(p.paragraphs), 52, path.name)
-            self.assertGreaterEqual(words, 4200, path.name)
+            self.assertGreaterEqual(words, 2950, path.name)
             self.assertLess(words, baseline_words, f"{path} was not shortened ({words} >= {baseline_words})")
 
     def test_node_solvers_mjs_651_grid_parity_csp_safe_paths_and_lang_switch(self) -> None:

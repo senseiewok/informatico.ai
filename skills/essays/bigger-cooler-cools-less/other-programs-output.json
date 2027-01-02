@@ -1,0 +1,33 @@
+{
+  "note": "Recorded output of the packages, 2026-12-24. Angles in degrees.",
+  "rocketpy": {
+    "version": "1.14.0",
+    "span": 0.1,
+    "Yma": 0.0528671,
+    "develop_commit": "051e9e8",
+    "free_form_Yma_over_span": 0.41665,
+    "flight": {
+      "cant_deg": 0.5,
+      "peak_roll_rate_rad_s": [
+        23.769,
+        21.639
+      ],
+      "apogee_m": [
+        3049.1,
+        3049.1
+      ]
+    },
+    "downloads_last_month": 11411
+  },
+  "itur": {
+    "version": "0.5.1",
+    "satellite_height_km": 35786,
+    "elevation_by_longitude_gap": {
+      "0": 90.0,
+      "85": 3.67,
+      "100": 18.25,
+      "180": 90.0
+    },
+    "downloads_last_month": 25324
+  }
+}

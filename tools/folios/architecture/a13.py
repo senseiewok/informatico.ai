@@ -54,7 +54,7 @@ FOLIO = {
     'steps': [
         (
             'Stage 1 (Inverted-Hanging Cloth & Pneumatic Form-Finding): In his 1959 Madrid lecture to the International '
-            'Association for Shell Structures (published 1961; surveyed in Tang 2015, DOI 10.1260/0266-3511.30.1.1), Swiss '
+            'Association for Shell Structures (published 1961; described in Chilton & Chuang 2017, DOI 10.1007/s00004-017-0357-5), Swiss '
             'engineer Heinz Isler grouped physical shell form-finding into molded earth hills, inflated membranes, and hanging '
             'cloth stiffened and inverted so gravity tension paths become compression paths.'
         ),
@@ -76,7 +76,7 @@ FOLIO = {
         (
             'Stage 4 (Illustrative Knockdown Curve & Tier T2 Hypothesis): Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis et al. '
             '(2018, DOI 10.1115/1.4040455), and Abbasi, Derveni, and Reis (2023, DOI 10.1115/1.4056801) study why inward dimples '
-            'reduce spherical shell buckling loads below Zoelly\'s classical value. Evaluating this folio\'s own assumed empirical-style '
+            'reduce thin-shell buckling loads below Zoelly\'s classical value. Evaluating this folio\'s own assumed empirical-style '
             'function γ_kd = 0.14 + 0.32 exp(−0.1 √(R/t)) (not a code rule) at R/t = 353.5 gives γ_kd = 0.189, p_cr^act = 53.4 kN/m², '
             'and ratio λ_b = 16.1 against an assumed illustrative floor λ_b = 3.0. Hypothesis (Tier T2 model): inward-dimple elastic '
             'snap-through governs model reserve rather than crushing; falsified on a physical shell if creep, cracking, uneven snow, '
@@ -107,7 +107,7 @@ FOLIO = {
         'body': (
             'Explanatory model of an idealized spherical cap (L = 31.6 m, assumed f = 4.2 m, R = 31.82 m, t = 90.0 mm) '
             'comparing Zoelly classical elastic buckling against an assumed imperfection knockdown curve. Inspired by '
-            'Heinz Isler\'s 90 mm Deitingen Süd shells, whose three-point free-edge wing geometry is not a spherical cap. '
+            'Heinz Isler\'s Deitingen Süd shells (90 mm thick at the free edge), whose three-point free-edge wing geometry is not a spherical cap. '
             'This is an explanation, not a design method, and none of its numbers may be used on a real structure.'
         ),
         'meta': (
@@ -119,7 +119,7 @@ FOLIO = {
         'kicker': 'SIDENOTE A.13-A · DEITINGEN SÜD (1968) VS. SPHERICAL-CAP IDEALIZATION',
         'body': (
             'Heinz Isler\'s Deitingen Süd motorway canopies in Switzerland (1968) span 31.6 m across triangular three-point '
-            'concrete wings (Tang 2015, DOI 10.1260/0266-3511.30.1.1). This folio borrows only the 31.6 m span scale and '
+            'concrete wings (Chilton & Chuang 2017, DOI 10.1007/s00004-017-0357-5). This folio borrows only the 31.6 m span scale and '
             '90.0 mm reference thickness for an idealized closed-form spherical cap; free-edge wing shells carry edge forces '
             'that a uniform spherical-cap formula does not model.'
         ),
@@ -168,8 +168,8 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '21 MIN READ',
-    'word_count': '4,550 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '2,980 WORDS',
     'scite': {
         'doi': '10.1016/0141-0296(91)90050-M',
         'fetched_on': '2026-11-20',
@@ -190,22 +190,30 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '21 MIN READ',
-    'word_count': '4,550 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '2,980 WORDS',
     'parent_folios': ['A.01', 'A.11'],
     'lineage_mode': 'CONTINUATION · Continues A.01 Funicular Thrust Surfaces & A.11 3D Polyhedral Graphic Statics',
     'scite': FOLIO['scite'],
-    'act1_title': 'Act I — Hanging Cloth in Winter Air: Physical Form-Finding and Thin-Shell Stability',
+    'why_it_matters': (
+        "A curved shell can be far thinner than a flat slab: this page's 90.0 mm model cap is one fifth "
+        'the thickness of an illustrative 450 mm flat slab, before counting edge beams, supports, or '
+        'foundations. The price is that a small inward dent can make a thin shell buckle at stresses well '
+        'below crushing.'
+    ),
+    'act1_title': 'Act I — A roof shape found by hanging cloth',
     'act1_dropcap': (
-        'In September 1959, Swiss engineer Heinz Isler brought wet cloth models to a shell congress in Madrid. '
-        'While builders debated domes drawn from textbook equations, Isler showed that hanging cloth, inflated '
-        'membranes, and molded earth hills could find equilibrium shapes directly. He hung wet fabric from corner '
-        'pins until gravity pulled every thread taut, stiffened it with plaster or winter frost, and turned the '
-        'shell upside down. Paths that hung in pure tension now arched upward in compression. Yet thin curved '
-        'concrete roofs rarely fail by crushing. Small inward dents can trigger sudden elastic buckling long '
-        'before the concrete reaches its compressive limit. This folio pairs Isler\'s hanging-cloth lineage with '
-        'an idealized spherical-cap buckling model. It is an explanation, not a design method, and none of its '
-        'numbers may be used on a real structure.'
+        'In September 1959, Swiss engineer Heinz Isler presented a paper called New Shapes for Shells at '
+        'a shell congress in Madrid. He hung wet fabric from corner pins until gravity pulled every '
+        'thread taut, stiffened it with plaster or winter frost, and turned it upside down to get the '
+        'shape of a roof. A roof shaped that way can be made very thin, so what makes a thin concrete '
+        'dome give way? Flip the cloth, and the paths that hung in pure tension arch upward in '
+        'compression. Yet thin curved concrete roofs rarely fail by crushing. Small inward dents can '
+        'trigger sudden elastic buckling long before the concrete reaches its compressive limit. In '
+        'Madrid, Isler set hanging cloth beside two other physical ways of finding a shape: inflated '
+        "membranes and molded earth hills. This folio pairs Isler's hanging-cloth lineage with an "
+        'idealized spherical-cap buckling model. It is an explanation, not a design method, and none of '
+        'its numbers may be used on a real structure.'
     ),
     'act1_plain_bridge': (
         'In plain words, hold a wet bedsheet by four corners and watch gravity pull every thread tight. '
@@ -219,24 +227,33 @@ LONGFORM_DATA = {
         'This page explains that mechanism on an idealized model; none of its numbers apply to real buildings.'
     ),
     'act1_body': (
-        'Gabriel Tang (2015, DOI 10.1260/0266-3511.30.1.1) surveys historical and contemporary concrete shells, their '
-        'construction, and factors in their disappearance, including Heinz Isler\'s 1959 lecture (published 1961) and the '
-        '1968 Deitingen Süd motorway canopies in Switzerland (31.6 m span, 90 mm shell thickness). Ekkehard Ramm and Gerhard '
-        'Mehlhorn (1991, DOI 10.1016/0141-0296(91)90050-M) examine shape-finding methods and ultimate-load analyses of '
-        'reinforced concrete shells, while Gabriel Tang and Remo Pedreschi (2020, DOI 10.1061/(ASCE)AE.1943-5568.0000430) '
-        'study timber gridshells used as formwork for thin concrete shells. Because only bibliographic records and abstracts '
-        'were read for these cited works (with Zoelly 1915 and Isler 1961 referenced through that secondary literature), '
-        'this folio cites them strictly for their stated subjects; all model parameters, combined equations, and computed '
-        'values below are this folio\'s own and are recomputed offline by its verifier.'
+        "In 1968, Isler's Deitingen Süd motorway canopies were built in Switzerland: triangular concrete "
+        'wings on three supports, spanning 31.6 m with a free edge 90 mm thick (Chilton & Chuang 2017, DOI '
+        '10.1007/s00004-017-0357-5). This page borrows only that '
+        'span and that thickness. It puts them on a simpler shape, a cap cut from a sphere, and asks how '
+        'much pressure such a thin cap could take before it buckles. The real wings have free edges that '
+        'carry forces a uniform spherical-cap formula does not model.'
+        '\n\n'
+        'Gabriel Tang (2015, DOI 10.1260/0266-3511.30.1.1) surveys historical and contemporary concrete '
+        'shells, their construction, and factors in their disappearance, and John Chilton and Chu-Chun '
+        "Chuang (2017, DOI 10.1007/s00004-017-0357-5) trace Isler's 1959 Madrid paper "
+        '(published 1961) and shell geometry. Ekkehard Ramm and Gerhard Mehlhorn (1991, DOI '
+        '10.1016/0141-0296(91)90050-M) examine shape-finding and ultimate-load analyses of '
+        'reinforced concrete shells, while Gabriel Tang and Remo Pedreschi (2020, DOI '
+        '10.1061/(ASCE)AE.1943-5568.0000430) study timber gridshells as formwork for thin concrete '
+        'shells. Because only bibliographic records and abstracts were read for these works, apart '
+        'from excerpts of Chilton and Chuang 2017 (with '
+        'Zoelly 1915 and Isler 1961 cited through secondary literature), they are referenced '
+        'strictly for their subjects; all model parameters, combined equations, and computed '
+        "values below are this folio's own and are recomputed offline by its verifier."
     ),
     'act1_stakes': (
         'Flat concrete slabs carry vertical loads in bending, placing half the depth in tension. Doubling a flat beam\'s '
-        'span multiplies uniform-load bending moment by four, so wide flat slabs spend much of their depth supporting '
+        'span multiplies uniform-load bending moment by four, so wide slabs spend much of their depth supporting '
         'self-weight. Curved funicular shells carry uniform gravity load mainly as in-plane compression, illustrating an '
-        '80.0% thickness reduction between a 90.0 mm model cap and an illustrative 450 mm flat reference thickness (one '
-        'fifth the thickness, before counting edge beams, supports, or foundations). Examining why thin shells buckle '
-        'elastically at stresses well below crushing clarifies both their efficiency and their vulnerability—as an '
-        'educational explanation only, not for sizing real roofs.'
+        '80.0% thickness reduction between a 90.0 mm model cap and a 450 mm flat reference slab (before edge beams or '
+        'foundations). Examining why thin shells buckle elastically well below crushing clarifies both their efficiency '
+        'and their vulnerability—as an educational model only, not for sizing real roofs.'
     ),
     'pullquote': (
         '"A hanging cloth traces compression paths by gravity, yet a thin dome lives or fails by whether a small inward '
@@ -249,7 +266,7 @@ LONGFORM_DATA = {
         ),
         (
             '1959–1968',
-            'Heinz Isler presents "New Shapes for Shells" in Madrid (published 1961) and builds the 31.6 m, 90 mm Deitingen Süd wing canopies (surveyed in Tang 2015, DOI 10.1260/0266-3511.30.1.1).'
+            'Heinz Isler presents "New Shapes for Shells" in Madrid (1959, published 1961) and, in 1968, builds the twin Deitingen Süd canopies, which span 31.6 m and have a free edge 90 mm thick (Chilton & Chuang 2017, DOI 10.1007/s00004-017-0357-5).'
         ),
         (
             '1967',
@@ -296,7 +313,7 @@ LONGFORM_DATA = {
         'To estimate elastic buckling, this folio pairs that plan-projected cap load with R. Zoelly\'s 1915 linear-elastic '
         'radial-pressure formula for a complete uniform sphere: p_cr^cl = (2 E_c / √(3(1 − ν^2))) (t/R)^2 = 282.9 kN/m² at '
         'E_c = 30.0 GPa and assumed ν = 0.20 (evaluated with unrounded R = 31.819 m). Because imperfect shells buckle well '
-        'below Zoelly\'s line—studied for spherical shells by Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis et al. '
+        'below Zoelly\'s line—studied across thin and spherical shells by Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis et al. '
         '(2018, DOI 10.1115/1.4040455), and Abbasi, Derveni, and Reis (2023, DOI 10.1115/1.4056801), the model multiplies '
         'p_cr^cl by an assumed empirical-style knockdown curve γ_kd = 0.14 + 0.32 exp(−0.1 √(R/t)) (an illustrative trend '
         'with assumed constants 0.14, 0.32, and 0.1, not a published code formula). At t = 90.0 mm (R/t = 353.5), this gives '
@@ -332,8 +349,8 @@ LONGFORM_DATA = {
     ),
     'act4_deepening': (
         'Connecting shape-finding and nonlinear concrete ultimate-load analysis (Ramm & Mehlhorn 1991, DOI '
-        '10.1016/0141-0296(91)90050-M) with spherical defect studies (Gerasimidis et al. 2018, DOI 10.1115/1.4040455; '
-        'Abbasi et al. 2023, DOI 10.1115/1.4056801) highlights what this simple closed-form cap model leaves open: concrete '
+        '10.1016/0141-0296(91)90050-M) with shell-defect knockdown studies (Gerasimidis et al. 2018, DOI 10.1115/1.4040455; '
+        'Abbasi et al. 2023, DOI 10.1115/1.4056801) highlights what this closed-form cap model leaves open: concrete '
         'creep, tensile cracking, free-edge stiffening, support settlement, asymmetric wind and snow, and measured '
         'imperfection maps on real formwork. Engineering any physical shell requires nonlinear analysis, material testing, '
         'and governing building codes well beyond this explanatory page.'
@@ -343,10 +360,11 @@ LONGFORM_DATA = {
         'Ramm, E., & Mehlhorn, G. (1991). On shape finding methods and ultimate load analyses of reinforced concrete shells. Engineering Structures, 13(2), 178–198. DOI: 10.1016/0141-0296(91)90050-M.',
         'Hutchinson, J. W. (1967). Imperfection Sensitivity of Externally Pressurized Spherical Shells. Journal of Applied Mechanics, 34(1), 49–55. DOI: 10.1115/1.3607667.',
         'Gerasimidis, S., Virot, E., Hutchinson, J. W., & Rubinstein, S. M. (2018). On Establishing Buckling Knockdowns for Imperfection-Sensitive Shell Structures. Journal of Applied Mechanics, 85(9), 091010. DOI: 10.1115/1.4040455.',
-        'Abbasi, A., Derveni, F., & Reis, P. M. (2023). Comparing the Buckling Strength of Spherical Shells With Dimpled Versus Bumpy Defects. Journal of Applied Mechanics, 90(6), 061007. DOI: 10.1115/1.4056801.',
+        'Abbasi, A., Derveni, F., & Reis, P. M. (2023). Comparing the Buckling Strength of Spherical Shells With Dimpled Versus Bumpy Defects. Journal of Applied Mechanics, 90(6), 061008. DOI: 10.1115/1.4056801.',
         'Tang, G. (2015). An Overview of Historical and Contemporary Concrete Shells, Their Construction and Factors in Their General Disappearance. International Journal of Space Structures, 30(1), 1–12. DOI: 10.1260/0266-3511.30.1.1.',
-        'Tang, G., & Pedreschi, R. (2020). Gridshell as Formwork: Proof of Concept for a New Technique for Constructing Thin Concrete Shells Supported by Gridshell as Formwork. Journal of Architectural Engineering, 26(4), 04020037. DOI: 10.1061/(ASCE)AE.1943-5568.0000430.',
-        'Isler, H. (1961). New Shapes for Shells (presented at 1st IASS Congress, Madrid, Sept 1959). Bulletin of the International Association for Shell Structures, 8 (cited via Tang 2015).',
+        'Tang, G., & Pedreschi, R. (2020). Gridshell as Formwork: Proof of Concept for a New Technique for Constructing Thin Concrete Shells Supported by Gridshell as Formwork. Journal of Architectural Engineering, 26(4), 04020036. DOI: 10.1061/(ASCE)AE.1943-5568.0000430.',
+        'Isler, H. (1961). New Shapes for Shells (presented at 1st IASS Congress, Madrid, Sept 1959). Bulletin of the International Association for Shell Structures, 8 (cited via Chilton & Chuang 2017).',
+        'Chilton, J., & Chuang, C.-C. (2017). Rooted in Nature: Aesthetics, Geometry and Structure in the Shells of Heinz Isler. Nexus Network Journal, 19(3), 763–785. DOI: 10.1007/s00004-017-0357-5.',
         'Zoelly, R. (1915). Ueber ein Knickungsproblem an der Kugelschale. Doctoral Thesis, ETH Zürich (classical spherical buckling reference).',
         'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations and classifies their intent using deep learning (https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: 10.1162/qss_a_00146.',
     ],
@@ -412,9 +430,13 @@ ES_TRANSLATION = {
         '90.0 mm) que compara el pandeo clásico de Zoelly frente a una curva ilustrativa de reducción por imperfecciones; '
         'no es un método de diseño estructural.'
     ),
+    'act1_title_es': 'Acto I — La forma de un techo hallada con tela colgante',
     'why_es': (
-        'Presiona hacia abajo una lata vacía de aluminio y su pared delgada resiste en compresión, hasta que una pequeña '
-        'abolladura hacia adentro la hace colapsar de golpe mucho antes de aplastar el metal.'
+        'Un cascarón curvo puede ser mucho más delgado que una losa plana: el casquete modelo de 90.0 mm '
+        'de esta página tiene una quinta parte del espesor de una losa plana ilustrativa de 450 mm, sin '
+        'contar vigas de borde, apoyos ni cimentación. El costo es que una pequeña abolladura hacia '
+        'adentro puede hacer que un cascarón delgado se pandee con esfuerzos muy por debajo del '
+        'aplastamiento.'
     ),
     'bridge_es': (
         'Continúa A.01 y A.11: modelo explicativo de estabilidad en casquete esférico idealizado, no un método de diseño.'
@@ -431,41 +453,55 @@ ES_TRANSLATION = {
         'Este folio es una explicación en un modelo idealizado; ninguno de sus números debe usarse en una estructura real.'
     ),
     'deep_es': (
-        'Usa los dos deslizadores de abajo para probar este modelo idealizado de casquete esférico. El primero ajusta el '
-        'Espesor de la Corona del Cascarón entre 40.0 mm y 140.0 mm: engrosar la lámina sube el peso propio de forma '
-        'lineal, mientras la presión clásica de Zoelly sube con el cuadrado del espesor. El segundo ajusta el Módulo Elástico '
-        'del Concreto entre 15.0 GPa y 45.0 GPa, escalando linealmente la presión elástica de pandeo sin cambiar el esfuerzo '
-        'de membrana. Las cuatro lecturas salen del modelo cerrado y no son mediciones; este folio es una explicación, no un '
-        'método de diseño, y ninguno de sus números puede usarse en una estructura real.'
+        'En el casquete esférico idealizado propio de este folio (L = 31.6 m, flecha asumida f = 4.2 m, R = 31.82 m, t = 90.0 mm, '
+        'q = 3.318 kN/m² omitiendo sec φ_0 = 1.152), la compresión de Laplace–Young en corona es σ_mem = q R / (2 t) = 0.587 MPa '
+        'frente a la presión elástica clásica de Zoelly (1915) p_cr^cl = 282.9 kN/m² (E_c = 30.0 GPa, ν = 0.20). La curva ilustrativa '
+        'asumida γ_kd = 0.14 + 0.32 exp(−0.1 √(R/t)) arroja γ_kd = 0.189, p_cr^act = 53.4 kN/m² y λ_b = 16.1 frente al piso '
+        'asumido λ_b = 3.0. Modelo explicativo (omite fluencia, fisuración y bordes libres); ningún número debe usarse en obra.'
     ),
     'act1_dropcap_es': (
-        'En septiembre de 1959, el ingeniero suizo Heinz Isler llevó modelos de tela húmeda a un congreso de cascarones en '
-        'Madrid. Mientras otros constructores discutían cúpulas sacadas de libros de texto, Isler mostró que telas colgadas, '
-        'membranas infladas y colinas moldeadas encontraban formas en equilibrio. Colgaba tela húmeda de puntos fijos hasta '
-        'que la gravedad tensaba cada hilo, la endurecía con yeso o helada invernal y volteaba la pieza. Las líneas que '
-        'colgaban en tracción pura pasaban a empujar en compresión. Sin embargo, un techo curvo y delgado de concreto rara '
-        'vez falla por aplastamiento. Pequeñas abolladuras hacia adentro pueden disparar un pandeo elástico repentino mucho '
-        'antes de agotar el material. Este folio reúne ese linaje físico con un modelo idealizado de casquete esférico. Es '
-        'una explicación, no un método de diseño, y ninguno de sus números puede usarse en una estructura real.'
+        'En septiembre de 1959, el ingeniero suizo Heinz Isler presentó en un congreso de cascarones en '
+        'Madrid una ponencia titulada New Shapes for Shells. Colgaba tela húmeda de sus esquinas hasta '
+        'que la gravedad tensaba cada hilo, la endurecía con yeso o con la helada del invierno y la '
+        'volteaba para obtener la forma de un techo. Un techo así puede hacerse muy delgado, y de ahí la '
+        'pregunta: ¿qué hace ceder a un domo delgado de concreto? Al voltear la tela, las líneas que '
+        'colgaban en tracción pura pasan a empujar hacia arriba en compresión. Sin embargo, un techo '
+        'curvo y delgado de concreto rara vez falla por aplastamiento. Pequeñas abolladuras hacia adentro '
+        'pueden disparar un pandeo elástico repentino mucho antes de que el concreto llegue a su límite '
+        'de compresión. En Madrid, Isler puso la tela colgante junto a otras dos maneras físicas de '
+        'encontrar una forma: las membranas infladas y las colinas de tierra moldeada. Este folio reúne '
+        'ese linaje de telas colgantes con un modelo idealizado de pandeo en un casquete esférico. Es una '
+        'explicación, no un método de diseño, y ninguno de sus números puede usarse en una estructura '
+        'real.'
     ),
     'act1_body_es': (
-        'Gabriel Tang (2015, DOI 10.1260/0266-3511.30.1.1) revisa cascarones históricos y contemporáneos de concreto, su '
-        'construcción y las causas de su declive comercial, incluyendo la ponencia de Heinz Isler de 1959 (publicada en 1961) '
-        'y las marquesinas de Deitingen Süd de 1968 en Suiza (claro de 31.6 m, espesor de 90 mm). Ekkehard Ramm y Gerhard '
-        'Mehlhorn (1991, DOI 10.1016/0141-0296(91)90050-M) estudian búsqueda de forma y análisis de carga última en cascarones '
-        'de concreto reforzado, mientras Gabriel Tang y Remo Pedreschi (2020, DOI 10.1061/(ASCE)AE.1943-5568.0000430) exploran '
-        'retículas de madera como cimbra para cascarones delgados. Como en esta revisión solo se leyeron registros '
-        'bibliográficos y resúmenes (con Zoelly 1915 e Isler 1961 citados vía literatura secundaria), estos trabajos se citan '
-        'únicamente por su tema; las ecuaciones combinadas, constantes asumidas y cifras son propias del folio y las recalcula '
-        'su verificador.'
+        'En 1968 se construyeron en Suiza las marquesinas de autopista de Deitingen Süd, de Isler: alas '
+        'triangulares de concreto sobre tres apoyos, con un claro de 31.6 m y un borde libre de 90 mm de '
+        'espesor (Chilton y Chuang 2017, DOI 10.1007/s00004-017-0357-5). Esta página toma solo ese claro y ese espesor. Los lleva a una forma más simple, un '
+        'casquete cortado de una esfera, y pregunta cuánta presión aguantaría un casquete tan delgado '
+        'antes de pandearse. Las alas reales tienen bordes libres con esfuerzos que la fórmula de un '
+        'casquete esférico uniforme no modela.'
+        '\n\n'
+        'Gabriel Tang (2015, DOI 10.1260/0266-3511.30.1.1) revisa cascarones históricos y contemporáneos '
+        'de concreto, su construcción y su declive comercial, y John Chilton y Chu-Chun '
+        'Chuang (2017, DOI 10.1007/s00004-017-0357-5) documentan la ponencia de '
+        'Isler de 1959 (publicada en 1961) y la geometría de sus cascarones. Ekkehard Ramm y Gerhard Mehlhorn (1991, DOI '
+        '10.1016/0141-0296(91)90050-M) estudian búsqueda de forma y carga última en '
+        'concreto reforzado, mientras Gabriel Tang y Remo Pedreschi (2020, DOI '
+        '10.1061/(ASCE)AE.1943-5568.0000430) exploran retículas de madera como cimbra para cascarones '
+        'delgados. Como solo se leyeron registros bibliográficos y resúmenes, además de '
+        'extractos de Chilton y Chuang 2017 (con Zoelly '
+        '1915 e Isler 1961 citados vía literatura secundaria), estos trabajos se citan por su '
+        'tema; las ecuaciones combinadas, constantes asumidas y cifras son propias del folio y las '
+        'recalcula su verificador.'
     ),
     'act1_stakes_es': (
         'Las losas planas de concreto resisten cargas verticales por flexión, poniendo la mitad del peralte en tracción. '
         'Duplicar el claro de una viga plana multiplica por cuatro el momento bajo carga uniforme, por lo que gran parte del '
         'peralte carga su propio peso. Un cascarón funicular trabaja principalmente en compresión de membrana, ilustrando una '
-        'reducción de espesor del 80.0% entre un casquete modelo de 90.0 mm y un espesor plano ilustrativo de 450 mm (una '
-        'quinta parte del espesor, sin contar vigas de borde ni apoyos). Estudiar por qué un cascarón delgado se pandea mucho '
-        'antes de aplastarse aclara su eficiencia y su fragilidad como explicación educativa, sin dimensionar obras reales.'
+        'reducción del 80.0% entre un casquete modelo de 90.0 mm y una losa plana de referencia de 450 mm (sin vigas de borde '
+        'ni apoyos). Estudiar por qué un cascarón delgado se pandea antes de aplastarse aclara su eficiencia y su fragilidad '
+        'como modelo educativo, sin dimensionar obras reales.'
     ),
     'pullquote_es': (
         '"Una tela colgante traza rutas de compresión por gravedad, pero un domo delgado depende de si una pequeña abolladura '
@@ -497,7 +533,7 @@ ES_TRANSLATION = {
         'Para estimar el pandeo elástico, este folio combina esa carga proyectada con la fórmula lineal de R. Zoelly (1915) '
         'para una esfera uniforme completa bajo presión radial: p_cr^cl = (2 E_c / √(3(1 − ν^2))) (t/R)^2 = 282.9 kN/m² con '
         'E_c = 30.0 GPa y ν = 0.20 asumido (evaluada con R = 31.819 m sin truncar). Como los cascarones imperfectos se pandean '
-        'por debajo del valor de Zoelly, tema estudiado en esferas por Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis '
+        'por debajo del valor de Zoelly, tema estudiado en cascarones por Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis '
         'et al. (2018, DOI 10.1115/1.4040455) y Abbasi, Derveni y Reis (2023, DOI 10.1115/1.4056801), el modelo multiplica '
         'p_cr^cl por una curva ilustrativa asumida γ_kd = 0.14 + 0.32 exp(−0.1 √(R/t)) (constantes asumidas 0.14, 0.32 y 0.1; '
         'no es fórmula normativa). Con t = 90.0 mm (R/t = 353.5) resultan γ_kd = 0.189, p_cr^act = 53.4 kN/m² y λ_b = 16.1. '
@@ -514,8 +550,8 @@ ES_TRANSLATION = {
     ),
     'act4_deepening_es': (
         'Cruzar búsqueda de forma y análisis no lineal de carga última en concreto (Ramm y Mehlhorn 1991, DOI '
-        '10.1016/0141-0296(91)90050-M) con estudios de defectos esféricos (Gerasimidis et al. 2018, DOI 10.1115/1.4040455; '
-        'Abbasi et al. 2023, DOI 10.1115/1.4056801) muestra todo lo que este modelo cerrado deja fuera: fluencia lenta, '
+        '10.1016/0141-0296(91)90050-M) con estudios de reducción por defectos (Gerasimidis et al. 2018, DOI 10.1115/1.4040455; '
+        'Abbasi et al. 2023, DOI 10.1115/1.4056801) muestra lo que este modelo cerrado deja fuera: fluencia lenta, '
         'fisuración por tracción, bordes libres, asentamientos, viento, nieve asimétrica e imperfecciones medidas en obra. '
         'Cualquier cubierta real exige análisis no lineal, ensayos de materiales y reglamentos estructurales vigentes.'
     ),
@@ -526,10 +562,10 @@ ES_TRANSLATION = {
         'Valores explicativos de modelo, no un método de diseño.'
     ),
     'steps_es': [
-        'Etapa 1 (Telas colgantes e inversión física): En su conferencia de Madrid de 1959 ante la International Association for Shell Structures (publicada en 1961; revisada en Tang 2015, DOI 10.1260/0266-3511.30.1.1), el ingeniero suizo Heinz Isler agrupó la búsqueda física de formas en colinas moldeadas, membranas infladas y telas colgantes endurecidas e invertidas.',
+        'Etapa 1 (Telas colgantes e inversión física): En su conferencia de Madrid de 1959 ante la International Association for Shell Structures (publicada en 1961; descrita en Chilton y Chuang 2017, DOI 10.1007/s00004-017-0357-5), el ingeniero suizo Heinz Isler agrupó la búsqueda física de formas en colinas moldeadas, membranas infladas y telas colgantes endurecidas e invertidas.',
         'Etapa 2 (Geometría de casquete esférico idealizado y esfuerzo proyectado): Como explicación analítica —distinta de las alas de tres apoyos de Deitingen Süd— el modelo asume claro L = 31.6 m y flecha f = 4.2 m (R = 31.82 m, φ_0 = 29.8°). Con t = 90.0 mm, ρ = 2,400 kg/m³ asumida, g = 9.80665 m/s² y 1.20 kN/m² asumidos, la carga proyectada q = 3.318 kN/m² (omitiendo sec φ_0 = 1.152) da σ_mem = 0.587 MPa.',
         'Etapa 3 (Pandeo elástico clásico de Zoelly y mezcla de modelos): Como σ_mem = 0.587 MPa es menor al 2% de 35 MPa asumidos como referencia, el aplastamiento no gobierna el modelo. Combinar esa carga proyectada con la fórmula de esfera completa de R. Zoelly (1915) con E_c = 30.0 GPa y ν = 0.20 asumido da p_cr^cl = 282.9 kN/m², omitiendo fluencia y fisuración (Ramm y Mehlhorn 1991, DOI 10.1016/0141-0296(91)90050-M).',
-        'Etapa 4 (Curva ilustrativa de reducción e hipótesis Tier T2): Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis et al. (2018, DOI 10.1115/1.4040455) y Abbasi, Derveni y Reis (2023, DOI 10.1115/1.4056801) analizan la sensibilidad esférica a abolladuras internas. Evaluar la curva asumida γ_kd = 0.14 + 0.32 exp(−0.1 √(R/t)) en R/t = 353.5 da γ_kd = 0.189, p_cr^act = 53.4 kN/m² y λ_b = 16.1 frente al piso ilustrativo λ_b = 3.0. Ningún número de este folio puede usarse en una estructura real.',
+        'Etapa 4 (Curva ilustrativa de reducción e hipótesis Tier T2): Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis et al. (2018, DOI 10.1115/1.4040455) y Abbasi, Derveni y Reis (2023, DOI 10.1115/1.4056801) analizan la reducción por abolladuras en cascarones. Evaluar la curva asumida γ_kd = 0.14 + 0.32 exp(−0.1 √(R/t)) en R/t = 353.5 da γ_kd = 0.189, p_cr^act = 53.4 kN/m² y λ_b = 16.1 frente al piso ilustrativo λ_b = 3.0. Ningún número de este folio puede usarse en una estructura real.',
     ],
     'rules_es': [
         'Esta es una explicación sobre pandeo en cáscaras delgadas, no un método de diseño; ninguno de sus números puede usarse en una estructura real.',
@@ -555,7 +591,7 @@ ES_TRANSLATION = {
     },
     'sidenote_1_es': {
         'kicker': 'NOTA A.13-A · DEITINGEN SÜD (1968) FRENTE AL CASQUETE ESFÉRICO IDEALIZADO',
-        'body': 'Las marquesinas de Deitingen Süd de Heinz Isler en Suiza (1968) salvan 31.6 m con alas triangulares sobre tres apoyos (Tang 2015, DOI 10.1260/0266-3511.30.1.1). Este folio toma solo la escala de 31.6 m y el espesor de referencia de 90.0 mm para un casquete esférico cerrado; las alas de borde libre desarrollan esfuerzos de borde que esta fórmula no modela.',
+        'body': 'Las marquesinas de Deitingen Süd de Heinz Isler en Suiza (1968) salvan 31.6 m con alas triangulares sobre tres apoyos (Chilton y Chuang 2017, DOI 10.1007/s00004-017-0357-5). Este folio toma solo la escala de 31.6 m y el espesor de referencia de 90.0 mm para un casquete esférico cerrado; las alas de borde libre desarrollan esfuerzos de borde que esta fórmula no modela.',
     },
     'sidenote_2_es': {
         'kicker': 'NOTA A.13-B · ABOLLADURAS INTERNAS FRENTE A PROTUBERANCIAS (ABBASI ET AL. 2023)',

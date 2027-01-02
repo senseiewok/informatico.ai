@@ -1,18 +1,18 @@
 ---
 name: candela-hypar-membrane-shear
-description: AI-agnostic architectural and structural engineering skill for Félix Candela's doubly-ruled hyperbolic paraboloid (hypar) concrete shells, Pucher flat-projection membrane shear equilibrium, and idealized cantilever/rib bounds.
+description: AI-agnostic explanatory mechanics skill for Félix Candela's doubly-ruled hyperbolic paraboloid (hypar) concrete shells, Pucher flat-projection membrane shear, and cantilever/rib limits (not a design method).
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
 # Félix Candela's Hypar Ruled Shells: Hyperbolic Paraboloid Membrane Shear & Straight-Line Formwork (Folio A.14)
 
-A plain-text companion to the essay at https://informatico.ai/architecture/a14/ (`A.14 · Félix Candela Hypar Ruled Shells & Pucher Membrane Shear · REV 1.0`, `REV 1.0`, redated `2026-11-21`).
+A plain-text companion to the essay at https://informatico.ai/architecture/a14/ (`A.14 · Félix Candela Hypar Ruled Shells & Pucher Membrane Shear · REV 1.1`, `REV 1.1`, redated `2026-12-25`).
 
 ## The governing relation
 `z = (h / (a b)) x y · N_xy = (q_0 a b) / (2 h) · σ_1 = +N_xy / t · σ_2 = -N_xy / t · M_x = M_y = 0`
 
 ## Rules the essay derives
-1. Define one quadrant of a hyperbolic paraboloid saddle as z(x, y) = (h / (a * b)) * x * y with twist parameter c = (a * b) / h.
+1. This is an explanation of an idealized mathematical model, not a structural design method; none of its numbers may be used on a real structure. Define one hypar quadrant as z(x, y) = (h / (a * b)) * x * y with twist c = (a * b) / h.
 2. Compute Pucher flat-projection membrane shear resultant as N_xy = (q_0 * a * b) / (2 * h) under uniform projected gravity load q_0, noting omitted slope-angle weight amplification.
 3. Resolve 45-degree principal stresses as sigma_1 = +N_xy / t (tension) and sigma_2 = -N_xy / t (compression) in the idealized interior membrane model.
 4. Evaluate compressive margin lambda_comp = (0.45 * f_ck) / |sigma_2| alongside shell-field thickness savings relative to a 200 mm slab, and flag free-edge bending and buckling limits.

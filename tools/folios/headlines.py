@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Plain headlines for the 74 essays a first-time reader meets on a card (magazine pass, phase 3, 2026-11-28).
+"""Plain headlines for the 83 essays a first-time reader meets on a card (magazine pass, phase 3, 2026-11-28).
 
-One entry per essay: 60 pillar essays (E, A, P, M), 6 open-problem essays (B) and 8 toolbox guides (X). The
+One entry per essay: 69 pillar essays (E, A, P, M), 6 open-problem essays (B) and 8 toolbox guides (X). The
 classics, the Time & Gravity steps and the cross-scale essays keep their own titles and have no entry here.
 
 Each entry holds four fields:
@@ -66,18 +66,15 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "Bajo una sobrecarga sobre arcilla saturada, el agua casi incompresible recibe primero el peso porque los poros frenan su salida; conforme drena, los granos se reacomodan y producen asentamiento.",
     },
     "e06": {
-        "headline_en": "Giving a building something like bent knees",
-        "headline_es": "Darle a un edificio algo parecido a rodillas flexionadas",
-        "support_en": "Base isolation gives a building something like bent knees: it sits on rubber-and-lead bearings that are stiff under its weight and soft sideways, so the ground can move more beneath it while the floors above move less.",
-        "support_es": (
-            "con las rodillas flexionadas, el piso se mueve debajo y el cuerpo se mueve menos.",
-            "Los aisladores dan al edificio algo parecido a esas rodillas: son rígidos bajo su peso y flexibles en dirección horizontal, así que el suelo puede moverse más abajo mientras los pisos de arriba se mueven menos.",
-        ),
+        "headline_en": "Pads that let a building sway slowly in a quake",
+        "headline_es": "Apoyos flexibles para que un edificio se meza despacio",
+        "support_en": "In an earthquake, rubber and lead pads carry the building's weight yet flex sideways, letting it sway slowly while absorbing motion.",
+        "support_es": "En un sismo, apoyos flexibles de caucho y plomo cargan el edificio y ceden de lado, dejando que se meza despacio.",
     },
     "e07": {
         "headline_en": "Why do bridges twist in the wind?",
         "headline_es": "¿Por qué el viento puede torcer un puente?",
-        "support_en": "Swirling air starts pushing in rhythm with the natural twist of the deck, adding energy on every cycle.",
+        "support_en": "The twisting deck then changes how the air pushes on it, and that push feeds the next twist, adding energy on every cycle.",
         "support_es": (
             "Las ráfagas cotidianas tuercen el tablero y el amortiguamiento del acero suele apagarlas.",
             "Sobre una velocidad crítica ese margen puede perderse",
@@ -86,8 +83,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "e08": {
         "headline_en": "Digging a subway is like draining an hourglass",
         "headline_es": "Excavar el metro se parece a vaciar un reloj de arena",
-        "support_en": "digging a subway tunnel under a busy city works like drawing sand from an hourglass base.",
-        "support_es": "excavar un túnel de metro bajo una ciudad activa se parece a sacar arena de la base de un reloj de arena.",
+        "support_en": "Digging a subway tunnel under a busy city works like drawing sand from an hourglass base.",
+        "support_es": "Excavar un túnel de metro bajo una ciudad activa se parece a sacar arena de la base de un reloj de arena.",
     },
     "e09": {
         "headline_en": "Can dormant bacteria seal cracks in concrete?",
@@ -107,8 +104,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "e11": {
         "headline_en": "Why flat concrete floors are so heavy",
         "headline_es": "Por qué pesan tanto las losas macizas",
-        "support_en": "flat concrete floor slabs are heavy because simple plywood molds pour concrete everywhere, even where stress stays low.",
-        "support_es": "las losas macizas pesan porque una cimbra plana vacía concreto incluso donde el esfuerzo es bajo.",
+        "support_en": "Flat concrete floor slabs are heavy because simple plywood molds pour concrete everywhere, even where stress stays low.",
+        "support_es": "Las losas macizas pesan porque una cimbra plana vacía concreto incluso donde el esfuerzo es bajo.",
     },
     "e12": {
         "headline_en": "Teaching batteries to act like spinning machines",
@@ -131,8 +128,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "e15": {
         "headline_en": "The cushion concrete keeps ahead of a crack",
         "headline_es": "El colchón que el concreto guarda ante una grieta",
-        "support_en": "In plain words, concrete carries a hidden cushion ahead of a growing crack.",
-        "support_es": "el concreto guarda un colchón de resistencia justo delante de la punta de una grieta.",
+        "support_en": "Concrete carries a hidden cushion ahead of a growing crack.",
+        "support_es": "El concreto guarda un colchón de resistencia justo delante de la punta de una grieta.",
     },
     "e16": {
         "headline_en": "The horseshoe of water that sweeps riverbed sand",
@@ -146,14 +143,14 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "e17": {
         "headline_en": "Sea salt creeps faster when concrete is young",
         "headline_es": "La sal marina entra más rápido en concreto joven",
-        "support_en": "fresh concrete lets dissolved sea salt move inward relatively quickly through open water-filled pores during early years.",
-        "support_es": "el concreto joven deja pasar la sal marina disuelta con relativa rapidez por sus poros llenos de agua en los primeros años.",
+        "support_en": "Fresh concrete lets dissolved sea salt move inward relatively quickly through open water-filled pores during early years.",
+        "support_es": "El concreto joven deja pasar la sal marina disuelta con relativa rapidez por sus poros llenos de agua en los primeros años.",
     },
     "e18": {
         "headline_en": "A heat pump is a fridge turned around",
         "headline_es": "Una bomba de calor es un refrigerador al revés",
-        "support_en": "a heat pump is a fridge turned around. It gathers warmth from cold outdoor air and passes it, hotter, to the water in your radiators.",
-        "support_es": "una bomba de calor es un refrigerador puesto al revés. Junta calor del aire frío de afuera y lo entrega, más caliente, al agua de tus radiadores.",
+        "support_en": "A heat pump is a fridge turned around. It gathers warmth from cold outdoor air and passes it, hotter, to the water in your radiators.",
+        "support_es": "Una bomba de calor es un refrigerador puesto al revés. Junta calor del aire frío de afuera y lo entrega, más caliente, al agua de tus radiadores.",
     },
     # ------------------------------------------------------------------ Architecture
     "a01": {
@@ -195,8 +192,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "a07": {
         "headline_en": "Can two walls lend each other color?",
         "headline_es": "¿Pueden dos muros prestarse el color?",
-        "support_en": "When two matte colored walls face each other across a courtyard or pool (Zanco 2001; Coelho 2015), mutual diffuse reflection could transfer color between surfaces",
-        "support_es": "Cuando dos muros mate se enfrentan en un patio o alberca como la Casa Gilardi (Zanco 2001; Coelho 2015), la reflexión difusa mutua podría transferir color entre superficies",
+        "support_en": "When two matte colored walls face each other across a courtyard or pool (Zanco 2001), mutual diffuse reflection could transfer color between surfaces",
+        "support_es": "Cuando dos muros mate se enfrentan en un patio o alberca como la Casa Gilardi (Zanco 2001), la reflexión difusa mutua podría transferir color entre superficies",
     },
     "a08": {
         "headline_en": "The sky window where heat escapes to space",
@@ -267,21 +264,33 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "Tall matte walls block high noon sun and scatter gentle light upward, while a modest sky opening lets warm paving stones release stored heat after sunset.",
         "support_es": "Los muros mates altos bloquean el sol del mediodía y dispersan luz suave hacia arriba, mientras una franja moderada de cielo deja que el pavimento libere calor al anochecer.",
     },
+    "a19": {
+        "headline_en": "Woven joints that bend before the bamboo splits",
+        "headline_es": "Una junta tejida que cede antes de rajar el bambú",
+        "support_en": "When a fierce storm gust hits, the lashing gives slightly and the pin bends before the wall cracks.",
+        "support_es": "Cuando golpea una ráfaga fuerte, el amarre cede un poco y el pasador se dobla antes de rajar la pared.",
+    },
     # ------------------------------------------------------------------ Physics
     "p01": {
         "headline_en": "A cell gate that runs like a tiny motor",
         "headline_es": "La compuerta celular que funciona como un motor pequeño",
         "support_en": "The cell operates this gate like a tiny motor that runs on chemical fuel.",
         "support_es": (
-            "imagina una compuerta microscópica en la pared de una célula que deja pasar sales minerales indispensables.",
-            "Esta compuerta funciona exactamente como un motor pequeño con una cadena de bicicleta.",
+            "Imagina una compuerta microscópica en la pared de una célula que deja pasar sales minerales indispensables.",
+            "Esta compuerta funciona como un motor pequeño que consume combustible químico.",
         ),
     },
     "p02": {
         "headline_en": "Tiny hairs that coordinate without nerves",
         "headline_es": "Pelitos diminutos que se coordinan sin nervios",
-        "support_en": "Because these tiny hairs have no nerves connecting them, they coordinate purely through the liquid between them.",
-        "support_es": "Estos pelitos no tienen cables ni nervios que los dirijan; se coordinan únicamente a través del líquido que los rodea.",
+        "support_en": (
+            "Millions of microscopic hairs line our breathing passages like a living carpet whose job is to sweep dust and debris up toward the throat.",
+            "No nerve connects them. When one hair pushes water during its power stroke, that small wake nudges nearby hairs to follow a split second later.",
+        ),
+        "support_es": (
+            "Millones de pelitos microscópicos cubren nuestras vías respiratorias como una alfombra viva.",
+            "Ningún nervio conecta un pelito con otro. Cuando uno empuja el agua, su pequeña corriente invita al vecino a seguirlo.",
+        ),
     },
     "p03": {
         "headline_en": "Mucus as a dense, tangled fishing net",
@@ -290,34 +299,46 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "imagina que el moco protector es como una red de pescar enredada.",
     },
     "p04": {
-        "headline_en": "The airway surface as a mattress and a blanket",
-        "headline_es": "Las vías respiratorias: un colchón bajo una sábana",
-        "support_en": "To visualize the airway surface, imagine a springy memory-foam mattress covered by a soft blanket.",
+        "headline_en": "How an airway brush resists overlying mucus",
+        "headline_es": "Cómo un cepillo en las vías resiste al moco",
+        "support_en": (
+            "Your airways clear dust and microbes by riding a slippery mucus layer atop microscopic beating hairs called cilia.",
+            "Water stays inside the tethered brush as long as its own osmotic swelling resists the overlying mucus gel.",
+        ),
         "support_es": (
-            "imagina un colchón de resortes muy firme (el cepillo de moléculas protectoras ancladas a las células) sosteniendo una sábana ligera (el moco que atrapa polvo).",
-            "En nuestras vías respiratorias, esta fuerza define una batalla vital entre dos geles.",
+            "Tus vías respiratorias limpian polvo y microbios deslizando una capa de moco sobre vellos microscópicos llamados cilios.",
+            "El agua se queda dentro del cepillo anclado mientras su propia presión osmótica resiste el empuje del gel de moco superior.",
         ),
     },
     "p05": {
-        "headline_en": "How a proton ghosts through a thinned wall",
-        "headline_es": "El protón que cruza como onda una pared delgada",
-        "support_en": "Squeezing the bridge thins the wall, allowing the proton to ghost directly through the barrier to perform the edit in a millisecond.",
-        "support_es": (
-            "Pero a nivel subatómico, un protón es tan ligero que actúa como una onda de sonido.",
-            "Si la pared es delgada, la onda pasa directamente al otro lado sin tener que trepar.",
-        ),
+        "headline_en": "How a proton leaks through a thinned barrier",
+        "headline_es": "El protón que cruza como onda una barrera delgada",
+        "support_en": "Across a thin energy barrier, part of that matter wave leaks through to the far side without climbing over.",
+        "support_es": "Frente a una barrera de energía delgada, una fracción de esa onda cruza al otro lado.",
     },
     "p06": {
         "headline_en": "The garden hose that glides through bamboo",
         "headline_es": "La manguera que se desliza entre los bambúes",
-        "support_en": "But if you carry a fifty-foot flexible garden hose and pull it along its length, it glides through the exact same bamboo grove with ease.",
-        "support_es": "la manguera se desliza sin esfuerzo entre los mismos bambúes, doblando alrededor de cada obstáculo y siguiendo su propia trayectoria.",
+        "support_en": (
+            "Picture walking into a dense bamboo grove with two tools.",
+            "Now pull a fifty-foot flexible garden hose along its own length, letting it bend around every stalk and follow the trail of its leading end straight through the grove.",
+        ),
+        "support_es": (
+            "Imagina entrar a un bosque tupido de bambú con dos herramientas.",
+            "Ahora jala una manguera de jardín flexible de quince metros a lo largo, dejando que rodee cada tallo y siga el rastro de su punta hasta cruzar el bosque.",
+        ),
     },
     "p07": {
         "headline_en": "Why race cars stick to the road",
         "headline_es": "Por qué un auto de carreras se pega al suelo",
-        "support_en": "Fast-moving air creates low pressure, creating a strong suction that pulls the tires firmly into the asphalt.",
-        "support_es": "Cuando el aire viaja más rápido, su presión cae en picada y crea una poderosa succión que pega las llantas al suelo.",
+        "support_en": (
+            "Think of a modern race car as an upside-down airplane that hugs the highway.",
+            "Fast-moving air creates low pressure, pulling the tires firmly into the asphalt.",
+        ),
+        "support_es": (
+            "Imagina un auto de carreras moderno como un avión que vuela de cabeza sobre el asfalto.",
+            "El aire rápido baja su presión y crea succión que pega las llantas al pavimento.",
+        ),
     },
     "p08": {
         "headline_en": "The color that changes as you walk past",
@@ -332,17 +353,17 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "la punta emite un hilo finísimo que se divide en gotas de tamaño casi uniforme.",
     },
     "p10": {
-        "headline_en": "A one-way highway for light",
-        "headline_es": "Una autopista de un solo sentido para la luz",
-        "support_en": "Topological photonics solves this by creating an absolute one-way highway for light.",
-        "support_es": "La fotónica topológica resuelve este obstáculo creando una autopista absoluta de un solo sentido para las ondas de luz.",
+        "headline_en": "A one-way channel for light",
+        "headline_es": "Un canal de un solo sentido para la luz",
+        "support_en": "Topological photonics addresses this by building a one-way boundary channel for light.",
+        "support_es": "La fotónica topológica aborda este límite creando un canal de borde en un solo sentido para la luz.",
     },
     "p11": {
         "headline_en": "The soil microbes that make fertilizer gently",
         "headline_es": "Bacterias que hacen fertilizante a temperatura ambiente",
         "support_en": "Yet right under our feet, tiny soil microbes make that same fertilizer gently at room temperature.",
         "support_es": (
-            "consideren que la mitad del nitrógeno en nuestros cuerpos proviene de gigantescas fábricas industriales que queman combustibles fósiles a cuatrocientos cincuenta grados para producir fertilizantes.",
+            "Considera que la mitad del nitrógeno en nuestros cuerpos proviene de gigantescas fábricas industriales que queman combustibles fósiles a cuatrocientos cincuenta grados para producir fertilizantes.",
             "Sin embargo, bajo nuestros pies, diminutas bacterias del suelo realizan esa misma tarea química a temperatura ambiente y sin contaminar.",
         ),
     },
@@ -374,14 +395,14 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "m03": {
         "headline_en": "How many items before a pattern is unavoidable?",
         "headline_es": "¿Con cuántos objetos un patrón se vuelve inevitable?",
-        "support_en": "the cap set problem asks how many items you can put together before an unwanted pattern becomes unavoidable.",
+        "support_en": "The cap set problem asks how many items you can put together before an unwanted pattern becomes unavoidable.",
         "support_es": "¿cuántos objetos podemos reunir sin que un patrón no deseado se vuelva inevitable?",
     },
     "m04": {
         "headline_en": "How much must a messy set resemble a tidy grid?",
         "headline_es": "¿Qué tanto se parece el desorden a una cuadrícula?",
-        "support_en": "this puzzle asks how closely a messy collection of points must resemble a tidy, organized grid.",
-        "support_es": "este acertijo pregunta qué tanto debe parecerse una colección desordenada de puntos a una cuadrícula ordenada.",
+        "support_en": "This puzzle asks how closely a messy collection of points must resemble a tidy, organized grid.",
+        "support_es": "Este acertijo pregunta qué tanto debe parecerse una colección desordenada de puntos a una cuadrícula ordenada.",
     },
     "m05": {
         "headline_en": "A helper line, and the rules apply again",
@@ -392,8 +413,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "m06": {
         "headline_en": "The shortest route between every pair of towns",
         "headline_es": "La ruta más corta entre cada par de ciudades",
-        "support_en": "this research is about the shortest route between every pair of towns in a large road network.",
-        "support_es": "esta investigación trata de la ruta más corta entre cada par de ciudades en una red grande de caminos.",
+        "support_en": "This research is about the shortest route between every pair of towns in a large road network.",
+        "support_es": "Esta investigación trata de la ruta más corta entre cada par de ciudades en una red grande de caminos.",
     },
     "m07": {
         "headline_en": "Spending finite energy to finish in least time",
@@ -405,7 +426,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "Why colors match indoors and clash outside",
         "headline_es": "Por qué un color combina en la tienda y afuera no",
         "support_en": "Have you noticed a sweater match a pair of pants under bright store lamps, yet clash outdoors in afternoon sunlight?",
-        "support_es": "¿Les ha pasado que un suéter combina con sus pantalones bajo las lámparas de una tienda, pero desentona al salir al sol?",
+        "support_es": "¿Te ha pasado que un suéter combina con tus pantalones bajo las lámparas de una tienda, pero desentona al salir al sol?",
     },
     "m09": {
         "headline_en": "Sliding each grain of sand along a straight path",
@@ -436,15 +457,15 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "Para transmitir sin error, evita las letras vecinas",
         "support_en": "When you want zero mistakes, you must skip neighbors and pick letters that do not overlap at the receiver.",
         "support_es": (
-            "imagina un canal ruidoso donde cada letra enviada puede confundirse con sus letras vecinas.",
-            "Si desean transmitir sin un solo error, deben evitar vecinos contiguos.",
+            "Imagina un canal ruidoso donde cada letra enviada puede confundirse con sus letras vecinas.",
+            "Si deseas transmitir sin un solo error, debes evitar vecinos contiguos.",
         ),
     },
     "m14": {
         "headline_en": "How tightly can you cram marbles into a room?",
         "headline_es": "¿Qué fracción de una sala puedes llenar con canicas?",
-        "support_en": "sphere packing asks how tightly you can cram identical marbles into a huge room without squashing any of them.",
-        "support_es": "el empaquetamiento de esferas pregunta qué fracción de una sala enorme puedes llenar con canicas idénticas sin aplastarlas.",
+        "support_en": "Sphere packing asks how tightly you can cram identical marbles into a huge room without squashing any of them.",
+        "support_es": "El empaquetamiento de esferas pregunta qué fracción de una sala enorme puedes llenar con canicas idénticas sin aplastarlas.",
     },
     "m15": {
         "headline_en": "Chaos has a size limit",
@@ -490,7 +511,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
             "humble bacteria living quietly in ordinary garden soil",
             "Why can't human scientists simply copy the bacteria?",
         ),
-        "support_es": "Los científicos no han podido imitar a la bacteria porque sus electrones están tan entrelazados que una simulación clásica exacta rebasa por mucho a las supercomputadoras actuales.",
+        "support_es": "Los científicos no han podido imitar a la bacteria porque muchos electrones dentro de FeMoCo actúan en conjunto y su reacción completa sigue siendo muy difícil de calcular.",
     },
     "b03": {
         "headline_en": "The middle of a slab carries little stress",
@@ -509,8 +530,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "Descartar el ruido de los sensores, conservar la física",
         "support_en": "The core challenge of physics discovery is separating real nature from sensor clutter.",
         "support_es": (
-            "que representan el ruido eléctrico de los sensores",
-            "De este modo, el algoritmo descarta el ruido engañoso y conserva únicamente las ecuaciones fundamentales del fluido",
+            "mientras el ruido eléctrico de los sensores, la temperatura y la vibración agregan estática a cada lectura",
+            "De este modo, el algoritmo descarta el ruido engañoso y conserva solo los términos fundamentales del fluido",
         ),
     },
     "b06": {
@@ -544,8 +565,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "x04": {
         "headline_en": "How simple creases turn a sheet into a facade",
         "headline_es": "Pliegues que convierten una hoja en una celosía rígida",
-        "support_en": "folding a flat sheet along zigzag creases turns a limp surface into a stiff corrugated shell.",
-        "support_es": "doblar una hoja plana en pliegues en zigzag convierte una superficie flexible en una carcasa corrugada rígida.",
+        "support_en": "Folding a flat sheet along zigzag creases turns a limp surface into a stiff corrugated shell.",
+        "support_es": "Doblar una hoja plana en pliegues en zigzag convierte una superficie flexible en una carcasa corrugada rígida.",
     },
     "x05": {
         "headline_en": "Why a 3D print needs every seam closed",
@@ -556,19 +577,19 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "x06": {
         "headline_en": "The tunnel that turns a block into a resonator",
         "headline_es": "El túnel que convierte un bloque en un resonador",
-        "support_en": "piercing a solid block with one straight tunnel turns its surface from a sphere into a torus for resonator cells.",
-        "support_es": "perforar un bloque macizo con un túnel recto convierte su superficie de una esfera en un toro para celdas de resonador.",
+        "support_en": "Piercing a solid block with one straight tunnel turns its surface from a sphere into a torus for resonator cells.",
+        "support_es": "Perforar un bloque macizo con un túnel recto convierte su superficie de una esfera en un toro para celdas de resonador.",
     },
     "x07": {
         "headline_en": "Wrapping a basketball in flat paper triangles",
         "headline_es": "Envolver un balón con triángulos planos de papel",
-        "support_en": "imagine wrapping a basketball with flat paper triangles taped neatly edge to edge.",
+        "support_en": "Imagine wrapping a basketball with flat paper triangles taped neatly edge to edge.",
         "support_es": "Imagina envolver un balón con pequeños triángulos planos de papel pegados cuidadosamente borde con borde.",
     },
     "x08": {
         "headline_en": "Why a watertight 3D file can still tip over",
         "headline_es": "Un archivo 3D sin huecos, y aun así la pieza se cae",
-        "support_en": "a three-dimensional computer file can be completely watertight, free of holes, and still fall flat on its face the moment you set the physical object on a table.",
+        "support_en": "A three-dimensional computer file can be completely watertight, free of holes, and still fall flat on its face the moment you set the physical object on a table.",
         "support_es": "un archivo tridimensional puede estar completamente cerrado, sin huecos en su malla, y aun así caerse de frente al colocar la pieza física sobre una mesa.",
     },
 }

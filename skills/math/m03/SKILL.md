@@ -18,7 +18,7 @@ A plain-text companion to the essay at https://informatico.ai/math/m03/ (`M.03 �
 
 ## How it works, in four stages
 - Stage 1 (Affine Line-Free Constraint): A subset S ⊂ F₃ⁿ is a cap set when no three distinct vectors x, y, z ∈ S satisfy x + y + z = 0 (mod 3) across the 3ⁿ(3ⁿ − 1)/6 lines.
-- Stage 2 (Croot–Lev–Pach & Ellenberg–Gijswijt Polynomial Method): Slice-rank polynomial bounds give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).
+- Stage 2 (Croot–Lev–Pach & Ellenberg–Gijswijt Polynomial Method): Polynomial bounds (reformulated via slice rank) give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).
 - Stage 3 (FunSearch Priority-Function Search): Romera-Paredes et al. (2023) report evolving Python priority functions to construct a 512-point cap set in F₃⁸.
 - Stage 4 (AlphaEvolve 48-Product Tensor): Novikov et al. (arXiv:2506.13131) report 48 scalar multiplications for 4×4 complex matrices, vs 7² = 49 from Strassen (1969).
 
@@ -28,8 +28,13 @@ A plain-text companion to the essay at https://informatico.ai/math/m03/ (`M.03 �
 - **Reported Cap-Set Bounds (Fixed Text)**: `Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)`
 - **4×4 Tensor & Scope (Fixed Text)**: `Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/math/m03/verify_m03_capset_strassen.py
+python skills/math/m03/verify_m03_capset_strassen.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.1038/s41586-023-06924-6 (Scite report: https://scite.ai/reports/10.1038/s41586-023-06924-6)

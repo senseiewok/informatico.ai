@@ -27,7 +27,7 @@ function drawPanel(pg, x, y, w, h, title) {
   const pal = pg.pal;
   pg.roundRect(x, y, w, h, 10, pal.card, pal.ruleStrong, 1.3);
   if (title) {
-    pg.text(title, x + 12, y + 20, { size: 11, weight: "700", color: pal.slate });
+    pg.text(title, x + 12, y + 20, { size: 11, weight: "700", color: pal.slate, maxWidth: Math.max(40, w - 24) });
     pg.line(x + 10, y + 28, x + w - 10, y + 28, pal.rule, 1);
   }
 }
@@ -353,11 +353,13 @@ function e01(pg) {
     pg.text(pg.L("pc threshold", "umbral pc"), gx + 46, threshY + 17, { size: 10, color: pal.slate });
 
     pg.text(pg.L(`Wet pores: ${wetCount}`, `Poros mojados: ${wetCount}`), px + 14, py + 264, {
+      readout: true,
       size: 12,
       font: "mono",
       color: pal.prussian,
     });
     pg.text(pg.L(`Reach: row ${maxDepth}/10`, `Alcance: fila ${maxDepth}/10`), px + 14, py + 284, {
+      readout: true,
       size: 12,
       font: "mono",
       color: pal.graphite,
@@ -600,10 +602,11 @@ function e02(pg) {
     pg.text(pg.L(m.f.en, m.f.es), px + 14, py + 70, { size: 15, weight: "700", color: pal.ink });
 
     pg.text(pg.L("Wall Shear τw", "Corte en pared τw"), px + 14, py + 104, { size: 10, color: pal.slate });
-    pg.text(`${m.tauWall.toFixed(1)} Pa`, px + 14, py + 122, { size: 15, font: "mono", color: pal.prussian });
+    pg.text(`${m.tauWall.toFixed(1)} Pa`, px + 14, py + 122, { readout: ["Wall shear τw", "Corte en pared τw"], size: 15, font: "mono", color: pal.prussian });
 
     pg.text(pg.L("Yield Stress τ0", "Fluencia límite τ0"), px + 14, py + 156, { size: 10, color: pal.slate });
     pg.text(`${m.f.tau0.toFixed(0)} Pa`, px + 14, py + 174, {
+      readout: ["Yield stress τ0", "Fluencia límite τ0"],
       size: 15,
       font: "mono",
       color: m.f.tau0 > 0 ? pal.minium : pal.verdigris,
@@ -846,6 +849,7 @@ function e03(pg) {
     drawPanel(pg, px, py, pw, ph, pg.L("TRANSMISSION", "TRANSMISIÓN"));
 
     pg.text(`${Math.round(st.trans * 100)}%`, px + pw / 2, py + 70, {
+      readout: ["Passes through", "Atraviesa el muro"],
       align: "center",
       size: 26,
       weight: "700",
@@ -859,6 +863,7 @@ function e03(pg) {
     });
 
     pg.text(`${Math.round(st.abs * 100)}%`, px + pw / 2, py + 150, {
+      readout: ["Trapped", "Atrapada"],
       align: "center",
       size: 22,
       weight: "700",
@@ -873,6 +878,7 @@ function e03(pg) {
 
     const dbDrop = -10 * Math.log10(Math.max(0.01, st.trans));
     pg.text(`-${dbDrop.toFixed(1)} dB`, px + pw / 2, py + 216, {
+      readout: ["Level change", "Cambio de nivel"],
       align: "center",
       size: 15,
       weight: "700",
@@ -899,7 +905,7 @@ function e03(pg) {
 // =========================================================================
 function e04(pg) {
   let mode = "counter"; // "parallel" | "counter"
-  let plates = 4;
+  let plates = 5;
   let flowPhase = 0;
 
   const TH_IN = 80;
@@ -1062,8 +1068,8 @@ function e04(pg) {
       pg.text(`${pg.L("Cold", "Frío")} ${TC_IN}°C`, gx + 20, mapTy(TC_IN) - 4, { size: 10, font: "mono", color: pal.prussian });
       pg.text(`${st.tcOut.toFixed(0)}°C`, gx + gw - 20, mapTy(st.tcOut) + 12, { align: "right", size: 10, font: "mono", color: pal.prussian });
     } else {
-      pg.text(`${pg.L("Cold Out", "Sal. Fría")} ${st.tcOut.toFixed(0)}°C`, gx + 20, mapTy(st.tcOut) + 12, { size: 10, font: "mono", color: pal.prussian });
-      pg.text(`${pg.L("In", "Ent.")} ${TC_IN}°C`, gx + gw - 20, mapTy(TC_IN) - 4, { align: "right", size: 10, font: "mono", color: pal.prussian });
+      pg.text(`${pg.L("Cold Out", "Sal. Fría")} ${st.tcOut.toFixed(0)}°C`, gx + 20, mapTy(st.tcOut) + 26, { size: 10, font: "mono", color: pal.prussian });
+      pg.text(`${pg.L("In", "Ent.")} ${TC_IN}°C`, gx + gw - 20, mapTy(TC_IN) + 14, { align: "right", size: 10, font: "mono", color: pal.prussian });
     }
 
     // Right thermometer panel (x: 530..726)
@@ -1086,7 +1092,7 @@ function e04(pg) {
       pg.roundRect(bx, by, 24, bh, 6, pal.deep, pal.ruleStrong, 1);
       const fh = Math.max(6, ((b.val - 5) / 85) * bh);
       pg.roundRect(bx, by + bh - fh, 24, fh, 6, b.col);
-      pg.text(`${b.val.toFixed(0)}°`, bx + 12, by - 8, { align: "center", size: 11, font: "mono", color: b.col });
+      pg.text(`${b.val.toFixed(0)}°`, bx + 12, by - 8, { readout: [null, ["Hot side out", "Salida caliente"], null, ["Cold side out", "Salida fría"]][idx], align: "center", size: 11, font: "mono", color: b.col });
       pg.text(pg.L(b.lblEn, b.lblEs), bx + 12, by + bh + 15, { align: "center", size: 9, color: pal.slate });
     });
 
@@ -1111,35 +1117,65 @@ function e04(pg) {
 // E.05: Build-a-Tower on Wet Clay vs Deep Piles
 // =========================================================================
 function e05(pg) {
+  const STORY_STEPS = [2, 3, 5];
+  const TIME_STEPS_YR = [0.45, 3.6, 10.8];
   let foundation = "shallow"; // "shallow" | "piles"
-  let stories = 3;
-  let consolT = 0.2; // 0..1 drainage fraction
-  let targetT = 0.2;
+  let storyIdx = 1; // 3 stories -> 120 kPa default
+  let timeIdx = 0; // starts early (0.45 yr) so Advance Time reaches 3.6 yr default
+  let timeYr = TIME_STEPS_YR[0];
+  let targetYr = TIME_STEPS_YR[0];
   let advancing = false;
 
+  function evalE05Model(storiesCount, tYr) {
+    const dq = storiesCount * 40.0;
+    const cv = 3.2;
+    const hDr = 6.0;
+    const tv = (cv * tYr) / (hDr * hDr);
+    const uRaw = tv <= 0.286
+      ? Math.sqrt((4.0 * tv) / Math.PI)
+      : 1.0 - (8.0 / (Math.PI * Math.PI)) * Math.exp((-Math.PI * Math.PI * tv) / 4.0);
+    const uAvg = Math.max(0.05, Math.min(0.995, uRaw));
+    const clayScMm = (dq / 120.0) * 66.7 * uAvg;
+    const poreKpa = dq * (1.0 - uAvg);
+    const ru = Math.min(0.98, poreKpa / 200.0);
+    const qUltKn = Math.max(650.0, 2380.0 * (1.0 - 0.65 * ru) + 1980.0 * (1.0 - 0.35 * ru));
+    const pDesignKn = 1400.0 + 1.25 * dq;
+    const fs = qUltKn / pDesignKn;
+    return {
+      stories: storiesCount,
+      loadKpa: dq,
+      tYr,
+      uAvg,
+      clayScMm,
+      poreKpa,
+      ru,
+      qUltKn: Math.round(qUltKn),
+      fs,
+    };
+  }
+
   function stats() {
-    const loadKpa = stories * 32;
-    const settleMm = foundation === "piles" ? stories * 1.6 : stories * 38 * consolT;
-    const poreKpa = foundation === "piles" ? 0 : loadKpa * (1 - consolT);
-    return { loadKpa, settleMm, poreKpa };
+    return evalE05Model(STORY_STEPS[storyIdx], timeYr);
   }
 
   function syncInsight() {
     const st = stats();
+    const uPct = (st.uAvg * 100).toFixed(1);
+    const tStr = st.tYr.toFixed(st.tYr < 1 ? 2 : 1);
     if (foundation === "piles") {
       pg.setInsight(
-        `Deep piles carry the ${stories}-story tower (${st.loadKpa} kPa) straight through wet clay into solid bedrock — settlement stays tiny (${st.settleMm.toFixed(1)} mm).`,
-        `Los pilotes profundos llevan el peso (${st.loadKpa} kPa) hasta la roca firme debajo de la arcilla: el asentamiento es mínimo (${st.settleMm.toFixed(1)} mm).`
+        `Illustrative bored CFA model (${st.stories} stories, ${st.loadKpa} kPa, t = ${tStr} yr): clay still holds Δu = ${st.poreKpa.toFixed(1)} kPa (r_u = ${st.ru.toFixed(2)}), giving Q_ult = ${st.qUltKn.toLocaleString("en-US")} kN (FS = ${st.fs.toFixed(2)}; teaching model, not a site design).`,
+        `Modelo CFA perforado ilustrativo (${st.stories} pisos, ${st.loadKpa} kPa, t = ${tStr} años): la arcilla aún retiene Δu = ${st.poreKpa.toFixed(1)} kPa (r_u = ${st.ru.toFixed(2)}), dando Q_ult = ${st.qUltKn.toLocaleString("en-US")} kN (FS = ${st.fs.toFixed(2)}; no es diseño de sitio).`
       );
-    } else if (consolT < 0.3) {
+    } else if (st.uAvg < 0.35) {
       pg.setInsight(
-        `Right after loading ${stories} stories, trapped pore water holds ${st.poreKpa.toFixed(0)} kPa! Press Advance Time to watch water squeeze out as the clay settles.`,
-        `Recién cargados ${stories} pisos, el agua atrapada en los poros soporta ${st.poreKpa.toFixed(0)} kPa. Pulsa Avanzar Tiempo para verla drenar y hundirse.`
+        `At t = ${tStr} yr (${st.stories} stories, ${st.loadKpa} kPa): trapped pore water still carries Δu = ${st.poreKpa.toFixed(1)} kPa (${uPct}% drained, S_c = ${st.clayScMm.toFixed(1)} mm). Press Advance Time to reach the 3.6-year snapshot.`,
+        `En t = ${tStr} años (${st.stories} pisos, ${st.loadKpa} kPa): el agua de poros aún soporta Δu = ${st.poreKpa.toFixed(1)} kPa (${uPct}% drenado, S_c = ${st.clayScMm.toFixed(1)} mm). Pulsa Avanzar Tiempo para llegar a 3.6 años.`
       );
     } else {
       pg.setInsight(
-        `As water drains out of the wet clay (${Math.round(consolT * 100)}% squeezed), the shallow footing settles ${st.settleMm.toFixed(0)} mm! Switch to Deep Bedrock Piles to bypass the clay.`,
-        `Conforme el agua escapa de la arcilla (${Math.round(consolT * 100)}% drenado), la zapata se hunde ${st.settleMm.toFixed(0)} mm. Activa Pilotes a Roca para evitarlo.`
+        `At t = ${tStr} yr (${uPct}% consolidated): clay settlement reaches S_c = ${st.clayScMm.toFixed(1)} mm with Δu = ${st.poreKpa.toFixed(1)} kPa remaining (illustrative Terzaghi model, not a site design).`,
+        `En t = ${tStr} años (${uPct}% consolidado): el asentamiento en arcilla llega a S_c = ${st.clayScMm.toFixed(1)} mm con Δu = ${st.poreKpa.toFixed(1)} kPa residual (modelo ilustrativo de Terzaghi, no diseño de sitio).`
       );
     }
   }
@@ -1147,8 +1183,8 @@ function e05(pg) {
   pg.addToggleGroup({
     value: foundation,
     options: [
-      { id: "shallow", labelEn: "Shallow Footing", labelEs: "Zapata Superficial" },
-      { id: "piles", labelEn: "Deep Bedrock Piles", labelEs: "Pilotes a Roca" },
+      { id: "shallow", labelEn: "Shallow Mat on Clay", labelEs: "Losa sobre Arcilla" },
+      { id: "piles", labelEn: "Bored CFA Piles (Model)", labelEs: "Pilotes CFA (Modelo)" },
     ],
     onChange: (v) => {
       foundation = v;
@@ -1161,9 +1197,10 @@ function e05(pg) {
     labelEs: "Cargar Edificio",
     accent: true,
     onClick: () => {
-      stories = stories >= 6 ? 2 : stories + 2;
-      consolT = 0.08;
-      targetT = 0.15;
+      storyIdx = (storyIdx + 1) % STORY_STEPS.length;
+      timeIdx = 0;
+      timeYr = TIME_STEPS_YR[0];
+      targetYr = TIME_STEPS_YR[0];
       advancing = false;
       syncInsight();
     },
@@ -1173,17 +1210,12 @@ function e05(pg) {
     labelEn: "Advance Time",
     labelEs: "Avanzar Tiempo",
     onClick: () => {
-      if (pg.reducedMotion()) {
-        consolT = consolT >= 0.95 ? 0.15 : Math.min(1, consolT + 0.35);
-        targetT = consolT;
+      timeIdx = (timeIdx + 1) % TIME_STEPS_YR.length;
+      targetYr = TIME_STEPS_YR[timeIdx];
+      if (pg.reducedMotion() || targetYr <= timeYr) {
+        timeYr = targetYr;
         advancing = false;
       } else {
-        if (targetT >= 0.98) {
-          consolT = 0.05;
-          targetT = 0.5;
-        } else {
-          targetT = Math.min(1, targetT + 0.45);
-        }
         advancing = true;
       }
       syncInsight();
@@ -1196,40 +1228,41 @@ function e05(pg) {
     const pal = pg.pal;
     const c2d = pg.c2d;
     if (advancing && dt > 0) {
-      consolT = Math.min(targetT, consolT + dt * 0.35);
-      if (consolT >= targetT - 0.002) {
-        consolT = targetT;
+      const span = Math.max(1.0, targetYr - timeYr);
+      timeYr = Math.min(targetYr, timeYr + dt * Math.max(3.2, span * 2.2));
+      if (timeYr >= targetYr - 0.02) {
+        timeYr = targetYr;
         advancing = false;
         syncInsight();
       }
     }
 
     const st = stats();
-    const sinkPx = clamp(st.settleMm * 0.24, 0, 52);
+    const stories = st.stories;
+    const sinkPx = foundation === "piles" ? 2 : clamp(st.clayScMm * 0.42, 0, 52);
 
     pg.clear();
     pg.text(
-      pg.L("SOIL CROSS-SECTION · CONSOLIDATION SETTLEMENT", "CORTE DE SUELO · ASENTAMIENTO POR CONSOLIDACIÓN"),
+      pg.L("SOIL CROSS-SECTION · TERZAGHI CONSOLIDATION & CFA MODEL", "CORTE DE SUELO · CONSOLIDACIÓN DE TERZAGHI Y MODELO CFA"),
       42,
       30,
-      { size: 11, weight: "700", color: pal.slate }
+      { size: 11, weight: "700", color: pal.slate, maxWidth: 486 }
     );
 
     const sx = 42;
     const sw = 486;
     const groundY = 178;
     const clayBotY = 304;
-    const rockBotY = 368;
+    const sandBotY = 368;
 
-    // Sky / above ground
-    // Soft clay layer (compresses locally under shallow footing)
+    // Soft clay layer (6–18 m compressible stratum in schematic)
     withAlpha(c2d, 0.26, () => {
       c2d.fillStyle = pal.prussian;
       c2d.fillRect(sx, groundY, sw, clayBotY - groundY);
     });
     pg.line(sx, groundY, sx + sw, groundY, pal.verdigris, 2);
 
-    // Depression dip at surface if shallow footing settled
+    // Depression dip at surface if shallow mat settled
     const cx = sx + sw * 0.5;
     if (foundation === "shallow" && sinkPx > 2) {
       c2d.save();
@@ -1242,20 +1275,26 @@ function e05(pg) {
       c2d.restore();
     }
 
-    // Bedrock layer
-    pg.roundRect(sx, clayBotY, sw, rockBotY - clayBotY, 4, pal.deep, pal.ruleStrong, 1.5);
+    // Assumed dense bearing sand stratum (18–24 m, matching Plate E.05-A & Gavin et al. 2009)
+    pg.roundRect(sx, clayBotY, sw, sandBotY - clayBotY, 4, pal.deep, pal.ruleStrong, 1.5);
     for (let rx = sx + 22; rx < sx + sw - 16; rx += 32) {
       pg.line(rx, clayBotY + 12, rx + 12, clayBotY + 42, pal.ruleStrong, 1.5);
     }
-    pg.text(pg.L("HARD BEDROCK", "ROCA FIRME"), sx + 16, clayBotY + 38, { size: 11, weight: "700", color: pal.slate });
-    pg.text(pg.L("SOFT WET CLAY", "ARCILLA BLANDA SATURADA"), sx + 16, clayBotY - 14, {
+    pg.text(
+      pg.L("ASSUMED BEARING SAND (18–24 m)", "ARENA PORTANTE ASUMIDA (18–24 m)"),
+      sx + 16,
+      clayBotY + 38,
+      { size: 11, weight: "700", color: pal.slate, maxWidth: sw - 32 }
+    );
+    pg.text(pg.L("SATURATED CLAY (H_dr = 6 m)", "ARCILLA SATURADA (H_dr = 6 m)"), sx + 16, clayBotY - 14, {
       size: 11,
       weight: "700",
       color: pal.prussian,
+      maxWidth: sw - 32,
     });
 
-    // Squeezing pore-water arrows rising out of clay
-    if (foundation === "shallow" && consolT > 0.05) {
+    // Pore-water drainage arrows stay active in clay while excess Δu dissipates
+    if (st.poreKpa > 3.0) {
       const flowActivity = advancing ? 1 : 0.6;
       for (let i = -2; i <= 2; i++) {
         if (i === 0) continue;
@@ -1269,7 +1308,7 @@ function e05(pg) {
       }
     }
 
-    // Foundation (Shallow Footing vs Deep Piles)
+    // Foundation (Shallow Mat vs Bored Grouted CFA Piles)
     const footY = groundY + sinkPx;
     if (foundation === "piles") {
       pg.roundRect(cx - 54, footY + 12, 16, clayBotY - footY + 18, 3, pal.graphite, pal.ink, 1.4);
@@ -1292,47 +1331,70 @@ function e05(pg) {
     // Original ground reference line
     pg.line(cx - 95, groundY, cx + 95, groundY, pal.minium, 1.5, [5, 4]);
 
-    // Right readout panel
+    // Right readout panel (pw = 182 -> maxWidth = 154)
     const px = 548;
     const py = 46;
     const pw = 182;
     const ph = 322;
-    drawPanel(pg, px, py, pw, ph, pg.L("CONSOLIDATION", "CONSOLIDACIÓN"));
+    const innerW = pw - 28;
+    drawPanel(pg, px, py, pw, ph, pg.L("TERZAGHI MODEL", "MODELO TERZAGHI"));
 
-    pg.text(pg.L("Floors / Load", "Pisos / Carga"), px + 14, py + 54, { size: 10, color: pal.slate });
-    pg.text(`${stories} (${st.loadKpa} kPa)`, px + 14, py + 72, { size: 14, font: "mono", color: pal.ink });
+    pg.text(pg.L("Floors / Surcharge", "Pisos / Sobrecarga"), px + 14, py + 52, { size: 10, color: pal.slate, maxWidth: innerW });
+    pg.text(`${stories} (${st.loadKpa.toFixed(0)} kPa)`, px + 14, py + 70, { size: 13, font: "mono", color: pal.ink, maxWidth: innerW });
 
-    pg.text(pg.L("Drainage Progress", "Drenaje de poros"), px + 14, py + 106, { size: 10, color: pal.slate });
+    pg.text(pg.L("Time · U_avg", "Tiempo · U_avg"), px + 14, py + 102, { size: 10, color: pal.slate, maxWidth: innerW });
     pg.text(
-      foundation === "piles" ? pg.L("Bypassed", "Evitada") : `${Math.round(consolT * 100)}%`,
+      `${st.tYr.toFixed(st.tYr < 1 ? 2 : 1)} ${pg.L("yr", "a")} · ${(st.uAvg * 100).toFixed(1)}%`,
       px + 14,
-      py + 124,
-      { size: 15, font: "mono", color: foundation === "piles" ? pal.verdigris : pal.prussian }
+      py + 120,
+      { size: 13, font: "mono", color: pal.prussian, maxWidth: innerW }
     );
 
-    pg.text(pg.L("Pore Pressure u", "Presión de poro u"), px + 14, py + 158, { size: 10, color: pal.slate });
-    pg.text(`${st.poreKpa.toFixed(0)} kPa`, px + 14, py + 176, { size: 14, font: "mono", color: pal.sienna });
-
-    pg.text(pg.L("Settlement", "Asentamiento"), px + 14, py + 210, { size: 10, color: pal.slate });
-    pg.text(`${st.settleMm.toFixed(1)} mm`, px + 14, py + 230, {
-      size: 18,
-      weight: "700",
+    pg.text(pg.L("Excess Δu (r_u)", "Exceso Δu (r_u)"), px + 14, py + 152, { size: 10, color: pal.slate, maxWidth: innerW });
+    pg.text(`${st.poreKpa.toFixed(1)} kPa (${st.ru.toFixed(2)})`, px + 14, py + 170, {
+      readout: ["Pore pressure u", "Presión de poro u"],
+      size: 13,
       font: "mono",
-      color: st.settleMm > 45 ? pal.minium : pal.verdigris,
+      color: pal.sienna,
+      maxWidth: innerW,
     });
 
+    if (foundation === "piles") {
+      pg.text(pg.L("CFA Q_ult (Model FS)", "CFA Q_ult (FS mod.)"), px + 14, py + 204, { size: 10, color: pal.slate, maxWidth: innerW });
+      pg.text(`${st.qUltKn.toLocaleString("en-US")} kN (${st.fs.toFixed(2)})`, px + 14, py + 224, {
+        readout: ["CFA capacity", "Capacidad CFA"],
+        size: 14,
+        weight: "700",
+        font: "mono",
+        color: st.fs < 2.0 || st.ru >= 0.7 ? pal.minium : pal.verdigris,
+        maxWidth: innerW,
+      });
+    } else {
+      pg.text(pg.L("Clay Settlement S_c", "Asentamiento S_c"), px + 14, py + 204, { size: 10, color: pal.slate, maxWidth: innerW });
+      pg.text(`${st.clayScMm.toFixed(1)} mm`, px + 14, py + 224, {
+        readout: ["Settlement", "Asentamiento"],
+        size: 16,
+        weight: "700",
+        font: "mono",
+        color: st.clayScMm > 45 ? pal.minium : pal.verdigris,
+        maxWidth: innerW,
+      });
+    }
+
+    const alertActive = st.fs < 2.0 || st.ru >= 0.7;
+    const drainedPctInt = Math.round(st.uAvg * 100);
     pg.pill(
       foundation === "piles"
-        ? pg.L("FOUNDED ON ROCK", "ANCLADO EN ROCA")
-        : st.settleMm > 45
-        ? pg.L("CLAY SQUEEZED", "ARCILLA EXPRIMIDA")
-        : pg.L("DRAINING CLAY", "ARCILLA DRENANDO"),
+        ? (alertActive ? pg.L("MODEL FS < 2.0", "FS MOD. < 2.0") : pg.L("BORED CFA MODEL", "MODELO CFA"))
+        : st.uAvg > 0.85
+        ? `${drainedPctInt}% ${pg.L("DRAINED", "DRENADO")}`
+        : pg.L("DRAINING CLAY", "DRENANDO"),
       px + pw / 2,
       py + 286,
       {
         align: "center",
-        fill: foundation === "piles" ? pal.verdigris : st.settleMm > 45 ? pal.minium : pal.sienna,
-        stroke: foundation === "piles" ? pal.verdigris : st.settleMm > 45 ? pal.minium : pal.sienna,
+        fill: foundation === "piles" ? (alertActive ? pal.minium : pal.verdigris) : st.clayScMm > 45 ? pal.minium : pal.sienna,
+        stroke: foundation === "piles" ? (alertActive ? pal.minium : pal.verdigris) : st.clayScMm > 45 ? pal.minium : pal.sienna,
         color: pal.card,
       }
     );
@@ -1368,13 +1430,23 @@ function e06(pg) {
     syncInsight();
   }
 
+  function evalE06Model(sds) {
+    const tFixed = 0.65;
+    const tM = 2.85;
+    const bM = 1.54; // piecewise-linear table value at beta_eff = 22%
+    const sd1 = 0.60 * sds;
+    const saFixed = sd1 / tFixed;
+    const csIso = sd1 / (tM * bM);
+    const dmMm = (9810.0 * sd1 * tM) / (4.0 * Math.PI * Math.PI * bM);
+    return { saFixed, csIso, dmMm };
+  }
+
   function syncInsight() {
     const g = INTENSITIES[level].g;
-    const fixDriftMm = Math.round(g * 165);
-    const isoDriftMm = Math.round(g * 22);
+    const m = evalE06Model(g);
     pg.setInsight(
-      `At ${g.toFixed(2)}g: Fixed-base hospital whips (~${fixDriftMm} mm peak roof drift, ~2.1× floor acceleration) while Base-Isolated hospital glides softly on lead-rubber bearings (~${isoDriftMm} mm peak drift).`,
-      `A ${g.toFixed(2)}g: El hospital de base fija se azota (~${fixDriftMm} mm de deriva pico), mientras el hospital con aislamiento sísmico se desliza con calma (~${isoDriftMm} mm pico).`
+      `Model at S_DS = ${g.toFixed(2)} g (β_eff = 22%, B_M = 1.54): fixed-base S_a = ${m.saFixed.toFixed(2)} g vs isolated base shear C_s = ${m.csIso.toFixed(3)} with isolator shift D_M = ${m.dmMm.toFixed(0)} mm (assumed 400 mm moat; explanation, not a design method or code check).`,
+      `Modelo a S_DS = ${g.toFixed(2)} g (β_eff = 22%, B_M = 1.54): S_a base fija = ${m.saFixed.toFixed(2)} g frente a cortante aislado C_s = ${m.csIso.toFixed(3)} y desplazamiento D_M = ${m.dmMm.toFixed(0)} mm (fosa asumida de 400 mm; explicación, no es un método de diseño ni verificación normativa).`
     );
   }
 
@@ -1540,17 +1612,24 @@ function e06(pg) {
         54,
         { align: "center", size: 13, weight: "700", color: pal.ink }
       );
-      const fixedStress = Math.abs(topDrift * 4.8) > 28;
+      const modelVals = evalE06Model(g);
       pg.pill(
         isolated
-          ? pg.L(`DRIFT: ${Math.abs(topDrift * 4).toFixed(0)} mm · CALM`, `DERIVA: ${Math.abs(topDrift * 4).toFixed(0)} mm · CALMA`)
+          ? pg.L(
+              `C_s = ${modelVals.csIso.toFixed(3)} · D_M = ${modelVals.dmMm.toFixed(0)} mm (model)`,
+              `C_s = ${modelVals.csIso.toFixed(3)} · D_M = ${modelVals.dmMm.toFixed(0)} mm (modelo)`
+            )
           : pg.L(
-              `DRIFT: ${Math.abs(topDrift * 4.8).toFixed(0)} mm · ${fixedStress ? "HIGH STRESS" : "STEADY"}`,
-              `DERIVA: ${Math.abs(topDrift * 4.8).toFixed(0)} mm · ${fixedStress ? "CRÍTICO" : "ESTABLE"}`
+              `S_a = ${modelVals.saFixed.toFixed(2)} g · T = 0.65 s (model)`,
+              `S_a = ${modelVals.saFixed.toFixed(2)} g · T = 0.65 s (modelo)`
             ),
         cx,
         78,
         {
+          readout: [
+            isolated ? "Isolated model base shear & shift" : "Fixed-base model spectral acceleration",
+            isolated ? "Cortante y desplazamiento del modelo aislado" : "Aceleración espectral del modelo de base fija",
+          ],
           align: "center",
           fill: accentCol,
           stroke: accentCol,
@@ -1595,7 +1674,7 @@ function e06(pg) {
 // =========================================================================
 function e07(pg) {
   let deck = "flat"; // "flat" | "twin"
-  let wind = 52; // m/s
+  let wind = 40; // m/s, steady for the flat deck, as in the article's opening case
   let tPhase = 0;
 
   function stats() {
@@ -1609,13 +1688,13 @@ function e07(pg) {
     const st = stats();
     if (st.flutter) {
       pg.setInsight(
-        `Flutter onset! At ${wind} m/s (above ${st.uCrit} m/s limit), the ${deck === "flat" ? "flat bluff deck" : "twin-box deck"} traps shedding eddies that twist and heave in coupled resonance.`,
-        `¡Flameo aerodinámico! A ${wind} m/s (sobre el límite de ${st.uCrit} m/s), los vórtices acoplados retuercen y levantan el tablero.`
+        `Flutter onset! At ${wind} m/s (above this toy's ${st.uCrit} m/s limit; the article's model deck uses 76.4 m/s), each twist of the ${deck === "flat" ? "flat deck" : "twin-box deck"} changes the wind's push in a way that feeds the next twist. The deck drives itself; no outside rhythm is needed.`,
+        `¡Flameo aerodinámico! A ${wind} m/s (sobre el límite de ${st.uCrit} m/s de este juguete; el tablero modelo del artículo usa 76.4 m/s), cada giro del ${deck === "flat" ? "tablero plano" : "tablero de cajones gemelos"} cambia el empuje del viento y alimenta el siguiente giro. El tablero se impulsa solo, sin un ritmo externo.`
       );
     } else {
       pg.setInsight(
-        `Steady crossing at ${wind} m/s (critical threshold: ${st.uCrit} m/s). ${deck === "twin" ? "The center gap bleeds wind pressure between the two streamlined boxes." : "Raise wind past 46 m/s to trigger flat-deck flutter."}`,
-        `Cruce estable a ${wind} m/s (límite crítico: ${st.uCrit} m/s). ${deck === "twin" ? "La ranura central deja escapar la presión entre los cajones gemelos." : "Sube el viento sobre 46 m/s para detonar el flameo."}`
+        `Steady crossing at ${wind} m/s (this toy's limit: ${st.uCrit} m/s). ${deck === "twin" ? "The center gap bleeds wind pressure between the two streamlined boxes." : "Raise wind past 46 m/s to trigger flat-deck flutter."}`,
+        `Cruce estable a ${wind} m/s (límite de este juguete: ${st.uCrit} m/s). ${deck === "twin" ? "La ranura central deja escapar la presión entre los cajones gemelos." : "Sube el viento sobre 46 m/s para detonar el flameo."}`
       );
     }
   }
@@ -1781,6 +1860,7 @@ function e07(pg) {
 
     pg.text(pg.L("Deck Twist", "Giro Torsional"), px + 14, py + 164, { size: 10, color: pal.slate });
     pg.text(`${Math.abs((twist * 180) / Math.PI).toFixed(1)}°`, px + 14, py + 184, {
+      readout: ["Deck twist", "Giro del tablero"],
       size: 16,
       font: "mono",
       color: st.flutter ? pal.minium : pal.verdigris,
@@ -1817,24 +1897,30 @@ function e08(pg) {
   let spin = 0;
 
   function stats() {
-    const vl = faceMode === "balanced" ? 0.6 : 3.6;
-    const sMaxMm = vl * 12.5; // ~7.5 mm balanced vs ~45 mm too low
-    const sMaxPx = vl * 6.5; // exaggerated visual street dip
-    const slopeInv = Math.round(12000 / Math.max(1, sMaxMm));
+    const vl = faceMode === "balanced" ? 0.75 : 2.00;
+    const dTun = 9.8;
+    const iTrough = 12.0;
+    const vs = (vl / 100.0) * (Math.PI * dTun * dTun) / 4.0;
+    const sMaxM = vs / (Math.sqrt(2.0 * Math.PI) * iTrough);
+    const sMaxMm = sMaxM * 1000.0; // 18.8 mm at 0.75% vs 50.2 mm at 2.00%
+    const sMaxPx = vl * 11.5; // exaggerated longitudinal centerline elevation dip
+    const invBeta = iTrough / (Math.exp(-0.5) * sMaxM);
+    const slopeInv = Math.round(invBeta / 10.0) * 10; // 1,050 vs 390
     return { vl, sMaxMm, sMaxPx, slopeInv };
   }
 
   function syncInsight() {
     const st = stats();
+    const slopeTxt = st.slopeInv.toLocaleString("en-US");
     if (faceMode === "balanced") {
       pg.setInsight(
-        `Balanced face pressure holds soil loss to ${st.vl}%: peak street dip is only ${st.sMaxMm.toFixed(1)} mm (slope 1/${st.slopeInv}), leaving homes undisturbed above.`,
-        `La presión equilibrada limita la pérdida de suelo al ${st.vl}%: el hundimiento máximo de la calle es solo ${st.sMaxMm.toFixed(1)} mm y las casas quedan firmes.`
+        `Assumed balanced pressure (V_L = ${st.vl.toFixed(2)}%): schematic trailing dip reaches ${st.sMaxMm.toFixed(1)} mm behind the shield (transverse Peck–Mair slope 1/${slopeTxt} ≤ 1/500 model limit).`,
+        `Presión equilibrada supuesta (V_L = ${st.vl.toFixed(2)}%): el descenso esquemático llega a ${st.sMaxMm.toFixed(1)} mm tras el escudo (pendiente transversal 1/${slopeTxt} ≤ 1/500 del modelo).`
       );
     } else {
       pg.setInsight(
-        `Face pressure too low! Soil caves inward (${st.vl}% volume loss), carving a ${st.sMaxMm.toFixed(0)} mm Peck-Mair Gaussian dip across the street and tilting homes overhead.`,
-        `¡Presión muy baja! El suelo cede hacia el escudo (${st.vl}% de pérdida), abriendo una cubeta gaussiana de ${st.sMaxMm.toFixed(0)} mm que inclina las casas arriba.`
+        `Low face pressure (V_L = ${st.vl.toFixed(2)}%): schematic trailing dip reaches ${st.sMaxMm.toFixed(1)} mm behind the shield and transverse Peck–Mair slope steepens to 1/${slopeTxt} (> 1/500 model limit).`,
+        `Presión baja (V_L = ${st.vl.toFixed(2)}%): el descenso esquemático llega a ${st.sMaxMm.toFixed(1)} mm tras el escudo y la pendiente transversal sube a 1/${slopeTxt} (> 1/500 del modelo).`
       );
     }
   }
@@ -2002,11 +2088,13 @@ function e08(pg) {
     }
 
     // Footer status strip
+    const slopeLabel = st.slopeInv.toLocaleString("en-US");
     pg.pill(
-      pg.L(`PEAK DIP: ${st.sMaxMm.toFixed(1)} mm (SLOPE 1/${st.slopeInv})`, `HUNDIMIENTO MÁX: ${st.sMaxMm.toFixed(1)} mm (PEND. 1/${st.slopeInv})`),
+      pg.L(`PEAK DIP: ${st.sMaxMm.toFixed(1)} mm (SLOPE 1/${slopeLabel})`, `DESCENSO MÁX: ${st.sMaxMm.toFixed(1)} mm (PEND. 1/${slopeLabel})`),
       220,
       374,
       {
+        readout: ["Peak dip", "Hundimiento máximo"],
         align: "center",
         fill: faceMode === "balanced" ? pal.verdigris : pal.minium,
         stroke: faceMode === "balanced" ? pal.verdigris : pal.minium,
@@ -2014,7 +2102,9 @@ function e08(pg) {
       }
     );
     pg.pill(
-      faceMode === "balanced" ? pg.L("FACE BALANCED · SAFE", "FRENTE EQUILIBRADO") : pg.L("GROUND LOSS · TROUGH DEEPENING", "PÉRDIDA DE SUELO · ASENTAMIENTO"),
+      faceMode === "balanced"
+        ? pg.L("WITHIN MODEL (β ≤ 1/500)", "DENTRO DEL MODELO (β ≤ 1/500)")
+        : pg.L("OUTSIDE MODEL (β > 1/500)", "FUERA DEL MODELO (β > 1/500)"),
       560,
       374,
       {
@@ -2691,6 +2781,7 @@ function e11(pg) {
     drawPanel(pg, px, py, pw, ph, pg.L("BONE EFFICIENCY", "EFICIENCIA ÓSEA"));
 
     pg.text(`${st.vol}%`, px + pw / 2, py + 76, {
+      readout: ["Concrete remaining", "Material restante"],
       align: "center",
       size: 28,
       weight: "700",
@@ -2700,6 +2791,7 @@ function e11(pg) {
     pg.text(pg.L("CONCRETE REMAINING", "MATERIAL RESTANTE"), px + pw / 2, py + 98, { align: "center", size: 10, color: pal.slate });
 
     pg.text(`-${100 - st.vol}%`, px + pw / 2, py + 154, {
+      readout: ["Mass and carbon", "Masa y CO2"],
       align: "center",
       size: 22,
       weight: "700",
@@ -3106,28 +3198,53 @@ function e14(pg) {
   let weather = "damp"; // "dry" | "damp" | "monsoon"
   let slideOffset = 0;
 
+  // Closed-form E.14 model presets matching verify_e14_unsaturated_suction.py (z = 2.0 m):
+  // dry: clean sand (psi = 40.0 kPa, beta = 36.0 deg, alpha_vG = 0.145, n = 2.68, gamma = 18.0, c' = 0.0, phi' = 32.0 deg) -> S_e = 0.052, sigma^s = -2.08 kPa, FS = 0.936
+  // damp: silty loam (psi = 24.0 kPa, beta = 34.0 deg, alpha_vG = 0.02, n = 1.60, gamma = 19.0, c' = 2.0, phi' = 28.0 deg) -> S_e = 0.904, sigma^s = -21.69 kPa, FS = 1.557
+  // monsoon: silty loam storm wetting (psi = 2.0 kPa, beta = 34.0 deg, same silty-loam parameters) -> S_e = 0.998, sigma^s = -2.00 kPa, FS = 0.962
+  function evalPreset(cfg) {
+    const m = 1.0 - 1.0 / cfg.n;
+    const se = cfg.psi <= 0.0 ? 1.0 : Math.pow(1.0 + Math.pow(cfg.alpha * cfg.psi, cfg.n), -m);
+    const sigmaS = cfg.psi <= 0.0 ? 0.0 : -se * cfg.psi;
+    const bRad = (cfg.beta * Math.PI) / 180.0;
+    const pRad = (cfg.phi * Math.PI) / 180.0;
+    const denom = cfg.gamma * 2.0 * Math.sin(bRad) * Math.cos(bRad);
+    const fs = Math.tan(pRad) / Math.tan(bRad) + (cfg.c - sigmaS * Math.tan(pRad)) / denom;
+    return {
+      ...cfg,
+      se,
+      sigmaS,
+      sigmaText: Math.abs(sigmaS) < 0.005 ? "0.00" : sigmaS.toFixed(2).replace("-", "−"),
+      fs,
+    };
+  }
+
+  const PRESETS = {
+    dry: evalPreset({ psi: 40.0, beta: 36.0, alpha: 0.145, n: 2.68, gamma: 18.0, c: 0.0, phi: 32.0, labelEn: "DRY RAVELING", labelEs: "DESGRANADO" }),
+    damp: evalPreset({ psi: 24.0, beta: 34.0, alpha: 0.02, n: 1.60, gamma: 19.0, c: 2.0, phi: 28.0, labelEn: "CAPILLARY HOLD", labelEs: "SUCCIÓN CAPILAR" }),
+    monsoon: evalPreset({ psi: 2.0, beta: 34.0, alpha: 0.02, n: 1.60, gamma: 19.0, c: 2.0, phi: 28.0, labelEn: "SLOPE SLIP", labelEs: "DESLIZAMIENTO" }),
+  };
+
   function stats() {
-    if (weather === "dry") return { fs: 0.88, suction: 0, sat: 0.05, labelEn: "RAVELING", labelEs: "DESGRANADO" };
-    if (weather === "damp") return { fs: 1.48, suction: 16.5, sat: 0.42, labelEn: "CAPILLARY GLUE", labelEs: "SUCCIÓN CAPILAR" };
-    return { fs: 0.78, suction: 0, sat: 0.98, labelEn: "LANDSLIDE!", labelEs: "¡DESLIZAMIENTO!" };
+    return PRESETS[weather];
   }
 
   function syncInsight() {
     const st = stats();
     if (weather === "dry") {
       pg.setInsight(
-        `Dry sand has zero water-bridge suction (FS = ${st.fs.toFixed(2)}): steep grains roll downhill without capillary glue.`,
-        `La arena seca no tiene puentes de agua (FS = ${st.fs.toFixed(2)}): los granos sueltos ruedan ladera abajo sin succión capilar.`
+        `Dry clean sand (ψ = ${st.psi.toFixed(1)} kPa at 36°): water bridges snap (S_e = ${st.se.toFixed(3)}, σ^s = ${st.sigmaText} kPa), leaving model FS = ${st.fs.toFixed(3)} (< 1.0).`,
+        `Arena limpia seca (ψ = ${st.psi.toFixed(1)} kPa a 36°): los puentes se rompen (S_e = ${st.se.toFixed(3)}, σ^s = ${st.sigmaText} kPa) y el FS del modelo cae a ${st.fs.toFixed(3)} (< 1.0).`
       );
     } else if (weather === "damp") {
       pg.setInsight(
-        `Gentle dampness forms concave water menisci between sand grains (${st.suction} kPa suction, FS = ${st.fs.toFixed(2)}) — pulling the slope tightly together like glue!`,
-        `La humedad suave forma meniscos de agua entre granos (${st.suction} kPa de succión, FS = ${st.fs.toFixed(2)}): actúan como pegamento capilar.`
+        `Damp silty loam (ψ = ${st.psi.toFixed(1)} kPa at 34°): concave menisci hold S_e = ${st.se.toFixed(3)} and σ^s = ${st.sigmaText} kPa, giving model FS = ${st.fs.toFixed(3)} (explanatory, not for design).`,
+        `Franco limoso húmedo (ψ = ${st.psi.toFixed(1)} kPa a 34°): los meniscos sostienen S_e = ${st.se.toFixed(3)} y σ^s = ${st.sigmaText} kPa, con FS = ${st.fs.toFixed(3)} (modelo explicativo).`
       );
     } else {
       pg.setInsight(
-        `Monsoon rain fills every air pore, destroying capillary glue (FS = ${st.fs.toFixed(2)}) — the saturated hillside slides down along the slip arc!`,
-        `La lluvia monzónica llena cada poro y borra el pegamento capilar (FS = ${st.fs.toFixed(2)}): la ladera saturada se desliza por el arco de falla.`
+        `Storm wetting in silty loam (ψ = ${st.psi.toFixed(1)} kPa at 34°): σ^s weakens to ${st.sigmaText} kPa and model FS drops to ${st.fs.toFixed(3)} (< 1.0) while pores remain unsaturated.`,
+        `Humedecimiento por lluvia en franco limoso (ψ = ${st.psi.toFixed(1)} kPa a 34°): σ^s baja a ${st.sigmaText} kPa y el FS cae a ${st.fs.toFixed(3)} (< 1.0) aún sin saturarse.`
       );
     }
   }
@@ -3265,17 +3382,19 @@ function e14(pg) {
     }
 
     // Right bottom: Stability FS panel (y: 226..370)
-    drawPanel(pg, 512, 226, 214, 144, pg.L("SLOPE STABILITY", "ESTABILIDAD"));
-    pg.text(`FS = ${st.fs.toFixed(2)}`, 619, 286, {
+    drawPanel(pg, 512, 226, 214, 144, pg.L("SLOPE STABILITY (MODEL)", "ESTABILIDAD (MODELO)"));
+    pg.text(`FS = ${st.fs.toFixed(3)}`, 619, 286, {
+      readout: true,
       align: "center",
       size: 24,
       weight: "700",
       font: "mono",
       color: st.fs >= 1 ? pal.verdigris : pal.minium,
     });
-    pg.text(pg.L(`Suction: ${st.suction} kPa`, `Succión: ${st.suction} kPa`), 619, 308, {
+    pg.text(pg.L(`ψ = ${st.psi.toFixed(0)} kPa · σ^s = ${st.sigmaText} kPa`, `ψ = ${st.psi.toFixed(0)} kPa · σ^s = ${st.sigmaText} kPa`), 619, 308, {
+      readout: true,
       align: "center",
-      size: 11,
+      size: 10.5,
       font: "mono",
       color: pal.slate,
     });
@@ -3432,6 +3551,7 @@ function e15(pg) {
         b.cx,
         baseLineY + 62,
         {
+          readout: [b.en, b.es],
           align: "center",
           fill: broken ? pal.minium : pal.verdigris,
           stroke: broken ? pal.minium : pal.verdigris,
@@ -3642,6 +3762,7 @@ function e16(pg) {
     pg.text(pg.L("PIT DEPTH", "PROFUNDIDAD"), px + pw / 2, py + 98, { align: "center", size: 10, color: pal.slate });
 
     pg.text(pg.L(`Shape factor: ${st.shapeMult.toFixed(2)}×`, `Factor forma: ${st.shapeMult.toFixed(2)}×`), px + 14, py + 150, {
+      readout: true,
       size: 11,
       font: "mono",
       color: pal.graphite,
@@ -3900,6 +4021,13 @@ function e17(pg) {
 // =========================================================================
 // E.18: Stretch the radiator; the water cools and the electricity falls toward a fixed floor
 // =========================================================================
+/** Electricity for 10 units of heat (room 20 °C, air 5 °C) with the losses still present: "water" (45 °C), "machine" (half of ideal), "gaps" (2 K and 6 K). */
+export function heatPumpUnits(present) {
+  const hot = (present.includes("water") ? 45 : 20) + 273.15 + (present.includes("gaps") ? 2 : 0);
+  const cold = 278.15 - (present.includes("gaps") ? 6 : 0);
+  return (10 * (hot - cold)) / hot / (present.includes("machine") ? 0.5 : 1);
+}
+
 function e18(pg) {
   const OUTDOOR = 5;
   const ROOM = 20;
@@ -3935,7 +4063,7 @@ function e18(pg) {
     }
   }
 
-  pg.addToggleGroup({
+  const machineToggle = pg.addToggleGroup({
     value: machine,
     options: [
       { id: "typical", labelEn: "Typical Machine", labelEs: "Máquina Típica" },
@@ -3943,10 +4071,11 @@ function e18(pg) {
     ],
     onChange: (v) => {
       machine = v;
+      ordering = false;
       syncInsight();
     },
   });
-  pg.addRange({
+  const sizeRange = pg.addRange({
     labelEn: "Radiator Size",
     labelEs: "Tamaño del Radiador",
     min: 1,
@@ -3956,10 +4085,117 @@ function e18(pg) {
     formatValue: (v) => `${v}×`,
     onInput: (v) => {
       size = Number(v);
+      ordering = false;
+      syncInsight();
+    },
+  });
+
+  // Second view: remove the three losses in any order and see what each fix saves.
+  const LOSSES = {
+    water: ["Water", "Agua", "Fix the Water", "Arregla el Agua"],
+    machine: ["Machine", "Máquina", "Fix the Machine", "Arregla la Máquina"],
+    gaps: ["Gaps", "Saltos", "Fix the Gaps", "Arregla los Saltos"],
+  };
+  const steps = (list) => list.map((id, i) => {
+    const left = Object.keys(LOSSES).filter((k) => !list.slice(0, i).includes(k));
+    const from = heatPumpUnits(left);
+    const to = heatPumpUnits(left.filter((k) => k !== id));
+    return { id, from, to, saved: from - to };
+  });
+  let ordering = false;
+  let order = [];
+  let lastOrder = null;
+
+  function syncOrder() {
+    const done = steps(order);
+    const now = done[done.length - 1];
+    const [en, es] = now ? LOSSES[now.id] : ["", ""];
+    if (!now) {
+      pg.setInsight("Three losses are waiting. Which one would you fix first?", "Hay tres pérdidas esperando. ¿Cuál arreglarías primero?");
+    } else if (order.length < 3) {
+      pg.setInsight(
+        `${en}: fixing it here saves ${now.saved.toFixed(2)} units and leaves ${now.to.toFixed(2)}. Pick the next one.`,
+        `${es}: arreglar esto aquí ahorra ${now.saved.toFixed(2)} unidades y deja ${now.to.toFixed(2)}. Elige la siguiente.`
+      );
+    } else {
+      const saved = (list, id) => steps(list).find((s) => s.id === id).saved.toFixed(2);
+      if (lastOrder && lastOrder.join() !== order.join()) {
+        pg.setInsight(
+          `Both orders end at the floor, 0.51. The credit moved: water saved ${saved(order, "water")} this time and ${saved(lastOrder, "water")} last time; the machine, ${saved(order, "machine")} and ${saved(lastOrder, "machine")}.`,
+          `Los dos órdenes terminan en el piso, 0.51. Cambió el mérito: el agua ahorró ${saved(order, "water")} esta vez y ${saved(lastOrder, "water")} la anterior; la máquina, ${saved(order, "machine")} y ${saved(lastOrder, "machine")}.`
+        );
+      } else {
+        pg.setInsight(
+          `All three are fixed and you are at the floor, 0.51. Water saved ${saved(order, "water")} and the machine ${saved(order, "machine")}. Now try another order.`,
+          `Las tres ya están arregladas y llegaste al piso, 0.51. El agua ahorró ${saved(order, "water")} y la máquina ${saved(order, "machine")}. Ahora prueba otro orden.`
+        );
+      }
+    }
+    pg.requestDraw();
+  }
+  /** Repair orders start from a typical machine and the ordinary radiator, so the other two controls go back there. */
+  function startOrdering() {
+    ordering = true;
+    size = 1;
+    sizeRange.setValue(1);
+    machine = "typical";
+    machineToggle.setValue("typical");
+  }
+  function restart() {
+    if (order.length === 3) lastOrder = order;
+    order = [];
+  }
+  Object.keys(LOSSES).forEach((id) => pg.addButton({
+    labelEn: LOSSES[id][2],
+    labelEs: LOSSES[id][3],
+    onClick: () => {
+      startOrdering();
+      if (order.length === 3) restart();
+      if (!order.includes(id)) order = [...order, id];
+      syncOrder();
+    },
+  }));
+  pg.addButton({
+    labelEn: "Start Over",
+    labelEs: "Empezar de Nuevo",
+    onClick: () => {
+      startOrdering();
+      restart();
+      syncOrder();
+    },
+  });
+  pg.addButton({
+    labelEn: "Show the Radiator",
+    labelEs: "Ver el Radiador",
+    onClick: () => {
+      ordering = false;
       syncInsight();
     },
   });
   syncInsight();
+
+  /** One order as a staircase down to the floor: solid is what is left, outlined is what the fix saved. */
+  function drawStairs(list, x0, title) {
+    const pal = pg.pal;
+    const base = 338;
+    const scale = 78;
+    const y = (v) => base - v * scale;
+    pg.text(title, x0, 38, { size: 17, weight: "700", color: pal.ink });
+    const bar = (i, left, label, saved) => {
+      const x = x0 + i * 82;
+      pg.roundRect(x, y(left), 58, left * scale, 3, pal.prussian);
+      if (saved) {
+        pg.roundRect(x, y(left + saved), 58, saved * scale, 3, null, pal.verdigris, 2);
+        pg.text(`−${saved.toFixed(2)}`, x + 29, y(left + saved) - 8, { align: "center", size: 17, weight: "700", font: "mono", color: pal.verdigris });
+      } else {
+        pg.text(left.toFixed(2), x + 29, y(left) - 8, { align: "center", size: 17, weight: "700", font: "mono", color: pal.ink });
+      }
+      pg.text(label, x + 29, base + 22, { align: "center", size: 15, color: pal.ink });
+    };
+    bar(0, heatPumpUnits(Object.keys(LOSSES)), pg.L("Today", "Hoy"), 0);
+    steps(list).forEach((s, i) => bar(i + 1, s.to, pg.L(LOSSES[s.id][0], LOSSES[s.id][1]), s.saved));
+    pg.line(x0 - 8, y(FLOOR), x0 + 314, y(FLOOR), pal.sienna, 2.4, [5, 4]);
+  }
 
   let shownSize = size;
   let shownUnits = unitsAt(size);
@@ -3973,6 +4209,19 @@ function e18(pg) {
     const water = waterAt(shownSize);
     const warmth = clamp((water - ROOM) / 25, 0, 1);
     pg.clear();
+    if (ordering) {
+      pg.setReadout(steps(order).map((s) => [`${LOSSES[s.id][0]} saved`, `${LOSSES[s.id][1]}: ahorro`, s.saved.toFixed(2), "good"]));
+      drawStairs(order, 30, pg.L("This order", "Este orden"));
+      if (lastOrder) drawStairs(lastOrder, 420, pg.L("Your last order", "Tu orden anterior"));
+      else pg.text(pg.L("Your next try will show up here", "Tu siguiente intento saldrá aquí"), 560, 200, { align: "center", size: 15, color: pal.slate });
+      pg.text(pg.L("Dashed line: the least physics allows, 0.51", "Línea punteada: lo mínimo que permite la física, 0.51"), 30, 388, { size: 14, color: pal.slate });
+      return;
+    }
+    pg.setReadout([
+      ["Electricity used", "Electricidad usada", shownUnits.toFixed(2), ""],
+      ["Least physics allows", "Mínimo que permite la física", "0.51", "good"],
+      ["Water", "Agua", `${water.toFixed(0)} °C`, ""],
+    ]);
 
     // Outdoors: the machine and the air it draws on
     pg.text(pg.L("OUTDOORS 5 °C", "AFUERA 5 °C"), 98, 44, { align: "center", size: 12, weight: "700", color: pal.prussian });

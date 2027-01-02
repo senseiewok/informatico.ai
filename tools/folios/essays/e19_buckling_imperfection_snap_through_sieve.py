@@ -649,6 +649,14 @@ ESSAY: dict = {
         "álgebra racional, un solucionador de Newton 2D en el pliegue, una armadura exacta de ángulo finito y 14 "
         "teoremas en Lean 4 Prelude, este ensayo traza tres cribas de estabilidad geométrica que ceden antes de que el material se rompa."
     ),
+    "deck_en": (
+        "An empty soda can will hold your weight until a fingertip dents its side. Slender things often fail by "
+        "losing their shape, long before the material itself gives out."
+    ),
+    "deck_es": (
+        "Una lata vacía de refresco aguanta tu peso hasta que un dedo le abolla el costado. Lo esbelto suele fallar "
+        "por su forma mucho antes de que ceda el material."
+    ),
     "card_dek_en": (
         "Euler 16× boundary span, empirical Rankine–Gordon interaction, Koiter 2/3- and 1/2-power knockdowns, and "
         "shallow-arch snap-through (ΔΠ = 3/4) checked by finite-angle truss geometry, 2D Newton, and 14 Lean 4 theorems."
@@ -671,46 +679,6 @@ ESSAY: dict = {
         "debajo de la línea 1 − ξ. Derecha abajo: carga del arco somero q(u) = u(u − 1)(u − 2) saltando de u_* = 1 − 1/√3 "
         "a u_land = 1 + 2/√3 con liberación sombreada de energía ΔΠ = 3/4."
     ),
-    "predict": {
-        "question_en": (
-            "Before scrolling: suppose a slender bar's material crush strength P_y and its Euler buckling load P_E are "
-            "both equal to 1. Under the empirical Rankine–Gordon interaction rule 1/P_RG = 1/P_y + 1/P_E, what load "
-            "does the blended curve predict?"
-        ),
-        "question_es": (
-            "Antes de bajar: supón que la resistencia al aplastamiento P_y de una barra esbelta y su carga de pandeo "
-            "de Euler P_E valen ambas 1. Bajo la regla empírica de interacción de Rankine–Gordon 1/P_RG = 1/P_y + 1/P_E, "
-            "¿qué carga predice la curva combinada?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "1.0, because both individual limits equal 1 and min(P_y, P_E) = 1.",
-                "es": "1.0, porque ambos límites individuales valen 1 y min(P_y, P_E) = 1.",
-            },
-            {
-                "id": "b",
-                "en": "0.5 (1/2), because reciprocals add: 1/P_RG = 1/1 + 1/1 = 2, cutting the crossover cap in half.",
-                "es": "0.5 (1/2), porque se suman los recíprocos: 1/P_RG = 1/1 + 1/1 = 2, reduciendo el cruce a la mitad.",
-            },
-            {
-                "id": "c",
-                "en": "0.75 (3/4), halfway between the elastic branch and material crush.",
-                "es": "0.75 (3/4), a medio camino entre la rama elástica y el aplastamiento del material.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "Adding reciprocals gives P_RG = (P_y P_E) / (P_y + P_E). When P_y = P_E = 1, P_RG = 1/2 = 0.50—strictly "
-            "half of naive min(P_y, P_E) = 1. Checking crush strength and Euler buckling separately without interaction "
-            "overstates this empirical blended cap by a factor of 2 right at the crossover."
-        ),
-        "explain_es": (
-            "Sumar recíprocos da P_RG = (P_y P_E) / (P_y + P_E). Cuando P_y = P_E = 1, P_RG = 1/2 = 0.50, justo la "
-            "mitad del mínimo ingenuo min(P_y, P_E) = 1. Revisar aplastamiento y pandeo por separado sin interacción "
-            "sobrestima este límite empírico por un factor de 2 justo en el cruce."
-        ),
-    },
     "sections": [
         {
             "id": "sec-question",
@@ -722,17 +690,33 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "Push straight down on a plastic ruler standing on end and it bows sideways while the plastic "
-                        "stays completely intact. Nothing tore or melted; instead, bending became cheaper in energy "
-                        "than staying compressed in a straight line. Linear strength thinking expects load capacity to "
-                        "shrink smoothly with length and gently with small dents. Elastic stability breaks that "
-                        "intuition three ways at once: doubling length quarters buckling load, tiny geometric flaws "
-                        "slash thin-shell capacity by steep fractional powers, and shallow arches snap violently "
+                        "Imagine standing an undamaged empty aluminum soda can on the floor and balancing gently on top "
+                        "of it. Its thin wall spreads the push evenly and holds far more weight than you expect. Now a "
+                        "friend taps one tiny dimple into the side with a fingertip, and the whole cylinder crumples in "
+                        "a heartbeat. The load on the can did not change. So what gave way?"
+                    ),
+                    "es": (
+                        "Imagina que paras una lata vacía e intacta de refresco sobre el piso y te equilibras con "
+                        "cuidado encima. Su pared delgada reparte el empuje y aguanta mucho más peso del que esperas. "
+                        "Ahora alguien le marca una abolladura diminuta en el costado con la yema del dedo, y el "
+                        "cilindro entero se arruga al instante. La carga sobre la lata no cambió. Entonces, ¿qué fue "
+                        "lo que cedió?"
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
+                        "The shape did. Push straight down on a plastic ruler standing on end and it bows sideways "
+                        "while the plastic stays completely intact. Nothing tore or melted. Bending became cheaper in "
+                        "energy than staying compressed in a straight line. Linear strength thinking expects load "
+                        "capacity to shrink smoothly with length and gently with small dents. Elastic stability breaks "
+                        "that intuition three ways at once: doubling length quarters buckling load, tiny geometric "
+                        "flaws slash thin-shell capacity by steep fractional powers, and shallow arches snap violently "
                         "across a dead-load cliff before they ever reach flat."
                     ),
                     "es": (
-                        "Empuja hacia abajo una regla de plástico parada sobre la mesa y verás cómo se arquea hacia un "
-                        "lado mientras el plástico sigue intacto. Nada se rompió ni se fundió: simplemente doblarse "
+                        "Cedió la forma. Empuja hacia abajo una regla de plástico parada sobre la mesa y verás cómo se "
+                        "arquea hacia un lado mientras el plástico sigue intacto. Nada se rompió ni se fundió. Doblarse "
                         "costó menos energía que seguir comprimida en línea recta. La intuición lineal espera que la "
                         "capacidad baje poco a poco con el largo y apenas cambie con abolladuras diminutas. La "
                         "estabilidad elástica rompe esa intuición de tres formas a la vez: duplicar el largo reduce la "
@@ -742,17 +726,17 @@ ESSAY: dict = {
                 },
                 {
                     "type": "bridge",
-                    "kicker_en": "In Plain Words · Explanation, Not a Structural Design Method",
-                    "kicker_es": "En Palabras Simples · Explicación, No Método de Diseño Estructural",
+                    "kicker_en": "In plain words",
+                    "kicker_es": "En palabras sencillas",
                     "paras": [
                         (
-                            "In plain words: a slender piece carrying compression lives under two competing budgets. "
+                            "A slender piece carrying compression lives under two competing budgets. "
                             "One is material strength—how much stress the solid can endure before yielding or crushing. "
                             "The other is geometric stiffness—how strongly its shape resists tipping into a sideways "
                             "or inward fold. Whenever geometry runs out of stiffness first, capacity drops with the "
                             "square of length, becomes hyper-sensitive to tiny dents in curved shells, and can jump "
                             "suddenly from one shape to an inverted one with a burst of released energy.",
-                            "En palabras simples: una pieza esbelta en compresión vive bajo dos presupuestos distintos. "
+                            "Una pieza esbelta en compresión vive bajo dos presupuestos distintos. "
                             "Uno es la resistencia del material, es decir cuánto esfuerzo aguanta antes de fluir o "
                             "aplastarse. El otro es la rigidez geométrica: qué tanto se opone su forma a doblarse hacia "
                             "un lado o hundirse hacia adentro. Cuando la geometría se queda sin rigidez primero, la "
@@ -781,18 +765,14 @@ ESSAY: dict = {
                     "title_es": "Una lata recta aguanta tu peso hasta que un toque con la yema la colapsa",
                     "paras": [
                         (
-                            "Stand an undamaged empty aluminum soda can flat on the floor and balance gently on top: "
-                            "its thin circular wall distributes the push evenly and holds far more weight than you "
-                            "expect. Now have a friend tap one tiny inward dimple into the side wall with a fingertip "
-                            "while you stand there—the whole cylinder crumples in a heartbeat. Flip a curved can bottom "
-                            "or plastic snap-dome lid and press its center down: it pushes back at first, then hits a "
-                            "tipping point before going flat and snaps inside-out with an audible pop.",
-                            "Pon una lata vacía e intacta de refresco sobre el piso y reparte tu peso suavemente "
-                            "encima: su pared cilíndrica delgada reparte el empuje y aguanta mucho más de lo que "
-                            "imaginas. Ahora pide que alguien toque el costado con la yema del dedo para marcar una "
-                            "abolladura diminuta mientras sigues arriba: el cilindro entero se arruga al instante. "
-                            "Presiona el fondo curvo de una tapa o domo plástico hacia adentro: al principio resiste, "
-                            "luego alcanza un punto límite antes de aplanarse y salta al revés con un chasquido.",
+                            "The dimpled can from the opening is the second of this essay's three ideas. For the "
+                            "third, flip a curved can bottom or plastic snap-dome lid and press its center down: it "
+                            "pushes back at first, then hits a tipping point before going flat and snaps inside-out "
+                            "with an audible pop.",
+                            "La lata abollada del inicio es la segunda de las tres ideas de este ensayo. Para la "
+                            "tercera, presiona hacia adentro el fondo curvo de una lata o una tapa de domo plástico: al "
+                            "principio resiste, luego alcanza un punto límite antes de aplanarse y salta al revés con "
+                            "un chasquido.",
                         ),
                         (
                             "Where the picture stops: real aluminum cans dent into multi-lobe diamond buckles, fold "
@@ -1277,7 +1257,7 @@ ESSAY: dict = {
         },
         {
             "id": "ES19-ABBASI2023",
-            "citation": "Abbasi, A., Derveni, F., & Reis, P. M. — Comparing the Buckling Strength of Spherical Shells With Dimpled Versus Bumpy Defects, Journal of Applied Mechanics 90(6), 061007",
+            "citation": "Abbasi, A., Derveni, F., & Reis, P. M. — Comparing the Buckling Strength of Spherical Shells With Dimpled Versus Bumpy Defects, Journal of Applied Mechanics 90(6), 061008",
             "doi": "10.1115/1.4056801",
             "year": 2023,
             "role_en": "Reference comparing buckling knockdown of dimpled versus bumpy defects in 3D spherical shells.",

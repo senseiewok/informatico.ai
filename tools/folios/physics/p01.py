@@ -6,437 +6,593 @@ SLUG = 'p01'
 
 PILLAR = 'physics'
 
-FOLIO = {'category_code': 'P',
- 'colophon': {'benchmarks': 'Cryo-EM 6MSM / 8EIQ · Eyring Rate Theory',
-              'bridge': 'Keizer Fluctuation-Dissipation Matrix ↔ ABC-transporter Allosteric '
-                        'Rescue',
-              'identifier': 'P.01 · Non-Equilibrium Gating',
-              'kernels': 'Keizer FDT · Harada-Sasa · Hill Cycle Diagrams'},
- 'current_edition': 'REV 1.2',
- 'date_published': '2026-11-01',
- 'date_redated': '2026-11-02',
- 'folio_id': 'P.01',
- 'governing_law': 'σ_ij = −k_B (∂²S / ∂α_i ∂α_j)⁻¹ · A_r = k_B T ln(v_r⁺ / v_r⁻)',
- 'governing_law_latex': r"\sigma_{ij} = -k_B \left(\frac{\partial^2 S}{\partial \alpha_i \partial \alpha_j}\right)^{-1}, \\ A_r = k_B T \ln\frac{v_r^+}{v_r^-}",
- 'pillar': 'physics',
- 'primary_kernel': 'tools/physics_kernel.py',
- 'readouts': [{'label': 'Coupling Efficiency', 'value': '0.88 (WT) vs 0.08 (G551D)'},
-              {'label': 'Dissipation-Fluctuation Ratio', 'value': '1.12 (Coupled Cycle)'},
-              {'label': 'Gating Regime', 'value': 'STABLE_COUPLED_CYCLE'},
-              {'label': 'Reference Values', 'value': 'STATED IN ESSAY'}],
- 'revisions': [{'date': '2026-11-02',
-                'edition': 'REV 1.2',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'non-equilibrium covariance positive-definiteness, active '
-                        'dissipation-fluctuation ratio (1.12 <= 2.0), and CSI 11 53 00 / 13 21 00 '
-                        'cryo-EM suite environmental criteria.',
-                'summary': 'REV 1.2 (Redated 2026-11-02): Verified Keizer fluctuation-dissipation '
-                           'matrix (d sigma/dt = M sigma + sigma M^T + Gamma) and Harada-Sasa '
-                           'broken detailed balance bounds against Cryo-EM 8EIQ/6MSM gating '
-                           'kinetics.'},
-               {'date': '2026-11-01',
-                'edition': 'REV 1.1',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'Keizer covariance matrix positive-definiteness, tight ATP-Cl coupling '
-                        '(0.88), and CSI 11 53 00 / 13 21 00 cleanroom spec compliance.',
-                'summary': 'REV 1.1 (Redated 2026-11-01): Added CSI MasterFormat 11 53 00 / 13 21 '
-                           '00 cleanroom cryo-EM structural specification plate and explicit '
-                           'Keizer fluctuation-dissipation covariance coupling proof to ivacaftor '
-                           'allosteric rescue.'},
-               {'date': '2026-11-01',
-                'edition': 'REV 1.0',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'non-equilibrium covariance bounds, positive ATP-Cl coupling (0.88), and '
-                        'uncoupled G551D dissipative trap.',
-                'summary': 'REV 1.0 (Inaugural Edition 2026-11-01): Keizer non-equilibrium '
-                           'fluctuation-dissipation theory and reaction-diffusion non-linear '
-                           'coupling in ABC-transporter gating.'}],
- 'sidenote_1': {'body': 'While traditional pharmacology treats ABC-transporter gating as an '
-                        'on/off equilibrium switch, this folio\'s non-equilibrium model pictures a '
-                        'gating variant such as G551D as a dissipation sink where ATP hydrolysis is '
-                        'poorly coupled to pore work, and a potentiator as restoring that coupling. '
-                        'This is a physical analogy inside the model, not a measured mechanism of '
-                        'ivacaftor.',
-                'kicker': 'SIDENOTE P.01 · TWO-WAY TRANSFER TO ABC-TRANSPORTER MODULATOR THERAPY'},
- 'sidenote_2': {'body': 'Harada and Sasa showed that broken detailed balance in steady-state '
-                        'molecular motors produces an anomalous dissipation Q_hk = gamma integral '
-                        '[v_omega^2 - (2 k_B T / gamma) Re(mu_omega)] d omega / (2 pi) directly '
-                        'proportional to ATP hydrolysis rate.',
-                'kicker': 'SIDENOTE P.01-B · HARADA–SASA VIOLATION OF DETAILED BALANCE (DOI '
-                          '10.1103/PhysRevLett.95.130602)'},
- 'skill': {'description': 'AI-agnostic physical skill for non-equilibrium chemical '
-                          'reaction-diffusion fluctuation covariance, Harada-Sasa dissipation, and '
-                          'Hill cycle diagrams.',
-           'filename': 'keizer-fluctuation-dissipation-SKILL.md',
-           'name': 'keizer-fluctuation-dissipation',
-           'rules': ['Evaluate covariance sigma_ij from second entropy derivatives and linear '
-                     'stability matrix M.',
-                     'Enforce positive coupling efficiency >= 0.75 for functional cyclic '
-                     'transport.',
-                     'Check dissipation-fluctuation ratio <= 2.0 to exclude kinetic traps.']},
- 'sliders': [{'label': 'ATP Chemical Affinity (A_ATP)',
-              'max': 25.0,
-              'min': 0.0,
-              'step': 0.1,
-              'unit': 'kJ/mol',
-              'value': 18.4},
-             {'label': 'Transmembrane Potential (V_m)',
-              'max': 20.0,
-              'min': -60.0,
-              'step': 5.0,
-              'unit': 'mV',
-              'value': -30.0}],
- 'slug': 'p01',
- 'spec_plate': {'body': 'Exact generalized covariance matrix sigma_ij mapping microscopic chemical '
-                        'transition fluxes to macroscopic ion conductance variance, satisfying '
-                        'Onsager-Machlup extremum principles under ISO 14644-1 Class 5 '
-                        'environmental criteria.',
-                'division': 'CSI MASTERFORMAT 11 53 00 / 13 21 00',
-                'meta': 'Keizer JCP 1976 · Csanady JGP 2006 · Cryo-EM PDB 6MSM / 8EIQ · ISO '
-                        '14644-1 Class 5',
-                'title': 'Cryo-EM Structural Suite & High-Precision Microcalorimetry Enclosure'},
- 'status_badge': 'REDATED REV 1.2',
- 'steps': ['Stage 1 (Uncoupled Kinetic Trap, G551D): Gating cross-covariance sigma_ATP,Cl ≈ 0.05 '
-           'fails to transmit chemical affinity into pore dilation.',
-           'Stage 2 (Fluctuation-Dissipation Coupling): Keizer matrix d sigma/dt = M sigma + sigma '
-           'M^T + Gamma matches forward and backward reaction fluxes.',
-           'Stage 3 (Potentiator Rescue, Model): In the kernel, a potentiator such as ivacaftor lowers activation barrier '
-           'Delta G^‡ and restores the modelled coupling efficiency to 0.84.',
-           'Stage 4 (Stationary NESS Cycle): Bounded dissipation-fluctuation ratio (1.12 <= 2.0) '
-           'maintains stable open-state chloride conduction.'],
- 'subtitle': "How Keizer's non-equilibrium fluctuation theory, Harada-Sasa dissipation, and Hill "
-             'cycle flux diagrams quantify the energetic efficiency of ABC-transporter gating '
-             'cycles and allosteric rescue.',
- 'title': 'Non-Equilibrium Fluctuation-Dissipation Theorems and Allosteric Gating Energetics',
- 'volume': 1,
- 'volume_code': 'VOL. 01',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1088/0034-4885/75/12/126001',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 4173,
-           'supporting': 76,
-           'mentioning': 5055,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 4,173 '
-                      'citing publications (76 supporting, 5,055 mentioning, 0 contrasting) on '
-                      'Seifert stochastic thermodynamics & molecular machines.'}}
+_SCITE = {
+    'doi': '10.1088/0034-4885/75/12/126001',
+    'fetched_on': '2026-11-08',
+    'citing_publications': 4173,
+    'supporting': 76,
+    'mentioning': 5055,
+    'contrasting': 0,
+    'retracted': False,
+    'summary': (
+        'Scite index entry for Seifert 2012 (DOI 10.1088/0034-4885/75/12/126001), '
+        'checked 2026-11-08 [observed: Scite ML citation classification]: 4,173 citing '
+        'publications (76 supporting, 5,055 mentioning, 0 contrasting), 0 retractions.'
+    ),
+}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1088/0034-4885/75/12/126001',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 4173,
-           'supporting': 76,
-           'mentioning': 5055,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 4,173 '
-                      'citing publications (76 supporting, 5,055 mentioning, 0 contrasting) on '
-                      'Seifert stochastic thermodynamics & molecular machines.'},
- 'act1_title': "Act I — From Einstein's Brownian Fluctuations to Keizer–Seifert Non-Equilibrium "
-               'Molecular Machines',
- 'act1_dropcap': 'In the quiet spring of 1905, while reviewing electrical patents at the Swiss '
-                 'Patent Office in Bern, twenty-six-year-old Albert Einstein solved an enigma that '
-                 'had puzzled natural philosophers for nearly a century. In 1827, the Scottish '
-                 'botanist Robert Brown peered through his microscope lens and observed pollen '
-                 'grains suspended in calm water dancing in an endless, frantic tremor. '
-                 'Conventional science viewed the water as a continuous medium, but Einstein '
-                 'realized those erratic jumps were physical collisions from invisible atoms. '
-                 'Thermal jiggling and viscous drag were not separate phenomena; they were twin '
-                 'reflections of the exact same atomic collisions. Decades later, John Johnson and '
-                 'Harry Nyquist detected this identical thermal murmur crackling through '
-                 'electrical circuits, and Lars Onsager established that systems resting near '
-                 'equilibrium exhibit deep time-reversal symmetry. Yet living biological cells '
-                 'present a far deeper mystery: microscopic engines burn chemical fuel '
-                 'specifically to break equilibrium and power unidirectional mechanical cycles.',
- 'act1_plain_bridge': 'Think of an ion channel as a microscopic doorway set into the outer wall of '
-                      'a living cell. In everyday terms, this doorway needs to open and close so '
-                      'vital mineral salts can pass through. The cell operates this gate like a '
-                      'tiny motor that runs on chemical fuel. When the motor burns a fuel packet, '
-                      'that chemical spark must physically pull the door latch open. If the '
-                      'connection holds, salt flows steadily and the cell stays healthy. But if a '
-                      'genetic flaw breaks the linkage between the fuel dock and the latch, the '
-                      'motor spins uselessly. It burns up fuel packets and generates wasted heat, '
-                      'yet the door never swings wide. Mineral ions back up outside the cell wall, '
-                      'drying out the tissue. Understanding this machine as a real physical motor '
-                      'explains why we need special molecular keys to snap the latch back onto the '
-                      'engine.',
- 'act1_body': 'Between 1987 and 2012, Joel Keizer, Christopher Jarzynski, Gavin Crooks, Takahiro '
-              'Harada, Shin-ichi Sasa, and Udo Seifert extended classical fluctuation-dissipation '
-              'theorems into the far-from-equilibrium regime of active molecular machines. When an '
-              'allosteric protein channel hydrolyzes adenosine triphosphate fuel, with chemical '
-              'affinity A_r = k_B T ln(v_r^+ / v_r^-), any measurable deviation from the '
-              'equilibrium fluctuation-dissipation ratio directly quantifies the free energy '
-              'dissipated into the thermal bath versus the mechanical work required to open the '
-              'channel pore. Single-molecule recordings and Markov-state reconstructions are the tools for testing how close such channels run to a thermodynamic efficiency optimum. In this regime, cyclic '
-              'loop currents within discrete Hill state-spaces balance rapid conformational '
-              'switching against minimal overall entropy production (Harada & Sasa, DOI '
-              '10.1103/PhysRevLett.95.130602; Seifert, DOI 10.1088/0034-4885/75/12/126001). By '
-              'mapping these microstate transition fluxes directly to observable channel '
-              'conductances, statistical physicists can calculate exactly how much chemical work '
-              'reaches the pore gate and how much leaks away as wasted heat.',
- 'act1_stakes': 'Classical thermodynamics was forged in nineteenth-century steam engines that '
-                'operated through slow, reversible equilibrium cycles. But inside a microscopic '
-                'living cell, thermal collisions strike a protein channel billions of times per '
-                'second. Standard equilibrium assumptions presume that microscopic forward and '
-                'backward transitions occur at identical rates, satisfying detailed balance. When '
-                'an active channel consumes chemical fuel, this balance is violently broken to '
-                'force a one-way opening cycle. If an engineer or biophysicist mistakenly models '
-                'this machine using classical equilibrium formulas, they predict that adding more '
-                'fuel will always increase channel opening. In reality, when a single genetic '
-                'mutation uncouples the chemical reaction site from the mechanical hinge, the '
-                'machine enters a dissipative kinetic trap. It consumes cellular fuel at normal or '
-                'accelerated rates, yet the pore remains rigidly clamped shut. Resolving this '
-                'failure requires a complete non-equilibrium framework that tracks both energy '
-                'dissipation and mechanical cross-covariance.',
- 'pullquote': '"An ion channel is not a static brass pipe; it is a non-equilibrium stochastic '
-              'engine where ATP chemical affinity must remain tightly coupled to conformational '
-              'pore opening."',
- 'chronology': [('1905',
-                 'Albert Einstein derives the Brownian fluctuation-mobility relation D = k_B T / '
-                 'gamma.'),
-                ('1931',
-                 'Lars Onsager establishes the reciprocal relations L_{ij} = L_{ji} for '
-                 'irreversible processes (DOI 10.1103/PhysRev.37.405).'),
-                ('1987',
-                 'Joel Keizer formulates statistical thermodynamics of non-equilibrium steady '
-                 'states and fluctuation covariances.'),
-                ('2012',
-                 'Udo Seifert unifies stochastic thermodynamics, fluctuation theorems, and '
-                 'molecular machines (DOI 10.1088/0034-4885/75/12/126001).')],
- 'act2_title': 'Act II — How It Actually Works: Chemical Affinity Drive & Allosteric Coupling '
-               'Efficiency',
- 'act2_analogy': 'Imagine riding a multi-speed bicycle up a steep hill. When the chain is firmly '
-                 'seated on the rear cogs, eighty-eight percent of the muscle energy pushing down '
-                 'on the pedals transfers directly into spinning the back wheel forward. But if '
-                 'the chain slips off the sprockets, your feet spin wildly in empty circles. You '
-                 'sweat and burn calories, but the bicycle stands dead still on the road. The '
-                 'potentiator drug acts like a guide arm that snaps the slipping chain back onto '
-                 'the teeth so every pedal stroke drives the wheel.',
- 'act2_plain_primer': 'To explore this machine yourself, look at the two interactive sliders on '
-                      'this plate. The first slider represents Chemical Fuel Affinity, which is '
-                      'like the muscular strength of your legs pushing down on the bicycle pedals. '
-                      'When this fuel drive is set high, the motor has plenty of chemical energy '
-                      'to complete its cycle. If you slide it toward zero, the engine runs out of '
-                      'gas and stalls completely. The second slider represents Membrane Potential, '
-                      'which is the electrical voltage pushing across the cell boundary. You can '
-                      'picture this voltage as a hill slope: a negative voltage creates a gentle '
-                      'downhill glide that helps pull ions through the open doorway, while a '
-                      'positive voltage acts like a steep headwind. When both fuel drive and '
-                      'voltage align, a healthy channel opens with crisp regularity. But if the '
-                      'molecular gear teeth are stripped, pushing harder on the fuel slider only '
-                      'spins the pedals in place.',
- 'distill_diagram': {'analogy_title': 'Bicycle Sprocket & Chain Drive',
-                     'analogy_sub': 'Pedal strokes must grip the rear wheel to drive motion',
-                     'force_a_title': 'ATP Chemical Affinity (A_ATP)',
-                     'force_a_sub': 'Chemical fuel drive pushing the engine forward',
-                     'force_b_title': 'Transmembrane Potential (V_m)',
-                     'force_b_sub': 'Electrical voltage gradient across the channel pore',
-                     'threshold_title': 'Coupling Efficiency Threshold (η_c ≥ 0.75)',
-                     'threshold_pass': 'Locked cycle: fuel hydrolysis drives regular pore opening',
-                     'threshold_fail': 'Uncoupled trap: energy burns as heat while gate stays '
-                                       'shut'},
- 'act2_intuition': 'In a tightly coupled wild-type gating cycle, the chemical free energy of ATP '
-                   'binding and nucleotide-binding domain dimerization at NBD1–NBD2 (Delta mu_ATP '
-                   '~ 18.4 k_B T) transmits mechanical strain through the intracellular coupling '
-                   'loops (ICL1–ICL4) to pull open the transmembrane chloride pore with high '
-                   'coupling efficiency (eta_c = 0.88). In the severe Class III gating mutation '
-                   'G551D, replacing a neutral glycine with a bulky negatively charged aspartate in the ABC signature motif of NBD1 uncouples domain dimerization from the pore gate, '
-                   'collapsing coupling efficiency to 0.08. In this folio\'s model the chemical drive no longer reaches the gate, trapping the channel in a closed state '
-                   'until the potentiator drug ivacaftor (VX-770) wedges into the transmembrane '
-                   'helices to restore mechanical continuity. By reconstructing the empirical '
-                   'drift D^(1)(x) and diffusion tensor D^(2)(x) from single-molecule patch-clamp '
-                   'dwell-time traces and simulating non-equilibrium free-energy landscapes in '
-                   'jax-md/jax-md (https://github.com/jax-md/jax-md, DOI '
-                   '10.1088/1742-5468/ac3ae9), this folio\'s kernel illustrates how an allosteric small-molecule wedge could restore the broken cross-covariance sigma_{ATP,pore}; the coupling efficiencies 0.88 and 0.08 are parameters of that model, not measured values.',
- 'act2_deepening': 'At the fundamental physical level, non-equilibrium steady states are governed '
-                   "by Keizer's generalized covariance matrix equation, where the rate of change "
-                   'of state fluctuations equals the sum of drift-relaxation matrices and '
-                   'microscopic random fluxes. In an equilibrium system, detailed balance '
-                   'means that the forward and backward fluxes balance across every '
-                   'elementary step. When ATP chemical affinity drives the system far from '
-                   'equilibrium, the Harada–Sasa relation demonstrates that broken detailed '
-                   'balance generates anomalous dissipation directly proportional to the fuel '
-                   'consumption rate. This dissipation quantifies the phase lag between nucleotide '
-                   'binding domain closure and channel pore opening. As you increase the chemical '
-                   'affinity slider, the driving force tilts the double-well free energy '
-                   'landscape, accelerating transition rates across the catalytic barrier. '
-                   'Meanwhile, modulating the transmembrane voltage shifts the electrostatic '
-                   'profile along the ion permeation pathway, altering the electro-diffusive '
-                   'impedance. When both drives operate synchronously, the channel achieves a '
-                   'stationary cyclic flux that maximizes ion throughput while minimizing useless '
-                   'heat dissipation.',
- 'walkthrough': ['Experiment 1 (Wild-Type vs. G551D Uncoupling): Drag the ATP Chemical Affinity '
-                 'slider from 18.4 k_B T down toward 1.0 k_B T and watch the Gating Regime '
-                 'transition from STABLE_COUPLED_CYCLE to UNCOUPLED_DISSIPATIVE_TRAP.',
-                 'Experiment 2 (Membrane Voltage Modulation): Scrub Membrane Potential V_m from '
-                 '-80 mV to +20 mV to observe electro-allosteric modulation of the '
-                 'dissipation-fluctuation ratio.',
-                 'Experiment 3 (4-Stage Stepper): Step through Stages 1 to 4 to trace Onsager '
-                 'covariance, De Donder chemical affinity, G551D decoupling, and ivacaftor '
-                 'potentiation.'],
- 'act4_title': 'Act IV — Human + AI Co-Design & the Structural & Civil Engineering Specification '
-               'Bridge',
- 'act4_human_ai': 'Single-molecule patch-clamp recordings analyzed by stochastic-thermodynamic AI '
-                  'kernels distinguish true allosteric pore rescue from non-specific membrane leak '
-                  'by checking Harada–Sasa and Keizer fluctuation bounds. Differentiable Langevin '
-                  'and Kramers–Moyal trajectory engines in jax-md/jax-md '
-                  '(https://github.com/jax-md/jax-md, DOI 10.1088/1742-5468/ac3ae9) paired with '
-                  'sparse stochastic operator discovery in dynamicslab/pysindy (DOI '
-                  '10.1073/pnas.1517384113) let biophysicists infer exact Hill cycle affinities '
-                  'and allosteric rescue efficiencies directly from patch-clamp recordings, '
-                  'with the folio\'s references checked in the Scite citation index (DOI 10.1162/qss_a_00146).',
- 'act4_deepening': 'The frontier of non-equilibrium biophysics lies in connecting single-molecule '
-                   'experimental observations with automated physical model discovery. Modern '
-                   'patch-clamp electrophysiology streams millions of stochastic transition '
-                   'events, yet extracting the underlying multi-dimensional free-energy surface '
-                   'has historically required months of manual curve fitting. Today, '
-                   'physics-informed neural networks and differentiable Langevin integrators '
-                   'discover the full reaction coordinate directly from raw current traces without '
-                   'pre-imposing rigid reaction topologies. Researchers train sparse dynamical '
-                   'models to identify missing transition states, verifying whether candidate '
-                   'small molecules restore true thermodynamic coupling or merely induce '
-                   'non-specific membrane leakage. A major open frontier is predicting how '
-                   'multi-drug combinations alter the non-equilibrium dissipation landscape of '
-                   'multi-domain membrane proteins. By combining automated Markov-state modeling '
-                   'with high-throughput microcalorimetry, researchers can systematically map the '
-                   'precise energetic cost of gating rescue, designing next-generation allosteric '
-                   'modulators that achieve maximal ion transport with minimal metabolic strain on '
-                   'the host cell.',
- 'cf_bridge': 'In Cystic Fibrosis, Class III gating variants (such as G551D) and '
-              'rescued Class II F508del-CFTR channels require potentiators (ivacaftor or deutivacaftor '
-              'in Alyftrek, DOI 10.58347/tml.2025.1724a) to restore the thermodynamic coupling '
-              'efficiency between NBD ATP hydrolysis and transmembrane Cl- conductance (DOI '
-              '10.1085/jgp.200609558).',
- 'sources': ['Onsager, L. (1931). Reciprocal relations in irreversible processes. I. Physical '
-             'Review, 37(4), 405–426. DOI: 10.1103/PhysRev.37.405.',
-             'Keizer, J. (1987). Statistical Thermodynamics of Nonequilibrium Processes. Springer.',
-             'Seifert, U. (2012). Stochastic thermodynamics, fluctuation theorems and molecular '
-             'machines. Reports on Progress in Physics, 75(12), 126001. DOI: '
-             '10.1088/0034-4885/75/12/126001.',
-             'Csanády, L., Nairn, A. C., & Gadsby, D. C. (2006). Thermodynamics of CFTR channel gating: A spreading conformational change initiates an irreversible gating cycle. Journal of General Physiology, 128(5), 523–533. DOI: 10.1085/jgp.200609558.',
-             'Schoenholz, S. S., & Cubuk, E. D. (2021). JAX, M.D.: A framework for differentiable '
-             'physics (jax-md/jax-md, https://github.com/jax-md/jax-md). Journal of Statistical '
-             'Mechanics: Theory and Experiment, 2021(12), 124006. DOI: 10.1088/1742-5468/ac3ae9.',
-             'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
-             'context of citations and classifies their intent using deep learning '
-             '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
-             '10.1162/qss_a_00146.'],
- 'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Keizer-Seifert '
-        'non-equilibrium gating cycle and G551D vs ivacaftor coupling efficiency">\n'
-        '            <circle cx="190" cy="110" r="68" fill="none" stroke="var(--tp-verdigris)" '
-        'stroke-width="3"/>\n'
-        '            <path d="M 190 42 L 204 52 L 188 58 Z" fill="var(--tp-verdigris)"/>\n'
-        '            <text x="115" y="26" font-size="11" fill="var(--tp-verdigris)">Tightly '
-        'Coupled Cycle (η_c = 0.88 · WT / VX-770)</text>\n'
-        '            <text x="140" y="114" font-size="11" fill="currentColor">A_r = 18.4 k_B '
-        'T</text>\n'
-        '            <line x1="340" y1="180" x2="620" y2="180" stroke="currentColor" '
-        'stroke-opacity="0.4"/>\n'
-        '            <line x1="340" y1="30" x2="340" y2="180" stroke="currentColor" '
-        'stroke-opacity="0.4"/>\n'
-        '            <path d="M 350 170 Q 430 62 605 46" fill="none" stroke="var(--tp-verdigris)" '
-        'stroke-width="3"/>\n'
-        '            <circle cx="375" cy="158" r="6" fill="var(--tp-minium)"/>\n'
-        '            <circle cx="555" cy="52" r="6" fill="var(--tp-verdigris)"/>\n'
-        '            <text x="385" y="162" font-size="11" fill="var(--tp-minium)">G551D Uncoupled '
-        '(η_c = 0.08)</text>\n'
-        '            <text x="435" y="38" font-size="11" fill="var(--tp-verdigris)">Ivacaftor '
-        'Rescued (η_c = 0.88)</text>\n'
-        '            <text x="380" y="202" font-size="11" fill="currentColor">ATP Chemical Drive '
-        'Δμ_ATP (k_B T)</text>\n'
-        '          </svg>'}
+FOLIO = {
+    'category_code': 'P',
+    'colophon': {
+        'benchmarks': 'Onsager 1931 · Keizer 1987 · Harada & Sasa 2005 · Csanády et al. 2006 · Seifert 2012 · Barato & Seifert 2015',
+        'bridge': 'Hill–Keizer Non-Equilibrium Gating Cycle ↔ ABC-Transporter Allosteric Context',
+        'identifier': 'P.01 · Non-Equilibrium Gating',
+        'kernels': '3-State 2-Cycle Hill Network · Keizer Lyapunov Covariance · Koza/TUR Cumulants · RK4 Cross-Check',
+    },
+    'current_edition': 'REV 1.2',
+    'date_published': '2026-11-01',
+    'date_redated': '2026-11-02',
+    'folio_id': 'P.01',
+    'governing_law': 'σ_ij = −k_B (∂²S / ∂α_i ∂α_j)⁻¹ · A_r = k_B T ln(v_r⁺ / v_r⁻)',
+    'governing_law_latex': r"\sigma_{ij} = -k_B \left(\frac{\partial^2 S}{\partial \alpha_i \partial \alpha_j}\right)^{-1}, \\ A_r = k_B T \ln\frac{v_r^+}{v_r^-}",
+    'kernel_verdict': 'Checked against stdlib 3-state Hill–Keizer–Seifert & RK4 script',
+    'kernel_verdict_es': 'Comprobado con el script stdlib Hill–Keizer–Seifert de 3 estados y RK4',
+    'pillar': 'physics',
+    'primary_kernel': 'skills/physics/p01/verify_p01_keizer_fdt.py',
+    'reading_time': '10 MIN READ',
+    'readouts': [
+        {'label': 'Coupling Efficiency (η_c)', 'value': '0.881 (J_prod = 0.974 s⁻¹, model)'},
+        {'label': 'Dissipation Ratio (R_df = 1/η_c)', 'value': '1.135 (Σ̇ = 20.35 k_B/s, model)'},
+        {'label': 'Open Probability & TUR (P_O, Q_TUR)', 'value': 'P_O = 0.122 · Q_TUR = 20.27 ≥ 2 (model)'},
+        {'label': 'Gating Regime', 'value': 'STABLE COUPLED CYCLE (η_c ≥ 0.75, MODEL)'},
+    ],
+    'revisions': [
+        {
+            'date': '2026-11-02',
+            'edition': 'REV 1.2',
+            'opus': (
+                'Grounding update (2026-12-28): wired 3-state, 2-cycle Hill–Keizer–Seifert '
+                'solver and RK4 Lyapunov verifier (verify_p01_keizer_fdt.py), aligned slider '
+                'units to k_B T (18.4 k_B T = 47.45 kJ/mol at 310.15 K) and [-80, +20] mV, '
+                'fixed American English spelling, and shortened bilingual prose.'
+            ),
+            'summary': (
+                'REV 1.2 (2026-11-02): Keizer covariance (M Σ + Σ M^T + Γ = 0), '
+                'broken-detailed-balance circulation (Q_23 = −J_prod), and Barato–Seifert TUR floor.'
+            ),
+        },
+        {
+            'date': '2026-11-01',
+            'edition': 'REV 1.1',
+            'opus': 'Added cryo-EM suite environmental context and Harada–Sasa citation links.',
+            'summary': 'REV 1.1 (2026-11-01): Added microcalorimetry specification context and Harada–Sasa references.',
+        },
+        {
+            'date': '2026-11-01',
+            'edition': 'REV 1.0',
+            'opus': 'Initial monograph on non-equilibrium fluctuation-dissipation and ATP-driven gating.',
+            'summary': 'REV 1.0 (2026-11-01): Non-equilibrium fluctuation-dissipation theory for ATP-driven gating cycles.',
+        },
+    ],
+    'scite': _SCITE,
+    'sidenote_1': {
+        'body': (
+            'Under the stated 3-state, 2-cycle model at 310.15 K (E_2 = 1.0, E_3^0 = 3.5 k_B T, '
+            'z_g = 0.60, k_b^0 = 20 s⁻¹, k_s^0 = 0.15 s⁻¹), the coupled cycle yields η_c = 0.881 '
+            'and R_df = 1.135 at −30 mV. Dropping k_b^0 to 0.04 s⁻¹ models an uncoupled trap '
+            '(η_c = 0.096, R_df = 10.463); this is a teaching analogy, not a measured drug mechanism.'
+        ),
+        'kicker': 'SIDENOTE P.01-A · TWO-CYCLE MODEL PARAMETERS & SCOPE',
+    },
+    'sidenote_2': {
+        'body': (
+            'Harada and Sasa (DOI 10.1103/PhysRevLett.95.130602) connected broken detailed balance '
+            'to excess heat dissipation in driven Langevin systems. For discrete Markov cycles, '
+            'Barato and Seifert (DOI 10.1103/PhysRevLett.114.158101) bounded current precision by '
+            'Q_TUR = Σ̇ · (2 D_prod / J_prod²) ≥ 2, checked here at every driven slider point.'
+        ),
+        'kicker': 'SIDENOTE P.01-B · HARADA–SASA DISSIPATION & TUR FLOOR',
+    },
+    'skill': {
+        'description': (
+            'AI-agnostic physics skill for the 3-state, 2-cycle Hill–Keizer–Seifert '
+            'non-equilibrium gating model, Lyapunov covariance, and Barato–Seifert TUR bound.'
+        ),
+        'filename': 'keizer-fluctuation-dissipation-SKILL.md',
+        'name': 'keizer-fluctuation-dissipation',
+        'rules': [
+            'Enforce local detailed balance on every edge so productive and slip cycles share cycle affinity A_ATP / (k_B T) and vanish identically at A_ATP = 0.',
+            'Solve M*Sigma + Sigma*M^T + Gamma = 0 for the 2x2 Keizer covariance and check Q_23 = (M*Sigma - Sigma*M^T)_23 = -J_prod as the broken-detailed-balance witness.',
+            'Track coupling efficiency eta_c = J_prod / (J_prod + J_slip), dissipation ratio R_df = 1 / eta_c, and Q_TUR >= 2; label all outputs as illustrative teaching-model values, not medical advice.',
+        ],
+    },
+    'sliders': [
+        {
+            'label': 'ATP Chemical Affinity (A_ATP)',
+            'max': 25.0,
+            'min': 0.0,
+            'step': 0.2,
+            'unit': 'k_B T',
+            'value': 18.4,
+        },
+        {
+            'label': 'Transmembrane Potential (V_m)',
+            'max': 20.0,
+            'min': -80.0,
+            'step': 5.0,
+            'unit': 'mV',
+            'value': -30.0,
+        },
+    ],
+    'slug': 'p01',
+    'spec_plate': {
+        'body': (
+            'Generalized 2×2 Keizer covariance M Σ + Σ M^T + Γ = 0 coupled to a 3-state, 2-cycle '
+            'Hill Markov network at T = 310.15 K (RT = 2.5787 kJ/mol, RT/F = 26.7267 mV). '
+            'Educational physics model, not a clinical or laboratory specification.'
+        ),
+        'division': 'CSI MASTERFORMAT 11 53 00 / 13 21 00 (CONTEXT)',
+        'meta': 'Keizer 1987 · Harada & Sasa 2005 · Csanády et al. 2006 · Seifert 2012 · Barato & Seifert 2015',
+        'title': 'Single-Molecule Patch-Clamp & Microcalorimetry Context',
+    },
+    'status_badge': 'REDATED REV 1.2',
+    'steps': [
+        (
+            'Stage 1 (Equilibrium vs. Driven Cycle): At A_ATP = 0, detailed balance forces zero '
+            'net current (J_prod = 0) and zero dissipation (Σ̇ = 0), with equilibrium open fraction '
+            'P_O^eq = 0.041 at V_m = −30 mV.'
+        ),
+        (
+            'Stage 2 (Keizer Covariance & Circulation): Solving M Σ + Σ M^T + Γ = 0 gives a '
+            'positive-definite covariance Σ, while antisymmetric circulation Q_23 = −J_prod '
+            'measures broken detailed balance.'
+        ),
+        (
+            'Stage 3 (Uncoupled Trap vs. Rescued Hinge): Lowering the pore-opening hinge rate '
+            'k_b^0 from 20 to 0.04 s⁻¹ collapses modeled coupling η_c to 0.096 (R_df = 10.463); '
+            'restoring k_b^0 to 11 s⁻¹ lifts η_c back to 0.869.'
+        ),
+        (
+            'Stage 4 (Stationary Cycle & TUR Floor): At 18.4 k_B T (47.45 kJ/mol) and −30 mV, '
+            'the coupled model runs at η_c = 0.881, R_df = 1.135, P_O = 0.122, and Q_TUR = 20.27 ≥ 2.'
+        ),
+    ],
+    'subtitle': (
+        "How Keizer's non-equilibrium covariance, Harada–Sasa dissipation, and a 2-cycle Hill "
+        'network separate coupled molecular gating from futile fuel burn.'
+    ),
+    'title': 'Non-Equilibrium Fluctuation-Dissipation Theorems and Allosteric Gating Energetics',
+    'volume': 1,
+    'volume_code': 'VOL. 01',
+    'word_count': '2,610 WORDS',
+}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what the ABC-transporter transmembrane ion channel '
-        'protein with dimerized NBD1-NBD2 domains in a lipid bilayer would look like (artistic '
-        'impression, not an atomic structure)',
- 'caption': 'Conceptual Vision Plate P.01-V (Imagining What It Would Look Like) · Artistic '
-            'molecular visualization imagining the ABC-transporter anion channel embedded in a '
-            'phospholipid bilayer with ATP bound at the cytoplasmic NBD1-NBD2 dimer interface '
-            '(schematic artistic impression, not an experimental atomic coordinate model).'}
+LONGFORM_DATA = {
+    'reading_time': '10 MIN READ',
+    'word_count': '2,610 WORDS',
+    'scite': _SCITE,
+    'act1_title': "Act I — From Einstein's Brownian Collisions to Driven Molecular Cycles",
+    'act1_dropcap': (
+        'In the spring of 1905, Albert Einstein sat at his desk in Bern and explained why pollen '
+        'grains danced under Robert Brown’s microscope in 1827. Water was not a smooth jelly. '
+        'Hidden atoms struck each grain from every side, causing both random kicks and viscous '
+        'drag. Two decades later, John Johnson and Harry Nyquist measured that same thermal hiss '
+        'inside quiet copper resistors. In 1931, Lars Onsager showed that systems resting close to '
+        'thermal balance obey a clean symmetry when time runs backward. Living cells break that '
+        'symmetry on purpose. Microscopic protein channels burn chemical fuel to turn random '
+        'jiggling into a one-way mechanical cycle. When the link between fuel and gate snaps, the '
+        'motor still burns energy as heat while the doorway stays shut. Explaining that failure '
+        'requires tracking heat loss and forward loops together.'
+    ),
+    'act1_plain_bridge': (
+        'Think of an ion channel as a microscopic doorway set into the outer wall of a living '
+        'cell. This doorway opens and closes so vital mineral salts can pass through. The cell '
+        'operates this gate like a tiny motor that runs on chemical fuel. When the motor burns a '
+        'fuel packet, that chemical push pulls the door latch open. When the linkage holds, salt '
+        'flows steadily and fluid stays balanced. If a genetic change weakens the hinge between '
+        'the fuel dock and the latch, the motor spins in place. It burns fuel packets and dumps '
+        'wasted heat into the cell while the door barely budges. Adding extra fuel does not fix a '
+        'broken hinge. Treating this gate as a driven heat engine explains why restoring the '
+        'mechanical linkage matters more than pouring in more fuel.'
+    ),
+    'act1_body': (
+        'Between 1987 and 2015, Joel Keizer, Takahiro Harada, Shin-ichi Sasa, Udo Seifert, and '
+        'Andre Barato built a quantitative grammar for driven molecular machines. When an '
+        'allosteric channel consumes adenosine triphosphate (ATP) at chemical affinity '
+        'A_r = k_B T ln(v_r^+ / v_r^-), detailed balance breaks and a steady probability current '
+        'circulates around discrete Hill states (Harada & Sasa, DOI 10.1103/PhysRevLett.95.130602; '
+        'Seifert, DOI 10.1088/0034-4885/75/12/126001). Single-molecule patch-clamp recordings of '
+        'cystic fibrosis transmembrane conductance regulator (CFTR) channels showed that ATP '
+        'hydrolysis drives an irreversible gating cycle (Csanády, Nairn & Gadsby, DOI '
+        '10.1085/jgp.200609558). Barato and Seifert then bounded the relative variance of any '
+        'steady-state cycle current by the Thermodynamic Uncertainty Relation (TUR), '
+        'Q_TUR = Σ̇ · (2 D / J²) ≥ 2 (DOI 10.1103/PhysRevLett.114.158101).'
+    ),
+    'act1_stakes': (
+        'Start from the wrong answer an equilibrium formula gives. Classical equilibrium models '
+        'assume detailed balance: every forward transition matches its reverse, so cycle current '
+        'J = 0 and entropy production Σ̇ = 0. A second trap is the fuel-only assumption, which '
+        'expects more ATP to open any sluggish channel. In a 2-cycle Hill network with a futile '
+        'hydrolysis slip chord, coupling efficiency η_c = J_prod / (J_prod + J_slip) depends on '
+        'the kinetic branching ratio at the ATP-bound state, not on fuel supply A_ATP. In this '
+        'folio’s uncoupled preset (hinge rate k_b^0 = 0.04 s⁻¹), raising A_ATP from 18.4 to '
+        '25.0 k_B T leaves η_c stuck at 0.096 while wasted entropy production jumps from 3.05 to '
+        '4.14 k_B/s. Only a non-equilibrium cycle model separates useful work from futile heat.'
+    ),
+    'pullquote': (
+        '"An ATP-driven ion channel is not a passive pipe: without an intact mechanical hinge, '
+        'extra chemical fuel only accelerates futile heat dissipation."'
+    ),
+    'chronology': [
+        ('1905', 'Albert Einstein relates Brownian diffusion D to mobility and temperature k_B T / γ.'),
+        ('1931', 'Lars Onsager derives reciprocal relations L_ij = L_ji near equilibrium (DOI 10.1103/PhysRev.37.405).'),
+        ('1987', 'Joel Keizer formulates covariance dynamics dΣ/dt = M Σ + Σ M^T + Γ for steady states.'),
+        ('2005', 'Takahiro Harada and Shin-ichi Sasa link excess heat to fluctuation-response breakdown (DOI 10.1103/PhysRevLett.95.130602).'),
+        ('2006', 'László Csanády, Angus Nairn, and David Gadsby analyze irreversible CFTR gating thermodynamics (DOI 10.1085/jgp.200609558).'),
+        ('2012', 'Udo Seifert unifies stochastic thermodynamics for driven molecular machines (DOI 10.1088/0034-4885/75/12/126001).'),
+        ('2015', 'Andre Barato and Udo Seifert derive the Thermodynamic Uncertainty Relation Q_TUR ≥ 2 (DOI 10.1103/PhysRevLett.114.158101).'),
+    ],
+    'act2_title': 'Act II — How It Works: Two Competing Cycles & Keizer Covariance',
+    'act2_analogy': (
+        'Push down on a bicycle pedal while climbing a steep road. When the chain grips the rear '
+        'sprocket, most of your leg work turns the wheel forward. If the chain slips off the '
+        'teeth, your legs spin fast and generate sweat while the bicycle stalls. A derailleur '
+        'guide arm snaps the chain back onto the cog so pedaling drives motion again. The analogy '
+        'stops at thermal noise: a steel chain stays put when you stop pedaling, whereas water '
+        'molecules hammer a protein billions of times per second and drive steps backward when '
+        'chemical fuel drops.'
+    ),
+    'act2_plain_primer': (
+        'Two sliders control the reduced 3-state gate on Plate P.01-A. The first slider sets ATP '
+        'Chemical Affinity, measured in thermal energy units k_B T (at body temperature 310.15 K, '
+        '18.4 k_B T equals 47.45 kJ/mol). Sliding it down to 0 removes all chemical drive and '
+        'returns the gate to quiet thermal equilibrium. The second slider sets Transmembrane '
+        'Potential in millivolts, from −80 mV to +20 mV. Negative voltage tilts the open state '
+        'lower in energy, lifting coupling efficiency; positive voltage opposes opening and lets '
+        'more cycles leak through the futile slip path. Watch how coupling efficiency, dissipation '
+        'ratio, open fraction, and the uncertainty product respond together.'
+    ),
+    'distill_diagram': {
+        'analogy_title': 'Bicycle Sprocket & Slipping Chain',
+        'analogy_sub': 'Chain engagement sets the fraction of work reaching the wheel',
+        'force_a_title': 'ATP Chemical Affinity (A_ATP)',
+        'force_a_sub': 'Chemical drive (0–25 k_B T) powering forward cycle flux',
+        'force_b_title': 'Transmembrane Potential (V_m)',
+        'force_b_sub': 'Membrane voltage (−80 to +20 mV) tilting the open-state energy',
+        'threshold_title': 'Coupling Threshold (η_c ≥ 0.75 · R_df ≤ 2.0)',
+        'threshold_pass': 'Coupled cycle: productive pore opening dominates futile slip',
+        'threshold_fail': 'Slip-limited or trapped: fuel burns as heat while pore stays shut',
+    },
+    'act2_intuition': (
+        'The standalone verifier (skills/physics/p01/verify_p01_keizer_fdt.py) solves a 3-state, '
+        '2-cycle continuous-time Markov network: closed apo (C_0), closed ATP-bound (C_ATP), and '
+        'open conductive (O). Every edge obeys local detailed balance at T = 310.15 K '
+        '(RT = 2.5787 kJ/mol, RT/F = 26.7267 mV). Both the productive gating loop '
+        '(C_0 → C_ATP → O → C_0) and the futile slip loop (C_0 → C_ATP → C_0) share cycle '
+        'affinity a_ATP = A_ATP / (k_B T), while the voltage term E_3(V_m) = E_3^0 + z_g F V_m / RT '
+        'cancels around closed conformational loops so static voltage cannot create perpetual '
+        'motion. At the stated illustrative defaults (k_b^0 = 20 s⁻¹, k_s^0 = 0.15 s⁻¹, '
+        '18.4 k_B T, −30 mV), the model yields η_c = 0.881, R_df = 1.135, P_O = 0.122, and '
+        'J_prod = 0.974 s⁻¹. Depolarizing to +20 mV pulls η_c down to 0.719 (below 0.75). '
+        'Cutting the hinge rate to k_b^0 = 0.04 s⁻¹ illustrates an uncoupled G551D-like trap '
+        '(η_c = 0.096, R_df = 10.463, P_O = 0.002), while restoring k_b^0 = 11 s⁻¹ lifts η_c to '
+        '0.869. All rate constants are stated teaching parameters, not measured CFTR rates.'
+    ),
+    'act2_deepening': (
+        'Eliminating p_1 = 1 − p_2 − p_3 reduces the 3-state master equation to a 2×2 Keizer '
+        'linear system with drift matrix M and noise matrix Γ. Solving M Σ + Σ M^T + Γ = 0 in '
+        'closed form—and cross-checking with 4th-order Runge–Kutta integration (max error '
+        '2.8 × 10⁻¹²)—produces a symmetric positive-definite covariance Σ. Broken detailed '
+        'balance appears in Keizer’s antisymmetric circulation matrix Q = M Σ − Σ M^T, whose '
+        'off-diagonal entry satisfies Q_23 = −J_prod identically and vanishes at A_ATP = 0. '
+        'Total entropy production Σ̇ = (J_prod + J_slip) a_ATP matches the edge-by-edge '
+        'Schnakenberg sum to machine precision. Differentiating the tilted generator '
+        'det(λ I − W(u)) = 0 yields current variance 2 D_prod and Q_TUR = Σ̇ · (2 D_prod / J_prod²), '
+        'which stays above the Barato–Seifert floor of 2 (20.27 at default; 2.45 at 1.0 k_B T).'
+    ),
+    'walkthrough': [
+        (
+            'Experiment 1 (Equilibrium Limit): Drag ATP Chemical Affinity from 18.4 k_B T down to '
+            '0.0 k_B T. Watch J_prod and Σ̇ drop to zero as the gate settles to P_O^eq = 0.041.'
+        ),
+        (
+            'Experiment 2 (Electro-Allosteric Threshold): Sweep Transmembrane Potential V_m from '
+            '−80 mV to +20 mV at 18.4 k_B T. Watch η_c fall from 0.954 to 0.719, crossing 0.75.'
+        ),
+        (
+            'Experiment 3 (Check the Verifier): Run verify_p01_keizer_fdt.py to compare the '
+            'coupled baseline (η_c = 0.881) against the uncoupled trap preset (η_c = 0.096, '
+            'R_df = 10.463) even at maximum fuel 25.0 k_B T.'
+        ),
+    ],
+    'act4_title': 'Act IV — Human + AI Co-Design & Single-Molecule Inference Context',
+    'act4_human_ai': (
+        'Extracting Markov transition rates from noisy single-molecule patch-clamp traces is '
+        'hard because short dwells hide beneath thermal current noise. Differentiable molecular '
+        'simulators such as jax-md/jax-md (DOI 10.1088/1742-5468/ac3ae9) and sparse dynamical '
+        'discovery tools such as dynamicslab/pysindy (DOI 10.1073/pnas.1517384113) help '
+        'researchers fit candidate rate graphs and test thermodynamic bounds like Q_TUR ≥ 2 '
+        'against empirical dwell histograms. Citation context for the folio’s references is '
+        'tracked via the Scite index (DOI 10.1162/qss_a_00146).'
+    ),
+    'act4_deepening': (
+        'A model that passes thermodynamic checks still needs experimental validation. Fitting '
+        'current traces with a 3-state graph cannot by itself identify atomic binding pockets '
+        'or separate multi-step conformational intermediates that share similar dwell times. '
+        'What the non-equilibrium framework supplies is a falsifiable filter: any proposed gating '
+        'mechanism must respect Second Law positivity (Σ̇ ≥ 0), detailed balance at zero drive, '
+        'and the Barato–Seifert uncertainty floor before it is compared with laboratory data.'
+    ),
+    'cf_bridge': (
+        'In Cystic Fibrosis biology, Class III gating variants such as G551D impair ATP-coupled '
+        'CFTR channel opening (Csanády et al., DOI 10.1085/jgp.200609558). Clinically approved '
+        'potentiators such as ivacaftor and deutivacaftor (in Alyftrek, DOI '
+        '10.58347/tml.2025.1724a) are the clinical context that motivates this physical analogy; '
+        'this educational folio does not model clinical binding sites or predict patient outcomes.'
+    ),
+    'sources': [
+        'Onsager, L. (1931). Reciprocal relations in irreversible processes. I. Physical Review, 37(4), 405–426. DOI: 10.1103/PhysRev.37.405.',
+        'Keizer, J. (1987). Statistical Thermodynamics of Nonequilibrium Processes. Springer.',
+        'Harada, T., & Sasa, S. (2005). Equality connecting energy dissipation with a violation of the fluctuation-response relation. Physical Review Letters, 95(13), 130602. DOI: 10.1103/PhysRevLett.95.130602.',
+        'Csanády, L., Nairn, A. C., & Gadsby, D. C. (2006). Thermodynamics of CFTR channel gating: A spreading conformational change initiates an irreversible gating cycle. Journal of General Physiology, 128(5), 523–533. DOI: 10.1085/jgp.200609558.',
+        'Seifert, U. (2012). Stochastic thermodynamics, fluctuation theorems and molecular machines. Reports on Progress in Physics, 75(12), 126001. DOI: 10.1088/0034-4885/75/12/126001.',
+        'Barato, A. C., & Seifert, U. (2015). Thermodynamic uncertainty relation for biomolecular processes. Physical Review Letters, 114(15), 158101. DOI: 10.1103/PhysRevLett.114.158101.',
+        'Brunton, S. L., Proctor, J. L., & Kutz, J. N. (2016). Discovering governing equations from data by sparse identification of nonlinear dynamical systems. PNAS, 113(15), 3932–3937. DOI: 10.1073/pnas.1517384113.',
+        'Schoenholz, S. S., & Cubuk, E. D. (2021). JAX, M.D.: A framework for differentiable physics. Journal of Statistical Mechanics: Theory and Experiment, 2021(12), 124016. DOI: 10.1088/1742-5468/ac3ae9.',
+        'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations and classifies their intent using deep learning. Quantitative Science Studies, 2(3), 882–898. DOI: 10.1162/qss_a_00146.',
+    ],
+    'svg': (
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Hill-Keizer '
+        '3-state 2-cycle non-equilibrium gating diagram and open-probability drive curve">\n'
+        '            <circle id="tp-p01-cycle-ring" cx="165" cy="110" r="64" fill="none" stroke="var(--tp-verdigris)" stroke-width="3"/>\n'
+        '            <path d="M 165 46 L 179 56 L 163 62 Z" fill="var(--tp-verdigris)"/>\n'
+        '            <text x="58" y="26" font-size="11" fill="var(--tp-verdigris)">Productive Loop (η_c = 0.881 · R_df = 1.135)</text>\n'
+        '            <text id="tp-p01-drive-text" x="98" y="114" font-size="11" fill="currentColor">A_ATP = 18.4 k_B T</text>\n'
+        '            <line x1="335" y1="178" x2="625" y2="178" stroke="currentColor" stroke-opacity="0.4"/>\n'
+        '            <line x1="335" y1="34" x2="335" y2="178" stroke="currentColor" stroke-opacity="0.4"/>\n'
+        '            <path d="M 345 162 Q 430 92 615 78" fill="none" stroke="var(--tp-verdigris)" stroke-width="3"/>\n'
+        '            <circle cx="378" cy="174" r="5" fill="var(--tp-minium)"/>\n'
+        '            <circle id="tp-p01-op-dot" cx="543.5" cy="88.6" r="6.5" fill="var(--tp-verdigris)"/>\n'
+        '            <text x="388" y="172" font-size="10.5" fill="var(--tp-minium)">Uncoupled trap (η_c = 0.096)</text>\n'
+        '            <text id="tp-p01-status-text" x="342" y="26" font-size="10.5" fill="var(--tp-verdigris)">P_O = 0.122 · J_prod = 0.974 s⁻¹ · Q_TUR = 20.27</text>\n'
+        '            <text x="382" y="202" font-size="11" fill="currentColor">ATP Chemical Affinity A_ATP (k_B T)</text>\n'
+        '          </svg>'
+    ),
+}
 
-DISPATCH = {'kicker': 'FRONTIER BIOPHYSICS DISPATCH · NON-EQUILIBRIUM ABC-transporter GATING & ALYFTREK',
- 'headline': 'Single-Molecule Non-Equilibrium Thermodynamics Decodes ATP-Driven ABC-transporter '
-             'Channel Gating',
- 'body': "Extending Keizer's fluctuation-dissipation theorem and Csanády's irreversible "
-         'ABC-transporter gating cycle (J. Gen. Physiol. DOI 10.1085/jgp.200609558; Seifert Rep. '
-         'Prog. Phys. DOI 10.1088/0034-4885/75/12/126001), next-generation triple modulators '
-         '(vanzacaftor/tezacaftor/deutivacaftor, Alyftrek DOI 10.58347/tml.2025.1724a) are the clinical setting this gating framework is meant to describe; the folio does not model their binding sites or report a measured open probability.'}
+PLATE_CAPTION = {
+    'alt': (
+        'Conceptual visualization imagining an ABC-transporter ion channel in a lipid bilayer '
+        '(artistic impression, not an atomic structure).'
+    ),
+    'caption': (
+        'Conceptual Vision Plate P.01-V · Artistic molecular visualization of an ABC-transporter '
+        'channel in a phospholipid bilayer (artistic impression, not an atomic coordinate model).'
+    ),
+}
 
-META_3D = ('Keizer Non-Equilibrium ATP Double-Well Landscape',
- 'X: Conformational Reaction Coordinate · Z: Fluctuation Mode · Y: Tilted Free Energy ΔG(x)')
+DISPATCH = {
+    'kicker': 'FRONTIER BIOPHYSICS DISPATCH · NON-EQUILIBRIUM GATING & TUR BOUNDS',
+    'headline': 'Stochastic Thermodynamics Separates Coupled Gating From Futile Fuel Burn',
+    'body': (
+        'Combining Keizer’s covariance matrix with Csanády’s irreversible gating cycle '
+        '(DOI 10.1085/jgp.200609558) and the Barato–Seifert uncertainty bound '
+        '(DOI 10.1103/PhysRevLett.114.158101) shows why fuel supply alone cannot rescue an '
+        'uncoupled hinge. Triple modulators such as Alyftrek (DOI 10.58347/tml.2025.1724a) '
+        'provide clinical context; this folio models neither binding sites nor patient outcomes.'
+    ),
+}
 
-ES_TRANSLATION = {'title_es': 'Teoremas de Fluctuación-Disipación Fuera del Equilibrio y Energética de Compuerta '
-             'Alostérica',
- 'subtitle_es': 'Cómo la teoría de fluctuaciones de Keizer, la disipación de Harada–Sasa y los '
-                'diagramas de flujo de Hill cuantifican la eficiencia energética del ciclo de '
-                'apertura del canal transportador ABC impulsado por ATP.',
- 'why_es': 'Un ciclo saludable de apertura del canal transportador ABC funciona como una cadena de '
-           'bicicleta bien engranada al piñón (88% de eficiencia); la mutación G551D es una cadena '
-           'suelta hasta que un potenciador alostérico vuelve a acoplarla.',
- 'plain_es': 'En 1905, Albert Einstein mostró que el movimiento aleatorio de granos de polen en agua reflejaba colisiones directas de átomos reales. Años después, la física comprendió que las máquinas moleculares de nuestras células van mucho más allá del equilibrio térmico: consumen combustible químico para girar en una sola dirección. Para entenderlo de manera sencilla, imagina una compuerta microscópica en la pared de una célula que deja pasar sales minerales indispensables. Esta compuerta funciona exactamente como un motor pequeño con una cadena de bicicleta. Cuando la cadena está bien ajustada al engrane, casi toda la energía de las piernas impulsa la rueda hacia adelante y el agua y las sales fluyen sin problema. Pero si una mutación genética desengancha la cadena, los pedales giran en falso: la célula gasta combustible y produce calor inútil, pero la compuerta se queda trabada. Los medicamentos potenciadores actúan como una guía mecánica que vuelve a colocar la cadena en su lugar, permitiendo que cada ciclo químico abra la compuerta con normalidad.',
- 'deep_es': 'La física de no equilibrio explica este fenómeno mediante el teorema de '
-            'fluctuación-disipación de Keizer y la relación de Harada-Sasa, que miden cómo se '
-            'rompe el balance detallado cuando la célula hidroliza combustible. El sistema está '
-            'regulado por dos perillas físicas principales: la afinidad química que suministra el '
-            'combustible celular y el voltaje eléctrico a través de la membrana. Para lograr un '
-            'transporte estable, la eficiencia de acoplamiento debe superar el umbral crítico de '
-            'setenta y cinco por ciento. Si el acoplamiento cae por debajo de este límite, el '
-            'canal cae en una trampa disipativa donde el combustible se desperdicia en forma de '
-            'calor sin abrir el poro. Hoy en día, la combinación de registros electrofisiológicos '
-            'de molécula única con simulaciones físicas diferenciables permite a los '
-            'investigadores reconstruir el paisaje de energía libre y calcular con exactitud cómo '
-            'los moduladores alostéricos restauran la covarianza mecánica entre el sitio '
-            'catalítico y el poro de conducción iónica, abriendo nuevas rutas para el diseño '
-            'molecular asistido por computadora.',
- 'bridge_es': 'Cuantifica termodinámicamente cómo los moduladores triples '
-              '(elexacaftor/tezacaftor/ivacaftor y vanzacaftor/tezacaftor/deutivacaftor) podrían restaurar la apertura del canal transportador ABC; el folio no reporta una probabilidad de apertura medida.',
- 'act1_dropcap_es': 'En la tranquila primavera de 1905, mientras revisaba patentes eléctricas en la Oficina de Patentes Suiza en Berna, Albert Einstein, de veintiséis años, resolvió un enigma que había desconcertado a los filósofos naturales durante casi un siglo. En 1827, el botánico escocés Robert Brown observó a través de su microscopio que los granos de polen suspendidos en agua tranquila danzaban en un temblor frenético e interminable. La ciencia convencional consideraba el agua como un medio continuo, pero Einstein comprendió que esos saltos erráticos eran colisiones físicas de átomos invisibles. La agitación térmica y el arrastre viscoso no eran fenómenos separados; eran reflejos gemelos de las mismas colisiones atómicas. Décadas más tarde, John Johnson y Harry Nyquist detectaron este mismo murmullo térmico crepitando a través de circuitos eléctricos, y Lars Onsager estableció que los sistemas que descansan cerca del equilibrio exhiben una profunda simetría de inversión temporal. Sin embargo, las células biológicas vivas presentan un misterio mucho mayor: motores microscópicos que queman combustible químico específicamente para romper el equilibrio y alimentar ciclos mecánicos unidireccionales.',
- 'act1_body_es': 'Entre 1987 y 2012, Joel Keizer, Christopher Jarzynski, Gavin Crooks, Takahiro Harada, Shin-ichi Sasa y Udo Seifert extendieron los teoremas clásicos de fluctuación-disipación al régimen lejos del equilibrio de las máquinas moleculares activas. Cuando un canal proteico alostérico hidroliza el combustible de adenosín trifosfato, con una afinidad química A_r = k_B T ln(v_r^+ / v_r^-), cualquier desviación medible de la relación de fluctuación-disipación en equilibrio cuantifica directamente la energía libre disipada en el baño térmico frente al trabajo mecánico requerido para abrir el poro del canal. Los registros de molécula única y las reconstrucciones de estados de Markov son las herramientas para evaluar qué tan cerca operan dichos canales de un óptimo de eficiencia termodinámica. En este régimen, las corrientes de bucle cíclicas dentro de espacios de estados de Hill discretos equilibran la conmutación conformacional rápida con una producción de entropía global mínima (Harada & Sasa, DOI 10.1103/PhysRevLett.95.130602; Seifert, DOI 10.1088/0034-4885/75/12/126001). Al mapear estos flujos de transición de microestados directamente a las conductancias observables del canal, los físicos estadísticos pueden calcular exactamente cuánto trabajo químico llega a la compuerta del poro y cuánto se pierde como calor residual.',
- 'act1_stakes_es': 'La termodinámica clásica se forjó en las máquinas de vapor del siglo XIX que operaban mediante ciclos de equilibrio reversibles y lentos. Pero dentro de una célula viva microscópica, las colisiones térmicas golpean un canal proteico miles de millones de veces por segundo. Las suposiciones estándar de equilibrio presumen que las transiciones microscópicas hacia adelante y hacia atrás ocurren a tasas idénticas, satisfaciendo el balance detallado. Cuando un canal activo consume combustible químico, este balance se rompe violentamente para forzar un ciclo de apertura unidireccional. Si un ingeniero o biofísico modela erróneamente esta máquina utilizando fórmulas clásicas de equilibrio, predecirá que añadir más combustible siempre aumentará la apertura del canal. En realidad, cuando una sola mutación genética desacopla el sitio de reacción química de la bisagra mecánica, la máquina entra en una trampa cinética disipativa. Consume combustible celular a tasas normales o aceleradas, pero el poro permanece rígidamente cerrado. Resolver esta falla requiere un marco completo de no equilibrio que rastree tanto la disipación de energía como la covarianza cruzada mecánica.',
- 'pullquote_es': '"Un canal iónico no es un tubo de latón estático; es un motor estocástico fuera del equilibrio donde la afinidad química del ATP debe permanecer estrechamente acoplada a la apertura conformacional del poro."',
- 'act2_analogy_es': 'Imagina que subes una colina empinada en una bicicleta de varias velocidades. Cuando la cadena está firmemente asentada en los piñones traseros, el ochenta y ocho por ciento de la energía muscular que presiona los pedales se transfiere directamente al giro de la rueda trasera hacia adelante. Pero si la cadena se sale de los piñones, tus pies giran salvajemente en círculos vacíos. Sudas y quemas calorías, pero la bicicleta permanece inmóvil en la carretera. El fármaco potenciador actúa como un brazo guía que devuelve la cadena deslizante a los dientes para que cada pedalada impulse la rueda.',
- 'act2_plain_primer_es': 'Para explorar esta máquina por tu cuenta, observa los dos deslizadores interactivos en esta placa. El primer deslizador representa la Afinidad del Combustible Químico, que es como la fuerza muscular de tus piernas al presionar los pedales de la bicicleta. Cuando este impulso de combustible es alto, el motor tiene suficiente energía química para completar su ciclo. Si lo deslizas hacia cero, el motor se queda sin combustible y se detiene por completo. El segundo deslizador representa el Potencial de Membrana, que es el voltaje eléctrico que empuja a través del límite celular. Puedes imaginar este voltaje como la pendiente de una colina: un voltaje negativo crea un deslizamiento suave cuesta abajo que ayuda a atraer los iones a través de la puerta abierta, mientras que un voltaje positivo actúa como un fuerte viento en contra. Cuando tanto el impulso del combustible como el voltaje se alinean, un canal saludable se abre con regularidad precisa. Pero si los dientes del engranaje molecular están desgastados, presionar más fuerte el deslizador de combustible solo hará que los pedales giren en el lugar.',
- 'act2_intuition_es': 'En un ciclo de apertura de tipo silvestre estrechamente acoplado, la energía libre química de la unión de ATP y la dimerización del dominio de unión a nucleótidos en NBD1–NBD2 (Delta mu_ATP ~ 18.4 k_B T) transmite una tensión mecánica a través de los bucles de acoplamiento intracelulares (ICL1–ICL4) para abrir el poro de cloruro transmembrana con una alta eficiencia de acoplamiento (eta_c = 0.88). En la mutación grave de apertura Clase III G551D, la sustitución de una glicina neutra por un aspartato voluminoso con carga negativa en el motivo firma ABC de NBD1 desacopla la dimerización del dominio de la compuerta del poro, reduciendo la eficiencia de acoplamiento a 0.08. En el modelo de este folio, el impulso químico ya no llega a la compuerta, atrapando el canal en un estado cerrado hasta que el fármaco potenciador ivacaftor (VX-770) se inserta en las hélices transmembrana para restaurar la continuidad mecánica. Al reconstruir la deriva empírica D^(1)(x) y el tensor de difusión D^(2)(x) a partir de trazos de tiempo de permanencia de patch-clamp de molécula única y simular paisajes de energía libre fuera del equilibrio en jax-md/jax-md (https://github.com/jax-md/jax-md, DOI 10.1088/1742-5468/ac3ae9), el núcleo de este folio ilustra cómo una cuña de molécula pequeña alostérica podría restaurar la covarianza cruzada rota sigma_{ATP,pore}; las eficiencias de acoplamiento 0.88 y 0.08 son parámetros de ese modelo, no valores medidos.',
- 'act2_deepening_es': 'A nivel físico fundamental, los estados estacionarios fuera del equilibrio se rigen por la ecuación generalizada de la matriz de covarianza de Keizer, donde la tasa de cambio de las fluctuaciones del estado es igual a la suma de las matrices de relajación de deriva y los flujos aleatorios microscópicos. En un sistema en equilibrio, el balance detallado implica que los flujos hacia adelante y hacia atrás se compensan en cada paso elemental. Cuando la afinidad química del ATP impulsa el sistema lejos del equilibrio, la relación de Harada–Sasa muestra que la ruptura del balance detallado genera una disipación anómala directamente proporcional a la tasa de consumo de combustible. Esta disipación cuantifica el desfase entre el cierre del dominio de unión a nucleótidos y la apertura del poro del canal. Al aumentar el deslizador de afinidad química, la fuerza impulsora inclina el paisaje de energía libre de doble pozo, acelerando las tasas de transición a través de la barrera catalítica. Mientras tanto, la modulación del voltaje transmembrana desplaza el perfil electrostático a lo largo de la vía de permeación iónica, alterando la impedancia electro-difusiva. Cuando ambos impulsos operan sincrónicamente, el canal alcanza un flujo cíclico estacionario que maximiza el flujo de iones mientras minimiza la disipación de calor inútil.',
- 'act4_human_ai_es': 'Los registros de patch-clamp de molécula única analizados por núcleos de IA estocástico-termodinámicos distinguen el rescate alostérico real del poro de la fuga de membrana no específica, verificando los límites de fluctuación de Harada–Sasa y Keizer. Los motores de trayectoria diferenciables de Langevin y Kramers–Moyal en jax-md/jax-md (https://github.com/jax-md/jax-md, DOI 10.1088/1742-5468/ac3ae9), combinados con el descubrimiento de operadores estocásticos dispersos en dynamicslab/pysindy (DOI 10.1073/pnas.1517384113), permiten a los biofísicos inferir las afinidades exactas del ciclo de Hill y las eficiencias de rescate alostérico directamente a partir de los registros de patch-clamp, con las referencias del folio verificadas en el índice de citas Scite (DOI 10.1162/qss_a_00146).',
- 'act4_deepening_es': 'La frontera de la biofísica fuera del equilibrio reside en conectar las observaciones experimentales de molécula única con el descubrimiento automatizado de modelos físicos. La electrofisiología moderna de patch-clamp genera millones de eventos de transición estocásticos; sin embargo, la extracción de la superficie de energía libre multidimensional subyacente ha requerido históricamente meses de ajuste manual de curvas. Actualmente, las redes neuronales informadas por la física y los integradores de Langevin diferenciables descubren la coordenada de reacción completa directamente a partir de los trazos de corriente brutos, sin imponer topologías de reacción rígidas. Los investigadores entrenan modelos dinámicos dispersos para identificar estados de transición faltantes, verificando si las moléculas pequeñas candidatas restauran el acoplamiento termodinámico real o simplemente inducen una fuga de membrana no específica. Una frontera abierta importante es predecir cómo las combinaciones de múltiples fármacos alteran el paisaje de disipación fuera del equilibrio de las proteínas de membrana multidominio. Al combinar el modelado automatizado de estados de Markov con la microcalorimetría de alto rendimiento, los investigadores pueden mapear sistemáticamente el costo energético preciso del rescate de la apertura, diseñando moduladores alostéricos de próxima generación que logren un transporte iónico máximo con un estrés metabólico mínimo para la célula huésped.',
- 'disc_body_es': 'Ampliando el teorema de fluctuación-disipación de Keizer y el ciclo de apertura irreversible del transportador ABC de Csanády (J. Gen. Physiol. DOI 10.1085/jgp.200609558; Seifert Rep. Prog. Phys. DOI 10.1088/0034-4885/75/12/126001), los moduladores triples de próxima generación (vanzacaftor/tezacaftor/deutivacaftor, Alyftrek DOI 10.58347/tml.2025.1724a) representan el entorno clínico que este marco de apertura pretende describir; el folio no modela sus sitios de unión ni reporta una probabilidad de apertura medida.',
- 'steps_es': [
-     'Etapa 1 (Trampa cinética desacoplada, G551D): La covarianza cruzada de apertura sigma_ATP,Cl ≈ 0.05 no logra transmitir la afinidad química hacia la dilatación del poro.',
-     'Etapa 2 (Acoplamiento fluctuación-disipación): La matriz de Keizer d sigma/dt = M sigma + sigma M^T + Gamma coincide con los flujos de reacción hacia adelante y hacia atrás.',
-     'Etapa 3 (Rescate por potenciador, Modelo): En el núcleo, un potenciador como el ivacaftor reduce la barrera de activación Delta G^‡ y restaura la eficiencia de acoplamiento modelada a 0.84.',
-     'Etapa 4 (Ciclo NESS estacionario): Una relación disipación-fluctuación acotada (1.12 <= 2.0) mantiene una conducción de cloruro estable en estado abierto.',
- ],
- 'rules_es': [
-     'Evaluar la covarianza sigma_ij a partir de las segundas derivadas de la entropía y la matriz de estabilidad lineal M.',
-     'Imponer una eficiencia de acoplamiento positiva >= 0.75 para un transporte cíclico funcional.',
-     'Verificar que la relación disipación-fluctuación sea <= 2.0 para excluir trampas cinéticas.',
- ],
- 'walkthrough_es': [
-     'Experimento 1 (Tipo silvestre vs. desacoplamiento G551D): Arrastra el deslizador de afinidad química de ATP desde 18.4 k_B T hacia 1.0 k_B T y observa la transición del régimen de apertura de STABLE_COUPLED_CYCLE a UNCOUPLED_DISSIPATIVE_TRAP.',
-     'Experimento 2 (Modulación del voltaje de membrana): Ajusta el potencial de membrana V_m de -80 mV a +20 mV para observar la modulación electro-alostérica de la relación disipación-fluctuación.',
-     'Experimento 3 (Selector de 4 etapas): Avanza a través de las etapas 1 a 4 para rastrear la covarianza de Onsager, la afinidad química de De Donder, el desacoplamiento G551D y la potenciación por ivacaftor.',
- ],
- 'distill_diagram_es': {
-     'analogy_title': 'Piñón de bicicleta y transmisión por cadena',
-     'analogy_sub': 'Las pedaladas deben sujetar la rueda trasera para impulsar el movimiento',
-     'force_a_title': 'Afinidad química de ATP (A_ATP)',
-     'force_a_sub': 'Impulso de combustible químico que empuja el motor hacia adelante',
-     'force_b_title': 'Potencial transmembrana (V_m)',
-     'force_b_sub': 'Gradiente de voltaje eléctrico a través del poro del canal',
-     'threshold_title': 'Umbral de eficiencia de acoplamiento (η_c ≥ 0.75)',
-     'threshold_pass': 'Ciclo bloqueado: la hidrólisis del combustible impulsa la apertura regular del poro',
-     'threshold_fail': 'Trampa desacoplada: la energía se consume como calor mientras la compuerta permanece cerrada',
- },
- 'sidenote_1_es': {
-     'body': 'Mientras que la farmacología tradicional trata la apertura del transportador ABC como un interruptor de equilibrio de encendido/apagado, el modelo fuera del equilibrio de este folio representa una variante de apertura como la G551D como un sumidero de disipación donde la hidrólisis de ATP está mal acoplada al trabajo del poro, y un potenciador como el medio para restaurar dicho acoplamiento. Esta es una analogía física dentro del modelo, no un mecanismo medido del ivacaftor.',
-     'kicker': 'NOTA LATERAL P.01 · TRANSFERENCIA BIDIRECCIONAL A LA TERAPIA CON MODULADORES DEL TRANSPORTADOR ABC',
- },
- 'sidenote_2_es': {
-     'body': 'Harada y Sasa demostraron que la ruptura del balance detallado en motores moleculares en estado estacionario produce una disipación anómala Q_hk = gamma integral [v_omega^2 - (2 k_B T / gamma) Re(mu_omega)] d omega / (2 pi) directamente proporcional a la tasa de hidrólisis de ATP.',
-     'kicker': 'NOTA LATERAL P.01-B · VIOLACIÓN DEL BALANCE DETALLADO DE HARADA–SASA (DOI 10.1103/PhysRevLett.95.130602)',
- },
+META_3D = (
+    'Keizer Non-Equilibrium ATP Double-Well Landscape',
+    'X: Conformational Reaction Coordinate · Z: Fluctuation Mode · Y: Tilted Free Energy ΔG(x)',
+)
+
+ES_TRANSLATION = {
+    'title_es': 'Teoremas de Fluctuación-Disipación Fuera del Equilibrio y Energética de Compuerta Alostérica',
+    'subtitle_es': (
+        'Cómo la covarianza de Keizer, la disipación de Harada–Sasa y una red de Hill de dos '
+        'ciclos distinguen la apertura acoplada del gasto inútil de combustible.'
+    ),
+    'why_es': (
+        'Un ciclo acoplado transmite 88% de su impulso químico a la apertura del poro en el '
+        'modelo; cuando la bisagra se desacopla, añadir combustible solo produce calor.'
+    ),
+    'plain_es': (
+        'Imagina una compuerta microscópica en la pared de una célula que deja pasar sales '
+        'minerales indispensables. Esta compuerta funciona como un motor pequeño que consume '
+        'combustible químico. Cuando la conexión entre el combustible y el pestillo está firme, '
+        'el empuje abre la puerta y el fluido se mantiene equilibrado. Si un cambio genético '
+        'debilita esa bisagra, el motor gira en vacío. Quema paquetes de combustible y suelta '
+        'calor inútil mientras el poro casi no se mueve. Darle más combustible no repara una '
+        'bisagra suelta. Analizar esta compuerta como una máquina térmica fuera del equilibrio '
+        'explica por qué restaurar el acoplamiento mecánico importa más que sumar combustible.'
+    ),
+    'deep_es': (
+        'El verificador en Python (skills/physics/p01/verify_p01_keizer_fdt.py) resuelve una red '
+        'de Markov de 3 estados y 2 ciclos a 310.15 K. Dos controles regulan el modelo: la '
+        'afinidad química de ATP (0 a 25 k_B T; 18.4 k_B T = 47.45 kJ/mol) y el voltaje de '
+        'membrana (−80 a +20 mV). En el punto base acoplado, el modelo arroja η_c = 0.881, '
+        'R_df = 1.135, P_O = 0.122 y Q_TUR = 20.27 ≥ 2. En la variante desacoplada '
+        '(k_b^0 = 0.04 s⁻¹), η_c cae a 0.096 incluso con combustible al máximo.'
+    ),
+    'bridge_es': (
+        'Contextualiza por qué los potenciadores alostéricos (ivacaftor y deutivacaftor en '
+        'Alyftrek) se estudian en variantes de apertura del transportador ABC; este folio '
+        'educativo no modela sitios de unión ni predice resultados clínicos.'
+    ),
+    'act1_dropcap_es': (
+        'En la primavera de 1905, Albert Einstein explicó desde Berna por qué los granos de polen '
+        'danzaban bajo el microscopio de Robert Brown en 1827. El agua no era un medio continuo '
+        'quieto. Átomos invisibles golpeaban cada grano por todos lados, causando tanto los '
+        'saltos aleatorios como el arrastre viscoso. Veinte años después, John Johnson y Harry '
+        'Nyquist midieron ese mismo murmullo térmico en resistencias de cobre. En 1931, Lars '
+        'Onsager mostró que los sistemas cerca del equilibrio obedecen una simetría limpia al '
+        'invertir el tiempo. Las células vivas rompen esa simetría a propósito. Sus canales '
+        'proteicos consumen combustible químico para convertir el azar térmico en un ciclo de un '
+        'solo sentido. Cuando el enlace entre el combustible y la compuerta falla, el motor '
+        'disipa calor mientras la puerta sigue cerrada.'
+    ),
+    'act1_body_es': (
+        'Entre 1987 y 2015, Joel Keizer, Takahiro Harada, Shin-ichi Sasa, Udo Seifert y Andre '
+        'Barato formalizaron la termodinámica de máquinas moleculares impulsadas. Al consumir '
+        'adenosín trifosfato (ATP) con afinidad química A_r = k_B T ln(v_r^+ / v_r^-), se rompe '
+        'el balance detallado y circula una corriente estacionaria entre estados de Hill '
+        '(Harada & Sasa, DOI 10.1103/PhysRevLett.95.130602; Seifert, DOI '
+        '10.1088/0034-4885/75/12/126001). Los registros de molécula única en canales CFTR '
+        'mostraron un ciclo de apertura irreversible acoplado a la hidrólisis de ATP (Csanády, '
+        'Nairn & Gadsby, DOI 10.1085/jgp.200609558). Barato y Seifert acotaron la precisión de '
+        'cualquier corriente estacionaria mediante la Relación de Incertidumbre Termodinámica '
+        '(TUR), Q_TUR = Σ̇ · (2 D / J²) ≥ 2 (DOI 10.1103/PhysRevLett.114.158101).'
+    ),
+    'act1_stakes_es': (
+        'Partamos de la respuesta errónea del equilibrio clásico. Un modelo de balance detallado '
+        'impone corriente nula (J = 0) y disipación nula (Σ̇ = 0). Otro error común supone que '
+        'subir el ATP abre cualquier compuerta lenta. En una red de Hill de 2 ciclos con una ruta '
+        'de deslizamiento inútil, la eficiencia η_c = J_prod / (J_prod + J_slip) depende de la '
+        'razón cinética en el estado unido a ATP, no del combustible A_ATP. En el ajuste '
+        'desacoplado de este folio (k_b^0 = 0.04 s⁻¹), subir A_ATP de 18.4 a 25.0 k_B T deja '
+        'η_c fijo en 0.096 mientras la disipación sube de 3.05 a 4.14 k_B/s. Solo un modelo de '
+        'no equilibrio distingue el trabajo útil del calor desperdiciado.'
+    ),
+    'pullquote_es': (
+        '"Un canal impulsado por ATP no es un tubo pasivo: sin una bisagra mecánica acoplada, '
+        'más combustible solo acelera la pérdida de calor."'
+    ),
+    'act2_analogy_es': (
+        'Al subir una cuesta en bicicleta, cada pedalada empuja la rueda trasera cuando la cadena '
+        'sujeta bien el piñón. Si la cadena se sale de los dientes, tus piernas giran rápido y '
+        'generan calor mientras la bicicleta queda quieta. El desviador devuelve la cadena al '
+        'engrane para recuperar el avance. La analogía termina donde empieza el ruido térmico: una '
+        'cadena de acero no retrocede sola al dejar de pedalear, mientras que las moléculas de '
+        'agua golpean una proteína miles de millones de veces por segundo e invierten pasos '
+        'cuando baja el combustible químico.'
+    ),
+    'act2_plain_primer_es': (
+        'En la Lámina P.01-A, la afinidad química y el voltaje de membrana gobiernan la compuerta '
+        'de 3 estados. El primer control fija la Afinidad Química de ATP en unidades térmicas '
+        'k_B T (a 310.15 K, 18.4 k_B T equivalen a 47.45 kJ/mol). Bajarlo a 0 elimina el impulso '
+        'químico y devuelve el sistema al equilibrio térmico. El segundo fija el Potencial '
+        'Transmembrana de −80 mV a +20 mV. Un voltaje negativo estabiliza el estado abierto y '
+        'eleva el acoplamiento; uno positivo dificulta la apertura y desvía más ciclos hacia la '
+        'fuga inútil. Observa cómo cambian a la vez eficiencia, disipación, probabilidad de '
+        'apertura y cota TUR.'
+    ),
+    'act2_intuition_es': (
+        'El verificador autónomo (skills/physics/p01/verify_p01_keizer_fdt.py) resuelve una red '
+        'de Markov de 3 estados y 2 ciclos: cerrado apo (C_0), cerrado con ATP (C_ATP) y abierto '
+        '(O). Cada transición cumple el balance detallado local a T = 310.15 K '
+        '(RT = 2.5787 kJ/mol, RT/F = 26.7267 mV). Tanto el ciclo productivo '
+        '(C_0 → C_ATP → O → C_0) como el ciclo inútil (C_0 → C_ATP → C_0) comparten afinidad '
+        'a_ATP = A_ATP / (k_B T), mientras el voltaje E_3(V_m) = E_3^0 + z_g F V_m / RT se '
+        'cancela en bucles cerrados para evitar movimiento perpetuo. En el punto base ilustrativo '
+        '(k_b^0 = 20 s⁻¹, k_s^0 = 0.15 s⁻¹, 18.4 k_B T, −30 mV), el modelo da η_c = 0.881, '
+        'R_df = 1.135, P_O = 0.122 y J_prod = 0.974 s⁻¹. Despolarizar a +20 mV baja η_c a 0.719 '
+        '(por debajo de 0.75). Reducir k_b^0 a 0.04 s⁻¹ ilustra una trampa desacoplada '
+        '(η_c = 0.096, R_df = 10.463, P_O = 0.002), y elevarlo a 11 s⁻¹ recupera η_c = 0.869. '
+        'Todas las constantes son parámetros educativos, no tasas medidas de CFTR.'
+    ),
+    'act2_deepening_es': (
+        'Al eliminar p_1 = 1 − p_2 − p_3, la ecuación maestra de 3 estados se reduce a un sistema '
+        'lineal de Keizer de 2×2 con matriz de deriva M y matriz de ruido Γ. Resolver '
+        'M Σ + Σ M^T + Γ = 0 en forma cerrada —comprobado con integración Runge–Kutta de orden 4 '
+        '(error máximo 2.8 × 10⁻¹²)— produce una covarianza Σ simétrica definida positiva. La '
+        'ruptura del balance detallado aparece en la circulación antisimétrica Q = M Σ − Σ M^T, '
+        'donde Q_23 = −J_prod y se anula en A_ATP = 0. La producción de entropía '
+        'Σ̇ = (J_prod + J_slip) a_ATP coincide con la suma por aristas de Schnakenberg. Derivar '
+        'el generador inclinado det(λ I − W(u)) = 0 da la varianza 2 D_prod y '
+        'Q_TUR = Σ̇ · (2 D_prod / J_prod²) ≥ 2 (20.27 en el punto base; 2.45 en 1.0 k_B T).'
+    ),
+    'act4_human_ai_es': (
+        'Inferir tasas de Markov a partir de trazos de patch-clamp de molécula única es difícil '
+        'porque las aperturas breves se mezclan con ruido térmico. Simuladores diferenciables '
+        'como jax-md/jax-md (DOI 10.1088/1742-5468/ac3ae9) y herramientas de descubrimiento '
+        'disperso como dynamicslab/pysindy (DOI 10.1073/pnas.1517384113) ayudan a ajustar '
+        'grafos de tasas y contrastar cotas termodinámicas como Q_TUR ≥ 2 contra histogramas '
+        'empíricos. El contexto de citas de las referencias se consulta en Scite '
+        '(DOI 10.1162/qss_a_00146).'
+    ),
+    'act4_deepening_es': (
+        'Un modelo que cumple las cotas termodinámicas sigue necesitando contraste experimental. '
+        'Ajustar trazos de corriente con 3 estados no identifica por sí solo bolsillos de unión '
+        'atómicos ni separa estados intermedios con tiempos de residencia parecidos. Lo que aporta '
+        'el marco fuera del equilibrio es un filtro falsable: toda propuesta cinética debe '
+        'respetar Σ̇ ≥ 0, el balance detallado en impulso nulo y el piso de incertidumbre '
+        'Q_TUR ≥ 2 antes de compararse con datos de laboratorio.'
+    ),
+    'disc_body_es': (
+        'Combinar la covarianza de Keizer con el ciclo irreversible de Csanády '
+        '(DOI 10.1085/jgp.200609558) y la cota de Barato y Seifert '
+        '(DOI 10.1103/PhysRevLett.114.158101) muestra por qué el combustible por sí solo no '
+        'rescata una bisagra desacoplada. Los moduladores triples como Alyftrek '
+        '(DOI 10.58347/tml.2025.1724a) dan contexto clínico; este folio no modela sitios de unión '
+        'ni resultados en pacientes.'
+    ),
+    'steps_es': [
+        (
+            'Etapa 1 (Equilibrio vs. ciclo impulsado): En A_ATP = 0, el balance detallado impone '
+            'corriente nula (J_prod = 0) y disipación nula (Σ̇ = 0), con P_O^eq = 0.041 en −30 mV.'
+        ),
+        (
+            'Etapa 2 (Covarianza y circulación de Keizer): Resolver M Σ + Σ M^T + Γ = 0 produce '
+            'una covarianza Σ definida positiva y circulación antisimétrica Q_23 = −J_prod.'
+        ),
+        (
+            'Etapa 3 (Trampa desacoplada vs. bisagra rescatada): Bajar k_b^0 de 20 a 0.04 s⁻¹ '
+            'hunde η_c a 0.096 (R_df = 10.463); elevar k_b^0 a 11 s⁻¹ recupera η_c = 0.869.'
+        ),
+        (
+            'Etapa 4 (Ciclo estacionario y cota TUR): En 18.4 k_B T (47.45 kJ/mol) y −30 mV, el '
+            'modelo acoplado da η_c = 0.881, R_df = 1.135, P_O = 0.122 y Q_TUR = 20.27 ≥ 2.'
+        ),
+    ],
+    'rules_es': [
+        'Cumplir balance detallado local en cada arista para que ambos ciclos compartan afinidad A_ATP / (k_B T) y se anulen en A_ATP = 0.',
+        'Resolver M*Sigma + Sigma*M^T + Gamma = 0 para la covarianza de Keizer 2x2 y verificar Q_23 = (M*Sigma - Sigma*M^T)_23 = -J_prod.',
+        'Reportar η_c = J_prod / (J_prod + J_slip), R_df = 1 / η_c y Q_TUR ≥ 2 como valores ilustrativos del modelo, no asesoría médica.',
+    ],
+    'walkthrough_es': [
+        (
+            'Experimento 1 (Límite de equilibrio): Arrastra Afinidad Química de ATP de 18.4 a '
+            '0.0 k_B T y observa cómo J_prod y Σ̇ caen a cero con P_O^eq = 0.041.'
+        ),
+        (
+            'Experimento 2 (Umbral electro-alostérico): Barre Potencial Transmembrana V_m de '
+            '−80 mV a +20 mV en 18.4 k_B T; η_c baja de 0.954 a 0.719 y cruza 0.75.'
+        ),
+        (
+            'Experimento 3 (Ejecutar el verificador): Corre verify_p01_keizer_fdt.py para '
+            'comparar la base acoplada (η_c = 0.881) con la trampa desacoplada (η_c = 0.096, '
+            'R_df = 10.463) incluso a 25.0 k_B T.'
+        ),
+    ],
+    'distill_diagram_es': {
+        'analogy_title': 'Piñón de bicicleta y cadena que patina',
+        'analogy_sub': 'El enganche fija qué fracción del esfuerzo mueve la rueda',
+        'force_a_title': 'Afinidad química de ATP (A_ATP)',
+        'force_a_sub': 'Impulso químico (0–25 k_B T) que sostiene el flujo cíclico',
+        'force_b_title': 'Potencial transmembrana (V_m)',
+        'force_b_sub': 'Voltaje de membrana (−80 a +20 mV) que inclina el estado abierto',
+        'threshold_title': 'Umbral de acoplamiento (η_c ≥ 0.75 · R_df ≤ 2.0)',
+        'threshold_pass': 'Ciclo acoplado: la apertura productiva domina sobre la fuga',
+        'threshold_fail': 'Limitado o atrapado: el combustible se disipa mientras la puerta sigue cerrada',
+    },
+    'sidenote_1_es': {
+        'body': (
+            'En el modelo de 3 estados y 2 ciclos a 310.15 K (E_2 = 1.0, E_3^0 = 3.5 k_B T, '
+            'z_g = 0.60, k_b^0 = 20 s⁻¹, k_s^0 = 0.15 s⁻¹), el ciclo acoplado da η_c = 0.881 y '
+            'R_df = 1.135 en −30 mV. Bajar k_b^0 a 0.04 s⁻¹ modela una trampa desacoplada '
+            '(η_c = 0.096, R_df = 10.463); es una analogía educativa, no un mecanismo clínico.'
+        ),
+        'kicker': 'NOTA LATERAL P.01-A · PARÁMETROS Y ALCANCE DEL MODELO',
+    },
+    'sidenote_2_es': {
+        'body': (
+            'Harada y Sasa (DOI 10.1103/PhysRevLett.95.130602) vincularon la ruptura del balance '
+            'detallado con el calor disipado en exceso. Para ciclos de Markov discretos, Barato y '
+            'Seifert (DOI 10.1103/PhysRevLett.114.158101) acotaron la precisión mediante '
+            'Q_TUR = Σ̇ · (2 D_prod / J_prod²) ≥ 2, comprobada en cada punto impulsado.'
+        ),
+        'kicker': 'NOTA LATERAL P.01-B · DISIPACIÓN DE HARADA–SASA Y COTA TUR',
+    },
 }

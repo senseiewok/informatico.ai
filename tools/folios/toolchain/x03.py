@@ -15,13 +15,13 @@ FOLIO = {
     'title_es': 'El Kit de Bóvedas, Madera y Marcos Recíprocos para Pequeños Estudios de Arquitectura',
     'subtitle': (
         "How an illustrative seven-voussoir parabolic arch is extruded in pure Python into "
-        "auditable GLB, 3MF, Part-21 STEP, and R2000 DXF files alongside Heyman's middle-third "
-        "kern bound and a two-band radiative sky-cooling balance."
+        "auditable GLB, 3MF, Part-21 STEP, and R2000 DXF files alongside the classical middle-third "
+        "rule from elastic theory and a two-band radiative sky-cooling balance."
     ),
     'subtitle_es': (
         'Cómo un arco parabólico ilustrativo de siete dovelas se extruye en Python puro hacia '
-        'archivos auditables GLB, 3MF, STEP Parte 21 y DXF R2000 junto con el núcleo central de '
-        'Heyman y un balance radiativo diurno de dos bandas.'
+        'archivos auditables GLB, 3MF, STEP Parte 21 y DXF R2000, junto con la regla clásica del '
+        'tercio medio de la teoría elástica y un balance radiativo diurno de dos bandas.'
     ),
     'why_en': (
         'Small architecture studios and students exploring compression arches benefit from '
@@ -234,7 +234,7 @@ FOLIO = {
     ],
     'readouts': [
         {'label': '7-Voussoir Topology (V, E, F) (fixed)', 'value': 'V=56, E=126, F=84 · χ=14'},
-        {'label': 'Thrust H & Heyman Kern', 'value': 'H = 27.0 kN · |e| = 18.0 ≤ 66.67 mm'},
+        {'label': 'Thrust H & Middle-Third Kern', 'value': 'H = 27.0 kN · |e| = 18.0 ≤ 66.67 mm'},
         {'label': '2-Band Sky-Cooling Model (fixed)', 'value': 'q_net = 98.4 W/m² · ΔT_eq = −7.08 °C'},
         {'label': '4-Format & Kern Gate', 'value': 'GLB · STEP · 3MF · DXF PASS'},
     ],
@@ -371,7 +371,7 @@ FOLIO = {
         'force_a_sub': 'Reshapes the 7 parabolic voussoirs and scales thrust H = q L² / (8 f).',
         'force_b_title': 'Thrust Line Eccentricity (|e|)',
         'force_b_sub': 'Offsets the planar compression resultant from joint mid-depth.',
-        'threshold_title': 'Heyman Middle-Third Kern (|e| ≤ t/6 = 66.67 mm)',
+        'threshold_title': 'Middle-Third Kern (|e| ≤ t/6 = 66.67 mm)',
         'threshold_pass': 'Offset |e| ≤ t/6 (66.67 mm): Planar model joint stays in compression.',
         'threshold_fail': 'Offset |e| > t/6 (66.67 mm): Exceeds planar middle-third kern bound.',
     },
@@ -418,7 +418,7 @@ FOLIO = {
      'force_a_sub': 'Remodela las 7 dovelas parabólicas y escala el empuje H = q L² / (8 f).',
      'force_b_title': 'Excentricidad de la línea de empuje (|e|)',
      'force_b_sub': 'Desplaza la resultante de compresión plana respecto a la profundidad media de la junta.',
-     'threshold_title': 'Núcleo del tercio medio de Heyman (|e| ≤ t/6 = 66.67 mm)',
+     'threshold_title': 'Núcleo del tercio medio (|e| ≤ t/6 = 66.67 mm)',
      'threshold_pass': 'Desplazamiento |e| ≤ t/6 (66.67 mm): La junta del modelo plano permanece en compresión.',
      'threshold_fail': 'Desplazamiento |e| > t/6 (66.67 mm): Excede el límite del núcleo del tercio medio plano.',
  },

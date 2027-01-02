@@ -18,6 +18,7 @@ const PILLAR_LOADERS = {
   toolchain: () => import("./playgrounds-toolchain.mjs"),
   timegravity: () => import("./playgrounds-timegravity.mjs"),
   essays: () => import("./playgrounds-essays.mjs"),
+  space: () => import("./playgrounds-space.mjs"),
 };
 
 function isEsActive() {
@@ -148,6 +149,10 @@ function createPlaygroundContext(section) {
   let dirty = true;
   let insightEn = "";
   let insightEs = "";
+  let readoutEl = null;
+  let readoutRows = null;
+  let readoutShown = "";
+  let painted = [];
   const audio = createAudioHelper();
   const langListeners = [];
   const themeListeners = [];
@@ -172,12 +177,14 @@ function createPlaygroundContext(section) {
   function renderOnce(dt = 0) {
     syncBackingSize();
     c2d.save();
+    painted = [];
     try {
       if (loopFn) loopFn(dt, elapsed);
       else drawFn();
     } finally {
       c2d.restore();
     }
+    if (painted.length) setReadout(painted);
     dirty = false;
   }
 
@@ -248,8 +255,52 @@ function createPlaygroundContext(section) {
     }
   }
 
+  /** Numbers from the drawing as page text, shown only on narrow screens: rows of [label EN, label ES, value, "good" | "bad" | ""]. */
+  function setReadout(rows) {
+    readoutRows = rows;
+    const next = JSON.stringify(rows) + isEsActive();
+    if (next === readoutShown) return;
+    readoutShown = next;
+    if (!readoutEl) {
+      readoutEl = document.createElement("dl");
+      readoutEl.className = "tp-pg-readout";
+      canvas.parentElement.after(readoutEl);
+    }
+    readoutEl.replaceChildren(...rows.map(([en, es, value, tone]) => {
+      const cell = document.createElement("div");
+      const name = document.createElement("dt");
+      const number = document.createElement("dd");
+      name.textContent = isEsActive() ? es : en;
+      number.textContent = value;
+      if (tone) number.className = `tp-pg-readout-${tone}`;
+      cell.append(name, number);
+      return cell;
+    }));
+  }
+
+  /**
+   * Text painted in the drawing is about 5 pixels tall on a phone. A text() or pill() call marked `readout` is
+   * repeated in the page-text readout: `true` splits "Label: value" (or "=", and " · " between pairs), and
+   * [label EN, label ES] names the number when the painted words do not.
+   */
+  function noteReadout(str, mark, color) {
+    if (!mark) return;
+    const tone = color === pal.verdigris ? "good" : color === pal.minium ? "bad" : "";
+    const pair = /^([^:=≈]+?)\s*(?:[:=]|(?=≈))\s*(.+)$/;
+    if (Array.isArray(mark)) {
+      const m = str.match(pair);
+      painted.push([mark[0], mark[1], m ? m[2] : str, tone]);
+      return;
+    }
+    str.split(/ · |\s{3,}/).forEach((part) => {
+      const m = part.match(pair);
+      if (m) painted.push([m[1], m[1], m[2], tone]);
+    });
+  }
+
   function refreshLanguage() {
     updateAria();
+    if (readoutRows) setReadout(readoutRows);
     if (insightEl && (insightEn || insightEs)) {
       insightEl.textContent = isEsActive() ? insightEs : insightEn;
     }
@@ -369,42 +420,69 @@ function createPlaygroundContext(section) {
     };
   }
 
+  /**
+   * The canvas has `touch-action: pan-y`: an up-and-down finger scrolls the page, a sideways one plays the toy.
+   * So a finger does nothing until it has moved sideways or lifted in place (a tap); once the browser takes the
+   * finger to scroll it sends pointercancel, and a toy that never started is left as it was. After a sideways
+   * start the finger may go anywhere.
+   */
   function onPointer({ down, move, up, click }) {
+    const SLOP = 8; // screen pixels
     let activeId = null;
+    let waiting = false;
     let startPos = null;
+    let startX = 0;
+    let startY = 0;
     let moved = false;
+    const begin = (ev) => {
+      waiting = false;
+      if (down) down(startPos, ev);
+      requestDraw();
+    };
     canvas.addEventListener("pointerdown", (ev) => {
+      if (!ev.isPrimary) return;
       activeId = ev.pointerId;
       startPos = toCanvasXY(ev);
+      startX = ev.clientX;
+      startY = ev.clientY;
       moved = false;
       try {
         canvas.setPointerCapture(ev.pointerId);
       } catch (_e) { /* ignore */ }
-      if (down) down(startPos, ev);
-      requestDraw();
+      waiting = ev.pointerType === "touch";
+      if (!waiting) begin(ev);
     });
     canvas.addEventListener("pointermove", (ev) => {
       const pt = toCanvasXY(ev);
-      if (activeId === ev.pointerId && startPos) {
-        const dx = pt.x - startPos.x;
-        const dy = pt.y - startPos.y;
-        if (dx * dx + dy * dy > 36) moved = true;
+      const isActive = activeId === ev.pointerId;
+      if (isActive) {
+        const dx = Math.abs(ev.clientX - startX);
+        const dy = Math.abs(ev.clientY - startY);
+        if (Math.hypot(dx, dy) > (ev.pointerType === "touch" ? SLOP : 3)) moved = true;
+        if (waiting) {
+          if (dx < SLOP || dx < dy) return;
+          begin(ev);
+        }
       }
-      if (move) move(pt, activeId === ev.pointerId, ev);
-      if (activeId === ev.pointerId) requestDraw();
+      if (move) move(pt, isActive, ev);
+      if (isActive) requestDraw();
     });
     const finish = (ev) => {
-      const pt = toCanvasXY(ev);
-      const wasActive = activeId === ev.pointerId;
-      if (wasActive) {
-        activeId = null;
-        try {
-          canvas.releasePointerCapture(ev.pointerId);
-        } catch (_e) { /* ignore */ }
-        if (up) up(pt, ev);
-        if (click && !moved) click(pt, ev);
-        requestDraw();
+      if (activeId !== ev.pointerId) return;
+      activeId = null;
+      const cancelled = ev.type === "pointercancel";
+      try {
+        canvas.releasePointerCapture(ev.pointerId);
+      } catch (_e) { /* ignore */ }
+      if (waiting && (cancelled || moved)) {
+        waiting = false;
+        return;
       }
+      if (waiting) begin(ev);
+      const pt = toCanvasXY(ev);
+      if (up) up(pt, ev);
+      if (click && !moved && !cancelled) click(pt, ev);
+      requestDraw();
     };
     canvas.addEventListener("pointerup", finish);
     canvas.addEventListener("pointercancel", finish);
@@ -461,7 +539,7 @@ function createPlaygroundContext(section) {
   }
 
   function roundRect(x, y, w, h, r, fill, stroke, lw = 1.5) {
-    const rad = Math.min(r, w / 2, h / 2);
+    const rad = fill === pal.card ? 0 : Math.min(r, w / 2, h / 2); // panels are square; drawn objects keep their shape
     c2d.save();
     c2d.beginPath();
     c2d.moveTo(x + rad, y);
@@ -497,6 +575,7 @@ function createPlaygroundContext(section) {
   }
 
   function text(str, x, y, opts = {}) {
+    noteReadout(String(str), opts.readout, opts.color);
     c2d.save();
     const size = Math.max(11, opts.size || 13);
     const weight = opts.weight || "600";
@@ -510,7 +589,9 @@ function createPlaygroundContext(section) {
     c2d.restore();
   }
 
+  /** A read-only label on the drawing: colored words on the page's own color, so it never looks like a button. */
   function pill(str, x, y, opts = {}) {
+    noteReadout(String(str), opts.readout, opts.fill);
     const size = Math.max(12, opts.size || 12);
     c2d.save();
     c2d.font = `700 ${size}px ${pal.fontSans}`;
@@ -522,8 +603,13 @@ function createPlaygroundContext(section) {
     const rawRx = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
     const rx = Math.max(4, Math.min(W - w - 4, rawRx));
     const ry = y - h / 2;
-    roundRect(rx, ry, w, h, h / 2, opts.fill || pal.card, opts.stroke || pal.ruleStrong, 1.2);
-    c2d.fillStyle = opts.color || pal.ink;
+    c2d.globalAlpha = 0.88;
+    c2d.fillStyle = pal.card;
+    c2d.fillRect(rx, ry, w, h);
+    c2d.globalAlpha = 1;
+    const loud = [pal.minium, pal.verdigris, pal.prussian, pal.sienna].includes(opts.fill);
+    const legible = [pal.minium, pal.verdigris, pal.prussian, pal.sienna, pal.ink].includes(opts.color);
+    c2d.fillStyle = loud ? opts.fill : legible ? opts.color : pal.ink;
     c2d.textAlign = "center";
     c2d.textBaseline = "middle";
     c2d.fillText(String(str), rx + w / 2, y + 0.5, w - padX);
@@ -625,6 +711,7 @@ function createPlaygroundContext(section) {
     addToggleGroup,
     addRange,
     setInsight,
+    setReadout,
     onPointer,
     onKey,
     onLangChange: (fn) => langListeners.push(fn),
@@ -637,6 +724,228 @@ function createPlaygroundContext(section) {
     text,
     pill,
     audio,
+  };
+}
+
+function createSvgPlaygroundContext(section) {
+  const svgHost = section.querySelector(".tp-pg-svg-host") || section.querySelector(".tp-pg-frame") || section;
+  const bar = section.querySelector(".tp-pg-bar");
+  const insightEl = section.querySelector(".tp-pg-insight");
+  let pal = readPalette();
+  let insightEn = "";
+  let insightEs = "";
+  let readoutEl = null;
+  let readoutRows = null;
+  let readoutShown = "";
+  const langListeners = [];
+  const themeListeners = [];
+  const barSyncFns = [];
+
+  function setInsight(en, es) {
+    insightEn = en;
+    insightEs = es || en;
+    if (insightEl) insightEl.textContent = isEsActive() ? insightEs : insightEn;
+  }
+
+  function setReadout(rows) {
+    readoutRows = rows;
+    const next = JSON.stringify(rows) + isEsActive();
+    if (next === readoutShown) return;
+    readoutShown = next;
+    if (!readoutEl) {
+      readoutEl = document.createElement("dl");
+      readoutEl.className = "tp-pg-readout";
+      svgHost.after(readoutEl);
+    }
+    readoutEl.replaceChildren(...rows.map(([en, es, value, tone]) => {
+      const cell = document.createElement("div");
+      const name = document.createElement("dt");
+      const number = document.createElement("dd");
+      name.textContent = isEsActive() ? es : en;
+      number.textContent = value;
+      if (tone) number.className = `tp-pg-readout-${tone}`;
+      cell.append(name, number);
+      return cell;
+    }));
+  }
+
+  function refreshLanguage() {
+    const barAria = isEsActive() ? bar.getAttribute("data-aria-es") : bar.getAttribute("data-aria-en");
+    if (barAria) bar.setAttribute("aria-label", barAria);
+    if (readoutRows) setReadout(readoutRows);
+    if (insightEl && (insightEn || insightEs)) insightEl.textContent = isEsActive() ? insightEs : insightEn;
+    barSyncFns.forEach((fn) => fn());
+    langListeners.forEach((fn) => fn(isEsActive()));
+  }
+
+  function clearBar() {
+    bar.replaceChildren();
+    barSyncFns.length = 0;
+  }
+
+  function addButton({ labelEn, labelEs, accent = false, pressed = null, onClick }) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = accent ? "tp-pg-btn tp-pg-btn-accent" : "tp-pg-btn";
+    if (pressed !== null) btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+    const syncLabel = () => { btn.textContent = isEsActive() ? labelEs || labelEn : labelEn; };
+    syncLabel();
+    barSyncFns.push(syncLabel);
+    btn.addEventListener("click", () => onClick(btn));
+    bar.appendChild(btn);
+    return {
+      el: btn,
+      setPressed(v) { btn.setAttribute("aria-pressed", v ? "true" : "false"); },
+      setLabels(en, es) { labelEn = en; labelEs = es || en; syncLabel(); },
+    };
+  }
+
+  function addToggleGroup({ options, value, onChange }) {
+    let current = value;
+    const buttons = [];
+    options.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tp-pg-btn";
+      btn.setAttribute("aria-pressed", opt.id === current ? "true" : "false");
+      const syncLabel = () => { btn.textContent = isEsActive() ? opt.labelEs || opt.labelEn : opt.labelEn; };
+      syncLabel();
+      barSyncFns.push(syncLabel);
+      btn.addEventListener("click", () => {
+        current = opt.id;
+        buttons.forEach((b, idx) => b.setAttribute("aria-pressed", options[idx].id === current ? "true" : "false"));
+        onChange(current);
+      });
+      bar.appendChild(btn);
+      buttons.push(btn);
+    });
+    return {
+      buttons,
+      setValue(next) {
+        current = next;
+        buttons.forEach((b, idx) => b.setAttribute("aria-pressed", options[idx].id === current ? "true" : "false"));
+      },
+    };
+  }
+
+  function addRange({ labelEn, labelEs, min, max, step = 1, value, formatValue, onInput }) {
+    const wrap = document.createElement("div");
+    wrap.className = "tp-pg-range-wrap";
+    const id = `tp-pgr-${Math.random().toString(36).slice(2, 8)}`;
+    const lbl = document.createElement("label");
+    lbl.className = "tp-pg-range-label";
+    lbl.setAttribute("for", id);
+    const input = document.createElement("input");
+    input.id = id;
+    input.type = "range";
+    input.className = "tp-pg-range";
+    input.min = String(min);
+    input.max = String(max);
+    input.step = String(step);
+    input.value = String(value);
+    const syncText = () => {
+      const vNum = parseFloat(input.value);
+      const valStr = formatValue ? formatValue(vNum, isEsActive()) : String(vNum);
+      lbl.textContent = `${isEsActive() ? labelEs || labelEn : labelEn}: ${valStr}`;
+    };
+    syncText();
+    barSyncFns.push(syncText);
+    input.addEventListener("input", () => { syncText(); onInput(parseFloat(input.value)); });
+    wrap.appendChild(lbl);
+    wrap.appendChild(input);
+    bar.appendChild(wrap);
+    return { input, setValue(v) { input.value = String(v); syncText(); } };
+  }
+
+  let mo = null;
+  let destroyed = false;
+  let refreshQueued = false;
+  let themeDirty = false;
+  let langDirty = false;
+
+  function destroy() {
+    if (destroyed) return;
+    destroyed = true;
+    if (mo) {
+      mo.disconnect();
+      mo = null;
+    }
+    if (typeof window !== "undefined") {
+      window.removeEventListener("tp-lang-change", onLangEvent);
+    }
+  }
+
+  function flushUpdates() {
+    refreshQueued = false;
+    if (destroyed || !section.isConnected) {
+      destroy();
+      return;
+    }
+    const doLang = langDirty;
+    const doTheme = themeDirty;
+    langDirty = false;
+    themeDirty = false;
+    if (doTheme) {
+      pal = readPalette();
+      themeListeners.forEach((fn) => fn());
+    }
+    if (doLang) {
+      refreshLanguage();
+    }
+  }
+
+  function scheduleUpdate({ theme = false, lang = false } = {}) {
+    if (destroyed || !section.isConnected) {
+      destroy();
+      return;
+    }
+    if (theme) themeDirty = true;
+    if (lang) langDirty = true;
+    if (refreshQueued) return;
+    refreshQueued = true;
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(flushUpdates);
+    } else {
+      queueMicrotask(flushUpdates);
+    }
+  }
+
+  function onLangEvent() {
+    scheduleUpdate({ lang: true });
+  }
+
+  if (typeof window !== "undefined") {
+    window.addEventListener("tp-lang-change", onLangEvent);
+    mo = new MutationObserver((muts) => {
+      if (!section.isConnected) {
+        destroy();
+        return;
+      }
+      let sawTheme = false;
+      let sawLang = false;
+      for (const m of muts) {
+        if (m.attributeName === "data-theme" || m.attributeName === "data-plate-theme") sawTheme = true;
+        else if (m.attributeName === "lang" || m.attributeName === "data-lang") sawLang = true;
+      }
+      if (sawTheme || sawLang) scheduleUpdate({ theme: sawTheme, lang: sawLang });
+    });
+    mo.observe(document.documentElement, { attributes: true });
+  }
+
+  return {
+    svgHost,
+    get pal() { return pal; },
+    isEs: isEsActive,
+    L: (en, es) => (isEsActive() ? es || en : en),
+    clearBar,
+    addButton,
+    addToggleGroup,
+    addRange,
+    setInsight,
+    setReadout,
+    onLangChange: (fn) => langListeners.push(fn),
+    onThemeChange: (fn) => themeListeners.push(fn),
+    destroy,
   };
 }
 
@@ -663,14 +972,15 @@ export function initPlaygrounds(scope = document) {
     const loader = PILLAR_LOADERS[pillar];
     if (!slug || !loader) return;
 
-    const ctx = createPlaygroundContext(section);
+    const isSvgMode = section.getAttribute("data-playground-mode") === "svg";
+    const ctx = isSvgMode ? createSvgPlaygroundContext(section) : createPlaygroundContext(section);
     loader()
       .then((mod) => {
         const registry = mod.PLAYGROUNDS || mod.default;
         const mount = registry && registry[slug];
         if (typeof mount === "function") {
           mount(ctx);
-          ctx.requestDraw();
+          if (!isSvgMode && ctx.requestDraw) ctx.requestDraw();
         } else {
           ctx.setInsight(
             "Interactive canvas ready — explore the Deep Lab controls below.",

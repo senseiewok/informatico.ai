@@ -17,9 +17,22 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import build_longform_folios as B  # noqa: E402
-from check_frontier_atlas import validate_atlas  # noqa: E402
+from check_frontier_atlas import SQUEEZE_UNITS_ES, validate_atlas  # noqa: E402
 
 ATLAS_DATE = "2026-12-01"
+
+
+def _load_atlas_modified(atlas_path: Path | None = None, default: str = ATLAS_DATE) -> str:
+    target = atlas_path or (TOOLS_DIR.parent / "data" / "frontier_atlas.json")
+    try:
+        obj = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return default
+    upd = obj.get("updated") if isinstance(obj, dict) else None
+    return upd if isinstance(upd, str) and upd.strip() else default
+
+
+ATLAS_MODIFIED = _load_atlas_modified()
 CSS_FILE = "frontier-atlas.css"
 MODULE_FILE = "frontier-atlas.mjs"
 
@@ -37,6 +50,14 @@ STATE_LABELS = {
     "SINGLE_RESULT_LEAD": ("Single Result / Lead", "Resultado único / Indicio"),
     "CONJECTURE_PROPOSED": ("Conjecture / Proposed", "Conjetura / Propuesta"),
     "OPEN_FRONTIER": ("Open Frontier", "Frontera abierta"),
+}
+
+WAITS_LABELS = {
+    "PROOF": ("A proof, a formal check or a search", "Una demostración, una revisión formal o una búsqueda"),
+    "THEORY": ("A theory nobody has yet", "Una teoría que nadie tiene todavía"),
+    "MODEL": ("A fuller model", "Un modelo más completo"),
+    "EXPERIMENT": ("An experiment or a detection still to come", "Un experimento o una detección que falta"),
+    "BUILD": ("Full-scale hardware or a real-world test", "Equipo a escala completa o una prueba real"),
 }
 
 ORIGIN_LABELS = {
@@ -80,6 +101,7 @@ def _render_fallback_rows(data: dict, rel_res: str, lang: str) -> str:
     for n in data["nodes"]:
         st_en, st_es = STATE_LABELS[n["epistemic_state"]]
         orig_en, orig_es = ORIGIN_LABELS[n["origin"]]
+        w_en, w_es = WAITS_LABELS[n["waits_on"]] if n["waits_on"] else ("—", "—")
         title_en, title_es = n["title_en"], n["title_es"]
         href = B._href(rel_res, n["href"])
         reps = ", ".join(n["representations"])
@@ -90,8 +112,11 @@ def _render_fallback_rows(data: dict, rel_res: str, lang: str) -> str:
         )
         sq = n.get("squeeze")
         if sq:
-            sq_en = f"{sq['floor_value']} to {sq['ceiling_value']} ({sq['unit']})"
-            sq_es = f"{sq['floor_value']} a {sq['ceiling_value']} ({sq['unit']})"
+            unit_en = sq["unit"]
+            unit_es = SQUEEZE_UNITS_ES[unit_en]
+            # Each end is named, so a bound computed on the page is not read as the published one.
+            sq_en = f"{sq['floor_value']} ({sq['floor_label_en']}) to {sq['ceiling_value']} ({sq['ceiling_label_en']}); {unit_en}"
+            sq_es = f"{sq['floor_value']} ({sq['floor_label_es']}) a {sq['ceiling_value']} ({sq['ceiling_label_es']}); {unit_es}"
         else:
             sq_en, sq_es = "—", "—"
         rows.append(
@@ -99,6 +124,7 @@ def _render_fallback_rows(data: dict, rel_res: str, lang: str) -> str:
               <td><a href="{B.esc(href)}"><strong>{B.esc(n['code'])}</strong> · {_bi('span', title_en, title_es)}</a></td>
               <td>{_bi('span', st_en, st_es)}</td>
               <td>{_bi('span', orig_en, orig_es)}</td>
+              <td>{_bi('span', w_en, w_es)}</td>
               <td><code>{B.esc(reps)}</code></td>
               <td>{_bi('span', sq_en, sq_es)}</td>
               <td>{doi_cell}</td>
@@ -127,7 +153,7 @@ def render_atlas_page(catalog: dict, data: dict, data_sha256: str, lang: str = "
         lang,
         image=image,
         date_published=ATLAS_DATE,
-        date_modified=ATLAS_DATE,
+        date_modified=str(data.get("updated") or ATLAS_MODIFIED),
         crumbs=crumbs,
     )
     css_ver = _asset_version(CSS_FILE)
@@ -168,7 +194,7 @@ def render_atlas_page(catalog: dict, data: dict, data_sha256: str, lang: str = "
   <section class="tp-hero fa-hero" aria-labelledby="fa-hero-title">
     <p class="tp-kicker">{_bi("span", f"Interactive Expedition Atlas · {n_nodes} Landmarks & Frontiers · {n_edges} Typed Links · {n_quests} Quest Paths", f"Atlas de expedición · {n_nodes} hitos y fronteras · {n_edges} vínculos tipados · {n_quests} rutas")}</p>
     {_bi("h1", "The Frontier Atlas: Math, Physics & What Search Opens", "Atlas de Fronteras: Matemáticas, Física y qué abre la búsqueda", "tp-h1", 'id="fa-hero-title"')}
-    {_bi("p", "A grounded topographic map of Informatico.ai's mathematical and physical frontiers. Explore where AI search and machine-checked tools make measurable headway, what each advance enables downstream, and where open barriers and failed attempts remain.", "Un mapa topográfico fundamentado de las fronteras matemáticas y físicas en Informatico.ai. Explora dónde la búsqueda por IA y la verificación en máquina logran avances medibles, qué habilita cada paso y dónde persisten barreras abiertas y callejones sin salida.", "tp-standfirst")}
+    {_bi("p", "Topographic map of Informatico.ai's mathematical and physical frontiers. Explore where AI search and machine-checked tools make measurable headway, what each step enables, and where open barriers and failed attempts remain.", "Mapa topográfico de las fronteras matemáticas y físicas en Informatico.ai. Explora dónde la búsqueda por IA y la verificación en máquina logran avances medibles, qué habilita cada paso y dónde persisten barreras abiertas y callejones sin salida.", "tp-standfirst")}
   </section>
 
   <aside class="fa-boundary" role="note" aria-labelledby="fa-boundary-title">
@@ -191,7 +217,7 @@ def render_atlas_page(catalog: dict, data: dict, data_sha256: str, lang: str = "
     </div>
 
     <div id="fa-app-root" class="fa-app-root">
-      <p class="fa-loading">{_bi("span", "Loading interactive Frontier Atlas from verified JSON...", "Cargando Atlas de Fronteras interactivo desde JSON verificado...")}</p>
+      <p class="fa-loading">{_bi("span", "Loading interactive Frontier Atlas...", "Cargando Atlas de Fronteras interactivo...")}</p>
     </div>
 
     <details class="fa-fallback-ledger">
@@ -203,6 +229,7 @@ def render_atlas_page(catalog: dict, data: dict, data_sha256: str, lang: str = "
               <th>{_bi("span", "Node", "Nodo")}</th>
               <th>{_bi("span", "Standing", "Estado")}</th>
               <th>{_bi("span", "Origin", "Origen")}</th>
+              <th>{_bi("span", "Waits on", "Depende de")}</th>
               <th>{_bi("span", "Forms", "Formas")}</th>
               <th>{_bi("span", "Squeeze Bar", "Barra de acotación")}</th>
               <th>{_bi("span", "Primary Source", "Fuente primaria")}</th>

@@ -22,7 +22,7 @@ FOLIO = {'folio_id': 'A.09',
  'date_redated': '2026-11-14',
  'current_edition': 'REV 1.1',
  'status_badge': 'HYGROSCOPIC TIMBER · REV 1.1',
- 'primary_kernel': 'tools/tectonic_verify.py',
+ 'primary_kernel': 'skills/architecture/a09/verify_a09_timoshenko_hygroscopic.py',
  'governing_law': 'κ = 6(1+m)² Δα ΔMC / [h (3(1+m)² + (1+mn)(m² + 1/mn))] · EN 1995-1-1 · CSI 06 '
                   '18 00',
  'governing_law_latex': r"\kappa = \frac{6(1 + m)^2\,\Delta\alpha\,\Delta\mathrm{MC}}{h\left[3(1 + m)^2 + (1 + m n)\left(m^2 + \frac{1}{m n}\right)\right]}, \\ \text{EN 1995-1-1}, \quad \mathrm{CSI\;06\;18\;00}",
@@ -43,17 +43,16 @@ FOLIO = {'folio_id': 'A.09',
               'step': 0.5,
               'value': 6.0,
               'unit': ' mm'}],
- 'steps': ['Stage 1 (Orthotropic Cell-Wall Sorption): Below fiber saturation (assumed ~28% MC), '
-           'this model assumes European beech swells tangentially at α_T = 0.0032 per %MC '
-           '(0.32%/%MC) and longitudinally at α_L = 0.00012 per %MC (0.012%/%MC); both are assumed '
-           'round constants.',
-           'Stage 2 (Timoshenko Adaptation, DOI 10.1364/JOSA.11.000233): Bonding passive '
-           'longitudinal restraint ply 1 (h_1, E_1) to active tangential ply 2 (h_2, E_2) with Δε '
-           '= (α_T − α_L)ΔMC = 0.01848 and assumed m = h_1/h_2 = 2, n = E_1/E_2 = 10.6 gives f = '
-           '0.4621 and κ = 1.4234 m⁻¹ (1.42 m⁻¹ rounded; m = n = 1 gives 4.62 m⁻¹).',
+ 'steps': ['Stage 1 (Orthotropic Cell-Wall Sorption): Below fiber saturation (about 28% MC assumed), '
+           'this model assumes European beech swells tangentially at α_T = 0.0032/%MC and '
+           'longitudinally at α_L = 0.00012/%MC.',
+           'Stage 2 (Timoshenko Adaptation, DOI 10.1364/JOSA.11.000233): Bonding longitudinal '
+           'restraint ply 1 (h_1, E_1) to tangential ply 2 (h_2, E_2) at ΔMC = 6.0%, h = 6.0 mm '
+           '(Δε = 0.01848) with assumed m = h_1/h_2 = 2 and n = E_1/E_2 = 10.6 gives f = 0.4621 '
+           'and κ = 1.4234 m⁻¹ (1.42 m⁻¹ rounded; m = n = 1 gives 4.62 m⁻¹).',
            'Stage 3 (Slider Heuristic & Boundary): At L = 425 mm, unrounded κ = 1.4234 m⁻¹ gives ½ '
-           'κ L² = 128.6 mm (124.7 mm arc), while the page slider scales from 1.42 m⁻¹ to 128.2 mm '
-           '(240 mm cap) and scales vent area in [12%, 92%]. Not for real structures.',
+           'κ L² = 128.6 mm (124.7 mm arc). The page slider scales from 1.42 m⁻¹ to 128.2 mm '
+           '(240 mm cap) and clamps vent area to [12%, 92%]; none may size real structures.',
            'Stage 4 (Self-Shaping Mass Timber): Grönquist et al. (2019, DOI '
            '10.1126/sciadv.aax1311) modeled self-shaping wood bilayers for curved mass timber, '
            'applied in Urbach Tower components (Wood et al. 2020).'],
@@ -117,8 +116,8 @@ FOLIO = {'folio_id': 'A.09',
                         'needed ply ratios that were not stated, and nothing was measured.'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '19 MIN READ',
- 'word_count': '4,300 WORDS',
+ 'reading_time': '10 MIN READ',
+ 'word_count': '2,580 WORDS',
  'scite': {'doi': '10.1364/JOSA.11.000233',
            'fetched_on': '2026-11-24',
            'citing_publications': 2504,
@@ -132,8 +131,8 @@ FOLIO = {'folio_id': 'A.09',
                       'tallies: 48 supporting, 1,478 mentioning, 0 contrasting) and no retraction '
                       'notice. Counts describe that 1925 paper, not this wood model.'}}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,300 WORDS',
+LONGFORM_DATA = {'reading_time': '10 MIN READ',
+ 'word_count': '2,580 WORDS',
  'parent_folios': ['A.02', 'E.04', 'A.08'],
  'lineage_mode': 'REFERENCE_COMPLETION · Completes A.02 Timber Gridshells, E.04 Moisture Sorption '
                  '& A.08 Zero-Energy Envelopes',
@@ -149,8 +148,8 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                       '10.1364/JOSA.11.000233): 2,504 citing publications (distinct from statement '
                       'tallies: 48 supporting, 1,478 mentioning, 0 contrasting) and no retraction '
                       'notice. Counts describe that 1925 paper, not this wood model.'},
- 'act1_title': 'Act I — Completing Folios A.02, E.04 & A.08: Wood Bilayers That Bend With Humidity',
- 'act1_dropcap': 'In 1925, Ukrainian-born engineer Stephen Timoshenko derived a curvature formula '
+ 'act1_title': 'Act I — Pine cone scales that open in dry air',
+ 'act1_dropcap': 'In 1925, engineer Stephen Timoshenko derived a curvature formula '
                  'for two bonded metal strips that expand unequally when heated. Seventy-two years '
                  'later, Colin Dawson, Julian Vincent, and Anne-Marie Rocca showed in Nature how '
                  'dead pine cone scales open in dry air and close in rain through two fibrous '
@@ -176,27 +175,25 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                       'than an engineering calculation, so no figure printed here may size a '
                       'building part.',
  'act1_body': 'Dead plant tissues move without motors when adjacent cell-wall layers swell '
-              'unequally with humidity: Dawson, Vincent, and Rocca (1997, DOI 10.1038/37745) '
-              'showed this in pine cone scales, and Eder, Schäffner, Burgert, and Fratzl (2020, '
-              'DOI 10.1002/adma.202001412) reviewed how cellulose microfibril orientation governs '
-              'water-driven actuation in dead wood. Stephen Timoshenko (1925, DOI '
+              'unequally with humidity. Dawson, Vincent, and Rocca (1997, DOI 10.1038/37745) '
+              'showed this mechanism in pine cone scales. Eder, Schäffner, Burgert, and Fratzl '
+              '(2020, DOI 10.1002/adma.202001412) reviewed how cellulose fiber orientation governs '
+              'water-driven motion in dead wood. Stephen Timoshenko (1925, DOI '
               '10.1364/JOSA.11.000233) derived closed-form curvature for heated bi-metal strips. '
               'Reichert, Menges, and Correa (2015, DOI 10.1016/j.cad.2014.02.010) studied '
-              'humidity-responsive wood veneer skins, while Grönquist et al. (2019, DOI '
+              'humidity-responsive veneer skins, and Grönquist et al. (2019, DOI '
               '10.1126/sciadv.aax1311) modeled self-shaping wood bilayers for curved mass timber '
               "(Wood et al. 2020). This folio adapts Timoshenko's formula with assumed constants "
-              'as an explanation, not a design method, and none of its numbers may be used on a '
-              'real structure.',
+              'as an explanation, not a design method; no figure here may size a real structure.',
  'act1_stakes': 'Curved mass-timber parts are simple to draw digitally, yet Grönquist et al. '
-                '(2019, DOI 10.1126/sciadv.aax1311) note that conventional fabrication requires '
-                'intensive manufacturing and machining. Self-shaping bilayers offer an alternative '
-                'when simulations capture moisture gradients and board-to-board material '
-                'variability (Grönquist et al. 2019). At veneer scale, Reichert, Menges, and '
-                'Correa (2015, DOI 10.1016/j.cad.2014.02.010) investigated passive humidity-driven '
-                'building skins. Even so, Peng et al. (2023, DOI 10.1186/s10086-023-02105-1) '
-                'observed cyclic adsorption-desorption hysteresis in perpendicular wood bilayers, '
-                'and their finite-element simulation placed maximum stress at the interface '
-                'between the active and passive layers.',
+                '(2019, DOI 10.1126/sciadv.aax1311) note that conventional fabrication demands '
+                'heavy machining. Self-shaping bilayers offer an alternative when simulations '
+                'track moisture gradients and board variability (Grönquist et al. 2019). At veneer '
+                'scale, Reichert, Menges, and Correa (2015, DOI 10.1016/j.cad.2014.02.010) studied '
+                'passive humidity-driven skins. Peng et al. (2023, DOI '
+                '10.1186/s10086-023-02105-1) still observed cyclic adsorption-desorption '
+                'hysteresis in perpendicular wood bilayers, and their finite-element model placed '
+                'peak stress at the active-passive bond interface.',
  'pullquote': 'In a hygroscopic wood bilayer, moisture sensing and bending motion arise from '
               'cellulose fiber orientation across two bonded plies rather than separate motors.',
  'chronology': [('1925',
@@ -222,13 +219,13 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                  'long-term creep that paper strips and pine cones do not face on a building.',
  'act2_plain_primer': 'Two controls drive the simplified calculation below. Wood Moisture Content '
                       'Shift sets the modeled change in bound water below fiber saturation, '
-                      'raising curvature proportionally. Total Timber Bilayer Thickness sets the '
+                      'raising curvature linearly. Total Timber Bilayer Thickness sets the '
                       'combined two-ply depth in millimeters, trading smaller curvature for higher '
-                      'bending stiffness. Dragging either slider updates the four readout cards '
-                      'from a rounded baseline of 1.42 per meter, with tip movement capped at '
-                      '240.0 millimeters. Meanwhile, the illustrative free-area card scales '
-                      'between 12.0 and 92.0 percent, the status label switches at 0.45 per meter, '
-                      'and the bottom SVG captions stay static.',
+                      'bending stiffness. Dragging either slider updates the four readout cards, '
+                      'the bilayer arc, and the operating dot from the rounded 1.42 per meter '
+                      'baseline. Tip movement caps at 240.0 millimeters, illustrative free area '
+                      'clamps between 12.0 and 92.0 percent, and the status label switches below '
+                      '0.45 per meter.',
  'distill_diagram': {'analogy_title': 'Wet-on-Dry Paper & Pine Cone Scale',
                      'analogy_sub': 'Unequal swelling across two bonded plies bends the strip '
                                     'without motors',
@@ -243,56 +240,49 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                      'threshold_fail': 'Below κ = 0.45 m⁻¹ switches label; hysteresis & shear '
                                        'omitted'},
  'act2_intuition': 'Timoshenko (1925, DOI 10.1364/JOSA.11.000233) analyzed thermal expansion in '
-                   'bi-metal strips; this folio mixes that formula with idealized moisture '
-                   'swelling below fiber saturation (assumed ~28% moisture content) using assumed '
-                   'round constants. Setting the assumed tangential swelling coefficient α_T = '
-                   '0.0032 per %MC and longitudinal swelling coefficient α_L = 0.00012 per %MC '
-                   '(~27:1), a Wood Moisture Content Shift ΔMC = 6.0% produces differential misfit '
-                   'strain Δε = (α_T − α_L) ΔMC = 0.01848 (0.0185 rounded). Bonding passive '
-                   'longitudinal restraint ply 1 (thickness h_1, elastic modulus E_1) to active '
-                   'tangential ply 2 (thickness h_2, elastic modulus E_2) at Total Timber Bilayer '
-                   'Thickness h = h_1 + h_2 = 6.0 mm, with assumed thickness ratio m = h_1/h_2 = 2 '
-                   'and assumed modulus ratio n = E_1/E_2 = 10.6, gives geometry factor f(m, n) = '
-                   '6(1 + m)² / [3(1 + m)² + (1 + mn)(m² + 1/(mn))] = 0.4621 and unrounded '
+                   'bi-metal strips; this folio adapts that formula to moisture swelling below '
+                   'fiber saturation (about 28% MC assumed) with assumed round constants. With '
+                   'tangential swelling α_T = 0.0032/%MC and longitudinal swelling α_L = '
+                   '0.00012/%MC (~27:1), a Wood Moisture Content Shift ΔMC = 6.0% yields misfit '
+                   'strain Δε = (α_T − α_L) ΔMC = 0.01848 (0.0185 rounded). Passive longitudinal '
+                   'ply 1 (h_1, E_1) bonds to active tangential ply 2 (h_2, E_2) at Total Timber '
+                   'Bilayer Thickness h = h_1 + h_2 = 6.0 mm. Under the stated assumptions m = h_1/h_2 = 2 '
+                   'and n = E_1/E_2 = 10.6, the geometry factor is f(m, n) = 6(1 + m)² / [3(1 + '
+                   'm)² + (1 + mn)(m² + 1/(mn))] = 3180/6881 ≈ 0.4621. That gives unrounded '
                    'curvature κ = f(m, n) Δε / h = 1.4234 m⁻¹ (1.42 m⁻¹ rounded; equal plies m = n '
-                   '= 1 give 4.62 m⁻¹). Across an assumed cantilever length L = 425 mm, unrounded '
-                   'κ gives parabolic tip deflection ½ κ L² = 128.6 mm (124.7 mm circular arc), '
-                   'whereas the page slider scales from rounded 1.42 m⁻¹ to print 128.2 mm (124.4 '
-                   'mm arc).',
- 'act2_deepening': 'In the simplified elastic strip, curvature κ scales as 1/h while bending '
-                   'stiffness scales with h³: doubling thickness halves modeled curvature while '
-                   'multiplying flexural stiffness eightfold, separating thin veneers (Reichert, '
-                   'Menges & Correa 2015, DOI 10.1016/j.cad.2014.02.010) from thicker mass-timber '
-                   'laminates (Grönquist et al. 2019, DOI 10.1126/sciadv.aax1311). Linear '
-                   'elasticity omits key wood effects: Peng et al. (2023, DOI '
-                   '10.1186/s10086-023-02105-1) observed cyclic sorption hysteresis that widened '
-                   'at lower thickness ratios and simulated finite-element peak stress at the '
-                   'active-passive layer interface, while EN 1995-1-1 rolling shear, creep, wind '
-                   'flutter, and rain-tightness remain unmodeled here.',
+                   '= 1 give 4.62 m⁻¹). Across assumed cantilever length L = 425 mm, unrounded κ '
+                   'gives parabolic deflection ½ κ L² = 128.6 mm (124.7 mm circular arc), while '
+                   'the page slider scales from 1.42 m⁻¹ to print 128.2 mm (124.4 mm arc).',
+ 'act2_deepening': 'In this elastic strip, curvature κ scales as 1/h while bending stiffness '
+                   'scales with h³. Doubling thickness halves modeled curvature while multiplying '
+                   'flexural stiffness eightfold, separating thin veneers (Reichert, Menges & '
+                   'Correa 2015, DOI 10.1016/j.cad.2014.02.010) from thicker mass-timber laminates '
+                   '(Grönquist et al. 2019, DOI 10.1126/sciadv.aax1311). Linear elasticity omits '
+                   'key wood effects. Peng et al. (2023, DOI 10.1186/s10086-023-02105-1) observed '
+                   'cyclic sorption hysteresis that widened at lower thickness ratios and '
+                   'simulated peak stress at the bond interface; EN 1995-1-1 rolling shear, creep, '
+                   'wind flutter, and rain-tightness remain untested here.',
  'walkthrough': ['Experiment 1 (Wood Moisture Content Shift ΔMC & 240 mm Cap): Drag ΔMC from 1.0% '
-                 'to 12.0%; slider κ scales linearly, tip deflection caps at 240.0 mm (ΔMC ≥ 11.5% '
+                 'to 12.0%. Slider κ scales linearly, tip deflection caps at 240.0 mm (ΔMC ≥ 11.5% '
                  'at h = 6.0 mm), and vent area clamps to [12.0%, 92.0%].',
                  'Experiment 2 (Total Timber Bilayer Thickness h & 0.45 m⁻¹ Switch): Drag h from '
-                 '3.0 to 14.0 mm (at ΔMC = 6.0%, slider κ drops from 2.84 to 0.61 m⁻¹); lowering '
-                 'ΔMC too so pre-rounded slider κ = 1.42 × (ΔMC/6) × (6/h) falls below 0.45 m⁻¹ '
-                 '(e.g., 3.0% and 9.5 mm, κ = 0.4484 m⁻¹) switches the status card to LOW '
+                 '3.0 to 14.0 mm (at ΔMC = 6.0%, slider κ drops from 2.84 to 0.61 m⁻¹). At 3.0% '
+                 'and 9.5 mm (κ = 0.4484 m⁻¹ < 0.45 m⁻¹), the status card switches to LOW '
                  'HYGROSCOPIC STROKE (MODEL).',
-                 'Experiment 3 (Stage Presets vs Static SVG Captions): Click Stage buttons 1–4 to '
-                 'tween both sliders across presets, updating the readout cards, 3D preview, and '
-                 'reactive overlay elements while the two bottom SVG captions (1.42 m⁻¹, 128 mm, '
-                 '64.5%) and circle #tp-a09-op-dot remain static.'],
+                 'Experiment 3 (Live SVG Arc & Stage Presets): Click Stage buttons 1–4 to tween '
+                 'both sliders across presets, updating the readout cards, bilayer ply arcs, '
+                 'operating dot #tp-a09-op-dot, and bilingual SVG captions together.'],
  'act4_title': 'Act IV — Open Questions: Hygro-Mechanical Simulation, Hysteresis & Weathering',
  'act4_human_ai': 'Linking Folios A.02, A.03, and E.04, Grönquist et al. (2019, DOI '
-                  '10.1126/sciadv.aax1311) used time- and moisture-dependent simulations to study '
-                  'shape prediction, moisture gradients, and material variability in curved mass '
-                  'timber. This folio ran no simulation and is not a design method.',
- 'act4_deepening': 'Open finite-element tools such as FEniCS/dolfinx (Scroggs et al. 2022, DOI '
-                   '10.1145/3524456, https://github.com/FEniCS/dolfinx) could model coupled '
-                   'moisture diffusion and elasticity; none ran here. Peng et al. (2023, DOI '
-                   '10.1186/s10086-023-02105-1) observed cyclic sorption hysteresis and simulated '
-                   'finite-element peak stress at the active-passive layer interface, while '
-                   'outdoor creep and weathering remain unmodeled; no number here may be used on a '
-                   'real structure.',
+                  '10.1126/sciadv.aax1311) used moisture-diffusion simulations to study shape '
+                  'prediction and board variability in curved mass timber. This folio ran no '
+                  'finite-element simulation and is not a design method.',
+ 'act4_deepening': 'Open finite-element libraries such as FEniCS/dolfinx (DOF maps: Scroggs et al. '
+                   '2022, DOI 10.1145/3524456, https://github.com/FEniCS/dolfinx) could model '
+                   'coupled diffusion and elasticity; none ran here. Peng et al. '
+                   '(2023, DOI 10.1186/s10086-023-02105-1) measured sorption hysteresis and '
+                   'modeled interface stress peaks, while outdoor creep and weathering remain '
+                   'untested here; no number here may be used on a real structure.',
  'cf_bridge': 'Explanatory Architecture Monograph (A.02 + E.04 + A.08 → A.09): Adapts Timoshenko '
               '(1925) to assumed wood anisotropy; explanation only, not a structural design '
               'method.',
@@ -334,35 +324,33 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
         'stroke-width="4"/>\n'
         '            <path d="M 65 145 L 295 145" fill="none" stroke="currentColor" '
         'stroke-opacity="0.3" stroke-width="2" stroke-dasharray="4,4"/>\n'
-        '            <path id="tp-a09-active-ply" d="M 65 142 Q 185 135 280 72" fill="none" '
-        'stroke="var(--tp-minium)" stroke-width="6"/>\n'
-        '            <path id="tp-a09-passive-ply" d="M 65 148 Q 188 141 284 77" fill="none" '
-        'stroke="var(--tp-prussian)" stroke-width="4"/>\n'
+        '            <path id="tp-a09-passive-ply" d="M 65 142 Q 185 135 280 83" fill="none" '
+        'stroke="var(--tp-prussian)" stroke-width="6"/>\n'
+        '            <path id="tp-a09-active-ply" d="M 65 148 Q 188 141 284 88" fill="none" '
+        'stroke="var(--tp-minium)" stroke-width="3.5"/>\n'
         '            <text x="55" y="26" font-size="10.5" font-weight="600" '
         'fill="currentColor">Timoshenko Beech Bilayer (Assumed α_T vs. α_L)</text>\n'
         '            <text id="tp-a09-svg-curv-text" x="55" y="206" font-size="10" '
-        'fill="var(--tp-verdigris)">Static Caption: κ = 1.42 m⁻¹ · δ_tip ≈ 128 mm</text>\n'
+        'fill="var(--tp-verdigris)">Model: κ = 1.42 m⁻¹ · δ_tip = 128.2 mm</text>\n'
         '            <line x1="355" y1="24" x2="355" y2="195" stroke="currentColor" '
         'stroke-opacity="0.2"/>\n'
         '            <text x="372" y="26" font-size="10" font-weight="600" '
         'fill="currentColor">Curvature κ(ΔMC, h) &amp; Illustrative Vent Scaling</text>\n'
         '            <path id="tp-a09-curv-line" d="M 380 172 L 625 56" fill="none" '
         'stroke="var(--tp-verdigris)" stroke-width="2.8"/>\n'
-        '            <circle id="tp-a09-op-dot" cx="502" cy="114" r="6" fill="var(--tp-minium)"/>\n'
+        '            <circle id="tp-a09-op-dot" cx="502.5" cy="114.0" r="6" fill="var(--tp-minium)"/>\n'
         '            <text x="382" y="70" font-size="9.5" fill="var(--tp-verdigris)">Explanatory '
         'Model: κ ∝ (α_T − α_L) ΔMC / h</text>\n'
         '            <text id="tp-a09-vent-text" x="382" y="206" font-size="10" '
-        'fill="var(--tp-prussian)">Static Caption: 64.5% · Not a Design Method</text>\n'
+        'fill="var(--tp-prussian)">Vent: 64.5% (illus.) · Not a Design Method</text>\n'
         '          </svg>'}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a biomimetic hygroscopic cross-laminated beech '
-        'timber facade pavilion opening its curved Timoshenko bilayer petals autonomously in '
-        'response to sunlight and humidity would look like (artistic impression, not a measured '
-        'structure or specification)',
- 'caption': 'Conceptual Vision Plate A.09-V (Imagining What It Would Look Like) · Artistic '
-            'architectural visualization (completing Folios A.02, E.04 & A.08) imagining a '
-            "hygroscopic European beech bilayer skin whose petals curve via Stephen Timoshenko's "
-            '1925 strip curvature relation.'}
+PLATE_CAPTION = {'alt': 'White-framed facade of small timber scales curving open on the left and lying flat on '
+        'the right at blue hour.',
+ 'caption': 'Conceptual Vision Plate A.09-V (Imagining What It Would Look Like) · AI-generated '
+            'illustration of timber scales grading from curled open to flat inside a white frame: '
+            'a loose, futuristic picture of hygroscopic bilayer curvature. It is not a building '
+            'product or a moisture test.'}
 
 DISPATCH = {'kicker': 'FRONTIER BIOMIMETIC TIMBER DISPATCH · A.09 · REV 1.1',
  'headline': "Explanatory Model: Timoshenko's 1925 Strip Formula & Hygroscopic Wood Bilayers",
@@ -380,13 +368,13 @@ ES_TRANSLATION = {'title_es': 'Pieles Arquitectónicas Programables de Madera Hi
  'subtitle_es': 'Completando los Folios A.02, E.04 y A.08: un modelo explicativo —no un método de '
                 'diseño estructural— que adapta la fórmula bicapa de Stephen Timoshenko (1925) a '
                 'láminas de madera que se curvan con la humedad.',
+ 'act1_title_es': 'Acto I — Escamas de piña que se abren con el aire seco',
  'why_es': 'Al mojar una tira gruesa de papel y pegarla contra otra seca, el par se curva igual '
            'que las escamas muertas de una piña de pino bajo lluvia y sol. Las chapas de madera '
            'con vetas cruzadas usan ese principio. Dónde termina la analogía: en exterior aparecen '
            'histéresis, cortante en la unión, viento y fluencia ausentes en el papel.',
- 'bridge_es': 'Modelo explicativo (no un método de diseño): las cuatro tarjetas escalan desde 1.42 '
-              'm⁻¹ redondeado (tope de 240.0 mm y área entre 12.0% y 92.0%), con leyendas SVG '
-              'inferiores estáticas.',
+ 'bridge_es': 'Monografía explicativa (A.02 + E.04 + A.08 → A.09): adapta a Timoshenko (1925) a '
+              'anisotropía de madera asumida; solo explicación, no método de diseño estructural.',
  'plain_es': 'En palabras sencillas, una puerta de madera en verano húmedo absorbe vapor de agua y '
              'se atora en su marco. Las paredes celulares de la madera se expanden mucho a lo '
              'ancho de la veta, pero casi nada a lo largo. Al pegar una chapa cortada a través de '
@@ -408,35 +396,35 @@ ES_TRANSLATION = {'title_es': 'Pieles Arquitectónicas Programables de Madera Hi
             'autocurvable y Peng et al. (2023, DOI 10.1186/s10086-023-02105-1) observaron '
             'histéresis y simularon mediante elementos finitos esfuerzo máximo en la interfaz '
             'entre capas; ninguna cifra sirve para diseño real.',
- 'act1_dropcap_es': 'En 1925, el ingeniero Stephen Timoshenko, nacido en Ucrania, derivó una fórmula de curvatura para dos tiras de metal adheridas que se expanden de manera desigual al calentarse. Setenta y dos años después, Colin Dawson, Julian Vincent y Anne-Marie Rocca demostraron en Nature cómo las escamas de piñas secas se abren en aire seco y se cierran con la lluvia a través de dos capas fibrosas. Posteriormente, arquitectos y científicos de la madera en Stuttgart y Zúrich aplicaron ese efecto de dos capas a chapas delgadas y tablones de madera que se curvan según cambia la humedad del aire, sin necesidad de motores ni cableado. A diferencia de las vigas mecanizadas, estas bicapas de madera adquieren su forma durante un secado controlado o por cambios climáticos ambientales. Predecir la curvatura de la madera real todavía requiere modelar gradientes de humedad pronunciados, el desfase de humectación-secado y la variación natural de la veta entre tablones. Este folio adapta la fórmula de las tiras de Timoshenko a una bicapa de madera como una explicación, no como un método de diseño, y ninguno de sus valores puede usarse en una estructura real.',
- 'act1_body_es': 'Los tejidos vegetales muertos se mueven sin motores cuando las capas adyacentes de la pared celular se hinchan de manera desigual con la humedad: Dawson, Vincent y Rocca (1997, DOI 10.1038/37745) demostraron esto en las escamas de piñas, y Eder, Schäffner, Burgert y Fratzl (2020, DOI 10.1002/adma.202001412) revisaron cómo la orientación de las microfibrillas de celulosa rige el accionamiento impulsado por el agua en la madera muerta. Stephen Timoshenko (1925, DOI 10.1364/JOSA.11.000233) derivó la curvatura de forma cerrada para tiras bimetálicas calentadas. Reichert, Menges y Correa (2015, DOI 10.1016/j.cad.2014.02.010) estudiaron revestimientos de chapa de madera sensibles a la humedad, mientras que Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) modelaron bicapas de madera autoformables para madera masiva curva (Wood et al. 2020). Este folio adapta la fórmula de Timoshenko con constantes asumidas como una explicación, no como un método de diseño, y ninguno de sus valores puede usarse en una estructura real.',
- 'act1_stakes_es': 'Las piezas de madera masiva curva son fáciles de dibujar digitalmente; sin embargo, Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) señalan que la fabricación convencional requiere procesos intensivos de manufactura y mecanizado. Las bicapas autoformables ofrecen una alternativa cuando las simulaciones capturen los gradientes de humedad y la variabilidad del material entre tablones (Grönquist et al. 2019). A escala de chapa, Reichert, Menges y Correa (2015, DOI 10.1016/j.cad.2014.02.010) investigaron revestimientos arquitectónicos pasivos impulsados por la humedad. Aun así, Peng et al. (2023, DOI 10.1186/s10086-023-02105-1) observaron una histéresis cíclica de adsorción-desorción en bicapas de madera perpendiculares, y su simulación de elementos finitos ubicó el esfuerzo máximo en la interfaz entre las capas activa y pasiva.',
+ 'act1_dropcap_es': 'En 1925, el ingeniero Stephen Timoshenko derivó una fórmula de curvatura para dos tiras metálicas unidas que se dilatan de modo desigual al calentarse. Setenta y dos años después, Colin Dawson, Julian Vincent y Anne-Marie Rocca mostraron en Nature cómo las escamas muertas de las piñas de pino se abren con aire seco y se cierran bajo lluvia gracias a dos capas fibrosas. Arquitectos y científicos de la madera en Stuttgart y Zúrich aplicaron luego ese principio bicapa a chapas y tablas que se curvan con la humedad ambiental sin motores ni cables. A diferencia de las vigas fresadas, estas bicapas toman forma durante un secado controlado o con el clima. Predecir la madera real exige modelar gradientes de humedad, histéresis y variación de veta. Este folio adapta la fórmula de Timoshenko como explicación, no como método de diseño; ninguna cifra sirve para una estructura real.',
+ 'act1_body_es': 'Los tejidos vegetales muertos se mueven sin motores cuando capas vecinas de la pared celular se hinchan distinto con la humedad. Dawson, Vincent y Rocca (1997, DOI 10.1038/37745) mostraron este mecanismo en piñas de pino, y Eder, Schäffner, Burgert y Fratzl (2020, DOI 10.1002/adma.202001412) revisaron cómo la orientación fibrilar mueve madera muerta. Stephen Timoshenko (1925, DOI 10.1364/JOSA.11.000233) obtuvo la curvatura elástica de tiras bimetálicas. Reichert, Menges y Correa (2015, DOI 10.1016/j.cad.2014.02.010) estudiaron pieles de chapa sensibles a la humedad, y Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) modelaron bicapas autoformables para madera masiva curva (Wood et al. 2020). Este folio adapta esa ecuación con constantes asumidas como explicación, no como método de diseño; ningún número puede usarse en una obra real.',
+ 'act1_stakes_es': 'Las piezas curvas de madera masiva son sencillas de trazar en pantalla, pero Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) señalan que su fabricación habitual exige fresado intensivo. Las bicapas autoformables ofrecen una vía cuando la simulación contempla gradientes de humedad y variación entre tablas (Grönquist et al. 2019). A escala de chapa, Reichert, Menges y Correa (2015, DOI 10.1016/j.cad.2014.02.010) exploraron pieles pasivas movidas por humedad. Con todo, Peng et al. (2023, DOI 10.1186/s10086-023-02105-1) midieron histéresis cíclica entre adsorción y desorción y simularon esfuerzo pico en la interfaz entre capas.',
  'pullquote_es': 'En una bicapa de madera higroscópica, la detección de humedad y el movimiento de flexión surgen de la orientación de las fibras de celulosa en dos capas adheridas, en lugar de motores independientes.',
- 'act2_analogy_es': 'Humedece una tira de papel grueso con una esponja y pégala plana contra una tira seca. A medida que la hoja húmeda se hincha contra su pareja seca, el par se curva en un arco, tal como las escamas de piñas secas se cierran con la lluvia y se abren con el sol. Las chapas de madera de veta cruzada se doblan bajo ese mismo principio. Dónde termina la analogía: la madera exterior real experimenta histéresis de humectación-secado, cortante en la interfaz de unión, flameo por viento y fluencia a largo plazo, factores que las tiras de papel y las piñas no enfrentan en un edificio.',
- 'act2_plain_primer_es': 'Dos controles rigen el cálculo simplificado de abajo. El Desplazamiento del Contenido de Humedad de la Madera ajusta el cambio modelado en el agua ligada por debajo de la saturación de las fibras, aumentando la curvatura proporcionalmente. El Espesor Total de la Bicapa de Madera establece la profundidad combinada de las dos capas en milímetros, sacrificando una menor curvatura por una mayor rigidez a la flexión. Si arrastras cualquiera de los deslizadores, actualizarás las cuatro tarjetas de lectura a partir de una línea base redondeada de 1.42 por metro, con el movimiento de la punta limitado a 240.0 milímetros. Mientras tanto, la tarjeta ilustrativa de área libre escala entre el 12.0 y el 92.0 por ciento, la etiqueta de estado cambia a los 0.45 por metro y los subtítulos del SVG inferior permanecen estáticos.',
- 'act2_intuition_es': 'Timoshenko (1925, DOI 10.1364/JOSA.11.000233) analizó la expansión térmica en tiras bimetálicas; este folio combina esa fórmula con el hinchamiento idealizado por humedad por debajo de la saturación de las fibras (asumida en ~28% de contenido de humedad) usando constantes redondeadas asumidas. Al establecer el coeficiente de hinchamiento tangencial asumido α_T = 0.0032 por %MC y el coeficiente de hinchamiento longitudinal α_L = 0.00012 por %MC (~27:1), un cambio en el contenido de humedad de la madera ΔMC = 6.0% produce una deformación diferencial por desajuste Δε = (α_T − α_L) ΔMC = 0.01848 (0.0185 redondeado). Al unir la capa 1 de restricción longitudinal pasiva (espesor h_1, módulo elástico E_1) con la capa 2 tangencial activa (espesor h_2, módulo elástico E_2) con un espesor total de la bicapa de madera h = h_1 + h_2 = 6.0 mm, una relación de espesores asumida m = h_1/h_2 = 2 y una relación de módulos asumida n = E_1/E_2 = 10.6, se obtiene el factor geométrico f(m, n) = 6(1 + m)² / [3(1 + m)² + (1 + mn)(m² + 1/(mn))] = 0.4621 y una curvatura sin redondear κ = f(m, n) Δε / h = 1.4234 m⁻¹ (1.42 m⁻¹ redondeado; capas iguales m = n = 1 dan 4.62 m⁻¹). En una longitud de voladizo asumida L = 425 mm, la κ sin redondear produce una deflexión parabólica de la punta ½ κ L² = 128.6 mm (124.7 mm en arco circular), mientras que el deslizador de la página escala desde el valor redondeado de 1.42 m⁻¹ para mostrar 128.2 mm (124.4 mm en arco).',
- 'act2_deepening_es': 'En la tira elástica simplificada, la curvatura κ escala como 1/h mientras que la rigidez a la flexión escala con h³: duplicar el espesor reduce a la mitad la curvatura modelada y multiplica por ocho la rigidez flexural, lo que diferencia a las chapas delgadas (Reichert, Menges & Correa 2015, DOI 10.1016/j.cad.2014.02.010) de los laminados de madera maciza más gruesos (Grönquist et al. 2019, DOI 10.1126/sciadv.aax1311). La elasticidad lineal omite efectos clave de la madera: Peng et al. (2023, DOI 10.1186/s10086-023-02105-1) observaron una histéresis de sorción cíclica que se amplió en relaciones de espesor más bajas y simularon el estrés pico de elementos finitos en la interfaz de la capa activa y pasiva, mientras que el cortante rotatorio, la fluencia (creep), el flameo por viento y la estanqueidad a la lluvia de la norma EN 1995-1-1 no están modelados aquí.',
- 'act4_human_ai_es': 'Al vincular los Folios A.02, A.03 y E.04, Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) utilizaron simulaciones dependientes del tiempo y la humedad para estudiar la predicción de la forma, los gradientes de humedad y la variabilidad del material en madera maciza curva. Este folio no ejecutó ninguna simulación y no es un método de diseño.',
- 'act4_deepening_es': 'Herramientas de elementos finitos abiertas como FEniCS/dolfinx (Scroggs et al. 2022, DOI 10.1145/3524456, https://github.com/FEniCS/dolfinx) podrían modelar la difusión de humedad y la elasticidad acopladas; aquí no se ejecutó ninguna. Peng et al. (2023, DOI 10.1186/s10086-023-02105-1) observaron histéresis de sorción cíclica y simularon el estrés pico de elementos finitos en la interfaz de la capa activa y pasiva, mientras que la fluencia al aire libre y el desgaste climático siguen sin modelarse; ningún número aquí puede usarse en una estructura real.',
- 'disc_body_es': 'Adaptando a Timoshenko (1925, DOI 10.1364/JOSA.11.000233) con una anisotropía de hinchamiento de la madera asumida de 27:1, junto con Reichert et al. (2015, DOI 10.1016/j.cad.2014.02.010), Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) y Peng et al. (2023, DOI 10.1186/s10086-023-02105-1). Solo es una explicación, no es un método de diseño; ninguna cifra puede usarse en una estructura real.',
+ 'act2_analogy_es': 'Humedece una tira de papel grueso con una esponja y pégala plana contra una tira seca. Al hincharse la hoja húmeda frente a la seca, el par se arquea igual que las escamas muertas de una piña bajo lluvia y sol. Las chapas de madera con veta cruzada se doblan por ese principio. Dónde termina la analogía: la madera exterior sufre histéresis, cortante en la unión, viento y fluencia ausentes en el papel.',
+ 'act2_plain_primer_es': 'Dos controles mueven el cálculo simplificado de abajo. Cambio en el Contenido de Humedad ajusta el agua ligada bajo saturación de fibra y eleva la curvatura linealmente. Espesor Total de la Bicapa fija el grueso combinado en milímetros, cambiando menor curvatura por mayor rigidez. Si arrastras cualquier deslizador, se actualizan las cuatro tarjetas, el arco bicapa y el punto operativo desde la base redondeada de 1.42 por metro, con tope de 240.0 milímetros, área libre entre 12.0% y 92.0% y cambio de estado bajo 0.45 por metro.',
+ 'act2_intuition_es': 'Timoshenko (1925, DOI 10.1364/JOSA.11.000233) analizó tiras bimetálicas térmicas; este folio adapta esa ecuación al hinchamiento higroscópico bajo saturación de fibra (~28% MC asumido) con constantes redondas asumidas. Con hinchamiento tangencial α_T = 0.0032/%MC y longitudinal α_L = 0.00012/%MC (~27:1), un cambio ΔMC = 6.0% produce deformación diferencial Δε = (α_T − α_L) ΔMC = 0.01848 (0.0185 redondeado). La capa longitudinal pasiva 1 (h_1, E_1) se une a la capa tangencial activa 2 (h_2, E_2) con espesor total h = h_1 + h_2 = 6.0 mm. Con relaciones asumidas m = h_1/h_2 = 2 y n = E_1/E_2 = 10.6, el factor geométrico es f(m, n) = 6(1 + m)² / [3(1 + m)² + (1 + mn)(m² + 1/(mn))] = 3180/6881 ≈ 0.4621, dando κ = f(m, n) Δε / h = 1.4234 m⁻¹ sin redondear (1.42 m⁻¹ redondeado; m = n = 1 da 4.62 m⁻¹). En longitud en voladizo asumida L = 425 mm, κ sin redondear da ½ κ L² = 128.6 mm (124.7 mm en arco), mientras el deslizador parte de 1.42 m⁻¹ y muestra 128.2 mm (124.4 mm en arco).',
+ 'act2_deepening_es': 'En esta tira elástica, la curvatura κ escala como 1/h y la rigidez a flexión como h³. Duplicar el espesor reduce a la mitad la curvatura modelada y multiplica por ocho la rigidez, separando chapas delgadas (Reichert, Menges & Correa 2015, DOI 10.1016/j.cad.2014.02.010) de madera masiva (Grönquist et al. 2019, DOI 10.1126/sciadv.aax1311). La elasticidad lineal omite efectos clave: Peng et al. (2023, DOI 10.1186/s10086-023-02105-1) midieron histéresis cíclica (mayor a menor razón de espesor) y simularon esfuerzo pico interfacial; cortante EN 1995-1-1, fluencia, viento y lluvia se omiten.',
+ 'act4_human_ai_es': 'Conectando los Folios A.02, A.03 y E.04, Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) simularon difusión de humedad y variación entre tablas en madera masiva curva. Este folio no corrió elementos finitos y no es un método de diseño.',
+ 'act4_deepening_es': 'Bibliotecas abiertas como FEniCS/dolfinx (mapas GDL: Scroggs et al. 2022, DOI 10.1145/3524456, https://github.com/FEniCS/dolfinx) podrían acoplar difusión y elasticidad; aquí ninguna corrió. Peng et al. (2023, DOI 10.1186/s10086-023-02105-1) midieron histéresis y simularon picos de esfuerzo interfacial, mientras fluencia e intemperismo siguen abiertos; ninguna cifra sirve para diseño real.',
+ 'disc_body_es': 'Adaptando a Timoshenko (1925, DOI 10.1364/JOSA.11.000233) con anisotropía asumida de 27:1 junto a Reichert et al. (2015, DOI 10.1016/j.cad.2014.02.010), Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) y Peng et al. (2023, DOI 10.1186/s10086-023-02105-1). Explicación educativa, no método de diseño; ninguna cifra sirve en obra real.',
  'steps_es': [
-     'Etapa 1 (Sorción ortotrópica de la pared celular): Bajo el punto de saturación de las fibras (asumido en ~28% MC), este modelo asume que el haya europeo se hincha tangencialmente a α_T = 0.0032 por %MC (0.32%/%MC) y longitudinalmente a α_L = 0.00012 por %MC (0.012%/%MC); ambos son constantes redondeadas asumidas.',
-     'Etapa 2 (Adaptación de Timoshenko, DOI 10.1364/JOSA.11.000233): Al unir la capa 1 de restricción longitudinal pasiva (h_1, E_1) con la capa 2 tangencial activa (h_2, E_2) con Δε = (α_T − α_L)ΔMC = 0.01848 y valores asumidos m = h_1/h_2 = 2, n = E_1/E_2 = 10.6, se obtiene f = 0.4621 y κ = 1.4234 m⁻¹ (1.42 m⁻¹ redondeado; m = n = 1 da 4.62 m⁻¹).',
-     'Etapa 3 (Heurística del deslizador y límite): Con L = 425 mm, la κ sin redondear = 1.4234 m⁻¹ produce ½ κ L² = 128.6 mm (124.7 mm en arco), mientras que el deslizador de la página escala de 1.42 m⁻¹ a 128.2 mm (tope de 240 mm) y ajusta el área de ventilación en [12%, 92%]. No apto para estructuras reales.',
-     'Etapa 4 (Madera maciza autoformable): Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) modelaron bicapas de madera autoformables para madera maciza curva, aplicadas en componentes de la Torre Urbach (Wood et al. 2020).',
+     'Etapa 1 (Sorción ortotrópica): Bajo saturación de fibra (~28% MC asumido), el modelo asume haya europea con α_T = 0.0032/%MC tangencial y α_L = 0.00012/%MC longitudinal.',
+     'Etapa 2 (Adaptación de Timoshenko, DOI 10.1364/JOSA.11.000233): Unir la capa longitudinal pasiva 1 (h_1, E_1) con la tangencial activa 2 (h_2, E_2) a ΔMC = 6.0%, h = 6.0 mm (Δε = 0.01848) con valores asumidos m = h_1/h_2 = 2 y n = E_1/E_2 = 10.6 da f = 0.4621 y κ = 1.4234 m⁻¹ (1.42 m⁻¹ redondeado; m = n = 1 da 4.62 m⁻¹).',
+     'Etapa 3 (Heurística del deslizador y límite): En L = 425 mm, κ = 1.4234 m⁻¹ da ½ κ L² = 128.6 mm (124.7 mm en arco). El deslizador parte de 1.42 m⁻¹ para dar 128.2 mm (tope 240 mm) y acota la ventilación a [12%, 92%]; no apto para estructuras reales.',
+     'Etapa 4 (Madera masiva autoformable): Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) modelaron bicapas autoformables para madera masiva curva, aplicadas en la Torre Urbach (Wood et al. 2020).',
  ],
  'rules_es': [
-     'Solo es una explicación, no es un método de diseño: ninguno de los números asumidos de este folio (alpha_T = 0.0032/%MC, alpha_L = 0.00012/%MC, m = 2, n = 10.6, kappa = 1.42 m^-1, 128.2 o 128.6 mm, 64.5%) puede usarse en una estructura real.',
-     'Adapta a Timoshenko (1925, DOI 10.1364/JOSA.11.000233) con la capa 1 de restricción longitudinal pasiva (h_1, E_1) y la capa 2 tangencial activa (h_2, E_2), calculando Delta_epsilon = (alpha_T - alpha_L) * Delta_MC por debajo de la saturación de las fibras con m = h_1/h_2 y n = E_1/E_2 asumidos.',
-     'Separa la kappa sin redondear = 1.4234 m^-1 (128.6 mm parabólica, 124.7 mm en arco con L = 425 mm) del deslizador de la página (1.42 m^-1 que da 128.2 mm con tope de 240 mm, ventilación 64.5% * (kappa/1.42) en [12%, 92%], cambio de etiqueta por debajo de 0.45 m^-1).',
+     'Solo explicación, no método de diseño: ningún valor asumido de este folio (alpha_T = 0.0032/%MC, alpha_L = 0.00012/%MC, m = 2, n = 10.6, kappa = 1.42 m^-1, 128.2 o 128.6 mm, 64.5%) puede usarse en una estructura real.',
+     'Adapta a Timoshenko (1925, DOI 10.1364/JOSA.11.000233) con capa longitudinal pasiva 1 (h_1, E_1) y tangencial activa 2 (h_2, E_2), calculando Delta_epsilon = (alpha_T - alpha_L) * Delta_MC bajo saturación de fibra con m = h_1/h_2 y n = E_1/E_2 asumidos.',
+     'Separa kappa sin redondear = 1.4234 m^-1 (128.6 mm parabólica, 124.7 mm en arco con L = 425 mm) del deslizador (1.42 m^-1 que da 128.2 mm con tope 240 mm, ventilación 64.5% * (kappa/1.42) en [12%, 92%] y cambio de etiqueta bajo 0.45 m^-1).',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Cambio en el contenido de humedad de la madera ΔMC y tope de 240 mm): Arrastra ΔMC de 1.0% a 12.0%; la κ del deslizador escala linealmente, la deflexión de la punta tiene un tope de 240.0 mm (ΔMC ≥ 11.5% con h = 6.0 mm) y el área de ventilación se limita a [12.0%, 92.0%].',
-     'Experimento 2 (Espesor total de la bicapa de madera h y cambio de 0.45 m⁻¹): Arrastra h de 3.0 a 14.0 mm (con ΔMC = 6.0%, la κ del deslizador baja de 2.84 a 0.61 m⁻¹); si bajas demasiado ΔMC para que la κ del deslizador pre-redondeada = 1.42 × (ΔMC/6) × (6/h) caiga por debajo de 0.45 m⁻¹ (por ejemplo, 3.0% y 9.5 mm, κ = 0.4484 m⁻¹), la tarjeta de estado cambiará a CARRERA HIGROSCÓPICA BAJA (MODELO).',
-     'Experimento 3 (Preajustes de etapa vs. subtítulos SVG estáticos): Haz clic en los botones de Etapa 1–4 para hacer una transición entre ambos deslizadores según los preajustes, actualizando las tarjetas de lectura, la vista previa 3D y los elementos reactivos de la superposición, mientras que los dos subtítulos SVG inferiores (1.42 m⁻¹, 128 mm, 64.5%) y el círculo #tp-a09-op-dot permanecen estáticos.',
+     'Experimento 1 (Cambio de humedad ΔMC y tope de 240 mm): Arrastra ΔMC de 1.0% a 12.0%. La κ del deslizador escala linealmente, la punta topa en 240.0 mm (ΔMC ≥ 11.5% con h = 6.0 mm) y la ventilación queda en [12.0%, 92.0%].',
+     'Experimento 2 (Espesor total h y umbral de 0.45 m⁻¹): Arrastra h de 3.0 a 14.0 mm (con ΔMC = 6.0%, κ baja de 2.84 a 0.61 m⁻¹). Con 3.0% y 9.5 mm (κ = 0.4484 m⁻¹ < 0.45 m⁻¹), el estado cambia a CARRERA HIGROSCÓPICA BAJA (MODELO).',
+     'Experimento 3 (Arco SVG en vivo y preajustes): Pulsa Etapa 1–4 para interpolar ambos controles y actualizar en conjunto las tarjetas, las dos capas del arco SVG, el punto #tp-a09-op-dot y las leyendas bilingües.',
  ],
  'distill_diagram_es': {
-     'analogy_title': 'Papel húmedo sobre seco y escala de piña de pino',
+     'analogy_title': 'Papel húmedo sobre seco y escama de piña de pino',
      'analogy_sub': 'El hinchamiento desigual entre dos capas unidas dobla la tira sin necesidad de motores',
      'force_a_title': 'Cambio en el contenido de humedad de la madera (ΔMC)',
      'force_a_sub': 'Aumenta la deformación por desajuste modelada entre la veta tangencial y la longitudinal asumidas',

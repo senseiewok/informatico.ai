@@ -155,26 +155,30 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "en": "crossed-string distances set how much sky and neighbor wall each street strip sees, balancing absorbed daylight, infrared radiation, air convection, and ground conduction to govern pedestrian radiant temperature by day and sky cooling at night",
         "es": "las distancias de cuerdas cruzadas fijan cuánto cielo y muro vecino ve cada franja de la calle, equilibrando luz absorbida, radiación infrarroja, convección y conducción al suelo para regir el calor radiante diurno y la purga nocturna",
     },
+    "a19": {
+        "en": "wind gust force grows with speed squared and splits across four braced corners where continuous posts share moment with a yielding joint fuse kept below the hollow bamboo splitting threshold to absorb cyclic loop energy",
+        "es": "el empuje de ráfaga crece con el cuadrado de la velocidad y se reparte en cuatro esquinas donde los postes comparten momento con un fusible dúctil debajo del umbral de rajadura del bambú hueco para disipar energía cíclica",
+    },
     # Physics (P.01 - P.12)
     "p01": {
         "en": "equilibrium fluctuation covariance tracks entropy curvature, while chemical affinity equals thermal energy times the log ratio of forward to reverse transition rates",
         "es": "la covarianza de fluctuaciones sigue la curvatura de la entropía, mientras la afinidad química equivale a la energía térmica por el logaritmo de tasas directas e inversas",
     },
     "p02": {
-        "en": "coupled oscillators advance at their natural beat frequency shifted by phase-lagged neighbor interactions, driving a metachronal wave at wavelength times beat frequency",
-        "es": "los osciladores acoplados avanzan a su frecuencia natural modulada por vecinos desfasados, impulsando una onda metacrónica cuya velocidad es longitud de onda por frecuencia",
+        "en": "phase-lagged oscillators lock above a critical coupling-to-spread ratio, setting wave phase speed to assumed wavelength times locked collective frequency",
+        "es": "osciladores acoplados con desfase se bloquean sobre una razón crítica de acoplamiento a dispersión, con velocidad de fase igual a longitud asumida por frecuencia",
     },
     "p03": {
         "en": "mucus viscosity thins smoothly with shear rate between high and low plateaus, while polymer mesh spacing shrinks as a power law of concentration",
         "es": "la viscosidad del moco disminuye suavemente con la velocidad de corte entre dos mesetas, mientras el tamaño de malla polimérica se reduce como ley de potencias de la concentración",
     },
     "p04": {
-        "en": "ion flux combines diffusion with electrical drift, while periciliary fluid height changes with hydraulic permeability times the balance of osmotic and hydrostatic pressures",
-        "es": "el flujo iónico combina difusión con arrastre eléctrico, mientras la altura del líquido periciliar cambia según la permeabilidad hidráulica por el balance osmótico e hidrostático",
+        "en": "ideal Donnan counterion pressure rises as brush height shrinks and fixed charge concentrates, balancing mucus osmotic pressure growing as the nine-fourths power of solids",
+        "es": "la presión ideal de Donnan sube cuando el cepillo baja y concentra su carga fija, equilibrando la presión del moco a la potencia nueve cuartos de sus sólidos",
     },
     "p05": {
-        "en": "quantum tunneling probability drops exponentially with barrier width and height, producing a measurable kinetic isotope ratio between hydrogen and deuterium transfer",
-        "es": "la probabilidad de tunelamiento cuántico cae exponencialmente con el ancho y la altura de la barrera, generando una relación isotópica medible entre hidrógeno y deuterio",
+        "en": "quantum tunneling transmission decays exponentially with barrier width and the square root of barrier height, while Bell\'s curvature factor weights lighter hydrogen over deuterium near the crest",
+        "es": "la transmisión por tunelamiento cuántico decae exponencialmente con el ancho y la raíz cuadrada de la altura de la barrera, mientras el factor de Bell pondera al hidrógeno ligero sobre el deuterio cerca de la cresta",
     },
     "p06": {
         "en": "long polymer chains escape their entangled tubes in a disengagement time growing with chain length cubed, so reptation diffusivity drops with length squared",
@@ -226,8 +230,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "el cálculo de entropía acota cuán cerca queda un conjunto de duplicación pequeña de un subgrupo, junto a deducción ecuacional automatizada sobre millones de pares de magmas",
     },
     "m05": {
-        "en": "deductive closure with algebraic rules searches geometric constructions while a vanishing Cayley–Menger determinant checks whether five distances embed in three-dimensional space",
-        "es": "el cierre deductivo con reglas algebraicas busca construcciones geométricas mientras el determinante de Cayley–Menger verifica si cinco distancias encajan en tres dimensiones",
+        "en": "deductive closure with algebraic rules searches geometric constructions while the Cayley–Menger determinant of five points must come out as zero if all their distances are to fit in three-dimensional space",
+        "es": "el cierre deductivo con reglas algebraicas busca construcciones geométricas mientras que el determinante de Cayley–Menger de cinco puntos debe dar cero para que todas sus distancias quepan en el espacio tridimensional",
     },
     "m06": {
         "en": "fine-grained reductions link sub-cubic shortest-path algorithms to 3SUM hardness, paired with step-level process reward models that score intermediate reasoning",

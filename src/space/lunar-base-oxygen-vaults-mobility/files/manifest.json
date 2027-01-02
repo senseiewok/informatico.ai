@@ -1,0 +1,80 @@
+{
+  "kit": "lunar_base_rover_kit",
+  "folio": "S.02",
+  "license": "CC0-1.0",
+  "disclaimer": "Educational conceptual 2-manifold geometry. Not flight-rated, structural, pressure-vessel, or life-support hardware.",
+  "glb": {
+    "file": "lunar_base_rover_kit.glb",
+    "units": "meters (Y-up)",
+    "sha256": "ab827bf66c1de9adbfca014e128cd9d2a9f0c715699bfda75714e39d371fb6c2",
+    "bytes": 23936,
+    "vertices": 478,
+    "triangles": 924,
+    "bodies": [
+      {
+        "name": "Habitat_Funicular_Vault",
+        "vertices": 84,
+        "triangles": 164,
+        "chi": 2,
+        "volume_m3": 63.6283
+      },
+      {
+        "name": "Farming_Aeroponic_Vault",
+        "vertices": 76,
+        "triangles": 148,
+        "chi": 2,
+        "volume_m3": 26.1923
+      },
+      {
+        "name": "MRE_Oxygen_Reactor",
+        "vertices": 102,
+        "triangles": 200,
+        "chi": 2,
+        "volume_m3": 18.9205
+      },
+      {
+        "name": "Lunar_Hopper_Cabin",
+        "vertices": 16,
+        "triangles": 28,
+        "chi": 2,
+        "volume_m3": 8.6585
+      },
+      {
+        "name": "Wheel_Front_Left",
+        "vertices": 50,
+        "triangles": 96,
+        "chi": 2,
+        "volume_m3": 0.3715
+      },
+      {
+        "name": "Wheel_Front_Right",
+        "vertices": 50,
+        "triangles": 96,
+        "chi": 2,
+        "volume_m3": 0.3715
+      },
+      {
+        "name": "Wheel_Rear_Left",
+        "vertices": 50,
+        "triangles": 96,
+        "chi": 2,
+        "volume_m3": 0.3715
+      },
+      {
+        "name": "Wheel_Rear_Right",
+        "vertices": 50,
+        "triangles": 96,
+        "chi": 2,
+        "volume_m3": 0.3715
+      }
+    ],
+    "total_chi": 16
+  },
+  "threemf": {
+    "file": "lunar_base_rover_kit.3mf",
+    "units": "millimeters (Z-up)",
+    "bytes": 7510,
+    "sha256": "999e30781eb3b37ce6327596f1817f780066aacadba535654deb93e53299c101",
+    "body_count": 8
+  }
+}

@@ -35,7 +35,9 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e06_coupled_constraints_proof import (  # noqa: E402
@@ -99,11 +101,7 @@ def _collect_bilingual_pairs(essay: dict) -> list[tuple[str, str, str]]:
         ("standfirst", essay["standfirst_en"], essay["standfirst_es"]),
         ("card_dek", essay["card_dek_en"], essay["card_dek_es"]),
         ("ai_line", essay["ai_line_en"], essay["ai_line_es"]),
-        ("predict.question", essay["predict"]["question_en"], essay["predict"]["question_es"]),
-        ("predict.explain", essay["predict"]["explain_en"], essay["predict"]["explain_es"]),
     ]
-    for idx, ch in enumerate(essay["predict"]["choices"]):
-        pairs.append((f"predict.choice[{idx}]", ch["en"], ch["es"]))
     for s_idx, sec in enumerate(essay["sections"]):
         pairs.append((f"section[{s_idx}].h2", sec["h2_en"], sec["h2_es"]))
         pairs.append((f"section[{s_idx}].short", sec["short_en"], sec["short_es"]))
@@ -142,7 +140,7 @@ def verify_metadata_and_parity() -> dict:
         "code", "slug", "plate_slug", "date", "seo",
         "kicker_en", "kicker_es", "reading_time_en", "reading_time_es",
         "title_en", "title_es", "standfirst_en", "standfirst_es",
-        "card_dek_en", "card_dek_es", "instrument_kind", "predict",
+        "card_dek_en", "card_dek_es", "instrument_kind",
         "sections", "sidenotes", "sources", "skill_path", "verifier_path",
         "ai_line_en", "ai_line_es",
     }
@@ -389,7 +387,8 @@ def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     planted = "--planted-defect" in args
     try:
-        meta = verify_metadata_and_parity()
+        if IN_REPO:
+            meta = verify_metadata_and_parity()
         phys = verify_physics_and_lean(planted_defect=planted)
         payload = {
             "status": "PASS",
@@ -413,8 +412,11 @@ def main(argv: list[str] | None = None) -> int:
                 "lean_universal_quantifiers": phys["lean4_formal_spine"]["universal_quantifier_count"],
                 "lean_zero_sorry": len(phys["lean4_formal_spine"]["forbidden_tokens"]) == 0,
             },
-            "metadata_checks": meta,
         }
+        if IN_REPO:
+            payload.update({
+                "metadata_checks": meta,
+            })
         print(json.dumps(payload, indent=2, ensure_ascii=False))
         return 0
     except AssertionError as exc:

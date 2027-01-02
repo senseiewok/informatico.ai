@@ -74,6 +74,16 @@ class FrontierAtlasValidatorTests(unittest.TestCase):
                 break
         self.assertTrue(any("squeeze" in e for e in validate_atlas(d5, root=ROOT, check_built_routes=False)))
 
+    def test_waits_on_is_required_for_open_entries_and_null_for_settled_ones(self) -> None:
+        base = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+        for nid, value in (("t05", None), ("t05", "LUCK"), ("m01", "PROOF"), ("about", "BUILD")):
+            d = copy.deepcopy(base)
+            next(n for n in d["nodes"] if n["id"] == nid)["waits_on"] = value
+            self.assertTrue(any("waits_on" in e for e in validate_atlas(d, root=ROOT, check_built_routes=False)), (nid, value))
+        gone = copy.deepcopy(base)
+        del gone["nodes"][0]["waits_on"]
+        self.assertTrue(any("waits_on" in e for e in validate_atlas(gone, root=ROOT, check_built_routes=False)))
+
     def test_loop1_hardened_validation_guards(self) -> None:
         base = json.loads(DATA_JSON.read_text(encoding="utf-8"))
 
@@ -190,6 +200,48 @@ class FrontierAtlasValidatorTests(unittest.TestCase):
         errs_q = validate_atlas(d_quad, root=ROOT, check_built_routes=False)
         self.assertTrue(any("quadrant" in e for e in errs_q), errs_q)
 
+    def test_missing_repo_script_or_verifier_refs_are_caught(self) -> None:
+        base = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+
+        d_check = copy.deepcopy(base)
+        d_check["nodes"][0]["checks"][0] = {"type": "own_script", "ref": "skills/math/m99/verify_m99_missing.py"}
+        errs_c = validate_atlas(d_check, root=ROOT, check_built_routes=False)
+        self.assertTrue(any("missing repo file" in e for e in errs_c), errs_c)
+
+        for traversal_ref in (
+            "../outside_repo_script.py",
+            "skills/../tools/check_frontier_atlas.py",
+            "./skills/math/m99/missing.py",
+            "/skills/math/m99/missing.py",
+            r"skills\math\m99\missing.py",
+        ):
+            d_trav = copy.deepcopy(base)
+            d_trav["nodes"][0]["checks"][0] = {"type": "evaluator_verified", "ref": traversal_ref}
+            errs_tr = validate_atlas(d_trav, root=ROOT, check_built_routes=False)
+            self.assertTrue(len(errs_tr) > 0, traversal_ref)
+
+        for bad_cmd in (
+            "python -m unittest tests.test_m99_missing_suite",
+            "python -m unittest tests.test_m12_reading_proof.NonExistentSuite",
+            "python ../skills/math/m16/verify_m16_progression_bounds.py --planted-defect",
+            "python ../outside_repo_script.py",
+        ):
+            d_cli = copy.deepcopy(base)
+            d_cli["nodes"][0]["boundary_poke"]["cli_command"] = bad_cmd
+            errs_u = validate_atlas(d_cli, root=ROOT, check_built_routes=False)
+            self.assertTrue(len(errs_u) > 0, bad_cmd)
+
+        d_prose = copy.deepcopy(base)
+        d_prose["nodes"][0]["boundary_poke"]["verifier_catches_en"] = "verify_m99_ghost.py rejects invalid inputs."
+        errs_p = validate_atlas(d_prose, root=ROOT, check_built_routes=False)
+        self.assertTrue(any("unknown verifier script" in e for e in errs_p), errs_p)
+
+        d_unit = copy.deepcopy(base)
+        sq_node = next(n for n in d_unit["nodes"] if n.get("squeeze"))
+        sq_node["squeeze"]["unit"] = "bits per channel use"
+        errs_sq = validate_atlas(d_unit, root=ROOT, check_built_routes=False)
+        self.assertTrue(any("SQUEEZE_UNITS_ES" in e for e in errs_sq), errs_sq)
+
     def test_skill_verifier_cli_normal_and_planted_defect(self) -> None:
         ok = subprocess.run([sys.executable, "-X", "utf8", str(VERIFIER_PY)], capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
@@ -198,6 +250,74 @@ class FrontierAtlasValidatorTests(unittest.TestCase):
         bad = subprocess.run([sys.executable, "-X", "utf8", str(VERIFIER_PY), "--planted-defect"], capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertNotEqual(bad.returncode, 0)
         self.assertEqual(json.loads(bad.stdout)["status"], "FAIL")
+
+    def test_updated_date_format_and_html_date_modified_parity(self) -> None:
+        import tempfile
+
+        base = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+        for bad_updated in ("", "2027/01/01", "2027-13-40", 20270101):
+            d_bad = copy.deepcopy(base)
+            d_bad["updated"] = bad_updated
+            errs = validate_atlas(d_bad, root=ROOT, check_built_routes=False)
+            self.assertTrue(any("updated" in e for e in errs), (bad_updated, errs))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            (troot / "data").mkdir(parents=True)
+            (troot / "src" / "data").mkdir(parents=True)
+            (troot / "src" / "atlas").mkdir(parents=True)
+            (troot / "src" / "es-mx" / "atlas").mkdir(parents=True)
+            raw = DATA_JSON.read_bytes()
+            (troot / "data" / "frontier_atlas.json").write_bytes(raw)
+            (troot / "src" / "data" / "frontier_atlas.json").write_bytes(raw)
+            en_html = (SRC / "atlas" / "index.html").read_text(encoding="utf-8").replace(
+                f'"dateModified": "{base["updated"]}"',
+                '"dateModified": "2020-01-01"',
+            )
+            (troot / "src" / "atlas" / "index.html").write_text(en_html, encoding="utf-8")
+            (troot / "src" / "es-mx" / "atlas" / "index.html").write_text(
+                (SRC / "es-mx" / "atlas" / "index.html").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            parity_errs = check_parity(troot)
+            self.assertTrue(any("dateModified" in e for e in parity_errs), parity_errs)
+
+    def test_m02_m03_a17_grounding_attribution_and_parity(self) -> None:
+        data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+        by_id = {n["id"]: n for n in data["nodes"]}
+
+        m03 = by_id["m03"]
+        self.assertIn("Romera-Paredes", m03["summary_en"])
+        self.assertIn("Romera-Paredes", m03["summary_es"])
+        self.assertIn("o(2.756ⁿ)", m03["summary_en"])
+        self.assertIn("elevando el piso bajo o(2.756ⁿ)", m03["summary_es"])
+        self.assertEqual(m03["checks"][0], {"type": "own_script", "ref": "skills/math/m03/verify_m03_capset_strassen.py"})
+        self.assertNotIn("verifies the 512-point", m03["verifier_gap"]["note_en"])
+        self.assertNotIn("comprueba el ejemplo de 512", m03["verifier_gap"]["note_es"])
+        self.assertNotIn("comprueba cotas para n <= 4", m03["verifier_gap"]["note_es"])
+        self.assertIn("conjuntos cap (n <= 4)", m03["verifier_gap"]["note_es"])
+
+        import build_frontier_atlas
+
+        self.assertEqual(
+            build_frontier_atlas._load_atlas_modified(ROOT / "data" / "nonexistent_atlas.json", default="2026-12-01"),
+            "2026-12-01",
+        )
+
+        m02_vg = by_id["m02"]["verifier_gap"]
+        self.assertNotIn("finite boxes", m02_vg["note_en"])
+        self.assertNotIn("cajas finitas", m02_vg["note_es"])
+        self.assertIn("Alpöge", m02_vg["note_en"])
+        self.assertIn("Lean FRO", m02_vg["note_en"])
+        self.assertIn("Alpöge", m02_vg["note_es"])
+        self.assertIn("Lean FRO", m02_vg["note_es"])
+        self.assertNotIn("anuncio en Lean", m02_vg["note_es"])
+
+        a17 = by_id["a17"]
+        self.assertIn("por flexión activa", a17["summary_es"])
+        self.assertIn("diferencias finitas", a17["summary_es"])
+
+
 
 
 def _strip_js_comments(src: str) -> str:
@@ -287,6 +407,10 @@ class FrontierAtlasMarkupTests(unittest.TestCase):
             self.assertIn('class="fa-hub-callout"', hub_html, hub_rel)
             self.assertIn("atlas/", hub_html, hub_rel)
 
+        es_atlas = (SRC / "es-mx/atlas/index.html").read_text(encoding="utf-8")
+        self.assertIn("; densidad d=4 Δ₄</span>", es_atlas)
+        self.assertNotIn("d=4 density Δ₄</span>", es_atlas)
+
     def test_esm_is_strict_csp_safe(self) -> None:
         # Prove regex containing '"' does not invert string parity and let "/*" hide code
         tricky = 'const re = /[^\\s"<>]+/; const a = "/*"; el.innerHTML = "https://evil.example"; const b = "*/";'
@@ -315,6 +439,28 @@ class FrontierAtlasMarkupTests(unittest.TestCase):
                 f"Disallowed URL in ESM: {u}",
             )
 
+    def test_edge_e3_attributes_external_lean_repos_without_unattributed_verified(self) -> None:
+        verif_en_rx = re.compile(r"\bverif(?:y|ies|ied)\b", re.I)
+        verif_es_rx = re.compile(r"\bverific(?:a|ó|o|aron|ad[oa]s?)\b", re.I)
+        for sample_en in ("Verified PFR", "verifies PFR", "verify PFR"):
+            self.assertRegex(sample_en, verif_en_rx)
+        for sample_es in ("Verificó PFR", "Repositorios verificaron PFR", "verificada", "verificados"):
+            self.assertRegex(sample_es, verif_es_rx)
+
+        data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+        e3 = next((e for e in data["edges"] if e.get("id") == "e3"), None)
+        self.assertIsNotNone(e3, "Missing edge e3 in frontier_atlas.json")
+        self.assertIn("teorth/pfr", e3["note_en"])
+        self.assertIn("teorth/equational_theories", e3["note_en"])
+        self.assertIn("teorth/pfr", e3["note_es"])
+        self.assertIn("teorth/equational_theories", e3["note_es"])
+        self.assertIn("pairs", e3["note_en"])
+        self.assertIn("22M de pares", e3["note_es"])
+        self.assertNotRegex(e3["note_en"], verif_en_rx, "Edge e3 must not use unattributed 'verified'")
+        self.assertNotRegex(e3["note_es"], verif_es_rx, "Edge e3 must not use unattributed 'verificó'")
+        self.assertNotRegex(e3["note_en"], re.compile(r"\b(?:checked|reviewed)\b[^.;]*\b22M\b", re.I))
+        self.assertNotRegex(e3["note_es"], re.compile(r"\b(?:revisaron|revisó)\b[^.;]*\b22M\b", re.I))
+
 
 @unittest.skipIf(shutil.which("node") is None, "Node.js is not installed")
 class FrontierAtlasNodeModuleTests(unittest.TestCase):
@@ -338,12 +484,12 @@ import {{
 const data = JSON.parse(fs.readFileSync(new URL({json.dumps(data_uri)}), "utf8"));
 assert.equal(validateAtlasData(data), true);
 assert.deepEqual(
-  parseAtlasUrlState("?view=quadrant&quest=search-vs-proof&node=m13&edge=REDUCES_TO", data),
-  {{ viewMode: "quadrant", activeQuest: "search-vs-proof", selectedId: "m13", activeEdgeType: "REDUCES_TO" }}
+  parseAtlasUrlState("?view=quadrant&quest=search-vs-proof&node=m13&edge=REDUCES_TO&waits=PROOF", data),
+  {{ viewMode: "quadrant", activeQuest: "search-vs-proof", selectedId: "m13", activeEdgeType: "REDUCES_TO", activeWaits: "PROOF" }}
 );
 assert.deepEqual(
-  parseAtlasUrlState("?view=evil&quest=nope&node=../../etc&edge=unlocks", data),
-  {{ viewMode: "territories", activeQuest: "all", selectedId: null, activeEdgeType: null }}
+  parseAtlasUrlState("?view=evil&quest=nope&node=../../etc&edge=unlocks&waits=evil", data),
+  {{ viewMode: "territories", activeQuest: "all", selectedId: null, activeEdgeType: null, activeWaits: "all" }}
 );
 const m03 = data.nodes.find((n) => n.id === "m03");
 assert.deepEqual(getNodePosition(m03, "territories"), {{ x: m03.tx, y: m03.ty }});
@@ -384,6 +530,13 @@ assert.equal(safeHref("..", "../../etc/passwd/"), "#");
 const aiNodes = filterNodes(data.nodes, {{ origin: "ai_verifier_frontier" }});
 assert.ok(aiNodes.has("m03"));
 assert.ok(!aiNodes.has("t00"));
+const lab = filterNodes(data.nodes, {{ waits: "EXPERIMENT" }});
+assert.deepEqual([...lab].sort(), ["t04", "t05", "t06", "t08", "t12"]);
+const byAnswer = ["PROOF", "THEORY", "MODEL", "EXPERIMENT", "BUILD"].map((w) => filterNodes(data.nodes, {{ waits: w }}).size);
+assert.equal(byAnswer.reduce((a, b) => a + b, 0), data.nodes.filter((n) => n.waits_on !== null).length);
+const badWaits = structuredClone(data);
+badWaits.nodes.find((n) => n.id === "t05").waits_on = "LUCK";
+assert.equal(validateAtlasData(badWaits), false);
 
 const qState = computeQuestState(data.quests, "search-vs-proof");
 assert.ok(qState.nodeIds.has("m03") && qState.nodeIds.has("b01"));

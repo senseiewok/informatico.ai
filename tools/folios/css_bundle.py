@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 from .build_shadow import BUILD_SHADOW_CSS  # noqa: E402
+from .magazine_css import MAGAZINE_CSS  # noqa: E402
 
 REVAMP_CSS = r"""
 /* Informatico.ai navigation & declutter revamp (2026-11): one slim header, Contents dialog, pager, quiet metadata. */
@@ -39,7 +40,7 @@ REVAMP_CSS = r"""
     flex: 1 1 auto;
     flex-wrap: nowrap;
     justify-content: center;
-    gap: 0.25rem;
+    gap: 0.125rem;
     overflow: visible;
     width: auto;
   }
@@ -49,12 +50,13 @@ REVAMP_CSS = r"""
     font-size: 0.92rem;
     letter-spacing: 0;
     text-transform: none;
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 0.4rem;
     border: 0;
     border-radius: 999px;
     background: none;
     color: var(--tp-graphite);
     min-height: 2.5rem;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
   }
@@ -243,7 +245,7 @@ REVAMP_CSS = r"""
     outline: none;
   }
 
-  /* The masthead's seven sections, shown in the dialog wherever the masthead hides them (1279px and below). */
+  /* Every section, shown in the dialog wherever the masthead hides them (1279px and below). */
   .tp-contents-sections {
     display: none;
   }
@@ -695,7 +697,7 @@ REVAMP_CSS = r"""
     border: 1px solid var(--tp-rule);
     background-color: var(--tp-vellum);
     cursor: grab;
-    touch-action: none;
+    touch-action: pan-y pinch-zoom; /* a finger going up or down scrolls the page */
   }
 
   .tp-glb-canvas:active {
@@ -987,72 +989,15 @@ REVAMP_CSS = r"""
     gap: 1.25rem;
   }
 
-  /* Pager */
-  .tp-pager {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 2.5rem 0 0.75rem;
-  }
 
-  .tp-pager-link {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 1.1rem 1.25rem;
-    min-height: 5.5rem;
-    border: 1px solid var(--tp-rule-strong);
-    border-radius: 12px;
-    background-color: var(--tp-vellum);
-    color: var(--tp-ink);
-    text-decoration: none;
-  }
 
-  .tp-pager-link:hover {
-    border-color: var(--tp-ink);
-  }
 
-  .tp-pager-next {
-    text-align: right;
-  }
 
-  .tp-pager-empty {
-    visibility: hidden;
-  }
 
-  .tp-pager-dir {
-    font-size: 0.82rem;
-    color: var(--tp-slate);
-  }
 
-  .tp-pager-link strong {
-    font-family: var(--font-display, Georgia, serif);
-    font-size: 1.08rem;
-    line-height: 1.3;
-  }
 
-  .tp-pager-all {
-    margin: 0 0 2rem;
-  }
 
-  .tp-pager-all a {
-    color: var(--tp-ink);
-    font-weight: 600;
-  }
 
-  @media (max-width: 640px) {
-    .tp-pager {
-      grid-template-columns: 1fr;
-    }
-
-    .tp-pager-next {
-      text-align: left;
-    }
-
-    .tp-pager-empty {
-      display: none;
-    }
-  }
 
   /* One footer */
   .tp-site-footer {
@@ -2864,6 +2809,12 @@ REVAMP_CSS = r"""
     border-radius: 8px;
     background-color: var(--tp-stone);
   }
+  .tp-plate-credit {
+    margin: 0.5rem 0.2rem 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--tp-graphite);
+  }
   .tp-essay-jump-bar {
     position: sticky;
     top: calc(3.5rem + 1px);
@@ -2901,47 +2852,6 @@ REVAMP_CSS = r"""
   .tp-essay-jump-pill:focus-visible {
     border-color: var(--tp-prussian);
     background-color: var(--tp-prussian-soft);
-  }
-  .tp-essay-predict {
-    margin: 1.25rem 0 1.6rem;
-    padding: 1.25rem 1.4rem;
-    border: 1px solid var(--tp-rule-strong);
-    border-left: 4px solid var(--tp-prussian);
-    border-radius: 0 10px 10px 0;
-    background-color: var(--tp-vellum);
-  }
-  .tp-essay-predict-q {
-    margin: 0.35rem 0 0.85rem;
-    font-size: 1.02rem;
-    line-height: 1.58;
-    max-width: 72ch;
-  }
-  .tp-essay-predict-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-  }
-  .tp-essay-predict-btns .tp-cta {
-    min-height: 44px;
-    cursor: pointer;
-    text-align: left;
-  }
-  .tp-essay-predict-btns .tp-cta[aria-pressed="true"] {
-    background-color: var(--tp-prussian);
-    color: var(--tp-vellum);
-    border-color: var(--tp-prussian);
-  }
-  .tp-essay-predict-verdict {
-    margin: 0.85rem 0 0;
-    padding: 0.75rem 0.95rem;
-    border-radius: 8px;
-    border-left: 3px solid var(--tp-verdigris);
-    background-color: var(--tp-stone);
-    font-size: 0.94rem;
-    line-height: 1.55;
-  }
-  .tp-essay-predict-verdict[data-correct="false"] {
-    border-left-color: var(--tp-minium);
   }
   .tp-essay-observatory {
     margin: 1.5rem 0 2rem;
@@ -3072,6 +2982,18 @@ REVAMP_CSS = r"""
     border-radius: 6px;
     overflow-wrap: anywhere;
   }
+  .tp-essay-lean {
+    margin: 0;
+    padding: 0.7rem 0.8rem;
+    font-family: var(--tp-font-mono, monospace);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--tp-ink);
+    background-color: var(--tp-vellum);
+    border-radius: 6px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
   .tp-essay-eq-mathml,
   .tg-equation--mathml {
     display: flex;
@@ -3105,6 +3027,7 @@ REVAMP_CSS = r"""
     color: var(--tp-graphite);
   }
   .tp-essay-table-wrap {
+    position: relative;
     margin: 1.2rem 0 1.6rem;
     max-width: 100%;
     overflow-x: auto;
@@ -3112,6 +3035,116 @@ REVAMP_CSS = r"""
   .tp-essay-table-wrap table {
     width: 100%;
     border-collapse: collapse;
+  }
+  .tp-essay-table-wrap table.tp-essay-table-names :is(th, td) {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  .tp-essay-sources cite {
+    font-style: normal;
+  }
+  /* Sources: four columns do not fit a phone, so each source becomes a short stack */
+  @media (max-width: 720px) {
+    .tp-essay-table-wrap table.tp-essay-sources :is(tbody, tr, th, td) {
+      display: block;
+      width: auto;
+      min-width: 0;
+      text-align: left;
+    }
+    .tp-essay-table-wrap table.tp-essay-sources thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .tp-essay-table-wrap table.tp-essay-sources tbody :is(th, td) {
+      border: 0;
+      padding: 0.2rem 0;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+    .tp-essay-table-wrap table.tp-essay-sources tbody tr {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--tp-rule);
+    }
+  }
+  /* A real map with a seam to drag (ES.22) */
+  .tp-swipe {
+    max-width: 40rem;
+    margin: 1.6rem 0 2rem;
+    font-family: var(--tp-font-ui, sans-serif);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--tp-ink);
+  }
+  .tp-swipe-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .tp-swipe-row .tp-cta[aria-pressed="true"] {
+    color: var(--tp-vellum);
+    background-color: var(--tp-ink);
+  }
+  .tp-swipe-ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0 0.35rem;
+    font-weight: 700;
+  }
+  .tp-swipe-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--tp-rule-strong);
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .tp-day-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .tp-swipe-svg [data-sw-seam] {
+    cursor: ew-resize;
+  }
+  .tp-swipe-range {
+    display: block;
+    margin: 0.7rem 0;
+  }
+  .tp-swipe-range input {
+    display: block;
+    width: 100%;
+    min-height: 2rem;
+  }
+  .tp-swipe-key svg {
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+  }
+  .tp-swipe .tp-swipe-key p,
+  .tp-swipe .tp-swipe-read {
+    margin: 0.45rem 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .tp-swipe .tp-swipe-read {
+    min-height: 6.4em;
+    padding: 0.7rem 0.85rem;
+    white-space: pre-line;
+    background-color: var(--tp-vellum);
+    border: 1px solid var(--tp-rule);
+    border-radius: 6px;
+  }
+  .tp-swipe-cap {
+    font-size: 0.86rem;
+    color: var(--tp-graphite);
   }
   @media (max-width: 860px) {
     .tp-essay-obs-grid {
@@ -3902,6 +3935,103 @@ REVAMP_CSS = r"""
   .tp-more-item {
     min-width: 0;
   }
+  /* The newest essays: a strip of four under the cover's hero, and the whole dated list on /latest/. */
+  .tp-newest {
+    margin: 1.6rem 0 1.8rem;
+    padding: 1.2rem 0 1.4rem;
+    border-top: 1px solid var(--tp-rule-strong);
+    border-bottom: 1px solid var(--tp-rule);
+  }
+  .tp-newest-list,
+  .tp-latest-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tp-newest-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+  .tp-latest-item {
+    min-width: 0;
+  }
+  .tp-body a.tp-latest-title {
+    display: inline-block;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.14rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--tp-ink);
+    text-decoration: none;
+    overflow-wrap: break-word;
+  }
+  .tp-body a.tp-latest-title:hover {
+    text-decoration: underline;
+  }
+  .tp-standfirst + .tp-series-rack-ctas {
+    margin-top: 1.1rem;
+  }
+  .tp-specialists {
+    margin: 2rem 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--tp-rule-strong);
+  }
+  .tp-specialists p {
+    max-width: 72ch;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--tp-graphite);
+  }
+  .tp-latest-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.75rem;
+    margin: 0.35rem 0 0;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: var(--tp-slate);
+  }
+  .tp-latest-section {
+    font-weight: 600;
+  }
+  .tp-newest-all {
+    margin: 1rem 0 0;
+  }
+  .tp-latest-month {
+    margin: 0 0 2.2rem;
+    max-width: 52rem;
+  }
+  .tp-latest-list .tp-latest-item {
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--tp-rule);
+  }
+  .tp-latest-list .tp-latest-meta {
+    margin: 0;
+  }
+  .tp-latest-head {
+    margin: 0.15rem 0 0;
+  }
+  .tp-body .tp-latest-list a.tp-latest-title {
+    font-size: 1.3rem;
+  }
+  .tp-latest-line {
+    margin: 0.3rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--tp-graphite);
+  }
+  @media (max-width: 1080px) {
+    .tp-newest-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .tp-newest-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .tp-more-title {
     display: block;
     font-family: var(--font-serif, Georgia, serif);
@@ -4102,7 +4232,7 @@ REVAMP_CSS = r"""
     height: auto;
     aspect-ratio: 760 / 400;
     display: block;
-    touch-action: none;
+    touch-action: pan-y pinch-zoom; /* a finger going up or down scrolls the page (playground-host.mjs onPointer) */
     cursor: pointer;
     user-select: none;
   }
@@ -4163,6 +4293,10 @@ REVAMP_CSS = r"""
     background-color: var(--tp-stone);
   }
 
+  .tp-pg-range-wrap[hidden] {
+    display: none;
+  }
+
   .tp-pg-range-label {
     font-family: var(--tp-font-ui, system-ui, sans-serif);
     font-size: 0.85rem;
@@ -4175,6 +4309,66 @@ REVAMP_CSS = r"""
     width: clamp(6.5rem, 15vw, 10rem);
     accent-color: var(--tp-minium);
     cursor: pointer;
+  }
+
+  .tp-pg-readout {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .tp-pg-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+      gap: 0.35rem 1rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .tp-pg-readout dt {
+      font-family: var(--tp-font-ui, system-ui, sans-serif);
+      font-size: 0.85rem;
+      color: var(--tp-graphite);
+    }
+
+    .tp-pg-readout dd {
+      margin: 0;
+      font-family: var(--font-mono, monospace);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--tp-ink);
+    }
+
+    .tp-pg-readout:has(> :nth-child(3)) dd {
+      font-size: 1.05rem; /* three numbers or more: keep the controls on the screen */
+    }
+
+    .tp-pg-range-wrap {
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    .tp-pg-range-label {
+      min-width: 0;
+      white-space: normal;
+    }
+
+    .tp-pg-range {
+      flex: 1 0 6.5rem;
+    }
+
+    .tp-pg-readout .tp-pg-readout-good {
+      color: var(--tp-verdigris);
+    }
+
+    .tp-pg-readout .tp-pg-readout-bad {
+      color: var(--tp-minium);
+    }
+  }
+
+  .tp-essay-series {
+    margin: 0.35rem 0 0.6rem;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.95rem;
+    color: var(--tp-slate);
   }
 
   .tp-pg-insight {
@@ -4331,8 +4525,8 @@ REVAMP_CSS = r"""
   /* In-page jumps (jump-bar pills, #anchors, source links) land below what is stuck to the top of the screen:
      the masthead, plus the one bar a page type keeps under it. Outside any layer, so it replaces the
      scroll-padding-top that styles.css sets for the older shared header. Heights are the bars' own:
-     masthead 3.5rem + 1px border; act bar 3.4rem; essay bar 3.7rem; the Cult Classics generation rail and the
-     Sagrada era rail end 7.4rem down; the Time & Gravity bar sticks from 981px up and ends 7.2rem down.
+     masthead 3.5rem + 1px border; section bar 2.75rem links + 1px line (on a phone it scrolls away with the page; on
+     Time & Gravity pages it sticks from 981px up); the Cult Classics and Sagrada rails end 7.4rem down.
      tests/test_mobile_contents_browser.py measures the real bars against these. */
   html:has(.tp-body) {
     --tp-masthead-h: calc(3.5rem + 1px);
@@ -4340,12 +4534,9 @@ REVAMP_CSS = r"""
     scroll-padding-top: calc(var(--tp-sticky-stack) + 0.75rem);
   }
 
-  html:has(.tp-act-jump-bar) {
-    --tp-sticky-stack: calc(var(--tp-masthead-h) + 3.4rem);
-  }
-
+  html:has(.tp-act-jump-bar),
   html:has(.tp-essay-jump-bar) {
-    --tp-sticky-stack: calc(var(--tp-masthead-h) + 3.7rem);
+    --tp-sticky-stack: calc(var(--tp-masthead-h) + 2.75rem + 1px);
   }
 
   html:has(.cc-gen-rail),
@@ -4355,7 +4546,13 @@ REVAMP_CSS = r"""
 
   @media (min-width: 981px) {
     html:has(.tg-jump-bar) {
-      --tp-sticky-stack: 7.2rem;
+      --tp-sticky-stack: calc(var(--tp-masthead-h) + 2.75rem + 1px);
+    }
+  }
+
+  @media (max-width: 860px) {
+    html:has(.tp-page-folio:not(.cc-page, .sf-page) :is(.tp-act-jump-bar, .tp-essay-jump-bar)) {
+      --tp-sticky-stack: var(--tp-masthead-h);
     }
   }
 """
@@ -4780,8 +4977,7 @@ def update_informatico_css() -> None:
   }}
 
   .tp-svg-wrap .tp-svg-stage,
-  .tp-webgl-wrap .tp-webgl-canvas,
-  .tp-webgl-wrap .tp-lens-svg {{
+  .tp-webgl-wrap .tp-webgl-canvas {{
     width: 100%;
     height: 265px;
     margin-top: 0;
@@ -4790,12 +4986,11 @@ def update_informatico_css() -> None:
     box-sizing: border-box;
   }}
 
-  .tp-lens-svg:not([hidden]),
   .tp-webgl-canvas:not([hidden]) {{
+    touch-action: pan-y pinch-zoom; /* a finger going up or down scrolls the page */
     display: block;
   }}
 
-  .tp-lens-svg[hidden],
   .tp-webgl-canvas[hidden] {{
     display: none;
   }}
@@ -7028,7 +7223,7 @@ def update_informatico_css() -> None:
     box-shadow: 0 0 0 2px var(--tp-vellum);
   }}
 
-  /* Law 25: Cognitive-Science Learning Architecture (Depth Switcher, POE, Tap-to-Gloss, Worked Example, Retrieval Checks) */
+  /* Law 25: short or full view, and the word list */
   .tp-lt-depth-host {{
     margin: 0.75rem 0 1rem;
   }}
@@ -7122,9 +7317,6 @@ def update_informatico_css() -> None:
     background-color: var(--tp-vellum);
   }}
 
-  .tp-lt-poe {{
-    border-left-color: var(--tp-minium);
-  }}
 
   .tp-lt-gloss {{
     border-left-color: var(--tp-verdigris);
@@ -7140,20 +7332,10 @@ def update_informatico_css() -> None:
     margin-bottom: 0.4rem;
   }}
 
-  .tp-lt-gloss .tp-lt-kicker,
-  .tp-lt-worked .tp-lt-kicker,
-  .tp-lt-checks .tp-lt-kicker {{
+  .tp-lt-gloss .tp-lt-kicker {{
     color: var(--tp-prussian);
   }}
 
-  .tp-lt-title,
-  .tp-lt-check-q {{
-    font-family: var(--tp-font-editorial, Georgia, serif);
-    font-size: 1.12rem;
-    line-height: 1.42;
-    margin: 0 0 0.75rem;
-    color: var(--tp-ink);
-  }}
 
   .tp-lt-subhint {{
     font-family: var(--tp-font-ui, system-ui, sans-serif);
@@ -7163,79 +7345,16 @@ def update_informatico_css() -> None:
     margin-bottom: 0.75rem;
   }}
 
-  .tp-lt-choices {{
-    display: grid;
-    gap: 0.5rem;
-  }}
 
-  .tp-lt-choice-btn {{
-    text-align: left;
-    font-family: var(--tp-font-ui, system-ui, sans-serif);
-    font-size: 0.92rem;
-    line-height: 1.45;
-    padding: 0.68rem 0.95rem;
-    min-height: 2.75rem;
-    border: 1px solid var(--tp-rule-strong);
-    border-radius: 8px;
-    background-color: var(--tp-stone);
-    color: var(--tp-ink);
-    cursor: pointer;
-  }}
 
-  .tp-lt-choice-btn:hover {{
-    border-color: var(--tp-prussian);
-  }}
 
-  .tp-lt-choice-btn.is-correct,
-  .tp-lt-choice-btn.is-reveal-correct {{
-    border-color: var(--tp-verdigris);
-    background-color: var(--tp-stone-deep);
-    font-weight: 600;
-  }}
 
-  .tp-lt-choice-btn.is-wrong {{
-    border-color: var(--tp-minium);
-    background-color: var(--tp-stone-deep);
-  }}
 
-  .tp-lt-feedback {{
-    display: none;
-    margin-top: 0.8rem;
-    padding: 0.8rem 0.95rem;
-    border-radius: 8px;
-    border: 1px solid var(--tp-rule-strong);
-    background-color: var(--tp-stone);
-    color: var(--tp-ink);
-    font-family: var(--tp-font-ui, system-ui, sans-serif);
-    font-size: 0.9rem;
-    line-height: 1.54;
-  }}
 
-  .tp-lt-feedback.is-visible {{
-    display: block;
-  }}
 
-  .tp-lt-feedback.is-correct {{
-    border-left: 4px solid var(--tp-verdigris);
-  }}
 
-  .tp-lt-feedback.is-wrong {{
-    border-left: 4px solid var(--tp-minium);
-  }}
 
-  .tp-lt-verdict {{
-    display: block;
-    margin-bottom: 0.3rem;
-    color: var(--tp-ink);
-  }}
 
-  .tp-lt-cta-note,
-  .tp-lt-leitner-note {{
-    margin-top: 0.45rem;
-    font-family: var(--tp-font-mono);
-    font-size: 0.76rem;
-    color: var(--tp-slate);
-  }}
 
   .tp-lt-gloss-row {{
     display: flex;
@@ -7315,78 +7434,20 @@ def update_informatico_css() -> None:
     color: var(--tp-graphite);
   }}
 
-  .tp-lt-worked-steps {{
-    display: grid;
-    gap: 0.8rem;
-  }}
 
-  .tp-lt-worked-card {{
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--tp-rule-strong);
-    border-radius: 8px;
-    background-color: var(--tp-stone);
-  }}
 
-  .tp-lt-worked-card.is-turn {{
-    border-color: var(--tp-prussian);
-    background-color: var(--tp-stone-deep);
-  }}
 
-  .tp-lt-step-badge {{
-    font-family: var(--tp-font-mono);
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--tp-prussian);
-    margin-bottom: 0.35rem;
-  }}
 
-  .tp-lt-step-body {{
-    font-family: var(--tp-font-ui, system-ui, sans-serif);
-    font-size: 0.91rem;
-    line-height: 1.55;
-    color: var(--tp-ink);
-    margin-bottom: 0.55rem;
-  }}
 
-  .tp-lt-checks-grid {{
-    display: grid;
-    gap: 1rem;
-  }}
 
-  .tp-lt-check-card {{
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--tp-rule-strong);
-    border-radius: 8px;
-    background-color: var(--tp-stone);
-  }}
 
-  .tp-lt-study-summary {{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.85rem;
-    font-family: var(--tp-font-mono);
-    font-size: 0.76rem;
-    color: var(--tp-slate);
-  }}
 
-  .tp-lt-study-pill,
-  .tp-lt-study-due {{
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
-    border: 1px solid var(--tp-rule-strong);
-    background-color: var(--tp-stone);
-  }}
 
-  .tp-lt-study-due {{
-    border-color: var(--tp-minium);
-    color: var(--tp-minium);
-  }}
 }}
 """
     css = css.rstrip()
     if css.endswith("}"):
         css = css[:-1].rstrip() + "\n\n" + addition
-    css = css.rstrip() + "\n" + REVAMP_CSS + BUILD_SHADOW_CSS
+    css = css.rstrip() + "\n" + REVAMP_CSS + BUILD_SHADOW_CSS + MAGAZINE_CSS
     css_path.write_text(css, encoding="utf-8", newline="\n")
 

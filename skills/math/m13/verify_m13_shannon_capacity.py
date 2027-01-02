@@ -3,28 +3,32 @@
 
 Mathematical definitions and primary anchors:
   - Shannon zero-error capacity (Shannon 1956, DOI 10.1109/TIT.1956.1056798):
-        Theta(G) = sup_{k >= 1} alpha(G^{\boxtimes k})^(1/k) = lim_{k -> inf} alpha(G^{\boxtimes k})^(1/k),
-    where G^{\boxtimes k} is the k-fold strong graph product (two k-tuples are adjacent iff at every
+        Theta(G) = sup_{k >= 1} alpha(G^{⊠k})^(1/k) = lim_{k -> inf} alpha(G^{⊠k})^(1/k),
+    where G^{⊠k} is the k-fold strong graph product (two k-tuples are adjacent iff at every
     coordinate i they are either equal or adjacent in G).
   - Lovasz theta function & sandwich theorem (Lovasz 1979, DOI 10.1109/TIT.1979.1055985):
         alpha(G) <= Theta(G) <= vartheta(G) <= alpha*(G) <= chi_bar(G).
     For odd cycles C_n (n >= 5 odd), Lovasz showed:
         vartheta(C_n) = n * cos(pi / n) / (1 + cos(pi / n)),
     with alpha(C_n) = (n - 1) / 2, alpha*(C_n) = n / 2, and chi_bar(C_n) = (n + 1) / 2.
-    For C_5, the explicit 5-codeword set {(i, 2i mod 5)} in C_5^{\boxtimes 2} gives alpha(C_5^{\boxtimes 2}) >= 5,
+    For C_5, the explicit 5-codeword set {(i, 2i mod 5)} in C_5^{⊠2} gives alpha(C_5^{⊠2}) >= 5,
     locking Theta(C_5) = vartheta(C_5) = sqrt(5).
   - Open gap on C_7:
-        alpha(C_7^{\boxtimes 2}) = 10 => Theta(C_7) >= sqrt(10) ~ 3.162278 (explicit witness verified here),
-        alpha(C_7^{\boxtimes 3}) >= 33, alpha(C_7^{\boxtimes 4}) >= 108 (Vesel & Zerovnik 2002, DOI 10.1016/S0020-0190(01)00229-0),
-        alpha(C_7^{\boxtimes 5}) >= 367 => Theta(C_7) >= 367^(1/5) ~ 3.257866 <= vartheta(C_7) ~ 3.317667 (Polak & Schrijver 2019, DOI 10.1016/j.ipl.2018.11.006).
+        alpha(C_7^{⊠2}) = 10 => Theta(C_7) >= sqrt(10) ~ 3.162278 (explicit witness verified here),
+        alpha(C_7^{⊠3}) = 33 (Baumert et al. 1971, as credited in Polak & Schrijver 2019, Table 1),
+        alpha(C_7^{⊠4}) >= 108 (Vesel & Zerovnik 2002, DOI 10.1016/S0020-0190(01)00229-0),
+        alpha(C_7^{⊠5}) >= 367 => Theta(C_7) >= 367^(1/5) ~ 3.257866 <= vartheta(C_7) ~ 3.317667 (Polak & Schrijver 2019, DOI 10.1016/j.ipl.2018.11.006).
     The exact value of Theta(C_7) remains OPEN.
   - Haemers minrank separation on the complement of the Schlafli graph (Haemers 1979, DOI 10.1109/TIT.1979.1056027):
     The intersection graph S_bar of the 27 lines on a smooth cubic surface is SRG(27, 10, 1, 5) with spectrum
-    {10^1, 1^20, (-5)^6} and vartheta(S_bar) = 9, while A(S_bar) - I fits S_bar with exact rank 7 over Q/R,
-    bounding Theta(S_bar) <= 7 < 9 = vartheta(S_bar) and Theta(S x S_bar) >= 27 > 3 * 7 >= Theta(S) * Theta(S_bar).
+    {10^1, 1^20, (-5)^6} and complement S = SRG(27, 16, 10, 8) with spectrum {16^1, 4^6, (-2)^20}.
+    Exact Hoffman/Lovasz upper bounds give vartheta(S_bar) <= 9 and vartheta(S) <= 3, while the diagonal
+    independent set in S ⊠ S_bar forces vartheta(S_bar) * vartheta(S) >= 27, locking vartheta(S_bar) = 9
+    and vartheta(S) = 3. Meanwhile A(S_bar) - I fits S_bar with exact rank 7 over Q/R,
+    bounding Theta(S_bar) <= 7 < 9 = vartheta(S_bar) and Theta(S ⊠ S_bar) >= 27 > 3 * 7 >= Theta(S) * Theta(S_bar).
 
 Planted-defect mode (`--planted-defect`):
-  Uses the naive diagonal shift (i, i) instead of the knight-move shift (i, 2i mod 5) in C_5^{\boxtimes 2},
+  Uses the naive diagonal shift (i, i) instead of the knight-move shift (i, 2i mod 5) in C_5^{⊠2},
   corrupts the C_5 orthonormal umbrella half-angle, and flips one adjacency entry in the 27-vertex Schlafli matrix,
   breaking both the strong-product independence checks and the SRG/rank-7 algebraic witness.
 """
@@ -48,17 +52,17 @@ C9_SQ_WITNESS: tuple[tuple[int, int], ...] = tuple(
 )
 
 C11_SQ_WITNESS: tuple[tuple[int, int], ...] = (
-    (0, 1), (0, 3), (0, 5), (0, 10), (1, 8), (2, 0), (2, 2), (2, 4), (2, 6),
-    (3, 9), (4, 0), (4, 3), (4, 5), (4, 7), (5, 9), (6, 1), (6, 3), (6, 7),
-    (7, 5), (7, 10), (8, 3), (8, 8), (9, 1), (9, 6), (9, 10), (10, 8),
+    (0, 0), (0, 2), (1, 4), (1, 6), (1, 8), (2, 0), (2, 2), (3, 4), (3, 6),
+    (3, 8), (4, 1), (4, 10), (5, 3), (5, 5), (5, 7), (6, 0), (6, 9), (7, 2),
+    (7, 4), (7, 6), (8, 8), (8, 10), (9, 1), (9, 3), (9, 5), (10, 7), (10, 9),
 )
 
 C13_SQ_WITNESS: tuple[tuple[int, int], ...] = (
-    (0, 0), (0, 5), (0, 7), (1, 3), (1, 9), (1, 11), (2, 1), (2, 5), (2, 7),
-    (3, 3), (3, 9), (3, 11), (4, 0), (4, 5), (4, 7), (5, 3), (5, 11), (6, 1),
-    (6, 5), (6, 7), (6, 9), (7, 3), (7, 12), (8, 1), (8, 6), (8, 8), (8, 10),
-    (9, 4), (9, 12), (10, 2), (10, 6), (10, 8), (10, 10), (11, 0), (11, 4),
-    (12, 2), (12, 9), (12, 11),
+    (0, 0), (0, 2), (0, 4), (1, 6), (1, 8), (1, 10), (2, 1), (2, 3), (2, 12),
+    (3, 5), (3, 7), (3, 9), (4, 0), (4, 2), (4, 11), (5, 4), (5, 6), (5, 8),
+    (6, 1), (6, 10), (6, 12), (7, 3), (7, 5), (7, 7), (8, 0), (8, 9), (8, 11),
+    (9, 2), (9, 4), (9, 6), (10, 8), (10, 10), (10, 12), (11, 1), (11, 3), (11, 5),
+    (12, 7), (12, 9), (12, 11),
 )
 
 SQUARE_WITNESSES: dict[int, tuple[tuple[int, int], ...]] = {
@@ -76,7 +80,7 @@ def cycle_distance(a: int, b: int, n: int) -> int:
 
 
 def is_strong_product_independent(n: int, codewords: tuple[tuple[int, int], ...]) -> bool:
-    """Verify pairwise non-adjacency in C_n^{\boxtimes 2}."""
+    """Verify pairwise non-adjacency in C_n^{⊠2}."""
     for idx, u in enumerate(codewords):
         for v in codewords[idx + 1 :]:
             if cycle_distance(u[0], v[0], n) <= 1 and cycle_distance(u[1], v[1], n) <= 1:
@@ -96,8 +100,8 @@ def evaluate_odd_cycle_slider(
         raise ValueError("block_k must be an integer")
     if cycle_n < 5 or cycle_n % 2 == 0:
         raise ValueError("cycle_n must be an odd integer >= 5")
-    if block_k < 1 or block_k > 10:
-        raise ValueError("block_k must lie in [1, 10]")
+    if block_k < 1 or block_k > 5:
+        raise ValueError("block_k must lie in [1, 5]")
 
     alpha_single = (cycle_n - 1) // 2
     cos_pi_n = math.cos(math.pi / cycle_n)
@@ -123,7 +127,7 @@ def evaluate_odd_cycle_slider(
             4: 108.0 ** (1.0 / 4.0),
             5: 367.0 ** (1.0 / 5.0),
         }
-        lower_rate = c7_rates.get(block_k, 367.0 ** (1.0 / 5.0))
+        lower_rate = c7_rates[block_k]
         status_label = "OPEN PROBLEM (3.257866 <= Theta(C_7) <= 3.317667)"
     else:
         witness = SQUARE_WITNESSES.get(cycle_n)
@@ -149,7 +153,7 @@ def evaluate_odd_cycle_slider(
 
 
 def verify_c5_umbrella_and_product(planted_defect: bool = False) -> dict[str, Any]:
-    """Verify explicit 3D Lovasz umbrella on C_5 and 5-codeword packing in C_5^{\boxtimes 2}."""
+    """Verify explicit 3D Lovasz umbrella on C_5 and 5-codeword packing in C_5^{⊠2}."""
     cos_sq = 0.5 if planted_defect else 1.0 / math.sqrt(5.0)
     sin_sq = 1.0 - cos_sq
     cos_phi = math.sqrt(cos_sq)
@@ -211,16 +215,21 @@ def verify_odd_cycle_gram_psd(n: int) -> dict[str, Any]:
 
 
 def verify_odd_cycle_square_witnesses() -> dict[str, Any]:
-    """Verify explicit strong-product independent sets for C_5^2, C_7^2, C_9^2, C_11^2, and C_13^2."""
+    """Verify explicit strong-product independent sets for C_5^2, C_7^2, C_9^2, C_11^2, and C_13^2.
+
+    Each witness has the maximum size floor((n^2 - n) / 4) = 5, 10, 18, 27, 39 (Baumert et al. 1971, Theorem 2,
+    as cited in Polak & Schrijver 2019, Table 1). The upper bound is a short count: two neighboring rows of
+    C_n^2 together hold an independent set of C_n, so at most (n - 1) / 2 points, and each row is in two pairs.
+    """
     summary: dict[str, Any] = {}
     all_ok = True
-    for n, expected_min in ((5, 5), (7, 10), (9, 18), (11, 26), (13, 38)):
+    for n, expected_min in ((5, 5), (7, 10), (9, 18), (11, 27), (13, 39)):
         witness = SQUARE_WITNESSES[n]
         indep_ok = is_strong_product_independent(n, witness)
         alpha_single = (n - 1) // 2
         rate = math.sqrt(len(witness))
         beats_single = rate > alpha_single
-        ok = indep_ok and len(witness) >= expected_min and beats_single
+        ok = indep_ok and len(witness) >= expected_min and len(witness) <= (n * n - n) // 4 and beats_single
         all_ok = all_ok and ok
         summary[f"C_{n}_sq"] = {
             "size": len(witness),
@@ -232,18 +241,29 @@ def verify_odd_cycle_square_witnesses() -> dict[str, Any]:
 
 
 def verify_c7_open_gap() -> dict[str, Any]:
-    """Verify the explicit 10-element independent set in C_7^{\boxtimes 2} and the open C_7 gap."""
+    """Verify the explicit 10-element independent set in C_7^{⊠2} and the open C_7 gap."""
     c7_sq_independent = is_strong_product_independent(7, C7_SQ_WITNESS)
     theta_c7 = (7.0 * math.cos(math.pi / 7.0)) / (1.0 + math.cos(math.pi / 7.0))
     polak_schrijver_lower = 367.0 ** (1.0 / 5.0)
+    sqrt_10_6 = round(math.sqrt(10.0), 6)
+    ps_6 = round(polak_schrijver_lower, 6)
+    th7_6 = round(theta_c7, 6)
+    gap_6 = round(theta_c7 - polak_schrijver_lower, 6)
     return {
         "c7_sq_witness_size": len(C7_SQ_WITNESS),
         "c7_sq_independent": c7_sq_independent,
-        "sqrt_10": round(math.sqrt(10.0), 6),
-        "polak_schrijver_367_fifth_root": round(polak_schrijver_lower, 6),
-        "lovasz_theta_c7": round(theta_c7, 6),
-        "open_gap_width": round(theta_c7 - polak_schrijver_lower, 6),
-        "c7_ok": c7_sq_independent and len(C7_SQ_WITNESS) == 10 and polak_schrijver_lower < theta_c7,
+        "sqrt_10": sqrt_10_6,
+        "polak_schrijver_367_fifth_root": ps_6,
+        "lovasz_theta_c7": th7_6,
+        "open_gap_width": gap_6,
+        "c7_ok": (
+            c7_sq_independent
+            and len(C7_SQ_WITNESS) == 10
+            and sqrt_10_6 == 3.162278
+            and ps_6 == 3.257866
+            and th7_6 == 3.317667
+            and gap_6 == 0.059801
+        ),
     }
 
 
@@ -322,49 +342,117 @@ def verify_haemers_schlafli_separation(planted_defect: bool = False) -> dict[str
     )
     exact_rank = _exact_fraction_rank(b_mat)
 
-    theta_sbar = 9.0
-    theta_s = 3.0
+    srg_ok = degrees == [10] and lam_set == [1] and mu_set == [5]
+
+    adj_s = [[0 if i == j else 1 - adj_sbar[i][j] for j in range(n)] for i in range(n)]
+    comp_degrees = sorted({sum(row) for row in adj_s})
+    comp_lam_set = sorted(
+        {
+            sum(adj_s[i][k] * adj_s[j][k] for k in range(n))
+            for i in range(n)
+            for j in range(i + 1, n)
+            if adj_s[i][j] == 1
+        }
+    )
+    comp_mu_set = sorted(
+        {
+            sum(adj_s[i][k] * adj_s[j][k] for k in range(n))
+            for i in range(n)
+            for j in range(i + 1, n)
+            if adj_s[i][j] == 0
+        }
+    )
+    comp_srg_ok = comp_degrees == [16] and comp_lam_set == [10] and comp_mu_set == [8]
+
+    # When both S_bar and its complement S are verified SRGs, derive the exact Hoffman/Lovasz
+    # bounds -n * s / (k - s) from the SRG quadratic x^2 - (lam - mu) x - (k - mu) = 0.
+    # Since adj_s[i][j] + adj_sbar[i][j] == 1 for all i != j, the diagonal {(i, i)} is an
+    # independent set of size n in S ⊠ S_bar, so Lovasz's multiplicativity (1979, Theorem 7)
+    # gives vartheta(S) * vartheta(S_bar) >= n; whenever the two upper bounds multiply to n,
+    # both hold with exact equality.
+    srg_algebra_ok = False
+    theta_sbar_frac: Fraction | None = None
+    theta_s_frac: Fraction | None = None
+    if srg_ok and comp_srg_ok:
+        k_sb, lam_sb, mu_sb = degrees[0], lam_set[0], mu_set[0]
+        disc_sb = (lam_sb - mu_sb) ** 2 + 4 * (k_sb - mu_sb)
+        sqrt_sb = math.isqrt(disc_sb)
+        k_s, lam_s, mu_s = comp_degrees[0], comp_lam_set[0], comp_mu_set[0]
+        disc_s = (lam_s - mu_s) ** 2 + 4 * (k_s - mu_s)
+        sqrt_s = math.isqrt(disc_s)
+        if sqrt_sb * sqrt_sb == disc_sb and sqrt_s * sqrt_s == disc_s:
+            s_sb = Fraction((lam_sb - mu_sb) - sqrt_sb, 2)
+            s_s = Fraction((lam_s - mu_s) - sqrt_s, 2)
+            if s_sb < 0 and s_s < 0:
+                theta_sbar_frac = Fraction(-n) * s_sb / (Fraction(k_sb) - s_sb)
+                theta_s_frac = Fraction(-n) * s_s / (Fraction(k_s) - s_s)
+                # Verify A(S_bar)^2 = k I + lam A(S_bar) + mu (J - I - A(S_bar)) entry-by-entry
+                # and verify that S and S_bar partition all off-diagonal pairs (diagonal independence).
+                a2_ok = all(
+                    sum(adj_sbar[i][m] * adj_sbar[m][j] for m in range(n))
+                    == (k_sb if i == j else (lam_sb if adj_sbar[i][j] else mu_sb))
+                    for i in range(n)
+                    for j in range(n)
+                )
+                diag_indep_ok = all(
+                    adj_s[i][j] + adj_sbar[i][j] == 1
+                    for i in range(n)
+                    for j in range(n)
+                    if i != j
+                )
+                srg_algebra_ok = a2_ok and diag_indep_ok and (theta_sbar_frac * theta_s_frac == Fraction(n))
+
     s_triangle_independent_in_s = (
         adj_sbar[0][7] == 1 and adj_sbar[0][12] == 1 and adj_sbar[7][12] == 1
     )
     diag_product_size = n
 
-    srg_ok = degrees == [10] and lam_set == [1] and mu_set == [5]
     haemers_ok = (
         srg_ok
+        and comp_srg_ok
+        and srg_algebra_ok
         and fits_graph
         and exact_rank == 7
-        and exact_rank < theta_sbar
+        and theta_sbar_frac == Fraction(9)
+        and theta_s_frac == Fraction(3)
+        and Fraction(exact_rank) < theta_sbar_frac
         and s_triangle_independent_in_s
-        and diag_product_size > theta_s * exact_rank
+        and Fraction(diag_product_size) > theta_s_frac * Fraction(exact_rank)
     )
     return {
         "vertices": n,
         "degrees": degrees,
         "lambda": lam_set,
         "mu": mu_set,
-        "vartheta_sbar": theta_sbar,
-        "vartheta_s": theta_s,
+        "complement_degrees": comp_degrees,
+        "vartheta_sbar": float(theta_sbar_frac) if (srg_algebra_ok and theta_sbar_frac is not None) else None,
+        "vartheta_s": float(theta_s_frac) if (srg_algebra_ok and theta_s_frac is not None) else None,
         "haemers_rank_bound": exact_rank,
         "product_diagonal_lower_bound": diag_product_size,
-        "product_upper_product_bound": int(theta_s) * exact_rank,
+        "product_upper_product_bound": (
+            int(theta_s_frac) * exact_rank if (srg_algebra_ok and theta_s_frac is not None) else None
+        ),
         "haemers_ok": haemers_ok,
     }
 
 
 def _check_bounds_rejections() -> bool:
-    for kw in (
-        dict(cycle_n=4, block_k=2),
-        dict(cycle_n=6, block_k=2),
-        dict(cycle_n=3, block_k=2),
-        dict(cycle_n=5, block_k=0),
-        dict(cycle_n=5, block_k=11),
-    ):
+    cases: tuple[tuple[dict[str, Any], str], ...] = (
+        (dict(cycle_n=True, block_k=2), "cycle_n must be an integer"),
+        (dict(cycle_n=5, block_k=False), "block_k must be an integer"),
+        (dict(cycle_n=4, block_k=2), "odd integer >= 5"),
+        (dict(cycle_n=6, block_k=2), "odd integer >= 5"),
+        (dict(cycle_n=3, block_k=2), "odd integer >= 5"),
+        (dict(cycle_n=5, block_k=0), "block_k must lie in [1, 5]"),
+        (dict(cycle_n=5, block_k=6), "block_k must lie in [1, 5]"),
+    )
+    for kw, expected_msg in cases:
         try:
             evaluate_odd_cycle_slider(**kw)
             return False
-        except ValueError:
-            pass
+        except ValueError as exc:
+            if expected_msg not in str(exc):
+                return False
     return True
 
 
@@ -378,19 +466,40 @@ def run_verification(planted_defect: bool = False) -> dict[str, Any]:
     c7_gap = verify_c7_open_gap()
     haemers = verify_haemers_schlafli_separation(planted_defect=planted_defect)
 
+    expected_k2_table = {
+        5: (2, 2.236068, 2.5, 3, 2.236068),
+        7: (3, 3.317667, 3.5, 4, 3.162278),
+        9: (4, 4.360090, 4.5, 5, 4.242641),
+        11: (5, 5.386303, 5.5, 6, 5.196152),
+        13: (6, 6.404169, 6.5, 7, 6.244998),
+    }
     sandwich_strict = all(
         row["alpha_single"] < row["lovasz_theta"] < row["fractional_alpha_star"] < row["clique_cover_chi_bar"]
+        and (
+            row["alpha_single"],
+            row["lovasz_theta"],
+            row["fractional_alpha_star"],
+            row["clique_cover_chi_bar"],
+            row["best_lower_rate"],
+        )
+        == expected_k2_table[row["cycle_n"]]
         for row in odd_cycle_table
     )
 
     checks = {
         "odd_cycle_strict_sandwich": sandwich_strict,
         "c5_umbrella_and_5_codeword_product": c5_umbrella["umbrella_ok"],
-        "c5_theta_equals_sqrt_5": abs(c5_slider["lovasz_theta"] - math.sqrt(5.0)) < 1e-5
-        and abs(c5_slider["best_lower_rate"] - math.sqrt(5.0)) < 1e-5,
+        "c5_theta_equals_sqrt_5": c5_slider["lovasz_theta"] == 2.236068
+        and c5_slider["best_lower_rate"] == 2.236068
+        and c5_slider["open_gap"] == 0.0,
         "all_odd_cycle_square_witnesses_beat_alpha": square_witnesses["all_square_witnesses_ok"],
         "all_odd_cycle_gram_matrices_psd": all(g["gram_psd_ok"] for g in gram_checks),
-        "c7_open_gap_3_257866_to_3_317667": c7_gap["c7_ok"] and c7_slider["best_lower_rate"] < c7_slider["lovasz_theta"],
+        "c7_open_gap_3_257866_to_3_317667": (
+            c7_gap["c7_ok"]
+            and c7_slider["best_lower_rate"] == 3.257866
+            and c7_slider["lovasz_theta"] == 3.317667
+            and c7_slider["open_gap"] == 0.059801
+        ),
         "haemers_schlafli_srg_27_10_1_5_and_rank_7": haemers["haemers_ok"],
         "invalid_inputs_raise_value_error": _check_bounds_rejections(),
     }

@@ -28,12 +28,17 @@ A plain-text companion to the essay at https://informatico.ai/math/m11/ (`M.11 �
 - **Short-Interval Prime Asymptotics (Fixed Text)**: `Fixed Text · length x^(17/30+o(1)), 17/30 ≈ 0.5667 (Guth–Maynard abstract)`
 - **Lean 4 Repository Status (Fixed Text)**: `Fixed Text · Not listed in anthropics/formal-math README (read 2026-11-14)`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/math/m11/verify_m11_kakeya_zero_density.py
+python skills/math/m11/verify_m11_kakeya_zero_density.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.4007/annals.2015.182.1.9 (Scite report: https://scite.ai/reports/10.4007/annals.2015.182.1.9)
 - What the essay compares against: dim_H(K) = 3 (preprint; refereed proof 2026; not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))
 
 ## Recent research context
-- **Wang–Zahl on the 3D Kakeya Conjecture & Guth–Maynard on Zero Density**: A preprint by Hong Wang and Joshua Zahl (arXiv:2502.17655) gives volume estimates for Kakeya sets in ℝ³, and Larry Guth and James Maynard (Annals of Mathematics, DOI 10.4007/annals.2026.203.2.6) lower the zero-density estimate to 30/13 below Huxley's 12/5 (DOI 10.1007/BF01418933) and Ingham's 1940 bound (DOI 10.1093/qmath/os-11.1.201).
+- **Wang–Zahl on the 3D Kakeya Conjecture & Guth–Maynard on Zero Density**: A preprint by Hong Wang and Joshua Zahl (arXiv:2502.17655) gives volume estimates for Kakeya sets in ℝ³, and Larry Guth and James Maynard (Annals of Mathematics, DOI 10.4007/annals.2026.203.2.6) lower the uniform zero-density exponent from Huxley's 12/5 (DOI 10.1007/BF01418933) to 30/13, which falls below Ingham's 1940 bound (DOI 10.1093/qmath/os-11.1.201) only for σ above 7/10.

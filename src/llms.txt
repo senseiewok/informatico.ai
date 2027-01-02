@@ -1,8 +1,8 @@
 # Informatico.ai
 
-> 68 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
+> 69 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (118 SKILL.md companions, 69 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (128 SKILL.md companions, 108 Python verifiers, 54 of which must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -23,9 +23,14 @@ The way of this place:
 
 May your questions be good, your checks honest, and your exploring full of joy.
 
+## Latest
+
+- [Latest essays, newest first](https://informatico.ai/latest/): Every essay in the order it was published, newest first, across engineering, architecture, physics and mathematics, in English and Spanish.
+- [Specials](https://informatico.ai/specials/): Features built one at a time: the Sagrada Família, the Golf GTI, the MINI JCW and a step-by-step series on time and gravity, each with live models.
+
 ## Civil Engineering & Construction
 
-- [Civil Engineering & Construction](https://informatico.ai/engineering/): Fourteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.
+- [Civil Engineering & Construction](https://informatico.ai/engineering/): Eighteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.
 - [E.01 Stokes–Brinkman Flow in Porous Materials](https://informatico.ai/engineering/e01/): How viscous shear and Darcy drag balance over the Brinkman screening length in porous limestone and mortars, with a lattice percolation model.
 - [E.02 Herschel–Bulkley Rheology of Pumped Concrete](https://informatico.ai/engineering/e02/): How the yield-stress rheology of Bingham, Herschel and Bulkley describes pipe pressure, a central plug core and the risk of blockage when pumping concrete.
 - [E.03 Acoustic Metamaterials: Helmholtz Sound Absorbers](https://informatico.ai/engineering/e03/): An explanatory model of coiled Helmholtz resonators and viscothermal tube losses in thin acoustic panels; explanation only, not a design method.
@@ -33,8 +38,8 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [E.05 Terzaghi Soil Mechanics and CFA Deep Foundations](https://informatico.ai/engineering/e05/): An explanatory model of Karl Terzaghi's effective stress, consolidation, and continuous flight auger piles; explanation only, not a design method.
 - [E.06 Nonlinear Structural Dynamics and Seismic Isolation](https://informatico.ai/engineering/e06/): An explanatory model of Biot's earthquake spectra and lead-rubber seismic isolation for hospitals and laboratories; explanation only, not a design method.
 - [E.07 Suspension Bridge Flutter and Scanlan Derivatives](https://informatico.ai/engineering/e07/): How Robert Scanlan's flutter derivatives describe wind forces on bridge decks, and how physics-informed neural networks might read stresses from few sensors.
-- [E.08 EPB Tunnel Boring Machines and Settlement Troughs](https://informatico.ai/engineering/e08/): How the Peck–Mair Gaussian settlement trough describes ground movement above city tunnels, and how a graph network twin of the subsurface might be tried.
-- [E.09 Self-Healing Concrete: Bacterial and Crystalline](https://informatico.ai/engineering/e09/): How Bacillus pseudofirmus spores and crystalline admixtures can seal microcracks with calcium carbonate, in an illustrative model with coda-wave monitoring.
+- [E.08 EPB Tunnel Boring Machines and Settlement Troughs](https://informatico.ai/engineering/e08/): How the Peck–Mair Gaussian settlement trough models ground movement above city tunnels, with a graph-twin proposal; an explanation, not a design method.
+- [E.09 Self-Healing Concrete: Bacterial and Crystalline](https://informatico.ai/engineering/e09/): How Bacillus spores (via calcite) and crystalline admixtures may seal concrete microcracks; an explanation, not a design method.
 - [E.10 3D Concrete Printing: Extrusion and Buildability](https://informatico.ai/engineering/e10/): How Roussel's thixotropic build-up and Suiker's buckling analysis frame 3D concrete printing without formwork; an explanation, not a design method.
 - [E.11 SIMP Topology Optimization and Inerter Damping](https://informatico.ai/engineering/e11/): How SIMP topology optimization and Michell trusses could lighten floor slabs and flywheel inerters add inertia; explanation, not a design method.
 - [E.12 RISC-V Silicon and Firefly Grid Control Barriers](https://informatico.ai/engineering/e12/): How Control Barrier Functions and firefly-style phase-locking steady a model grid, with RISC-V proof precedents; explanation, not a design method.
@@ -47,7 +52,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 
 ## Architecture
 
-- [Architecture](https://informatico.ai/architecture/): Seventeen interactive essays on architecture: stone vaults, timber gridshells, thin concrete shells, Barragán's color and radiative sky-cooling roofs.
+- [Architecture](https://informatico.ai/architecture/): Nineteen interactive essays on architecture: stone vaults, timber gridshells, thin concrete shells, Barragán's color and radiative sky-cooling roofs.
 - [A.01 Funicular Thrust Surfaces in Stone and Timber Shells](https://informatico.ai/architecture/a01/): How a compression-only stone vault stands when its thrust line stays inside the masonry, with a middle-third check and a modeled springer node.
 - [A.02 Reciprocal Timber Gridshells (Nexorades)](https://informatico.ai/architecture/a02/): How bolt-free reciprocal timber frames, where each beam rests on its neighbor, turn shell thrust into local bending and span large roofs with short pieces.
 - [A.03 Double-Skin Facades and Buoyancy Stack Ventilation](https://informatico.ai/architecture/a03/): How the thermosiphon stack effect and solar shading inside multi-story ventilated glass cavities could reduce cooling loads, in a stack-draft model.
@@ -66,6 +71,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [A.16 Dynamic Relaxation for Cable Nets](https://informatico.ai/architecture/a16/): How a cable net's shape is found by letting it settle, with kinetic damping and a time-step limit, worked on a model net. An explanation, not a design method.
 - [A.17 Elastic Timber Gridshells and Interlayer Slip](https://informatico.ai/architecture/a17/): How thin timber laths bend onto a curved dome while sliding freely and stiffen after shear blocks clamp the layers; an explanation, not a design method.
 - [A.18 Shaded Courtyard Streets vs. Glass Avenues](https://informatico.ai/architecture/a18/): How street-canyon aspect ratio, matte walls, mirror down-bounce and night sky view shape pedestrian radiant heat; an explanation, not a design method.
+- [A.19 Woven Bamboo and Timber Wind Joints and Ductile Fuses](https://informatico.ai/architecture/a19/): How woven lashings and slender pins flex in wind gusts before hollow bamboo culms split, in a simplified frame model; explanation, not a design method.
 
 ## Physics
 
@@ -73,8 +79,8 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [P.01 Fluctuation–Dissipation and Allosteric Gating Energy](https://informatico.ai/physics/p01/): How Keizer's fluctuation theory, Harada–Sasa dissipation and Hill cycle diagrams quantify the energy efficiency of ABC-transporter gating cycles.
 - [P.02 Active Matter: Ciliary Metachronal Waves](https://informatico.ai/physics/p02/): How low-Reynolds-number hydrodynamics and Kuramoto phase-lag synchronization make carpets of airway cilia beat in waves that move fluid together.
 - [P.03 Mucin Hydrogel Rheology and Anomalous Subdiffusion](https://informatico.ai/physics/p03/): How Carreau–Yasuda shear-thinning, reptation and anomalous subdiffusion describe the way gene-delivery nanoparticles move through the airway mucus mesh.
-- [P.04 Electrokinetics of Airway Surface Hydration](https://informatico.ai/physics/p04/): How Nernst–Planck electrodiffusion, Donnan swelling pressure and liquid flux across the epithelium enter a model of airway surface hydration.
-- [P.05 Quantum Tunneling: WKB Barrier Penetration](https://informatico.ai/physics/p05/): How Gamow's WKB tunneling integral, Marcus reorganization energy and kinetic isotope effects bear on the chemistry of adenine base editing.
+- [P.04 Electrokinetics of Airway Surface Hydration](https://informatico.ai/physics/p04/): How ideal Donnan osmotic pressure, semi-dilute brush scaling and solute flux enter a teaching model of airway surface hydration.
+- [P.05 Quantum Tunneling: WKB Barrier Penetration](https://informatico.ai/physics/p05/): How Gamow's WKB barrier integral, Bell's parabolic tunneling factor, and Marcus reorganization frame hydrogen and deuterium transfer.
 - [P.06 de Gennes Polymer Reptation in Entangled Gels](https://informatico.ai/physics/p06/): How Pierre-Gilles de Gennes's tube model and Doi–Edwards relaxation describe the way long chains, such as a 4.5 kb mRNA, slither through entangled gels.
 - [P.07 Formula 1 Ground-Effect Venturi Aerodynamics](https://informatico.ai/physics/p07/): How underfloor Venturi tunnels, edge vortices and the 2026 FIA active aerodynamics rules balance downforce against porpoising in Formula 1 cars.
 - [P.08 The Wave Physics of Color](https://informatico.ai/physics/p08/): How light waves between 380 and 780 nm make pearlescent car paint shift color with angle, while Luis Barragán's lime walls keep a calm, steady hue.
@@ -113,8 +119,8 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [B.01 (BOUNTY-M1) Erdős Sidon Sets and Lean 4 Formalization Bounties](https://informatico.ai/bounties/b01/): How Mian–Chowla greedy sequences, the Erdős–Turán upper bound and Lean 4 blueprints bear on Sidon sets, with a Python worked example of the check.
 - [B.02 (BOUNTY-P1) Surface Codes and FeMoCo: XPRIZE Quantum Context](https://informatico.ai/bounties/b02/): A worked example of how surface-code stabilizers in Stim and PySCF active-space models give a qubit-count estimate for nitrogen fixation; not a prize entry.
 - [B.03 (BOUNTY-E1) SIMP Floor Slab Model: XPRIZE Carbon Context](https://informatico.ai/bounties/b03/): How SIMP topology optimization and carbonated curing model floor slabs below 45 kg CO2e/m2; model values only, not a design method or prize entry.
-- [B.04 (BOUNTY-A1) Zero-Rebar Vaults and Sky-Cooling: Prize Context](https://informatico.ai/bounties/b04/): How Maxwell polyhedral graphic statics in COMPAS and 8–13 μm sky-cooling roofs model zero-rebar vaults; model values only, not a prize entry.
-- [B.05 (BOUNTY-P2) PySR Symbolic Regression and PySINDy PDE Discovery](https://informatico.ai/bounties/b05/): How PySINDy sparse thresholding, Dedalus spectral solvers and PySR symbolic regression recover the viscous Burgers equation from noisy data in an example.
+- [B.04 (BOUNTY-A1) Zero-Rebar Vaults and Sky-Cooling: Prize Context](https://informatico.ai/bounties/b04/): How Rankine and Maxwell’s polyhedral statics in COMPAS and 8–13 μm sky-cooling roofs model zero-rebar vaults; model values only, not a prize entry.
+- [B.05 (BOUNTY-P2) PySR Symbolic Regression and PySINDy PDE Discovery](https://informatico.ai/bounties/b05/): How thresholded least-squares pruning and description-length scoring pick viscous Burgers terms on synthetic weights; not a prize entry.
 - [B.06 (BOUNTY-M2) PhysLean Gauge Anomaly & ITensors.jl Entanglement](https://informatico.ai/bounties/b06/): How HEPLean/PhysLean treats Standard Model gauge anomaly cancellation in Lean 4, with ITensors.jl and NetKet entanglement bounds, in a worked Python example.
 
 ## Tech & Tools · The 3D CAD, Open BIM & Small-Studio Toolbox (X.01–X.08)
@@ -152,9 +158,9 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [Step 13 · T.12 Two Clocks That Only Meet in Gravity: Dark Sectors and Clock Networks](https://informatico.ai/timegravity/t12/): How universal metric coupling lets spatially separated clocks sense electromagnetically transparent matter while co-located optical clocks bound scalar portals.
 - [Step 14 · T.13 Where Infrared Gravity Meets Gauge Theory](https://informatico.ai/timegravity/t13/): Soft gravitons, gravitational wave memory, and mixed anomaly cancellation link equivalence and quark colour while UV quantum gravity stays open.
 
-## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.19)
+## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.24)
 
-- [Cross-Scale Essays](https://informatico.ai/essays/): Nineteen long-form essays where quantum decoherence, formal verification, buckling, waves and transport connect clocks, stone and living matter.
+- [Essays across scales](https://informatico.ai/essays/): Twenty-five long-form essays where quantum decoherence, formal proofs, buckling, fracture, capillarity and waves connect clocks, stone and living matter.
 - [ES.01 The Mesoscopic Floor: From Vacuum to Hydrogels](https://informatico.ai/essays/mesoscopic-floor/): How one thermal bath governs falling diamonds in ultra-high vacuum and hindered nanoparticles in polymer hydrogels across nineteen Knudsen decades.
 - [ES.02 Derived, Not Measured: Six Evidence Labels](https://informatico.ai/essays/derived-not-measured/): Why machine-precision math deduced from a measured law is still not a measurement: six evidence labels, parent provenance, and eight mutation tests.
 - [ES.03 Barriers, Pores, and Autonomous Clocks](https://informatico.ai/essays/barriers-pores-clocks/): How the thermodynamic uncertainty relation, Brinkman porous screening, and Kramers barrier escape govern clocks, stone mortar, and protein pores.
@@ -174,17 +180,34 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [ES.17 Impedance Mismatch, Quarter-Wave & Bragg Sieves](https://informatico.ai/essays/impedance-quarter-wave-bragg-sieve/): Why adding a quarter-wave layer erases wave reflection at the geometric mean while periodic transparent bilayers open a Bragg stop band.
 - [ES.18 How to Trust This: Math, Physics, Cryo-EM & Film](https://informatico.ai/essays/how-to-trust-this/): How formal Lean proofs, mucus transport equations, cryo-EM coordinates, and planted-defect cinema gates separate measured data from drawn layers.
 - [ES.19 Buckling, Imperfection Knockdown & Snap-Through](https://informatico.ai/essays/buckling-imperfection-snap-through-sieve/): Why doubling length cuts Euler buckling to 1/4, tiny flaws knock down subcritical shells, and shallow arches snap with 3/4 energy release.
+- [ES.20 The Cooler That Got Worse as It Got Bigger](https://informatico.ai/essays/bigger-cooler-cools-less/): A formula said a bigger air cooler would cool less. We solved the cooler row by row, proved the right formula in Lean, and explain what the proof means.
+- [ES.21 The Satellite That Never Set](https://informatico.ai/essays/satellite-that-never-set/): One formula kept every satellite in the sky all day. We checked it against a GPS receiver at NASA Goddard and proved the correction.
+- [ES.22 The Code Where Air Pressure Rises as You Climb](https://informatico.ai/essays/air-pressure-rises-as-you-climb/): Air gets thinner as you climb. One line of code said the opposite. Climb with it, then see satellite maps of water before and after the code is corrected.
+- [ES.23 Fracture, Size Effect & Fatigue-Life Sieves](https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/): How Inglis stress concentration, Griffith-Bazant size effect, and Paris fatigue bounds govern brittle rupture and cyclic life in a verified model.
+- [ES.24 Smaller Pores Pull Harder—Yet Wick Slower](https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/): Explore why cutting a pore radius by 4x multiplies Young-Laplace pull by 4x, slows Lucas-Washburn wicking by 2x, and locks open-cylinder Kelvin hysteresis.
+- [ES.25 The Formula Where Humid Air Cools a Wet Cloth](https://informatico.ai/essays/humid-air-cools-wet-cloth/): Evaporation cools a wet cloth; humid air should slow it down. A widely cited formula goes backwards in winter and misses mountain pressure.
 
-## Cult Classics · Engineering & Architecture Stories (CC.01–CC.03)
+## Specials · Engineering & Architecture Stories (CC.01–CC.03)
 
 - [CC.01 One Brief, Eight Answers: The Golf GTI as an Engineering Story](https://informatico.ai/engineering/golf-gti/): Eight generations of the Golf GTI, one engineering move each: injection, sixteen valves, turbo, two clutches, brake-based and clutch-pack differentials, software. Sourced and interactive.
 - [CC.02 One Stone Forest, Eight Moves: La Sagrada Família](https://informatico.ai/architecture/sagrada-familia/): Five generations across 144 years of the Sagrada Família: catenaries, ruled hyperboloids, 1936 plaster shards, and tensioned stone.
 - [CC.03 Wheels at the Corners: MINI to F56 John Cooper Works Hot Chili](https://informatico.ai/engineering/mini-jcw/): Five eras from the 1959 Mini to the F56 JCW Hot Chili and North America vs. Mexico/EU specs: transverse packaging, forced induction, Brands Hatch Indy records, and brake thermal mass.
 
+## Space & Cosmos · Orbits, Horizons & Collapse (/space/)
+
+- [Space & Cosmos](https://informatico.ai/space/): Explore orbits, planetary air, relativistic clocks, gravitational-wave horizons and radiation collapse models with live interactive tools and checks.
+- [S.01 Radiation Collapse & the √47 Spiral Ladder](https://informatico.ai/space/radiation-collapse-spiral-ladder/): An interactive guide to the self-similar radiation collapse threshold, the spiral eigenvalue ladder, sonic-horizon regularity and open checks.
+- [S.02 Lunar Base, Oxygen ISRU & 1/6-g Mobility](https://informatico.ai/space/lunar-base-oxygen-vaults-mobility/): An interactive systems guide to lunar oxygen ISRU, funicular farming vaults, vacuum radiators, 1/6-g rover mobility, and a 2-manifold CAD kit.
+- [S.03 The Sky Near Light Speed Has No Rainbow](https://informatico.ai/space/relativistic-starflight-starbow-metric-shells/): What would you see near light speed? Stars crowd ahead and change color, but no rainbow forms. Move the speed and compare a warp bubble on paper.
+
 ## The Frontier Atlas · Grounded Math & Physics Expedition Map (/atlas/)
 
 - [The Frontier Atlas · Math & Physics](https://informatico.ai/atlas/): Explore where AI and formal verifiers make measurable progress across mathematics and physics, what each step enables, and where open barriers stay.
 
+## Fool Our Checker · A Puzzle About Checking Answers (/fool-our-checker/)
+
+- [Fool Our Checker: A Light Puzzle](https://informatico.ai/fool-our-checker/): Bend a wrong formula about a lamp and a ceiling until an automatic checker accepts it. A short puzzle about how to check an answer.
+
 ## About Informatico.ai & the Shared Verification Engine (Essay Zero)
 
-- [About Informatico & the Verification Engine](https://informatico.ai/about/): How an independent open-source lab builds interactive engineering essays and checks their model values by script, in the open.
+- [About Informatico & the Verification Engine](https://informatico.ai/about/): How an independent American open-source lab builds interactive engineering essays and checks their model values by script, in the open.

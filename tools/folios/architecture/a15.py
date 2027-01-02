@@ -113,9 +113,9 @@ FOLIO = {
     'sidenote_1': {
         'kicker': 'SIDENOTE A.15-A · WHERE THE METHOD IS PUBLISHED',
         'body': (
-            'Linkwitz and Schek published remarks on calculating prestressed cable-net structures in Ingenieur-Archiv in 1971 '
-            '(DOI 10.1007/BF00532146), and Schek published The force density method for form finding and computation of general networks '
-            'in Computer Methods in Applied Mechanics and Engineering in 1974 (DOI 10.1016/0045-7825(74)90045-0). '
+            'Linkwitz and Schek wrote on calculating prestressed cable-net structures in Ingenieur-Archiv in 1971 '
+            '(DOI 10.1007/BF00532146), and Schek (1974, Computer Methods in Applied Mechanics and Engineering, '
+            'DOI 10.1016/0045-7825(74)90045-0) titled his paper around the force density method for general networks. '
             'Both are cited for their subject only; the derivation here is the folio\'s own.'
         ),
     },
@@ -160,9 +160,8 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    # Counted from #tp-folio-mount <p> paragraphs on the built page (2026-12-18): ~5,275 words across 69 <p> paragraphs; 23 minutes at ~230 wpm.
-    'reading_time': '23 MIN READ',
-    'word_count': '5,300 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '2,910 WORDS',
     'scite': {
         'doi': '10.1016/0045-7825(74)90045-0',
         'fetched_on': '2026-11-28',
@@ -181,8 +180,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '23 MIN READ',
-    'word_count': '5,300 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '2,910 WORDS',
     'parent_folios': ['A.01', 'A.12', 'A.13'],
     'lineage_mode': 'CONTINUATION · Continues A.01 Funicular Thrust Surfaces, A.12 Tensegrity Domes & A.13 Isler Shells',
     'scite': FOLIO['scite'],
@@ -190,36 +189,36 @@ LONGFORM_DATA = {
         'Cable roofs and courtyard canopies carry only pull, so an engineer could not draw their shape first and check forces later. '
         'Under stated assumptions, fixing each cable\'s pull per meter turns that coupled puzzle into one direct linear solve.'
     ),
-    'act1_title': 'Act I — A Net Has No Shape Until You Choose Its Forces',
+    'act1_title': 'Act I — A net with no shape of its own',
     'act1_dropcap': (
         'Hang a fishing net by its edges and gravity pulls it into a soft bowl; pull those edges harder and the bowl flattens. '
         'A tension net has no fixed shape of its own. '
         'Its geometry is whatever puts every knot in balance under the pulls you assign, making cable-net form finding '
-        'a different puzzle from checking an ordinary beam. '
+        'different from checking an ordinary beam. '
         'Before anyone can ask whether a net is strong enough, someone must calculate where its knots hang in space. '
         'Changing one cable\'s pull shifts every knot and alters every bar length at once. '
         'Linkwitz and Schek wrote on calculating prestressed cable-net structures in Ingenieur-Archiv in 1971, '
         'and Schek titled his 1974 paper around the force density method for general networks. '
-        'This folio works that linear method out from first principles on a small square model net. '
+        'This folio works that linear method out from first principles on a square model net. '
         'It is an explanation of a method, not a design method, and none of its numbers may be used on a real structure.'
     ),
     'act1_plain_bridge': (
         'Picture a square tennis-racket frame strung with a loose grid of rubber bands, with one glass marble resting on '
         'every crossing. Each crossing sinks until the upward pulls of its four bands balance the marble\'s weight. '
-        'Finding where every crossing settles looks tangled at first, because sinking stretches the bands and changes their slopes together. '
-        'Now suppose you could fix, band by band, one simple ratio: how hard each band pulls for every centimeter of its final stretched length. '
-        'That single choice clears the algebraic knot. '
-        'Each crossing now sits a set step below the average height of its four immediate neighbors, scaled by the marble\'s weight. '
+        'Finding where every crossing settles looks tangled, because sinking stretches the bands and changes their slopes together. '
+        'Now suppose you could fix, band by band, one ratio: how hard each band pulls per centimeter of its stretched length. '
+        'Each crossing then sits a set step below the average height of its four neighbors, scaled by the marble\'s weight. '
         'The whole bowl comes out of one set of straight-line equations, with no trial and error. '
-        'Making the bowl flatter requires tighter pulls per centimeter under the same load.'
+        'Making the bowl flatter takes tighter pulls per centimeter. '
+        'This folio explains a method, not a design procedure, and none of its numbers may be used on a real structure.'
     ),
     'act1_body': (
-        'Linkwitz and Schek examined prestressed cable-net structures in 1971 (Ingenieur-Archiv, DOI 10.1007/BF00532146), '
+        'Linkwitz and Schek examined prestressed cable-net calculation in 1971 (Ingenieur-Archiv, DOI 10.1007/BF00532146), '
         'Schek followed in 1974 with The force density method for form finding and computation of general networks '
         '(DOI 10.1016/0045-7825(74)90045-0), and Veenendaal and Block (2012, DOI 10.1016/j.ijsolstr.2012.08.008) '
-        'compared network form-finding methods. This run could read only index records (title, authors, journal, year), so '
+        'compared network form-finding methods. Because only index records (title, authors, journal, year) could be read, '
         'each paper is cited solely for its subject; the derivation below is written from first principles and checked '
-        'by the verifier. Folios A.01, A.12 and A.13 traced masonry thrust lines, cable-strut balance and hanging cloth; '
+        'by the verifier. Folios A.01, A.12 and A.13 traced masonry thrust, cable-strut balance and hanging cloth; '
         'this folio makes the hanging solve linear.'
     ),
     'act1_stakes': (
@@ -385,6 +384,7 @@ ES_TRANSLATION = {
         'una red tensada en un sistema lineal, resuelto en una red modelo cuadrada de 30 m '
         '(10 × 10 celdas con 10 kN/m de densidad de fuerza y 0.30 kN/m² de carga) cuyo centro baja 1.974 m con todas las barras a tensión.'
     ),
+    'act1_title_es': 'Acto I — Una red sin forma propia',
     'why_es': (
         'Las cubiertas de cables solo trabajan a tensión, así que no se puede dibujar primero su forma y revisar las fuerzas después. '
         'Fijar el jalón por metro de cada cable convierte ese problema geométrico acoplado en un solo sistema lineal directo.'
@@ -395,11 +395,11 @@ ES_TRANSLATION = {
     'plain_es': (
         'Imagina el marco cuadrado de una raqueta con una cuadrícula floja de ligas y una canica en cada cruce. Cada cruce baja '
         'hasta que el jalón hacia arriba de sus cuatro ligas equilibra el peso de la canica. Encontrar dónde se asienta cada cruce '
-        'parece enredado, porque al bajar se estiran las ligas y cambian sus pendientes al mismo tiempo. Supongan ahora que fijan, '
-        'liga por liga, una sola regla: cuánto jala cada una por centímetro de su longitud final. Esa decisión deshace el nudo '
-        'algebraico. Cada cruce queda un paso fijo por debajo de la altura promedio de sus cuatro vecinos, según el peso de la '
-        'canica. Toda la forma sale de un solo sistema de ecuaciones lineales, sin tanteos. Este folio es una explicación de un '
-        'método, no un método de diseño, y ninguno de sus números puede usarse en una estructura real.'
+        'parece enredado, porque al bajar se estiran las ligas y cambian sus pendientes juntas. Fija ahora, liga por liga, una '
+        'sola razón: cuánto jala cada una por centímetro de su longitud estirada. Cada cruce queda entonces un paso fijo bajo la '
+        'altura promedio de sus cuatro vecinos, escalado por el peso de la canica. Toda la forma sale de un solo sistema de '
+        'ecuaciones lineales, sin tanteos. Aplanar el cuenco exige mayor jalón por centímetro. Este folio explica un método, no un '
+        'método de diseño, y ninguno de sus números puede usarse en una estructura real.'
     ),
     'deep_es': (
         'Linkwitz y Schek (1971) y Schek (1974) se citan aquí solo por su tema; la derivación es propia de este folio. '
@@ -411,8 +411,8 @@ ES_TRANSLATION = {
         'Omite estiramiento elástico, viento, nieve, encharcamiento, conexiones y mástiles: es una explicación, no un '
         'método de diseño, y sus números no deben usarse en una estructura real.'
     ),
- 'act1_dropcap_es': 'Cuelga una red de pesca por sus bordes y la gravedad la llevará a formar un cuenco suave; si tiras de esos bordes con más fuerza, el cuenco se aplana. Una red de tensión no tiene una forma fija propia. Su geometría es aquello que mantiene cada nodo en equilibrio bajo las tensiones que tú asignes, lo que convierte la búsqueda de forma de redes de cables en un acertijo distinto al de la verificación de una viga ordinaria. Antes de que alguien pueda preguntar si una red es lo suficientemente resistente, alguien debe calcular dónde cuelgan sus nodos en el espacio. Cambiar la tensión de un solo cable desplaza cada nodo y altera la longitud de cada barra al mismo tiempo. Linkwitz y Schek escribieron sobre el cálculo de estructuras de redes de cables pretensadas en Ingenieur-Archiv en 1971, y Schek tituló su artículo de 1974 en torno al método de densidad de fuerza para redes generales. Este folio desarrolla ese método lineal desde principios fundamentales en un modelo pequeño de red cuadrada. Es una explicación de un método, no un método de diseño, y ninguno de sus valores puede usarse en una estructura real.',
- 'act1_body_es': 'Linkwitz y Schek analizaron las estructuras de redes de cables pretensadas en 1971 (Ingenieur-Archiv, DOI 10.1007/BF00532146), Schek continuó en 1974 con The force density method for form finding and computation of general networks (DOI 10.1016/0045-7825(74)90045-0), y Veenendaal y Block (2012, DOI 10.1016/j.ijsolstr.2012.08.008) compararon métodos de búsqueda de forma de redes. Esta ejecución pudo leer solo registros de índice (título, autores, revista, año), por lo que cada artículo se cita únicamente por su tema; la derivación a continuación está escrita desde principios fundamentales y fue revisada por el verificador. Los folios A.01, A.12 y A.13 rastrearon líneas de empuje de mampostería, el equilibrio cable-puntal y telas colgantes; este folio hace que la resolución del cuelgue sea lineal.',
+ 'act1_dropcap_es': 'Cuelga una red de pesca por sus bordes y la gravedad la lleva a formar un cuenco suave; si jalas esos bordes con más fuerza, el cuenco se aplana. Una red tensada no tiene forma fija propia. Su geometría es la que equilibra cada nudo bajo las fuerzas asignadas, haciendo que hallar la forma de una red de cables sea distinto a revisar una viga común. Antes de preguntar si la red resiste, hay que calcular dónde cuelgan sus nudos en el espacio. Cambiar el jalón de un cable mueve todos los nudos y cambia cada longitud a la vez. Linkwitz y Schek escribieron en 1971 sobre el cálculo de redes de cables pretensadas, y Schek tituló su artículo de 1974 en torno al método de densidad de fuerzas para redes generales. Este folio desarrolla ese método desde principios básicos en una red cuadrada modelo. Es una explicación, no un método de diseño, y ninguno de sus valores debe usarse en una estructura real.',
+ 'act1_body_es': 'Linkwitz y Schek analizaron redes de cables pretensadas en 1971 (Ingenieur-Archiv, DOI 10.1007/BF00532146), Schek continuó en 1974 con The force density method for form finding and computation of general networks (DOI 10.1016/0045-7825(74)90045-0), y Veenendaal y Block (2012, DOI 10.1016/j.ijsolstr.2012.08.008) compararon métodos de búsqueda de forma. Como solo pudieron leerse registros de índice (título, autores, revista, año), cada artículo se cita por su tema; la derivación siguiente parte de principios básicos y la revisa el verificador. Los folios A.01, A.12 y A.13 siguieron líneas de empuje, tensegridad y telas colgantes; este folio vuelve lineal el cálculo del cuelgue.',
  'act1_stakes_es': 'Un paso lineal de búsqueda de forma resuelve directamente cualquier grafo de barras y nodos. Encuentra la geometría de equilibrio para las fuerzas elegidas, sin determinar si cables, abrazaderas o mástiles reales podrían soportarlas, ni cómo el estiramiento, el viento, la nieve o la acumulación de agua podrían mover la red; salvedades que requieren ingeniería y pruebas específicas para cada proyecto.',
  'pullquote_es': '"Fija con qué fuerza tira cada cable por metro de su longitud, y la forma del cuelgue de toda la red resultará de un conjunto de ecuaciones lineales."',
  'act2_analogy_es': 'Una red de densidad de fuerza uniforme se comporta como un mapa de calor estacionario: sin carga, cada nodo se ubica en la altura promedio de sus cuatro vecinos, tal como la temperatura estacionaria se estabiliza en el promedio de los puntos circundantes, mientras que una carga en cada nodo lo empuja un paso fijo hacia abajo. Donde termina la analogía: las temperaturas existen en una placa plana rígida, mientras que los cables reales se estiran elásticamente y quedan flojos si se empujan hacia la compresión.',
@@ -452,7 +452,7 @@ ES_TRANSLATION = {
  },
  'sidenote_1_es': {
      'kicker': 'NOTA LATERAL A.15-A · DÓNDE SE PUBLICÓ EL MÉTODO',
-     'body': 'Linkwitz y Schek publicaron observaciones sobre el cálculo de estructuras de redes de cables pretensados en Ingenieur-Archiv en 1971 (DOI 10.1007/BF00532146), y Schek publicó The force density method for form finding and computation of general networks en Computer Methods in Applied Mechanics and Engineering en 1974 (DOI 10.1016/0045-7825(74)90045-0). Ambos se citan únicamente por su tema; la derivación aquí presentada es propia del folio.',
+     'body': 'Linkwitz y Schek escribieron sobre el cálculo de redes de cables pretensadas en Ingenieur-Archiv en 1971 (DOI 10.1007/BF00532146), y Schek (1974, Computer Methods in Applied Mechanics and Engineering, DOI 10.1016/0045-7825(74)90045-0) tituló su artículo en torno al método de densidad de fuerzas para redes generales. Ambos se citan por su tema; la derivación aquí presentada es propia del folio.',
  },
  'sidenote_2_es': {
      'kicker': 'NOTA LATERAL A.15-B · MÁS PLANO SIGNIFICA MÁS TENSO',

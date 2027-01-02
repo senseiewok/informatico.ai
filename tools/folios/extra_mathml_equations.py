@@ -1,15 +1,41 @@
 #!/usr/bin/env python3
-"""Verified LaTeX mappings for display equations in Cross-Scale Essays (43) and Time & Gravity (16).
+"""Verified LaTeX mappings for display equations in Cross-Scale Essays (55) and Time & Gravity (18).
 
 Each key matches the exact raw formula string stored in tools/folios/essays/ or
-tools/folios/timegravity/ (plus the shared T.01 geodesic spine equation in build_timegravity.py).
+tools/folios/timegravity/ (plus the three T.01/T.04/T.05 spine equations in build_timegravity.py).
 Multi-clause formulas split cleanly across ``\\`` so flexbox MathML Core clauses wrap without
 horizontal clipping on 375x812 mobile viewports, with zero negative-space ``\\!`` commands.
 """
 from __future__ import annotations
 
 EXTRA_EQUATIONS: dict[str, str] = {
-    # ---------------- CROSS-SCALE ESSAYS (43 equations across 17 essays) ----------------
+    # ES.25 humid-air-cools-wet-cloth
+    "(c_p + w c_pv)(T − T_w) = L_v(T_w) · [w_s(T_w, P) − w]": (
+        r"(c_p + w\,c_{pv})(T - T_w) = L_v(T_w)\,\bigl[w_s(T_w, P) - w\bigr]"
+    ),
+    # ES.24 capillary-wicking-kelvin-hysteresis-sieve
+    "ΔP = 2 γ cos θ / r ,    h_eq = 2 γ cos θ / (ρ g r) ,    ΔP_bubble = 4 γ / r": (
+        r"\Delta P = \frac{2\gamma\cos\theta}{r}, \quad h_{\mathrm{eq}} = \frac{2\gamma\cos\theta}{\rho g r}, \\ \Delta P_{\mathrm{bubble}} = \frac{4\gamma}{r}"
+    ),
+    "L(t)² = (γ r cos θ / (2 η)) t ,    τ(u) = −u − ln(1 − u) ,    t_g = 16 η γ cos θ / (ρ² g² r³)": (
+        r"L(t)^2 = \frac{\gamma r \cos\theta}{2\eta}\,t, \quad \tau(u) = -u - \ln(1 - u), \\ t_g = \frac{16\eta\gamma\cos\theta}{\rho^2 g^2 r^3}"
+    ),
+    "RH_cond = exp(−r_K / (2 r)) ,    RH_evap = exp(−r_K / r) = RH_cond² ,    RH_cond − RH_cond² = 1/4 − (RH_cond − 1/2)²": (
+        r"\mathrm{RH}_{\mathrm{cond}} = \exp\left(-\frac{r_K}{2 r}\right), \quad \mathrm{RH}_{\mathrm{evap}} = \exp\left(-\frac{r_K}{r}\right) = \mathrm{RH}_{\mathrm{cond}}^2, \\ \mathrm{RH}_{\mathrm{cond}} - \mathrm{RH}_{\mathrm{cond}}^2 = \frac{1}{4} - \left(\mathrm{RH}_{\mathrm{cond}} - \frac{1}{2}\right)^2"
+    ),
+    # ES.22 air-pressure-rises-as-you-climb
+    "p = p₀ (1 − L h / T)^n": (
+        r"p=p_0\left(1-\frac{L\,h}{T}\right)^{n}"
+    ),
+    # ES.21 satellite-that-never-set
+    "tan(E) = (cos γ − R/d) / sin γ": (
+        r"\tan E=\frac{\cos\gamma-R/d}{\sin\gamma}"
+    ),
+    # ES.20 bigger-cooler-cools-less
+    "K (1 − K/2) [1 − 2 R K (1 − K/2)] exp(2 K R)": (
+        r"K\left(1-\frac{K}{2}\right)\left[1-2RK\left(1-\frac{K}{2}\right)\right]e^{2KR}"
+    ),
+    # ---------------- CROSS-SCALE ESSAYS (55 equations across 23 equation-bearing essays) ----------------
     "D_p = γ_m M k_B T    ⟺    D_0 = k_B T / (M γ_m) = D_p / (M γ_m)²": (
         r"D_p = \gamma_m M k_B T, \\ \Longleftrightarrow\; D_0 = \frac{k_B T}{M \gamma_m} = \frac{D_p}{(M \gamma_m)^2}"
     ),
@@ -148,16 +174,33 @@ EXTRA_EQUATIONS: dict[str, str] = {
     "q(u) = u(u − 1)(u − 2),   q_snap = 2 / (3√3)  (q_snap² = 4/27),   ΔΠ_snap = 2/3 + 1/12 = 3/4   |   q_exact(u; θ₀) = 2 u(u − 1)(u − 2) / [s_u s₀ (s₀ + s_u)]": (
         r"q(u) = u(u - 1)(u - 2), \quad q_{\mathrm{snap}} = \frac{2}{3\sqrt{3}}\;\left(q_{\mathrm{snap}}^2 = \frac{4}{27}\right), \quad \Delta\Pi_{\mathrm{snap}} = \frac{2}{3} + \frac{1}{12} = \frac{3}{4}, \\ q_{\mathrm{exact}}(u;\theta_0) = \frac{2 u(u - 1)(u - 2)}{s_u s_0 (s_0 + s_u)}"
     ),
+    "K_t(r) = 1 + 2r = 1 + 2√(a / ρ) ,    r = 1 ⇒ K_t = 3 ,    r = 4 ⇒ K_t = 9": (
+        r"K_t(r) = 1 + 2r = 1 + 2\sqrt{\frac{a}{\rho}}, \\ r = 1 \Longrightarrow K_t = 3, \quad r = 4 \Longrightarrow K_t = 9"
+    ),
+    "G / G_c = (σ / σ_0)² (a / a_0) ,    (σ_N / f_0)² = 1 / (1 + D / D_0) < min(1, D_0 / D)": (
+        r"\frac{G}{G_c} = \left(\frac{\sigma}{\sigma_0}\right)^2 \frac{a}{a_0}, \\ \left(\frac{\sigma_N}{f_0}\right)^2 = \frac{1}{1 + D / D_0} < \min\left(1,\, \frac{D_0}{D}\right)"
+    ),
+    "N_f / N_ref,4 = (1 / s⁴) (1 / a_i − 1 / a_c) ,    Y_Fed(u) = √sec(π u / 2) ,    u = 2a / W ≤ 0.70": (
+        r"\frac{N_f}{N_{\mathrm{ref},4}} = \frac{1}{s^4}\left(\frac{1}{a_i} - \frac{1}{a_c}\right), \\ Y_{\mathrm{Fed}}(u) = \sqrt{\sec\left(\frac{\pi u}{2}\right)}, \quad u = \frac{2a}{W} \le 0.70"
+    ),
 
-    # ---------------- TIME & GRAVITY (16 equations across 14 pages) ----------------
+    # ---------------- TIME & GRAVITY (18 equations across 14 pages) ----------------
+    "Δτ = g Δh T/c²,  V = |⟨ψ(τ₁)|ψ(τ₂)⟩| = |cos(ω Δτ/2)|": (
+        r"\Delta\tau = \frac{g\, \Delta h\, T}{c^2}, \\ "
+        r"V = \left| \langle \psi(\tau_1) | \psi(\tau_2) \rangle \right| = \left| \cos\!\left( \frac{\omega\, \Delta\tau}{2} \right) \right|"
+    ),
+    "φ = G m² t/(ħ d),  Δφ = φ_LR + φ_RL − φ_LL − φ_RR": (
+        r"\phi = \frac{G m^2 t}{\hbar\, d}, \\ "
+        r"\Delta\phi = \phi_{LR} + \phi_{RL} - \phi_{LL} - \phi_{RR}"
+    ),
     "d²z/dτ² = −(A′(z)/2)(c dt/dτ)²,  A(z) = 1 + 2gz/c²  ⇒  a = −g": (
         r"\frac{d^2 z}{d\tau^2} = -\frac{A'(z)}{2}\left(c\frac{dt}{d\tau}\right)^2, \\ A(z) = 1 + \frac{2 g z}{c^2} \Longrightarrow a = -g"
     ),
     "ds² = −A(z) c² dt² + dz²,   A(z) = 1 + 2 g z / c²": (
         r"ds^2 = -A(z)\,c^2 dt^2 + dz^2, \\ A(z) = 1 + \frac{2 g z}{c^2}"
     ),
-    "Δf/f ≈ (GM/c²)(1/R − 1/a)  −  GM/(2 a c²)      →   +45.7 µs/day − 7.2 µs/day = +38.4 µs/day": (
-        r"\frac{\Delta f}{f} \approx \frac{G M}{c^2}\left(\frac{1}{R} - \frac{1}{a}\right) - \frac{G M}{2 a c^2}, \\ \longrightarrow\; +45.7\;\mu\mathrm{s/day} - 7.2\;\mu\mathrm{s/day} = +38.4\;\mu\mathrm{s/day}"
+    "Δf/f ≈ (GM/c²)(1/R − 1/a)  −  GM/(2 a c²)      →   +45.65 µs/day − 7.21 µs/day = +38.44 µs/day": (
+        r"\frac{\Delta f}{f} \approx \frac{G M}{c^2}\left(\frac{1}{R} - \frac{1}{a}\right) - \frac{G M}{2 a c^2}, \\ \longrightarrow\; +45.65\;\mu\mathrm{s/day} - 7.21\;\mu\mathrm{s/day} = +38.44\;\mu\mathrm{s/day}"
     ),
     "g₀₀ ≈ −(1 + 2Φ/c²),   G₀₀ = (8πG/c⁴) T₀₀,   T₀₀ ≈ ρc²   ⇒   ∇²Φ = 4πGρ": (
         r"g_{00} \approx -\left(1 + \frac{2\Phi}{c^2}\right), \quad G_{00} = \frac{8\pi G}{c^4} T_{00}, \\ T_{00} \approx \rho c^2 \Longrightarrow \nabla^2\Phi = 4\pi G\rho"

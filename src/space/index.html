@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space &amp; Cosmos: Orbits, Horizons &amp; Collapse | Informatico.ai</title>
+  <meta name="description" content="Explore orbits, planetary air, relativistic clocks, gravitational-wave horizons and radiation collapse models with live interactive tools and checks.">
+  <link rel="canonical" href="https://informatico.ai/space/">
+  <link rel="alternate" hreflang="en" href="https://informatico.ai/space/">
+  <link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/space/">
+  <link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/space/">
+  <link rel="alternate" hreflang="x-default" href="https://informatico.ai/space/">
+  <meta property="og:site_name" content="Informatico.ai">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_MX">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Space &amp; Cosmos: Orbits, Horizons &amp; Collapse | Informatico.ai">
+  <meta property="og:description" content="Explore orbits, planetary air, relativistic clocks, gravitational-wave horizons and radiation collapse models with live interactive tools and checks.">
+  <meta property="og:url" content="https://informatico.ai/space/">
+  <meta property="og:image" content="https://informatico.ai/plates/p13.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Space &amp; Cosmos: Orbits, Horizons &amp; Collapse | Informatico.ai">
+  <meta name="twitter:description" content="Explore orbits, planetary air, relativistic clocks, gravitational-wave horizons and radiation collapse models with live interactive tools and checks.">
+  <meta name="twitter:image" content="https://informatico.ai/plates/p13.jpg">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="../images/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../images/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../informatico.css">
+  <link rel="modulepreload" href="../modules/main.mjs">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "headline": "Space & Cosmos", "name": "Space & Cosmos", "description": "Explore orbits, planetary air, relativistic clocks, gravitational-wave horizons and radiation collapse models with live interactive tools and checks.", "inLanguage": "en", "url": "https://informatico.ai/space/", "isPartOf": {"@type": "WebSite", "name": "Informatico.ai", "url": "https://informatico.ai/"}, "publisher": {"@type": "Organization", "name": "Informatico.ai", "url": "https://informatico.ai/"}, "image": "https://informatico.ai/plates/p13.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Informatico.ai", "item": "https://informatico.ai/"}, {"@type": "ListItem", "position": 2, "name": "Space & Cosmos", "item": "https://informatico.ai/space/"}]}]}</script>
+</head>
+<body class="tp-body tp-page-hub tp-page-space">
+  <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Skip to content</a>
+  <header class="tp-masthead tp-masthead-slim">
+    <div class="tp-masthead-inner">
+      <a class="tp-brand" href="../">
+        <span class="tp-se-logo" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="butt" stroke-linejoin="round"><path class="tp-logo-draw tp-logo-q1" d="M11.5 7.4v9.0" pathLength="1"/><circle class="tp-logo-draw tp-logo-q2" cx="24.5" cy="11.9" r="4.0" pathLength="1"/><path class="tp-logo-draw tp-logo-q3" d="M11.5 28.2H8.4L14.6 22.0v6.2z" pathLength="1"/><path class="tp-logo-draw tp-logo-q4" d="M24.5 24.8v4.8" pathLength="1"/><rect class="tp-logo-datum" x="23.1" y="20.6" width="2.8" height="2.8" stroke="none"/></svg></span>
+        <span class="tp-brand-copy">
+          <span class="tp-brand-title">Informatico.ai</span>
+        </span>
+      </a>
+      <nav class="tp-nav" aria-label="Disciplines" data-aria-en="Disciplines" data-aria-es="Disciplinas">
+        <a class="tp-nav-link" data-tp-nav="engineering" href="../engineering/" data-en="Engineering" data-es="Ingeniería">Engineering</a>
+        <a class="tp-nav-link" data-tp-nav="architecture" href="../architecture/" data-en="Architecture" data-es="Arquitectura">Architecture</a>
+        <a class="tp-nav-link" data-tp-nav="physics" href="../physics/" data-en="Physics" data-es="Física">Physics</a>
+        <a class="tp-nav-link" data-tp-nav="math" href="../math/" data-en="Mathematics" data-es="Matemáticas">Mathematics</a>
+        <a class="tp-nav-link" data-tp-nav="space" href="../space/" aria-current="page" data-en="Space" data-es="Espacio">Space</a>
+        <a class="tp-nav-link" data-tp-nav="latest" href="../latest/" data-en="Latest" data-es="Lo nuevo">Latest</a>
+        <a class="tp-nav-link" data-tp-nav="bounties" href="../bounties/" data-en="Bounties" data-es="Retos">Bounties</a>
+        <a class="tp-nav-link" data-tp-nav="toolchain" href="../toolchain/" data-en="Toolbox" data-es="Herramientas">Toolbox</a>
+        <a class="tp-nav-link" data-tp-nav="atlas" href="../atlas/" data-en="Atlas" data-es="Atlas">Atlas</a>
+      </nav>
+      <div class="tp-masthead-tools">
+        <button type="button" class="tp-tool-btn tp-contents-btn" data-open-contents aria-haspopup="dialog" aria-controls="tp-contents" aria-expanded="false"><span class="tp-contents-icon" aria-hidden="true"></span><span data-en="Contents" data-es="Contenido">Contents</span></button>
+        <button id="tp-lang-toggle" class="tp-tool-btn" type="button" aria-pressed="false" aria-label="ES — Leer en español" title="Español">ES</button>
+        <button id="tp-blueprint-toggle" class="tp-tool-btn" type="button" aria-pressed="false" aria-label="Switch to dark theme">Dark</button>
+      </div>
+    </div>
+    <div id="tp-reading-progress" aria-hidden="true"></div>
+  </header>
+  <dialog id="tp-contents" class="tp-contents" aria-labelledby="tp-contents-title">
+    <div class="tp-contents-inner">
+      <div class="tp-contents-head">
+        <h2 id="tp-contents-title" tabindex="-1" autofocus data-en="Contents" data-es="Contenido">Contents</h2>
+        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search all essays" data-placeholder-en="Search all essays" data-placeholder-es="Buscar en todos los ensayos" aria-label="Search essays, bounties and tools" data-aria-en="Search essays, bounties and tools" data-aria-es="Buscar ensayos, retos y herramientas">
+        <button type="button" class="tp-tool-btn tp-contents-close" data-close-contents aria-label="Close contents" data-aria-en="Close contents" data-aria-es="Cerrar contenido" data-en="Close" data-es="Cerrar">Close</button>
+      </div>
+      <nav class="tp-contents-sections" aria-labelledby="tp-contents-sections-title">
+        <h3 id="tp-contents-sections-title" data-en="Sections" data-es="Secciones">Sections</h3>
+        <ul>
+          <li><a href="../engineering/" data-contents-section="engineering" data-en="Engineering" data-es="Ingeniería">Engineering</a></li>
+          <li><a href="../architecture/" data-contents-section="architecture" data-en="Architecture" data-es="Arquitectura">Architecture</a></li>
+          <li><a href="../physics/" data-contents-section="physics" data-en="Physics" data-es="Física">Physics</a></li>
+          <li><a href="../math/" data-contents-section="math" data-en="Mathematics" data-es="Matemáticas">Mathematics</a></li>
+          <li><a href="../latest/" data-contents-section="latest" data-en="Latest" data-es="Lo nuevo">Latest</a></li>
+          <li><a href="../essays/" data-contents-section="essays" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a></li>
+          <li><a href="../space/" data-contents-section="space" aria-current="page" data-en="Space &amp; Cosmos" data-es="Espacio y Cosmos">Space &amp; Cosmos</a></li>
+          <li><a href="../bounties/" data-contents-section="bounties" data-en="Bounties" data-es="Retos">Bounties</a></li>
+          <li><a href="../toolchain/" data-contents-section="toolchain" data-en="Toolbox" data-es="Herramientas">Toolbox</a></li>
+          <li><a href="../atlas/" data-contents-section="atlas" data-en="Atlas" data-es="Atlas">Atlas</a></li>
+          <li><a href="../about/" data-contents-section="about" data-en="About" data-es="Acerca de">About</a></li>
+        </ul>
+      </nav>
+      <p id="tp-contents-empty" class="tp-contents-empty" hidden data-en="No essay matches that search." data-es="Ningún ensayo coincide con la búsqueda.">No essay matches that search.</p>
+      <div class="tp-contents-grid">
+        <section class="tp-contents-col" data-pillar="engineering">
+          <h3><a href="../engineering/" data-en="Engineering &amp; Construction" data-es="Ingeniería y Construcción">Engineering &amp; Construction</a></h3>
+          <ol data-contents-group="engineering"></ol>
+          <section class="tp-contents-series" aria-label="Engineering specials" data-aria-en="Engineering specials" data-aria-es="Especiales de ingeniería">
+            <h3><a href="../engineering/#cult-classics-eng" data-en="Engineering · Specials" data-es="Ingeniería · Especiales">Engineering · Specials</a></h3>
+            <ol data-contents-group="eng-specials"></ol>
+          </section>
+        </section>
+        <section class="tp-contents-col" data-pillar="architecture">
+          <h3><a href="../architecture/" data-en="Architecture" data-es="Arquitectura">Architecture</a></h3>
+          <ol data-contents-group="architecture"></ol>
+          <section class="tp-contents-series" aria-label="Architecture specials" data-aria-en="Architecture specials" data-aria-es="Especiales de arquitectura">
+            <h3><a href="../architecture/sagrada-familia/" data-en="Architecture · Specials" data-es="Arquitectura · Especiales">Architecture · Specials</a></h3>
+            <ol data-contents-group="arch-specials"></ol>
+          </section>
+        </section>
+        <section class="tp-contents-col" data-pillar="physics">
+          <h3><a href="../physics/" data-en="Physics" data-es="Física">Physics</a></h3>
+          <ol data-contents-group="physics"></ol>
+          <section class="tp-contents-series" aria-label="Time and Gravity steps" data-aria-en="Time and Gravity steps" data-aria-es="Pasos de Tiempo y Gravedad">
+            <h3><a href="../timegravity/" data-en="Series · Time &amp; Gravity · 14 steps (T.00–T.13)" data-es="Serie · Tiempo y Gravedad · 14 pasos (T.00–T.13)">Series · Time &amp; Gravity · 14 steps (T.00–T.13)</a></h3>
+            <ol data-contents-group="timegravity"></ol>
+          </section>
+        </section>
+        <section class="tp-contents-col" data-pillar="math">
+          <h3><a href="../math/" data-en="Mathematics" data-es="Matemáticas">Mathematics</a></h3>
+          <ol data-contents-group="math"></ol>
+        </section>
+      </div>
+      <section class="tp-contents-bounties" aria-label="Essays across scales" data-aria-en="Essays across scales" data-aria-es="Ensayos entre escalas">
+        <h3><a href="../essays/" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a></h3>
+        <ol data-contents-group="essays"></ol>
+      </section>
+      <section class="tp-contents-bounties" aria-label="Space and Cosmos" data-aria-en="Space and Cosmos" data-aria-es="Espacio y Cosmos">
+        <h3><a href="../space/" data-en="Space &amp; Cosmos" data-es="Espacio y Cosmos">Space &amp; Cosmos</a></h3>
+        <ol data-contents-group="space"></ol>
+      </section>
+      <section class="tp-contents-bounties" aria-label="Bounties: open problems" data-aria-en="Bounties: open problems" data-aria-es="Retos: problemas abiertos">
+        <h3><a href="../bounties/" data-en="Bounties: open problems" data-es="Retos: problemas abiertos">Bounties: open problems</a></h3>
+        <ol data-contents-group="bounties"></ol>
+      </section>
+      <section class="tp-contents-bounties" aria-label="Toolbox: 3D files and tools" data-aria-en="Toolbox: 3D files and tools" data-aria-es="Herramientas: archivos 3D">
+        <h3><a href="../toolchain/" data-en="Toolbox: 3D files and tools" data-es="Herramientas: archivos 3D">Toolbox: 3D files and tools</a></h3>
+        <ol data-contents-group="toolchain"></ol>
+      </section>
+      <section class="tp-contents-bounties" aria-label="City tools" data-aria-en="City tools" data-aria-es="Herramientas de ciudad">
+        <h3><a href="../toolchain/#tp-city-tools" data-en="City tools" data-es="Herramientas para ciudades">City tools</a></h3>
+        <ol data-contents-group="city-tools"></ol>
+      </section>
+    </div>
+  </dialog>
+  <main id="main" class="tp-shell" tabindex="-1">
+    <nav class="tp-breadcrumb-bar" aria-label="Breadcrumb" data-aria-en="Breadcrumb" data-aria-es="Ruta de navegación">
+      <ol class="tp-breadcrumb-list">
+        <li class="tp-crumb-item"><a class="tp-crumb-link" href="../">Informatico.ai</a></li>
+        <li class="tp-crumb-item" aria-current="page"><span data-en="Space &amp; Cosmos" data-es="Espacio y Cosmos">Space &amp; Cosmos</span></li>
+      </ol>
+    </nav>
+    <section class="tp-pillar-hero" aria-labelledby="space-heading">
+      <h1 class="tp-h1" id="space-heading" data-en="Space &amp; Cosmos" data-es="Espacio y Cosmos">Space &amp; Cosmos</h1>
+      <p class="tp-standfirst" data-en="Gravity, orbits, atmospheres, and the hardware built to face the sky. Existing essays keep their permanent addresses; new cosmic monographs open right here." data-es="Gravedad, órbitas, atmósferas y el hardware diseñado para mirar al cielo. Los ensayos previos conservan sus direcciones permanentes; las nuevas monografías cósmicas nacen aquí.">Gravity, orbits, atmospheres, and the hardware built to face the sky. Existing essays keep their permanent addresses; new cosmic monographs open right here.</p>
+    </section>
+
+    <section class="tp-space-flagship" aria-labelledby="space-flagship-heading">
+      <div class="tp-space-flagship-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="S.01 · Flagship Monograph" data-es="S.01 · Monografía Insignia">S.01 · Flagship Monograph</span></p>
+        <h2 id="space-flagship-heading" class="tp-space-flagship-title"><a href="radiation-collapse-spiral-ladder/" data-en="The Radiation Collapse Threshold and the √47 Spiral Ladder" data-es="El umbral del colapso de radiación y la escalera espiral de √47">The Radiation Collapse Threshold and the √47 Spiral Ladder</a></h2>
+        <p class="tp-space-flagship-dek" data-en="When a cloud of pure light teeters between bouncing back out and collapsing into a black hole, its center winds along a logarithmic spiral governed by √47. Explore the stiffness curve, rungs 0–4, and the sonic-horizon pole in a live 2D SVG and 3D WebGL2 observatory." data-es="Cuando una nube de radiación oscila entre dispersarse o colapsar en un agujero negro, su centro gira por una espiral logarítmica regida por √47. Explora la curva de rigidez, los peldaños 0–4 y el polo del horizonte sónico en un observatorio vivo SVG 2D y WebGL2 3D.">When a cloud of pure light teeters between bouncing back out and collapsing into a black hole, its center winds along a logarithmic spiral governed by √47. Explore the stiffness curve, rungs 0–4, and the sonic-horizon pole in a live 2D SVG and 3D WebGL2 observatory.</p>
+        <p class="tp-space-flagship-cta"><a class="tp-cta tp-cta-primary" href="radiation-collapse-spiral-ladder/" data-en="Read monograph &amp; open live lab →" data-es="Leer monografía y abrir laboratorio vivo →">Read monograph &amp; open live lab →</a></p>
+      </div>
+      <div class="tp-space-flagship-art" data-space-hero-stage data-space-view="2d">
+        <div class="tp-space-stage-bar" role="toolbar" aria-label="Space observatory controls" data-aria-en="Space observatory controls" data-aria-es="Controles del observatorio espacial">
+          <div class="tp-space-stage-group tp-space-scene-row" role="group" aria-label="Look inside" data-aria-en="Look inside" data-aria-es="Mira adentro">
+            <span class="tp-space-row-name" aria-hidden="true" data-en="Look inside" data-es="Mira adentro">Look inside</span>
+            <button class="tp-space-pill" type="button" data-space-scene="0" aria-pressed="true" data-en="Collapsing light" data-es="Luz que colapsa">Collapsing light</button>
+            <button class="tp-space-pill" type="button" data-space-scene="4" aria-pressed="false" data-en="Neutron star" data-es="Estrella de neutrones">Neutron star</button>
+            <button class="tp-space-pill" type="button" data-space-scene="6" aria-pressed="false" data-en="Proton" data-es="Protón">Proton</button>
+          </div>
+          <div class="tp-space-stage-group tp-space-scene-row" role="group" aria-label="Look out" data-aria-en="Look out" data-aria-es="Mira lejos">
+            <span class="tp-space-row-name" aria-hidden="true" data-en="Look out" data-es="Mira lejos">Look out</span>
+            <button class="tp-space-pill" type="button" data-space-scene="1" aria-pressed="false" data-en="Dark matter" data-es="Materia oscura">Dark matter</button>
+            <button class="tp-space-pill" type="button" data-space-scene="2" aria-pressed="false" data-en="Exploding stars" data-es="Estrellas que explotan">Exploding stars</button>
+          </div>
+          <div class="tp-space-stage-group tp-space-scene-row" role="group" aria-label="Travel" data-aria-en="Travel" data-aria-es="Viaja">
+            <span class="tp-space-row-name" aria-hidden="true" data-en="Travel" data-es="Viaja">Travel</span>
+            <button class="tp-space-pill" type="button" data-space-scene="3" aria-pressed="false" data-en="Moon base" data-es="Base lunar">Moon base</button>
+            <button class="tp-space-pill" type="button" data-space-scene="5" aria-pressed="false" data-en="Near-light sky" data-es="Cielo casi a la luz">Near-light sky</button>
+          </div>
+          <div class="tp-space-stage-group" role="group" aria-label="View mode" data-aria-en="View mode" data-aria-es="Modo de vista">
+            <button type="button" class="tp-space-pill" data-space-view="3d" aria-pressed="false" data-en="3D View" data-es="Vista 3D">3D View</button>
+            <button type="button" class="tp-space-pill" data-space-view="2d" aria-pressed="true" data-en="2D Diagram" data-es="Diagrama 2D">2D Diagram</button>
+            <button type="button" class="tp-space-pill" data-space-pause aria-pressed="false" data-en="Pause" data-es="Pausar">Pause</button>
+            <button type="button" class="tp-space-pill" data-space-hop aria-pressed="true" data-en="Rover hop" data-es="Salto del vehículo" hidden>Rover hop</button>
+            <button type="button" class="tp-space-pill" data-space-ruler aria-pressed="true" data-en="Ruler" data-es="Regla" hidden>Ruler</button>
+            <button type="button" class="tp-space-pill" data-space-reset data-en="Reset" data-es="Reiniciar">Reset</button>
+          </div>
+        </div>
+        <div class="tp-space-stage-stack">
+      <svg class="tp-space-plate-svg" viewBox="0 0 760 320" role="img" aria-label="Schematic illustration of the static radiation core spiral, the y = 3 sonic horizon, and the rung ladder." data-aria-en="Schematic illustration of the static radiation core spiral, the y = 3 sonic horizon, and the rung ladder." data-aria-es="Diagrama esquemático de la espiral del núcleo estático de radiación, el horizonte sónico y = 3 y la escalera de peldaños.">
+        <rect x="0" y="0" width="760" height="320" class="tp-space-svg-bg"/>
+        <rect x="18" y="18" width="356" height="284" class="tp-space-svg-panel"/>
+        <line x1="40" y1="165" x2="352" y2="165" class="tp-space-svg-axis"/>
+        <line x1="195" y1="42" x2="195" y2="288" class="tp-space-svg-axis"/>
+        <path d="M317.0,165.0 L314.6,152.4 L310.8,140.3 L306.0,128.8 L300.0,118.0 L293.0,108.1 L285.2,99.1 L276.5,91.1 L267.3,84.2 L257.5,78.3 L247.2,73.6 L236.7,70.0 L226.1,67.6 L215.4,66.3 L204.8,66.2 L194.3,67.2 L184.2,69.2 L174.5,72.3 L165.4,76.2 L156.8,81.1 L148.9,86.7 L141.7,93.1 L135.3,100.0 L129.8,107.5 L125.1,115.4 L121.4,123.6 L118.6,132.1 L116.7,140.6 L115.8,149.2 L115.7,157.7 L116.6,166.1 L118.3,174.2 L120.7,181.9 L124.0,189.2 L127.9,196.1 L132.5,202.4 L137.6,208.1 L143.2,213.2 L149.2,217.6 L155.6,221.3 L162.2,224.2 L169.0,226.4 L175.9,227.9 L182.8,228.6 L189.6,228.6 L196.3,227.9 L202.8,226.5 L209.0,224.4 L214.8,221.8 L220.3,218.6 L225.3,214.9 L229.9,210.8 L233.9,206.3 L237.4,201.4 L240.3,196.3 L242.7,191.0 L244.4,185.5 L245.5,180.0 L246.1,174.5 L246.0,169.0 L245.4,163.6 L244.2,158.4 L242.6,153.5 L240.4,148.8 L237.8,144.4 L234.9,140.4 L231.5,136.8 L227.9,133.6 L224.0,130.8 L219.8,128.5 L215.6,126.6 L211.2,125.3 L206.7,124.4 L202.3,124.0 L197.9,124.1 L193.6,124.6 L189.5,125.5 L185.5,126.9 L181.8,128.7 L178.3,130.8 L175.1,133.2 L172.2,135.9 L169.6,138.8 L167.4,142.0 L165.6,145.3 L164.1,148.7 L163.1,152.2 L162.4,155.8 L162.1,159.4 L162.2,162.9 L162.6,166.3 L163.4,169.6 L164.5,172.8 L165.9,175.8 L167.6,178.6 L169.6,181.2 L171.8,183.5 L174.1,185.5 L176.7,187.2 L179.4,188.7 L182.1,189.8 L184.9,190.7 L187.8,191.2 L190.7,191.4 L193.5,191.3 L196.2,191.0 L198.9,190.3 L201.4,189.4 L203.8,188.2 L206.1,186.9 L208.1,185.3 L209.9,183.5 L211.5,181.6 L212.9,179.6 L214.1,177.4 L215.0,175.2 L215.6,172.9 L216.0,170.6 L216.2,168.3 L216.1,166.1 L215.8,163.9 L215.3,161.7 L214.5,159.7 L213.6,157.8 L212.5,156.0 L211.2,154.4 L209.8,152.9 L208.2,151.6 L206.6,150.5 L204.9,149.6 L203.1,148.9 L201.2,148.4 L199.4,148.1 L197.6,148.0 L195.7,148.1 L194.0,148.3 L192.3,148.8 L190.7,149.4 L189.1,150.1 L187.7,151.0 L186.4,152.1 L185.2,153.2 L184.2,154.5 L183.3,155.8 L182.6,157.2 L182.1,158.6 L181.7,160.1 L181.4,161.6 L181.3,163.0 L181.4,164.5 L181.6,165.9 L182.0,167.3 L182.5,168.6 L183.1,169.8 L183.8,170.9 L184.7,172.0 L185.6,172.9 L186.6,173.7 L187.7,174.4 L188.8,175.0 L190.0,175.4 L191.1,175.7 L192.3,175.9 L193.5,176.0 L194.7,175.9 L195.8,175.7 L196.9,175.4 L197.9,175.0 L198.9,174.5 L199.8,173.9 L200.6,173.2 L201.4,172.5 L202.0,171.7 L202.6,170.8 L203.0,169.9 L203.4,169.0 L203.6,168.0 L203.8,167.1 L203.8,166.1 L203.7,165.2 L203.6,164.3 L203.3,163.4 L203.0,162.6 L202.6,161.8 L202.1,161.1 L201.6,160.4 L201.0,159.8 L200.3,159.3 L199.6,158.9 L198.9,158.5 L198.2,158.3 L197.4,158.1 L196.6,158.0 L195.9,157.9 L195.1,158.0 L194.4,158.1 L193.7,158.3 L193.0,158.6 L192.4,158.9 L191.8,159.3 L191.3,159.8 L190.8,160.2 L190.4,160.8 L190.1,161.3 L189.8,161.9 L189.6,162.5 L189.4,163.1 L189.4,163.7 L189.3,164.3 L189.4,164.9 L189.5,165.5 L189.7,166.1 L189.9,166.6 L190.1,167.1 L190.5,167.6 L190.8,168.0 L191.2,168.4 L191.6,168.7 L192.1,169.0 L192.6,169.2 L193.0,169.4" class="tp-space-svg-curve"/>
+        <circle cx="195" cy="165" r="5" class="tp-space-svg-accent-dot"/>
+        <circle cx="195" cy="43" r="4" class="tp-space-svg-dot"/>
+        <circle cx="195" cy="241" r="4" class="tp-space-svg-dot"/>
+        <circle cx="195" cy="117" r="4" class="tp-space-svg-dot"/>
+        <text x="34" y="42" class="tp-space-svg-kicker" data-en="Static core: 2Gm/r = 3/7" data-es="Núcleo estático: 2Gm/r = 3/7">Static core: 2Gm/r = 3/7</text>
+        <text x="34" y="286" class="tp-space-svg-mono">λ = (−3 ± i√47) / 4</text>
+
+        <rect x="392" y="18" width="350" height="284" class="tp-space-svg-panel"/>
+        <line x1="424" y1="256" x2="718" y2="256" class="tp-space-svg-axis"/>
+        <line x1="424" y1="54" x2="424" y2="256" class="tp-space-svg-axis"/>
+        <line x1="424" y1="84" x2="718" y2="84" class="tp-space-svg-limit"/>
+        <rect x="454" y="160" width="46" height="96" class="tp-space-svg-bar-muted"/>
+        <rect x="522" y="114" width="46" height="142" class="tp-space-svg-bar-mid"/>
+        <rect x="590" y="90" width="46" height="166" class="tp-space-svg-bar"/>
+        <rect x="658" y="84" width="46" height="172" class="tp-space-svg-limit-bar"/>
+        <text x="477" y="152" text-anchor="middle" class="tp-space-svg-mono-sm">11.55</text>
+        <text x="545" y="106" text-anchor="middle" class="tp-space-svg-mono-sm">31.47</text>
+        <text x="613" y="82" text-anchor="middle" class="tp-space-svg-mono-sm">38.39</text>
+        <text x="681" y="76" text-anchor="middle" class="tp-space-svg-mono-sm">39.09</text>
+        <text x="477" y="274" text-anchor="middle" class="tp-space-svg-mono-sm">Q₂/Q₁</text>
+        <text x="545" y="274" text-anchor="middle" class="tp-space-svg-mono-sm">Q₃/Q₂</text>
+        <text x="613" y="274" text-anchor="middle" class="tp-space-svg-mono-sm">Q₄/Q₃</text>
+        <text x="681" y="274" text-anchor="middle" class="tp-space-svg-mono-sm" data-en="limit" data-es="límite">limit</text>
+        <text x="408" y="42" class="tp-space-svg-kicker" data-en="Sonic horizon y = 3" data-es="Horizonte sónico y = 3">Sonic horizon y = 3</text>
+        <text x="408" y="294" class="tp-space-svg-mono" data-en="Density limit: exp(8π/√47) ≈ 39.0947" data-es="Límite de densidad: exp(8π/√47) ≈ 39.0947">Density limit: exp(8π/√47) ≈ 39.0947</text>
+      </svg>
+      <svg class="tp-space-plate-svg is-stage-inactive" data-space-plate="5" viewBox="0 0 760 400" role="img" aria-label="Two round maps of the same 36 stars, straight ahead at the top. At rest they are evenly spread and one star at the side is circled. At 99.4% of light speed most of them crowd near the top, and the circled star is 6.3 degrees from straight ahead." data-aria-en="Two round maps of the same 36 stars, straight ahead at the top. At rest they are evenly spread and one star at the side is circled. At 99.4% of light speed most of them crowd near the top, and the circled star is 6.3 degrees from straight ahead." data-aria-es="Dos mapas redondos de las mismas 36 estrellas, con el frente arriba. Sin moverse están repartidas por igual y una estrella a un lado está en un círculo. Al 99.4% de la velocidad de la luz casi todas se juntan arriba, y la estrella en círculo está a 6.3 grados del frente.">
+        <rect x="0" y="0" width="760" height="400" class="tp-space-svg-bg"/>
+        <text class="tp-space-svg-name" x="200" y="28" text-anchor="middle" data-en="Standing still" data-es="Sin moverse">Standing still</text>
+        <text class="tp-space-svg-name" x="560" y="28" text-anchor="middle" data-en="99.4% of light speed" data-es="al 99.4% de la luz">99.4% of light speed</text>
+        <text class="tp-space-svg-note" x="200" y="56" text-anchor="middle" data-en="ahead ↑" data-es="al frente ↑">ahead ↑</text>
+        <text class="tp-space-svg-note" x="560" y="56" text-anchor="middle" data-en="ahead ↑" data-es="al frente ↑">ahead ↑</text>
+        <g>
+          <circle cx="200" cy="214" r="148" fill="#0b101b"/>
+          <circle cx="200.0" cy="89.7" r="3.3" fill="#f6feff"/>
+          <circle cx="221.6" cy="91.6" r="3.3" fill="#f6feff"/>
+          <circle cx="178.4" cy="91.6" r="3.3" fill="#f6feff"/>
+          <circle cx="242.5" cy="97.2" r="3.3" fill="#f6feff"/>
+          <circle cx="157.5" cy="97.2" r="3.3" fill="#f6feff"/>
+          <circle cx="262.2" cy="106.3" r="3.3" fill="#f6feff"/>
+          <circle cx="137.8" cy="106.3" r="3.3" fill="#f6feff"/>
+          <circle cx="279.9" cy="118.8" r="3.3" fill="#f6feff"/>
+          <circle cx="120.1" cy="118.8" r="3.3" fill="#f6feff"/>
+          <circle cx="295.2" cy="134.1" r="3.3" fill="#f6feff"/>
+          <circle cx="104.8" cy="134.1" r="3.3" fill="#f6feff"/>
+          <circle cx="307.7" cy="151.8" r="3.3" fill="#f6feff"/>
+          <circle cx="92.3" cy="151.8" r="3.3" fill="#f6feff"/>
+          <circle cx="316.8" cy="171.5" r="3.3" fill="#f6feff"/>
+          <circle cx="83.2" cy="171.5" r="3.3" fill="#f6feff"/>
+          <circle cx="322.4" cy="192.4" r="3.3" fill="#f6feff"/>
+          <circle cx="77.6" cy="192.4" r="3.3" fill="#f6feff"/>
+          <circle cx="324.3" cy="214.0" r="3.3" fill="#f6feff"/>
+          <circle cx="75.7" cy="214.0" r="3.3" fill="#f6feff"/>
+          <circle cx="322.4" cy="235.6" r="3.3" fill="#f6feff"/>
+          <circle cx="77.6" cy="235.6" r="3.3" fill="#f6feff"/>
+          <circle cx="316.8" cy="256.5" r="3.3" fill="#f6feff"/>
+          <circle cx="83.2" cy="256.5" r="3.3" fill="#f6feff"/>
+          <circle cx="307.7" cy="276.2" r="3.3" fill="#f6feff"/>
+          <circle cx="92.3" cy="276.2" r="3.3" fill="#f6feff"/>
+          <circle cx="295.2" cy="293.9" r="3.3" fill="#f6feff"/>
+          <circle cx="104.8" cy="293.9" r="3.3" fill="#f6feff"/>
+          <circle cx="279.9" cy="309.2" r="3.3" fill="#f6feff"/>
+          <circle cx="120.1" cy="309.2" r="3.3" fill="#f6feff"/>
+          <circle cx="262.2" cy="321.7" r="3.3" fill="#f6feff"/>
+          <circle cx="137.8" cy="321.7" r="3.3" fill="#f6feff"/>
+          <circle cx="242.5" cy="330.8" r="3.3" fill="#f6feff"/>
+          <circle cx="157.5" cy="330.8" r="3.3" fill="#f6feff"/>
+          <circle cx="221.6" cy="336.4" r="3.3" fill="#f6feff"/>
+          <circle cx="178.4" cy="336.4" r="3.3" fill="#f6feff"/>
+          <circle cx="200.0" cy="338.3" r="3.3" fill="#f6feff"/>
+          <circle cx="324.3" cy="214.0" r="12" fill="none" stroke="#ffb46b" stroke-width="2"/>
+        </g>
+        <g>
+          <circle cx="560" cy="214" r="148" fill="#0b101b"/>
+          <circle cx="560.0" cy="89.7" r="3.3" fill="#9ebeff"/>
+          <circle cx="561.2" cy="89.7" r="3.3" fill="#9ebeff"/>
+          <circle cx="558.8" cy="89.7" r="3.3" fill="#9ebeff"/>
+          <circle cx="562.4" cy="89.7" r="3.3" fill="#9ebeff"/>
+          <circle cx="557.6" cy="89.7" r="3.3" fill="#9ebeff"/>
+          <circle cx="563.7" cy="89.7" r="3.3" fill="#9fbeff"/>
+          <circle cx="556.3" cy="89.7" r="3.3" fill="#9fbeff"/>
+          <circle cx="565.0" cy="89.8" r="3.4" fill="#9fbeff"/>
+          <circle cx="555.0" cy="89.8" r="3.4" fill="#9fbeff"/>
+          <circle cx="566.4" cy="89.8" r="3.5" fill="#9fbeff"/>
+          <circle cx="553.6" cy="89.8" r="3.5" fill="#9fbeff"/>
+          <circle cx="567.9" cy="89.9" r="3.6" fill="#9fbfff"/>
+          <circle cx="552.1" cy="89.9" r="3.6" fill="#9fbfff"/>
+          <circle cx="569.5" cy="90.0" r="3.7" fill="#a0bfff"/>
+          <circle cx="550.5" cy="90.0" r="3.7" fill="#a0bfff"/>
+          <circle cx="571.4" cy="90.2" r="3.9" fill="#a0c0ff"/>
+          <circle cx="548.6" cy="90.2" r="3.9" fill="#a0c0ff"/>
+          <circle cx="573.6" cy="90.4" r="4.1" fill="#a1c0ff"/>
+          <circle cx="546.4" cy="90.4" r="4.1" fill="#a1c0ff"/>
+          <circle cx="576.2" cy="90.7" r="4.3" fill="#a2c1ff"/>
+          <circle cx="543.8" cy="90.7" r="4.3" fill="#a2c1ff"/>
+          <circle cx="579.4" cy="91.2" r="4.5" fill="#a4c3ff"/>
+          <circle cx="540.6" cy="91.2" r="4.5" fill="#a4c3ff"/>
+          <circle cx="583.4" cy="91.9" r="4.8" fill="#a8c5ff"/>
+          <circle cx="536.6" cy="91.9" r="4.8" fill="#a8c5ff"/>
+          <circle cx="588.8" cy="93.1" r="5.0" fill="#adcaff"/>
+          <circle cx="531.2" cy="93.1" r="5.0" fill="#adcaff"/>
+          <circle cx="596.6" cy="95.2" r="4.9" fill="#bad3ff"/>
+          <circle cx="523.4" cy="95.2" r="4.9" fill="#bad3ff"/>
+          <circle cx="608.9" cy="99.7" r="4.0" fill="#dbebff"/>
+          <circle cx="511.1" cy="99.7" r="4.0" fill="#dbebff"/>
+          <circle cx="630.5" cy="111.6" r="1.5" fill="#ffe7b5"/>
+          <circle cx="489.5" cy="111.6" r="1.5" fill="#ffe7b5"/>
+          <circle cx="671.9" cy="159.8" r="2.4" fill="none" stroke="#8a97ad"/>
+          <circle cx="448.1" cy="159.8" r="2.4" fill="none" stroke="#8a97ad"/>
+          <circle cx="560.0" cy="338.3" r="2.4" fill="none" stroke="#8a97ad"/>
+          <circle cx="573.6" cy="90.4" r="12" fill="none" stroke="#ffb46b" stroke-width="2"/>
+        </g>
+        <text class="tp-space-svg-note" x="200" y="388" text-anchor="middle" data-en="circled star at 90°" data-es="estrella en círculo, a 90°">circled star at 90°</text>
+        <text class="tp-space-svg-note" x="560" y="388" text-anchor="middle" data-en="same star, now at 6.3°" data-es="la misma, ahora a 6.3°">same star, now at 6.3°</text>
+      </svg>
+      <svg class="tp-space-plate-svg is-stage-inactive" data-space-plate="6" viewBox="0 0 760 400" role="img" aria-label="Energy of a knot against its size. With the ruler on, the total dips to a lowest point at one size. With the ruler off, the energy falls all the way to zero size." data-aria-en="Energy of a knot against its size. With the ruler on, the total dips to a lowest point at one size. With the ruler off, the energy falls all the way to zero size." data-aria-es="Energía de un nudo según su tamaño. Con la regla encendida, el total baja hasta un punto mínimo en un tamaño. Con la regla apagada, la energía baja hasta el tamaño cero.">
+        <rect x="0" y="0" width="760" height="400" class="tp-space-svg-bg"/>
+        <line x1="92.0" y1="322.0" x2="692.0" y2="322.0" class="tp-space-svg-axis"/>
+        <line x1="92.0" y1="54.0" x2="92.0" y2="322.0" class="tp-space-svg-axis"/>
+        <text class="tp-space-svg-note" x="92.0" y="36" text-anchor="middle" data-en="energy" data-es="energía">energy</text>
+        <text class="tp-space-svg-note" x="692.0" y="352" text-anchor="end" data-en="size of the knot, L →" data-es="tamaño del nudo, L →">size of the knot, L →</text>
+        <g data-ruler-state="on">
+          <path d="M92.0,322.0 L99.5,319.5 L107.0,317.0 L114.5,314.5 L122.0,311.9 L129.5,309.4 L137.0,306.9 L144.5,304.4 L152.0,301.9 L159.5,299.4 L167.0,296.9 L174.5,294.4 L182.0,291.9 L189.5,289.3 L197.0,286.8 L204.5,284.3 L212.0,281.8 L219.5,279.3 L227.0,276.8 L234.5,274.3 L242.0,271.8 L249.5,269.2 L257.0,266.7 L264.5,264.2 L272.0,261.7 L279.5,259.2 L287.0,256.7 L294.5,254.2 L302.0,251.6 L309.5,249.1 L317.0,246.6 L324.5,244.1 L332.0,241.6 L339.5,239.1 L347.0,236.6 L354.5,234.1 L362.0,231.6 L369.5,229.0 L377.0,226.5 L384.5,224.0 L392.0,221.5 L399.5,219.0 L407.0,216.5 L414.5,214.0 L422.0,211.4 L429.5,208.9 L437.0,206.4 L444.5,203.9 L452.0,201.4 L459.5,198.9 L467.0,196.4 L474.5,193.9 L482.0,191.3 L489.5,188.8 L497.0,186.3 L504.5,183.8 L512.0,181.3 L519.5,178.8 L527.0,176.3 L534.5,173.8 L542.0,171.2 L549.5,168.7 L557.0,166.2 L564.5,163.7 L572.0,161.2 L579.5,158.7 L587.0,156.2 L594.5,153.7 L602.0,151.2 L609.5,148.6 L617.0,146.1 L624.5,143.6 L632.0,141.1 L639.5,138.6 L647.0,136.1 L654.5,133.6 L662.0,131.0 L669.5,128.5 L677.0,126.0 L684.5,123.5 L692.0,121.0" class="tp-space-svg-part"/>
+          <path d="M142.0,54.0 L148.9,86.4 L155.8,111.8 L162.6,132.3 L169.5,149.1 L176.4,163.2 L183.2,175.2 L190.1,185.4 L197.0,194.4 L203.9,202.2 L210.8,209.2 L217.6,215.3 L224.5,220.9 L231.4,225.9 L238.2,230.4 L245.1,234.5 L252.0,238.2 L258.9,241.7 L265.8,244.9 L272.6,247.8 L279.5,250.5 L286.4,253.1 L293.2,255.4 L300.1,257.6 L307.0,259.7 L313.9,261.6 L320.8,263.4 L327.6,265.1 L334.5,266.7 L341.4,268.3 L348.2,269.7 L355.1,271.1 L362.0,272.4 L368.9,273.6 L375.8,274.8 L382.6,275.9 L389.5,277.0 L396.4,278.0 L403.2,278.9 L410.1,279.9 L417.0,280.8 L423.9,281.6 L430.8,282.4 L437.6,283.2 L444.5,284.0 L451.4,284.7 L458.2,285.4 L465.1,286.1 L472.0,286.7 L478.9,287.4 L485.8,288.0 L492.6,288.6 L499.5,289.1 L506.4,289.7 L513.2,290.2 L520.1,290.7 L527.0,291.2 L533.9,291.7 L540.8,292.1 L547.6,292.6 L554.5,293.0 L561.4,293.5 L568.2,293.9 L575.1,294.3 L582.0,294.7 L588.9,295.0 L595.8,295.4 L602.6,295.8 L609.5,296.1 L616.4,296.4 L623.2,296.8 L630.1,297.1 L637.0,297.4 L643.9,297.7 L650.8,298.0 L657.6,298.3 L664.5,298.6 L671.4,298.9 L678.2,299.1 L685.1,299.4 L692.0,299.7" class="tp-space-svg-part"/>
+          <path d="M145.6,54.0 L152.4,80.0 L159.3,100.2 L166.1,116.3 L172.9,129.3 L179.7,139.9 L186.6,148.6 L193.4,155.9 L200.2,161.9 L207.1,167.0 L213.9,171.2 L220.7,174.8 L227.6,177.7 L234.4,180.2 L241.2,182.2 L248.0,183.9 L254.9,185.2 L261.7,186.2 L268.5,187.0 L275.4,187.5 L282.2,187.8 L289.0,188.0 L295.9,188.0 L302.7,187.8 L309.5,187.5 L316.3,187.1 L323.2,186.6 L330.0,186.0 L336.8,185.2 L343.7,184.4 L350.5,183.6 L357.3,182.6 L364.2,181.6 L371.0,180.5 L377.8,179.4 L384.6,178.2 L391.5,176.9 L398.3,175.6 L405.1,174.3 L412.0,172.9 L418.8,171.5 L425.6,170.1 L432.5,168.6 L439.3,167.1 L446.1,165.5 L452.9,164.0 L459.8,162.4 L466.6,160.7 L473.4,159.1 L480.3,157.4 L487.1,155.7 L493.9,154.0 L500.8,152.3 L507.6,150.5 L514.4,148.8 L521.2,147.0 L528.1,145.2 L534.9,143.4 L541.7,141.5 L548.6,139.7 L555.4,137.8 L562.2,136.0 L569.1,134.1 L575.9,132.2 L582.7,130.3 L589.5,128.4 L596.4,126.5 L603.2,124.5 L610.0,122.6 L616.9,120.6 L623.7,118.7 L630.5,116.7 L637.4,114.7 L644.2,112.7 L651.0,110.8 L657.8,108.8 L664.7,106.8 L671.5,104.7 L678.3,102.7 L685.2,100.7 L692.0,98.7" class="tp-space-svg-curve"/>
+          <line x1="292.0" y1="188.0" x2="292.0" y2="322.0" class="tp-space-svg-limit"/>
+          <circle cx="292.0" cy="188.0" r="7" class="tp-space-svg-dot"/>
+          <text class="tp-space-svg-name" x="296.0" y="58" data-en="lowest point: it has a size" data-es="punto más bajo: tiene un tamaño">lowest point: it has a size</text>
+          <text class="tp-space-svg-note" x="296.0" y="86" data-en="E = L·E₂ + E₄/L" data-es="E = L·E₂ + E₄/L">E = L·E₂ + E₄/L</text>
+          <text class="tp-space-svg-note" x="682.0" y="231.6" text-anchor="end" data-en="L·E₂, pulls inward" data-es="L·E₂, jala hacia adentro">L·E₂, pulls inward</text>
+          <text class="tp-space-svg-note" x="682.0" y="269.7" text-anchor="end" data-en="E₄/L, the ruler, pushes out" data-es="E₄/L, la regla, empuja afuera">E₄/L, the ruler, pushes out</text>
+        </g>
+        <g data-ruler-state="off" visibility="hidden">
+          <path d="M92.0,322.0 L99.5,319.5 L107.0,317.0 L114.5,314.5 L122.0,311.9 L129.5,309.4 L137.0,306.9 L144.5,304.4 L152.0,301.9 L159.5,299.4 L167.0,296.9 L174.5,294.4 L182.0,291.9 L189.5,289.3 L197.0,286.8 L204.5,284.3 L212.0,281.8 L219.5,279.3 L227.0,276.8 L234.5,274.3 L242.0,271.8 L249.5,269.2 L257.0,266.7 L264.5,264.2 L272.0,261.7 L279.5,259.2 L287.0,256.7 L294.5,254.2 L302.0,251.6 L309.5,249.1 L317.0,246.6 L324.5,244.1 L332.0,241.6 L339.5,239.1 L347.0,236.6 L354.5,234.1 L362.0,231.6 L369.5,229.0 L377.0,226.5 L384.5,224.0 L392.0,221.5 L399.5,219.0 L407.0,216.5 L414.5,214.0 L422.0,211.4 L429.5,208.9 L437.0,206.4 L444.5,203.9 L452.0,201.4 L459.5,198.9 L467.0,196.4 L474.5,193.9 L482.0,191.3 L489.5,188.8 L497.0,186.3 L504.5,183.8 L512.0,181.3 L519.5,178.8 L527.0,176.3 L534.5,173.8 L542.0,171.2 L549.5,168.7 L557.0,166.2 L564.5,163.7 L572.0,161.2 L579.5,158.7 L587.0,156.2 L594.5,153.7 L602.0,151.2 L609.5,148.6 L617.0,146.1 L624.5,143.6 L632.0,141.1 L639.5,138.6 L647.0,136.1 L654.5,133.6 L662.0,131.0 L669.5,128.5 L677.0,126.0 L684.5,123.5 L692.0,121.0" class="tp-space-svg-curve"/>
+          <circle cx="92.0" cy="322.0" r="7" class="tp-space-svg-dot"/>
+          <text class="tp-space-svg-name" x="116.0" y="114.3" data-en="no lowest point: it shrinks away" data-es="sin punto más bajo: se encoge">no lowest point: it shrinks away</text>
+          <text class="tp-space-svg-note" x="116.0" y="137.8" data-en="E = L·E₂" data-es="E = L·E₂">E = L·E₂</text>
+        </g>
+      </svg>
+          <div class="tp-space-gl-wrap" tabindex="0" role="region" aria-label="Interactive 3D space observatory. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset, Space to pause." data-aria-en="Interactive 3D space observatory. Drag or use arrow keys to orbit, plus or minus to zoom, R to reset, Space to pause." data-aria-es="Observatorio espacial 3D interactivo. Arrastra o usa flechas para orbitar, más o menos para acercar, R para reiniciar, Espacio para pausar." hidden>
+            <canvas class="tp-space-gl-canvas" width="760" height="400"></canvas>
+          </div>
+        </div>
+        <p class="tp-space-stage-caption" role="status" aria-live="polite" data-en="Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed)." data-es="Diagrama SVG 2D determinista: espiral del núcleo estático 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) y razones Q_n hacia exp(8π/√47) ≈ 39.0947 (peldaños 2–4 sin revisión).">Deterministic 2D SVG diagram: static core spiral 2Gm/(rc^2) = 3/7 (λ = (−3 ± i√47)/4) and Q_n ratios approaching exp(8π/√47) ≈ 39.0947 (Rungs 2–4 unreviewed).</p>
+        <details class="tp-space-how">
+          <summary data-en="How each scene is drawn" data-es="Cómo se dibuja cada escena">How each scene is drawn</summary>
+          <dl>
+            <dt data-en="Collapsing light" data-es="Luz que colapsa">Collapsing light</dt>
+            <dd><span data-en="A static ball of radiation has 2Gm/(rc²) = 3/7 at every radius. A small ripple on it goes as r^(−3/4) · cos((√47/4) · ln r), so its crests and troughs are exp(4π/√47) = 6.25 times farther out each time. A black hole&#x27;s photon ring needs r·dν/dr = 1; this core has 1/2, so none is drawn." data-es="Una bola estática de radiación tiene 2Gm/(rc²) = 3/7 en todos los radios. Una onda pequeña sobre ella sigue r^(−3/4) · cos((√47/4) · ln r), así que sus crestas y valles quedan exp(4π/√47) = 6.25 veces más lejos cada vez. El anillo de fotones de un agujero negro necesita r·dν/dr = 1; este núcleo tiene 1/2, por eso no dibujamos ninguno.">A static ball of radiation has 2Gm/(rc²) = 3/7 at every radius. A small ripple on it goes as r^(−3/4) · cos((√47/4) · ln r), so its crests and troughs are exp(4π/√47) = 6.25 times farther out each time. A black hole&#x27;s photon ring needs r·dν/dr = 1; this core has 1/2, so none is drawn.</span> <a href="radiation-collapse-spiral-ladder/" data-en="Our article" data-es="Nuestro artículo">Our article</a></dd>
+            <dt data-en="Dark matter" data-es="Materia oscura">Dark matter</dt>
+            <dd><span data-en="Each particle moves from its starting place q to x = q − D · Σ aⱼnⱼ sin(kⱼnⱼ·q + pⱼ)/kⱼ. Where an eigenvalue of dx/dq has turned negative, the sheet has folded over itself. The six waves are an example we chose, not a measured sky." data-es="Cada partícula va de su lugar inicial q a x = q − D · Σ aⱼnⱼ sen(kⱼnⱼ·q + pⱼ)/kⱼ. Donde un valor propio de dx/dq se volvió negativo, la lámina se plegó sobre sí misma. Las seis ondas son un ejemplo que elegimos, no un cielo medido.">Each particle moves from its starting place q to x = q − D · Σ aⱼnⱼ sin(kⱼnⱼ·q + pⱼ)/kⱼ. Where an eigenvalue of dx/dq has turned negative, the sheet has folded over itself. The six waves are an example we chose, not a measured sky.</span> <a href="https://doi.org/10.1103/RevModPhys.61.185" data-en="Shandarin and Zeldovich, 1989" data-es="Shandarin y Zeldovich, 1989">Shandarin and Zeldovich, 1989</a></dd>
+            <dt data-en="Moon base" data-es="Base lunar">Moon base</dt>
+            <dd><span data-en="The rover leaves at 6 m/s and 35° under g = 1.625 m/s²: range v² sin(2θ)/g = 20.8 m, height 3.6 m, 4.2 s in the air. Dust follows the same law with no drag." data-es="El vehículo sale a 6 m/s y 35° con g = 1.625 m/s²: alcance v² sen(2θ)/g = 20.8 m, altura 3.6 m, 4.2 s en el aire. El polvo sigue la misma ley, sin fricción del aire.">The rover leaves at 6 m/s and 35° under g = 1.625 m/s²: range v² sin(2θ)/g = 20.8 m, height 3.6 m, 4.2 s in the air. Dust follows the same law with no drag.</span> <a href="lunar-base-oxygen-vaults-mobility/" data-en="Our article" data-es="Nuestro artículo">Our article</a></dd>
+            <dt data-en="Neutron star" data-es="Estrella de neutrones">Neutron star</dt>
+            <dd><span data-en="Inside the light cylinder R = c/Ω, field lines follow r = L sin²θ around a magnet tilted 40°. Outside it, the current sheet sits where cos α cos θ + sin α sin θ cos(φ − Ωt + Ω(r − R)/v) = 0. Brightness goes as δ³/γ with δ = 1/(γ(1 − β cos θ)), the rule for thin glowing gas seen at one moment." data-es="Dentro del cilindro de luz R = c/Ω, las líneas de campo siguen r = L sen²θ alrededor de un imán inclinado 40°. Afuera, la lámina de corriente está donde cos α cos θ + sen α sen θ cos(φ − Ωt + Ω(r − R)/v) = 0. El brillo va como δ³/γ con δ = 1/(γ(1 − β cos θ)), la regla para un gas tenue que brilla, visto en un instante.">Inside the light cylinder R = c/Ω, field lines follow r = L sin²θ around a magnet tilted 40°. Outside it, the current sheet sits where cos α cos θ + sin α sin θ cos(φ − Ωt + Ω(r − R)/v) = 0. Brightness goes as δ³/γ with δ = 1/(γ(1 − β cos θ)), the rule for thin glowing gas seen at one moment.</span> <a href="https://arxiv.org/abs/astro-ph/9907051" data-en="Bogovalov, 1999" data-es="Bogovalov, 1999">Bogovalov, 1999</a></dd>
+            <dt data-en="Near-light sky" data-es="Cielo casi a la luz">Near-light sky</dt>
+            <dd><span data-en="A star at angle θ from ahead is seen at cos θ′ = (cos θ + β)/(1 + β cos θ), and its light gains δ = γ(1 + β cos θ). A hot body at temperature T becomes one at δT, so its color never splits into bands. Its brightness in green light follows from that, divided by δ² because its picture shrinks. The stars and their band are random." data-es="Una estrella a un ángulo θ del frente se ve en cos θ′ = (cos θ + β)/(1 + β cos θ), y su luz gana δ = γ(1 + β cos θ). Un cuerpo caliente a temperatura T pasa a ser uno a δT, así que su color nunca se separa en bandas. De ahí sale su brillo en luz verde, dividido entre δ² porque su imagen se encoge. Las estrellas y su banda son al azar.">A star at angle θ from ahead is seen at cos θ′ = (cos θ + β)/(1 + β cos θ), and its light gains δ = γ(1 + β cos θ). A hot body at temperature T becomes one at δT, so its color never splits into bands. Its brightness in green light follows from that, divided by δ² because its picture shrinks. The stars and their band are random.</span> <a href="relativistic-starflight-starbow-metric-shells/" data-en="Our article" data-es="Nuestro artículo">Our article</a></dd>
+            <dt data-en="Proton" data-es="Protón">Proton</dt>
+            <dd><span data-en="The circles are the Hopf map&#x27;s fibers, brought into ordinary space by a nearly stereographic projection, so they look slightly oval; any two link once. The Y joins three quarks at 120°, as computer studies of the strong force support. A knot of size L has energy L·E₂ + E₄/L, lowest at L = √(E₄/E₂). Remove E₄ and there is no lowest point. This shows a preferred size under stretching, not full stability." data-es="Los círculos son las fibras del mapa de Hopf, llevadas al espacio común con una proyección casi estereográfica, por eso se ven un poco ovalados; cada par se enlaza una vez. La Y une tres quarks a 120°, como apoyan los estudios por computadora de la fuerza fuerte. Un nudo de tamaño L tiene energía L·E₂ + E₄/L, mínima en L = √(E₄/E₂). Quita E₄ y no hay punto más bajo. Esto muestra un tamaño preferido al estirarlo, no estabilidad completa.">The circles are the Hopf map&#x27;s fibers, brought into ordinary space by a nearly stereographic projection, so they look slightly oval; any two link once. The Y joins three quarks at 120°, as computer studies of the strong force support. A knot of size L has energy L·E₂ + E₄/L, lowest at L = √(E₄/E₂). Remove E₄ and there is no lowest point. This shows a preferred size under stretching, not full stability.</span> <a href="https://doi.org/10.1103/PhysRevLett.86.18" data-en="Takahashi and others, 2001" data-es="Takahashi y otros, 2001">Takahashi and others, 2001</a></dd>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <section class="tp-space-flagship tp-space-flagship-s02" aria-labelledby="space-s02-heading">
+      <div class="tp-space-flagship-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="S.02 · Flagship Monograph &amp; 8-Body CAD Kit" data-es="S.02 · Monografía Insignia y Kit CAD">S.02 · Flagship Monograph &amp; 8-Body CAD Kit</span></p>
+        <h2 id="space-s02-heading" class="tp-space-flagship-title"><a href="lunar-base-oxygen-vaults-mobility/" data-en="Lunar South Pole Base, Oxygen ISRU, Funicular Vaults &amp; 1/6-g Mobility" data-es="Base en el Polo Sur Lunar, Oxígeno ISRU, Bóvedas y Movilidad 1/6 g">Lunar South Pole Base, Oxygen ISRU, Funicular Vaults &amp; 1/6-g Mobility</a></h2>
+        <p class="tp-space-flagship-dek" data-en="At Shackleton&#x27;s rim, sunlight grazes the ground and 1/6-g turns cabin air pressure into an uplift force nine times stronger than 2.5 meters of rock shield. Test oxygen stoichiometry, decoupled funicular vaults, vacuum radiators, crest lift-off speed, and download an 8-body 2-manifold GLB/3MF kit." data-es="En el borde de Shackleton, la luz solar roza el suelo y 1/6 g convierte la presión interior en un empuje nueve veces mayor que 2.5 metros de blindaje de roca. Prueba estequiometría de oxígeno, bóvedas desacopladas, radiadores en vacío, velocidad de despegue en cresta y descarga un kit CAD GLB/3MF de 8 cuerpos.">At Shackleton&#x27;s rim, sunlight grazes the ground and 1/6-g turns cabin air pressure into an uplift force nine times stronger than 2.5 meters of rock shield. Test oxygen stoichiometry, decoupled funicular vaults, vacuum radiators, crest lift-off speed, and download an 8-body 2-manifold GLB/3MF kit.</p>
+        <p class="tp-space-flagship-cta"><a class="tp-cta tp-cta-primary" href="lunar-base-oxygen-vaults-mobility/" data-en="Open S.02 lunar lab &amp; CAD kit →" data-es="Abrir laboratorio lunar S.02 y kit CAD →">Open S.02 lunar lab &amp; CAD kit →</a></p>
+      </div>
+      <div class="tp-space-flagship-art">
+      <svg class="tp-space-plate-svg" viewBox="0 0 760 320" role="img" aria-label="Cross-section diagram of a sintered regolith funicular lunar vault, decoupled inner pressure bladder, farming wing, MRE oxygen reactor, and 1/6-g wheel-hopper rover." data-aria-en="Cross-section diagram of a sintered regolith funicular lunar vault, decoupled inner pressure bladder, farming wing, MRE oxygen reactor, and 1/6-g wheel-hopper rover." data-aria-es="Diagrama en corte de una bóveda lunar funicular de regolito sinterizado, vejiga de presión interior desacoplada, ala de cultivo, reactor MRE y vehículo 1/6 g.">
+        <rect x="0" y="0" width="760" height="320" class="tp-space-svg-bg"/>
+        <rect x="18" y="18" width="724" height="284" class="tp-space-svg-panel"/>
+        <line x1="36" y1="248" x2="724" y2="248" class="tp-space-svg-axis"/>
+        <rect x="52" y="152" width="52" height="96" class="tp-space-svg-bar-muted"/>
+        <rect x="58" y="180" width="40" height="18" class="tp-space-svg-accent-dot"/>
+        <path d="M125.0,206.0 L133.2,194.1 L141.5,182.8 L149.8,172.1 L158.0,162.1 L166.2,152.6 L174.5,143.8 L182.8,135.5 L191.0,127.9 L199.2,120.9 L207.5,114.5 L215.8,108.7 L224.0,103.5 L232.2,98.9 L240.5,95.0 L248.8,91.6 L257.0,88.9 L265.2,86.7 L273.5,85.2 L281.8,84.3 L290.0,84.0 L298.2,84.3 L306.5,85.2 L314.8,86.7 L323.0,88.9 L331.2,91.6 L339.5,95.0 L347.8,98.9 L356.0,103.5 L364.2,108.7 L372.5,114.5 L380.8,120.9 L389.0,127.9 L397.2,135.5 L405.5,143.8 L413.8,152.6 L422.0,162.1 L430.2,172.1 L438.5,182.8 L446.8,194.1 L455.0,206.0" fill="none" class="tp-space-svg-curve"/>
+        <path d="M125.0,248.0 L133.2,236.1 L141.5,224.8 L149.8,214.1 L158.0,204.1 L166.2,194.6 L174.5,185.8 L182.8,177.5 L191.0,169.9 L199.2,162.9 L207.5,156.5 L215.8,150.7 L224.0,145.5 L232.2,140.9 L240.5,137.0 L248.8,133.6 L257.0,130.9 L265.2,128.7 L273.5,127.2 L281.8,126.3 L290.0,126.0 L298.2,126.3 L306.5,127.2 L314.8,128.7 L323.0,130.9 L331.2,133.6 L339.5,137.0 L347.8,140.9 L356.0,145.5 L364.2,150.7 L372.5,156.5 L380.8,162.9 L389.0,169.9 L397.2,177.5 L405.5,185.8 L413.8,194.6 L422.0,204.1 L430.2,214.1 L438.5,224.8 L446.8,236.1 L455.0,248.0" fill="none" class="tp-space-svg-limit"/>
+        <rect x="492" y="172" width="108" height="76" class="tp-space-svg-bar-mid"/>
+        <rect x="630" y="210" width="66" height="26" class="tp-space-svg-bar"/>
+        <circle cx="644" cy="240" r="9" class="tp-space-svg-dot"/>
+        <circle cx="682" cy="240" r="9" class="tp-space-svg-dot"/>
+        <text x="78" y="140" text-anchor="middle" class="tp-space-svg-mono-sm">MRE</text>
+        <text x="290" y="64" text-anchor="middle" class="tp-space-svg-kicker" data-en="2.5 m sintered regolith · Σ = 450 g/cm²" data-es="2.5 m regolito sinterizado · Σ = 450 g/cm²">2.5 m sintered regolith · Σ = 450 g/cm²</text>
+        <text x="290" y="226" text-anchor="middle" class="tp-space-svg-mono-sm" data-en="Bladder 68 kPa &gt; q_reg 7.31 kPa" data-es="Vejiga 68 kPa &gt; q_reg 7.31 kPa">Bladder 68 kPa &gt; q_reg 7.31 kPa</text>
+        <text x="546" y="160" text-anchor="middle" class="tp-space-svg-mono-sm" data-en="Crop Vault" data-es="Invernadero">Crop Vault</text>
+        <text x="663" y="198" text-anchor="middle" class="tp-space-svg-mono-sm" data-en="1/6-g Rover" data-es="Vehículo 1/6 g">1/6-g Rover</text>
+        <text x="36" y="282" class="tp-space-svg-mono" data-en="Educational parametric cross-section · 8-body 2-manifold GLB/3MF kit included" data-es="Corte paramétrico educativo · Kit CAD GLB/3MF de 8 cuerpos cerrados incluido">Educational parametric cross-section · 8-body 2-manifold GLB/3MF kit included</text>
+      </svg>
+      </div>
+    </section>
+
+    <section class="tp-space-flagship tp-space-flagship-s02" aria-labelledby="space-s03-heading">
+      <div class="tp-space-flagship-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section">S.03</span></p>
+        <h2 id="space-s03-heading" class="tp-space-flagship-title"><a href="relativistic-starflight-starbow-metric-shells/" data-en="The rainbow a starship would not see" data-es="El arcoíris que una nave no vería">The rainbow a starship would not see</a></h2>
+        <p class="tp-space-flagship-dek" data-en="Near light speed the stars crowd ahead and change color and brightness. Why can no rocket take you there, what would a bubble of bent space show you, and why is there no rainbow? Move the speed yourself and compare two skies." data-es="Casi a la velocidad de la luz, las estrellas se juntan al frente y cambian de color y brillo. ¿Por qué ningún cohete puede llevarte, qué te mostraría una burbuja de espacio curvado y por qué no hay arcoíris? Mueve tú la velocidad y compara dos cielos.">Near light speed the stars crowd ahead and change color and brightness. Why can no rocket take you there, what would a bubble of bent space show you, and why is there no rainbow? Move the speed yourself and compare two skies.</p>
+        <p class="tp-space-flagship-cta"><a class="tp-cta tp-cta-primary" href="relativistic-starflight-starbow-metric-shells/" data-en="Read and move the speed →" data-es="Lee y mueve la velocidad →">Read and move the speed →</a></p>
+      </div>
+      <div class="tp-space-flagship-art">
+        <picture class="tp-starflight-picture"><source type="image/avif" srcset="../plates/s03-560.avif?v=5077873b 560w, ../plates/s03-1200.avif?v=1a8093b7 1200w" sizes="(min-width: 1248px) 1200px, 100vw"><img src="../plates/s03.png?v=c12a6c71" width="1200" height="630" decoding="async" alt="The sky straight ahead at 99.4% of light speed, drawn by our own model: thousands of blue-white stars crowded into a bright patch, with darkness around it."></picture>
+      </div>
+    </section>
+
+    <section class="tp-space-film" id="space-film" aria-labelledby="space-film-heading">
+      <div class="tp-space-film-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Film · coming soon" data-es="Película · próximamente">Film · coming soon</span></p>
+        <h2 class="tp-space-film-heading" id="space-film-heading" data-en="What Survives the Fire" data-es="Lo que Sobrevive al Fuego">What Survives the Fire</h2>
+        <p class="tp-space-film-dek" data-en="Our narrated film, about four minutes long in 4K, is being finished now. It follows a rocket through a twilight sky to a base at the Moon&#x27;s south pole, looks at a warp bubble that exists only on paper, and then at the real sky at 99.4% of light speed. Four particle simulations follow, and the ideas that failed our own limits stay in. It closes by saying what we made up." data-es="Nuestra película narrada, de unos cuatro minutos en 4K, está por terminarse. Sigue a un cohete por un cielo de atardecer hasta una base en el polo sur de la Luna, mira una burbuja de curvatura que solo existe en papel y luego el cielo real al 99.4% de la velocidad de la luz. Siguen cuatro simulaciones de partículas, y las ideas que no pasaron nuestros propios límites se quedan. Cierra diciendo qué inventamos.">Our narrated film, about four minutes long in 4K, is being finished now. It follows a rocket through a twilight sky to a base at the Moon&#x27;s south pole, looks at a warp bubble that exists only on paper, and then at the real sky at 99.4% of light speed. Four particle simulations follow, and the ideas that failed our own limits stay in. It closes by saying what we made up.</p>
+        <p class="tp-space-film-links">
+          <a class="tp-text-link" href="lunar-base-oxygen-vaults-mobility/" data-en="The Moon base" data-es="La base lunar">The Moon base</a>
+          <span aria-hidden="true"> · </span>
+          <a class="tp-text-link" href="relativistic-starflight-starbow-metric-shells/" data-en="The near-light sky" data-es="El cielo casi a la luz">The near-light sky</a>
+          <span aria-hidden="true"> · </span>
+          <a class="tp-text-link" href="radiation-collapse-spiral-ladder/" data-en="The collapsing light" data-es="La luz que colapsa">The collapsing light</a>
+          <span aria-hidden="true"> · </span>
+          <a class="tp-text-link" href="#space-falsification-ledger" data-en="What failed" data-es="Lo que falló">What failed</a>
+          <span aria-hidden="true"> · </span>
+          <a class="tp-text-link" href="#space-sim-lab" data-en="Run the physics" data-es="Corre la física">Run the physics</a>
+        </p>
+        <p class="tp-space-film-status" data-en="The player stays off until the film is out. Nothing loads from a video site before you press play." data-es="El reproductor está apagado hasta que salga la película. Nada se carga de un sitio de video antes de que oprimas reproducir.">The player stays off until the film is out. Nothing loads from a video site before you press play.</p>
+      </div>
+      <figure class="tp-space-film-figure">
+        <div class="tp-film-facade" data-yt="" data-title-en="What Survives the Fire, our film about space" data-title-es="Lo que Sobrevive al Fuego, nuestra película sobre el espacio">
+        <svg class="tp-space-film-svg" viewBox="0 0 640 360" role="img" aria-label="Poster for What Survives the Fire: seven stops from a Moon base and a warp bubble on paper to the near-light sky, a dark-matter halo, a neutron star, a proton and a spiral of collapsing light." data-aria-en="Poster for What Survives the Fire: seven stops from a Moon base and a warp bubble on paper to the near-light sky, a dark-matter halo, a neutron star, a proton and a spiral of collapsing light." data-aria-es="Póster de Lo que Sobrevive al Fuego: siete paradas, de una base lunar y una burbuja de curvatura en papel al cielo casi a la luz, un halo de materia oscura, una estrella de neutrones, un protón y una espiral de luz que colapsa.">
+          <rect x="0" y="0" width="640" height="360" class="tp-space-film-bg"/>
+          <line x1="28" y1="178" x2="612" y2="178" class="tp-space-film-axis"/>
+          <line x1="28" y1="68" x2="612" y2="68" class="tp-space-film-rule"/>
+          <line x1="28" y1="294" x2="612" y2="294" class="tp-space-film-rule"/>
+          <path d="M608.0,178.0 L606.4,171.0 L603.8,164.5 L600.2,158.6 L595.9,153.6 L590.8,149.4 L585.3,146.1 L579.5,143.9 L573.5,142.6 L567.5,142.4 L561.7,143.1 L556.2,144.7 L551.2,147.1 L546.8,150.3 L543.0,154.0 L539.9,158.2 L537.6,162.7 L536.1,167.5 L535.4,172.3 L535.5,177.1 L536.4,181.6 L538.0,185.9 L540.2,189.7 L542.9,193.1 L546.0,195.9 L549.5,198.2 L553.3,199.7 L557.1,200.7 L561.0,201.0 L564.7,200.6 L568.3,199.7 L571.6,198.2 L574.6,196.3 L577.1,194.0 L579.2,191.3 L580.7,188.4 L581.8,185.4 L582.4,182.3 L582.4,179.2 L581.9,176.3 L581.0,173.5 L579.7,170.9 L578.0,168.7 L576.0,166.8 L573.8,165.3 L571.4,164.2 L568.9,163.5 L566.5,163.2 L564.0,163.3 L561.7,163.9 L559.5,164.7 L557.6,165.9 L555.9,167.4 L554.5,169.1 L553.4,170.9 L552.6,172.8 L552.2,174.8 L552.1,176.8 L552.4,178.7 L552.9,180.6 L553.7,182.2 L554.8,183.7 L556.0,185.0 L557.4,186.0 L558.9,186.8 L560.5,187.3 L562.1,187.5 L563.7,187.5 L565.2,187.2 L566.6,186.7 L567.9,185.9 L569.0,185.0 L570.0,184.0 L570.7,182.8 L571.2,181.6 L571.5,180.3 L571.6,179.0 L571.5,177.8 L571.2,176.6 L570.7,175.5 L570.1,174.5 L569.3,173.6 L568.4,173.0 L567.5,172.4 L566.5,172.1 L565.4,171.9 L564.4,171.9 L563.4,172.0 L562.5,172.3 L561.6,172.8 L560.9,173.3 L560.3,174.0 L559.8,174.7 L559.4,175.5 L559.2,176.3 L559.1,177.2 L559.1,178.0 L559.3,178.8 L559.6,179.5 L560.0,180.1 L560.5,180.7 L561.0,181.2 L561.6,181.5 L562.3,181.8 L562.9,181.9 L563.6,181.9 L564.2,181.9 L564.9,181.7 L565.4,181.4 L565.9,181.1 L566.3,180.7" class="tp-space-film-spiral"/>
+        <circle cx="56" cy="178" r="38" class="tp-space-film-ring tp-space-film-ring-0"/>
+        <circle cx="56" cy="178" r="12.0" class="tp-space-film-core tp-space-film-core-0"/>
+        <text x="56" y="112" text-anchor="middle" class="tp-space-film-val" data-en="1/6 g" data-es="1/6 g">1/6 g</text>
+        <text x="56" y="258" text-anchor="middle" class="tp-space-film-lbl" data-en="Moon base" data-es="base lunar">Moon base</text>
+        <circle cx="140" cy="178" r="34" class="tp-space-film-ring tp-space-film-ring-1"/>
+        <circle cx="140" cy="178" r="10.5" class="tp-space-film-core tp-space-film-core-1"/>
+        <text x="140" y="128" text-anchor="middle" class="tp-space-film-val" data-en="paper" data-es="papel">paper</text>
+        <text x="140" y="244" text-anchor="middle" class="tp-space-film-lbl" data-en="warp bubble" data-es="burbuja">warp bubble</text>
+        <circle cx="224" cy="178" r="30" class="tp-space-film-ring tp-space-film-ring-2"/>
+        <circle cx="224" cy="178" r="9.0" class="tp-space-film-core tp-space-film-core-2"/>
+        <text x="224" y="112" text-anchor="middle" class="tp-space-film-val" data-en="99.4% c" data-es="99.4% c">99.4% c</text>
+        <text x="224" y="258" text-anchor="middle" class="tp-space-film-lbl" data-en="sky" data-es="cielo">sky</text>
+        <circle cx="308" cy="178" r="26" class="tp-space-film-ring tp-space-film-ring-3"/>
+        <circle cx="308" cy="178" r="7.5" class="tp-space-film-core tp-space-film-core-0"/>
+        <text x="308" y="128" text-anchor="middle" class="tp-space-film-val" data-en="55 km/s" data-es="55 km/s">55 km/s</text>
+        <text x="308" y="244" text-anchor="middle" class="tp-space-film-lbl" data-en="dark halo" data-es="halo oscuro">dark halo</text>
+        <circle cx="392" cy="178" r="22" class="tp-space-film-ring tp-space-film-ring-4"/>
+        <circle cx="392" cy="178" r="6.0" class="tp-space-film-core tp-space-film-core-1"/>
+        <text x="392" y="112" text-anchor="middle" class="tp-space-film-val" data-en="12 km" data-es="12 km">12 km</text>
+        <text x="392" y="258" text-anchor="middle" class="tp-space-film-lbl" data-en="neutron star" data-es="est. neutrones">neutron star</text>
+        <circle cx="476" cy="178" r="18" class="tp-space-film-ring tp-space-film-ring-5"/>
+        <circle cx="476" cy="178" r="4.5" class="tp-space-film-core tp-space-film-core-2"/>
+        <text x="476" y="128" text-anchor="middle" class="tp-space-film-val" data-en="0.84 fm" data-es="0.84 fm">0.84 fm</text>
+        <text x="476" y="244" text-anchor="middle" class="tp-space-film-lbl" data-en="proton" data-es="protón">proton</text>
+        <circle cx="564" cy="178" r="14" class="tp-space-film-ring tp-space-film-ring-6"/>
+        <circle cx="564" cy="178" r="3.0" class="tp-space-film-core tp-space-film-core-0"/>
+        <text x="564" y="112" text-anchor="middle" class="tp-space-film-val" data-en="√47" data-es="√47">√47</text>
+        <text x="564" y="258" text-anchor="middle" class="tp-space-film-lbl" data-en="spiral" data-es="espiral">spiral</text>
+          <text x="28" y="48" class="tp-space-film-kicker" data-en="A FILM IN SEVEN STOPS" data-es="UNA PELÍCULA EN SIETE PARADAS">A FILM IN SEVEN STOPS</text>
+          <text x="28" y="328" class="tp-space-film-caption" data-en="What Survives the Fire" data-es="Lo que Sobrevive al Fuego">What Survives the Fire</text>
+          <text x="612" y="328" text-anchor="end" class="tp-space-film-meta" data-en="Coming soon" data-es="Próximamente">Coming soon</text>
+        </svg>
+          <button type="button" class="tp-film-play" aria-describedby="film-privacy-space-cosmos" hidden>
+            <span class="tp-film-play-glyph" aria-hidden="true"></span>
+            <span class="tp-sr-only" data-en="Play frontier film preview" data-es="Reproducir adelanto del documental">Play frontier film preview</span>
+          </button>
+        </div>
+        <figcaption class="tp-space-film-figcap">
+          <span class="tp-film-privacy" id="film-privacy-space-cosmos" data-en="Nothing from the video host loads until you press play." data-es="No se carga nada del servidor de video hasta que oprimas reproducir." hidden>Nothing from the video host loads until you press play.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="tp-record" id="space-falsification-ledger" aria-labelledby="space-record-heading">
+      <h2 class="tp-record-title" id="space-record-heading" data-en="What held, what failed" data-es="Lo que se sostuvo y lo que falló">What held, what failed</h2>
+      <p class="tp-record-dek" data-en="Before we test an idea we write down the limit that would sink it. Held means our checks did not break it. It does not mean proven." data-es="Antes de probar una idea escribimos el límite que la hundiría. Se sostuvo significa que nuestras pruebas no la rompieron. No significa que esté demostrada.">Before we test an idea we write down the limit that would sink it. Held means our checks did not break it. It does not mean proven.</p>
+      <div class="tp-record-filter" role="group" aria-label="Show" data-aria-en="Show" data-aria-es="Mostrar" data-record-filter hidden>
+        <button class="tp-space-pill" type="button" data-record-show="all" aria-pressed="true" data-en="Everything" data-es="Todo">Everything</button>
+        <button class="tp-space-pill" type="button" data-record-show="held" aria-pressed="false" data-en="Held" data-es="Se sostuvo">Held</button>
+        <button class="tp-space-pill" type="button" data-record-show="failed" aria-pressed="false" data-en="Failed" data-es="Falló">Failed</button>
+        <button class="tp-space-pill" type="button" data-record-show="open" aria-pressed="false" data-en="Still open" data-es="Sigue abierto">Still open</button>
+      </div>
+      <div class="tp-record-band" data-record-band="held">
+        <h3 data-en="Held" data-es="Se sostuvo">Held</h3>
+        <ul class="tp-record-list">
+          <li><span class="tp-record-kind" data-en="Known physics" data-es="Física conocida">Known physics</span> <span data-en="One special ball of light at rest has the same ratio of mass to size, 2Gm/(rc²) = 3/7, at every depth. It has no ring where light circles, because that needs a slope of 1 and this one has 1/2." data-es="Una bola de luz en reposo muy especial tiene la misma razón de masa a tamaño, 2Gm/(rc²) = 3/7, a cualquier profundidad. No tiene un anillo donde la luz dé vueltas, porque eso pide una pendiente de 1 y esta tiene 1/2.">One special ball of light at rest has the same ratio of mass to size, 2Gm/(rc²) = 3/7, at every depth. It has no ring where light circles, because that needs a slope of 1 and this one has 1/2.</span> <a class="tp-cite-link" href="https://doi.org/10.1103/PhysRevLett.12.635">10.1103/PhysRevLett.12.635</a></li>
+          <li><span class="tp-record-kind" data-en="Known physics" data-es="Física conocida">Known physics</span> <span data-en="A collapsing cloud of light can pass smoothly through the point where it falls at the speed of sound (y = 3)." data-es="Una nube de luz que colapsa puede pasar sin saltos por el punto donde cae a la velocidad del sonido (y = 3).">A collapsing cloud of light can pass smoothly through the point where it falls at the speed of sound (y = 3).</span> <a class="tp-cite-link" href="https://doi.org/10.1103/PhysRevLett.72.1782">10.1103/PhysRevLett.72.1782</a></li>
+          <li><span class="tp-record-kind" data-en="Known physics" data-es="Física conocida">Known physics</span> <span data-en="Any other ball of light at rest settles toward that shape in ripples as you move outward, λ = (−3 ± i√47)/4. One full ripple spans a factor of 39.0947 in distance." data-es="Cualquier otra bola de luz en reposo se acerca a esa forma en ondas conforme vas hacia afuera, λ = (−3 ± i√47)/4. Una onda completa abarca un factor de 39.0947 en distancia.">Any other ball of light at rest settles toward that shape in ripples as you move outward, λ = (−3 ± i√47)/4. One full ripple spans a factor of 39.0947 in distance.</span> <a class="tp-cite-link" href="https://doi.org/10.1051/0004-6361:20078287">10.1051/0004-6361:20078287</a></li>
+          <li><span class="tp-record-kind" data-en="Ours, not reviewed" data-es="Nuestro, sin revisar">Ours, not reviewed</span> <span data-en="Change how stiff the matter is, and the same formula gives the tightest ripples at k = 7/11. There one full ripple spans a factor of 35.242." data-es="Cambia qué tan rígida es la materia, y la misma fórmula da las ondas más apretadas en k = 7/11. Ahí una onda completa abarca un factor de 35.242.">Change how stiff the matter is, and the same formula gives the tightest ripples at k = 7/11. There one full ripple spans a factor of 35.242.</span> </li>
+        </ul>
+      </div>
+      <div class="tp-record-band" data-record-band="failed">
+        <h3 data-en="Failed" data-es="Falló">Failed</h3>
+        <div>
+        <table class="tp-record-table">
+          <thead>
+            <tr>
+              <th scope="col" data-en="Idea" data-es="Idea">Idea</th>
+              <th scope="col" data-en="Mark set first" data-es="Límite fijado antes">Mark set first</th>
+              <th scope="col" data-en="Result" data-es="Resultado">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-en="Neutron stars held up by crowded matter alone" data-es="Estrellas de neutrones sostenidas solo por materia amontonada">Neutron stars held up by crowded matter alone</th>
+              <td><span class="tp-record-label" aria-hidden="true" data-en="Mark set first" data-es="Límite fijado antes">Mark set first</span><span data-en="A star of 1.4 suns should be about 11.5 to 13.9 km in radius, the 68% range for one pulsar of about 1.34 suns" data-es="Una estrella de 1.4 soles debería medir de unos 11.5 a 13.9 km de radio, el rango del 68% para un pulsar de unos 1.34 soles">A star of 1.4 suns should be about 11.5 to 13.9 km in radius, the 68% range for one pulsar of about 1.34 suns</span></td>
+              <td><span class="tp-record-label" aria-hidden="true" data-en="Result" data-es="Resultado">Result</span><span data-en="Too big: 15.3 to 18.8 km" data-es="Demasiado grande: de 15.3 a 18.8 km">Too big: 15.3 to 18.8 km</span> <a class="tp-cite-link" href="https://doi.org/10.3847/2041-8213/ab481c">10.3847/2041-8213/ab481c</a></td>
+            </tr>
+            <tr>
+              <th scope="row" data-en="The same stars with a softer push, at the top of the range heavy-ion collisions allow" data-es="Las mismas estrellas con un empuje más suave, en lo más alto que permiten los choques de iones pesados">The same stars with a softer push, at the top of the range heavy-ion collisions allow</th>
+              <td><span class="tp-record-label" aria-hidden="true" data-en="Mark set first" data-es="Límite fijado antes">Mark set first</span><span data-en="Must hold up 2.01 suns, like a pulsar we can see" data-es="Debe sostener 2.01 soles, como un pulsar que podemos ver">Must hold up 2.01 suns, like a pulsar we can see</span></td>
+              <td><span class="tp-record-label" aria-hidden="true" data-en="Result" data-es="Resultado">Result</span><span data-en="Gives way at 1.74 suns" data-es="Cede a los 1.74 soles">Gives way at 1.74 suns</span> <a class="tp-cite-link" href="https://doi.org/10.1126/science.1078070">10.1126/science.1078070</a> <a class="tp-cite-link" href="https://doi.org/10.1126/science.1233232">10.1126/science.1233232</a></td>
+            </tr>
+            <tr>
+              <th scope="row" data-en="A second, long-range voice of gravity" data-es="Una segunda voz de la gravedad, de largo alcance">A second, long-range voice of gravity</th>
+              <td><span class="tp-record-label" aria-hidden="true" data-en="Mark set first" data-es="Límite fijado antes">Mark set first</span><span data-en="We asked for silence up to 1.6 suns, the top of the range for the heavier star in the first neutron-star merger heard in gravitational waves" data-es="Pedimos silencio hasta 1.6 soles, lo más alto del rango para la estrella más pesada del primer choque de estrellas de neutrones oído en ondas gravitacionales">We asked for silence up to 1.6 suns, the top of the range for the heavier star in the first neutron-star merger heard in gravitational waves</span></td>
+              <td><span class="tp-record-label" aria-hidden="true" data-en="Result" data-es="Resultado">Result</span><span data-en="Wakes at 1.43 to 1.51 suns" data-es="Despierta entre 1.43 y 1.51 soles">Wakes at 1.43 to 1.51 suns</span> <a class="tp-cite-link" href="https://doi.org/10.1103/PhysRevLett.119.161101">10.1103/PhysRevLett.119.161101</a></td>
+            </tr>
+            <tr>
+              <th scope="row" data-en="How strong that voice would be" data-es="Qué tan fuerte sería esa voz">How strong that voice would be</th>
+              <td><span class="tp-record-label" aria-hidden="true" data-en="Mark set first" data-es="Límite fijado antes">Mark set first</span><span data-en="At most about 0.006, from pulsar timing" data-es="Cuando mucho 0.006, por el ritmo de los pulsares">At most about 0.006, from pulsar timing</span></td>
+              <td><span class="tp-record-label" aria-hidden="true" data-en="Result" data-es="Resultado">Result</span><span data-en="About 0.36" data-es="Cerca de 0.36">About 0.36</span> <a class="tp-cite-link" href="https://doi.org/10.1088/1361-6382/ac69a3">10.1088/1361-6382/ac69a3</a></td>
+            </tr>
+            <tr>
+              <th scope="row" data-en="Warp bubbles as an engine for a trip" data-es="Burbujas de curvatura como motor de un viaje">Warp bubbles as an engine for a trip</th>
+              <td><span class="tp-record-label" aria-hidden="true" data-en="Mark set first" data-es="Límite fijado antes">Mark set first</span><span data-en="Not a limit of ours; this comes from published papers" data-es="No es un límite nuestro; viene de artículos publicados">Not a limit of ours; this comes from published papers</span></td>
+              <td><span class="tp-record-label" aria-hidden="true" data-en="Result" data-es="Resultado">Result</span><span data-en="They need negative energy, or a shell heavier than Jupiter that still needs its own engine" data-es="Piden energía negativa, o una cáscara más pesada que Júpiter que aún necesita su propio motor">They need negative energy, or a shell heavier than Jupiter that still needs its own engine</span> <a class="tp-cite-link" href="https://doi.org/10.1088/0264-9381/11/5/001">10.1088/0264-9381/11/5/001</a> <a class="tp-cite-link" href="https://doi.org/10.1088/1361-6382/ad26aa">10.1088/1361-6382/ad26aa</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="tp-record-note" data-en="These versions, with these settings, missed the marks. That does not rule out their wider families. Other ideas of ours failed too. One input was read by eye from a published graph, and nobody outside has reviewed the numbers. We have not published these runs yet." data-es="Estas versiones, con estos ajustes, no pasaron los límites. Eso no descarta a sus familias más amplias. Otras ideas nuestras también fallaron. Un dato se leyó a ojo de una gráfica publicada, y nadie externo ha revisado los números. Aún no publicamos estos cálculos.">These versions, with these settings, missed the marks. That does not rule out their wider families. Other ideas of ours failed too. One input was read by eye from a published graph, and nobody outside has reviewed the numbers. We have not published these runs yet.</p>
+        </div>
+      </div>
+      <div class="tp-record-band" data-record-band="open">
+        <h3 data-en="Still open" data-es="Sigue abierto">Still open</h3>
+        <ul class="tp-record-list">
+          <li><span data-en="A second voice of gravity that fades before it reaches a companion star. A heavy field can escape the pulsar limits. Ours passed one more test, which does not mean it exists." data-es="Una segunda voz de la gravedad que se apaga antes de llegar a la estrella compañera. Un campo pesado puede escapar de los límites de los pulsares. El nuestro pasó una prueba más, lo que no significa que exista.">A second voice of gravity that fades before it reaches a companion star. A heavy field can escape the pulsar limits. Ours passed one more test, which does not mean it exists.</span> <a class="tp-cite-link" href="https://doi.org/10.1088/1475-7516/2019/03/013">10.1088/1475-7516/2019/03/013</a></li>
+          <li><span data-en="The next steps of the spiral ladder, rungs 2 to 4. Our computer found them; nobody has checked them." data-es="Los siguientes pasos de la escalera espiral, los peldaños 2 a 4. Nuestra computadora los encontró; nadie los ha comprobado.">The next steps of the spiral ladder, rungs 2 to 4. Our computer found them; nobody has checked them.</span> </li>
+          <li><span data-en="How close the collapse comes to the smallest scale in physics before quantum effects take over. Our rough first estimate is about 1.14 Planck times, scaled by the number of kinds of matter." data-es="Qué tan cerca llega el colapso de la escala más chica de la física antes de que manden los efectos cuánticos. Nuestra primera estimación burda es de unos 1.14 tiempos de Planck, ajustados por el número de tipos de materia.">How close the collapse comes to the smallest scale in physics before quantum effects take over. Our rough first estimate is about 1.14 Planck times, scaled by the number of kinds of matter.</span> </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tp-space-sim" id="space-sim-lab" aria-labelledby="space-sim-heading">
+      <div class="tp-space-sim-copy">
+        <p class="tp-latest-meta"><span class="tp-latest-section" data-en="Runnable Simulation Lab · Zero Dependencies" data-es="Laboratorio Ejecutable · Cero Dependencias">Runnable Simulation Lab · Zero Dependencies</span></p>
+        <h2 class="tp-space-sim-heading" id="space-sim-heading" data-en="Run the Simulations Yourself" data-es="Ejecuta las Simulaciones Tú Mismo">Run the Simulations Yourself</h2>
+        <p class="tp-space-sim-dek" data-en="One pure Python 3.10+ standard-library file connects the film, the three articles and the code on GitHub. It runs every check in about a second and exports 3D XYZRGB point clouds (.ply) for Blender or MeshLab plus standalone SVG charts." data-es="Un solo archivo en Python 3.10+ (solo librería estándar) conecta la película, los tres artículos y el código en GitHub. Ejecuta todas las verificaciones en cerca de un segundo y exporta nubes de puntos 3D (.ply) para Blender o MeshLab y gráficas SVG independientes.">One pure Python 3.10+ standard-library file connects the film, the three articles and the code on GitHub. It runs every check in about a second and exports 3D XYZRGB point clouds (.ply) for Blender or MeshLab plus standalone SVG charts.</p>
+        <p class="tp-space-sim-actions">
+          <a class="tp-cta tp-cta-primary" href="./files/space_frontier_sim.py.txt" download="space_frontier_sim.py" data-en="Download space_frontier_sim.py ↓" data-es="Descargar space_frontier_sim.py ↓">Download space_frontier_sim.py ↓</a>
+          <a class="tp-text-link" href="https://github.com/senseiewok/informatico.ai/blob/main/simulations/space_frontier_sim.py" target="_blank" rel="noopener noreferrer" data-en="View on GitHub →" data-es="Ver en GitHub →">View on GitHub →</a>
+          <a class="tp-text-link" href="https://github.com/senseiewok/informatico.ai/tree/main/simulations" target="_blank" rel="noopener noreferrer" data-en="README &amp; shot index →" data-es="README e índice de tomas →">README &amp; shot index →</a>
+        </p>
+      </div>
+      <div class="tp-space-sim-code">
+        <pre class="tp-code-block" tabindex="0" role="region" aria-label="Commands to run" data-aria-en="Commands to run" data-aria-es="Comandos para correr"><code>python space_frontier_sim.py
+python space_frontier_sim.py --shot 1 --export-ply dwarf_halo_recoil.ply
+python space_frontier_sim.py --shot 2 --export-ply neutron_star_shell.ply
+python space_frontier_sim.py --shot 4 --export-ply sqrt47_spiral.ply
+python space_frontier_sim.py --mode lunar --export-svg space_results.svg
+python space_frontier_sim.py --mode starbow
+python space_frontier_sim.py --falsify</code></pre>
+        <ul class="tp-space-sim-crumbs">
+          <li><a class="tp-text-link" href="#space-film" data-en="Shot 1 (--shot 1) · Dwarf-Halo 55 km/s Recoil" data-es="Toma 1 (--shot 1) · Retroceso de Halo 55 km/s">Shot 1 (--shot 1) · Dwarf-Halo 55 km/s Recoil</a></li>
+          <li><a class="tp-text-link" href="#space-film" data-en="Shot 2 (--shot 2) · TOV Neutron Star &amp; 0.841 fm Nucleon" data-es="Toma 2 (--shot 2) · Estrella de Neutrones y Nucleón 0.841 fm">Shot 2 (--shot 2) · TOV Neutron Star &amp; 0.841 fm Nucleon</a></li>
+          <li><a class="tp-text-link" href="radiation-collapse-spiral-ladder/" data-en="Shots 3 &amp; 4 (--shot 3 / 4) · Skyrmion &amp; S.01 √47 Spiral →" data-es="Tomas 3 y 4 (--shot 3 / 4) · Skyrmion y Espiral √47 S.01 →">Shots 3 &amp; 4 (--shot 3 / 4) · Skyrmion &amp; S.01 √47 Spiral →</a></li>
+          <li><a class="tp-text-link" href="lunar-base-oxygen-vaults-mobility/" data-en="Lunar (--mode lunar) · S.02 720-h Shackleton Month →" data-es="Lunar (--mode lunar) · S.02 Mes de 720 h en Shackleton →">Lunar (--mode lunar) · S.02 720-h Shackleton Month →</a></li>
+          <li><a class="tp-text-link" href="relativistic-starflight-starbow-metric-shells/" data-en="Near-light sky (--mode starbow) · S.03 →" data-es="Cielo casi a la luz (--mode starbow) · S.03 →">Near-light sky (--mode starbow) · S.03 →</a></li>
+          <li><a class="tp-text-link" href="#space-falsification-ledger" data-en="What held, what failed →" data-es="Lo que se sostuvo y lo que falló →">What held, what failed →</a></li>
+        </ul>
+      </div>
+    </section>
+
+      <section class="tp-space-group" aria-labelledby="space-orbits">
+        <h2 class="tp-this-week-label" id="space-orbits" data-en="Orbits, Atmospheres &amp; Earth Observation" data-es="Órbitas, Atmósferas y Observación Terrestre">Orbits, Atmospheres &amp; Earth Observation</h2>
+        <ul class="tp-space-grid">
+          <li class="tp-space-card">
+            <img class="tp-space-card-img tp-rack-thumb" src="../plates/essay21.png?v=c593c854" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <p class="tp-latest-meta"><span class="tp-latest-section">ES.21</span></p>
+            <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="../essays/satellite-that-never-set/" data-en="The Satellite That Never Set" data-es="El Satélite Que Nunca Se Ocultaba">The Satellite That Never Set</a></h3>
+            <p class="tp-latest-line" data-en="Orbital geometry, ground tracks, and how choosing altitude keeps a satellite locked above the horizon." data-es="Geometría orbital, trazas terrestres y cómo elegir la altura mantiene un satélite sobre el horizonte.">Orbital geometry, ground tracks, and how choosing altitude keeps a satellite locked above the horizon.</p>
+          </li>
+          <li class="tp-space-card">
+            <img class="tp-space-card-img tp-rack-thumb" src="../plates/essay22.png?v=83391ccd" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <p class="tp-latest-meta"><span class="tp-latest-section">ES.22</span></p>
+            <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="../essays/air-pressure-rises-as-you-climb/" data-en="The Code Where Air Pressure Rises as You Climb" data-es="El Código Donde la Presión del Aire Sube al Subir">The Code Where Air Pressure Rises as You Climb</a></h3>
+            <p class="tp-latest-line" data-en="Hydrostatic atmosphere scaling, barometric tests, and catching a sign error before trusting a model." data-es="Escalamiento hidrostático atmosférico, pruebas barométricas y cómo detectar un signo invertido.">Hydrostatic atmosphere scaling, barometric tests, and catching a sign error before trusting a model.</p>
+          </li>
+          <li class="tp-space-card">
+            <picture><source type="image/avif" srcset="../plates/p13-640.avif?v=6e273f98 640w, ../plates/p13-960.avif?v=0125a531 960w, ../plates/p13-1280.avif?v=cef9a6ef 1280w" sizes="(min-width: 981px) 380px, (min-width: 641px) 47vw, 94vw"><img class="tp-space-card-img tp-rack-thumb" src="../plates/p13.jpg?v=8ff4486a" alt="" width="640" height="360" loading="lazy" decoding="async"></picture>
+            <p class="tp-latest-meta"><span class="tp-latest-section">P.13</span></p>
+            <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="../physics/p13/" data-en="Neural storm forecasts, and where they drift" data-es="Pronósticos neuronales de tormentas y su deriva">Neural storm forecasts, and where they drift</a></h3>
+            <p class="tp-latest-line" data-en="Earth-observation weather surrogates, spectral blurring in chained rollouts, and energy–enstrophy guards." data-es="Sustitutos neuronales para observación terrestre, desenfoque espectral y guardas de energía y enstrofía.">Earth-observation weather surrogates, spectral blurring in chained rollouts, and energy–enstrophy guards.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="tp-space-group" aria-labelledby="space-gravity">
+        <h2 class="tp-this-week-label" id="space-gravity" data-en="Relativistic Clocks &amp; Horizons" data-es="Relojes Relativistas y Horizontes">Relativistic Clocks &amp; Horizons</h2>
+        <ul class="tp-space-grid">
+          <li class="tp-space-card">
+            <img class="tp-space-card-img tp-rack-thumb" src="../plates/t02.png?v=2d62b00a" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <p class="tp-latest-meta"><span class="tp-latest-section">T.02</span></p>
+            <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="../timegravity/t02/" data-en="Everyone Moves at One Rate" data-es="Todos Avanzamos a un Mismo Ritmo">Everyone Moves at One Rate</a></h3>
+            <p class="tp-latest-line" data-en="Why GPS satellites adjust atomic clock rates between orbit height and Earth&#x27;s surface." data-es="Por qué los satélites GPS corrigen el ritmo de sus relojes atómicos entre la órbita y la superficie.">Why GPS satellites adjust atomic clock rates between orbit height and Earth&#x27;s surface.</p>
+          </li>
+          <li class="tp-space-card">
+            <img class="tp-space-card-img tp-rack-thumb" src="../plates/t09.png?v=ab704ea1" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <p class="tp-latest-meta"><span class="tp-latest-section">T.09</span></p>
+            <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="../timegravity/t09/" data-en="A Horizon Rings Like a Bell" data-es="Un Horizonte Resuena Como una Campana">A Horizon Rings Like a Bell</a></h3>
+            <p class="tp-latest-line" data-en="Black-hole horizon ringdown frequencies and how spacetime vibrations carry mass and spin outward." data-es="Frecuencias de oscilación en horizontes de agujeros negros y ondas gravitacionales que revelan masa y giro.">Black-hole horizon ringdown frequencies and how spacetime vibrations carry mass and spin outward.</p>
+          </li>
+          <li class="tp-space-card">
+            <img class="tp-space-card-img tp-rack-thumb" src="../plates/t12.png?v=0e1d74d2" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <p class="tp-latest-meta"><span class="tp-latest-section">T.12</span></p>
+            <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="../timegravity/t12/" data-en="Two Clocks That Only Meet in Gravity" data-es="Dos Relojes que Solo se Encuentran en la Gravedad">Two Clocks That Only Meet in Gravity</a></h3>
+            <p class="tp-latest-line" data-en="Comparing thermal and gravitational clocks where quantum uncertainty meets spacetime curvature." data-es="Comparación entre relojes térmicos y gravitatorios donde la incertidumbre cuántica cruza la curvatura.">Comparing thermal and gravitational clocks where quantum uncertainty meets spacetime curvature.</p>
+          </li>
+          <li class="tp-space-card">
+            <img class="tp-space-card-img tp-rack-thumb" src="../plates/t13.png?v=a45dafec" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <p class="tp-latest-meta"><span class="tp-latest-section">T.13</span></p>
+            <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="../timegravity/t13/" data-en="Where Infrared Gravity Meets Gauge Theory" data-es="Donde la Gravedad Infrarroja Toca las Teorías Gauge">Where Infrared Gravity Meets Gauge Theory</a></h3>
+            <p class="tp-latest-line" data-en="Soft-graviton theorems, celestial symmetries, and the long-wavelength memory left behind by passing waves." data-es="Teoremas de gravitones suaves, simetrías celestes y la memoria que deja el paso de una onda gravitacional.">Soft-graviton theorems, celestial symmetries, and the long-wavelength memory left behind by passing waves.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="tp-space-group" aria-labelledby="space-hardware">
+        <h2 class="tp-this-week-label" id="space-hardware" data-en="Sky Windows &amp; Deployable Arrays" data-es="Ventanas al Cielo y Estructuras Desplegables">Sky Windows &amp; Deployable Arrays</h2>
+        <ul class="tp-space-grid">
+          <li class="tp-space-card">
+            <picture><source type="image/avif" srcset="../plates/a08-640.avif?v=7b755a62 640w, ../plates/a08-960.avif?v=668cc4a7 960w, ../plates/a08-1280.avif?v=722c1721 1280w" sizes="(min-width: 981px) 380px, (min-width: 641px) 47vw, 94vw"><img class="tp-space-card-img tp-rack-thumb" src="../plates/a08.jpg?v=7a12bc93" alt="" width="640" height="360" loading="lazy" decoding="async"></picture>
+            <p class="tp-latest-meta"><span class="tp-latest-section">A.08</span></p>
+            <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="../architecture/a08/" data-en="The sky window where heat escapes to space" data-es="La ventana por donde el calor escapa al espacio">The sky window where heat escapes to space</a></h3>
+            <p class="tp-latest-line" data-en="Daytime radiative heat transfer through the transparent 8–13 μm atmospheric window toward deep space." data-es="Transferencia radiativa diurna a través de la ventana atmosférica de 8–13 μm hacia el espacio frío.">Daytime radiative heat transfer through the transparent 8–13 μm atmospheric window toward deep space.</p>
+          </li>
+          <li class="tp-space-card">
+            <picture><source type="image/avif" srcset="../plates/a10-640.avif?v=a7c2d0e3 640w, ../plates/a10-960.avif?v=e3c8f115 960w, ../plates/a10-1280.avif?v=30ef6dbc 1280w" sizes="(min-width: 981px) 380px, (min-width: 641px) 47vw, 94vw"><img class="tp-space-card-img tp-rack-thumb" src="../plates/a10.jpg?v=fa1aa403" alt="" width="640" height="360" loading="lazy" decoding="async"></picture>
+            <p class="tp-latest-meta"><span class="tp-latest-section">A.10</span></p>
+            <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="../architecture/a10/" data-en="Could one push unfold a facade&#x27;s solar shading?" data-es="¿Puede un solo actuador mover toda una pantalla solar?">Could one push unfold a facade&#x27;s solar shading?</a></h3>
+            <p class="tp-latest-line" data-en="Miura-ori deployable crease kinematics used in both adaptive solar screens and compact spacecraft arrays." data-es="Cinemática desplegable Miura-ori usada tanto en celosías solares como en paneles espaciales compactos.">Miura-ori deployable crease kinematics used in both adaptive solar screens and compact spacecraft arrays.</p>
+          </li>
+          <li class="tp-space-card">
+            <picture><source type="image/avif" srcset="../plates/x04-640.avif?v=30cc0aa3 640w, ../plates/x04-960.avif?v=01c8aff9 960w, ../plates/x04-1280.avif?v=9b9b6a6a 1280w" sizes="(min-width: 981px) 380px, (min-width: 641px) 47vw, 94vw"><img class="tp-space-card-img tp-rack-thumb" src="../plates/x04.jpg?v=82750954" alt="" width="640" height="360" loading="lazy" decoding="async"></picture>
+            <p class="tp-latest-meta"><span class="tp-latest-section">X.04</span></p>
+            <h3 class="tp-space-card-head"><a class="tp-space-card-title" href="../toolchain/x04/" data-en="How simple creases turn a sheet into a facade" data-es="Pliegues que convierten una hoja en una celosía rígida">How simple creases turn a sheet into a facade</a></h3>
+            <p class="tp-latest-line" data-en="Downloadable Miura-ori 3D GLB/3MF geometry paired with flat laser-cut DXF crease patterns." data-es="Geometría Miura-ori descargable en GLB/3MF junto con patrones planos DXF para corte láser.">Downloadable Miura-ori 3D GLB/3MF geometry paired with flat laser-cut DXF crease patterns.</p>
+          </li>
+        </ul>
+      </section>
+
+    <footer class="tp-footer tp-site-footer">
+      <nav aria-label="Footer" data-aria-en="Footer" data-aria-es="Pie de página"><a href="../">Informatico.ai</a> · <a href="../engineering/" data-en="Engineering" data-es="Ingeniería">Engineering</a> · <a href="../architecture/" data-en="Architecture" data-es="Arquitectura">Architecture</a> · <a href="../physics/" data-en="Physics" data-es="Física">Physics</a> · <a href="../math/" data-en="Mathematics" data-es="Matemáticas">Mathematics</a> · <a href="../latest/" data-en="Latest" data-es="Lo nuevo">Latest</a> · <a href="../specials/" data-en="Specials" data-es="Especiales">Specials</a> · <a href="../space/" data-en="Space &amp; Cosmos" data-es="Espacio y Cosmos">Space &amp; Cosmos</a> · <a href="../bounties/" data-en="Bounties" data-es="Retos">Bounties</a> · <a href="../toolchain/" data-en="Toolbox" data-es="Herramientas">Toolbox</a> · <a href="../timegravity/" data-en="Time &amp; Gravity" data-es="Tiempo y Gravedad">Time &amp; Gravity</a> · <a href="../essays/" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a> · <a href="../atlas/" data-en="Frontier Atlas" data-es="Atlas de Fronteras">Frontier Atlas</a> · <a href="../about/" data-en="About" data-es="Acerca de">About</a> · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
+      <p data-en="Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice." data-es="Ensayos de largo aliento con modelos interactivos, en inglés y español. Para aprender e investigar, no es asesoría profesional ni médica.">Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice.</p>
+    </footer>
+  </main>
+  <script type="module" src="../modules/main.mjs"></script>
+</body>
+</html>

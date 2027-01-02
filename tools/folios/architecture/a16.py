@@ -16,7 +16,7 @@ FOLIO = {
     'title': 'Dynamic Relaxation: Letting a Cable Net Settle by Itself, and the Time-Step Limit That Keeps It Honest',
     'subtitle': (
         'Continuing A.15: the same 30 m model net is found a second way, by giving every knot a fictitious mass, letting the '
-        'net swing and removing its energy until it stops. The result matches the direct solve (centre sag 1.974 m), and a '
+        'net swing and removing its energy until it stops. The result matches the direct solve (center sag 1.974 m), and a '
         'closed-form limit, 0.2264 s at q = 10 kN/m and m = 1 t, says how large the time step may be.'
     ),
     'date_published': '2026-11-29',
@@ -31,7 +31,7 @@ FOLIO = {
         'kernels': 'Residual R = w a² − D z · Explicit Velocity–Position Update · Kinetic-Energy Peak Restore · Eigenvalue Time-Step Limit',
         'benchmarks': (
             'Model values (not measurements): L = 30.0 m · 10 × 10 bays (a = 3.0 m) · q = 10 kN/m · w = 0.30 kN/m² · '
-            'm = 1 t per knot · Δt = 0.10 s · limit 0.2264 s · centre sag 1.974 m · 231 steps with 30 restores · '
+            'm = 1 t per knot · Δt = 0.10 s · limit 0.2264 s · center sag 1.974 m · 231 steps with 30 restores · '
             'best viscous factor 0.22 needs 187 steps'
         ),
         'bridge': 'Continues A.15 · A solution method for the same linear model, not a design method',
@@ -65,15 +65,15 @@ FOLIO = {
         ),
         (
             'Stage 2 (The Update and Its Speed Limit): For the sag z of each free knot, the out-of-balance force is '
-            'R = w a² − q (4 z − sum of the four neighbours). The folio\'s own explicit update is v ← v + (Δt / m) R, then z ← z + Δt v. '
-            'The matrix D = q (4 I − neighbour sum) has largest eigenvalue λ_max = 4 q (1 + cos(π / 10)) = 78.042 kN/m for the model net, '
+            'R = w a² − q (4 z − sum of the four neighbors). The folio\'s own explicit update is v ← v + (Δt / m) R, then z ← z + Δt v. '
+            'The matrix D = q (4 I − neighbor sum) has largest eigenvalue λ_max = 4 q (1 + cos(π / 10)) = 78.042 kN/m for the model net, '
             'and the undamped update stays bounded only below Δt_max = 2 √(m / λ_max) = 0.2264 s for m = 1 t. The verifier finds λ_max '
             'by power iteration, matches the closed form, and shows growth at 1.02 times the limit.'
         ),
         (
             'Stage 3 (Stopping the Swing): With no energy removed, the net keeps swinging: the undamped run in the verifier had not settled after 3,000 steps. Kinetic damping '
             'watches the total kinetic energy; when it passes a peak, the folio\'s version goes back to the position where the fastest step began, sets every velocity to zero and lets go again. At Δt = 0.10 s this reaches a largest residual under 1e-9 kN in 231 steps '
-            'with 30 restores, and the sag matches the A.15 solve to better than 1e-6 m (1.974 m at the centre).'
+            'with 30 restores, and the sag matches the A.15 solve to better than 1e-6 m (1.974 m at the center).'
         ),
         (
             'Stage 4 (What the Model Does Not Say): A viscous factor scanned in steps of 0.01 does better here: 0.22 needs 187 steps, '
@@ -91,7 +91,7 @@ FOLIO = {
             'value': '0.44 × the Limit · Stable',
         },
         {
-            'label': 'Converged Centre Sag (Same as A.15)',
+            'label': 'Converged Center Sag (Same as A.15)',
             'value': '1.974 m (Sag / Span 1/15.2)',
         },
         {
@@ -134,7 +134,7 @@ FOLIO = {
         'filename': 'dynamic-relaxation-cable-net-SKILL.md',
         'name': 'dynamic-relaxation-cable-net',
         'description': (
-            'AI-agnostic skill for dynamic relaxation with kinetic damping on a cable net: fictitious masses, an explicit update, '
+            'AI-agnostic skill for dynamic relaxation with kinetic damping on a cable net; fictitious masses, an explicit update, '
             'a closed-form time-step limit from the largest eigenvalue, and a check against a direct solve. An explanation, not a '
             'design method.'
         ),
@@ -163,9 +163,8 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    # Counted from the built page on 2026-11-29: 5,635 words in 71 <p> paragraphs; 24 minutes at about 230 words a minute.
-    'reading_time': '24 MIN READ',
-    'word_count': '5,600 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,590 WORDS',
     'scite': {
         'doi': '10.1260/0266351991494722',
         'fetched_on': '2026-11-29',
@@ -184,8 +183,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '24 MIN READ',
-    'word_count': '5,600 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,590 WORDS',
     'parent_folios': ['A.15', 'A.01'],
     'lineage_mode': 'CONTINUATION · Continues A.15 Cable Nets & the Force Density Method and A.01 Funicular Thrust Surfaces',
     'scite': FOLIO['scite'],
@@ -198,28 +197,27 @@ LONGFORM_DATA = {
         'design method, and none of its numbers may be used on a real structure.'
     ),
     'act1_plain_bridge': (
-        'Picture the same square frame strung with rubber bands and a marble on every crossing, but now imagine the marbles are '
-        'all let go at once. Let the net swing, and each time it is moving fastest, stop it dead and let it go again. Each stop '
-        'takes away the energy that would keep it swinging, and after a few dozen stops the net hangs still. The shape it '
-        'hangs in is the shape the straight-line equations of Folio A.15 gave. There is one rule of thumb to respect: if you '
-        'let go in steps that are too big, the picture falls apart and the net flies off the page.'
+        'Picture the same square frame strung with rubber bands and a marble on every crossing, now all let go at once. '
+        'Let the net swing, and each time it is moving fastest, stop it dead and let it go again. '
+        'Each stop drains motion energy, so after a few dozen stops the model net hangs still in the Folio A.15 shape. '
+        'One rule remains: take steps that are too big, and the calculation flies apart. '
+        'This folio explains a method, not a design procedure, and none of its numbers may be used on a real structure.'
     ),
     'act1_body': (
-        'Barnes (1999, DOI 10.1260/0266351991494722) describes numerical procedures based on the method of dynamic relaxation with '
-        'kinetic damping for the form finding, analysis and fabrication patterning of cable nets and grid shells; the abstract '
-        'also says the historical development of the method is reviewed. Veenendaal and Block (2012, DOI 10.1016/j.ijsolstr.2012.08.008) '
-        'give an overview and comparison of structural form-finding methods for general networks, and Schek (1974, DOI '
-        '10.1016/0045-7825(74)90045-0) is the force density method that Folio A.15 used. This run could read the index record '
-        'and, for Barnes, the abstract, but not the full texts, so the folio cites these papers for their subject only. '
-        'The update rule, the way the peak is restored, the time-step limit and every number below are the folio\'s own, '
-        'written out from first principles and recomputed by its verifier.'
+        'Barnes (1999, DOI 10.1260/0266351991494722) describes dynamic relaxation procedures with '
+        'kinetic damping for form finding, analysis and patterning of cable nets and grid shells. '
+        'Veenendaal and Block (2012, DOI 10.1016/j.ijsolstr.2012.08.008) '
+        'compare form-finding methods for general networks, and Schek (1974, DOI '
+        '10.1016/0045-7825(74)90045-0) gave the force density method used in Folio A.15. Because only index records '
+        'and, for Barnes, the abstract could be read rather than full texts, these papers are cited for their subjects only. '
+        'The update rule, peak restore and time-step limit are this folio\'s own, written from first principles. '
+        'Every number below is recomputed by its verifier.'
     ),
     'act1_stakes': (
-        'The model on this page is linear, so one direct solve is cheaper than any relaxation at this size, and the page says '
-        'so. Its steps need no matrix inverse, and the abstract of Barnes (1999) says the procedures allow for gross geometrical and '
-        'material non-linearities. This folio shows only the linear case, because that is where the answer can be checked. It says nothing '
-        'about whether real cables, clamps, masts or foundations could carry the forces, how cables stretch, or how wind, '
-        'snow or ponding water would move a net. Those questions belong to engineers working with codes and tested materials.'
+        'Because this page\'s model is linear, one direct solve is cheaper than relaxation at this size. '
+        'Relaxation steps need no matrix inverse, and Barnes\'s (1999) abstract notes that its procedures address large geometrical and '
+        'material non-linearities. This folio shows the linear case where the answer can be checked against A.15. It says nothing '
+        'about whether real cables, clamps or masts could carry the forces, or how stretch, wind, snow or ponding would move a net.'
     ),
     'pullquote': (
         '"A net that is let go, and stopped each time it moves fastest, settles into the same shape the equations give."'
@@ -244,9 +242,9 @@ LONGFORM_DATA = {
     ],
     'act2_title': 'Act II — Cross-Field Intuition: A Ball Rolling Into a Bowl, With Friction Added by Hand',
     'act2_analogy': (
-        'Relaxing the net is like rolling a ball down into a bowl: the ball overshoots and rocks from side to side until friction '
-        'wins. Here the bowl is the net\'s stored energy, and because waiting for friction to stop the swing can take many steps, the method '
-        'adds its own, stopping the ball each time it reaches its top speed.'
+        'Relaxing the net is like rolling a ball into a bowl: it overshoots and rocks until drag settles it, except kinetic '
+        'damping stops the ball each time it hits top speed. Where the analogy stops: one ball rolls in one bowl, whereas '
+        'this net couples many knots whose fastest vibration mode limits the undamped time step.'
     ),
     'act2_plain_primer': (
         'Use the two sliders to change the model net. The first sets the force density q from 5 to 30 kN/m. The second sets the '
@@ -269,7 +267,7 @@ LONGFORM_DATA = {
     },
     'act2_intuition': (
         'Take the sag z of the free knots, measured downward. Its out-of-balance force at one knot is R = w a² − q (4 z − sum of the '
-        'four neighbours), the load minus what the four bars hold up. Collect the bar terms in the matrix D, so R = w a² − D z; '
+        'four neighbors), the load minus what the four bars hold up. Collect the bar terms in the matrix D, so R = w a² − D z; '
         'the shape in equilibrium has R = 0, which is the A.15 equation. Now give every knot a fictitious mass m and let the '
         'knots move: m dv/dt = R. The folio updates the velocity first, v ← v + (Δt / m) R, then the position, z ← z + Δt v. '
         'Each mode of the net then oscillates at its own frequency, and the highest one has λ_max = 4 q (1 + cos(π / N)) for an '
@@ -282,7 +280,7 @@ LONGFORM_DATA = {
         'the net had not settled after 3,000 steps. Kinetic damping tracks the total kinetic energy; when it has passed a peak, '
         'the folio\'s version goes back to the position it had when the fastest step began, sets all velocities to zero and starts again. It reached a '
         'largest residual under 1e-9 kN in 231 steps with 30 restores, and its sag field differs from the dense direct solve by '
-        'less than 1e-6 m, a centre sag of 1.974 m (1/15.2 of the span). A constant viscous factor, scanned from 0.01 to 0.99 in '
+        'less than 1e-6 m, a center sag of 1.974 m (1/15.2 of the span). A constant viscous factor, scanned from 0.01 to 0.99 in '
         'steps of 0.01, did better at this step: 0.22 reached the same tolerance in 187 steps. The scan needs the answer in hand to '
         'pick the factor, while kinetic damping needed no tuning, and at Δt = 0.05 s the order flips (357 steps for kinetic damping, '
         '364 for the best viscous factor). Kinetic damping also has a weakness in this implementation: at Δt = 0.12 s it took 196 steps, '
@@ -325,8 +323,8 @@ LONGFORM_DATA = {
         'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations and classifies their intent using deep learning (https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: 10.1162/qss_a_00146.',
     ],
     'svg': (
-        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Section through the centre of the model cable net, and the time-step limit">\n'
-        '            <text x="44" y="24" font-size="10.5" font-weight="600" fill="currentColor">Centre-Line Section of the Relaxed Model Net</text>\n'
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Section through the center of the model cable net, and the time-step limit">\n'
+        '            <text x="44" y="24" font-size="10.5" font-weight="600" fill="currentColor">Center-Line Section of the Relaxed Model Net</text>\n'
         '            <line x1="40" y1="60" x2="340" y2="60" stroke="currentColor" stroke-opacity="0.3"/>\n'
         '            <g id="tp-a16-net" data-base-y="60">\n'
         '              <polyline id="tp-a16-profile" points="40,60 70,83.3 100,99.9 130,110.9 160,117.2 190,119.2 220,117.2 250,110.9 280,99.9 310,83.3 340,60" fill="none" stroke="var(--tp-prussian)" stroke-width="2" vector-effect="non-scaling-stroke"/>\n'
@@ -335,7 +333,7 @@ LONGFORM_DATA = {
         '            <circle cx="340" cy="60" r="4" fill="currentColor"/>\n'
         '            <text id="tp-a16-span-lbl" x="190" y="186" text-anchor="middle" font-size="9" fill="currentColor">L = 30.0 m · q = 10 kN/m · m = 1.00 t · sag 1.974 m</text>\n'
         '            <line x1="376" y1="24" x2="376" y2="192" stroke="currentColor" stroke-opacity="0.2"/>\n'
-        '            <text x="394" y="24" font-size="10.5" font-weight="600" fill="currentColor">Time-Step Limit and Centre Sag</text>\n'
+        '            <text x="394" y="24" font-size="10.5" font-weight="600" fill="currentColor">Time-Step Limit and Center Sag</text>\n'
         '            <rect id="tp-a16-lim-bar" x="420" y="120" width="52" height="48" rx="2" fill="var(--tp-minium)" fill-opacity="0.3" stroke="var(--tp-minium)" stroke-width="1.6"/>\n'
         '            <rect id="tp-a16-sag-bar" x="520" y="120" width="52" height="48" rx="2" fill="var(--tp-prussian)" fill-opacity="0.3" stroke="var(--tp-prussian)" stroke-width="1.6"/>\n'
         '            <line x1="404" y1="146.8" x2="488" y2="146.8" stroke="currentColor" stroke-dasharray="4 3" stroke-opacity="0.7"/>\n'
@@ -343,7 +341,7 @@ LONGFORM_DATA = {
         '            <text id="tp-a16-lim-lbl" x="446" y="112" text-anchor="middle" font-size="9" fill="var(--tp-minium)">0.2264 s</text>\n'
         '            <text id="tp-a16-sag-lbl" x="546" y="112" text-anchor="middle" font-size="9" fill="var(--tp-prussian)">1.974 m</text>\n'
         '            <text x="446" y="182" text-anchor="middle" font-size="8.5" fill="currentColor">Δt_max</text>\n'
-        '            <text x="546" y="182" text-anchor="middle" font-size="8.5" fill="currentColor">Centre sag</text>\n'
+        '            <text x="546" y="182" text-anchor="middle" font-size="8.5" fill="currentColor">Center sag</text>\n'
         '            <text x="44" y="40" font-size="8.5" fill="currentColor">Vertical scale ×3 (drawing capped at twice the reference sag)</text>\n'
         '            <text x="44" y="206" font-size="10" fill="var(--tp-verdigris)">Dynamic Relaxation Model · An Explanation, Not a Design Method</text>\n'
         '          </svg>'
@@ -352,11 +350,11 @@ LONGFORM_DATA = {
 
 PLATE_CAPTION = {
     'alt': (
-        'Diagram-only folio: no photographic plate. The section drawing on this page shows the centre line of the model '
+        'Diagram-only folio: no photographic plate. The section drawing on this page shows the center line of the model '
         'cable net after relaxation, beside the time-step limit.'
     ),
     'caption': (
-        'Folio A.16 has no studio plate. Its figure is the computed centre-line section of the model net, redrawn from the '
+        'Folio A.16 has no studio plate. Its figure is the computed center-line section of the model net, redrawn from the '
         'verifier\'s solve.'
     ),
 }
@@ -365,7 +363,7 @@ DISPATCH = {
     'kicker': 'FORM-FINDING DISPATCH · BARNES 1999 · VEENENDAAL & BLOCK 2012 · SCHEK 1974',
     'headline': 'Let the Net Go, Stop It at Its Fastest, and It Settles Where the Equations Say',
     'body': (
-        'On the 30 m square model net of Folio A.16, kinetic damping reaches the direct solve (centre sag 1.974 m) in 231 steps at '
+        'On the 30 m square model net of Folio A.16, kinetic damping reaches the direct solve (center sag 1.974 m) in 231 steps at '
         'Δt = 0.10 s, below the closed-form limit of 0.2264 s. A tuned viscous factor needed 187 steps. Model values only, '
         'not measurements, and not a design method.'
     ),
@@ -373,7 +371,7 @@ DISPATCH = {
 
 META_3D = (
     'Dynamic Relaxation Time-Step Limit & Settled Net',
-    'X: Force Density q · Z: Fictitious Mass m · Y: Time-Step Limit & Centre Sag',
+    'X: Force Density q · Z: Fictitious Mass m · Y: Time-Step Limit & Center Sag',
 )
 
 ES_TRANSLATION = {
@@ -385,20 +383,20 @@ ES_TRANSLATION = {
         'dejando que la red oscile y quitándole energía hasta que se detiene. El resultado coincide con la solución directa '
         '(flecha central de 1.974 m), y un límite en forma cerrada, 0.2264 s con q = 10 kN/m y m = 1 t, dice qué tan grande puede ser el paso de tiempo.'
     ),
+    'act1_title_es': 'Acto I — Una red que se suelta encuentra su propia forma',
     'why_es': (
-        'Relajar la red se parece a dejar rodar una bola hacia el fondo de un tazón: la bola se pasa, se mece de un lado a otro hasta '
-        'que la fricción gana. Aquí el tazón es la energía almacenada de la red, y como la fricción real tardaría demasiados pasos, '
-        'el método agrega la suya: detiene la bola cada vez que alcanza su máxima velocidad.'
+        'La relajación dinámica avanza nudo por nudo sin invertir una matriz global, cotejada aquí en el caso lineal de A.15 '
+        'junto con su límite explícito de paso de tiempo.'
     ),
     'bridge_es': (
         'Continúa A.15: un método de solución para el mismo modelo lineal, no un método de diseño.'
     ),
     'plain_es': (
-        'Imagina el mismo marco cuadrado con ligas y una canica en cada cruce, pero ahora todas las canicas se sueltan a la vez. '
-        'Se suelta la red, y cada vez que va más rápido, se detiene en seco y se vuelve a soltar. Cada alto quita la energía que la '
-        'mantendría oscilando, y después de unas decenas de altos la red queda quieta. La forma en que queda es la que dieron las '
-        'ecuaciones lineales del Folio A.15. Hay una regla que respetar: si se suelta en pasos demasiado grandes, la imagen se '
-        'desmorona y la red sale volando. Este folio es una explicación de un método, no un método de diseño, y ninguno de sus números debe usarse en una estructura real.'
+        'Imagina el mismo marco cuadrado con ligas y una canica en cada cruce, soltando todas las canicas a la vez. '
+        'Se suelta la red, y cada vez que va más rápido, se detiene en seco y se vuelve a soltar. '
+        'Cada alto quita energía del balanceo y, después de unas decenas de altos, la red queda quieta en la forma del Folio A.15. '
+        'Hay una regla: con pasos demasiado grandes, el cálculo diverge. '
+        'Este folio explica un método, no un método de diseño, y ninguno de sus números debe usarse en una estructura real.'
     ),
     'deep_es': (
         'La relajación dinámica con amortiguamiento cinético es el tema de Barnes (1999), citado aquí solo por su tema; la '
@@ -413,10 +411,10 @@ ES_TRANSLATION = {
         'no un método de diseño, y sus números no deben usarse en una estructura real.'
     ),
  'act1_dropcap_es': 'Sujeta una red de pesca por los bordes, pon un peso en cada nudo y suéltala. La red oscila, se pasa del punto de equilibrio, regresa y, si hay fricción en el aire, se detiene lentamente en la única forma donde cada nudo está en equilibrio. Nadie resolvió nada: la red simplemente siguió moviéndose hasta que ya nada la empujó. La relajación dinámica usa esa imagen para encontrar la forma de una red de cables en una computadora. Este folio lo analiza usando la red modelo del Folio A.15, donde la respuesta ya se conoce a partir de un conjunto de ecuaciones lineales, por lo que se puede verificar cada paso. Es la explicación de un método, no un método de diseño, y ninguno de sus números debe usarse en una estructura real.',
- 'act1_body_es': 'Barnes (1999, DOI 10.1260/0266351991494722) describe procedimientos numéricos basados en el método de relajación dinámica con amortiguamiento cinético para la búsqueda de forma, el análisis y el patrón de fabricación de redes de cables y mallas espaciales; el resumen también menciona que se revisa el desarrollo histórico del método. Veenendaal y Block (2012, DOI 10.1016/j.ijsolstr.2012.08.008) ofrecen una visión general y una comparación de los métodos de búsqueda de forma estructural para redes generales, y Schek (1974, DOI 10.1016/0045-7825(74)90045-0) es el método de densidad de fuerza que utilizó el Folio A.15. Esta ejecución pudo leer el registro del índice y, en el caso de Barnes, el resumen, pero no los textos completos, por lo que el folio cita estos artículos únicamente por su tema. La regla de actualización, la forma en que se restaura el pico, el límite del paso de tiempo y cada número a continuación son propios del folio, redactados desde principios básicos y recalculados por su verificador.',
- 'act1_stakes_es': 'El modelo en esta página es lineal, por lo que una resolución directa es más económica que cualquier relajación a este tamaño, y la página así lo indica. Sus pasos no requieren la inversa de una matriz, y el resumen de Barnes (1999) menciona que los procedimientos permiten no linealidades geométricas y materiales considerables. Este folio muestra solo el caso lineal, porque ahí es donde se puede verificar la respuesta. No dice nada sobre si cables, abrazaderas, mástiles o cimentaciones reales podrían soportar las fuerzas, cómo se estiran los cables o cómo el viento, la nieve o el agua acumulada moverían una red. Esas preguntas corresponden a ingenieros que trabajan con normativas y materiales probados.',
+ 'act1_body_es': 'Barnes (1999, DOI 10.1260/0266351991494722) describe procedimientos de relajación dinámica con amortiguamiento cinético para búsqueda de forma, análisis y patronaje de redes de cables y retículas. Veenendaal y Block (2012, DOI 10.1016/j.ijsolstr.2012.08.008) comparan métodos de búsqueda de forma para redes generales, y Schek (1974, DOI 10.1016/0045-7825(74)90045-0) formuló la densidad de fuerzas usada en A.15. Como solo se leyeron registros de índice y, en el caso de Barnes, el resumen, sin textos completos, estos artículos se citan por su tema. La regla de actualización, la restauración en el pico y el límite temporal son propios del folio. Cada cifra siguiente la recalcula su verificador.',
+ 'act1_stakes_es': 'Como el modelo de esta página es lineal, una solución directa resulta más económica a este tamaño. Sus pasos no invierten matrices, y el resumen de Barnes (1999) señala que sus procedimientos abordan no linealidades geométricas y materiales grandes. Este folio muestra el caso lineal para cotejarlo con A.15; no evalúa resistencia de cables, estiramiento, abrazaderas, mástiles, viento, nieve ni encharcamiento.',
  'pullquote_es': '"Una red que se suelta, y que se detiene cada vez que alcanza su máxima velocidad, se asienta en la misma forma que dan las ecuaciones."',
- 'act2_analogy_es': 'Relajar la red es como lanzar una pelota al fondo de un tazón: la pelota se pasa del centro y oscila de lado a lado hasta que la fricción gana. Aquí, el tazón es la energía almacenada de la red y, como esperar a que la fricción detenga la oscilación puede requerir muchos pasos, el método añade los suyos, deteniendo la pelota cada vez que alcanza su velocidad máxima.',
+ 'act2_analogy_es': 'Relajar la red es como soltar una pelota en un tazón: se pasa del centro y oscila, salvo que el amortiguamiento cinético la frena cada vez que alcanza su rapidez máxima. Dónde termina la analogía: una pelota rueda en un solo cuenco, mientras que esta red acopla muchos nudos cuyo modo más rápido limita el paso sin amortiguar.',
  'act2_plain_primer_es': 'Usa los dos deslizadores para cambiar la red del modelo. El primero ajusta la densidad de fuerza q de 5 a 30 kN/m. El segundo ajusta la masa ficticia m en cada nudo de 0.25 a 4 t. Fíjate en la primera lectura, el límite del paso de tiempo. Una red más rígida (q más grande) reduce el límite, y una masa ficticia más pesada lo aumenta. La segunda lectura compara un paso fijo de 0.10 s con ese límite e indica Estable o Inestable. La tercera lectura es la flecha convergente, la misma que la respuesta de A.15 para esa q, por lo que no cambia cuando modificas m. La cuarta lectura, el conteo de pasos, es texto fijo: se midió únicamente con los valores de referencia. Todos los valores son valores del modelo, no mediciones.',
  'act2_intuition_es': 'Toma la flecha z de los nodos libres, medida hacia abajo. Su fuerza desequilibrada en un nodo es R = w a² − q (4 z − suma de los cuatro vecinos), es decir, la carga menos lo que sostienen las cuatro barras. Agrupa los términos de las barras en la matriz D, de modo que R = w a² − D z; la forma en equilibrio ocurre cuando R = 0, que es la ecuación A.15. Ahora, asigna a cada nodo una masa ficticia m y deja que los nodos se muevan: m dv/dt = R. El folio actualiza primero la velocidad, v ← v + (Δt / m) R, y luego la posición, z ← z + Δt v. Cada modo de la red oscila entonces a su propia frecuencia, y el más alto tiene λ_max = 4 q (1 + cos(π / N)) para una red de bahías de N × N, lo cual es 78.042 kN/m cuando q = 10 kN/m y N = 10. La actualización es estable para la red sin amortiguamiento solo mientras Δt < 2 √(m / λ_max), que es 0.2264 s para m = 1 t. El modo más lento tiene λ_min = 4 q (1 − cos(π / N)) = 1.958 kN/m, por lo que la relación entre los dos, 39.9, es el número de condición de D.',
  'act2_deepening_es': 'En esta red, el verificador relaja desde un inicio plano con m = 1 t y Δt = 0.10 s, que es 0.44 del límite. Sin amortiguamiento, la red no se había estabilizado después de 3,000 pasos. El amortiguamiento cinético rastrea la energía cinética total; cuando esta ha pasado un pico, la versión del folio regresa a la posición que tenía cuando comenzó el paso más rápido, establece todas las velocidades en cero y comienza de nuevo. Alcanzó un residuo máximo inferior a 1e-9 kN en 231 pasos con 30 restauraciones, y su campo de flecha difiere de la solución directa densa por menos de 1e-6 m, con una flecha central de 1.974 m (1/15.2 del claro). Un factor viscoso constante, analizado de 0.01 a 0.99 en pasos de 0.01, funcionó mejor en este paso: 0.22 alcanzó la misma tolerancia en 187 pasos. El análisis requiere tener la respuesta a la mano para elegir el factor, mientras que el amortiguamiento cinético no necesitó sintonización, y con Δt = 0.05 s el orden se invierte (357 pasos para el amortiguamiento cinético, 364 para el mejor factor viscoso). El amortiguamiento cinético también tiene una debilidad en esta implementación: con Δt = 0.12 s tomó 196 pasos, pero con 0.15 s y 0.20 s, ambos por debajo del límite de 0.2264 s, no alcanzó la tolerancia en 5,000 pasos, regresando a la posición guardada más de mil veces. El límite anterior es para la actualización sin amortiguamiento; no garantiza que cada regla de amortiguamiento converja por debajo de él.',

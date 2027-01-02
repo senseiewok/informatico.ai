@@ -28,8 +28,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 from folios.classics import SPECIAL_FEATURES  # noqa: E402  (special features live under a pillar but are not folios)
 
 import build_longform_folios as builder  # noqa: E402
-from folios.seo_copy import BOUNTY_SEO, FOLIO_SEO, HUB_SEO, PILLAR_SEO  # noqa: E402
+from folios.essays import ESSAYS  # noqa: E402
+from folios.seo_copy import BOUNTY_SEO, FOLIO_SEO, HUB_SEO, PILLAR_SEO, TOOLCHAIN_SEO  # noqa: E402
 from folios.city_tools import CITY_TOOLS  # noqa: E402  (each city tool adds one page per language)
+from folios.timegravity import PAGES as TG_PAGES  # noqa: E402
 
 SITE = "https://informatico.ai/"
 PILLARS = ("engineering", "architecture", "physics", "math")
@@ -121,11 +123,21 @@ def url_to_file(url: str) -> Path | None:
 class SeoCopyBudgets(unittest.TestCase):
     def test_every_essay_has_hand_written_copy_in_both_languages(self):
         slugs = {d.name for p in PILLARS for d in (RESEARCH / p).iterdir() if d.is_dir() and d.name not in SPECIAL_FEATURES}
-        self.assertEqual(len(slugs), 68)  # +E.18 (2026-12-23); +A.18 (2026-12-20); +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
+        self.assertEqual(len(slugs), 69)  # +fool-our-checker, +A.19 (2026-12-24); +E.18 (2026-12-23); +A.18 (2026-12-20); +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
         self.assertEqual(set(FOLIO_SEO), slugs)
 
     def test_titles_and_descriptions_are_whole_and_within_budget(self):
-        rows = [(k, *v) for k, v in FOLIO_SEO.items()] + [(k, *v) for k, v in BOUNTY_SEO.items()]
+        toolchain_slugs = {
+            d.name
+            for d in (RESEARCH / "toolchain").iterdir()
+            if d.is_dir() and re.match(r"^x\d+$", d.name)
+        }
+        self.assertEqual(set(TOOLCHAIN_SEO), toolchain_slugs)
+        rows = (
+            [(k, *v) for k, v in FOLIO_SEO.items()]
+            + [(k, *v) for k, v in BOUNTY_SEO.items()]
+            + [(k, *v) for k, v in TOOLCHAIN_SEO.items()]
+        )
         for slug, t_en, d_en, t_es, d_es in rows:
             for t in (t_en, t_es):
                 self.assertLessEqual(len(t), 53, f"{slug}: {t!r}")
@@ -140,24 +152,58 @@ class SeoCopyBudgets(unittest.TestCase):
                 self.assertNotIn(last, DANGLING, f"{slug}: ends on a dangling word: {d!r}")
         for key in ("en", "es"):
             i = 0 if key == "en" else 2
-            titles = [v[i] for v in FOLIO_SEO.values()] + [v[i] for v in BOUNTY_SEO.values()]
-            descs = [v[i + 1] for v in FOLIO_SEO.values()] + [v[i + 1] for v in BOUNTY_SEO.values()]
-            self.assertEqual(len(set(titles)), 74, f"duplicate {key} title")  # +E.18 (2026-12-23); +A.18 (2026-12-20); +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29)
-            self.assertEqual(len(set(descs)), 74, f"duplicate {key} description")  # +E.18 (2026-12-23); +A.18 (2026-12-20); +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29)
+            titles = (
+                [v[i] for v in FOLIO_SEO.values()]
+                + [v[i] for v in BOUNTY_SEO.values()]
+                + [v[i] for v in TOOLCHAIN_SEO.values()]
+            )
+            descs = (
+                [v[i + 1] for v in FOLIO_SEO.values()]
+                + [v[i + 1] for v in BOUNTY_SEO.values()]
+                + [v[i + 1] for v in TOOLCHAIN_SEO.values()]
+            )
+            self.assertEqual(len(set(titles)), 83, f"duplicate {key} title")
+            self.assertEqual(len(set(descs)), 83, f"duplicate {key} description")
         for p, (t_en, d_en, t_es, d_es) in PILLAR_SEO.items():
             for t in (t_en, t_es):
                 self.assertTrue(20 <= len(t) <= 70, f"{p}: {t!r}")
             for d in (d_en, d_es):
                 self.assertTrue(110 <= len(d) <= 158 and d.endswith("."), f"{p}: {d!r}")
-        t_en, d_en, t_es, d_es = (x.replace("{total}", "58") for x in HUB_SEO)  # +M.16 (2026-11-24)
+                self.assertIsNone(FORMULA.search(d), f"{p}: formula in description: {d!r}")
+                self.assertNotIn("medical", d.lower())
+                self.assertNotIn("médic", d.lower())
+                last = re.findall(r"[\wÀ-ÿ]+", d)[-1].lower()
+                self.assertNotIn(last, DANGLING, f"{p}: ends on a dangling word: {d!r}")
+        t_en, d_en, t_es, d_es = (x.replace("{total}", str(len(FOLIO_SEO))) for x in HUB_SEO)
         self.assertTrue(20 <= len(t_en) <= 70 and 20 <= len(t_es) <= 70)
         self.assertTrue(110 <= len(d_en) <= 158 and 110 <= len(d_es) <= 158)
+        for d in (d_en, d_es):
+            self.assertTrue(d.endswith("."), d)
+            self.assertIsNone(FORMULA.search(d), d)
+            self.assertNotIn("medical", d.lower())
+            self.assertNotIn("médic", d.lower())
+            last = re.findall(r"[\wÀ-ÿ]+", d)[-1].lower()
+            self.assertNotIn(last, DANGLING, d)
+
+        # Keep PILLAR_SEO collection count words aligned with live registries
+        self.assertEqual(len(ESSAYS), 25)
+        self.assertIn("Twenty-five ", PILLAR_SEO["essays"][1])
+        self.assertIn("Veinticinco ", PILLAR_SEO["essays"][3])
+        self.assertEqual(len(TG_PAGES), 14)
+        self.assertIn("Fourteen Pages", PILLAR_SEO["timegravity"][0])
+        self.assertIn("14 Páginas", PILLAR_SEO["timegravity"][2])
+        self.assertEqual(len(TOOLCHAIN_SEO), 8)
+        self.assertIn("Eight ", PILLAR_SEO["toolchain"][1])
+        self.assertIn("Ocho ", PILLAR_SEO["toolchain"][3])
+        self.assertEqual(len(BOUNTY_SEO), 6)
+        self.assertIn("Six ", PILLAR_SEO["bounties"][1])
+        self.assertIn("Seis ", PILLAR_SEO["bounties"][3])
 
 
 class BuiltPages(unittest.TestCase):
     def test_45_pages_each_have_a_spanish_twin_with_reciprocal_hreflang(self):
         listed = pages()
-        self.assertEqual(len(listed), 84)  # +E.18 (2026-12-23); +A.18 (2026-12-20); +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +3 special features moved under their pillar (2026-11-29); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
+        self.assertEqual(len(listed), 85)  # +fool-our-checker, +A.19 (2026-12-24); +E.18 (2026-12-23); +A.18 (2026-12-20); +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +3 special features moved under their pillar (2026-11-29); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
         for path, en_file, es_file in listed:
             self.assertTrue(es_file.is_file(), f"missing Spanish twin of /{path}")
             en, es = parse(en_file), parse(es_file)
@@ -185,7 +231,7 @@ class BuiltPages(unittest.TestCase):
             self.assertIn('data-es="Ingeniería">Ingeniería</a>', es_html, path)
             self.assertIn('id="tp-lang-toggle" class="tp-tool-btn" type="button" aria-pressed="true" aria-label="EN — Read in English" title="English">EN</button>', es_html, path)
             if path.count("/") == 2 and path.split("/")[1] not in SPECIAL_FEATURES:  # folio-only interface parts
-                self.assertIn('data-es="Por qué importa">Por qué importa</span>', es_html, path)
+                self.assertIn('data-es="En palabras sencillas">En palabras sencillas</span>', es_html, path)
                 self.assertIn('data-es="I · Historia">I · Historia</a>', es_html, path)
                 if (es_file.parents[3] / "plates" / f"{es_file.parent.name}.jpg").is_file():  # A.15 has no plate (2026-11-28)
                     self.assertIn('data-es="Sobre esta ilustración">Sobre esta ilustración</summary>', es_html, path)
@@ -210,6 +256,29 @@ class BuiltPages(unittest.TestCase):
             self.assertEqual(en.meta["description"], d_en)
             self.assertEqual(es.title, f"{t_es} | Informatico.ai")
             self.assertEqual(es.meta["description"], d_es)
+        for slug, (t_en, d_en, t_es, d_es) in TOOLCHAIN_SEO.items():
+            en = parse(RESEARCH / "toolchain" / slug / "index.html")
+            es = parse(RESEARCH / "es-mx" / "toolchain" / slug / "index.html")
+            self.assertEqual(en.title, f"{t_en} | Informatico.ai")
+            self.assertEqual(en.meta["description"], d_en)
+            self.assertEqual(es.title, f"{t_es} | Informatico.ai")
+            self.assertEqual(es.meta["description"], d_es)
+        for p, (t_en, d_en, t_es, d_es) in PILLAR_SEO.items():
+            en = parse(RESEARCH / p / "index.html")
+            es = parse(RESEARCH / "es-mx" / p / "index.html")
+            self.assertEqual(en.title, t_en, p)
+            self.assertEqual(es.title, t_es, p)
+            if p != "timegravity":  # timegravity hub uses TG_PAGES[0]["seo"] description
+                self.assertEqual(en.meta["description"], d_en, p)
+                self.assertEqual(es.meta["description"], d_es, p)
+        hub_t_en, hub_d_en, hub_t_es, hub_d_es = (
+            x.replace("{total}", str(len(FOLIO_SEO))) for x in HUB_SEO
+        )
+        hub_en, hub_es = parse(RESEARCH / "index.html"), parse(RESEARCH / "es-mx" / "index.html")
+        self.assertEqual(hub_en.title, hub_t_en)
+        self.assertEqual(hub_en.meta["description"], hub_d_en)
+        self.assertEqual(hub_es.title, hub_t_es)
+        self.assertEqual(hub_es.meta["description"], hub_d_es)
 
     def test_json_ld_names_author_dates_image_language_and_breadcrumbs(self):
         for path, en_file, es_file in pages():
@@ -280,14 +349,19 @@ class SiteFiles(unittest.TestCase):
     def test_sitemap_lists_both_languages_with_alternates_and_real_dates(self):
         xml = (RESEARCH / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>([^<]+)</loc>", xml)
-        self.assertEqual(len(locs), 260 + 2 * len(CITY_TOOLS))  # +E.18 (2026-12-23); +2: /essays/buckling-imperfection-snap-through-sieve/ (2026-12-23); +2: /essays/how-to-trust-this/ (2026-12-22); +2: /essays/impedance-quarter-wave-bragg-sieve/ (2026-12-22); +2: /architecture/a18/ (2026-12-20); +2: /essays/damping-paradox-resonance-sieve/ (2026-12-19); +2: /essays/diffusive-lag-penetration-sieve/ (2026-12-18); +2: /physics/p13/ (2026-12-08); +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/, +2: /essays/porosity-throat-conductance-sieve/, +2: /math/m18/ (2026-12-01); +2: /essays/embedding-winding-steric-sieve/, +2: /engineering/e17/ (2026-11-30)
-        self.assertEqual(len(set(locs)), 260 + 2 * len(CITY_TOOLS))  # +E.18 (2026-12-23); +2: /essays/buckling-imperfection-snap-through-sieve/ (2026-12-23); +2: /essays/how-to-trust-this/ (2026-12-22); +2: /essays/impedance-quarter-wave-bragg-sieve/ (2026-12-22); +2: /architecture/a18/ (2026-12-20); +2: /essays/damping-paradox-resonance-sieve/ (2026-12-19); +2: /essays/diffusive-lag-penetration-sieve/ (2026-12-18); +2: /physics/p13/ (2026-12-08); +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/ (2026-12-01)
-        self.assertEqual(sum("/es-mx/" in u for u in locs), 130 + len(CITY_TOOLS))
+        self.assertEqual(len(locs), 288 + 2 * len(CITY_TOOLS))  # +2: S.03 relativistic-starflight-starbow-metric-shells (2027-01-01); +ES.25 (2027-01-01); +2: S.02 lunar-base-oxygen-vaults-mobility (2027-01-01); +4: /space/ & radiation-collapse-spiral-ladder (2027-01-01); +ES.24 (2026-12-26); +2: /latest/ in both languages; +ES.23 (2026-12-25); +fool-our-checker (2026-12-25); +2: /essays/satellite-that-never-set/ (2026-12-24); +2: /essays/bigger-cooler-cools-less/ (2026-12-24); +A.19 (2026-12-24); +E.18 (2026-12-23); +2: /essays/buckling-imperfection-snap-through-sieve/ (2026-12-23); +2: /essays/how-to-trust-this/ (2026-12-22); +2: /essays/impedance-quarter-wave-bragg-sieve/ (2026-12-22); +2: /architecture/a18/ (2026-12-20); +2: /essays/damping-paradox-resonance-sieve/ (2026-12-19); +2: /essays/diffusive-lag-penetration-sieve/ (2026-12-18); +2: /physics/p13/ (2026-12-08); +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/, +2: /essays/porosity-throat-conductance-sieve/, +2: /math/m18/ (2026-12-01); +2: /essays/embedding-winding-steric-sieve/, +2: /engineering/e17/ (2026-11-30)
+        self.assertEqual(len(set(locs)), 288 + 2 * len(CITY_TOOLS))  # +2: S.03 relativistic-starflight-starbow-metric-shells (2027-01-01); +ES.25 (2027-01-01); +2: S.02 lunar-base-oxygen-vaults-mobility (2027-01-01); +4: /space/ & radiation-collapse-spiral-ladder (2027-01-01); +ES.24 (2026-12-26); +2: /latest/ in both languages; +ES.23 (2026-12-25); +fool-our-checker (2026-12-25); +2: /essays/satellite-that-never-set/ (2026-12-24); +2: /essays/bigger-cooler-cools-less/ (2026-12-24); +A.19 (2026-12-24); +E.18 (2026-12-23); +2: /essays/buckling-imperfection-snap-through-sieve/ (2026-12-23); +2: /essays/how-to-trust-this/ (2026-12-22); +2: /essays/impedance-quarter-wave-bragg-sieve/ (2026-12-22); +2: /architecture/a18/ (2026-12-20); +2: /essays/damping-paradox-resonance-sieve/ (2026-12-19); +2: /essays/diffusive-lag-penetration-sieve/ (2026-12-18); +2: /physics/p13/ (2026-12-08); +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/ (2026-12-01)
+        self.assertEqual(sum("/es-mx/" in u for u in locs), 144 + len(CITY_TOOLS))
         self.assertNotIn("lang=es", xml)
         for loc in locs:
             self.assertIsNotNone(url_to_file(loc))
             self.assertTrue(url_to_file(loc).is_file(), loc)
-        self.assertEqual(xml.count('hreflang="es-MX"'), 260 + 2 * len(CITY_TOOLS))
+        self.assertEqual(xml.count('hreflang="es-MX"'), 288 + 2 * len(CITY_TOOLS))
+        self.assertEqual(xml.count('hreflang="en"'), 288 + 2 * len(CITY_TOOLS))
+        self.assertEqual(xml.count('hreflang="x-default"'), 288 + 2 * len(CITY_TOOLS))
+        en_locs = {u for u in locs if "/es-mx/" not in u}
+        es_locs = {u for u in locs if "/es-mx/" in u}
+        self.assertEqual({SITE + "es-mx/" + u.removeprefix(SITE) for u in en_locs}, es_locs)
         dates = set(re.findall(r"<lastmod>([^<]+)</lastmod>", xml))
         for d in dates:
             self.assertRegex(d, r"^\d{4}-\d{2}-\d{2}$")
@@ -296,7 +370,13 @@ class SiteFiles(unittest.TestCase):
         text = (RESEARCH / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# Informatico.ai\n"))
         urls = re.findall(r"\]\((https://informatico\.ai/[^)]*)\)", text)
-        self.assertEqual(len(urls), 129 + len(CITY_TOOLS))  # +E.18 (2026-12-23); +1: /essays/buckling-imperfection-snap-through-sieve/ (2026-12-23); +1: /essays/how-to-trust-this/ (2026-12-22); +1: /essays/impedance-quarter-wave-bragg-sieve/ (2026-12-22); +1: /architecture/a18/ (2026-12-20); +1: /essays/damping-paradox-resonance-sieve/ (2026-12-19); +1: /essays/diffusive-lag-penetration-sieve/ (2026-12-18); +1: /physics/p13/ (2026-12-08); +1: /atlas/, +1: /architecture/a17/, +1: /math/m19/, +1: /essays/porosity-throat-conductance-sieve/, +1: /math/m18/ (2026-12-01); +1: /essays/embedding-winding-steric-sieve/, +1: /engineering/e17/ (2026-11-30)
+        self.assertEqual(len(urls), 143 + len(CITY_TOOLS))  # +1: S.03 relativistic-starflight-starbow-metric-shells (2027-01-01); +ES.25 (2027-01-01); +1: S.02 lunar-base-oxygen-vaults-mobility (2027-01-01); +2: /space/ & radiation-collapse-spiral-ladder (2027-01-01); +ES.24 (2026-12-26); +1: /latest/; +ES.23 (2026-12-25); +fool-our-checker (2026-12-25); +1: /essays/satellite-that-never-set/ (2026-12-24); +1: /essays/bigger-cooler-cools-less/ (2026-12-24); +A.19 (2026-12-24); +E.18 (2026-12-23); +1: /essays/buckling-imperfection-snap-through-sieve/ (2026-12-23); +1: /essays/how-to-trust-this/ (2026-12-22); +1: /essays/impedance-quarter-wave-bragg-sieve/ (2026-12-22); +1: /architecture/a18/ (2026-12-20); +1: /essays/damping-paradox-resonance-sieve/ (2026-12-19); +1: /essays/diffusive-lag-penetration-sieve/ (2026-12-18); +1: /physics/p13/ (2026-12-08); +1: /atlas/, +1: /architecture/a17/, +1: /math/m19/, +1: /essays/porosity-throat-conductance-sieve/, +1: /math/m18/ (2026-12-01); +1: /essays/embedding-winding-steric-sieve/, +1: /engineering/e17/ (2026-11-30)
+        self.assertEqual(len(set(urls)), len(urls))
+        self.assertTrue(all("/es-mx/" not in u for u in urls))
+        xml = (RESEARCH / "sitemap.xml").read_text(encoding="utf-8")
+        en_locs = {u for u in re.findall(r"<loc>([^<]+)</loc>", xml) if "/es-mx/" not in u}
+        self.assertEqual(set(urls), en_locs - {SITE})
+        self.assertIn(FOLIO_SEO["e09"][1], text)
         for u in urls:
             self.assertTrue(url_to_file(u).is_file(), u)
 
@@ -528,6 +608,12 @@ class SiteFiles(unittest.TestCase):
         ):
             self.assertIn(required, css, f"Missing {required} in src/informatico.css")
             self.assertIn(required, bundle, f"Missing {required} in tools/folios/css_bundle.py")
+
+    def test_about_page_labels_informatico_as_american_lab(self):
+        about_en = (RESEARCH / "about" / "index.html").read_text(encoding="utf-8")
+        about_es = (RESEARCH / "es-mx" / "about" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("independent American open-source", about_en)
+        self.assertIn("laboratorio estadounidense independiente", about_es)
 
 
 if __name__ == "__main__":

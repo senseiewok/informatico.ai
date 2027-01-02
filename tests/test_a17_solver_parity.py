@@ -104,11 +104,30 @@ class A17ElasticGridshellParityTests(unittest.TestCase):
         self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
         self.assertEqual(json.loads(ok.stdout)["status"], "PASS")
 
+        defect_cases = (
+            (["--planted-defect"], "17.88 MPa"),
+            (["--planted-defect=crown-only-forming"], "17.88 MPa"),
+            (["--planted-defect", "unlocked-slip"], "5.30"),
+            (["--planted-defect=rigid-steiner-lock"], "0.7343"),
+            (["--planted-defect=unlocked-slip"], "5.30"),
+        )
+        for flag, expected_msg in defect_cases:
+            bad = subprocess.run(
+                [sys.executable, "-X", "utf8", str(VERIFIER), *flag],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=30,
+            )
+            self.assertNotEqual(bad.returncode, 0, flag)
+            payload = json.loads(bad.stdout)
+            self.assertEqual(payload["status"], "FAIL", flag)
+            self.assertTrue(
+                any(expected_msg in f for f in payload.get("failures", [])),
+                f"{flag}: expected {expected_msg!r} in {payload!r}",
+            )
+
         for flag in (
-            ["--planted-defect"],
-            ["--planted-defect", "unlocked-slip"],
-            ["--planted-defect=rigid-steiner-lock"],
-            ["--planted-defect=unlocked-slip"],
             ["--planted-defect="],
             ["--planted-defect=unknown-mode"],
             ["--unknown-flag"],
@@ -121,7 +140,9 @@ class A17ElasticGridshellParityTests(unittest.TestCase):
                 timeout=30,
             )
             self.assertNotEqual(bad.returncode, 0, flag)
-            self.assertEqual(json.loads(bad.stdout)["status"], "FAIL", flag)
+            payload = json.loads(bad.stdout)
+            self.assertEqual(payload["status"], "FAIL", flag)
+            self.assertIn("error", payload, flag)
 
     def test_walkthrough_experiments_and_near_threshold_readouts(self) -> None:
         wt = a17.LONGFORM_DATA["walkthrough"]

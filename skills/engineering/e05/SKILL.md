@@ -28,8 +28,13 @@ A plain-text companion to the essay at https://informatico.ai/engineering/e05/ (
 - **Consolidation Ratio r_u (Assumed)**: `0.22 (σ'_v = 156 kPa)`
 - **Illustrative Model Check**: `MODEL FS ≥ 2.0 · ILLUSTRATIVE, NOT A SITE DESIGN`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/engineering/e05/verify_e05_terzaghi_consolidation.py
+python skills/engineering/e05/verify_e05_terzaghi_consolidation.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.1061/(ASCE)GT.1943-5606.0000073 (Scite report: https://scite.ai/reports/10.1061/(ASCE)GT.1943-5606.0000073)

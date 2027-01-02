@@ -60,15 +60,15 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "e08": (
         "EPB Tunnel Boring Machines and Settlement Troughs",
-        "How the Peck–Mair Gaussian settlement trough describes ground movement above city tunnels, and how a graph network twin of the subsurface might be tried.",
+        "How the Peck–Mair Gaussian settlement trough models ground movement above city tunnels, with a graph-twin proposal; an explanation, not a design method.",
         "Tuneladoras EPB y Cubetas de Asentamiento",
-        "Cómo la cubeta gaussiana de Peck y Mair describe el movimiento del suelo sobre túneles urbanos, y cómo podría probarse un gemelo con redes de grafos.",
+        "Cómo la cubeta gaussiana de Peck y Mair modela el asentamiento sobre túneles urbanos y una propuesta con redes de grafos; explicación, no método de diseño.",
     ),
     "e09": (
         "Self-Healing Concrete: Bacterial and Crystalline",
-        "How Bacillus pseudofirmus spores and crystalline admixtures can seal microcracks with calcium carbonate, in an illustrative model with coda-wave monitoring.",
+        "How Bacillus spores (via calcite) and crystalline admixtures may seal concrete microcracks; an explanation, not a design method.",
         "Concreto Autocurativo Bacteriano y Cristalino",
-        "Cómo las esporas de Bacillus pseudofirmus y los aditivos cristalinos pueden sellar microfisuras con carbonato de calcio, en un modelo ilustrativo.",
+        "Cómo esporas de Bacillus (con calcita) y aditivos cristalinos pueden sellar microfisuras en concreto; explicación, no método de diseño.",
     ),
     "e10": (
         "3D Concrete Printing: Extrusion and Buildability",
@@ -233,6 +233,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Calles de Patio Encaladas vs. Avenidas Vítreas",
         "Cómo la proporción del cañón urbano, los muros mates, el rebote espejo y la visión de cielo rigen el calor radiante; explicación, no método de diseño.",
     ),
+    "a19": (
+        "Woven Bamboo and Timber Wind Joints and Ductile Fuses",
+        "How woven lashings and slender pins flex in wind gusts before hollow bamboo culms split, in a simplified frame model; explanation, not a design method.",
+        "Juntas Tejidas de Bambú y Madera ante el Viento",
+        "Cómo los amarres tejidos y pasadores esbeltos ceden ante ráfagas antes de rajar el bambú hueco, en un modelo de marco; explicación, no método de diseño.",
+    ),
     # ---- Pillar III: Physics
     "p01": (
         "Fluctuation–Dissipation and Allosteric Gating Energy",
@@ -254,15 +260,15 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "p04": (
         "Electrokinetics of Airway Surface Hydration",
-        "How Nernst–Planck electrodiffusion, Donnan swelling pressure and liquid flux across the epithelium enter a model of airway surface hydration.",
+        "How ideal Donnan osmotic pressure, semi-dilute brush scaling and solute flux enter a teaching model of airway surface hydration.",
         "Electrocinética de la Hidratación de Vías Aéreas",
-        "Cómo la electrodifusión de Nernst–Planck, la presión de Donnan y el flujo líquido transepitelial entran en un modelo de la hidratación de las vías aéreas.",
+        "Cómo la presión osmótica de Donnan, el cepillo periciliar y el flujo de soluto entran en un modelo educativo de hidratación bronquial.",
     ),
     "p05": (
         "Quantum Tunneling: WKB Barrier Penetration",
-        "How Gamow's WKB tunneling integral, Marcus reorganization energy and kinetic isotope effects bear on the chemistry of adenine base editing.",
+        "How Gamow's WKB barrier integral, Bell's parabolic tunneling factor, and Marcus reorganization frame hydrogen and deuterium transfer.",
         "Tunelamiento Cuántico: Barreras WKB",
-        "Cómo la integral WKB de Gamow, la energía de reorganización de Marcus y los efectos isotópicos cinéticos se relacionan con la edición de bases de adenina.",
+        "Cómo la integral WKB de Gamow, el factor parabólico de Bell y la reorganización de Marcus enmarcan la transferencia de hidrógeno y deuterio.",
     ),
     "p06": (
         "de Gennes Polymer Reptation in Entangled Gels",
@@ -431,17 +437,29 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
 
 # pillar -> (title_en, description_en, title_es, description_es); titles are complete (brand included).
 PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
+    "latest": (
+        "Latest Essays, Newest First | Informatico.ai",
+        "Every essay in the order it was published, newest first, across engineering, architecture, physics and mathematics, in English and Spanish.",
+        "Lo nuevo: ensayos recientes | Informatico.ai",
+        "Todos los ensayos en el orden en que se publicaron, del más nuevo al más antiguo: ingeniería, arquitectura, física y matemáticas.",
+    ),
+    "specials": (
+        "Specials: Cars, a Basilica and Time | Informatico.ai",
+        "Features built one at a time: the Sagrada Família, the Golf GTI, the MINI JCW and a step-by-step series on time and gravity, each with live models.",
+        "Especiales: autos, una basílica y el tiempo | Informatico.ai",
+        "Páginas hechas una por una: la Sagrada Família, el Golf GTI, el MINI JCW y una serie paso a paso sobre tiempo y gravedad, con modelos interactivos.",
+    ),
     "engineering": (
         "Civil Engineering & Construction Essays | Informatico.ai",
-        "Fourteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.",
+        "Eighteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.",
         "Ensayos de Ingeniería Civil y Construcción | Informatico.ai",
-        "Catorce ensayos interactivos de ingeniería civil y construcción: bombeo e impresión 3D de concreto, puentes, tuneladoras, concreto y geomecánica.",
+        "Dieciocho ensayos interactivos de ingeniería civil y construcción: bombeo e impresión 3D de concreto, puentes, tuneladoras y geomecánica.",
     ),
     "architecture": (
         "Architecture Essays: Vaults, Color & Facades | Informatico.ai",
-        "Seventeen interactive essays on architecture: stone vaults, timber gridshells, thin concrete shells, Barragán's color and radiative sky-cooling roofs.",
+        "Nineteen interactive essays on architecture: stone vaults, timber gridshells, thin concrete shells, Barragán's color and radiative sky-cooling roofs.",
         "Ensayos de Arquitectura: Bóvedas, Color y Fachadas | Informatico.ai",
-        "Diecisiete ensayos interactivos de arquitectura: bóvedas de piedra, retículas, cascarones delgados, color de Barragán y techos de enfriamiento pasivo.",
+        "Diecinueve ensayos interactivos de arquitectura: bóvedas de piedra, retículas, cascarones delgados, color de Barragán y techos de enfriamiento pasivo.",
     ),
     "physics": (
         "Physics Essays: F1 Aero, Color & Waves | Informatico.ai",
@@ -469,26 +487,32 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     # Time & Gravity hub (/timegravity/): the track pages' own copy lives in tools/folios/timegravity/<slug>.py ("seo").
     "timegravity": (
-        "Time & Gravity · Thirteen Pages on an Open Problem | Informatico.ai",
+        "Time & Gravity · Fourteen Pages on an Open Problem | Informatico.ai",
         "A reading track from the measured slope in the rate of time to the open problem of time in quantum gravity, with instruments, verifiers and a ledger.",
-        "Tiempo y Gravedad · Un Problema Abierto en 13 Páginas | Informatico.ai",
+        "Tiempo y Gravedad · Un Problema Abierto en 14 Páginas | Informatico.ai",
         "Una serie que va de la pendiente medida en el ritmo del tiempo al problema abierto del tiempo en la gravedad cuántica, con instrumentos y verificadores.",
     ),
     "about": (
         "About Informatico & the Verification Engine | Informatico.ai",
-        "How an independent open-source lab builds interactive engineering essays and checks their model values by script, in the open.",
+        "How an independent American open-source lab builds interactive engineering essays and checks their model values by script, in the open.",
         "Acerca de Informatico y el Motor de Verificación | Informatico.ai",
-        "Cómo un laboratorio independiente de código abierto crea ensayos interactivos y comprueba sus valores de modelo con scripts, en público.",
+        "Cómo un laboratorio estadounidense independiente de código abierto crea ensayos interactivos y comprueba sus valores de modelo con scripts, en público.",
     ),
     "essays": (
-        "Cross-Scale Essays · Shared Laws & Verification | Informatico.ai",
-        "Nineteen long-form essays where quantum decoherence, formal verification, buckling, waves and transport connect clocks, stone and living matter.",
+        "Essays Across Scales · Shared Laws & Verification | Informatico.ai",
+        "Twenty-five long-form essays where quantum decoherence, formal proofs, buckling, fracture, capillarity and waves connect clocks, stone and living matter.",
         "Ensayos entre Escalas · Leyes y Verificación | Informatico.ai",
-        "Diecinueve ensayos donde decoherencia cuántica, verificación formal, pandeo, ondas y transporte conectan relojes, piedra y materia viva.",
+        "Veinticinco ensayos donde decoherencia cuántica, pruebas formales, pandeo, fractura, capilaridad y ondas conectan relojes, piedra y materia viva.",
+    ),
+    "space": (
+        "Space & Cosmos: Orbits, Horizons & Collapse | Informatico.ai",
+        "Explore orbits, planetary air, relativistic clocks, gravitational-wave horizons and radiation collapse models with live interactive tools and checks.",
+        "Espacio y Cosmos: Órbitas y Colapso | Informatico.ai",
+        "Explora órbitas, atmósferas planetarias, relojes relativistas, horizontes y modelos de colapso de radiación con herramientas interactivas abiertas.",
     ),
 }
 
-# Dedicated Tech & Tools · The Toolbox Folios (x01..x07) under /toolchain/<slug>/ and /es-mx/toolchain/<slug>/
+# Dedicated Tech & Tools · The Toolbox Folios (x01..x08) under /toolchain/<slug>/ and /es-mx/toolchain/<slug>/
 TOOLCHAIN_SEO: dict[str, tuple[str, str, str, str]] = {
     "x01": (
         "Zero-Build WebGL2 GLB Viewer and Manifold Validator",
@@ -562,15 +586,15 @@ BOUNTY_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "b04": (
         "Zero-Rebar Vaults and Sky-Cooling: Prize Context",
-        "How Maxwell polyhedral graphic statics in COMPAS and 8–13 μm sky-cooling roofs model zero-rebar vaults; model values only, not a prize entry.",
+        "How Rankine and Maxwell’s polyhedral statics in COMPAS and 8–13 μm sky-cooling roofs model zero-rebar vaults; model values only, not a prize entry.",
         "Bóvedas sin Acero y Enfriamiento: Contexto de Premios",
         "Una explicación de la estática gráfica poliédrica en COMPAS y cubiertas de enfriamiento de 8–13 μm para bóvedas sin acero; solo valores de modelo.",
     ),
     "b05": (
         "PySR Symbolic Regression and PySINDy PDE Discovery",
-        "How PySINDy sparse thresholding, Dedalus spectral solvers and PySR symbolic regression recover the viscous Burgers equation from noisy data in an example.",
+        "How thresholded least-squares pruning and description-length scoring pick viscous Burgers terms on synthetic weights; not a prize entry.",
         "Regresión Simbólica PySR y Descubrimiento PySINDy",
-        "Cómo la poda dispersa de PySINDy, los solucionadores Dedalus y la regresión simbólica PySR recuperan la ecuación de Burgers viscosa desde datos ruidosos.",
+        "Cómo la poda por mínimos cuadrados y la longitud de descripción eligen términos de Burgers en pesos sintéticos; sin participar en premios.",
     ),
     "b06": (
         "PhysLean Gauge Anomaly & ITensors.jl Entanglement",

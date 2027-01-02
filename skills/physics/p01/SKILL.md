@@ -1,6 +1,6 @@
 ---
 name: keizer-fluctuation-dissipation
-description: AI-agnostic physical skill for non-equilibrium chemical reaction-diffusion fluctuation covariance, Harada-Sasa dissipation, and Hill cycle diagrams.
+description: AI-agnostic physics skill for the 3-state, 2-cycle Hill–Keizer–Seifert non-equilibrium gating model, Lyapunov covariance, and Barato–Seifert TUR bound.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
@@ -12,27 +12,33 @@ A plain-text companion to the essay at https://informatico.ai/physics/p01/ (`P.0
 `σ_ij = −k_B (∂²S / ∂α_i ∂α_j)⁻¹ · A_r = k_B T ln(v_r⁺ / v_r⁻)`
 
 ## Rules the essay derives
-1. Evaluate covariance sigma_ij from second entropy derivatives and linear stability matrix M.
-2. Enforce positive coupling efficiency >= 0.75 for functional cyclic transport.
-3. Check dissipation-fluctuation ratio <= 2.0 to exclude kinetic traps.
+1. Enforce local detailed balance on every edge so productive and slip cycles share cycle affinity A_ATP / (k_B T) and vanish identically at A_ATP = 0.
+2. Solve M*Sigma + Sigma*M^T + Gamma = 0 for the 2x2 Keizer covariance and check Q_23 = (M*Sigma - Sigma*M^T)_23 = -J_prod as the broken-detailed-balance witness.
+3. Track coupling efficiency eta_c = J_prod / (J_prod + J_slip), dissipation ratio R_df = 1 / eta_c, and Q_TUR >= 2; label all outputs as illustrative teaching-model values, not medical advice.
 
 ## How it works, in four stages
-- Stage 1 (Uncoupled Kinetic Trap, G551D): Gating cross-covariance sigma_ATP,Cl ≈ 0.05 fails to transmit chemical affinity into pore dilation.
-- Stage 2 (Fluctuation-Dissipation Coupling): Keizer matrix d sigma/dt = M sigma + sigma M^T + Gamma matches forward and backward reaction fluxes.
-- Stage 3 (Potentiator Rescue, Model): In the kernel, a potentiator such as ivacaftor lowers activation barrier Delta G^‡ and restores the modelled coupling efficiency to 0.84.
-- Stage 4 (Stationary NESS Cycle): Bounded dissipation-fluctuation ratio (1.12 <= 2.0) maintains stable open-state chloride conduction.
+- Stage 1 (Equilibrium vs. Driven Cycle): At A_ATP = 0, detailed balance forces zero net current (J_prod = 0) and zero dissipation (Σ̇ = 0), with equilibrium open fraction P_O^eq = 0.041 at V_m = −30 mV.
+- Stage 2 (Keizer Covariance & Circulation): Solving M Σ + Σ M^T + Γ = 0 gives a positive-definite covariance Σ, while antisymmetric circulation Q_23 = −J_prod measures broken detailed balance.
+- Stage 3 (Uncoupled Trap vs. Rescued Hinge): Lowering the pore-opening hinge rate k_b^0 from 20 to 0.04 s⁻¹ collapses modeled coupling η_c to 0.096 (R_df = 10.463); restoring k_b^0 to 11 s⁻¹ lifts η_c back to 0.869.
+- Stage 4 (Stationary Cycle & TUR Floor): At 18.4 k_B T (47.45 kJ/mol) and −30 mV, the coupled model runs at η_c = 0.881, R_df = 1.135, P_O = 0.122, and Q_TUR = 20.27 ≥ 2.
 
 ## Reference values stated in the essay
-- **Coupling Efficiency**: `0.88 (WT) vs 0.08 (G551D)`
-- **Dissipation-Fluctuation Ratio**: `1.12 (Coupled Cycle)`
-- **Gating Regime**: `STABLE_COUPLED_CYCLE`
+- **Coupling Efficiency (η_c)**: `0.881 (J_prod = 0.974 s⁻¹, model)`
+- **Dissipation Ratio (R_df = 1/η_c)**: `1.135 (Σ̇ = 20.35 k_B/s, model)`
+- **Open Probability & TUR (P_O, Q_TUR)**: `P_O = 0.122 · Q_TUR = 20.27 ≥ 2 (model)`
+- **Gating Regime**: `STABLE COUPLED CYCLE (η_c ≥ 0.75, MODEL)`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/physics/p01/verify_p01_keizer_fdt.py
+python skills/physics/p01/verify_p01_keizer_fdt.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.1088/0034-4885/75/12/126001 (Scite report: https://scite.ai/reports/10.1088/0034-4885/75/12/126001)
-- What the essay compares against: Cryo-EM 6MSM / 8EIQ · Eyring Rate Theory
+- What the essay compares against: Onsager 1931 · Keizer 1987 · Harada & Sasa 2005 · Csanády et al. 2006 · Seifert 2012 · Barato & Seifert 2015
 
 ## Recent research context
-- **Single-Molecule Non-Equilibrium Thermodynamics Decodes ATP-Driven ABC-transporter Channel Gating**: Extending Keizer's fluctuation-dissipation theorem and Csanády's irreversible ABC-transporter gating cycle (J. Gen. Physiol. DOI 10.1085/jgp.200609558; Seifert Rep. Prog. Phys. DOI 10.1088/0034-4885/75/12/126001), next-generation triple modulators (vanzacaftor/tezacaftor/deutivacaftor, Alyftrek DOI 10.58347/tml.2025.1724a) are the clinical setting this gating framework is meant to describe; the folio does not model their binding sites or report a measured open probability.
+- **Stochastic Thermodynamics Separates Coupled Gating From Futile Fuel Burn**: Combining Keizer’s covariance matrix with Csanády’s irreversible gating cycle (DOI 10.1085/jgp.200609558) and the Barato–Seifert uncertainty bound (DOI 10.1103/PhysRevLett.114.158101) shows why fuel supply alone cannot rescue an uncoupled hinge. Triple modulators such as Alyftrek (DOI 10.58347/tml.2025.1724a) provide clinical context; this folio models neither binding sites nor patient outcomes.

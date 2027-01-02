@@ -2,7 +2,7 @@
 """Standalone stdlib verifier and planted-defect knockout for Time & Gravity · T.02 (Everyone Moves at One Rate).
 Canonical URL: https://informatico.ai/timegravity/t02/
 Central number: the GPS satellite clock gains about +45.7 µs/day from the weaker potential and loses about −7.2 µs/day
-from its speed, net about +38.5 µs/day (Ashby 2003), recomputed from GM, the orbit radius and c. Double entry: the
+from its speed, net about +38.4 µs/day (first-order terms, Ashby 2003), recomputed from GM, the orbit radius and c. Double entry: the
 same net gain from the Schwarzschild rate ratio dτ/dt of each clock must agree within 0.3 µs/day. Planted defect: a
 sign flip of the gravitational term; `--planted-defect` must exit non-zero with FAIL on stderr.
 Boundary: Nothing on this page is a theory of everything, and this site proposes none.

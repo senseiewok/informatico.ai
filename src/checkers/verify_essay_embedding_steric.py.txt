@@ -1,0 +1,1426 @@
+#!/usr/bin/env python3
+"""Watertight Is Not Embedded: Generalized Winding Chambers, Thin Necks, and Steric Clearance Sieves
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_embedding_steric.py                    compare the article's numbers with numbers computed here
+    python verify_essay_embedding_steric.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_embedding_steric.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/embedding-winding-steric-sieve/verify_essay_embedding_steric.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Deterministic standalone Python verifier for Cross-Scale Essay ES.13 · Winding & Steric Sieves.
+
+Supports `--planted-defect`, which substitutes naive V_signed > 0 + positive-hit-only ray filtering,
+omits the rigid steric throat gate at xi = 55.0 nm, and injects a `sorry` theorem into the temporary
+Lean 4 audit copy, failing closed (exit 1).
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unicodedata
+from fractions import Fraction
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e13_embedding_steric_sieve.py ----
+
+CODE = "ES.13"
+
+SLUG = "embedding-winding-steric-sieve"
+
+Vec3F = tuple[Fraction, Fraction, Fraction]
+
+_LEAN_SECONDS = [0.0]
+
+
+
+def _sub3(a: Vec3F, b: Vec3F) -> Vec3F:
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+
+
+def _cross3(a: Vec3F, b: Vec3F) -> Vec3F:
+    return (
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    )
+
+
+
+def _dot3(a: Vec3F, b: Vec3F) -> Fraction:
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+
+def orient2d_exact(
+    a: tuple[Fraction, Fraction],
+    b: tuple[Fraction, Fraction],
+    c: tuple[Fraction, Fraction],
+) -> Fraction:
+    """Rational 2D signed area determinant (b - a) x (c - a) over Fraction."""
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+
+def _proj2d(p: Vec3F, drop_axis: int) -> tuple[Fraction, Fraction]:
+    if drop_axis == 0:
+        return (p[1], p[2])
+    if drop_axis == 1:
+        return (p[0], p[2])
+    return (p[0], p[1])
+
+
+
+def _dominant_axis(n: Vec3F) -> int:
+    ax, ay, az = abs(n[0]), abs(n[1]), abs(n[2])
+    if ax >= ay and ax >= az:
+        return 0
+    if ay >= az:
+        return 1
+    return 2
+
+
+
+def _point_in_tri2d(
+    p: tuple[Fraction, Fraction],
+    a: tuple[Fraction, Fraction],
+    b: tuple[Fraction, Fraction],
+    c: tuple[Fraction, Fraction],
+) -> bool:
+    s1 = orient2d_exact(a, b, p)
+    s2 = orient2d_exact(b, c, p)
+    s3 = orient2d_exact(c, a, p)
+    has_neg = (s1 < 0) or (s2 < 0) or (s3 < 0)
+    has_pos = (s1 > 0) or (s2 > 0) or (s3 > 0)
+    return not (has_neg and has_pos)
+
+
+
+def _on_seg2d(
+    a: tuple[Fraction, Fraction],
+    b: tuple[Fraction, Fraction],
+    p: tuple[Fraction, Fraction],
+) -> bool:
+    return (
+        min(a[0], b[0]) <= p[0] <= max(a[0], b[0])
+        and min(a[1], b[1]) <= p[1] <= max(a[1], b[1])
+    )
+
+
+
+def _seg_intersect_2d(
+    p1: tuple[Fraction, Fraction],
+    q1: tuple[Fraction, Fraction],
+    p2: tuple[Fraction, Fraction],
+    q2: tuple[Fraction, Fraction],
+) -> bool:
+    o1 = orient2d_exact(p1, q1, p2)
+    o2 = orient2d_exact(p1, q1, q2)
+    o3 = orient2d_exact(p2, q2, p1)
+    o4 = orient2d_exact(p2, q2, q1)
+    if ((o1 > 0 and o2 < 0) or (o1 < 0 and o2 > 0)) and ((o3 > 0 and o4 < 0) or (o3 < 0 and o4 > 0)):
+        return True
+    if o1 == 0 and _on_seg2d(p1, q1, p2):
+        return True
+    if o2 == 0 and _on_seg2d(p1, q1, q2):
+        return True
+    if o3 == 0 and _on_seg2d(p2, q2, p1):
+        return True
+    if o4 == 0 and _on_seg2d(p2, q2, q1):
+        return True
+    return False
+
+
+
+def _tri_overlap_2d(
+    t1: tuple[tuple[Fraction, Fraction], tuple[Fraction, Fraction], tuple[Fraction, Fraction]],
+    t2: tuple[tuple[Fraction, Fraction], tuple[Fraction, Fraction], tuple[Fraction, Fraction]],
+) -> bool:
+    for p in t1:
+        if _point_in_tri2d(p, t2[0], t2[1], t2[2]):
+            return True
+    for q in t2:
+        if _point_in_tri2d(q, t1[0], t1[1], t1[2]):
+            return True
+    edges1 = ((t1[0], t1[1]), (t1[1], t1[2]), (t1[2], t1[0]))
+    edges2 = ((t2[0], t2[1]), (t2[1], t2[2]), (t2[2], t2[0]))
+    for e1 in edges1:
+        for e2 in edges2:
+            if _seg_intersect_2d(e1[0], e1[1], e2[0], e2[1]):
+                return True
+    return False
+
+
+
+def _seg_hits_tri_3d(p: Vec3F, q: Vec3F, a: Vec3F, b: Vec3F, c: Vec3F, n: Vec3F) -> bool:
+    dp = _dot3(n, _sub3(p, a))
+    dq = _dot3(n, _sub3(q, a))
+    if (dp > 0 and dq > 0) or (dp < 0 and dq < 0):
+        return False
+    axis = _dominant_axis(n)
+    a2, b2, c2 = _proj2d(a, axis), _proj2d(b, axis), _proj2d(c, axis)
+    if dp == 0 and dq == 0:
+        p2, q2 = _proj2d(p, axis), _proj2d(q, axis)
+        if _point_in_tri2d(p2, a2, b2, c2) or _point_in_tri2d(q2, a2, b2, c2):
+            return True
+        for e0, e1 in ((a2, b2), (b2, c2), (c2, a2)):
+            if _seg_intersect_2d(p2, q2, e0, e1):
+                return True
+        return False
+    t_hit = dp / (dp - dq)
+    hit: Vec3F = (
+        p[0] + t_hit * (q[0] - p[0]),
+        p[1] + t_hit * (q[1] - p[1]),
+        p[2] + t_hit * (q[2] - p[2]),
+    )
+    return _point_in_tri2d(_proj2d(hit, axis), a2, b2, c2)
+
+
+
+def closed_triangles_intersect_exact(
+    t1: tuple[Vec3F, Vec3F, Vec3F],
+    t2: tuple[Vec3F, Vec3F, Vec3F],
+) -> bool:
+    """Rational Fraction test for non-empty intersection of two closed non-degenerate 3D triangles."""
+    for k in range(3):
+        if max(t1[0][k], t1[1][k], t1[2][k]) < min(t2[0][k], t2[1][k], t2[2][k]):
+            return False
+        if max(t2[0][k], t2[1][k], t2[2][k]) < min(t1[0][k], t1[1][k], t1[2][k]):
+            return False
+    n1 = _cross3(_sub3(t1[1], t1[0]), _sub3(t1[2], t1[0]))
+    n2 = _cross3(_sub3(t2[1], t2[0]), _sub3(t2[2], t2[0]))
+    if n1 == (0, 0, 0) or n2 == (0, 0, 0):
+        return False
+    d2 = tuple(_dot3(n1, _sub3(q, t1[0])) for q in t2)
+    if all(x > 0 for x in d2) or all(x < 0 for x in d2):
+        return False
+    d1 = tuple(_dot3(n2, _sub3(p, t2[0])) for p in t1)
+    if all(x > 0 for x in d1) or all(x < 0 for x in d1):
+        return False
+    if d2 == (0, 0, 0):
+        axis = _dominant_axis(n1)
+        p1 = (_proj2d(t1[0], axis), _proj2d(t1[1], axis), _proj2d(t1[2], axis))
+        p2 = (_proj2d(t2[0], axis), _proj2d(t2[1], axis), _proj2d(t2[2], axis))
+        return _tri_overlap_2d(p1, p2)
+    for p, q in ((t1[0], t1[1]), (t1[1], t1[2]), (t1[2], t1[0])):
+        if _seg_hits_tri_3d(p, q, t2[0], t2[1], t2[2], n2):
+            return True
+    for p, q in ((t2[0], t2[1]), (t2[1], t2[2]), (t2[2], t2[0])):
+        if _seg_hits_tri_3d(p, q, t1[0], t1[1], t1[2], n1):
+            return True
+    return False
+
+
+
+def adjacent_triangles_intersect_improperly_exact(
+    verts: list[Vec3F],
+    fa: tuple[int, int, int],
+    fb: tuple[int, int, int],
+) -> bool:
+    """Test whether two vertex-sharing triangles intersect outside their shared vertex or edge.
+
+    - 2 shared vertices (u, v): non-degenerate triangles overlap outside closed edge [u, v]
+      iff they are coplanar and their opposite vertices lie on the same open half-plane of (u, v).
+    - 1 shared vertex v0: rays from v0 through (ta \\ {v0}) ∩ (tb \\ {v0}) exit the shorter
+      triangle along its opposite closed edge [a1, a2] or [b1, b2] inside the other triangle,
+      so improper overlap holds iff [a1, a2] hits tb or [b1, b2] hits ta.
+    """
+    shared = tuple(v for v in fa if v in fb)
+    ta = (verts[fa[0]], verts[fa[1]], verts[fa[2]])
+    tb = (verts[fb[0]], verts[fb[1]], verts[fb[2]])
+    na = _cross3(_sub3(ta[1], ta[0]), _sub3(ta[2], ta[0]))
+    nb = _cross3(_sub3(tb[1], tb[0]), _sub3(tb[2], tb[0]))
+    if na == (0, 0, 0) or nb == (0, 0, 0):
+        return False
+    if len(shared) == 3:
+        return True
+    if len(shared) == 2:
+        u_idx, v_idx = shared[0], shared[1]
+        a_opp = verts[next(x for x in fa if x not in shared)]
+        b_opp = verts[next(x for x in fb if x not in shared)]
+        if _dot3(na, _sub3(b_opp, verts[u_idx])) != 0:
+            return False
+        axis = _dominant_axis(na)
+        u2, v2 = _proj2d(verts[u_idx], axis), _proj2d(verts[v_idx], axis)
+        oa = orient2d_exact(u2, v2, _proj2d(a_opp, axis))
+        ob = orient2d_exact(u2, v2, _proj2d(b_opp, axis))
+        return (oa * ob) > 0
+    if len(shared) == 1:
+        v0 = shared[0]
+        a_rem = [verts[x] for x in fa if x != v0]
+        b_rem = [verts[x] for x in fb if x != v0]
+        if _seg_hits_tri_3d(a_rem[0], a_rem[1], tb[0], tb[1], tb[2], nb):
+            return True
+        if _seg_hits_tri_3d(b_rem[0], b_rem[1], ta[0], ta[1], ta[2], na):
+            return True
+        return False
+    return closed_triangles_intersect_exact(ta, tb)
+
+
+
+def build_uchannel_polyhedron(
+    w_out: float | Fraction = 40,
+    depth: float | Fraction = 30,
+    height: float | Fraction = 36,
+    w_in: float | Fraction = 24,
+    t_floor: float | Fraction = 10,
+) -> tuple[list[Vec3F], list[tuple[int, int, int]]]:
+    """Construct the 24-vertex, 66-edge, 44-face conforming 5-cell U-trough mesh over Fraction."""
+    fw_out = Fraction(str(w_out))
+    f_depth = Fraction(str(depth))
+    f_height = Fraction(str(height))
+    fw_in = Fraction(str(w_in))
+    ft_floor = Fraction(str(t_floor))
+    if fw_out <= 0 or fw_in <= 0 or f_depth <= 0 or f_height <= 0 or ft_floor <= 0 or ft_floor >= f_height:
+        raise ValueError("Outer block dimensions and inner slot width must be positive with 0 < t_floor < height")
+
+    xs = (Fraction(0), (fw_out - fw_in) / 2, (fw_out + fw_in) / 2, fw_out)
+    ys = (-f_depth / 2, f_depth / 2)
+    zs = (Fraction(0), ft_floor, f_height)
+
+    verts: list[Vec3F] = []
+    for ix in range(4):
+        for iy in range(2):
+            for iz in range(3):
+                verts.append((xs[ix], ys[iy], zs[iz]))
+
+    def vid(ix: int, iy: int, iz: int) -> int:
+        return ix * 6 + iy * 3 + iz
+
+    cells = ((0, 0, 0), (1, 0, 0), (2, 0, 0), (0, 0, 1), (2, 0, 1))
+    quad_map: dict[tuple[int, int, int, int], tuple[int, int, int, int]] = {}
+    for cx, cy, cz in cells:
+        cell_quads = (
+            (vid(cx, 0, cz), vid(cx, 0, cz + 1), vid(cx, 1, cz + 1), vid(cx, 1, cz)),
+            (vid(cx + 1, 0, cz), vid(cx + 1, 1, cz), vid(cx + 1, 1, cz + 1), vid(cx + 1, 0, cz + 1)),
+            (vid(cx, 0, cz), vid(cx + 1, 0, cz), vid(cx + 1, 0, cz + 1), vid(cx, 0, cz + 1)),
+            (vid(cx, 1, cz), vid(cx, 1, cz + 1), vid(cx + 1, 1, cz + 1), vid(cx + 1, 1, cz)),
+            (vid(cx, 0, cz), vid(cx, 1, cz), vid(cx + 1, 1, cz), vid(cx + 1, 0, cz)),
+            (vid(cx, 0, cz + 1), vid(cx + 1, 0, cz + 1), vid(cx + 1, 1, cz + 1), vid(cx, 1, cz + 1)),
+        )
+        for q in cell_quads:
+            key = tuple(sorted(q))
+            if key in quad_map:
+                del quad_map[key]
+            else:
+                quad_map[key] = q
+
+    faces: list[tuple[int, int, int]] = []
+    for key in sorted(quad_map):
+        q0, q1, q2, q3 = quad_map[key]
+        m = min(q0, q1, q2, q3)
+        idx = (q0, q1, q2, q3).index(m)
+        r = (q0, q1, q2, q3)[idx:] + (q0, q1, q2, q3)[:idx]
+        faces.append((r[0], r[1], r[2]))
+        faces.append((r[0], r[2], r[3]))
+    return verts, faces
+
+
+
+def winding_number_solid_angle(
+    verts_f: list[tuple[float, float, float]],
+    faces: list[tuple[int, int, int]],
+    point: tuple[float, float, float],
+) -> float:
+    """Generalized winding number w(p) = Omega(p) / (4 pi) via Van Oosterom-Strackee atan2."""
+    total = 0.0
+    px, py, pz = point
+    for i0, i1, i2 in faces:
+        ax, ay, az = verts_f[i0][0] - px, verts_f[i0][1] - py, verts_f[i0][2] - pz
+        bx, by, bz = verts_f[i1][0] - px, verts_f[i1][1] - py, verts_f[i1][2] - pz
+        cx, cy, cz = verts_f[i2][0] - px, verts_f[i2][1] - py, verts_f[i2][2] - pz
+        la = math.sqrt(ax * ax + ay * ay + az * az)
+        lb = math.sqrt(bx * bx + by * by + bz * bz)
+        lc = math.sqrt(cx * cx + cy * cy + cz * cz)
+        if la < 1.0e-12 or lb < 1.0e-12 or lc < 1.0e-12:
+            raise ValueError("Query point coincides with a mesh vertex; winding number undefined on boundary")
+        det = ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)
+        ab = ax * bx + ay * by + az * bz
+        bc = bx * cx + by * cy + bz * cz
+        ca = cx * ax + cy * ay + cz * az
+        denom = la * lb * lc + ab * lc + bc * la + ca * lb
+        if abs(det) < 1.0e-12 and denom <= 1.0e-12:
+            raise ValueError("Query point lies on a mesh face or edge; winding number undefined on boundary")
+        total += 2.0 * math.atan2(det, denom)
+    return total / (4.0 * math.pi)
+
+
+
+def winding_number_ray_exact(
+    verts: list[Vec3F],
+    faces: list[tuple[int, int, int]],
+    point: Vec3F,
+) -> int:
+    """Exact integer generalized winding number via prime-skewed ray (13, 17, 19) over Fraction."""
+    ray_d: Vec3F = (Fraction(13), Fraction(17), Fraction(19))
+    w = 0
+    for i0, i1, i2 in faces:
+        a, b, c = verts[i0], verts[i1], verts[i2]
+        n = _cross3(_sub3(b, a), _sub3(c, a))
+        if n == (0, 0, 0):
+            continue
+        axis = _dominant_axis(n)
+        a2, b2, c2 = _proj2d(a, axis), _proj2d(b, axis), _proj2d(c, axis)
+        num = _dot3(n, _sub3(a, point))
+        if num == 0 and _point_in_tri2d(_proj2d(point, axis), a2, b2, c2):
+            raise ValueError("Query point lies on a mesh face or edge; winding number undefined on boundary")
+        denom = _dot3(n, ray_d)
+        if denom == 0:
+            raise AssertionError("Skewed ray unexpectedly parallel to mesh face")
+        t_ray = num / denom
+        if t_ray <= 0:
+            continue
+        hit: Vec3F = (
+            point[0] + t_ray * ray_d[0],
+            point[1] + t_ray * ray_d[1],
+            point[2] + t_ray * ray_d[2],
+        )
+        h2 = _proj2d(hit, axis)
+        if not _point_in_tri2d(h2, a2, b2, c2):
+            continue
+        s1 = orient2d_exact(a2, b2, h2)
+        s2 = orient2d_exact(b2, c2, h2)
+        s3 = orient2d_exact(c2, a2, h2)
+        if s1 == 0 or s2 == 0 or s3 == 0:
+            raise AssertionError("Skewed ray hit triangle edge or vertex; choose non-degenerate direction")
+        w += 1 if denom > 0 else -1
+    return w
+
+
+
+def audit_triangle_mesh(
+    verts: list[Vec3F],
+    faces: list[tuple[int, int, int]],
+    probes: dict[str, Vec3F],
+    t_req_mm: float = 4.0,
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Audit combinatorial closure, signed volume, disjoint + adjacent intersections, winding, and ray clearance."""
+    verts_f = [(float(v[0]), float(v[1]), float(v[2])) for v in verts]
+
+    edges: set[tuple[int, int]] = set()
+    half_edge_counts: dict[tuple[int, int], int] = {}
+    edge_to_faces: dict[tuple[int, int], list[int]] = {}
+    vert_links: list[list[tuple[int, int]]] = [[] for _ in range(len(verts))]
+    degenerate_topology = False
+    vol6 = Fraction(0)
+    zero_area_faces = 0
+    for f_idx, (i0, i1, i2) in enumerate(faces):
+        if len({i0, i1, i2}) != 3 or min(i0, i1, i2) < 0 or max(i0, i1, i2) >= len(verts):
+            degenerate_topology = True
+            continue
+        vert_links[i0].append((i1, i2))
+        vert_links[i1].append((i2, i0))
+        vert_links[i2].append((i0, i1))
+        for u, v in ((i0, i1), (i1, i2), (i2, i0)):
+            half_edge_counts[(u, v)] = half_edge_counts.get((u, v), 0) + 1
+            undir = (min(u, v), max(u, v))
+            edges.add(undir)
+            edge_to_faces.setdefault(undir, []).append(f_idx)
+        a, b, c = verts[i0], verts[i1], verts[i2]
+        if _cross3(_sub3(b, a), _sub3(c, a)) == (0, 0, 0):
+            zero_area_faces += 1
+        vol6 += _dot3(a, _cross3(b, c))
+
+    unpaired_half_edges = sum(
+        count for (u, v), count in half_edge_counts.items() if half_edge_counts.get((v, u), 0) != count or count != 1
+    )
+    edge_valence_two = bool(edges) and all(
+        half_edge_counts.get((u, v), 0) == 1 and half_edge_counts.get((v, u), 0) == 1 for (u, v) in edges
+    )
+    # Check face-dual connectedness (single connected surface component, non-empty)
+    connected_faces = 0
+    if faces and not degenerate_topology:
+        visited_faces: set[int] = {0}
+        queue: list[int] = [0]
+        while queue:
+            cur_f = queue.pop()
+            cf0, cf1, cf2 = faces[cur_f]
+            for u, v in ((cf0, cf1), (cf1, cf2), (cf2, cf0)):
+                for nb_f in edge_to_faces.get((min(u, v), max(u, v)), ()):
+                    if nb_f not in visited_faces:
+                        visited_faces.add(nb_f)
+                        queue.append(nb_f)
+        connected_faces = len(visited_faces)
+    connected_surface = bool(faces) and not degenerate_topology and (connected_faces == len(faces))
+
+    # Check every vertex 0..len(verts)-1 has >= 3 incident faces forming one closed fan cycle (no isolated or pinch vertices)
+    vertex_links_ok = bool(verts) and not degenerate_topology
+    if vertex_links_ok:
+        for links in vert_links:
+            if len(links) < 3:
+                vertex_links_ok = False
+                break
+            nxt_map: dict[int, int] = {}
+            dup = False
+            for lv, lw in links:
+                if lv in nxt_map:
+                    dup = True
+                    break
+                nxt_map[lv] = lw
+            if dup or len(nxt_map) != len(links):
+                vertex_links_ok = False
+                break
+            start_v = links[0][0]
+            cur_v = start_v
+            steps = 0
+            while steps < len(links):
+                if cur_v not in nxt_map:
+                    break
+                cur_v = nxt_map[cur_v]
+                steps += 1
+                if cur_v == start_v:
+                    break
+            if steps != len(links) or cur_v != start_v:
+                vertex_links_ok = False
+                break
+
+    euler_chi = len(verts) - len(edges) + len(faces)
+    signed_volume_exact = vol6 / 6
+    signed_volume_mm3 = float(signed_volume_exact)
+
+    disjoint_intersections = 0
+    coplanar_intersections = 0
+    transverse_intersections = 0
+    adjacent_improper_intersections = 0
+    for idx_a in range(len(faces)):
+        fa = faces[idx_a]
+        sa = set(fa)
+        ta = (verts[fa[0]], verts[fa[1]], verts[fa[2]])
+        na = _cross3(_sub3(ta[1], ta[0]), _sub3(ta[2], ta[0]))
+        for idx_b in range(idx_a + 1, len(faces)):
+            fb = faces[idx_b]
+            if sa & set(fb):
+                if adjacent_triangles_intersect_improperly_exact(verts, fa, fb):
+                    adjacent_improper_intersections += 1
+                continue
+            tb = (verts[fb[0]], verts[fb[1]], verts[fb[2]])
+            if closed_triangles_intersect_exact(ta, tb):
+                disjoint_intersections += 1
+                d2 = tuple(_dot3(na, _sub3(q, ta[0])) for q in tb)
+                if d2 == (0, 0, 0):
+                    coplanar_intersections += 1
+                else:
+                    transverse_intersections += 1
+
+    # Complete inward normal ray-casting from every face centroid
+    normals_f: list[tuple[float, float, float]] = []
+    centroids_f: list[tuple[float, float, float]] = []
+    for i0, i1, i2 in faces:
+        a_f, b_f, c_f = verts_f[i0], verts_f[i1], verts_f[i2]
+        cf = ((a_f[0] + b_f[0] + c_f[0]) / 3.0, (a_f[1] + b_f[1] + c_f[1]) / 3.0, (a_f[2] + b_f[2] + c_f[2]) / 3.0)
+        e1 = (b_f[0] - a_f[0], b_f[1] - a_f[1], b_f[2] - a_f[2])
+        e2 = (c_f[0] - a_f[0], c_f[1] - a_f[1], c_f[2] - a_f[2])
+        nx = e1[1] * e2[2] - e1[2] * e2[1]
+        ny = e1[2] * e2[0] - e1[0] * e2[2]
+        nz = e1[0] * e2[1] - e1[1] * e2[0]
+        ln = math.sqrt(nx * nx + ny * ny + nz * nz)
+        normals_f.append((nx / ln, ny / ln, nz / ln) if ln > 1.0e-12 else (0.0, 0.0, 0.0))
+        centroids_f.append(cf)
+
+    matched_dists: list[float] = []
+    any_pos_dists: list[float] = []
+    unmatched_inward_rays = 0
+    for fi in range(len(faces)):
+        nf = normals_f[fi]
+        if nf == (0.0, 0.0, 0.0):
+            unmatched_inward_rays += 1
+            continue
+        rd = (-nf[0], -nf[1], -nf[2])
+        orig = centroids_f[fi]
+        best_t: float | None = None
+        best_fj: int | None = None
+        for fj in range(len(faces)):
+            if fi == fj or normals_f[fj] == (0.0, 0.0, 0.0):
+                continue
+            j0, j1, j2 = faces[fj]
+            a_f, b_f, c_f = verts_f[j0], verts_f[j1], verts_f[j2]
+            e1 = (b_f[0] - a_f[0], b_f[1] - a_f[1], b_f[2] - a_f[2])
+            e2 = (c_f[0] - a_f[0], c_f[1] - a_f[1], c_f[2] - a_f[2])
+            hvec = (rd[1] * e2[2] - rd[2] * e2[1], rd[2] * e2[0] - rd[0] * e2[2], rd[0] * e2[1] - rd[1] * e2[0])
+            det = e1[0] * hvec[0] + e1[1] * hvec[1] + e1[2] * hvec[2]
+            if abs(det) < 1.0e-12:
+                continue
+            inv_det = 1.0 / det
+            svec = (orig[0] - a_f[0], orig[1] - a_f[1], orig[2] - a_f[2])
+            u_bary = inv_det * (svec[0] * hvec[0] + svec[1] * hvec[1] + svec[2] * hvec[2])
+            if u_bary < -1.0e-9 or u_bary > 1.0 + 1.0e-9:
+                continue
+            qvec = (svec[1] * e1[2] - svec[2] * e1[1], svec[2] * e1[0] - svec[0] * e1[2], svec[0] * e1[1] - svec[1] * e1[0])
+            v_bary = inv_det * (rd[0] * qvec[0] + rd[1] * qvec[1] + rd[2] * qvec[2])
+            if v_bary < -1.0e-9 or u_bary + v_bary > 1.0 + 1.0e-9:
+                continue
+            t_val = inv_det * (e2[0] * qvec[0] + e2[1] * qvec[1] + e2[2] * qvec[2])
+            if t_val > 1.0e-7 and (best_t is None or t_val < best_t):
+                best_t = t_val
+                best_fj = fj
+        if best_t is not None and best_fj is not None:
+            any_pos_dists.append(best_t)
+            nj = normals_f[best_fj]
+            if nf[0] * nj[0] + nf[1] * nj[1] + nf[2] * nj[2] < -1.0e-6:
+                matched_dists.append(best_t)
+            else:
+                unmatched_inward_rays += 1
+        else:
+            unmatched_inward_rays += 1
+
+    naive_hit_min_mm = min(any_pos_dists) if any_pos_dists else 0.0
+    complete_ray_min_mm = min(matched_dists) if (unmatched_inward_rays == 0 and matched_dists) else None
+
+    windings_solid: dict[str, float] = {}
+    windings_ray: dict[str, int] = {}
+    max_winding_diff = 0.0
+    for pname, pf in probes.items():
+        pfloat = (float(pf[0]), float(pf[1]), float(pf[2]))
+        ws = winding_number_solid_angle(verts_f, faces, pfloat)
+        wr = winding_number_ray_exact(verts, faces, pf)
+        windings_solid[pname] = ws
+        windings_ray[pname] = wr
+        max_winding_diff = max(max_winding_diff, abs(ws - wr))
+
+    manifold_closed = (
+        edge_valence_two
+        and connected_surface
+        and vertex_links_ok
+        and (unpaired_half_edges == 0)
+        and (len(faces) * 3 == len(edges) * 2)
+        and (euler_chi == 2)
+    )
+    signed_volume_pos = manifold_closed and (signed_volume_mm3 > 0.0)
+    if planted_defect:
+        embedded_ok = signed_volume_pos
+        clearance_ok = signed_volume_pos and (naive_hit_min_mm >= t_req_mm)
+    else:
+        embedded_ok = (
+            manifold_closed
+            and signed_volume_pos
+            and zero_area_faces == 0
+            and disjoint_intersections == 0
+            and adjacent_improper_intersections == 0
+            and all(w in (0, 1) for w in windings_ray.values())
+        )
+        clearance_ok = (
+            embedded_ok
+            and unmatched_inward_rays == 0
+            and complete_ray_min_mm is not None
+            and complete_ray_min_mm >= t_req_mm - 1.0e-9
+        )
+
+    return {
+        "vertices": len(verts),
+        "edges": len(edges),
+        "faces": len(faces),
+        "unpaired_half_edges": unpaired_half_edges,
+        "euler_chi": euler_chi,
+        "zero_area_faces": zero_area_faces,
+        "signed_volume_exact": signed_volume_exact,
+        "signed_volume_mm3": signed_volume_mm3,
+        "disjoint_intersections": disjoint_intersections,
+        "coplanar_intersections": coplanar_intersections,
+        "transverse_intersections": transverse_intersections,
+        "adjacent_improper_intersections": adjacent_improper_intersections,
+        "unmatched_inward_rays": unmatched_inward_rays,
+        "naive_hit_min_mm": naive_hit_min_mm,
+        "complete_ray_min_mm": complete_ray_min_mm,
+        "windings_ray": windings_ray,
+        "windings_solid": windings_solid,
+        "max_winding_diff": max_winding_diff,
+        "manifold_closed": manifold_closed,
+        "signed_volume_pos": signed_volume_pos,
+        "embedded_ok": embedded_ok,
+        "clearance_ok": clearance_ok,
+    }
+
+
+
+def audit_uchannel_embedding(
+    w_in: float | Fraction = 24,
+    t_floor: float | Fraction = 10,
+    t_req_mm: float = 4.0,
+    w_out: float | Fraction = 40,
+    depth: float | Fraction = 30,
+    height: float | Fraction = 36,
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Audit combinatorial closure, signed volume, intersections, winding, and ray clearance on the U-trough."""
+    verts, faces = build_uchannel_polyhedron(w_out=w_out, depth=depth, height=height, w_in=w_in, t_floor=t_floor)
+    fw_out, f_depth, f_height = Fraction(str(w_out)), Fraction(str(depth)), Fraction(str(height))
+    fw_in, ft_floor = Fraction(str(w_in)), Fraction(str(t_floor))
+
+    # Parametric midpoint inside the left side-wall slab (or -1 outside the pinched wall when w_in == w_out)
+    x_lobe = (fw_out - fw_in) / 4 if fw_in != fw_out else Fraction(-1)
+    z_floor_mid = ft_floor / 2
+    z_upper_mid = (ft_floor + f_height) / 2
+    probes = {
+        "floor_core": (fw_out / 2, Fraction(0), z_floor_mid),
+        "left_overlap": (x_lobe, Fraction(0), z_floor_mid),
+        "left_upper": (x_lobe, Fraction(0), z_upper_mid),
+        "channel_void": (fw_out / 2, Fraction(0), z_upper_mid),
+    }
+
+    res = audit_triangle_mesh(verts, faces, probes=probes, t_req_mm=t_req_mm, planted_defect=planted_defect)
+    formula_vol = f_depth * (fw_out * f_height - fw_in * (f_height - ft_floor))
+    if res["signed_volume_exact"] != formula_vol:
+        raise AssertionError(f"Divergence volume {res['signed_volume_exact']} != closed form {formula_vol}")
+
+    t_wall_mm = float((fw_out - fw_in) / 2)
+    res["w_in_mm"] = float(fw_in)
+    res["t_floor_mm"] = float(ft_floor)
+    res["t_wall_mm"] = t_wall_mm
+    res["slab_min_mm"] = min(t_wall_mm, float(ft_floor))
+    del res["signed_volume_exact"]
+    return res
+
+
+
+STERIC_SIEVE_PARAMETERS: dict[str, dict[str, object]] = {
+    "d_p_nm": {
+        "value": 65.0,
+        "unit": "nm",
+        "provenance_tier": "assumed",
+        "source_location": (
+            "ES.13 illustrative spherical probe diameter (chosen model geometry; "
+            "not read from Amsden 1999 or Button et al. 2012)"
+        ),
+        "reason": "Illustrative rigid-sphere diameter chosen to contrast smooth obstruction with a hard throat cutoff.",
+    },
+    "xi_nm": {
+        "value": 200.0,
+        "unit": "nm",
+        "provenance_tier": "assumed",
+        "source_location": (
+            "ES.13 illustrative nominal mesh spacing (Button et al. 2012 DOI 10.1126/science.1223012 "
+            "cited for periciliary brush context only; no measured mesh value copied under catalog terms)"
+        ),
+        "reason": "Assumed nominal hydrogel mesh spacing evaluated at 200, 120, and 55 nm plus +/-25% sensitivity bounds.",
+    },
+    "r_f_nm": {
+        "value": 3.5,
+        "unit": "nm",
+        "provenance_tier": "assumed",
+        "source_location": (
+            "ES.13 illustrative polymer fiber radius (chosen model geometry matching Essay ES.01; "
+            "not read from Amsden 1999 or Button et al. 2012)"
+        ),
+        "reason": "Illustrative polymer strand radius kept consistent with the Essay ES.01 obstruction-scaling example.",
+    },
+}
+
+
+
+def evaluate_steric_hydrogel_sieve(
+    d_p_nm: float = 65.0,
+    xi_nm: float = 200.0,
+    r_f_nm: float = 3.5,
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Evaluate assumed geometric pore slack and Amsden obstruction-scaling steric hindrance.
+
+    Two distinct modeling components are tracked separately:
+    1. Obstruction-scaling exponential D_eff / D_0 (Amsden 1999, DOI 10.1021/ma980922a).
+    2. Rigid-throat cutoff c_pore_nm = xi_nm - d_p_nm > 0 (separate ES.13 modeling choice, not in Amsden 1999).
+    All three geometric inputs carry explicit `provenance_tier` and `source_location` metadata (`assumed`).
+    """
+    if d_p_nm <= 0.0 or xi_nm <= 0.0 or r_f_nm < 0.0:
+        raise ValueError("Particle diameter and mesh spacing must be positive")
+    r_p_nm = 0.5 * d_p_nm
+    c_pore_nm = xi_nm - d_p_nm
+    ratio = (r_p_nm + r_f_nm) / (xi_nm + 2.0 * r_f_nm)
+    d_over_d0 = math.exp(-math.pi * (ratio * ratio))
+    rigid_pore_pass = (d_over_d0 > 0.05) if planted_defect else (c_pore_nm > 0.0)
+    params = {
+        "d_p_nm": {**STERIC_SIEVE_PARAMETERS["d_p_nm"], "value": float(d_p_nm)},
+        "xi_nm": {**STERIC_SIEVE_PARAMETERS["xi_nm"], "value": float(xi_nm)},
+        "r_f_nm": {**STERIC_SIEVE_PARAMETERS["r_f_nm"], "value": float(r_f_nm)},
+    }
+    return {
+        "d_p_nm": d_p_nm,
+        "r_p_nm": r_p_nm,
+        "xi_nm": xi_nm,
+        "r_f_nm": r_f_nm,
+        "c_pore_nm": c_pore_nm,
+        "d_over_d0": d_over_d0,
+        "rigid_pore_pass": rigid_pore_pass,
+        "parameters": params,
+        "model_components": {
+            "obstruction_exponential": {
+                "formula": "exp(-pi * ((r_p_nm + r_f_nm) / (xi_nm + 2 * r_f_nm))^2)",
+                "citation": "Amsden 1999 (DOI 10.1021/ma980922a)",
+                "role": "smooth hydrodynamic/steric hindrance factor D_eff / D_0",
+            },
+            "rigid_throat_cutoff": {
+                "formula": "c_pore_nm = xi_nm - d_p_nm > 0",
+                "citation": "ES.13 separate modeling choice (not from Amsden 1999 or Button et al. 2012)",
+                "role": "hard rigid-sphere throat admissibility gate",
+                "active": not planted_defect,
+            },
+            "periciliary_brush_context": {
+                "citation": "Button et al. 2012 (DOI 10.1126/science.1223012)",
+                "role": "physical motivation for periciliary polymer brush; xi_nm remains assumed",
+            },
+        },
+    }
+
+
+
+def _lean_path() -> Path:
+    return Path((_HOME / "tools/folios/essays/e13_embedding_steric_sieve.py")).resolve().parents[3] / "skills" / "essays" / SLUG / "EmbeddingWindingSieve.lean"
+
+
+
+def _strip_lean_comments(src: str) -> str:
+    return re.sub(r"--[^\n]*|/-.*?-/", "", src, flags=re.S)
+
+
+
+def verify_lean4_companion(planted_defect: bool = False) -> dict[str, object]:
+    lean_file = _lean_path()
+    src = lean_file.read_text(encoding="utf-8")
+    code = _strip_lean_comments(src)
+
+    chamber_identity_ok = True
+    for w_out, d_val, h_val, w_in, t_fl in (
+        (Fraction(40), Fraction(30), Fraction(36), Fraction(46), Fraction(10)),
+        (Fraction(45, 2), Fraction(17, 3), Fraction(29, 2), Fraction(53, 2), Fraction(9, 2)),
+    ):
+        v_pos = d_val * w_out * t_fl
+        v_zero = d_val * (w_in - w_out) * t_fl
+        v_neg = d_val * (w_in - w_out) * (h_val - t_fl)
+        v_div = d_val * (w_out * h_val - w_in * (h_val - t_fl))
+        if (v_pos < 0 or v_zero < 0 or v_neg < 0) or ((1 * v_pos + 0 * v_zero - 1 * v_neg) != v_div):
+            chamber_identity_ok = False
+
+    if planted_defect:
+        code = code + "\ntheorem planted_bad : (1 : Int) = 1 := by sorry\n"
+
+    forbidden = re.findall(r"\b(sorry|sorryAx|admit|axiom)\b", code)
+    imports = re.findall(r"^\s*import\b", code, flags=re.M)
+    theorems = re.findall(r"\btheorem\s+(\w+)", code)
+
+    lean_exe = shutil.which("lean")
+    if not lean_exe:
+        cand = Path.home() / ".elan" / "bin" / ("lean.exe" if Path.home().drive else "lean")
+        if cand.is_file():
+            lean_exe = str(cand)
+
+    compiled = False
+    lean_elapsed = 0.0
+    if lean_exe:
+        t0 = time.perf_counter()
+        with tempfile.TemporaryDirectory() as td:
+            tmp_lean = Path(td) / "EmbeddingWindingSieve.lean"
+            tmp_lean.write_text(src if not planted_defect else code, encoding="utf-8")
+            res = subprocess.run(
+                [lean_exe, "-DwarningAsError=true", str(tmp_lean)],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=30,
+            )
+            compiled = res.returncode == 0
+        lean_elapsed = time.perf_counter() - t0
+        _LEAN_SECONDS[0] += lean_elapsed
+
+    return {
+        "lean_file": str(lean_file.name),
+        "imports": len(imports),
+        "forbidden_tokens": forbidden,
+        "theorem_names": theorems,
+        "theorem_count": len(theorems),
+        "chamber_fraction_identity": chamber_identity_ok,
+        "lean_available": bool(lean_exe),
+        "compiled": compiled,
+        "lean_seconds": lean_elapsed,
+    }
+
+
+
+def evaluate_embedding_steric_sieve(planted_defect: bool = False) -> dict[str, object]:
+    """Run the full ES.13 deterministic synthesis across all five U-trough regimes and three hydrogel spacings."""
+    verts_24, faces_24 = build_uchannel_polyhedron(w_out=40, depth=30, height=36, w_in=24, t_floor=10)
+    probes_24 = {
+        "floor_core": (Fraction(20), Fraction(0), Fraction(5)),
+        "left_overlap": (Fraction(4), Fraction(0), Fraction(5)),
+        "left_upper": (Fraction(4), Fraction(0), Fraction(23)),
+        "channel_void": (Fraction(20), Fraction(0), Fraction(23)),
+    }
+    open_shell = audit_triangle_mesh(verts_24, faces_24[:-2], probes={}, t_req_mm=4.0, planted_defect=planted_defect)
+    inv_faces = [(i0, i2, i1) for (i0, i1, i2) in faces_24]
+    inverted_normals = audit_triangle_mesh(verts_24, inv_faces, probes=probes_24, t_req_mm=4.0, planted_defect=planted_defect)
+
+    base = audit_uchannel_embedding(w_in=24, t_floor=10, t_req_mm=4.0, planted_defect=planted_defect)
+    thin = audit_uchannel_embedding(w_in=34, t_floor=10, t_req_mm=4.0, planted_defect=planted_defect)
+    pinch = audit_uchannel_embedding(w_in=40, t_floor=10, t_req_mm=4.0, planted_defect=planted_defect)
+    self_int = audit_uchannel_embedding(w_in=46, t_floor=10, t_req_mm=4.0, planted_defect=planted_defect)
+
+    gel_hydrated = evaluate_steric_hydrogel_sieve(d_p_nm=65.0, xi_nm=200.0, r_f_nm=3.5, planted_defect=planted_defect)
+    gel_mid = evaluate_steric_hydrogel_sieve(d_p_nm=65.0, xi_nm=120.0, r_f_nm=3.5, planted_defect=planted_defect)
+    gel_dehydrated = evaluate_steric_hydrogel_sieve(d_p_nm=65.0, xi_nm=55.0, r_f_nm=3.5, planted_defect=planted_defect)
+
+    lean_info = verify_lean4_companion(planted_defect=planted_defect)
+
+    return {
+        "uchannel_open_shell": open_shell,
+        "uchannel_inverted": inverted_normals,
+        "uchannel_admissible": base,
+        "uchannel_thin": thin,
+        "uchannel_pinch": pinch,
+        "uchannel_self_intersect": self_int,
+        "gel_hydrated": gel_hydrated,
+        "gel_mid": gel_mid,
+        "gel_dehydrated": gel_dehydrated,
+        "lean": lean_info,
+    }
+
+# ---- from skills/essays/embedding-winding-steric-sieve/verify_essay_embedding_steric.py ----
+
+EXPECTED_THEOREMS = (
+    "si_embedding_steric_homogeneity",
+    "uchannel_euler_poincare_invariant",
+    "positive_volume_under_self_intersection_witness",
+    "signed_volume_winding_chamber_identity",
+    "critical_self_intersection_iff",
+    "thin_wall_neck_failure_witness",
+    "naive_positive_ray_blindness_witness",
+    "orient2d_diag_zero",
+    "orient2d_skew_symmetry",
+    "steric_pore_clearance_monotone",
+    "five_regime_sieve_separation",
+)
+
+
+
+def run_verification(planted_defect: bool = False) -> dict:
+    _LEAN_SECONDS[0] = 0.0
+    t0 = time.perf_counter()
+    syn = evaluate_embedding_steric_sieve(planted_defect=planted_defect)
+    kernel_s = time.perf_counter() - t0 - _LEAN_SECONDS[0]
+
+    open_sh = syn["uchannel_open_shell"]
+    inv_sh = syn["uchannel_inverted"]
+    base = syn["uchannel_admissible"]
+    thin = syn["uchannel_thin"]
+    pinch = syn["uchannel_pinch"]
+    self_int = syn["uchannel_self_intersect"]
+    gel_hi = syn["gel_hydrated"]
+    gel_mid = syn["gel_mid"]
+    gel_lo = syn["gel_dehydrated"]
+    lean = syn["lean"]
+
+    failures: list[str] = []
+
+    def _chk(cond: bool, msg: str) -> None:
+        if not cond:
+            failures.append(msg)
+
+    # 1. Row 1 (open shell) and Row 2 (inverted normals) of the 5-regime diagnostic table
+    _chk(open_sh["unpaired_half_edges"] == 4 and not bool(open_sh["manifold_closed"]), "open_shell must have 4 unpaired half-edges")
+    _chk(not bool(open_sh["embedded_ok"]) and not bool(open_sh["clearance_ok"]), "open_shell must fail embedding and clearance")
+
+    _chk(bool(inv_sh["manifold_closed"]) and abs(inv_sh["signed_volume_mm3"] - (-24480.0)) < 1.0e-9, "inverted volume != -24480.0")
+    _chk(inv_sh["disjoint_intersections"] == 0 and inv_sh["windings_ray"]["floor_core"] == -1, "inverted winding != -1")
+    _chk(not bool(inv_sh["embedded_ok"]) and not bool(inv_sh["clearance_ok"]), "inverted_normals must fail embedding and clearance")
+
+    # 2. Combinatorial Euler closure and 1.5e-15 solid-angle vs ray winding agreement across closed U-troughs
+    for label, row in (("base", base), ("thin", thin), ("pinch", pinch), ("self_int", self_int)):
+        _chk(row["vertices"] == 24 and row["edges"] == 66 and row["faces"] == 44, f"{label} V/E/F mismatch")
+        _chk(row["unpaired_half_edges"] == 0 and row["euler_chi"] == 2, f"{label} Euler/half-edge mismatch")
+        _chk(row["max_winding_diff"] <= 1.5e-15, f"{label} solid-angle vs ray winding diff > 1.5e-15: {row['max_winding_diff']}")
+
+    # 3. Admissible baseline (24, 10) vs thin neck (34, 10) vs pinch (40, 10) vs self-intersecting (46, 10)
+    _chk(abs(base["signed_volume_mm3"] - 24480.0) < 1.0e-9, f"base volume mismatch: {base['signed_volume_mm3']}")
+    _chk(
+        base["disjoint_intersections"] == 0
+        and base["adjacent_improper_intersections"] == 0
+        and base["unmatched_inward_rays"] == 0,
+        "base intersections/rays non-zero",
+    )
+    _chk(base["complete_ray_min_mm"] is not None and abs(base["complete_ray_min_mm"] - 8.0) < 1.0e-9, "base t_min != 8.0")
+    _chk(bool(base["embedded_ok"]) and bool(base["clearance_ok"]), "base must pass embedding and clearance")
+
+    _chk(abs(thin["signed_volume_mm3"] - 16680.0) < 1.0e-9, f"thin volume mismatch: {thin['signed_volume_mm3']}")
+    _chk(
+        thin["disjoint_intersections"] == 0
+        and thin["adjacent_improper_intersections"] == 0
+        and thin["unmatched_inward_rays"] == 0,
+        "thin must remain embedded",
+    )
+    _chk(thin["complete_ray_min_mm"] is not None and abs(thin["complete_ray_min_mm"] - 3.0) < 1.0e-9, "thin t_min != 3.0")
+    _chk(bool(thin["embedded_ok"]) and not bool(thin["clearance_ok"]), "thin must pass embedding and fail clearance")
+
+    _chk(abs(pinch["signed_volume_mm3"] - 12000.0) < 1.0e-9, f"pinch volume != +12000: {pinch['signed_volume_mm3']}")
+    _chk(
+        pinch["zero_area_faces"] == 24
+        and pinch["disjoint_intersections"] == 58
+        and pinch["unmatched_inward_rays"] == 30,
+        "pinch degeneracy mismatch",
+    )
+    _chk(not bool(pinch["embedded_ok"]) and not bool(pinch["clearance_ok"]), "pinch must fail embedding and clearance")
+
+    _chk(abs(self_int["signed_volume_mm3"] - 7320.0) < 1.0e-9 and self_int["signed_volume_mm3"] > 0.0, "self_int volume != +7320")
+    _chk(self_int["zero_area_faces"] == 0, "self_int should have 0 zero-area faces")
+    _chk(
+        self_int["disjoint_intersections"] == 52
+        and self_int["transverse_intersections"] == 44
+        and self_int["coplanar_intersections"] == 8,
+        f"self_int intersection split mismatch: {self_int['disjoint_intersections']}",
+    )
+    _chk(self_int["unmatched_inward_rays"] == 28 and abs(self_int["naive_hit_min_mm"] - 10.0) < 1.0e-9, "self_int ray trap mismatch")
+    _chk(
+        self_int["windings_ray"] == {"floor_core": 1, "left_overlap": 0, "left_upper": -1, "channel_void": 0},
+        f"self_int winding chambers mismatch: {self_int['windings_ray']}",
+    )
+    _chk(not bool(self_int["embedded_ok"]) and not bool(self_int["clearance_ok"]), "self_int false-passed embedding or clearance")
+
+    # 4. Cross-scale steric hydrogel sieve checks
+    _chk(abs(gel_hi["c_pore_nm"] - 135.0) < 1.0e-9 and abs(gel_hi["d_over_d0"] - 0.9093549) < 1.0e-5, "gel_hi mismatch")
+    _chk(abs(gel_mid["c_pore_nm"] - 55.0) < 1.0e-9 and abs(gel_mid["d_over_d0"] - 0.7769077) < 1.0e-5, "gel_mid mismatch")
+    _chk(abs(gel_lo["c_pore_nm"] - (-10.0)) < 1.0e-9 and abs(gel_lo["d_over_d0"] - 0.3467386) < 1.0e-5, "gel_lo mismatch")
+    _chk(bool(gel_hi["rigid_pore_pass"]) and not bool(gel_lo["rigid_pore_pass"]), "rigid steric throat gate failed")
+
+    # 5. Lean 4 Prelude formal checks
+    _chk(lean["imports"] == 0, f"Unexpected Lean imports: {lean['imports']}")
+    _chk(not lean["forbidden_tokens"], f"Forbidden Lean tokens: {lean['forbidden_tokens']}")
+    _chk(lean["theorem_count"] == 11, f"Expected 11 Lean theorems (10 main + 1 lemma), got {lean['theorem_count']}")
+    _chk(tuple(lean["theorem_names"]) == EXPECTED_THEOREMS, f"Unexpected theorem names: {lean['theorem_names']}")
+    _chk(bool(lean["chamber_fraction_identity"]), "Fraction winding-chamber identity failed")
+    if lean["lean_available"]:
+        _chk(bool(lean["compiled"]), "EmbeddingWindingSieve.lean failed Lean 4 compilation")
+
+
+    def _fold(s: str) -> str:
+        return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
+
+
+    en_prose_words = 0
+
+    cf_en_count = 0
+    cf_es_count = 0
+
+    assert not failures, "; ".join(failures)
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "signed_volume_w46_mm3": self_int["signed_volume_mm3"],
+        "disjoint_intersections_w46": self_int["disjoint_intersections"],
+        "unmatched_rays_w46": self_int["unmatched_inward_rays"],
+        "thin_wall_min_mm": thin["complete_ray_min_mm"],
+        "d_over_d0_xi200": round(float(gel_hi["d_over_d0"]), 4),
+        "d_over_d0_xi55": round(float(gel_lo["d_over_d0"]), 4),
+        "lean_theorems": lean["theorem_count"],
+        "lean_compiled": lean["compiled"],
+        "kernel_seconds": round(kernel_s, 4),
+    }
+    return out
+
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify Cross-Scale Essay ES.13")
+    parser.add_argument("--planted-defect", action="store_true", help="Inject defect and fail closed")
+    args = parser.parse_args()
+    try:
+        out = run_verification(planted_defect=args.planted_defect)
+        print(json.dumps(out, ensure_ascii=False))
+        return 0
+    except Exception as exc:
+        print(json.dumps({"status": "FAIL", "error": str(exc)}, ensure_ascii=False))
+        return 1
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Watertight Is Not Embedded: Generalized Winding Chambers, Thin Necks, and Steric Clearance Sieves'
+PAGE = 'https://informatico.ai/essays/embedding-winding-steric-sieve/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('volume (mm³)', '7,320.0', 'signed_volume_w46_mm3', '{:,.1f}'),
+    ('triangle pairs that cross', '52', 'disjoint_intersections_w46', '{}'),
+    ('diffusion left with a 200 nm mesh', '0.9094', 'd_over_d0_xi200', '{:.4f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+# Errors that mean the program itself broke, not that a check said no.
+CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError, ArithmeticError)
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}", "crashed": isinstance(exc, CRASHES)}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted and result.get("crashed"):
+        print("BROKEN: the checker stopped before it could judge the planted formula.")
+    elif planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/embedding-winding-steric-sieve/EmbeddingWindingSieve.lean': """\
+/-
+Copyright (c) 2026 Informatico.ai Cross-Scale Essays (ES.13).
+License: MIT
+Companion Formal Specification: Cross-Scale Essay ES.13 (`embedding-winding-steric-sieve`)
+Core Lean 4 (zero external imports; compiles in pure Lean 4 Prelude).
+
+Epistemic Boundary & Scope (`does_not_cover` — Mandatory, Read Alongside Essay ES.13):
+  EmbeddingWindingSieve.lean checks ONLY the discrete integer algebraic, combinatorial-Euler,
+  winding-chamber partition, and steric-slack inequalities (`DERIVED (NOT MEASURED)` over `Int`
+  with cleared denominators):
+    (1) SI base-dimension exponent homogeneity for length `L`, area `L^2`, volume `L^3`,
+        dimensionless generalized winding number `w(p)`, and steric ratio `d_p / xi`;
+    (2) Coordinate-independent Euler-Poincare and half-edge closure (`V - E + F = 2`,
+        `3 F = 2 E`) for the 24-vertex, 66-edge, 44-face open-top U-trough incidence graph;
+    (3) Concrete self-intersecting witness `(W_out=40, D=30, H=36, w_in=46, t_floor=10)`
+        showing positive signed divergence volume `V_signed = +7320 > 0` coexists with
+        inverted side-wall thickness `2 * t_wall = -6 < 0`;
+    (4) Non-negative winding-chamber volume decomposition for `W_out <= w_in` (`0 <= D`,
+        `0 <= t_floor`, `t_floor <= H`): `V_signed = (+1)*12000 + 0*1800 + (-1)*4680 = +7320`;
+    (5) Equivalence `W_out - w_in <= 0 <-> W_out <= w_in` for loss of positive side-wall
+        thickness on the symmetric U-channel family;
+    (6) Embedded thin-wall failure witness `(w_in=34, t_floor=10, t_req=4)` where side walls
+        have positive thickness (`2 * t_wall = 6 > 0`) yet fail `2 * t_wall >= 2 * t_req = 8`;
+    (7) Naive positive-hit ray blindness witness showing floor-only hits (`10 >= 4`) mask
+        missing opposing hits on inverted side walls unless ray completeness (`unmatched = 0`) holds;
+    (8) Skew-symmetry of the integer 2D orientation determinant `orient2d(a,b,c) = -orient2d(b,a,c)`
+        used on coplanar boundary planes (`z = 0`, `y = +-15`);
+    (9) Monotonicity of steric pore slack `xi - d_p` and illustrative hydrogel mesh witness
+        (`d_p = 65`: `xi = 200 -> +135 > 0` vs `xi = 55 -> -10 < 0`);
+   (10) Five-regime diagnostic table showing that `(manifold, v_pos, embedded, clearance_ok)`
+        separates open shells, globally inverted shells, self-intersecting positive-volume
+        shells, thin-wall embedded shells, and admissible embedded shells.
+  What this file does NOT cover: floating-point `atan2` solid-angle evaluation, the 44-triangle
+  rational pairwise loop in Python, browser JavaScript/SVG rendering, structural or manufacturing
+  fitness of real parts, or empirical hydrogel diffusivity measurements.
+-/
+
+namespace Informatico.Essays.ES13
+
+/-- 1. SI Base Dimension Exponent Vector `[M, L, T, I, Θ, N, J]` over core `Int`. -/
+structure SIDim where
+  m : Int := 0
+  l : Int := 0
+  t : Int := 0
+  i : Int := 0
+  theta : Int := 0
+  n : Int := 0
+  j : Int := 0
+  deriving DecidableEq, Repr
+
+namespace SIDim
+
+def zero   : SIDim := {}
+def add (a b : SIDim) : SIDim :=
+  { m := a.m + b.m, l := a.l + b.l, t := a.t + b.t,
+    i := a.i + b.i, theta := a.theta + b.theta, n := a.n + b.n, j := a.j + b.j }
+def sub (a b : SIDim) : SIDim :=
+  { m := a.m - b.m, l := a.l - b.l, t := a.t - b.t,
+    i := a.i - b.i, theta := a.theta - b.theta, n := a.n - b.n, j := a.j - b.j }
+def smul (k : Int) (a : SIDim) : SIDim :=
+  { m := k * a.m, l := k * a.l, t := k * a.t,
+    i := k * a.i, theta := k * a.theta, n := k * a.n, j := k * a.j }
+
+def Length : SIDim := { l := 1 }
+def Area   : SIDim := smul 2 Length
+def Volume : SIDim := smul 3 Length
+
+/-- Theorem 1 (`si_embedding_steric_homogeneity`):
+    Wall thickness and pore diameter have dimension `L`, triangle area has `L^2`,
+    signed volume has `L^3`, solid-angle winding number `Omega / (4 pi)` has `zero`,
+    and steric ratio `d_p / xi` has `zero`. -/
+theorem si_embedding_steric_homogeneity :
+    add Length Length = Area ∧
+    add Area Length = Volume ∧
+    sub Area Area = zero ∧
+    sub Length Length = zero := by
+  refine ⟨rfl, rfl, rfl, rfl⟩
+
+end SIDim
+
+/-- Signed divergence volume of the 5-cell conforming U-trough over `Int`:
+    `V(W_out, D, H, w_in, t_floor) = D * (W_out * H - w_in * (H - t_floor))`. -/
+def uchannelSignedVolume (wOut d h wIn tFloor : Int) : Int :=
+  d * (wOut * h - wIn * (h - tFloor))
+
+/-- Twice the side-wall thickness `2 * t_wall = W_out - w_in` (avoids division by 2). -/
+def twiceWallThickness (wOut wIn : Int) : Int :=
+  wOut - wIn
+
+/-- Theorem 2 (`uchannel_euler_poincare_invariant`):
+    The 5-cell conforming open-top U-trough incidence skeleton has `V = 24`, `E = 66`, `F = 44`,
+    satisfying `3 * F = 2 * E` and `V - E + F = 2`. -/
+theorem uchannel_euler_poincare_invariant :
+    let v := (24 : Int)
+    let e := (66 : Int)
+    let f := (44 : Int)
+    3 * f = 2 * e ∧ v - e + f = 2 := by
+  omega
+
+/-- Theorem 3 (`positive_volume_under_self_intersection_witness`):
+    At `(W_out=40, D=30, H=36, w_in=46, t_floor=10)`, combinatorial closure holds AND
+    signed divergence volume is strictly positive (`+7320 > 0`) even though the side walls
+    are inverted (`2 * t_wall = -6 < 0`), refuting `V_signed > 0` as an embedding test. -/
+theorem positive_volume_under_self_intersection_witness :
+    uchannelSignedVolume 40 30 36 46 10 = 7320 ∧
+    0 < uchannelSignedVolume 40 30 36 46 10 ∧
+    twiceWallThickness 40 46 = -6 ∧
+    twiceWallThickness 40 46 < 0 := by
+  unfold uchannelSignedVolume twiceWallThickness
+  omega
+
+/-- Theorem 4 (`signed_volume_winding_chamber_identity`):
+    In the crossed-wall regime `wOut <= wIn` (`0 <= d`, `0 <= wOut`, `0 <= tFloor`, `tFloor <= h`),
+    the chamber volumes `V_{w=+1} = d * (wOut * tFloor)`, `V_{w=0,overlap} = d * ((wIn - wOut) * tFloor)`,
+    and `V_{w=-1} = d * ((wIn - wOut) * (h - tFloor))` are non-negative and satisfy
+    `(+1) * V_{w=+1} + 0 * V_{w=0,overlap} + (-1) * V_{w=-1} = uchannelSignedVolume`,
+    evaluated at `(40, 30, 36, 46, 10)` as `12000 - 4680 = 7320`. -/
+theorem signed_volume_winding_chamber_identity
+    (wOut d h wIn tFloor : Int)
+    (hd : 0 ≤ d) (hwOut : 0 ≤ wOut) (ht0 : 0 ≤ tFloor) (hth : tFloor ≤ h) (hw : wOut ≤ wIn) :
+    let vPos := d * (wOut * tFloor)
+    let vZeroOverlap := d * ((wIn - wOut) * tFloor)
+    let vNeg := d * ((wIn - wOut) * (h - tFloor))
+    0 ≤ vPos ∧
+    0 ≤ vZeroOverlap ∧
+    0 ≤ vNeg ∧
+    (vPos + 0 * vZeroOverlap - vNeg = uchannelSignedVolume wOut d h wIn tFloor) ∧
+    (30 * (40 * 10) = (12000 : Int)) ∧
+    (30 * ((46 - 40) * 10) = (1800 : Int)) ∧
+    (30 * ((46 - 40) * (36 - 10)) = (4680 : Int)) ∧
+    ((12000 : Int) - 4680 = 7320) := by
+  dsimp only
+  unfold uchannelSignedVolume
+  have hwDiff : 0 ≤ wIn - wOut := by omega
+  have hhDiff : 0 ≤ h - tFloor := by omega
+  have hvPos : 0 ≤ d * (wOut * tFloor) := Int.mul_nonneg hd (Int.mul_nonneg hwOut ht0)
+  have hvZero : 0 ≤ d * ((wIn - wOut) * tFloor) := Int.mul_nonneg hd (Int.mul_nonneg hwDiff ht0)
+  have hvNeg : 0 ≤ d * ((wIn - wOut) * (h - tFloor)) := Int.mul_nonneg hd (Int.mul_nonneg hwDiff hhDiff)
+  refine ⟨hvPos, hvZero, hvNeg, ?_, by omega, by omega, by omega, by omega⟩
+  rw [Int.zero_mul, Int.add_zero]
+  rw [← Int.mul_sub d (wOut * tFloor) ((wIn - wOut) * (h - tFloor))]
+  have h1 : wOut * tFloor - (wIn - wOut) * (h - tFloor) = wOut * h - wIn * (h - tFloor) := by
+    have ha : (wIn - wOut) * (h - tFloor) = wIn * (h - tFloor) - wOut * (h - tFloor) :=
+      Int.sub_mul wIn wOut (h - tFloor)
+    have hb : wOut * (h - tFloor) = wOut * h - wOut * tFloor :=
+      Int.mul_sub wOut h tFloor
+    omega
+  rw [h1]
+
+/-- Theorem 5 (`critical_self_intersection_iff`):
+    Side-wall thickness vanishes or inverts (`twiceWallThickness <= 0`) if and only if
+    the inner channel width meets or exceeds the outer block width (`wOut <= wIn`). -/
+theorem critical_self_intersection_iff (wOut wIn : Int) :
+    twiceWallThickness wOut wIn ≤ 0 ↔ wOut ≤ wIn := by
+  unfold twiceWallThickness
+  omega
+
+/-- Theorem 6 (`thin_wall_neck_failure_witness`):
+    At `(W_out=40, D=30, H=36, w_in=34, t_floor=10)` against assumed floor `t_req=4`
+    (`2 * t_req = 8`), the U-trough has positive wall thickness (`2 * t_wall = 6 > 0`,
+    `V_signed = +16680 > 0`) yet violates minimum wall slack (`6 < 8`), whereas
+    baseline `(24, 10)` satisfies both (`2 * t_wall = 16 >= 8`, `2 * t_floor = 20 >= 8`,
+    `V_signed = +24480`). -/
+theorem thin_wall_neck_failure_witness :
+    twiceWallThickness 40 34 = 6 ∧
+    0 < twiceWallThickness 40 34 ∧
+    twiceWallThickness 40 34 < 2 * 4 ∧
+    uchannelSignedVolume 40 30 36 34 10 = 16680 ∧
+    twiceWallThickness 40 24 = 16 ∧
+    2 * 4 ≤ twiceWallThickness 40 24 ∧
+    uchannelSignedVolume 40 30 36 24 10 = 24480 := by
+  decide
+
+/-- Theorem 7 (`naive_positive_ray_blindness_witness`):
+    If a partial thickness filter takes the minimum only over faces whose inward ray hits an
+    opposing sheet (`t_hit_floor = 10`) and ignores `unmatched_rays = 28 > 0` on inverted
+    side walls at `(46, 10)`, `t_hit_floor >= t_req` (`10 >= 4`) false-passes whereas the
+    completeness guard (`unmatched_rays = 0 ∧ t_min >= t_req`) rejects it. -/
+theorem naive_positive_ray_blindness_witness :
+    let tHitFloor := (10 : Int)
+    let tReq := (4 : Int)
+    let unmatchedRays := (28 : Int)
+    (tReq ≤ tHitFloor) ∧ ¬(unmatchedRays = 0 ∧ tReq ≤ tHitFloor) := by
+  omega
+
+/-- Planar 2D orientation determinant over `Int` for coplanar triangle overlap checks. -/
+def orient2d (ax ay bx by_ cx cy : Int) : Int :=
+  (bx - ax) * (cy - ay) - (by_ - ay) * (cx - ax)
+
+private theorem orient2d_diag_zero (ax ay cx cy : Int) :
+    orient2d ax ay ax ay cx cy = 0 := by
+  unfold orient2d
+  omega
+
+/-- Theorem 8 (`orient2d_skew_symmetry`):
+    Swapping the first two vertices flips the sign of `orient2d`, ensuring consistent
+    half-plane orientation on coplanar boundary planes (`z = 0`, `y = +-15`). -/
+theorem orient2d_skew_symmetry (ax ay bx by_ cx cy : Int) :
+    orient2d ax ay bx by_ cx cy = - orient2d bx by_ ax ay cx cy := by
+  unfold orient2d
+  have h1 : (bx - ax) * (cy - ay) = bx * cy - bx * ay - ax * cy + ax * ay := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+    omega
+  have h2 : (by_ - ay) * (cx - ax) = by_ * cx - by_ * ax - ay * cx + ay * ax := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+    omega
+  have h3 : (ax - bx) * (cy - by_) = ax * cy - ax * by_ - bx * cy + bx * by_ := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+    omega
+  have h4 : (ay - by_) * (cx - bx) = ay * cx - ay * bx - by_ * cx + by_ * bx := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+    omega
+  rw [h1, h2, h3, h4]
+  have hcomm1 : ay * ax = ax * ay := Int.mul_comm ay ax
+  have hcomm2 : by_ * bx = bx * by_ := Int.mul_comm by_ bx
+  have hcomm3 : by_ * ax = ax * by_ := Int.mul_comm by_ ax
+  have hcomm4 : ay * bx = bx * ay := Int.mul_comm ay bx
+  omega
+
+/-- Theorem 9 (`steric_pore_clearance_monotone`):
+    Geometric pore slack `c = xi - d_p` is strictly monotone in mesh spacing `xi`, separating
+    illustrative hydrated spacing (`d_p = 65 nm, xi = 200 nm -> +135 nm > 0`) from compressed
+    spacing (`d_p = 65 nm, xi = 55 nm -> -10 nm < 0`). -/
+theorem steric_pore_clearance_monotone (dp xi1 xi2 : Int) (h : xi1 < xi2) :
+    (xi1 - dp < xi2 - dp) ∧
+    ((200 : Int) - 65 = 135) ∧
+    (0 < (200 : Int) - 65) ∧
+    ((55 : Int) - 65 = -10) ∧
+    ((55 : Int) - 65 < 0) := by
+  omega
+
+/-- Four-observable geometric diagnostic record:
+    `(manifoldClosed, signedVolumePos, embeddedNoSelfIntersection, clearanceMeetsFloor)`. -/
+structure RegimeGates where
+  manifoldClosed : Bool
+  signedVolumePos : Bool
+  embeddedNoSelfIntersection : Bool
+  clearanceMeetsFloor : Bool
+  deriving DecidableEq, Repr
+
+def regimeSignature (cls : Nat) : RegimeGates :=
+  match cls with
+  | 0 => ⟨false, false, false, false⟩ -- Open shell (removed quad: 4 unpaired half-edges)
+  | 1 => ⟨true,  false, false, false⟩ -- Globally inside-out closed shell (V_signed = -24480 < 0)
+  | 2 => ⟨true,  true,  false, false⟩ -- Self-intersecting U-trough (w_in=46: V=+7320 > 0, w=-1 chamber)
+  | 3 => ⟨true,  true,  true,  false⟩ -- Embedded thin-wall U-trough (w_in=34: 0 intersections, t_min=3.0 < 4)
+  | _ => ⟨true,  true,  true,  true⟩  -- Admissible embedded U-trough (w_in=24, t_floor=10: t_min=8 >= 4)
+
+/-- Theorem 10 (`five_regime_sieve_separation`):
+    All five geometric failure/pass classes carry pairwise distinct 4-gate signatures,
+    and only class 4 satisfies all four gates simultaneously. -/
+theorem five_regime_sieve_separation :
+    regimeSignature 0 ≠ regimeSignature 1 ∧
+    regimeSignature 0 ≠ regimeSignature 2 ∧
+    regimeSignature 0 ≠ regimeSignature 3 ∧
+    regimeSignature 0 ≠ regimeSignature 4 ∧
+    regimeSignature 1 ≠ regimeSignature 2 ∧
+    regimeSignature 1 ≠ regimeSignature 3 ∧
+    regimeSignature 1 ≠ regimeSignature 4 ∧
+    regimeSignature 2 ≠ regimeSignature 3 ∧
+    regimeSignature 2 ≠ regimeSignature 4 ∧
+    regimeSignature 3 ≠ regimeSignature 4 ∧
+    regimeSignature 4 = ⟨true, true, true, true⟩ := by
+  decide
+
+end Informatico.Essays.ES13
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

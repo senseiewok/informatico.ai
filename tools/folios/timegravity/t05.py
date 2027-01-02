@@ -48,6 +48,8 @@ ROMERO = "T05-ROMEROISART2011"
 SELLNER = "T05-SELLNER2017"
 DANIA = "T05-DANIA2024"
 MAGRINI = "T05-MAGRINI2021"
+BRACCINI = "T05-BRACCINI2026"
+FABIANO = "T05-FABIANO2026"
 
 PAGE: dict = {
     "slug": SLUG,
@@ -87,14 +89,14 @@ PAGE: dict = {
     "skill_filename": "timegravity-t05-entanglement-channels.SKILL.md",
     "open_question_en": "If a classical slope can entangle, what would count as quantum gravity?",
     "open_question_es": "Si una pendiente clásica puede entrelazar, ¿qué contaría como gravedad cuántica?",
-    "ledger_ids": [BOSE, MV, WEST, FUCHS, AGAF, TROY, KTM, PERES, WOOT, AZIZ, TRILLO, SCHN, MV25, DIOSI25, TOBAR, TILLOY, VDK, LEE, TAN, LEE21, MURATA, DIOSI87, PENROSE96, DONADI21, RIJAVEC, FENG, CHEV, SCHUT, HORN, HACK, ROMERO, SELLNER, DANIA, MAGRINI],
+    "ledger_ids": [BOSE, MV, WEST, FUCHS, AGAF, TROY, KTM, PERES, WOOT, AZIZ, TRILLO, SCHN, MV25, DIOSI25, TOBAR, TILLOY, VDK, LEE, TAN, LEE21, MURATA, DIOSI87, PENROSE96, DONADI21, RIJAVEC, FENG, CHEV, SCHUT, HORN, HACK, ROMERO, SELLNER, DANIA, MAGRINI, BRACCINI, FABIANO],
     "ai_line_en": (
-        "AI contribution to the cited results: none. No AI system contributed to any proposal, measurement, derivation or rebuttal cited on this page. "
+        "AI contribution to the cited results: one source declares it. The authors of the November 2026 preprint (Braccini et al.) state that AI models were used in numerical evaluations, in checking the proofs, in some steps towards two bounds and in editing. This page knows of no AI contribution to the other cited results. "
         "The page text, instrument and verifier were drafted with AI assistance and checked by the site maintainer against the primary sources listed below."
     ),
     "ai_line_es": (
-        "Contribución de IA a los resultados citados: ninguna. Ningún sistema de IA contribuyó a alguna propuesta, medición, derivación o réplica citada en "
-        "esta página. El texto, el instrumento y el verificador se redactaron con asistencia de IA y los revisó quien mantiene el sitio contra las fuentes primarias listadas abajo."
+        "Contribución de IA a los resultados citados: una fuente la declara. Los autores de la prepublicación de noviembre de 2026 (Braccini et al.) dicen que usaron modelos de IA en evaluaciones numéricas, en la revisión de las demostraciones, en algunos pasos hacia dos cotas y en la edición. Esta página no conoce contribución de IA en los demás resultados citados. "
+        "El texto, el instrumento y el verificador se redactaron con asistencia de IA y los revisó quien mantiene el sitio contra las fuentes primarias listadas abajo."
     ),
     "instrument": {
         "kind": "bmv",
@@ -121,14 +123,6 @@ PAGE: dict = {
             "fijan la masa, la separación, la división, el tiempo de espera, una tasa local de desfase y la σ del modelo. El apagado cambia qué canal siguen las lecturas. El defecto plantado es un canal clásico LOCC que entrelaza, "
             "que el verificador rechaza. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
-    },
-    "predict": {
-        "q_en": "Before you move the sliders: the 2017 geometry, held for 2.5 s, if the mediator is quantum. How entangled are the two masses, on a scale where 0 is none and 1 is maximal?",
-        "q_es": "Antes de mover los deslizadores: la geometría de 2017, sostenida 2.5 s, si el mediador es cuántico. ¿Qué tan entrelazadas quedan las dos masas, en una escala donde 0 es nada y 1 es máximo?",
-        "options": [("About 0.16", "Alrededor de 0.16"), ("About 0.9", "Alrededor de 0.9"), ("Exactly zero: gravity is too weak", "Exactamente cero: la gravedad es demasiado débil")],
-        "answer": 0,
-        "reveal_en": "Concurrence 0.16, from an entanglement phase of 0.31 rad. The same geometry held for 25 s would reach 1. Weak is not zero; what the proposal needs is isolation, not strength.",
-        "reveal_es": "Concurrencia 0.16, por una fase de entrelazamiento de 0.31 rad. La misma geometría sostenida 25 s llegaría a 1. Débil no es cero; lo que la propuesta necesita es aislamiento, no fuerza.",
     },
     "sections": [
         {"type": "h2", "id": "proposal", "en": "I · The proposal, and the phase it predicts", "es": "I · La propuesta, y la fase que predice", "short_en": "I · Proposal", "short_es": "I · Propuesta"},
@@ -278,12 +272,12 @@ PAGE: dict = {
               "la carta: el modelo predice entrelazamiento solo cuando la separación más cercana de las masas queda por debajo de 0.8508σ (la carta: 0.8501σ en su texto, "
               "0.850872σ en su apéndice), el entrelazamiento es transitorio, y para la geometría de ejemplo de la carta (10⁻¹⁵ kg, división de 23 µm, a 24 µm) "
               "nada se entrelaza a σ = 50 µm mientras que a σ = 75, 100 y 250 µm la negatividad dura unas 5 horas, 16 horas y 20 días."),
-            T(" On the same model the smearing softens gravity itself below about 2σ: at σ = 75 µm it puts the pull between those two masses at 24 µm at "
-              "18 % of Newton's. For the 2017 geometry, with a split of 250 µm, the model entangles only for σ above 525 µm and shows less than one part in a "
+            T(" On the same model the smearing softens gravity itself below about 2σ: at σ = 75 µm it leaves the potential energy of those two masses at 24 µm at "
+              "18 % of Newton's, and the force at 0.3 %. For the 2017 geometry, with a split of 250 µm, the model entangles only for σ above 525 µm and shows less than one part in a "
               "thousand of negativity at 2.5 s, because its entanglement takes hours to build. The page's planted defect for this kernel drops the model's own "
               "decoherence and keeps its phases; the critical separation then disappears, and the verifier rejects it. All of this is one model's arithmetic; the label is PROPOSED.",
-              " En el mismo modelo el suavizado ablanda la gravedad misma por debajo de unas 2σ: a σ = 75 µm pone la atracción entre esas dos masas a 24 µm "
-              "en el 18 % de la de Newton. Para la geometría de 2017, con una división de 250 µm, el modelo entrelaza solo para σ por encima de 525 µm y "
+              " En el mismo modelo el suavizado ablanda la gravedad misma por debajo de unas 2σ: a σ = 75 µm deja la energía potencial de esas dos masas a 24 µm "
+              "en el 18 % de la de Newton, y la fuerza en el 0.3 %. Para la geometría de 2017, con una división de 250 µm, el modelo entrelaza solo para σ por encima de 525 µm y "
               "muestra menos de una parte en mil de negatividad a 2.5 s, porque su entrelazamiento tarda horas en formarse. El defecto plantado de la página para este núcleo quita la "
               "decoherencia propia del modelo y conserva sus fases; la separación crítica entonces desaparece, y el verificador lo rechaza. Todo esto es "
               "la aritmética de un modelo; la etiqueta es PROPUESTO."),
@@ -425,15 +419,11 @@ PAGE: dict = {
             T(" The proposal the letter took its geometry from screens the Casimir force with a conducting plate 1 µm wide and demands that the Casimir pull of "
               "each mass toward the plate stay below a tenth of the magnetic pull that closes the interferometer; on that condition, with its own "
               "numbers, the inner states must keep 8 µm from the plate at 10⁻¹⁵ kg, so the nearest separation cannot fall below 17 µm (27 µm at "
-              "10⁻¹⁴ kg; the proposal's own 24 µm clears the floor). Under that floor the window for the letter's 23 µm split, 15 µm, is closed; "
-              "for splits of 10 µm and less it stays open, between 17 and 27 µm, with a negativity peaking at 0.01 to 0.04 after five hours to "
-              "five weeks at 10⁻¹⁵ kg.",
+              "10⁻¹⁴ kg; the proposal's own 24 µm clears the floor). Under that floor the window for the letter\'s 23 µm split, below 6 µm, is closed; for splits of 10 µm and less it stays open, between 17 and 27 µm, with a negativity peaking from 0.002 after under an hour (at a 10 µm split) up to 0.04 after five weeks (0.02 to 0.04 over five hours to five weeks for splits of 5 µm down to 0.5 µm) at 10⁻¹⁵ kg.",
               " La propuesta de la que la carta tomó su geometría apantalla la fuerza de Casimir con una placa conductora de 1 µm de ancho y exige que la "
               "atracción de Casimir de cada masa hacia la placa quede por debajo de una décima de la atracción magnética que cierra el "
               "interferómetro; con esa condición, y sus propios números, los estados interiores deben quedar a 8 µm de la placa a 10⁻¹⁵ kg, así "
-              "que la separación más cercana no puede bajar de 17 µm (27 µm a 10⁻¹⁴ kg; los 24 µm propios de la propuesta libran el piso). Bajo ese "
-              "piso la ventana para la división de 23 µm de la carta, 15 µm, está cerrada; para divisiones de 10 µm o menos sigue abierta, entre "
-              "17 y 27 µm, con una negatividad que alcanza 0.01 a 0.04 tras cinco horas a cinco semanas a 10⁻¹⁵ kg."),
+              "que la separación más cercana no puede bajar de 17 µm (27 µm a 10⁻¹⁴ kg; los 24 µm propios de la propuesta libran el piso). Bajo ese piso la ventana para la división de 23 µm de la carta, por debajo de 6 µm, está cerrada; para divisiones de 10 µm o menos sigue abierta, entre 17 y 27 µm, con una negatividad máxima desde 0.002 en menos de una hora (con división de 10 µm) hasta 0.04 tras cinco semanas (0.02 a 0.04 entre cinco horas y cinco semanas para divisiones de 5 µm a 0.5 µm) a 10⁻¹⁵ kg."),
             C("OPEN", [TRILLO, LEE, TAN],
               "Whether the published analysis, run on its own data, would reject the smeared shape is for the experiment to say, and the second group's bound "
               "at 48 µm is stated as published because its geometry is not in the open text; the letter calls the entangling range of σ 'previously untested' "
@@ -530,12 +520,10 @@ PAGE: dict = {
             C("PROPOSED", [TRILLO, BOSE, MV],
               "Inside that region, in that layout, time does the separating. For a 10⁻¹⁵ kg pair at the 17 µm floor with a split a thirtieth of the gap, the quantum "
               "channel reaches full entanglement in 14 hours; at that moment the hybrid dynamics at σ = 33 µm shows a negativity of 0.0013, and its own "
-              "peak of 0.037 comes after about five weeks. At the 10⁻¹⁴ kg floor, where 33 µm barely clears the hybrid threshold of 32 µm, the quantum "
-              "channel takes 13 minutes and the hybrid dynamics shows 0.0004 then and never exceeds 0.001.",
+              "peak of 0.037 comes after about five weeks. At the 10⁻¹⁴ kg floor, where 33 µm barely clears the hybrid threshold of 32 µm, the quantum channel takes 13 minutes and the hybrid dynamics shows 0.0004 then and peaks near 0.0013 (staying below 0.002).",
               "Dentro de esa región, en esa disposición, el tiempo es lo que separa. Para un par de 10⁻¹⁵ kg en el piso de 17 µm con una división de un treintavo de la "
               "separación, el canal cuántico alcanza el entrelazamiento completo en 14 horas; en ese momento la dinámica híbrida a σ = 33 µm muestra una "
-              "negatividad de 0.0013, y su propio máximo de 0.037 llega tras unas cinco semanas. En el piso de 10⁻¹⁴ kg, donde 33 µm apenas supera el umbral "
-              "híbrido de 32 µm, el canal cuántico tarda 13 minutos y la dinámica híbrida muestra 0.0004 entonces y nunca pasa de 0.001."),
+              "negatividad de 0.0013, y su propio máximo de 0.037 llega tras unas cinco semanas. En el piso de 10⁻¹⁴ kg, donde 33 µm apenas supera el umbral híbrido de 32 µm, el canal cuántico tarda 13 minutos y la dinámica híbrida muestra 0.0004 entonces y alcanza un máximo cercano a 0.0013 (por debajo de 0.002)."),
             T(" Across the region the hybrid peak arrives roughly four to sixty times later than the quantum channel's full entanglement and stays well "
               "under a tenth of it. So the hybrid dynamics does not predict a witness of the quantum channel's size on the quantum channel's "
               "timescale, and the quantum channel does not predict a peak of a few hundredths after days of coherence; the page states the two "
@@ -554,9 +542,7 @@ PAGE: dict = {
               "the nearest approach; read as the centre distance, as the 2025 letter reads it, the nearest approach is 24 µm and the threshold 55 µm, a 6 % "
               "deficit, so the table carries both readings. Side by side the threshold drops: with the two superpositions parallel rather than in line, "
               "the hybrid dynamics entangles above 0.65 times the gap at small splits and down to 0.45 times the gap in the large-split limit (putting the parallel hybrid reach at 51.2 µm to 73.2 µm for the 33.1 µm recast, derived in Essay ES.07), while the pure-collapse witness survives "
-              "above 0.44 to 0.47 times it. So the 2024 proposal of micrometre superpositions of 10⁻¹⁴ kg diamonds beside a screening plate, 1.7 µm "
-              "splits 21 µm apart, needs only σ above 13.6 µm, a smearing that leaves the 2020 torque untouched: among the geometries mapped here it is "
-              "the only one the hybrid dynamics could entangle without contradicting the inverse-square data. Its 21 µm gap sits below the 26.5 µm "
+              "above 0.44 to 0.47 times it. So the 2024 proposal of micrometre superpositions of 10⁻¹⁴ kg diamonds beside a screening plate, 1.7 µm splits 21 µm apart, needs only σ above 13.6 µm (and 7.1 µm at its closer 11 µm gap), a smearing that leaves the 2020 torque untouched: among the proposals mapped here, only this 2024 side-by-side scheme (in the four table rows below with a 21 µm or 11 µm gap) can be entangled by the hybrid dynamics without contradicting the inverse-square data. Its 21 µm gap sits below the 26.5 µm "
               "floor this page computes from the free-fall formula; the 2024 scheme traps and screens instead, and the page takes its geometry as published.",
               "El mapa y los datos, aplicados a las geometrías que la literatura ha propuesto de verdad. En la disposición colineal la propuesta de 2017 "
               "necesita de la dinámica híbrida σ por encima de 525 µm y un refinamiento de 2020 con las masas a 100 µm en su mayor acercamiento necesita "
@@ -564,10 +550,7 @@ PAGE: dict = {
               "placa de 1 µm, necesita 82 µm, un déficit de 22 % frente a un borde publicado de 2.5 %. Ese artículo llama a los 47 µm una separación inicial sin "
               "decir si es la distancia entre centros o la aproximación más cercana; leída como distancia entre centros, como la lee la carta de 2025, la "
               "aproximación más cercana es de 24 µm y el umbral de 55 µm, un déficit de 6 %, así que la tabla lleva ambas lecturas. Lado a lado el umbral baja: con las dos "
-              "superposiciones paralelas en vez de en línea, la dinámica híbrida entrelaza por encima de 0.65 veces la separación a divisiones pequeñas y hasta 0.45 veces la separación en el límite de gran división (situando el alcance híbrido paralelo entre 51.2 µm y 73.2 µm para el recast de 33.1 µm, derivado en el Ensayo ES.07), mientras el testigo de colapso puro sobrevive por encima de 0.44 a 0.47 veces ella. Así que la propuesta de 2024 de "
-              "superposiciones micrométricas de diamantes de 10⁻¹⁴ kg junto a una placa de apantallamiento, divisiones de 1.7 µm a 21 µm de distancia, "
-              "necesita solo σ por encima de 13.6 µm, un suavizado que deja intacto el par de 2020: entre las geometrías mapeadas aquí es la única que la "
-              "dinámica híbrida podría entrelazar sin contradecir los datos del inverso del cuadrado. Su separación de 21 µm queda por debajo del piso de "
+              "superposiciones paralelas en vez de en línea, la dinámica híbrida entrelaza por encima de 0.65 veces la separación a divisiones pequeñas y hasta 0.45 veces la separación en el límite de gran división (situando el alcance híbrido paralelo entre 51.2 µm y 73.2 µm para el recast de 33.1 µm, derivado en el Ensayo ES.07), mientras el testigo de colapso puro sobrevive por encima de 0.44 a 0.47 veces ella. Así que la propuesta de 2024 de superposiciones micrométricas de diamantes de 10⁻¹⁴ kg junto a una placa de apantallamiento, divisiones de 1.7 µm a 21 µm de distancia, necesita solo σ por encima de 13.6 µm (y de 7.1 µm en su separación menor de 11 µm), un suavizado que deja intacto el par de 2020: entre las propuestas mapeadas aquí, solo este esquema lado a lado de 2024 (en las cuatro filas de la tabla de abajo con separación de 21 µm u 11 µm) puede ser entrelazado por la dinámica híbrida sin contradecir los datos del inverso del cuadrado. Su separación de 21 µm queda por debajo del piso de "
               "26.5 µm que esta página calcula con la fórmula de caída libre; el esquema de 2024 atrapa y apantalla en su lugar, y la página toma su "
               "geometría tal como se publicó.",
               parent=LEE,
@@ -592,13 +575,9 @@ PAGE: dict = {
               "cinco y ciento veinticinco veces menos.",
               parent=LEE),
             T(" At a thousandth per second, ten times below the rate the proposal budgets for gas and black-body scattering, the hybrid dynamics shows no "
-              "entanglement at any time in that geometry while the quantum channel still reaches 0.34. So within the one geometry the data leave it, the "
-              "hybrid dynamics shows entanglement only at decoherence rates fifty to a hundred and thirty times below the proposal's own budget; the page "
-              "computes the two thresholds and measures neither.",
+              "entanglement at any time in that geometry while the quantum channel still reaches 0.34. So at the 21 µm-gap benchmark of the 2024 proposal, the only mapped proposal the data leave open to it, the hybrid dynamics shows entanglement only at decoherence rates fifty to a hundred and thirty times below the proposal\'s own budget; the page computes the two thresholds and measures neither.",
               " A una milésima por segundo, diez veces por debajo de la tasa que la propuesta presupuesta para la dispersión por gas y por radiación de cuerpo "
-              "negro, la dinámica híbrida no muestra entrelazamiento en ningún momento en esa geometría mientras el canal cuántico aún alcanza 0.34. Así que, "
-              "dentro de la única geometría que los datos le dejan, la dinámica híbrida muestra entrelazamiento solo a tasas de decoherencia entre cincuenta y "
-              "ciento treinta veces por debajo del propio presupuesto de la propuesta; la página calcula los dos umbrales y no mide ninguno."),
+              "negro, la dinámica híbrida no muestra entrelazamiento en ningún momento en esa geometría mientras el canal cuántico aún alcanza 0.34. Así que, en la geometría de referencia con separación de 21 µm de la propuesta de 2024, la única de las mapeadas que los datos le dejan abierta, la dinámica híbrida muestra entrelazamiento solo a tasas de decoherencia entre cincuenta y ciento treinta veces por debajo del propio presupuesto de la propuesta; la página calcula los dos umbrales y no mide ninguno."),
         ),
         P(
             C("DERIVED", [HORN, ROMERO, RIJAVEC, VDK],
@@ -796,6 +775,76 @@ PAGE: dict = {
               " La página no dice que la gravedad sea cuántica, ni que no lo sea; no dice que el experimento se correrá, ni qué mostrará. Dice en qué "
               "afirmación publicada descansa cada canal, y que ningún canal tiene una medición detrás."),
         ),
+        {"type": "h3", "id": "order", "en": "Easier tests that could come first", "es": "Pruebas más fáciles que podrían venir antes"},
+        P(
+            C("PROPOSED", [BRACCINI],
+              "A November 2026 preprint argues that, for classical gravity that acts continuously and keeps no memory, two identical bodies, each "
+              "split in two along the line between them, cannot become entangled if a flat screen fits between them in every branch, unless the mass "
+              "that gravity responds to is smeared over a distance comparable to their separation.",
+              "Una prepublicación de noviembre de 2026 sostiene que, para una gravedad clásica que actúa de forma continua y no guarda memoria, dos "
+              "cuerpos idénticos, cada uno dividido en dos a lo largo de la línea que los une, no pueden entrelazarse si cabe una pantalla plana entre "
+              "ellos en cada rama, salvo que la masa a la que responde la gravedad esté suavizada sobre una distancia comparable a su separación."),
+            T(" The model of the 2025 letter is smeared in that way and, on the preprint's account, that is how it entangles in the map above. ",
+              " El modelo de la carta de 2025 está suavizado de esa manera y, según la prepublicación, por eso entrelaza en el mapa de arriba. "),
+            C("PROPOSED", [BRACCINI],
+              "The smearing would show in a force measurement made at that same separation: for spheres split along the line between them, and for any smearing that is the same in "
+              "every direction, the preprint puts the force at 16 % of Newton's or less wherever such a model can entangle.",
+              "El suavizado se notaría en una medición de fuerza hecha a esa misma separación: para esferas divididas a lo largo de la línea que las une, y para cualquier "
+              "suavizado igual en todas las direcciones, la prepublicación pone la fuerza en 16 % de la de Newton o menos dondequiera que un modelo así pueda entrelazar."),
+            T(" ", " "),
+            C("PROPOSED", [TRILLO, TILLOY],
+              "For the one smeared model this page computes, the force at its entangling edge, 0.8508σ, is 5.2 % of Newton's.",
+              "Para el único modelo suavizado que calcula esta página, la fuerza en su borde de entrelazamiento, 0.8508σ, es 5.2 % de la de Newton."),
+            T(" The 16 % bound is not shown for bodies split side by side, the layout of the 2024 proposal above.",
+              " La cota del 16 % no está mostrada para cuerpos divididos lado a lado, la disposición de la propuesta de 2024 de arriba."),
+        ),
+        P(
+            C("PROPOSED", [FABIANO, BRACCINI, KTM],
+              "The second test listens for noise, and builds on the same trade-off as the minimum decoherence of the 2014 channel. A 2026 preprint finds that if gravity is not "
+              "quantized, keeps no memory, looks the same to observers in steady motion, follows Newton's law on average and entangles nothing, it must shake matter by a "
+              "minimum amount: roughly 10⁻¹⁸ m/s² per root hertz for two masses 1 mm apart, about a thousand times below the level LISA Pathfinder reached. The November "
+              "preprint, which allows for smearing, works out the floor for LISA Pathfinder's own test masses: about five orders of magnitude below what that mission reached, "
+              "once existing force tests cap the smearing length at 1.7 mm.",
+              "La segunda prueba escucha el ruido, y parte del mismo compromiso que la decoherencia mínima del canal de 2014. Una prepublicación de 2026 encuentra que si la "
+              "gravedad no está cuantizada, no guarda memoria, se ve igual para observadores en movimiento uniforme, sigue la ley de Newton en promedio y no entrelaza nada, "
+              "tiene que sacudir la materia en una cantidad mínima: alrededor de 10⁻¹⁸ m/s² por raíz de hertz para dos masas a 1 mm, unas mil veces por debajo del nivel que "
+              "alcanzó LISA Pathfinder. La prepublicación de noviembre, que admite el suavizado, calcula el piso para las propias masas de prueba de LISA Pathfinder: unos cinco "
+              "órdenes de magnitud por debajo de lo que alcanzó esa misión, una vez que las pruebas de fuerza existentes limitan la longitud de suavizado a 1.7 mm."),
+            T(" On the preprint's argument, noise measured below that floor would leave no room for these models, before anyone saw entanglement; how low the floor sits "
+              "depends on how much smearing the force tests still allow.",
+              " Según el argumento de la prepublicación, un ruido medido por debajo de ese piso ya no dejaría lugar a estos modelos, antes de que nadie viera entrelazamiento; "
+              "qué tan bajo queda el piso depende de cuánto suavizado permiten todavía las pruebas de fuerza."),
+        ),
+        {"type": "quiet_ladder"},
+        P(T("The two papers this part rests on are preprints, not peer reviewed. The November result leaves out theories with memory, theories that act in jumps, "
+            "entropic gravity and the Schrödinger–Newton equation, which earlier work finds does not entangle; its authors expect it to extend to the first two but have "
+            "not shown it. They also state that AI models were used in numerical evaluations, in checking the proofs, in some steps towards the force and phase bounds, "
+            "and in editing, and that the ideas and proofs are their own. The 16 % above is that force bound.",
+            "Los dos artículos en que se apoya esta parte son prepublicaciones, sin revisión por pares. El resultado de noviembre deja fuera las teorías con memoria, las que "
+            "actúan a saltos, la gravedad entrópica y la ecuación de Schrödinger–Newton, que según trabajos anteriores no entrelaza; sus autores esperan que se extienda a las "
+            "dos primeras, pero no lo han demostrado. También declaran que usaron modelos de IA en evaluaciones numéricas, en la revisión de las demostraciones, en algunos "
+            "pasos hacia las cotas de fuerza y de fase y en la edición, y que las ideas y las demostraciones son suyas. El 16 % de arriba es esa cota de fuerza.")),
+        {"type": "bridge",
+         "kicker_en": "In Plain Words · Does this unite relativity and quantum theory?",
+         "kicker_es": "En Palabras Sencillas · ¿Esto une la relatividad y la teoría cuántica?",
+         "paras": [
+             P(T("No, but it would test one place where they meet. General relativity describes gravity as the shape of spacetime. Quantum theory lets matter be in "
+                 "two places at once. No experiment has yet shown what gravity does when the thing that causes it is in two places. The two-mass experiment asks one narrow part of "
+                 "that: can gravity link two objects in the way quantum theory calls entanglement? It uses only slow, weak, Newtonian gravity, so nothing in it "
+                 "tests Einstein's equations.",
+                 "No, pero pondría a prueba un lugar donde se encuentran. La relatividad general describe la gravedad como la forma del espacio-tiempo. La teoría "
+                 "cuántica permite que la materia esté en dos lugares a la vez. Ningún experimento ha mostrado todavía qué hace la gravedad cuando aquello que la causa está en dos lugares. "
+                 "El experimento de dos masas pregunta una parte pequeña de eso: ¿puede la gravedad enlazar dos objetos de la manera que la teoría cuántica llama entrelazamiento? "
+                 "Usa solo gravedad newtoniana, lenta y débil, así que nada en él pone a prueba las ecuaciones de Einstein.")),
+             P(T("If the answer is yes, and Newton's law also holds at the same distance, the November preprint argues that a large class of theories in which "
+                 "spacetime stays classical would no longer fit. That would still not join the two theories. It would not say which theory of quantum gravity is right, "
+                 "would not show a graviton, and would not reach the Planck scale, where the two are expected to clash. A clear no, where quantum gravity "
+                 "predicts a yes, would matter just as much.",
+                 "Si la respuesta es sí, y la ley de Newton también se cumple a la misma distancia, la prepublicación de noviembre sostiene que ya no encajaría una "
+                 "clase amplia de teorías en las que el espacio-tiempo sigue siendo clásico. Eso todavía no uniría las dos teorías. No diría cuál teoría de "
+                 "gravedad cuántica es la correcta, no mostraría un gravitón y no llegaría a la escala de Planck, donde se espera que las dos choquen. Un no claro, "
+                 "donde la gravedad cuántica predice un sí, importaría lo mismo.")),
+         ]},
         {"type": "change_box",
          "items": [
              ("A performed experiment that witnessed entanglement would move the quantum channel's row from PROPOSED to SINGLE RESULT, then MEASURED after a second collaboration; the page label would stay OPEN until the dispute over what it settles is resolved in the peer-reviewed record.",
@@ -806,6 +855,8 @@ PAGE: dict = {
               "Una prueba submilimétrica de la ley de Newton analizada por su propia colaboración para el potencial suavizado erf(r/2σ)/r convertiría la pregunta sobre σ de ABIERTO en una COTA sobre el modelo, en cualquier dirección; la estimación de un modo de la página no es ese análisis."),
              ("Until November 2026 this page estimated the smearing the inverse-square tests leave room for at 44 µm, by matching the gravitational-strength edge at one separation; the recast of the published 95 % limits onto the smeared pull superseded it at 33 µm, and a refit of the data by the experiment's authors would settle it as a BOUND in either direction.",
               "Hasta noviembre de 2026 esta página estimó en 44 µm el suavizado para el que dejan sitio las pruebas del inverso del cuadrado, igualando el borde de intensidad gravitatoria a una sola separación; el recast de los límites publicados al 95 % sobre la atracción suavizada lo sustituyó en 33 µm, y un reajuste de los datos por los autores del experimento lo zanjaría como COTA en cualquier dirección."),
+             ("Peer review of the November 2026 preprint would strengthen the order of tests above, and an error found in its argument would remove it.",
+              "La revisión por pares de la prepublicación de noviembre de 2026 reforzaría el orden de pruebas de arriba, y un error hallado en su argumento lo quitaría."),
              ("Peer-reviewed resolution of the 2025 dispute in either direction would collapse the hatched band onto one of its edges and relabel the third channel.",
               "Una resolución revisada por pares de la disputa de 2025 en cualquier dirección colapsaría la banda rayada sobre uno de sus bordes y reetiquetaría el tercer canal."),
          ]},
@@ -854,10 +905,12 @@ PAGE: dict = {
         ("Marletto, C., & Vedral, V. (2025). Classical gravity cannot mediate entanglement by local means. arXiv:2510.19969 (preprint).", "10.48550/arXiv.2510.19969"),
         ("Diósi, L. (2025). No, classical gravity does not entangle quantized matter fields. arXiv:2511.00852 (preprint).", "10.48550/arXiv.2511.00852"),
         ("Tobar, G., Aspelmeyer, M., & Zych, M. (2026). Testing gravitationally-induced-entanglement with massive particles and quantum clocks. arXiv:2611.08313 (preprint).", "10.48550/arXiv.2611.08313"),
+        ("Braccini, L., Panella, E., Serafini, A., Bose, S., & Oppenheim, J. (2026). Millimetre-scale experiments can test the quantum nature of spacetime. arXiv:2611.38148 (preprint).", "10.48550/arXiv.2611.38148"),
+        ("Fabiano, G., Fujita, T., Matsumura, A., & Carney, D. (2026). Minimal noise in non-quantized gravity. arXiv:2603.26075 (preprint).", "10.48550/arXiv.2603.26075"),
         ("Tilloy, A., & Diósi, L. (2016). Sourcing semiclassical gravity from spontaneously localized quantum matter. Physical Review D, 93, 024026.", "10.1103/PhysRevD.93.024026"),
         ("van de Kamp, T. W., Marshman, R. J., Bose, S., & Mazumdar, A. (2020). Quantum gravity witness via entanglement of masses: Casimir screening. Physical Review A, 102, 062807.", "10.1103/PhysRevA.102.062807"),
         ("Lee, J. G., Adelberger, E. G., Cook, T. S., Fleischer, S. M., & Heckel, B. R. (2020). New test of the gravitational 1/r² law at separations down to 52 µm. Physical Review Letters, 124, 101101.", "10.1103/PhysRevLett.124.101101"),
-        ("Lee, J. G., Adelberger, E. G., Fleming, D., Heckel, B. R., & Shaw, E. A. (2021). The Fourier–Bessel expansion: application to experimental probes of gravity and feeble short-range interactions. Classical and Quantum Gravity, 38, 085020.", "10.1088/1361-6382/abebf2"),
+        ("Lee, J. G., Adelberger, E. G., Marcoline, F. V., Terrano, W. A., & Heckel, B. R. (2021). The Fourier–Bessel expansion: application to experimental probes of gravity and feeble short-range interactions. Classical and Quantum Gravity, 38, 085020.", "10.1088/1361-6382/abebf2"),
         ("Tan, W.-H., et al. (2020). Improvement for testing the gravitational inverse-square law at the submillimeter range. Physical Review Letters, 124, 051301.", "10.1103/PhysRevLett.124.051301"),
         ("Diósi, L. (1987). A universal master equation for the gravitational violation of quantum mechanics. Physics Letters A, 120(8), 377–381.", "10.1016/0375-9601(87)90681-5"),
         ("Penrose, R. (1996). On gravity's role in quantum state reduction. General Relativity and Gravitation, 28(5), 581–600.", "10.1007/BF02105068"),
@@ -866,7 +919,7 @@ PAGE: dict = {
         ("Hackermüller, L., Hornberger, K., Brezger, B., Zeilinger, A., & Arndt, M. (2004). Decoherence of matter waves by thermal emission of radiation. Nature, 427, 711–714.", "10.1038/nature02276"),
         ("Romero-Isart, O. (2011). Quantum superposition of massive objects and collapse models. Physical Review A, 84(5), 052121.", "10.1103/PhysRevA.84.052121"),
         ("Sellner, S., et al. (BASE Collaboration) (2017). Improved limit on the directly measured antiproton lifetime. New Journal of Physics, 19, 083023.", "10.1088/1367-2630/aa7e73"),
-        ("Dania, L., Bykov, D. S., Goschin, M., Teller, M., Kassid, A., & Northup, T. E. (2024). Ultrahigh quality factor of a levitated nanomechanical oscillator. Physical Review Letters, 132(13), 133602.", "10.1103/PhysRevLett.132.133602"),
+        ("Dania, L., Bykov, D. S., Goschin, F., Teller, M., Kassid, A., & Northup, T. E. (2024). Ultrahigh quality factor of a levitated nanomechanical oscillator. Physical Review Letters, 132(13), 133602.", "10.1103/PhysRevLett.132.133602"),
         ("Magrini, L., Rosenzweig, P., Bach, C., Deutschmann-Olek, A., Hofer, S. G., Hong, S., Kiesel, N., Kugi, A., & Aspelmeyer, M. (2021). Real-time optimal quantum control of mechanical motion at room temperature. Nature, 595, 373–377.", "10.1038/s41586-021-03602-3"),
     ],
 }

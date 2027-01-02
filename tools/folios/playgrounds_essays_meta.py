@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bilingual (EN / ES-MX) Law 24 playground metadata for Informatico.ai Cross-Scale Essays (16 essays)."""
+"""Bilingual (EN / ES-MX) Law 24 playground metadata for Informatico.ai Cross-Scale Essays (25 essays)."""
 from __future__ import annotations
 
 ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
@@ -211,5 +211,71 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "prompt_es": "Desliza la imperfección geométrica ξ o el descenso u y alterna entre Koiter simétrico, abatimiento asimétrico y chasquido de arco somero.",
         "aria_en": "Interactive elastic stability comparator contrasting Koiter imperfection knockdowns and shallow-arch snap-through against linear scaling.",
         "aria_es": "Comparador interactivo de estabilidad elástica entre abatimientos de Koiter, chasquido de arco somero y escala lineal.",
+    },
+    "bigger-cooler-cools-less": {
+        "archetype": "comparator",
+        "kicker_en": "Try it · A cooler you can stretch",
+        "kicker_es": "Pruébalo · Un enfriador que puedes estirar",
+        "title_en": "Give It More Tube",
+        "title_es": "Dale Más Tubo",
+        "prompt_en": "Pull the handle to stretch the cooler, or press Watch it grow. Every color is a temperature solved in your browser: blue is the air coming in, red is the hot fluid. The box is a sketch; the numbers are not.",
+        "prompt_es": "Jala la manija para estirar el enfriador, o presiona Míralo crecer. Cada color es una temperatura resuelta en tu navegador: azul es el aire que entra, rojo es el fluido caliente. La caja es un dibujo; los números no.",
+        "aria_en": "A cooler with four rows of tube. Hot fluid runs from the top row to the bottom and cools; air rises through the rows and warms. Beside it, two lines show the share of the temperature gap closed as tube is added: following the heat, it rises and levels off; the package formula peaks and falls when the tube fluid carries much more heat than the air.",
+        "aria_es": "Un enfriador con cuatro filas de tubo. El fluido caliente corre de la fila de arriba a la de abajo y se enfría; el aire sube entre las filas y se calienta. Al lado, dos líneas muestran la parte de la diferencia de temperatura que se cierra al agregar tubo: siguiendo el calor, sube y se aplana; la fórmula del paquete llega a un máximo y baja cuando el fluido del tubo lleva mucho más calor que el aire.",
+    },
+    "satellite-that-never-set": {
+        "archetype": "toy",
+        "kicker_en": "Try it · One satellite, two answers",
+        "kicker_es": "Pruébalo · Un satélite, dos respuestas",
+        "title_en": "Send the Satellite Behind the Earth",
+        "title_es": "Manda el Satélite Detrás de la Tierra",
+        "prompt_en": "Drag the satellite around its orbit. You are the dot on top of the Earth. Watch what each formula says once the satellite drops below your horizon.",
+        "prompt_es": "Arrastra el satélite por su órbita. Tú eres el punto en lo alto de la Tierra. Mira qué dice cada fórmula cuando el satélite baja de tu horizonte.",
+        "aria_en": "Drawing of the Earth with you on top and a satellite in orbit. Above your horizon both formulas give the same height. Below it, the corrected formula gives a negative angle and the package's points to the mirror image in the sky.",
+        "aria_es": "Dibujo de la Tierra contigo arriba y un satélite en órbita. Sobre tu horizonte las dos fórmulas dan la misma altura. Por debajo, la corregida da un ángulo negativo y la del paquete apunta a su reflejo en el cielo.",
+    },
+    "air-pressure-rises-as-you-climb": {
+        "archetype": "toy",
+        "kicker_en": "Try it · One mountain, two answers",
+        "kicker_es": "Pruébalo · Una montaña, dos respuestas",
+        "title_en": "Climb the Mountain",
+        "title_es": "Sube la Montaña",
+        "prompt_en": "You start in Mexico City, where the two tubes disagree. Press Sea level, then Climb. One tube shows the air pressure by the formula, the other by the code. The air stays at 20 degrees Celsius so that only the height changes.",
+        "prompt_es": "Empiezas en la Ciudad de México, donde los dos tubos no coinciden. Presiona Nivel del mar y luego Subir. Un tubo muestra la presión del aire según la fórmula y el otro según el código. El aire se queda a 20 grados Celsius para que solo cambie la altura.",
+        "aria_en": "A hiker on a mountain beside two pressure tubes. At the sea both read 1013 hectopascals. As the hiker climbs, the formula's tube falls and the code's tube rises.",
+        "aria_es": "Un caminante en una montaña junto a dos tubos de presión. Al nivel del mar los dos marcan 1013 hectopascales. Cuando el caminante sube, el tubo de la fórmula baja y el del código sube.",
+    },
+    "fracture-size-effect-fatigue-sieve": {
+        "archetype": "comparator",
+        "kicker_en": "Fracture & Fatigue · Size Effect & Fourth-Power Cliff",
+        "kicker_es": "Fractura y Fatiga · Efecto de Escala y Cuarta Potencia",
+        "title_en": "Scale Up a Cracked Beam or Add 25% Load — Watch Strength & Life Drop",
+        "title_es": "Agranda la Viga o Sube 25% la Carga — Mira Caer Resistencia y Vida",
+        "prompt_en": "Switch between notch concentration, Bažant Type-2 size effect, and Paris m = 4 fatigue life to compare exact nonlinear bounds against naive flat or linear rules.",
+        "prompt_es": "Alterna entre concentración en muesca, efecto de escala Tipo 2 de Bažant y fatiga Paris m = 4 para comparar las cotas exactas contra reglas ingenuas.",
+        "aria_en": "Interactive fracture and fatigue comparator contrasting Inglis notch concentration, Bažant Type-2 size effect, and Paris fourth-power life against naive scaling.",
+        "aria_es": "Comparador interactivo de fractura y fatiga entre concentración de Inglis, efecto de escala Tipo 2 de Bažant y vida de Paris a la cuarta potencia.",
+    },
+    "capillary-wicking-kelvin-hysteresis-sieve": {
+        "archetype": "comparator",
+        "kicker_en": "Capillarity & Hysteresis · Pull vs. Speed & Squared Drying Lag",
+        "kicker_es": "Capilaridad e Histéresis · Succión vs. Rapidez y Rezago Cuadrático",
+        "title_en": "Shrink a Pore or Dry the Air — Watch the Narrow Tube Overtake Late",
+        "title_es": "Encoge un Poro o Seca el Aire — Mira Rebasar Tarde al Tubo Fino",
+        "prompt_en": "Switch between the gravity-restrained wide-vs-narrow race, Young–Laplace pull vs. Washburn speed, and open-cylinder Cohan hysteresis RH_evap = RH_cond².",
+        "prompt_es": "Alterna entre la carrera con gravedad entre tubo ancho y fino, succión Young–Laplace vs. rapidez Washburn e histéresis de Cohan RH_evap = RH_cond².",
+        "aria_en": "Interactive capillarity comparator contrasting wide-versus-narrow capillary rise crossover, opposing pull and wicking speed curves, and Cohan squared condensation hysteresis.",
+        "aria_es": "Comparador interactivo de capilaridad entre el cruce de ascenso ancho frente a fino, las curvas opuestas de succión y rapidez y la histéresis cuadrática de Cohan.",
+    },
+    "humid-air-cools-wet-cloth": {
+        "archetype": "comparator",
+        "kicker_en": "Try it · One wet cloth, two curves",
+        "kicker_es": "Pruébalo · Un paño húmedo, dos curvas",
+        "title_en": "Make the Air More Humid — Watch Which Curve Goes Backwards",
+        "title_es": "Haz el Aire Más Húmedo — Mira Qué Curva Va al Revés",
+        "prompt_en": "Slide relative humidity from 5% to 100%, or switch between winter air (-10 °C), snowmaking (-5 °C), Mexico City (25 °C, 774 hPa), and hot coastal air (35 °C).",
+        "prompt_es": "Desliza la humedad relativa de 5% a 100%, o cambia entre aire invernal (-10 °C), nieve (-5 °C), Ciudad de México (25 °C, 774 hPa) y aire costero cálido (35 °C).",
+        "aria_en": "Interactive wet-bulb temperature comparator showing the heat-balance curve rising smoothly to air temperature while Stull's shortcut formula dips backwards in winter or crosses above air temperature.",
+        "aria_es": "Comparador interactivo de temperatura de bulbo húmedo mostrando la curva de balance de calor subiendo con suavidad mientras la fórmula de Stull baja en invierno o rebasa la temperatura del aire.",
     },
 }

@@ -47,7 +47,7 @@ PILOT_PAGES = [
     ("physics", "p12"),
     ("physics", "p13"),
     *[( "engineering", f"e{i:02d}") for i in range(1, 19)],
-    *[( "architecture", f"a{i:02d}") for i in range(1, 19)],
+    *[( "architecture", f"a{i:02d}") for i in range(1, 20)],
     *[( "bounties", f"b{i:02d}") for i in range(1, 7)],
     *[( "toolchain", f"x{i:02d}") for i in range(1, 9)],
 ]
@@ -65,13 +65,14 @@ class MathMLRenderTests(unittest.TestCase):
         self.assertNotIn("m04", folios)
 
     def test_rendered_pages_contain_clean_mathml_and_zero_inline_styles(self) -> None:
+        folios = mathml_render.discover_mathml_folios()
         for pillar, slug in PILOT_PAGES:
+            expected_mathml = mathml_render.get_cached_mathml(slug, folios[slug])
             for is_es, lang_prefix in ((False, SRC), (True, SRC / "es-mx")):
                 page_path = lang_prefix / pillar / slug / "index.html"
                 self.assertTrue(page_path.is_file(), f"Missing built folio page {page_path}")
                 raw = page_path.read_text(encoding="utf-8")
-                self.assertIn('<p class="tp-theorem-eq tp-theorem-eq--mathml"><math display="block">', raw, str(page_path))
-                self.assertIn("</math></p>", raw, str(page_path))
+                self.assertIn(f'<p class="tp-theorem-eq tp-theorem-eq--mathml">{expected_mathml}</p>', raw, str(page_path))
                 self.assertIn('<p class="tp-theorem-gloss"', raw, str(page_path))
                 if is_es:
                     self.assertIn(">En palabras simples:", raw, str(page_path))
@@ -129,6 +130,25 @@ class MathMLRenderTests(unittest.TestCase):
     def test_planted_stale_hash_rejected(self) -> None:
         with self.assertRaises(ValueError):
             mathml_render.get_cached_mathml("m01", r"x + y = z")
+
+    def test_planted_clause_mismatch_rejected(self) -> None:
+        import json
+        import tempfile
+
+        latex = r"a = b, \\ c = d"
+        bad_cache = {
+            "t00": {
+                "latex": latex,
+                "latex_sha256": mathml_render.latex_sha256(latex),
+                "clauses": ["<math display=\"block\"><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow></math>"],
+                "mathml": "<math display=\"block\"><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow></math>",
+            }
+        }
+        with tempfile.TemporaryDirectory() as td:
+            cp = Path(td) / "bad_cache.json"
+            cp.write_text(json.dumps(bad_cache), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Clause count mismatch"):
+                mathml_render.get_cached_mathml("t00", latex, cache_path=cp)
 
 
 if __name__ == "__main__":

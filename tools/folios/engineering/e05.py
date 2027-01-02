@@ -8,17 +8,17 @@ PILLAR = 'engineering'
 
 _SCITE_RECORD = {
     'doi': '10.1061/(ASCE)GT.1943-5606.0000073',
-    'fetched_on': '2026-11-08',
-    'citing_publications': 39,
+    'fetched_on': '2026-12-31',
+    'citing_publications': 43,
     'supporting': 0,
-    'mentioning': 3,
+    'mentioning': 4,
     'contrasting': 0,
     'retracted': False,
     'summary': (
-        'Scite index entry [observed: Scite ML citation classification, accessed 2026-11-08] for '
+        'Scite index entry [observed: Scite ML citation classification, accessed 2026-12-31] for '
         'Gavin, Cadogan & Casey (2009), Shaft Capacity of Continuous Flight Auger Piles in Sand '
-        '(DOI 10.1061/(ASCE)GT.1943-5606.0000073). It records 39 citing publications (distinct '
-        'from statement tallies: 0 supporting, 3 mentioning, 0 contrasting) and no retraction '
+        '(DOI 10.1061/(ASCE)GT.1943-5606.0000073). It records 43 citing publications (distinct '
+        'from statement tallies: 0 supporting, 4 mentioning, 0 contrasting) and no retraction '
         "notice. That paper reports sand tests, not this folio's assumed clay factors."
     ),
 }
@@ -38,9 +38,9 @@ FOLIO = {
     'date_redated': '2026-11-14',
     'current_edition': 'REV 1.2',
     'status_badge': 'CIVIL & GEOTECHNICAL · REV 1.2',
-    'primary_kernel': 'tools/folios/engineering/e05.py',
-    'kernel_verdict': 'Not independently verified',
-    'kernel_verdict_es': 'Sin verificación independiente',
+    'primary_kernel': 'skills/engineering/e05/verify_e05_terzaghi_consolidation.py',
+    'kernel_verdict': 'Checked against stdlib Terzaghi Fourier/Rannacher-FV & illustrative CFA script (assumed clay factors)',
+    'kernel_verdict_es': 'Comprobado con el script stdlib Terzaghi Fourier/Rannacher-FV y modelo CFA ilustrativo (factores asumidos)',
     'governing_law': "∂u/∂t = c_v ∂²u/∂z² · Q_ult = Q_skin + Q_toe · r_u = Δu / σ'_{v0}",
     'governing_law_latex': r"\frac{\partial u}{\partial t} = c_v \frac{\partial^2 u}{\partial z^2}, \\ Q_{\mathrm{ult}} = Q_{\mathrm{skin}} + Q_{\mathrm{toe}}, \quad r_u = \frac{\Delta u}{\sigma'_{v0}}",
     'colophon': {
@@ -196,19 +196,16 @@ FOLIO = {
     ],
     'volume': 3,
     'volume_code': 'VOL. 03',
-    'reading_time': '20 MIN READ',
-    'word_count': '~4,450 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,660 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '~4,450 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,660 WORDS',
     'scite': _SCITE_RECORD,
-    'act1_title': (
-        "Act I — Karl Terzaghi's Effective Stress Principle and Continuous Flight Auger "
-        '(CFA) Deep Piling'
-    ),
+    'act1_title': 'Act I — Why buildings on soft clay settle for years',
     'act1_dropcap': (
         'In 1925 in Vienna, the Austrian civil engineer Karl Terzaghi published Erdbaumechanik, '
         'setting out a two-phase physical description of waterlogged ground. Builders had long '
@@ -224,8 +221,8 @@ LONGFORM_DATA = {
         'and no figure on this page belongs on a real structure.'
     ),
     'act1_plain_bridge': (
-        'Imagine setting a heavy stone block onto soft river mud whose tiny spaces are brimming '
-        'with groundwater. Water cannot compress out of the way in an instant. At first, trapped '
+        'Set a heavy stone block onto soft river mud whose tiny spaces are brimming with '
+        'groundwater. Water cannot compress out of the way in an instant. At first, trapped '
         'groundwater carries the added weight while microscopic clay passages slow its escape '
         'toward sandy layers. Over months or years, water seeps out and solid grains press closer '
         'together, lowering the ground surface. Earthquake shaking in loose wet sand is a '
@@ -237,18 +234,16 @@ LONGFORM_DATA = {
         'none of its numbers may be used on real work.'
     ),
     'act1_body': (
-        "Under Terzaghi's consolidation theory, an undrained surcharge on saturated, "
-        'low-permeability clay transfers first into excess pore-water pressure before diffusing '
-        'toward permeable boundaries (Terzaghi 1925). Primary consolidation settlement develops '
-        'as drainage transfers vertical stress onto the mineral skeleton (Terzaghi, Peck & Mesri '
-        '1996). Where compressible clay overlies denser strata, Continuous Flight Auger (CFA) '
-        'rigs drill a hollow-stem auger to depth and pump cement grout during withdrawal '
-        '(Brown et al. 2007). Instrumented load tests in sand document how shaft resistance '
-        'develops along augercast piles (Gavin, Cadogan & Casey 2009, DOI '
-        '10.1061/(ASCE)GT.1943-5606.0000073). Citation tallies for cited papers were checked in '
-        'Scite (Nicholson et al. 2021, DOI 10.1162/qss_a_00146). Prefabricated vertical drains '
-        'can shorten clay drainage paths where site testing supports them, yet this untested '
-        'folio is an explanation, not a foundation design method.'
+        "Under Terzaghi's consolidation theory, an undrained surcharge on saturated clay transfers "
+        'first into excess pore-water pressure before diffusing toward permeable boundaries '
+        '(Terzaghi 1925). Primary consolidation settlement develops as drainage shifts vertical '
+        'stress onto the mineral skeleton (Terzaghi, Peck & Mesri 1996). Where soft clay overlies '
+        'denser strata, Continuous Flight Auger (CFA) rigs drill a hollow-stem auger and pump '
+        'cement grout during withdrawal (Brown et al. 2007). Sand load tests document shaft '
+        'resistance along augercast piles (Gavin, Cadogan & Casey 2009, DOI '
+        '10.1061/(ASCE)GT.1943-5606.0000073); citations were checked in Scite (Nicholson et al. '
+        '2021, DOI 10.1162/qss_a_00146). Vertical drains can shorten clay drainage paths where '
+        'site tests support them, yet this folio is an explanation, not a foundation design method.'
     ),
     'act1_stakes': (
         'Ignoring slow pore-water drainage on compressible clay leads to long-term consolidation '
@@ -325,17 +320,17 @@ LONGFORM_DATA = {
         'threshold_fail': 'Model FS < 2.0 or r_u ≥ 0.70 (illustrative alert, not a site check).',
     },
     'act2_intuition': (
-        'With assumed H_dr = 6.0 m and t = 3.6 yr, the time factor T_v = c_v t / H_dr² governs '
-        'average consolidation (Terzaghi 1925). The browser model uses U_avg = sqrt(4 T_v / pi) '
-        'for T_v <= 0.286 and U_avg = 1 − (8 / pi²) exp(−pi² T_v / 4) above 0.286, clamped to '
-        '[0.05, 0.995]. At defaults Delta_q = 120 kPa and c_v = 3.2 m²/yr, T_v = 0.320 gives '
-        'U_avg = 63.2%. Assumed settlement follows S_c = (Delta_q / 120) × 66.7 × U_avg = '
-        '42.2 mm. Residual pressure Delta_u = Delta_q (1 − U_avg) = 44.2 kPa over assumed '
-        "sigma'_v0 = 200 kPa yields r_u = 0.22 and sigma'_v = 156 kPa. The illustrative CFA "
-        'formula scales 2,380 kN shaft and 1,980 kN toe terms to Q_ult = 3,865 kN against '
-        'P_design = 1,550 kN (FS = 2.49). Readers could explore Biot poroelasticity (Biot 1941, '
-        'DOI 10.1063/1.1712886) in FEniCS/dolfinx (https://github.com/FEniCS/dolfinx; Scroggs '
-        'et al. 2022, DOI 10.1145/3524456); none was run here.'
+        'With assumed H_dr = 6.0 m and t = 3.6 yr, T_v = c_v t / H_dr² governs average '
+        'consolidation (Terzaghi 1925). For T_v <= 0.286, the browser uses U_avg = sqrt(4 T_v / pi). '
+        'Above 0.286, it uses U_avg = 1 − (8 / pi²) exp(−pi² T_v / 4), clamped to [0.05, 0.995]. '
+        'At defaults Delta_q = 120 kPa and c_v = 3.2 m²/yr, T_v = 0.320 gives U_avg = 63.2%. '
+        'Assumed settlement follows S_c = (Delta_q / 120) × 66.7 × U_avg = 42.2 mm. Residual '
+        "Delta_u = Delta_q (1 − U_avg) = 44.2 kPa over assumed sigma'_v0 = 200 kPa yields "
+        "r_u = 0.22 and sigma'_v = 156 kPa. The illustrative CFA model scales 2,380 kN shaft and "
+        '1,980 kN toe terms to Q_ult = 3,865 kN against P_design = 1,550 kN (FS = 2.49). Readers '
+        'could explore Biot poroelasticity (Biot 1941, DOI 10.1063/1.1712886) in FEniCS/dolfinx '
+        '(https://github.com/FEniCS/dolfinx; Scroggs et al. 2022, DOI 10.1145/3524456); none was '
+        'run here.'
     ),
     'act2_deepening': (
         "Terzaghi's linear diffusion equation treats the consolidation coefficient c_v as "
@@ -354,7 +349,7 @@ LONGFORM_DATA = {
             'at 3.2 m²/yr and raise Foundation Surcharge from 60 kPa to 220 kPa. Assumed S_c '
             'climbs from 21.1 mm to 77.3 mm while r_u rises from 0.11 to 0.40. Illustrative '
             'Q_ult drops from 4,113 kN (FS = 2.79) to 3,453 kN (FS = 2.06) as the isochrone '
-            'bulge moves from x = 406 to x = 530.'
+            'bulge on the drawing moves to the right.'
         ),
         (
             'Experiment 2 (Low Drainage & Illustrative Alert Threshold): Set Consolidation '
@@ -493,6 +488,7 @@ META_3D = (
 )
 
 ES_TRANSLATION = {
+    'act1_title_es': 'Acto I — Por qué los edificios sobre arcilla blanda se asientan durante años',
     'title_es': 'Mecánica de Suelos de Terzaghi, Pilotes Profundos CFA y Presión de Poro en Exceso',
     'subtitle_es': (
         'Modelo geotécnico explicativo, no un método de diseño estructural ni de cimentaciones: '
@@ -508,15 +504,16 @@ ES_TRANSLATION = {
         'transmite carga a estratos profundos.'
     ),
     'plain_es': (
-        'En 1925 en Viena, Karl Terzaghi publicó Erdbaumechanik y trató el suelo saturado como '
-        'granos minerales sólidos y agua en los poros. Bajo una sobrecarga sobre arcilla '
-        'saturada, el agua casi incompresible recibe primero el peso porque los poros frenan su '
-        'salida; conforme drena, los granos se reacomodan y producen asentamiento. El sismo en '
-        'arena suelta saturada es otro fenómeno que exige evaluación cíclica en sitio (Seed e '
-        'Idriss 1971, DOI 10.1061/JSFEAQ.0001662). Los pilotes de barrena continua (CFA) '
-        'perforan hasta estratos densos e inyectan lechada de cemento (Brown et al. 2007). Esta '
-        'página es una explicación conceptual, no un método de diseño geotécnico ni estructural, '
-        'y ninguna cifra debe usarse en una obra real.'
+        'Coloca un bloque pesado de piedra sobre lodo blando cuyos poros diminutos están llenos '
+        'de agua subterránea. El agua casi no se comprime al instante. Al principio, el agua '
+        'atrapada recibe el peso añadido mientras los conductos microscópicos de la arcilla '
+        'frenan su salida hacia capas de arena. Con los meses o años, el agua escapa y los granos '
+        'minerales se aprietan, hundiendo la superficie. La vibración sísmica en arena suelta '
+        'saturada es un peligro distinto que eleva rápido la presión de poros y exige estudios en '
+        'sitio. Donde la arcilla blanda es profunda, los pilotes de barrena continua (CFA) '
+        'perforan hasta estratos densos e inyectan lechada de cemento. Los pilotes y drenes son '
+        'opciones sujetas al terreno, no promesas. Esta página es una explicación conceptual, '
+        'no un método de diseño geotécnico ni estructural; no uses ninguna cifra en una obra real.'
     ),
     'deep_es': (
         'Con H_dr = 6.0 m y t = 3.6 años supuestos, T_v = c_v t / H_dr² (Terzaghi 1925) da en '
@@ -528,31 +525,31 @@ ES_TRANSLATION = {
         'pueden registrar profundidad, par y lechada bombeada (Brown et al. 2007; Gavin, Cadogan '
         'y Casey 2009, DOI 10.1061/(ASCE)GT.1943-5606.0000073); esto no es un método de diseño.'
     ),
- 'act1_dropcap_es': 'En 1925, en Viena, Karl Terzaghi publicó Erdbaumechanik, presentando una descripción física de dos fases para el terreno saturado. Durante años, los constructores notaron que estructuras pesadas de mampostería se asentaban irregularmente sobre arcillas blandas. Terzaghi separó el suelo saturado en granos minerales y agua de poros. El agua casi no se comprime, pero los poros de la arcilla drenan lento. Bajo su principio de esfuerzo efectivo, el esqueleto mineral soporta la presión total menos la presión del agua. En la consolidación unidimensional, una carga repentina presuriza el agua y se transfiere a los granos al drenar. Años después, se empezó a perforar con barrenos de vástago hueco hasta estratos firmes, bombeando lechada de cemento al retirar el barreno. Esto es un modelo explicativo, no un método de diseño geotécnico o estructural; no apliques ninguna figura a una estructura real.',
+ 'act1_dropcap_es': 'En 1925, en Viena, Karl Terzaghi publicó Erdbaumechanik, presentando una descripción física de dos fases para el terreno saturado. Durante años, los constructores notaron que estructuras pesadas de mampostería se asentaban irregularmente sobre arcillas blandas. Terzaghi separó el suelo saturado en granos minerales y agua de poros. El agua casi no se comprime, pero los poros de la arcilla drenan lento. Bajo su principio de esfuerzo efectivo, el esqueleto mineral soporta la presión total menos la presión del agua. En la consolidación unidimensional, una carga repentina presuriza el agua y se transfiere a los granos al drenar. Años después, se empezó a perforar con barrenos de vástago hueco hasta estratos firmes, bombeando lechada de cemento al retirar el barreno. Esto es un modelo explicativo, no un método de diseño geotécnico o estructural; no uses ninguna de estas cifras en una obra real.',
  'act1_body_es': 'Según Terzaghi, una sobrecarga no drenada en arcilla saturada de baja permeabilidad se transfiere primero como presión excesiva del agua de poros antes de difundirse (Terzaghi 1925). El asentamiento por consolidación primaria ocurre cuando el drenaje transfiere el esfuerzo vertical al esqueleto mineral (Terzaghi, Peck & Mesri 1996). En arcillas compresibles sobre estratos densos, los equipos de hélice continua (CFA) perforan con vástago hueco y bombean lechada de cemento al extraerse (Brown et al. 2007). Pruebas de carga en arena documentan la resistencia por fuste en pilotes CFA (Gavin, Cadogan & Casey 2009, DOI 10.1061/(ASCE)GT.1943-5606.0000073). Las citas se verificaron en Scite (Nicholson et al. 2021, DOI 10.1162/qss_a_00146). Los drenes verticales prefabricados pueden acortar rutas de drenaje si las pruebas de sitio lo respaldan; este folio es una explicación, no un método de diseño de cimentaciones.',
  'act1_stakes_es': 'Ignorar el drenaje lento en arcillas compresibles causa asentamientos por consolidación a largo plazo (Terzaghi, Peck & Mesri 1996). El asentamiento diferencial y la distorsión angular pueden agrietar muros y marcos (Boscardin & Cording 1989, DOI 10.1061/(ASCE)0733-9410(1989)115:1(1)). El cizallamiento cíclico por sismos en arena húmeda suelta aumenta la presión de poros mediante un mecanismo distinto que requiere análisis de licuación específico (Seed & Idriss 1971, DOI 10.1061/JSFEAQ.0001662). Esta página no modela la licuación sísmica. En la práctica, los ingenieros combinan sondeos, pruebas de laboratorio, mejora del terreno y pilotes contra fricción negativa y pérdida de soporte lateral; los pilotes profundos son una opción, no una garantía.',
  'pullquote_es': 'En el modelo de dos fases de Karl Terzaghi (Terzaghi 1925), los granos minerales soportan solo el esfuerzo efectivo resultante de restar la presión del agua de poros al esfuerzo total de sobrecarga.',
  'act2_analogy_es': 'Si presionas una esponja empapada, primero exprimes el agua de sus poros; la espuma se comprime mientras el agua escapa. La consolidación de Terzaghi describe esa transferencia de carga del agua a los granos. La relación de presión excesiva de poros aquí rastrea qué fracción de la presión efectiva inicial asumida queda en el agua. Hasta aquí la analogía: la esponja rebota elásticamente en segundos, pero las plaquetas de arcilla se reacomodan plásticamente por años y un pilote colado transfiere la carga a estratos profundos.',
  'act2_plain_primer_es': 'Dos deslizadores controlan el modelo algebraico del Acto III, bajo suposiciones ilustrativas de suelo y pilote. La Carga de Sobrecarga de la Cimentación fija la presión superficial asumida (40 a 260 kPa), aumentando el asentamiento y la presión residual del agua. El Coeficiente de Consolidación fija la tasa de difusión del agua de poros (0.5 a 8.0 m²/año) en una ruta de drenaje de seis metros. Difusiones más altas drenan el agua más rápido en la instantánea de 3.6 años. Difusiones bajas con sobrecarga pesada dejan más presión residual, activando la alerta ilustrativa de factor de seguridad.',
- 'act2_intuition_es': "Con H_dr = 6.0 m y t = 3.6 yr, el factor de tiempo T_v = c_v t / H_dr² rige la consolidación promedio (Terzaghi 1925). El navegador usa U_avg = sqrt(4 T_v / pi) para T_v <= 0.286 y U_avg = 1 − (8 / pi²) exp(−pi² T_v / 4) sobre 0.286, en el rango [0.05, 0.995]. Con Delta_q = 120 kPa y c_v = 3.2 m²/yr, T_v = 0.320 da U_avg = 63.2%. El asentamiento asumido es S_c = (Delta_q / 120) × 66.7 × U_avg = 42.2 mm. La presión residual Delta_u = Delta_q (1 − U_avg) = 44.2 kPa sobre sigma'_v0 = 200 kPa produce r_u = 0.22 y sigma'_v = 156 kPa. La fórmula de CFA escala el fuste (2,380 kN) y la punta (1,980 kN) para Q_ult = 3,865 kN frente a P_design = 1,550 kN (FS = 2.49). Puedes explorar la poroelasticidad de Biot (Biot 1941, DOI 10.1063/1.1712886) en FEniCS/dolfinx (https://github.com/FEniCS/dolfinx; Scroggs et al. 2022, DOI 10.1145/3524456); no se ejecutó aquí.",
- 'act2_deepening_es': 'La ecuación de Terzaghi asume que c_v es constante, pero las arcillas blandas reales pierden espacio de vacíos y permeabilidad al comprimirse (Terzaghi, Peck & Mesri 1996). La compresibilidad variable y el drenaje radial en pilotes alteran los asentamientos en suelos estratificados. En pilotes reales perforados y de hélice continua (augercast), la fricción del fuste se moviliza con poco deslizamiento, mientras que la base requiere más movimiento (Brown et al. 2007; Gavin, Cadogan & Casey 2009, DOI 10.1061/(ASCE)GT.1943-5606.0000073). Esta fórmula omite la compatibilidad del deslizamiento, suelos estratificados, fricción negativa y presión de poros cíclica por sismos (Seed & Idriss 1971, DOI 10.1061/JSFEAQ.0001662).',
- 'act4_human_ai_es': 'El monitoreo automatizado en máquinas CFA puede registrar profundidad, torque, rotación y volumen de lechada (Brown et al. 2007). Como propuesta no probada, podrías combinar estos registros con asentamientos de piezómetros. Puedes prototipar modelos poroelásticos de elementos finitos en FEniCS/dolfinx (Scroggs et al. 2022, DOI 10.1145/3524456) o identificación de sistemas con dynamicslab/pysindy (Brunton, Proctor & Kutz 2016, DOI 10.1073/pnas.1517384113). No se usaron estas herramientas aquí; las citas vienen de Scite (DOI 10.1162/qss_a_00146) y ningún software sustituye la ingeniería de sitio con licencia.',
- 'act4_deepening_es': 'Como dirección de investigación no verificada, modelos estadísticos con telemetría de maquinaria y sondeos de penetración de cono podrían detectar caídas de lechada o lentes blandos. Las pruebas de carga, el muestreo de núcleos y la revisión de ingeniería profesional con licencia siguen siendo obligatorios. Acoplar la consolidación tridimensional (Biot 1941, DOI 10.1063/1.1712886) con mediciones de CFA en campo (Gavin, Cadogan & Casey 2009, DOI 10.1061/(ASCE)GT.1943-5606.0000073) es un problema de modelado abierto, no un sustituto del diseño.',
+ 'act2_intuition_es': "Con H_dr = 6.0 m y t = 3.6 años, T_v = c_v t / H_dr² rige la consolidación promedio (Terzaghi 1925). Para T_v <= 0.286 el navegador usa U_avg = sqrt(4 T_v / pi); arriba de 0.286 usa U_avg = 1 − (8 / pi²) exp(−pi² T_v / 4), acotado a [0.05, 0.995]. Con Delta_q = 120 kPa y c_v = 3.2 m²/año, T_v = 0.320 da U_avg = 63.2% y S_c = (Delta_q / 120) × 66.7 × U_avg = 42.2 mm. La Delta_u residual = 44.2 kPa sobre sigma'_v0 = 200 kPa da r_u = 0.22 y sigma'_v = 156 kPa. El modelo CFA escala 2,380 kN y 1,980 kN a Q_ult = 3,865 kN frente a P_design = 1,550 kN (FS = 2.49). Puedes explorar Biot (1941, DOI 10.1063/1.1712886) en FEniCS/dolfinx (Scroggs et al. 2022, DOI 10.1145/3524456); no se ejecutó aquí.",
+ 'act2_deepening_es': 'Terzaghi asume c_v constante, pero las arcillas blandas reales pierden vacíos y permeabilidad al comprimirse (Terzaghi, Peck & Mesri 1996). El drenaje radial alrededor de pilotes altera los asentamientos en suelos estratificados. En pilotes perforados y CFA reales, la fricción del fuste se moviliza con poco deslizamiento, mientras la punta exige mayor desplazamiento (Brown et al. 2007; Gavin, Cadogan & Casey 2009, DOI 10.1061/(ASCE)GT.1943-5606.0000073). Esta fórmula omite compatibilidad de deslizamiento, estratos mixtos, fricción negativa y licuación sísmica (Seed & Idriss 1971, DOI 10.1061/JSFEAQ.0001662).',
+ 'act4_human_ai_es': 'El monitoreo en máquinas CFA puede registrar profundidad, par, rotación y lechada bombeada (Brown et al. 2007). Como idea no probada, podrías cruzar esos registros con piezómetros, prototipar modelos poroelásticos en FEniCS/dolfinx (Scroggs et al. 2022, DOI 10.1145/3524456) o probar identificación dispersa con dynamicslab/pysindy (Brunton, Proctor & Kutz 2016, DOI 10.1073/pnas.1517384113). Ninguna herramienta se corrió aquí; los conteos provienen de Scite (DOI 10.1162/qss_a_00146) y ningún software sustituye la ingeniería con licencia.',
+ 'act4_deepening_es': 'Como línea de investigación no verificada, modelos estadísticos con telemetría CFA y sondeos de cono podrían señalar caídas de lechada o lentes blandos para inspección. Las pruebas de carga, los núcleos y la revisión profesional con licencia siguen siendo obligatorios. Acoplar la consolidación 3D (Biot 1941, DOI 10.1063/1.1712886) con ensayos CFA en campo (Gavin, Cadogan & Casey 2009, DOI 10.1061/(ASCE)GT.1943-5606.0000073) sigue abierto y no sustituye el diseño.',
  'disc_body_es': 'Vincula el modelo de esfuerzos efectivos de Terzaghi (1925), el monitoreo de maquinaria de la FHWA GEC No. 8 (Brown et al. 2007) y pruebas de fuste en arena (Gavin, Cadogan & Casey 2009, DOI 10.1061/(ASCE)GT.1943-5606.0000073). Esta explicación no probada estima U_avg = 63.2% y Q_ult = 3,865 kN con datos asumidos; no uses estas cifras en estructuras reales.',
  'steps_es': [
      'Etapa 1 (Sobrecarga no drenada, t = 0⁺): La sobrecarga asumida Δq = 120 kPa se transfiere inicialmente a la presión de poros excedente Δu(z, 0) = Δq en arcilla saturada (Terzaghi 1925).',
-     'Etapa 2 (Disipación de Terzaghi): Con H_dr = 6 m y t = 3.6 yr a c_v = 3.2 m²/yr, T_v = 0.320 resulta en U_avg = 63.2% y un asentamiento asumido S_c = (Δq / 120) × 66.7 × U_avg = 42.2 mm.',
+     'Etapa 2 (Disipación de Terzaghi): Con H_dr = 6 m y t = 3.6 años a c_v = 3.2 m²/año, T_v = 0.320 resulta en U_avg = 63.2% y un asentamiento asumido S_c = (Δq / 120) × 66.7 × U_avg = 42.2 mm.',
      'Etapa 3 (Modelo de fuste + punta de CFA): Para un CFA de 750 mm por 24 m, Q_ult = 2,380 × (1 − 0.65 r_u) + 1,980 × (1 − 0.35 r_u) = 3,865 kN con r_u = 0.2208 frente a un P_design asumido de 1,400 + 1.25 Δq = 1,550 kN (FS = 2.49; suposiciones no probadas, no es un método de diseño).',
      "Etapa 4 (Presión de poros por consolidación): La Δu residual = Δq (1 − U_avg) = 44.2 kPa sobre σ'_{v0} = 200 kPa resulta en r_u = 0.22 (σ'_v = 156 kPa), distinto a la licuación sísmica (Seed & Idriss 1971, DOI 10.1061/JSFEAQ.0001662); r_u ≥ 0.70 o FS < 2.0 es una alerta ilustrativa.",
  ],
  'rules_es': [
-     'Es un modelo explicativo, no un método de diseño (no uses estos números en estructuras reales): con H_dr = 6 m y t = 3.6 yr asumidos, calcula T_v = c_v * t / H_dr^2, la U_avg(T_v) a trozos y el S_c asumido = (Delta_q / 120) * 66.7 * U_avg.',
+     'Es un modelo explicativo, no un método de diseño (no uses estos números en estructuras reales): con H_dr = 6 m y t = 3.6 años asumidos, calcula T_v = c_v * t / H_dr^2, la U_avg(T_v) a trozos y el S_c asumido = (Delta_q / 120) * 66.7 * U_avg.',
      'Evalúa la Q_ult ilustrativa = max(650, 2,380 * (1 - 0.65 * r_u) + 1,980 * (1 - 0.35 * r_u)) contra el P_design asumido = 1,400 + 1.25 * Delta_q usando r_u = min(0.98, Delta_q * (1 - U_avg) / 200) (suposiciones no probadas, no son valores de código).',
      'Toma r_u >= 0.70 o FS = Q_ult / P_design < 2.0 como alerta ilustrativa, no como verificación de código; la licuación cíclica (Seed & Idriss 1971, DOI 10.1061/JSFEAQ.0001662) requiere pruebas de sitio.',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Barrido de sobrecarga): Mantén el Coeficiente de Consolidación en 3.2 m²/yr y sube la Sobrecarga de la Cimentación de 60 kPa a 220 kPa. El S_c asumido pasa de 21.1 mm a 77.3 mm y r_u de 0.11 a 0.40. La Q_ult ilustrativa cae de 4,113 kN (FS = 2.79) a 3,453 kN (FS = 2.06) mientras la isocrona se mueve de x = 406 a x = 530.',
-     'Experimento 2 (Drenaje bajo y alerta): Ajusta el Coeficiente de Consolidación a 0.8 m²/yr a 120 kPa para obtener T_v = 0.080, U_avg = 31.9%, r_u = 0.41 y FS = 2.22. Sube la Sobrecarga a 220 kPa para que r_u llegue a 0.75 y Q_ult caiga a 2,682 kN (FS = 1.60), activando la alerta ilustrativa.',
+     'Experimento 1 (Barrido de sobrecarga): Mantén el Coeficiente de Consolidación en 3.2 m²/año y sube la Sobrecarga de la Cimentación de 60 kPa a 220 kPa. El S_c asumido pasa de 21.1 mm a 77.3 mm y r_u de 0.11 a 0.40. La Q_ult ilustrativa cae de 4,113 kN (FS = 2.79) a 3,453 kN (FS = 2.06) mientras la curva de presión se desplaza a la derecha.',
+     'Experimento 2 (Drenaje bajo y alerta): Ajusta el Coeficiente de Consolidación a 0.8 m²/año a 120 kPa para leer T_v = 0.080, U_avg = 31.9%, r_u = 0.41 y FS = 2.22. Sube la Sobrecarga a 220 kPa para que r_u llegue a 0.75 y Q_ult caiga a 2,682 kN (FS = 1.60), activando la alerta ilustrativa.',
      'Experimento 3 (Selector de etapas y advertencias): Haz clic en las Etapas 1 a 4 para revisar cada ecuación asumida. Lee terzaghi-cfa-geotechnical-piling SKILL.md como hoja de advertencias explicativa, no como método de diseño de cimentaciones.',
  ],
  'distill_diagram_es': {

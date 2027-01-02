@@ -15,21 +15,11 @@ FOLIO = {'slug': 'b05',
           'Sensor Fields',
  'title_es': 'Regresión Simbólica de Pareto (PySR) y Descubrimiento Disperso de EDPs (PySINDy + '
              'Dedalus)',
- 'subtitle': 'How Sequentially Thresholded Least Squares (STLSQ) and Pareto Minimum Description '
-             'Length (MDL) can pick out the terms of the viscous Burgers equation from noisy '
-             'velocity data, shown here on this folio\'s own worked example.',
- 'subtitle_es': 'Cómo los mínimos cuadrados con umbral secuencial (STLSQ) y la longitud mínima de '
-                'descripción de Pareto (MDL) pueden identificar los términos de la ecuación viscosa '
-                'de Burgers a partir de datos de velocidad con ruido, en el ejemplo de este folio.',
- 'why_en': 'Modern wind tunnels, ocean buoys, and bridge accelerometers stream terabytes of noisy '
-           'velocity data, yet black-box neural networks cannot tell an engineer which physical '
-           "conservation terms are actually active. Combining PySINDy's sparse operator pruning "
-           "with PySR's evolutionary Pareto frontier distills raw sensor trajectories back into "
-           'compact, human-readable partial differential equations.',
- 'why_es': 'Los túneles de viento, boyas oceánicas y acelerómetros generan terabytes de datos '
-           'ruidosos, pero una red neuronal de caja negra no revela qué términos físicos gobiernan '
-           'el sistema. Combinar la poda dispersa de PySINDy con la frontera de Pareto de PySR '
-           'destila trayectorias ruidosas en ecuaciones diferenciales compactas y legibles.',
+ 'subtitle': 'How Sequentially Thresholded Least Squares (STLSQ) and Pareto Minimum Description Length (MDL) can pick out the terms of an equation from noisy data. The model on this page shows only the pruning and scoring steps, on made-up weights for the viscous Burgers equation.',
+ 'subtitle_es': 'Cómo los mínimos cuadrados con umbral secuencial (STLSQ) y la longitud mínima de descripción de Pareto (MDL) pueden identificar los términos de una ecuación a partir de datos con ruido. El modelo de esta página muestra solo los pasos de poda y de puntaje, con pesos inventados para la ecuación viscosa de Burgers.',
+ 'why_en': 'Wind tunnels, ocean buoys and bridge accelerometers stream noisy data, and a black-box neural network cannot tell an engineer which physical terms are active. Pruning methods aim to hand back a short equation that a person can read and check on paper.',
+ 'why_es': 'Los túneles de viento, las boyas oceánicas y los acelerómetros de puentes generan datos con ruido, y una red neuronal de caja negra no le dice a un ingeniero qué términos físicos están activos. Los métodos de poda buscan devolver una ecuación corta que una persona pueda leer y comprobar en papel.',
+ 'why_it_matters': 'Wind tunnels, ocean buoys and bridge accelerometers stream noisy data, and a black-box neural network cannot tell an engineer which physical terms are active. Pruning methods aim to hand back a short equation that a person can read and check on paper.',
  'governing_law': 'u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| < λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) '
                   'ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)',
  'governing_law_latex': r"u_t = -1.00\,u\,u_x + 0.10\,u_{xx}, \\ (\forall\,|\xi_k| < \lambda = 0.05 \Longrightarrow \xi_k = 0), \\ L_{\mathrm{MDL}} = \frac{N}{2}\ln(\mathrm{MSE}) + \lambda_{\mathrm{MDL}} C_{\mathrm{tree}}, \\ = -1073.45\;\mathrm{nats}\;(\text{model at }\sigma = 0.02)",
@@ -68,41 +58,34 @@ FOLIO = {'slug': 'b05',
                     ('DedalusProject/dedalus (Spectral PDE Solver)',
                      'https://github.com/DedalusProject/dedalus'),
                     ('google/jax-md (Differentiable MD)', 'https://github.com/google/jax-md')],
- 'act1_dropcap': "When Johannes Kepler stared at Tycho Brahe's Mars observations, or when "
-                 'Claude-Louis Navier and George Gabriel Stokes wrote down the momentum equations '
-                 'of viscous fluids, they sought the simplest mathematical law that explained the '
-                 'data without spurious parameters. In the 21st century, Steven Brunton, Joshua '
-                 'Proctor, and J. Nathan Kutz (DOI 10.1073/pnas.1517384113) showed that most '
-                 'physical governing laws are sparse in the space of candidate nonlinear '
-                 'operators.',
+ 'act1_dropcap': "Picture a sensor measuring a wave in a fluid, with a little electrical noise in every reading. An ordinary fit to those readings returns a formula with six terms. Two are large, close to −1.00 and 0.10. Four are tiny: 0.004, −0.004, 0.003 and 0.005. Which terms are the physics, and which are only the noise? Johannes Kepler faced that choice by hand when he looked for the simplest law under Tycho Brahe's Mars observations. In 2016 Steven Brunton, Joshua Proctor and J. Nathan Kutz built a method on the assumption that the equations of many physical systems have only a few important terms. Their program searches for those few terms and sets the rest to zero. The six weights on this page are made up for the example; no measurements were taken.",
  'act1_body': 'Open-source PDE discovery workflows combine three external libraries: Dedalus (Burns '
               'et al. 2020, DOI 10.1103/PhysRevResearch.2.023068) for Chebyshev–Fourier spectral '
               'rollouts of viscous shock waves; PySINDy (de Silva et al. 2020, DOI '
               '10.21105/joss.02104) for Sequentially Thresholded Least Squares (STLSQ) across a '
               'candidate operator library Θ(u) = [1, u, u_x, u·u_x, u_xx, u³]; and Miles Cranmer\'s '
-              'PySR (arXiv:2305.01582) for Pareto Minimum Description Length scoring L_MDL = (N/2) '
-              'ln(MSE) + λ_MDL C_tree. This folio\'s zero-dependency Python benchmark '
+              'PySR (arXiv:2305.01582) for evolutionary symbolic regression that weighs accuracy '
+              'against complexity. The description-length score used on this page, L_MDL = (N/2) '
+              'ln(MSE) + λ_MDL C_tree, is the page\'s own, not PySR\'s. This folio\'s zero-dependency Python benchmark '
               '(bounties/bounty_p2_pysr_pysindy_pde_discovery.py) does not invoke those external '
               'packages at runtime; instead, it evaluates a self-contained synthetic 6-operator '
               'model (N = 200). At sensor noise σ = 0.02 and sparsity cutoff λ = 0.05, the model '
               'prunes all four spurious noise terms to zero and selects u_t = -1.00 u·u_x + 0.10 '
               'u_xx with model value L_MDL = -1073.45 nats.',
- 'pullquote': "Occam's razor is not a vague philosophical preference; on the Pareto frontier of "
-              'Minimum Description Length, the target physical law sits at a sharp geometric knee '
-              'where modeled error drops by more than two orders of magnitude.',
+ 'pullquote': "In this page's model, a cutoff of 0.05 erases four noise terms and keeps the two real ones.",
+ 'act1_title': 'Act I — Six terms in a fit, two of them real',
  'chronology': [('2009',
-                 'Michael Schmidt and Hod Lipson demonstrate automated discovery of Hamiltonian '
+                 'Michael Schmidt and Hod Lipson report automated discovery of Hamiltonian '
                  'and Lagrangian invariants from motion-capture data.'),
                 ('2016',
                  'Steven Brunton, Joshua Proctor, and J. Nathan Kutz introduce Sparse '
                  'Identification of Nonlinear Dynamics (SINDy, DOI 10.1073/pnas.1517384113).'),
                 ('2020',
-                 'Keaton Burns et al. release Dedalus v2/v3 spectral PDE solver (DOI '
+                 'Keaton Burns et al. release Dedalus spectral PDE solver (DOI '
                  '10.1103/PhysRevResearch.2.023068) and Brian de Silva et al. release PySINDy (DOI '
                  '10.21105/joss.02104).'),
-                ('2023–2026',
-                 'Miles Cranmer releases PySR multi-population symbolic regression '
-                 '(arXiv:2305.01582), uniting evolutionary tree search with deep neural priors.')],
+                ('2023',
+                 'Miles Cranmer releases PySR multi-population symbolic regression (arXiv:2305.01582).')],
  'act2_intuition': 'In the presence of sensor noise σ, ordinary least squares assigns '
                    'small non-zero weights ξ_k ≈ σ·d_k to every candidate operator in the library '
                    '[1, u, u_x, u·u_x, u_xx, u³], producing an overfitted polynomial that degrades '
@@ -130,7 +113,7 @@ FOLIO = {'slug': 'b05',
               'value': 0.05,
               'unit': 'λ = '}],
  'readouts': [{'label': 'Recovered PDE Support', 'value': "['u*u_x', 'u_xx'] (2 / 6 active)"},
-              {'label': 'PySR Selected Governing Law', 'value': 'u_t = −u·u_x + 0.10 u_xx'},
+              {'label': 'Law kept by the score', 'value': 'u_t = −u·u_x + 0.10 u_xx'},
               {'label': 'Pareto MDL Score L_MDL', 'value': '−1073.45 nats (C_tree = 6)'},
               {'label': 'Symbolic Discovery Gate', 'value': 'PASS · TARGET PDE SUPPORT'}],
  'steps': ['Stage 1: Reference Viscous Burgers Setup — Specify the reference viscous Burgers PDE '
@@ -142,9 +125,7 @@ FOLIO = {'slug': 'b05',
            'Stage 3: STLSQ Hard-Thresholding — Zero out all terms with |ξ_k| < λ = 0.05, '
            'pruning spurious weights [0.0036, -0.0044, 0.0030, 0.0050] to zero while '
            'retaining [-0.9992, 0.0996].',
-           'Stage 4: Pareto MDL Selection — Evaluate L_MDL = (N/2) ln(MSE) + 0.45 C_tree '
-           'across complexity levels C_tree ∈ {3, 6, 11}, selecting the knee at C_tree = 6 (L_MDL '
-           '= -1073.4509 nats at σ = 0.02).'],
+           'Stage 4: Pareto MDL Selection — Evaluate L_MDL = (N/2) ln(MSE) + 0.45 C_tree across complexity levels C_tree ∈ {3, 6, 11}, selecting the lowest score, at C_tree = 6 (L_MDL = -1073.4509 nats at σ = 0.02, a narrow margin over -1073.35 at C_tree = 11).'],
  'rules': ['Target Support Recovery Invariant: STLSQ must recover the two-term support '
            "['u*u_x', 'u_xx'] with zero false-positive operators and zero false-negative physical "
            'terms.',
@@ -165,7 +146,7 @@ FOLIO = {'slug': 'b05',
                         'robustness under high measurement noise.'},
  'walkthrough': ['Check the canonical synthetic benchmark at σ = 0.02 and λ = 0.05: active PDE '
                  "terms are ['u*u_x', 'u_xx'] and model value L_MDL = -1073.45 nats (PASS).",
-                 'Raise Sparsity Cutoff λ above 0.10 at σ = 0.02: observe the viscous diffusion '
+                 'Raise Sparsity Cutoff λ to 0.10 or above at σ = 0.02: observe the viscous diffusion '
                  'term 0.10 u_xx get pruned away, triggering an UNDERFIT alert.',
                  'Raise Noise σ to 0.22 while lowering λ to 0.02 (or click [⚡ Counterfactual '
                  'Axiom-Knockout]): watch spurious operators including u³ and u cross the '
@@ -176,9 +157,9 @@ FOLIO = {'slug': 'b05',
                      'PySINDy, PySR, or JAX-MD).',
                      'Primary literature references checked against Brunton, Proctor & Kutz '
                      '(2016, DOI 10.1073/pnas.1517384113), de Silva et al. (2020, DOI '
-                     '10.21105/joss.02104), and Burns et al. (2020, DOI '
-                     '10.1103/PhysRevResearch.2.023068).',
-                     "Mounted live on Informatico.ai's Cover, Physics Hub, and Math Hub via "
+                     '10.21105/joss.02104), Burns et al. (2020, DOI '
+                     '10.1103/PhysRevResearch.2.023068), and Cranmer (2023, arXiv:2305.01582).',
+                     'Mounted live on Folio B.05 and the Bounties, Physics, and Math Hubs via '
                      'src/modules/physics-discovery-crucible.mjs.'],
  't2_t3_open_horizon': ['SRBench & PySR / PySINDy Open Research Track (open-source benchmark, no '
                         'cash prize): Extending automated symbolic discovery to 3D turbulent '
@@ -196,80 +177,27 @@ FOLIO = {'slug': 'b05',
              'Physical Review Research, 2(2), 023068. DOI 10.1103/PhysRevResearch.2.023068',
              'Cranmer, M. (2023). Interpretable machine learning for science with PySR and '
              'SymbolicRegression.jl. arXiv:2305.01582'],
- 'act1_plain_bridge': 'Imagine standing beside a turbulent river watching swirls, eddies, and '
-                      'waves crash against the riverbank. If you dip hundreds of tiny electronic '
-                      'probes into the flowing water, each probe records water speed and pressure '
-                      'twenty times a second. But electronic sensors are never perfect; their '
-                      'wires hum, temperature drifts, and tiny electrical jitters inject static '
-                      'noise into the numbers. If you feed these jittery measurements into a '
-                      'standard machine-learning model, the computer simply memorizes the static, '
-                      'inventing bizarre equations with dozens of useless, made-up mathematical '
-                      'terms that do not reflect how water actually behaves. The core challenge of '
-                      'physics discovery is separating real nature from sensor clutter. We want '
-                      'the computer to discover the true, clean law of the fluid—such as how '
-                      'forward momentum pushes waves forward while water viscosity smooths out '
-                      'sharp crests—using the absolute minimum number of mathematical building '
-                      'blocks. By applying automated pruning rules, our software wipes away every '
-                      'accidental noise coefficient, leaving behind a concise, elegant formula '
-                      'that any scientist can read, trust, and verify on paper.',
- 'act1_stakes': 'For centuries, discovering the governing differential equations of natural '
-                'systems demanded generations of observational genius. Johannes Kepler spent over '
-                'four years painstakingly calculating the orbit of Mars from Tycho Brahe’s '
-                'astronomical tables before formulating his laws of planetary motion, and '
-                'Claude-Louis Navier and Sir George Gabriel Stokes required decades of mechanical '
-                'insight to write down the momentum equations of viscous fluids. Today, modern '
-                'physical systems generate more raw sensor data in a single afternoon than '
-                'classical astronomers gathered across centuries. Wind tunnels, tokamak fusion '
-                'reactors, climate buoy arrays, and aerospace flight tests record billions of '
-                'pressure and velocity coordinates per second. Yet modern deep neural networks, '
-                'despite their immense curve-fitting power, operate as inscrutable black boxes: '
-                'they cannot guarantee mass conservation, they hallucinate unstable runaway '
-                'dynamics when extrapolating outside training regimes, and they cannot hand an '
-                'aerodynamicist a clean analytical expression to guide aircraft design. Sparse '
-                'identification through PySINDy and evolutionary Pareto symbolic regression '
-                'through PySR represent a monumental paradigm shift in automated science. Instead '
-                'of hiding physical dynamics inside millions of uninterpretable neural weights, '
-                'these algorithms interrogate noisy time-series data to isolate the sparse '
-                'mathematical operators that genuinely drive the physics. By balancing '
-                'parsimonious tree complexity against data likelihood through Minimum Description '
-                'Length, automated discovery recovers exact continuum conservation laws—such as '
-                'the non-linear advection and viscous diffusion of Burgers and Navier–Stokes '
-                'flows—directly from contaminated measurements, turning opaque sensor streams into '
-                'verifiable, enduring scientific knowledge.',
- 'act2_analogy': 'Picture a skilled gardener pruning an overgrown apple orchard in early spring. '
-                 'The trees represent candidate mathematical terms, and their branches represent '
-                 'possible physical forces acting on the fluid. In this orchard, the natural, '
-                 'healthy growth consists of only two strong branches: a steep forward branch that '
-                 'carries moving fruit down the hillside (representing non-linear advective shock '
-                 'steepening, u·u_x) and a broad, gentle branch that spreads sap evenly across the '
-                 'limbs (representing viscous diffusion smoothing out sharp ripples, 0.10 u_xx). '
-                 'However, a fierce windstorm has blown dust, dried twigs, and clinging weeds onto '
-                 'the trees (representing sensor noise σ). If the gardener is careless and lets '
-                 'every weed grow, the orchard becomes choked with tangled brambles (overfitting '
-                 'with fake terms like u^3 or constant offsets). But if the gardener cuts with a '
-                 'deliberate threshold cutoff λ using sharp shears, every twig thinner than the '
-                 'threshold is snipped away to absolute zero, leaving only the two thick, '
-                 'fruit-bearing branches intact. Finally, the gardener counts the total weight of '
-                 'the harvest versus the labor spent trimming (the Minimum Description Length, '
-                 'L_MDL), showing that this two-branch configuration yields the cleanest balance '
-                 'between fit and simplicity.',
- 'act2_plain_primer': 'In the interactive proof workbench below, you hold direct control over the '
-                      'discovery crucible through two responsive sliders. The first slider adjusts '
-                      'Trajectory Sensor Noise Amplitude σ, simulating how much electrical '
-                      'interference and thermal vibration corrupt the fluid velocity sensors. At '
-                      'low values like σ = 0.02, the raw signal is clean and crisp; as you drag '
-                      'the noise higher toward 0.25, random fluctuations threaten to swamp the '
-                      'real wave signals. The second slider sets the STLSQ Sparsity Cutoff '
-                      'Threshold λ, acting as a mathematical sieve that eliminates any candidate '
-                      'term whose calculated weight falls below the threshold. If you set λ = '
-                      '0.05, the filter effortlessly strips away tiny noise terms while preserving '
-                      'the true physical laws. But watch what happens when you click the '
-                      'Counterfactual Knockout button or drag the sliders beyond their safe '
-                      'boundaries. If you raise λ above 0.10, the threshold accidentally snips '
-                      'away genuine fluid viscosity, causing an underfitting failure. Conversely, '
-                      'if you flood the sensors with high noise while keeping λ too small, '
-                      'spurious cubic operators bleed through, triggering an immediate overfitting '
-                      'warning.',
+ 'act1_plain_bridge': 'Real fluid sensors are messy. Probes in a river or wind tunnel record speed and pressure many times a second, while wire hum, temperature drift, and vibration add static to every reading. Feed those jittery numbers into an ordinary fit, and the math memorizes the static alongside the flow. You get back a cluttered formula packed with tiny terms that fail on the next test. The core challenge of physics discovery is separating real nature from sensor clutter. Many physical laws rely on only a handful of active effects, such as forward momentum steepening a wave while viscosity smooths its crest. A pruning rule sets every weight whose size falls below a chosen cutoff to zero. What survives is a short equation a person can read and check on paper. The model on this page never takes real measurements; it shows only that pruning step and the score that follows on made-up weights.',
+ 'act1_stakes': 'Modern wind tunnels, ocean buoys, and laboratory diagnostics record dense velocity '
+                'and pressure fields far faster than analysts can fit equations by hand. A black-box '
+                'network may interpolate those streams, yet its weights do not state which physical '
+                'operators act on the flow or whether a candidate model obeys conservation structure '
+                'outside the training range. Sparse identification (PySINDy) and evolutionary symbolic '
+                'regression (PySR) aim to return compact equations that researchers may inspect, test '
+                'against symmetries, and check on paper. This page isolates only the simulated '
+                'thresholding and description-length steps on six made-up weights.',
+ 'act2_analogy': 'Think of an orchardist pruning an apple tree in early spring. The candidate '
+                 'mathematical terms are branches competing for space. Only two carry the real fluid '
+                 'motion: a steep branch pushing waves forward (nonlinear advection, u·u_x) and a '
+                 'broad branch smoothing sharp crests (viscous diffusion, 0.10 u_xx). Storm wind has '
+                 'tangled dry twigs and weeds onto the crown—sensor noise σ. Leave every twig in '
+                 'place and the tree fills with clutter (overfitting with spurious terms like u^3). '
+                 'Cut with shears set to threshold λ, and every twig thinner than λ drops to zero, '
+                 'leaving the two main limbs. Where the analogy stops: STLSQ is arithmetic on fixed '
+                 'columns, not a gardener\'s eye. If the true operator is missing from the library, '
+                 'if candidate terms are collinear, or if numerical derivatives amplify noise, '
+                 'pruning alone cannot recover the law.',
+ 'act2_plain_primer': 'Two sliders drive the workbench below. The first adjusts Trajectory Sensor Noise Amplitude σ from 0 to 0.25, simulating synthetic drift across all six candidate weights. At σ = 0.02, drift stays small; at 0.25, it reaches 0.0625 against 0.0950 viscosity. The second slider sets the STLSQ Sparsity Cutoff Threshold λ from 0.01 to 0.20, zeroing any weight whose magnitude is below λ. At σ = 0.02, if you set λ = 0.05, the filter strips away all four noise weights and keeps both Burgers terms. Watch both failure modes. Raise λ to 0.10 or above at σ = 0.02 and the cutoff prunes physical viscosity (UNDERFIT), while raising σ to 0.22 with λ = 0.02—or pressing Counterfactual Axiom-Knockout—lets spurious terms such as u³ bleed through (OVERFIT).',
  'distill_diagram_es': {
      'analogy_title': 'Tijeras de poda en un huerto de manzanos',
      'analogy_sub': 'Cortar brotes parásitos para dejar al descubierto las ramas principales.',
@@ -278,7 +206,7 @@ FOLIO = {'slug': 'b05',
      'force_b_title': 'Tamiz de dispersión STLSQ (λ)',
      'force_b_sub': 'Lleva a cero exacto los coeficientes pequeños (|ξ_k| < λ).',
      'threshold_title': 'Frontera de supervivencia viscosa (λ ≤ 0.10 − 0.02σ)',
-     'threshold_eq': '0.25σ < λ ≤ 0.10 − 0.02σ (STLSQ) · σ ≥ 0.015 (rodilla MDL)',
+     'threshold_eq': '0.25σ < λ ≤ 0.10 − 0.02σ (STLSQ) · σ ≥ 0.015 (MDL)',
      'threshold_sub': 'Equilibra el rechazo de ruido frente a la conservación de disipación viscosa.',
      'threshold_pass': 'Soporte {u·u_x, u_xx} recuperado con L_MDL = −1073.45 nats en σ = 0.02.',
      'threshold_fail': 'Subajuste: λ > 0.10 − 0.02σ; sobreajuste: 0.25σ ≥ λ; artefacto MDL: σ < 0.0144.',
@@ -293,7 +221,7 @@ FOLIO = {'slug': 'b05',
                      'force_b_sub': 'Hard-thresholds small weights (|ξ_k| < λ) to exact numerical '
                                     'zero.',
                      'threshold_title': 'Viscous Survival Frontier (λ ≤ 0.10 − 0.02σ)',
-                     'threshold_eq': '0.25σ < λ ≤ 0.10 − 0.02σ (STLSQ) · σ ≥ 0.015 (MDL knee)',
+                     'threshold_eq': '0.25σ < λ ≤ 0.10 − 0.02σ (STLSQ) · σ ≥ 0.015 (MDL)',
                      'threshold_sub': 'Balances noise rejection against viscous dissipation '
                                       'retention.',
                      'threshold_pass': 'Target support {u·u_x, u_xx} recovered with L_MDL = '
@@ -306,77 +234,25 @@ FOLIO = {'slug': 'b05',
                                 'By tuning threshold λ between sensor drift and physical '
                                 'viscosity ν, sparse regression isolates the two active '
                                 'operators.'},
- 'act2_deepening': 'The mathematical mechanics illustrated by this benchmark link spectral fluid '
-                   'data (as generated by external solvers like Dedalus) with sparse thresholding '
-                   'and information-theoretic model selection. In the offline Python harness '
-                   '(bounties/bounty_p2_pysr_pysindy_pde_discovery.py), rather than running '
-                   'Dedalus, PySINDy, or PySR directly, Stage 1 fixes the viscous Burgers target '
-                   'u_t + u u_x = ν u_xx (ν = 0.10) across N = 200 sample points and uses simulated '
-                   'noisy operator weights at amplitude σ = 0.02 over the six-term library Θ(u) = [1, u, '
-                   'u_x, u·u_x, u_xx, u^3], yielding [0.0036, -0.0044, 0.0030, -0.9992, 0.0996, '
-                   '0.0050]. If uncorrected, those small parasitic weights corrupt long-term '
-                   'integration. Here, Sequentially Thresholded Least Squares (STLSQ) applies the '
-                   'hard cutoff |ξ_k| < λ = 0.05, zeroing all four spurious terms so the active '
-                   'support contracts to {u·u_x, u_xx}. Next, the Pareto Minimum Description '
-                   'Length functional L_MDL = (N/2) ln(MSE) + λ_MDL C_tree (with λ_MDL = 0.45) '
-                   'scores three complexity tiers C_tree ∈ {3, 6, 11}. At σ = 0.02, the synthetic '
-                   'MSE drops about 415-fold from 8.80 × 10^{-3} at C_tree = 3 (L_MDL = '
-                   '-471.95 nats) to 2.12 × 10^{-5} at C_tree = 6 (above the 1.2 × 10^{-6} '
-                   'noiseless floor), producing the Pareto knee at L_MDL = -1073.45 nats '
-                   '(-1073.4509 nats) and outscoring the overfit C_tree = 11 cubic model (-1073.35 '
-                   'nats).',
- 'act4_human_ai': 'Solving open physical bounties on Informatico.ai requires an authentic '
-                  'symbiosis between human domain intuition and high-performance symbolic '
-                  'computation. Human aerodynamicists and continuum mechanicians bring deep '
-                  'physical grounding: they formulate core conservation principles, specify '
-                  'spatial boundary conditions, and select physically admissible operator '
-                  'libraries Θ(u). However, unassisted human cognition struggles to explore the '
-                  'combinatorial explosion of non-linear operator combinations across noisy, '
-                  'high-dimensional sensor spaces. This is where open-source automated tooling '
-                  'becomes truly indispensable. Keaton Burns’ Dedalus framework provides '
-                  'spectral-grade ground-truth trajectories, Brian de Silva and Steven Brunton’s '
-                  'PySINDy performs rapid convex operator pruning through STLSQ, and Miles '
-                  'Cranmer’s PySR navigates billions of symbolic syntax trees using '
-                  'multi-population evolutionary algorithms paired with neural embeddings. '
-                  'Crucially, this hybrid workflow never treats artificial intelligence as an '
-                  'infallible oracle. The generative symbolic engine proposes candidate governing '
-                  'laws along an empirical Pareto frontier, but the human researcher retains '
-                  'absolute supervisory authority. Every candidate equation is audited against '
-                  'fundamental physical symmetries, dimensional consistency, and Galilean '
-                  'invariance. By marrying rigorous human theoretical oversight with the tireless '
-                  'symbolic search power of PySR and PySINDy, researchers can discover governing '
-                  'partial differential equations for complex fluid instabilities, plasma '
-                  'confinement regimes, and non-Newtonian polymer flows that would have taken '
-                  'decades of manual mathematical trial and error to derive.',
- 'act4_deepening': 'In scientific computation, a check script that only prints PASS without '
-                   'negative controls hides algorithmic regressions. The offline Python harness '
-                   'bounties/bounty_p2_pysr_pysindy_pde_discovery.py and its companion SKILL.md '
-                   'run a self-contained deterministic synthetic benchmark with zero external '
-                   'dependencies (it does not invoke Dedalus, PySINDy, PySR, or JAX-MD). In '
-                   'normal mode, it evaluates the baseline synthetic parameters (σ = 0.02, λ = '
-                   '0.05), checking that STLSQ isolates the two-term support {u·u_x, u_xx} and '
-                   'that Pareto Minimum Description Length selects C_tree = 6 at model value '
-                   'L_MDL = -1073.4509 nats. Under --planted-defect, the script passes '
-                   'counterfactual perturbations through the same evaluator—excessive sensor '
-                   'noise (σ = 0.22 at λ = 0.05) so spurious u³ leakage triggers an OVERFIT '
-                   'failure, and an elevated sparsity cutoff (λ = 0.15 at σ = 0.02) so pruning '
-                   'physical viscosity triggers an UNDERFIT failure—and exits non-zero when '
-                   'both planted defects fail as expected. Requiring explicit non-zero failure '
-                   'codes keeps this synthetic benchmark reproducible and flags silent '
-                   'regressions before publication.',
- 'plain_es': 'Para entender cómo una computadora puede descubrir leyes de la física a partir de '
-             'mediciones ruidosas, imagina a un jardinero que poda un huerto frutal después de '
-             'una fuerte tormenta. Las ramas del árbol representan las fuerzas reales del agua en '
-             'movimiento: una rama gruesa empuja las olas hacia adelante y otra rama distribuye la '
-             'savia para suavizar los remolinos. Sin embargo, la tormenta ha cubierto el árbol de '
-             'lodo, hojas secas y maleza, que representan el ruido eléctrico de los sensores. Si '
-             'un programa de inteligencia artificial intenta aprender sin filtros, memoriza toda '
-             'la basura y cree erróneamente que la maleza forma parte del árbol. Nuestra '
-             'herramienta utiliza una tijera matemática llamada umbral de dispersión: si una rama '
-             'es más delgada que el corte del umbral, se elimina a cero de inmediato. De este '
-             'modo, el algoritmo descarta el ruido engañoso y conserva únicamente las ecuaciones '
-             'fundamentales del fluido, limpias y compactas, permitiendo que cualquier estudiante o '
-             'ingeniero comprenda la física sin fórmulas innecesarias.',
+ 'act2_deepening': 'The mathematical mechanics illustrated by this benchmark link spectral fluid data (as generated by external solvers like Dedalus) with sparse thresholding and information-theoretic model selection. In the offline Python harness (bounties/bounty_p2_pysr_pysindy_pde_discovery.py), rather than running Dedalus, PySINDy, or PySR directly, Stage 1 fixes the viscous Burgers target u_t + u u_x = ν u_xx (ν = 0.10) across N = 200 sample points and uses simulated noisy operator weights at amplitude σ = 0.02 over the six-term library Θ(u) = [1, u, u_x, u·u_x, u_xx, u^3], yielding [0.0036, -0.0044, 0.0030, -0.9992, 0.0996, 0.0050]. If uncorrected, those small parasitic weights corrupt long-term integration. Here, Sequentially Thresholded Least Squares (STLSQ) applies the hard cutoff |ξ_k| < λ = 0.05, zeroing all four spurious terms so the active support contracts to {u·u_x, u_xx}. Next, the Pareto Minimum Description Length functional L_MDL = (N/2) ln(MSE) + λ_MDL C_tree (with λ_MDL = 0.45) scores three complexity tiers C_tree ∈ {3, 6, 11}. At σ = 0.02, the synthetic MSE drops about 415-fold from 8.80 × 10^{-3} at C_tree = 3 (L_MDL = -471.95 nats) to 2.12 × 10^{-5} at C_tree = 6 (above the 1.2 × 10^{-6} noiseless floor), giving the lowest score, L_MDL = -1073.45 nats (-1073.4509 nats), by a narrow margin over the overfit C_tree = 11 cubic model (-1073.35 nats).',
+ 'act4_human_ai': 'Automated equation discovery splits the work between domain modeling and search. '
+                  'Researchers choose conservation assumptions, boundary conditions, and physically '
+                  'admissible candidate libraries. In full research workflows, Dedalus integrates '
+                  'reference spectral fields, PySINDy runs sparse regression (STLSQ), and PySR '
+                  'searches symbolic expression trees along a trade-off between error and complexity. '
+                  'The algorithms propose candidates, not final laws. Researchers still check every '
+                  'returned equation for dimensional consistency, physical symmetries, Galilean '
+                  'invariance, and out-of-sample stability—and this page\'s Python harness runs only '
+                  'a synthetic six-term pruning check, not those external packages.',
+ 'act4_deepening': 'A check script that only prints PASS without negative controls hides '
+                   'regressions. The stdlib harness bounties/bounty_p2_pysr_pysindy_pde_discovery.py '
+                   'checks baseline synthetic inputs (σ = 0.02, λ = 0.05), asserting STLSQ support '
+                   '{u·u_x, u_xx}, weights [-0.9992, 0.0996], and L_MDL = -1073.4509 nats at '
+                   'C_tree = 6. Under --planted-defect, it runs three negative controls through '
+                   'the same evaluator—high noise (σ = 0.22, λ = 0.05, OVERFIT), high cutoff '
+                   '(σ = 0.02, λ = 0.15, UNDERFIT), and low-noise MDL drift (σ = 0.01, λ = 0.05, '
+                   'C_tree = 11)—and exits non-zero when all three fail as expected.',
+ 'plain_es': 'Los sensores reales en un fluido tienen ruido. Las sondas en un río o un túnel de viento registran velocidad y presión muchas veces por segundo, mientras el ruido eléctrico de los sensores, la temperatura y la vibración agregan estática a cada lectura. Si entregas esos datos a un ajuste ordinario, la fórmula memoriza la estática junto con el flujo y devuelve términos diminutos que fallan en la siguiente prueba. Muchas leyes físicas dependen de unos pocos efectos activos, como el impulso que empina una ola mientras la viscosidad suaviza su cresta. Una regla de poda iguala a cero todo peso cuya magnitud quede por debajo de un corte elegido. De este modo, el algoritmo descarta el ruido engañoso y conserva solo los términos fundamentales del fluido en una ecuación corta que puede revisarse en papel. El modelo de esta página muestra solo ese paso de poda y el puntaje que le sigue, con pesos inventados; no toma mediciones.',
  'deep_es': 'La recuperación de ecuaciones diferenciales en derivadas parciales a partir de '
             'señales experimentales contaminadas descansa en el balance entre la minimización '
             'del error cuadrático y la penalización de complejidad estructural. En el flujo no '
@@ -394,65 +270,15 @@ FOLIO = {'slug': 'b05',
                           'SINDy & PySR Symbolic Discovery',
  'easy_history_title_es': 'Cómo los Pioneros Humanos Llegaron a Esta Frontera: De las Tablas de '
                           'Marte de Kepler a SINDy y PySR',
- 'easy_history_en': 'In 1601, German astronomer Johannes Kepler inherited crates of handwritten '
-                    'night-sky measurements of the planet Mars recorded by Tycho Brahe. For four '
-                    'exhausting years, Kepler tried over forty different geometric models by hand, '
-                    'fighting tiny observational errors of eight arcminutes until he realized that '
-                    'Mars moves in an ellipse and sweeps out equal areas in equal times. Two '
-                    'centuries later, Claude-Louis Navier and George Gabriel Stokes derived the '
-                    'fundamental partial differential equations of fluid motion by balancing '
-                    'momentum and viscous friction from first principles. For four hundred years, '
-                    'that was how science worked: humans stared at noisy numbers for decades until '
-                    'a flash of genius revealed the compact equation hidden underneath.\n'
-                    '\n'
-                    'In the 21st century, high-speed lasers and ocean sensors began recording '
-                    'billions of fluid velocity points per second, yet standard deep neural '
-                    'networks turned that data into millions of inscrutable black-box weights that '
-                    'cannot tell a physicist which physical forces are active. In 2009, Michael '
-                    'Schmidt and Hod Lipson showed that computers could evolve symbolic '
-                    'conservation laws directly from pendulum motion data. Then, in 2016, Steven '
-                    'Brunton, Joshua Proctor, and J. Nathan Kutz noticed a profound truth: even in '
-                    'turbulent nonlinear fluids, the true governing equation uses only two or '
-                    'three active terms out of dozens of possibilities. Their Sparse '
-                    'Identification of Nonlinear Dynamics (SINDy) algorithm—now paired with Keaton '
-                    "Burns's Dedalus spectral solver and Miles Cranmer's PySR Pareto Minimum "
-                    'Description Length engine—automatically prunes away sensor static to hand '
-                    'human scientists the exact governing PDE.',
- 'easy_history_es': 'En 1601, el astrónomo alemán Johannes Kepler heredó los cuadernos de '
-                    'observaciones nocturnas del planeta Marte registrados por Tycho Brahe. '
-                    'Durante cuatro años de cálculos manuales agotadores, Kepler puso a prueba más '
-                    'de cuarenta modelos geométricos distintos, lidiando con pequeñas '
-                    'incertidumbres de medición hasta descubrir que Marte describe una elipse y '
-                    'barre áreas iguales en tiempos iguales. Dos siglos más tarde, Claude-Louis '
-                    'Navier y George Gabriel Stokes formularon las ecuaciones en derivadas '
-                    'parciales del movimiento de los fluidos equilibrando el momento lineal y la '
-                    'fricción viscosa. Durante cuatro siglos, así avanzó la ciencia: mentes '
-                    'humanas analizaban tablas con ruido durante décadas hasta encontrar la '
-                    'ecuación compacta oculta en los datos.\n'
-                    '\n'
-                    'En el siglo XXI, los velocímetros láser en túneles de viento y las boyas '
-                    'oceánicas comenzaron a registrar miles de millones de mediciones por segundo, '
-                    'pero las redes neuronales profundas convirtieron esos datos en millones de '
-                    'pesos opacos que no revelan qué fuerzas físicas gobiernan el fenómeno. En '
-                    '2009, Michael Schmidt y Hod Lipson demostraron que una computadora podía '
-                    'descubrir leyes simbólicas de conservación a partir de datos experimentales. '
-                    'Luego, en 2016, Steven Brunton, Joshua Proctor y J. Nathan Kutz formularon el '
-                    'método SINDy (Identificación Dispersa de Dinámica No Lineal): como toda ley '
-                    'física real utiliza apenas dos o tres operadores activos dentro de un '
-                    'catálogo amplio, basta aplicar un umbral secuencial (STLSQ) junto con la '
-                    'frontera de Pareto de longitud mínima de descripción (MDL) en PySR de Miles '
-                    'Cranmer para podar el ruido y recuperar la ecuación diferencial exacta.',
- 'history_milestones': [{'year': '1609 & 1822',
+ 'easy_history_en': "In 1601 the German astronomer Johannes Kepler inherited crates of handwritten night-sky measurements of Mars recorded by Tycho Brahe. By hand, Kepler worked through about forty failed attempts, including a model that missed the data by up to eight arcminutes. He found that Mars moves in an ellipse, after already showing that it sweeps equal areas in equal times. Two centuries later, Claude-Louis Navier (1822) and George Gabriel Stokes (1845) wrote the partial differential equations of viscous fluid motion by balancing momentum and viscous friction. That pattern held for four centuries. People studied noisy numbers, sometimes for decades, until they found a compact equation underneath.\n\nIn the 21st century, high-speed lasers and ocean sensors began recording dense fluid velocity fields. Standard deep neural networks turn that data into millions of weights that do not tell a physicist which forces are active. In 2009 Michael Schmidt and Hod Lipson showed that computers could evolve symbolic conservation laws from pendulum motion data. In 2016 Steven Brunton, Joshua Proctor, and J. Nathan Kutz observed that many physical systems obey equations with only a few terms. They tested their Sparse Identification of Nonlinear Dynamics (SINDy) method on examples from simple oscillators to vortex shedding behind an obstacle. Researchers also pair SINDy with Keaton Burns's Dedalus spectral solver and Miles Cranmer's PySR, an evolutionary search weighing accuracy against complexity. The description-length score on this page is the page's own, not PySR's.",
+ 'easy_history_es': 'En 1601, el astrónomo alemán Johannes Kepler heredó los cuadernos de observaciones nocturnas de Marte registradas por Tycho Brahe. Kepler pasó a mano por cerca de cuarenta intentos fallidos, entre ellos un modelo que se apartaba de los datos hasta ocho minutos de arco. Encontró que Marte describe una elipse, tras haber deducido que barre áreas iguales en tiempos iguales. Dos siglos después, Claude-Louis Navier (1822) y George Gabriel Stokes (1845) escribieron las ecuaciones en derivadas parciales del movimiento de los fluidos viscosos al equilibrar el momento lineal y la fricción viscosa. Durante unos cuatrocientos años ese fue el método: la gente estudiaba números con ruido, a veces por décadas, hasta encontrar una ecuación compacta debajo.\n\nEn el siglo XXI, los láseres de alta velocidad y los sensores oceánicos comenzaron a registrar campos densos de velocidad. Las redes neuronales profundas convierten esos datos en millones de pesos que no le dicen a un físico qué fuerzas están activas. En 2009, Michael Schmidt y Hod Lipson mostraron que una computadora podía hacer evolucionar leyes simbólicas de conservación a partir de datos de un péndulo. En 2016, Steven Brunton, Joshua Proctor y J. Nathan Kutz observaron que muchos sistemas físicos obedecen ecuaciones con solo unos cuantos términos. Pusieron a prueba su método SINDy (Identificación Dispersa de Dinámica No Lineal) en ejemplos que van de osciladores simples al desprendimiento de vórtices detrás de un obstáculo. Quienes investigan también combinan SINDy con el programa espectral Dedalus de Keaton Burns y con PySR de Miles Cranmer, una búsqueda evolutiva que compara precisión con complejidad. El puntaje por longitud de descripción de esta página es propio de la página, no de PySR.',
+ 'history_milestones': [{'year': '1609, 1822 & 1845',
                          'who_en': 'Johannes Kepler, C.-L. Navier & G. G. Stokes',
                          'who_es': 'Johannes Kepler, C.-L. Navier y G. G. Stokes',
                          'title_en': 'Hand-Crafted Laws from Noisy Observations',
                          'title_es': 'Leyes Físicas Deducidas a Mano desde Datos con Ruido',
-                         'summary_en': "Kepler distills Brahe's Mars tables into elliptical laws; "
-                                       'Navier and Stokes formulate viscous fluid momentum '
-                                       'equations.',
-                         'summary_es': 'Kepler destila las tablas de Marte en leyes elípticas; '
-                                       'Navier y Stokes formulan las ecuaciones de los fluidos '
-                                       'viscosos.',
+                         'summary_en': "Kepler distills Brahe's Mars tables into elliptical laws; Navier (1822) and Stokes (1845) write the equations of viscous fluids.",
+                         'summary_es': 'Kepler destila las tablas de Marte en leyes elípticas; Navier (1822) y Stokes (1845) formulan las ecuaciones de los fluidos viscosos.',
                          'roadblock_en': 'Requires years or decades of manual human '
                                          'trial-and-error for each new physical regime.',
                          'roadblock_es': 'Requiere años o décadas de prueba y error manual humano '
@@ -476,10 +302,8 @@ FOLIO = {'slug': 'b05',
                          'who_es': 'Steven Brunton, Joshua Proctor y J. Nathan Kutz',
                          'title_en': 'SINDy & Sequentially Thresholded Least Squares (STLSQ)',
                          'title_es': 'SINDy y Mínimos Cuadrados con Umbral Secuencial (STLSQ)',
-                         'summary_en': 'Recognizes that physical laws are sparse in operator space '
-                                       'Θ(u), zeroing out any weight |ξ_k| < λ iteratively.',
-                         'summary_es': 'Reconoce que las leyes físicas son dispersas en el espacio '
-                                       'de operadores Θ(u), anulando todo peso |ξ_k| < λ.',
+                         'summary_en': 'Assumes that the equations of many physical systems have only a few terms in the operator library Θ(u), and zeroes out any weight |ξ_k| < λ iteratively.',
+                         'summary_es': 'Supone que las ecuaciones de muchos sistemas físicos tienen solo unos cuantos términos en la biblioteca de operadores Θ(u) y anula de forma iterativa todo peso |ξ_k| < λ.',
                          'roadblock_en': 'Choosing cutoff λ too high deletes small physical '
                                          'viscosity ν u_xx; choosing λ too low leaks sensor noise.',
                          'roadblock_es': 'Un umbral λ demasiado alto borra la viscosidad real ν '
@@ -501,16 +325,12 @@ FOLIO = {'slug': 'b05',
                                          'de teoría de la información para jerarquizar árboles '
                                          'simbólicos.'},
                         {'year': '2023–2026',
-                         'who_en': 'Miles Cranmer (PySR) & Pareto MDL Crucible',
-                         'who_es': 'Miles Cranmer (PySR) y el Crisol de Pareto MDL',
+                         'who_en': 'Miles Cranmer (PySR) & This Page\'s MDL Score',
+                         'who_es': 'Miles Cranmer (PySR) y el puntaje MDL de esta página',
                          'title_en': 'Minimum Description Length (L_MDL = −1073.45 nats)',
                          'title_es': 'Longitud Mínima de Descripción (L_MDL = −1073.45 nats)',
-                         'summary_en': 'Scores symbolic trees via L_MDL = (N/2) ln(MSE) + λ_MDL '
-                                       'C_tree, selecting u_t = −u·u_x + 0.10 u_xx at the C_tree '
-                                       '= 6 knee.',
-                         'summary_es': 'Evalúa árboles mediante L_MDL = (N/2) ln(MSE) + λ_MDL '
-                                       'C_tree, seleccionando u_t = −u·u_x + 0.10 u_xx en la '
-                                       'rodilla C_tree = 6.',
+                         'summary_en': 'This page scores symbolic trees via L_MDL = (N/2) ln(MSE) + λ_MDL C_tree, selecting u_t = −u·u_x + 0.10 u_xx at C_tree = 6, the lowest score, by a narrow margin here.',
+                         'summary_es': 'Esta página evalúa árboles mediante L_MDL = (N/2) ln(MSE) + λ_MDL C_tree, seleccionando u_t = −u·u_x + 0.10 u_xx en C_tree = 6, el puntaje más bajo, aquí por un margen estrecho.',
                          'roadblock_en': 'Extending reliable recovery to 3D turbulent closures '
                                          'with formal symmetry checks in Lean 4.',
                          'roadblock_es': 'Extender la recuperación confiable a cierres '
@@ -524,60 +344,46 @@ FOLIO = {'slug': 'b05',
                  '0.10 u_xx (wave steepening plus viscosity). When a noisy sensor (σ = 0.02) '
                  'measures the wave, ordinary regression guesses a messy 6-term formula: u_t = '
                  '+0.004(1) − 0.004(u) + 0.003(u_x) − 0.999(u·u_x) + 0.100(u_xx) + 0.005(u³). Now '
-                 'apply the STLSQ pruning rule with cutoff λ = 0.05: erase every number smaller '
+                 'apply the STLSQ pruning rule with cutoff λ = 0.05: erase every number whose size is smaller '
                  'than 0.05! Instantly, 0.004, −0.004, 0.003, and 0.005 all drop to exact zero, '
                  'leaving only −1.00 u·u_x and +0.10 u_xx. Just be careful: if you raise the '
-                 'scissors above λ = 0.10, you accidentally snip off the real 0.10 u_xx viscosity '
+                 'scissors to λ = 0.10 or above, you snip off the 0.0996 u_xx viscosity '
                  'term (UNDERFIT)!',
  'toy_model_es': 'Supón que una onda en un fluido obedece la ley limpia de Burgers de 2 términos: '
                  'u_t = −1.00 u·u_x + 0.10 u_xx (empinamiento de la ola más viscosidad). Cuando un '
                  'sensor con ruido (σ = 0.02) mide la ola, una regresión común propone una fórmula '
                  'sucia de 6 términos: u_t = +0.004(1) − 0.004(u) + 0.003(u_x) − 0.999(u·u_x) + '
                  '0.100(u_xx) + 0.005(u³). Ahora aplica la tijera STLSQ con umbral λ = 0.05: '
-                 '¡borra todo número menor a 0.05! Al instante, 0.004, −0.004, 0.003 y 0.005 caen '
+                 '¡borra todo número cuyo valor absoluto sea menor a 0.05! Al instante, 0.004, −0.004, 0.003 y 0.005 caen '
                  'a cero exacto, dejando solo −1.00 u·u_x y +0.10 u_xx. Pero cuidado: si subes la '
-                 'tijera por encima de λ = 0.10, ¡cortarás por accidente la viscosidad real 0.10 '
+                 'tijera a λ = 0.10 o más, ¡cortarás la viscosidad 0.0996 '
                  'u_xx (SUBAJUSTE)!',
- 'act1_dropcap_es': 'Cuando Johannes Kepler estudió las observaciones de Marte registradas por '
-                    'Tycho Brahe, o cuando Claude-Louis Navier y George Gabriel Stokes escribieron '
-                    'las ecuaciones de momento de los fluidos viscosos, buscaban la ley matemática '
-                    'más simple capaz de explicar los datos sin parámetros espurios. En el siglo '
-                    'XXI, Steven Brunton, Joshua Proctor y J. Nathan Kutz (DOI '
-                    '10.1073/pnas.1517384113) mostraron que la mayoría de las leyes físicas '
-                    'rectoras son dispersas en el espacio de operadores no lineales candidatos.',
+ 'act1_dropcap_es': 'Imagina un sensor que mide una ola en un fluido, con un poco de ruido eléctrico en cada lectura. Un ajuste ordinario de esas lecturas devuelve una fórmula de seis términos. Dos son grandes, cercanos a −1.00 y 0.10. Cuatro son diminutos: 0.004, −0.004, 0.003 y 0.005. ¿Cuáles términos son la física y cuáles son solo ruido? Johannes Kepler enfrentó esa decisión a mano cuando buscó la ley más simple detrás de las observaciones de Marte de Tycho Brahe. En 2016, Steven Brunton, Joshua Proctor y J. Nathan Kutz construyeron un método a partir del supuesto de que las ecuaciones de muchos sistemas físicos tienen solo unos cuantos términos importantes. Su programa busca esos pocos términos y lleva el resto a cero. Los seis pesos de esta página se inventaron para el ejemplo; no se tomó ninguna medición.',
  'act1_body_es': 'Los flujos de descubrimiento abierto de EDPs combinan tres bibliotecas externas: '
                  'Dedalus (Burns et al. 2020, DOI 10.1103/PhysRevResearch.2.023068) para '
                  'trayectorias espectrales Chebyshev–Fourier de ondas de choque viscosas; PySINDy '
                  '(de Silva et al. 2020, DOI 10.21105/joss.02104) para Mínimos Cuadrados con '
                  'Umbral Secuencial (STLSQ) sobre una biblioteca de operadores candidatos Θ(u) = '
                  '[1, u, u_x, u·u_x, u_xx, u³]; y PySR de Miles Cranmer (arXiv:2305.01582) para '
-                 'calificar árboles simbólicos con la Longitud Mínima de Descripción de Pareto '
-                 'L_MDL = (N/2) ln(MSE) + λ_MDL C_tree. El banco de pruebas en Python sin '
+                 'la regresión simbólica evolutiva que compara precisión con complejidad. El puntaje '
+                 'por longitud de descripción de esta página, L_MDL = (N/2) ln(MSE) + λ_MDL C_tree, '
+                 'es propio de la página, no de PySR. El banco de pruebas en Python sin '
                  'dependencias de este folio (bounties/bounty_p2_pysr_pysindy_pde_discovery.py) '
                  'no ejecuta esos paquetes externos; en su lugar evalúa un modelo sintético '
                  'autocontenido de 6 operadores (N = 200). Con ruido de sensor σ = 0.02 y umbral '
                  'λ = 0.05, el modelo anula los cuatro términos espurios y selecciona u_t = -1.00 '
                  'u·u_x + 0.10 u_xx con valor de modelo L_MDL = -1073.45 nats.',
- 'act1_stakes_es': 'Durante siglos, descubrir las ecuaciones diferenciales que gobiernan la '
-                   'naturaleza exigió generaciones de genio observacional. Hoy en día, los túneles '
-                   'de viento, los reactores de fusión tokamak, las boyas oceánicas y los ensayos '
-                   'de vuelo aeroespacial registran miles de millones de coordenadas de velocidad '
-                   'y presión por segundo. Sin embargo, las redes neuronales profundas '
-                   'convencionales operan como cajas negras inescrutables: no garantizan la '
-                   'conservación de la masa, alucinan dinámicas inestables fuera del régimen de '
-                   'entrenamiento y no pueden entregar a un ingeniero una expresión analítica '
-                   'limpia.\n'
-                   '\n'
-                   'La identificación dispersa mediante PySINDy y la regresión simbólica evolutiva '
-                   'de Pareto mediante PySR representan un cambio de paradigma en la ciencia '
-                   'automatizada. En lugar de ocultar la dinámica física dentro de millones de '
-                   'pesos opacos, estos algoritmos interrogan series temporales ruidosas para '
-                   'aislar los operadores matemáticos que impulsan el fenómeno, convirtiendo '
-                   'flujos crudos de sensores en conocimiento científico verificable.',
- 'pullquote_es': 'La navaja de Occam no es una vaga preferencia filosófica; sobre la frontera de '
-                 'Pareto de la Longitud Mínima de Descripción, la ley física objetivo se sitúa en '
-                 'una rodilla geométrica donde el error modelado cae más de dos órdenes de '
-                 'magnitud.',
+ 'act1_stakes_es': 'Los túneles de viento, las boyas oceánicas y los diagnósticos de laboratorio '
+                   'registran campos densos de velocidad y presión mucho más rápido de lo que un '
+                   'analista puede ajustar ecuaciones a mano. Una red de caja negra puede '
+                   'interpolar esas series, pero sus pesos no dicen qué operadores físicos actúan '
+                   'sobre el flujo ni si el modelo respeta la conservación fuera del rango de '
+                   'entrenamiento. La identificación dispersa (PySINDy) y la regresión simbólica '
+                   'evolutiva (PySR) buscan devolver ecuaciones compactas que un investigador '
+                   'pueda revisar en papel. Esta página aísla solo los pasos sintéticos de poda y '
+                   'longitud de descripción sobre seis pesos inventados.',
+ 'pullquote_es': 'En el modelo de esta página, un corte de 0.05 borra cuatro términos de ruido y conserva los dos reales.',
+ 'act1_title_es': 'Acto I — Seis términos en un ajuste, dos de ellos reales',
  'act2_intuition_es': 'En presencia de ruido de sensor σ, los mínimos cuadrados ordinarios '
                       'asignan pequeños pesos no nulos ξ_k ≈ σ·d_k a cada operador candidato de '
                       'la biblioteca [1, u, u_x, u·u_x, u_xx, u³], produciendo un polinomio '
@@ -591,69 +397,48 @@ FOLIO = {'slug': 'b05',
                       'para σ ≥ 0.015 (debajo de σ ≈ 0.0144, el piso fijo 1.15 × 10^{-6} de '
                       'C_tree = 11 dispara una alerta de Pareto aunque el soporte STLSQ siga '
                       'limpio).',
- 'act2_analogy_es': 'Imagina a un jardinero experimentado podando un huerto de manzanos al inicio '
-                    'de la primavera. Los árboles representan los términos matemáticos candidatos '
-                    'y sus ramas representan las posibles fuerzas físicas que actúan sobre el '
-                    'fluido. En este huerto, el crecimiento sano y natural consta de solo dos '
-                    'ramas maestras: una rama inclinada que impulsa el agua hacia adelante (la '
-                    'advección no lineal u·u_x) y una rama suave que amortigua los remolinos (la '
-                    'difusión viscosa 0.10 u_xx). Sin embargo, una tormenta ha cubierto el árbol '
-                    'de ramitas secas y maleza (el ruido del sensor σ). Si el jardinero corta con '
-                    'una tijera calibrada en el umbral λ = 0.05, toda ramita más delgada que el '
-                    'umbral cae a cero absoluto, dejando intactas únicamente las dos ramas '
-                    'maestras fructíferas y alcanzando el puntaje óptimo de longitud mínima de '
-                    'descripción L_MDL.',
- 'act2_plain_primer_es': 'En el banco de pruebas interactivo del Acto III tienes el control '
-                         'directo sobre el crisol de descubrimiento mediante dos deslizadores. El '
-                         'primer control ajusta la Amplitud de Ruido del Sensor σ (de 0.00 a '
-                         '0.25), simulando cuánta interferencia eléctrica contamina los '
-                         'velocímetros del fluido. El segundo control fija el Umbral de Corte de '
-                         'Dispersión STLSQ λ (de 0.01 a 0.20), actuando como un tamiz matemático '
-                         'que anula cualquier término cuyo peso calculado sea menor que λ. En λ = '
-                         '0.05 y σ = 0.02, el filtro elimina los cuatro términos de ruido y '
-                         'conserva la ecuación de Burgers objetivo. Pero observa qué ocurre al '
-                         'pulsar [⚡ Counterfactual Axiom-Knockout] o mover los controles fuera de '
-                         'la ventana segura: si subes λ a 0.10 o más en σ = 0.02, la tijera corta '
-                         'la viscosidad 0.10 u_xx (SUBAJUSTE); si subes el ruido σ con un λ muy '
-                         'pequeño, se cuelan términos espurios como u³ (SOBREAJUSTE).',
- 'act2_deepening_es': 'La mecánica matemática ilustrada por este banco vincula datos espectrales '
-                      'de fluidos (como los generados por Dedalus) con umbralizado disperso y '
-                      'selección de modelos por teoría de la información. En el arnés en Python '
-                      'sin conexión (bounties/bounty_p2_pysr_pysindy_pde_discovery.py), sin '
-                      'ejecutar Dedalus, PySINDy ni PySR directamente, la Etapa 1 fija la '
-                      'ecuación viscosa de Burgers u_t + u u_x = ν u_xx (ν = 0.10) sobre N = 200 '
-                      'puntos de muestra y modela pesos con deriva σ = 0.02 sobre Θ(u) = [1, u, '
-                      'u_x, u·u_x, u_xx, u³]: [0.0036, -0.0044, 0.0030, -0.9992, 0.0996, 0.0050]. '
-                      'STLSQ aplica el corte duro |ξ_k| < λ = 0.05, anulando los cuatro términos '
-                      'parásitos y contrayendo el soporte a {u·u_x, u_xx}. A continuación, el '
-                      'funcional de Longitud Mínima de Descripción L_MDL = (N/2) ln(MSE) + λ_MDL '
-                      'C_tree (λ_MDL = 0.45) evalúa C_tree ∈ {3, 6, 11}. En σ = 0.02, el MSE '
-                      'sintético cae unas 415 veces, de 8.80 × 10^{-3} en C_tree = 3 (L_MDL = '
-                      '-471.95 nats) a 2.12 × 10^{-5} en C_tree = 6 (sobre el piso sin ruido de '
-                      '1.2 × 10^{-6}), seleccionando la rodilla de Pareto en L_MDL = -1073.45 '
-                      'nats (-1073.4509 nats) frente al modelo cúbico sobreajustado C_tree = 11 '
-                      '(-1073.35 nats).',
- 'act4_human_ai_es': 'Resolver retos abiertos de descubrimiento físico requiere una simbiosis '
-                     'auténtica entre la intuición humana y el cálculo simbólico de alto '
-                     'rendimiento. Los físicos e ingenieros humanos formulan los principios de '
+ 'act2_analogy_es': 'Piensa en una persona que poda un manzano al inicio de la primavera. Los '
+                    'términos matemáticos candidatos son ramas que compiten por espacio. Solo dos '
+                    'llevan el movimiento real del fluido: una rama inclinada que empuja las olas '
+                    'hacia adelante (la advección no lineal u·u_x) y una rama amplia que suaviza '
+                    'las crestas agudas (la difusión viscosa 0.10 u_xx). El viento enredó ramitas '
+                    'secas en la copa (el ruido σ); dejarlas llena el árbol de términos espurios '
+                    'como u³. Con tijeras calibradas en el umbral λ, toda ramita más delgada cae '
+                    'a cero y quedan las dos ramas principales. Dónde termina la analogía: STLSQ es '
+                    'aritmética sobre columnas fijas, no el ojo de un jardinero. Si el operador '
+                    'real falta en la biblioteca, si dos términos son colineales o si las '
+                    'derivadas numéricas amplifican el ruido, la poda por sí sola no recupera la '
+                    'ley.',
+ 'act2_plain_primer_es': 'Dos deslizadores controlan el banco de pruebas de abajo. El primero '
+                         'ajusta la Amplitud de Ruido del Sensor σ de 0.00 a 0.25, sumando deriva '
+                         'sintética a los seis pesos candidatos. En σ = 0.02 la deriva es '
+                         'pequeña; en 0.25 llega a 0.0625 frente a 0.0950 de viscosidad. El segundo '
+                         'deslizador fija el Umbral de Corte de Dispersión STLSQ λ de 0.01 a 0.20 '
+                         'y anula todo peso cuyo valor absoluto sea menor que λ. En σ = 0.02 y λ = 0.05, el corte elimina '
+                         'los cuatro pesos de ruido y conserva ambos términos de Burgers. Si '
+                         'subes λ a 0.10 o más en σ = 0.02, el corte elimina la viscosidad física '
+                         '(SUBAJUSTE). Si subes σ a 0.22 con λ = 0.02 —o pulsas Supresión '
+                         'Contrafactual de Axiomas— se cuelan términos espurios como u³ (SOBREAJUSTE).',
+ 'act2_deepening_es': 'La mecánica matemática ilustrada por este banco vincula datos espectrales de fluidos (como los generados por Dedalus) con umbralizado disperso y selección de modelos por teoría de la información. En el arnés en Python sin conexión (bounties/bounty_p2_pysr_pysindy_pde_discovery.py), sin ejecutar Dedalus, PySINDy ni PySR directamente, la Etapa 1 fija la ecuación viscosa de Burgers u_t + u u_x = ν u_xx (ν = 0.10) sobre N = 200 puntos de muestra y modela pesos con deriva σ = 0.02 sobre Θ(u) = [1, u, u_x, u·u_x, u_xx, u³]: [0.0036, -0.0044, 0.0030, -0.9992, 0.0996, 0.0050]. STLSQ aplica el corte duro |ξ_k| < λ = 0.05, anulando los cuatro términos parásitos y contrayendo el soporte a {u·u_x, u_xx}. A continuación, el funcional de Longitud Mínima de Descripción L_MDL = (N/2) ln(MSE) + λ_MDL C_tree (λ_MDL = 0.45) evalúa C_tree ∈ {3, 6, 11}. En σ = 0.02, el MSE sintético cae unas 415 veces, de 8.80 × 10^{-3} en C_tree = 3 (L_MDL = -471.95 nats) a 2.12 × 10^{-5} en C_tree = 6 (sobre el piso sin ruido de 1.2 × 10^{-6}), con el puntaje más bajo en L_MDL = -1073.45 nats (-1073.4509 nats), por un margen estrecho frente al modelo cúbico sobreajustado C_tree = 11 (-1073.35 nats).',
+ 'act4_human_ai_es': 'El descubrimiento automatizado de ecuaciones divide el trabajo entre el '
+                     'modelado físico y la búsqueda. Quienes investigan eligen los supuestos de '
                      'conservación, las condiciones de frontera y las bibliotecas de operadores '
-                     'admisibles Θ(u), mientras que Dedalus genera trayectorias espectrales de '
-                     'referencia, PySINDy ejecuta la poda convexa STLSQ y PySR explora millones de '
-                     'árboles sintácticos evolutivos. Cada ecuación candidata propuesta por la '
-                     'frontera de Pareto es auditada frente a simetrías físicas, consistencia '
-                     'dimensional e invariancia galileana.',
- 'act4_deepening_es': 'En la computación científica, un script de verificación que solo imprime '
-                      'APROBADO sin controles negativos oculta regresiones algorítmicas. El arnés '
-                      'en Python bounties/bounty_p2_pysr_pysindy_pde_discovery.py y su guía '
-                      'SKILL.md ejecutan un banco sintético determinista con cero dependencias '
-                      'externas (sin invocar Dedalus, PySINDy, PySR ni JAX-MD). En modo normal '
-                      'evalúa σ = 0.02 y λ = 0.05, comprobando que STLSQ aísla el soporte '
-                      '{u·u_x, u_xx} y que el criterio MDL selecciona C_tree = 6 con valor de '
-                      'modelo L_MDL = -1073.4509 nats. Con --planted-defect pasa perturbaciones '
-                      'contrafactuales por el mismo evaluador —ruido excesivo σ = 0.22 en λ = '
-                      '0.05 para provocar SOBREAJUSTE y umbral elevado λ = 0.15 en σ = 0.02 para '
-                      'provocar SUBAJUSTE— y devuelve código de salida distinto de cero cuando '
-                      'ambos defectos fallan según lo esperado.',
+                     'admisibles Θ(u). En flujos completos de investigación, Dedalus integra '
+                     'campos espectrales de referencia, PySINDy ejecuta la regresión dispersa '
+                     '(STLSQ) y PySR explora árboles simbólicos equilibrando error y complejidad. '
+                     'Los algoritmos proponen candidatos, no leyes definitivas. Cada ecuación '
+                     'devuelta se revisa por consistencia dimensional, simetrías físicas, '
+                     'invariancia galileana y estabilidad fuera de muestra; además, el arnés de '
+                     'esta página corre solo una prueba sintética de poda con seis términos, no '
+                     'esos paquetes externos.',
+ 'act4_deepening_es': 'Un script que solo imprime APROBADO sin controles negativos oculta '
+                      'regresiones. El arnés stdlib bounties/bounty_p2_pysr_pysindy_pde_discovery.py '
+                      'evalúa σ = 0.02 y λ = 0.05, comprobando el soporte {u·u_x, u_xx}, los '
+                      'pesos [-0.9992, 0.0996] y L_MDL = -1073.4509 nats en C_tree = 6. Con '
+                      '--planted-defect ejecuta tres controles negativos —ruido alto (σ = 0.22, '
+                      'λ = 0.05, SOBREAJUSTE), umbral alto (σ = 0.02, λ = 0.15, SUBAJUSTE) y '
+                      'deriva MDL a bajo ruido (σ = 0.01, λ = 0.05, C_tree = 11)— y sale con '
+                      'código distinto de cero cuando los tres fallan.',
  'sidenote_1_es': {'kicker': 'NOTA AL MARGEN B.05-A · DIAGRAMA DE FASE SOBREAJUSTE VS. SUBAJUSTE',
                    'body': 'Subir λ a 0.10 o más en σ = 0.02 borra el término viscoso ν u_xx '
                            '(subajuste), mientras que bajar λ a 0.01 con ruido alto σ = 0.15 deja '
@@ -667,11 +452,11 @@ FOLIO = {'slug': 'b05',
  'walkthrough_es': ['Comprueba el banco sintético canónico en σ = 0.02 y λ = 0.05: los términos '
                     "activos de la EDP son ['u*u_x', 'u_xx'] y el valor de modelo es L_MDL = "
                     '-1073.45 nats (APROBADO).',
-                    'Sube el Umbral de Corte de Dispersión λ por encima de 0.10 con σ = 0.02: '
+                    'Sube el Umbral de Corte de Dispersión λ a 0.10 o más con σ = 0.02: '
                     'observa cómo se poda el término de difusión viscosa 0.10 u_xx, disparando una '
                     'alerta de SUBAJUSTE (UNDERFIT).',
-                    'Sube el Ruido σ a 0.22 mientras bajas λ a 0.02 (o pulsa [⚡ Counterfactual '
-                    'Axiom-Knockout]): observa cómo operadores espurios como u³ y u cruzan el '
+                    'Sube el Ruido σ a 0.22 mientras bajas λ a 0.02 (o pulsa [⚡ Supresión '
+                    'Contrafactual de Axiomas]): observa cómo operadores espurios como u³ y u cruzan el '
                     'umbral, disparando una alerta de SOBREAJUSTE (OVERFIT).'],
  'steps_es': ['Etapa 1: Configuración de Referencia de Burgers Viscoso — Define la EDP viscosa de '
               'Burgers u_t + u u_x = ν u_xx (ν = 0.10) sobre N = 200 puntos de muestra (los '
@@ -682,9 +467,7 @@ FOLIO = {'slug': 'b05',
               'Etapa 3: Umbralizado Duro STLSQ — Anula todos los términos con |ξ_k| < λ = 0.05, '
               'podando los pesos espurios [0.0036, -0.0044, 0.0030, 0.0050] a cero mientras '
               'conserva [-0.9992, 0.0996].',
-              'Etapa 4: Selección de Pareto MDL — Evalúa L_MDL = (N/2) ln(MSE) + 0.45 C_tree sobre '
-              'los niveles de complejidad C_tree ∈ {3, 6, 11}, seleccionando la rodilla en C_tree '
-              '= 6 (L_MDL = -1073.4509 nats en σ = 0.02).'],
+              'Etapa 4: Selección de Pareto MDL — Evalúa L_MDL = (N/2) ln(MSE) + 0.45 C_tree sobre los niveles de complejidad C_tree ∈ {3, 6, 11}, seleccionando el puntaje más bajo, en C_tree = 6 (L_MDL = -1073.4509 nats en σ = 0.02, por un margen estrecho frente a -1073.35 en C_tree = 11).'],
  'rules_es': ['Invariante de Recuperación de Soporte Objetivo: STLSQ debe recuperar el soporte de '
               "dos términos ['u*u_x', 'u_xx'] con cero operadores falsos positivos y cero términos "
               'físicos falsos negativos.',
@@ -700,11 +483,10 @@ FOLIO = {'slug': 'b05',
                         'PySINDy, PySR ni JAX-MD).',
                         'Referencias primarias cotejadas frente a Brunton, Proctor & Kutz (2016, '
                         'DOI 10.1073/pnas.1517384113), de Silva et al. (2020, DOI '
-                        '10.21105/joss.02104) y Burns et al. (2020, DOI '
-                        '10.1103/PhysRevResearch.2.023068).',
-                        'Montado en vivo en la Portada, el Hub de Física y el Hub de Matemáticas '
-                        'de Informatico.ai mediante '
-                        'src/modules/physics-discovery-crucible.mjs.'],
+                        '10.21105/joss.02104), Burns et al. (2020, DOI '
+                        '10.1103/PhysRevResearch.2.023068) y Cranmer (2023, arXiv:2305.01582).',
+                        'Montado en vivo en el Folio B.05 y los Hubs de Retos, Física y Matemáticas '
+                        'mediante src/modules/physics-discovery-crucible.mjs.'],
  't2_t3_open_horizon_es': ['SRBench y Pista Abierta de PySR / PySINDy (referencia de código '
                            'abierto sin premio monetario): Extender el descubrimiento simbólico '
                            'automatizado a tensores de cierre turbulento 3D con simetrías de '

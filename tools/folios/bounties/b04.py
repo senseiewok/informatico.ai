@@ -19,15 +19,9 @@ FOLIO = {'slug': 'b04',
  'subtitle_es': 'Una explicación arquitectónica y térmica, no un método de diseño: cálculo de empuje de un arco '
                 'parabólico de 16 m y balance linealizado de enfriamiento en 8–13 μm que queda 5.2 °C bajo el aire '
                 'del mediodía bajo supuestos declarados; ningún número aquí puede usarse en una estructura real.',
- 'why_en': 'Two loads shape the energy and material budget of buildings in hot climates: steel and '
-           'concrete in flat floor plates, and electricity drawn by air conditioners. '
-           'Pairing compression-only masonry vaults (informed by 3D force polyhedra in COMPAS) '
-           "with photonic roofs that radiate heat through the atmosphere's 8–13 μm window "
-           'toward cold space explores both questions in one simplified teaching model.',
- 'why_es': 'Dos factores pesan en el consumo material y energético de los edificios en climas cálidos: el '
-           'acero y concreto de las losas planas, y la electricidad del aire acondicionado. Combinar '
-           'bóvedas a compresión inspiradas en COMPAS con cubiertas fotónicas que irradian calor por la '
-           'ventana atmosférica de 8–13 μm permite explorar ambos mecanismos en un modelo educativo.',
+ 'why_en': 'In hot climates, air conditioners draw heavy electric power and flat concrete roofs rely on steel bars whose manufacture emits carbon dioxide. This teaching model looks at two ways around them: a curved vault that carries its weight in compression, and a roof surface that sheds heat to the sky.',
+ 'why_es': 'En climas cálidos, el aire acondicionado exige mucha energía eléctrica y los techos planos de concreto dependen de varillas de acero cuya fabricación emite dióxido de carbono. Este modelo educativo examina dos maneras de evitarlos: una bóveda curva que sostiene su peso en compresión y una cubierta que cede calor al cielo.',
+ 'why_it_matters': 'In hot climates, air conditioners draw heavy electric power and flat concrete roofs rely on steel bars whose manufacture emits carbon dioxide. This teaching model looks at two ways around them: a curved vault that carries its weight in compression, and a roof surface that sheds heat to the sky.',
  'governing_law': '∑ A_f n_f = 0 (3D context; model H = qL²/8f = 100 kN, 0 kg rebar fixed) · q_net = 158.0 ε_IR − q_atm − '
                   '(1 − R_sol) I_sol = 98.4 W/m² (ΔT = −5.2 °C)',
  'governing_law_latex': r"\sum A_f n_f = 0, \\ \left(H = \frac{q L^2}{8 f} = 100\;\mathrm{kN},\; 0\;\mathrm{kg\;rebar}\right), \\ q_{\mathrm{net}} = 158.0\,\varepsilon_{\mathrm{IR}} - q_{\mathrm{atm}} \\ - (1 - R_{\mathrm{sol}})I_{\mathrm{sol}} = 98.4\;\mathrm{W/m^2}, \\ (\Delta T = -5.2\,^\circ\mathrm{C})",
@@ -56,27 +50,18 @@ FOLIO = {'slug': 'b04',
                       ('architecture',
                        'a01',
                        'Folio A.01',
-                       "Funicular Thrust Surfaces & Heyman's Middle-Third Rule"),
+                       "Funicular Thrust Surfaces & the Middle-Third Rule"),
                       ('architecture',
                        'a08',
                        'Folio A.08',
                        'Daytime Radiative Sky-Cooling Roofs & Phase-Change Walls')],
- 'external_links': [('Holcim Foundation Awards (Eighth and Final Cycle, Concluded Nov 2025, Commissioned Projects)',
+ 'external_links': [('Holcim Foundation Awards (Eighth Cycle, Concluded Nov 2025, Projects in Development)',
                      'https://www.holcimfoundation.org/'),
                     ('Global Cooling Prize ($3M, Closed 2021 Archive)', 'https://globalcoolingprize.org/'),
                     ('compas-dev/compas (ETH Zürich BRG)', 'https://github.com/compas-dev/compas'),
                     ('NREL/EnergyPlus (Building Thermal Engine)',
                      'https://github.com/NREL/EnergyPlus')],
- 'act1_dropcap': 'In 1864, physicist James Clerk Maxwell studied how stone arches and timber roof '
-                 'trusses hold heavy loads upright across wide halls. Rather than writing pages of algebraic '
-                 'force tables, he asked a geometric question about polyhedra with flat faces. When each joint of '
-                 'a spatial frame corresponds to a closed polyhedral cell whose face areas scale with bar forces '
-                 'and whose outward normals match the bar directions, the closed faces balance the forces at that '
-                 'joint. A gap anywhere in that force solid warns that the arch could shift or hinge open. '
-                 'Centuries earlier, Roman and Catalan masons had stacked thin brick and cut stone into curved '
-                 'vaults that carried their own weight in compression without iron bars. Maxwell turned their '
-                 'craft intuition into three-dimensional geometry that modern software can draw and check, '
-                 'though any real vault still requires site-specific structural engineering.',
+ 'act1_dropcap': 'Hang a chain between two posts and gravity pulls each link in tension. Turn that curve upside down and gravity presses the blocks of an arch together instead. In 1864 the Scottish engineer W. J. M. Rankine described such a balance of forces in three dimensions. The forces at a joint balance, he stated, when they are perpendicular to the faces of a closed polyhedron and proportional to their areas. James Clerk Maxwell answered the same year with a way to draw such reciprocal figures. If that force solid does not close, the forces at the joint are not in balance. Long before, Roman and Catalan masons had stacked thin brick and cut stone into curved vaults that carried their own weight in compression without iron bars. Rankine and Maxwell turned that craft intuition into geometry that modern software can draw and check. This page asks two plain questions: how hard does a stone arch push sideways on its supports, and, separately, can a roof stay cooler than the noon air without electricity? Any real vault still requires site-specific structural engineering.',
  'act1_body': 'This folio is an explanation of a simplified two-equation model, not a structural or thermal '
               'design method, and none of its numbers may be used on a real structure. At ETH Zürich, Masoud '
               'Akbarzadeh, Tom Van Mele, and Philippe Block formulated three-dimensional funicular polyhedral '
@@ -92,13 +77,13 @@ FOLIO = {'slug': 'b04',
               '158.0 W/m², q_atm = 23.3 W/m², I_sol = 1,000 W/m², and h_c = 18.9 W/(m²·K) to compute '
               'q_net = 98.4 W/m² and ΔT = −5.2 °C under the stated assumptions. No vault combining both has been '
               'built or tested.',
- 'pullquote': 'Gravity compresses curved stone, and the cold sink of outer space sits overhead even at noon; '
-              'this teaching model pairs parabolic arch statics with an infrared window balance to examine both.',
- 'chronology': [('1864',
-                 'James Clerk Maxwell formulates reciprocal polyhedral force diagrams in three dimensions.'),
-                ('1995',
-                 'Jacques Heyman sets out the plastic safe theorem for masonry vaults (DOI '
-                 '10.1017/cbo9781107050310).'),
+ 'pullquote': "In this page's noon model, a roof that reflects 97 percent of sunlight stays 5.2 degrees Celsius cooler than the air, using no electricity.",
+ 'act1_title': 'Act I — A hanging chain, a closed polyhedron, a stone arch',
+ 'chronology': [('1864', 'W. J. M. Rankine states the equilibrium of polyhedral frames; James Clerk Maxwell publishes his method for reciprocal figures.'),
+                ('1966–1995',
+                 'Jacques Heyman sets out the safe theorem for masonry in his 1966 paper (DOI '
+                 '10.1016/0020-7683(66)90018-7) and returns to the subject in the book The Stone '
+                 'Skeleton (1995, DOI 10.1017/cbo9781107050310).'),
                 ('2014–2015',
                  'Aaswath Raman et al. report 4.9 °C daytime radiative cooling below ambient air with a '
                  'HfO₂/SiO₂ photonic cooler (DOI 10.1038/nature13883); Akbarzadeh, Van Mele & Block publish '
@@ -178,8 +163,8 @@ FOLIO = {'slug': 'b04',
                      '16 supporting, 2,657 mentioning, 1 contrasting; cache fetched 2026-12-01) and Heyman (1995, DOI '
                      '10.1017/cbo9781107050310, 501 citing publications; statement tallies: 7 supporting, 284 mentioning, '
                      '0 contrasting; cache fetched 2026-11-30) show zero retraction notices in cache.'],
- 't2_t3_open_horizon': ['Holcim Foundation Awards (eighth and final cycle closed February 2025, winners named Venice '
-                        'November 2025, commissioned buildings only) & Global Cooling Prize ($3M, closed 2021): '
+ 't2_t3_open_horizon': ['Holcim Foundation Awards (eighth cycle closed February 2025, winners named Venice '
+                        'November 2025, projects in development only) & Global Cooling Prize ($3M, closed 2021): '
                         'any real engineering validation would require a commissioned building or instrumented '
                         'outdoor prototype testing multi-year soiling, wind, buckling, and humidity condensation.'],
  'sources': ['Akbarzadeh, M., Van Mele, T., & Block, P. (2015). On the equilibrium of funicular '
@@ -192,6 +177,8 @@ FOLIO = {'slug': 'b04',
              'Raman, A. P., Anoma, M. A., Zhu, L., Rephaeli, E., & Fan, S. (2014). Passive '
              'radiative cooling below ambient air temperature under direct sunlight. Nature, '
              '515(7528), 540–544. DOI 10.1038/nature13883',
+             'Heyman, J. (1966). The stone skeleton. International Journal of Solids and Structures, '
+             '2(2), 249–279. DOI 10.1016/0020-7683(66)90018-7',
              'Heyman, J. (1995). The Stone Skeleton: Structural Engineering of Masonry '
              'Architecture. Cambridge University Press. DOI 10.1017/cbo9781107050310'],
  'act1_plain_bridge': 'On hot summer afternoons, air conditioners hum across city blocks. They draw heavy '
@@ -212,8 +199,9 @@ FOLIO = {'slug': 'b04',
                 'at their supports (Heyman 1995, DOI 10.1017/cbo9781107050310). Sizing three-dimensional '
                 'compression networks once relied on hanging-chain models or hand graphic statics before '
                 'polyhedral formulations automated dual force cells (Akbarzadeh et al. 2015, DOI '
-                '10.1016/j.cad.2015.01.006). The Holcim Awards for Sustainable Construction (eighth and final cycle closed '
-                'February 2025, winners named November 2025) recognized commissioned built projects, and the '
+                '10.1016/j.cad.2015.01.006). The Holcim Foundation Awards (eighth cycle; entries closed in '
+                'February 2025, winners named in November 2025) recognized projects that were in development '
+                'and not yet complete, and the '
                 'three-million-dollar Global Cooling Prize (2018–2021) evaluated room air-conditioning '
                 'prototypes. Neither accepts speculative submissions or sets the thresholds used here: pairing '
                 'zero-rebar compression statics with sub-ambient daytime radiative sky cooling is this folio\'s '
@@ -327,49 +315,17 @@ FOLIO = {'slug': 'b04',
             'bajo L = 16.0 m, f = 2.56 m y q = 8.0 kN/m supuestos. En la cubierta, usa un balance linealizado '
             'con factor de ventana de 158.0 W/m², ε_IR = 0.96, q_atm = 23.3 W/m², I_sol = 1,000 W/m² y '
             'h_c = 18.9 W/(m²·K), obteniendo q_net = 98.4 W/m² y ΔT = −5.2 °C con R_sol = 0.97.',
- 'easy_history_title_en': 'How Human Pioneers Reached This Question: From Catalan Vaults & '
-                          "Maxwell's Polyhedra to Daytime Sky-Cooling",
- 'easy_history_title_es': 'Cómo los Pioneros Llegaron a Esta Pregunta: De las Bóvedas '
-                          'Tabicadas y los Poliedros de Maxwell al Enfriamiento Radiativo',
- 'easy_history_en': 'For centuries, masons across Mesopotamia, Rome, and Catalonia built stone and thin-tile '
-                    'vaults that stood without internal steel bars. In 1675, Robert Hooke summarized the '
-                    "principle in Latin: 'As hangs the flexible chain, so, inverted, stands the rigid arch.' "
-                    'Hang a chain between two posts and gravity pulls each link in tension; invert that '
-                    'catenary curve and gravity presses the blocks together in compression under that same '
-                    'load. In 1864, James Clerk Maxwell extended graphic statics to three dimensions by '
-                    'representing nodal forces as closed polyhedral cells whose face areas match bar forces.\n'
-                    '\n'
-                    'Nighttime sky cooling also has deep roots: builders in arid Persia froze ice in shallow '
-                    'Yakhchāl basins under clear night skies because dry air between 8 and 13 micrometers is '
-                    'largely transparent to thermal infrared radiation. Daytime cooling under direct sun '
-                    'remained elusive until Aaswath Raman et al. (2014) cooled a multilayer HfO₂/SiO₂ photonic '
-                    'mirror 4.9 °C below ambient air, and Jyotirmoy Mandal et al. (2018) reported porous '
-                    'P(VdF-HFP) polymer coatings with solar reflectance about 0.96 and window emissivity about '
-                    '0.97—the literature context behind this folio\'s simplified paper calculation.',
- 'easy_history_es': 'Durante siglos, los maestros constructores de Roma, España y México levantaron bóvedas de '
-                    'piedra y tabique (como la bóveda catalana y la bóveda tabicada mexicana) sin varillas de '
-                    'acero. En 1675, Robert Hooke resumió el principio: «Como cuelga la cadena flexible, así, '
-                    'invertido, se sostiene el arco rígido». Si cuelgas una cadena entre dos postes, la '
-                    'gravedad tensa cada eslabón; al invertir esa curva bajo la misma carga, la gravedad '
-                    'comprime las dovelas entre sí. En 1864, James Clerk Maxwell llevó esa dualidad a tres '
-                    'dimensiones representando las fuerzas nodales mediante celdas poliédricas cerradas.\n'
-                    '\n'
-                    'El enfriamiento hacia el cielo nocturno también tiene raíces antiguas en los estanques '
-                    'Yakhchāl de Persia, pues la atmósfera seca entre 8 y 13 micrómetros deja escapar calor '
-                    'infrarrojo hacia el espacio. Bajo el sol del mediodía, Aaswath Raman et al. (2014) '
-                    'reportaron 4.9 °C bajo el aire ambiente con un espejo multicapa de HfO₂/SiO₂, y Jyotirmoy '
-                    'Mandal et al. (2018) reportaron recubrimientos porosos de P(VdF-HFP) con reflectancia '
-                    'solar cercana a 0.96 y emisividad cercana a 0.97, base documental del modelo simplificado '
-                    'en papel de este folio.',
+ 'easy_history_title_en': "How Human Pioneers Reached This Question: From Catalan Vaults & Rankine's Polyhedra to Daytime Sky-Cooling",
+ 'easy_history_title_es': 'Cómo los Pioneros Llegaron a Esta Pregunta: De las Bóvedas Tabicadas y los Poliedros de Rankine al Enfriamiento Radiativo',
+ 'easy_history_en': "For centuries, masons across Mesopotamia, Rome, and Catalonia built stone and thin-tile vaults that stood without internal steel bars. In 1675, Robert Hooke claimed the secret of the arch and printed it as a scrambled Latin puzzle. The answer came out in 1705, after his death: 'As hangs the flexible chain, so, inverted, stands the rigid arch.' Hang a chain between two posts and gravity pulls each link in tension; invert that catenary curve and gravity presses the blocks together in compression under that same load. In 1864, the Scottish engineer W. J. M. Rankine took the idea into three dimensions: the forces at a joint balance when they are perpendicular to the faces of a closed polyhedron and proportional to their areas. James Clerk Maxwell answered the same year with a way to draw such reciprocal figures.\n\nNighttime sky cooling also has deep roots: builders in arid Persia froze ice in shallow Yakhchāl basins under clear night skies because dry air between 8 and 13 micrometers is largely transparent to thermal infrared radiation. Daytime cooling under direct sun remained elusive until Aaswath Raman et al. (2014) cooled a multilayer HfO₂/SiO₂ photonic mirror 4.9 °C below ambient air, and Jyotirmoy Mandal et al. (2018) reported porous P(VdF-HFP) polymer coatings with solar reflectance about 0.96 and window emissivity about 0.97. These reports are the literature context behind this folio's simplified paper calculation.",
+ 'easy_history_es': 'Durante siglos, los maestros constructores de Roma, España y México levantaron bóvedas de piedra y tabique (como la bóveda catalana y la bóveda tabicada mexicana) sin varillas de acero. En 1675, Robert Hooke anunció que tenía el secreto del arco y lo imprimió como un anagrama en latín. La respuesta salió a la luz en 1705, después de su muerte: «Como cuelga la cadena flexible, así, invertido, se sostiene el arco rígido». Si cuelgas una cadena entre dos postes, la gravedad tensa cada eslabón; al invertir esa curva bajo la misma carga, la gravedad comprime las dovelas entre sí. En 1864, el ingeniero escocés W. J. M. Rankine llevó la idea a tres dimensiones: las fuerzas en un nudo se equilibran cuando son perpendiculares a las caras de un poliedro cerrado y proporcionales a sus áreas. James Clerk Maxwell respondió ese mismo año con una forma de dibujar esas figuras recíprocas.\n\nEl enfriamiento hacia el cielo nocturno también tiene raíces antiguas en los estanques Yakhchāl de Persia, pues la atmósfera seca entre 8 y 13 micrómetros deja escapar calor infrarrojo hacia el espacio. Bajo el sol del mediodía, Aaswath Raman et al. (2014) reportaron 4.9 °C bajo el aire ambiente con un espejo multicapa de HfO₂/SiO₂, y Jyotirmoy Mandal et al. (2018) reportaron recubrimientos porosos de P(VdF-HFP) con reflectancia solar cercana a 0.96 y emisividad cercana a 0.97, base documental del modelo simplificado en papel de este folio.',
  'history_milestones': [{'year': '1675 & 1864',
-                         'who_en': 'Robert Hooke & James Clerk Maxwell',
-                         'who_es': 'Robert Hooke y James Clerk Maxwell',
+                         'who_en': 'Hooke, Rankine & Maxwell',
+                         'who_es': 'Hooke, Rankine y Maxwell',
                          'title_en': 'The Inverted Chain & 3D Reciprocal Force Polyhedra',
                          'title_es': 'La Cadena Invertida y los Poliedros Recíprocos de Fuerza 3D',
-                         'summary_en': 'Hooke links catenary tension to arch compression; Maxwell '
-                                       'formulates closed 3D polyhedral force cells (∑ A_f n_f = 0).',
-                         'summary_es': 'Hooke une la catenaria con el arco a compresión; Maxwell '
-                                       'formula celdas poliédricas cerradas de fuerza (∑ A_f n_f = 0).',
+                         'summary_en': 'Hooke links catenary tension to arch compression; Rankine states the equilibrium of closed 3D polyhedral force cells (∑ A_f n_f = 0) and Maxwell gives a method for reciprocal figures.',
+                         'summary_es': 'Hooke une la catenaria con el arco a compresión; Rankine enuncia el equilibrio de celdas poliédricas cerradas de fuerza (∑ A_f n_f = 0) y Maxwell da un método para figuras recíprocas.',
                          'roadblock_en': 'Constructing closed 3D reciprocal polyhedra for complex '
                                          'spatial shells is difficult by hand drafting.',
                          'roadblock_es': 'Construir poliedros recíprocos 3D cerrados para cáscaras '
@@ -441,17 +397,7 @@ FOLIO = {'slug': 'b04',
                  'mediodía con I_sol = 1,000 W/m², factor 158.0 W/m², q_atm = 23.3 W/m², h_c = 18.9 W/(m²·K)): '
                  'Con R_sol = 0.97 y ε_IR = 0.96, absorbe 30.0 W/m² y emite 151.68 W/m², dando '
                  'q_net = 151.68 − 23.3 − 30.0 = 98.38 W/m² (98.4 W/m²) y ΔT = −98.38 / 18.9 = −5.2 °C.',
- 'act1_dropcap_es': 'En 1864, el físico James Clerk Maxwell estudió cómo los arcos de piedra y '
-                    'las armaduras de madera sostienen grandes cargas sobre salones amplios. En lugar de '
-                    'escribir largas tablas algebraicas, planteó una pregunta geométrica sobre poliedros de '
-                    'caras planas. Cuando cada nudo de una estructura espacial corresponde a una celda cerrada '
-                    'cuyas áreas escalan con las fuerzas y cuyas normales siguen la dirección de las barras, '
-                    'las caras cerradas equilibran las fuerzas en ese nudo. Cualquier hueco en ese sólido de '
-                    'fuerzas advierte que el arco podría desplazarse o articularse. Siglos antes, los alarifes '
-                    'romanos, catalanes y mexicanos habían levantado bóvedas de piedra y tabique que resistían '
-                    'su propio peso en compresión sin barras de hierro. Maxwell convirtió esa intuición '
-                    'constructiva en geometría tridimensional que hoy puede dibujarse en computadora, aunque '
-                    'toda obra real exige ingeniería estructural específica.',
+ 'act1_dropcap_es': 'Cuelga una cadena entre dos postes y la gravedad tensa cada eslabón. Invierte esa curva y la gravedad comprime las piezas de un arco entre sí. En 1864, el ingeniero escocés W. J. M. Rankine describió ese tipo de equilibrio de fuerzas en tres dimensiones. Las fuerzas en un nudo se equilibran, afirmó, cuando son perpendiculares a las caras de un poliedro cerrado y proporcionales a sus áreas. James Clerk Maxwell respondió ese mismo año con una forma de dibujar esas figuras recíprocas. Si ese sólido de fuerzas no cierra, las fuerzas en el nudo no están en equilibrio. Mucho antes, los alarifes romanos, catalanes y mexicanos habían levantado bóvedas de piedra y tabique que resistían su propio peso en compresión, sin barras de hierro. Rankine y Maxwell convirtieron esa intuición de oficio en geometría que hoy se puede dibujar y revisar en computadora. Esta página hace dos preguntas sencillas: ¿con cuánta fuerza empuja un arco de piedra hacia los lados sobre sus apoyos? Y, por separado, ¿puede un techo quedar más fresco que el aire del mediodía sin electricidad? Toda obra real exige ingeniería estructural específica.',
  'act1_body_es': 'Este folio es una explicación de un modelo simplificado de dos ecuaciones, no un método de '
                  'diseño estructural ni térmico, y ninguno de sus números puede usarse en una estructura real. '
                  'En ETH Zürich, Masoud Akbarzadeh, Tom Van Mele y Philippe Block formularon el equilibrio de '
@@ -471,14 +417,14 @@ FOLIO = {'slug': 'b04',
                    'representan partes importantes del presupuesto energético y material de un edificio. Las '
                    'losas planas a flexión requieren acero en tensión, mientras que las bóvedas curvas de '
                    'piedra y tabique han cubierto salones trabajando a compresión cuando cuentan con estribos '
-                   'adecuados (Heyman 1995, DOI 10.1017/cbo9781107050310). Los premios Holcim (octava y última edición, '
-                   'cerrada en febrero de 2025, ganadores nombrados en noviembre de 2025) reconocieron obras '
-                   'comisionadas construidas, y el Global Cooling Prize ($3M, 2018–2021) evaluó prototipos de '
-                   'aire acondicionado. Ninguno acepta entregas especulativas ni fija los criterios usados '
+                   'adecuados (Heyman 1995, DOI 10.1017/cbo9781107050310). Los premios de la Fundación Holcim (octava edición; '
+                   'las inscripciones cerraron en febrero de 2025 y los ganadores se anunciaron en noviembre de 2025) '
+                   'reconocieron proyectos en desarrollo que aún no estaban terminados, y el Global Cooling Prize '
+                   '($3M, 2018–2021) evaluó prototipos de aire acondicionado para habitaciones. Ninguno acepta entregas especulativas ni fija los criterios usados '
                    'aquí: combinar estática sin acero con enfriamiento radiativo diurno es el objetivo '
                    'educativo propio de este folio, cuyos valores no deben usarse en una obra real.',
- 'pullquote_es': 'La gravedad comprime la piedra curva y el sumidero frío del espacio permanece sobre nosotros '
-                 'incluso al mediodía; este modelo educativo combina ambos balances para estudiarlos con claridad.',
+ 'pullquote_es': 'En el modelo de esta página, a mediodía un techo que refleja 97 por ciento de la luz solar queda 5.2 °C más fresco que el aire, sin usar electricidad.',
+ 'act1_title_es': 'Acto I — Una cadena colgante, un poliedro cerrado, un arco de piedra',
  'act2_intuition_es': 'Bajo los supuestos declarados de un arco parabólico de 16.0 m de claro con carga lineal '
                       'q = 8.0 kN/m y flecha f = 2.56 m (f/L = 0.160), el empuje horizontal es H = qL² / (8f) = '
                       '100.00 kN (la etiqueta añade "0 kg rebar" como texto fijo). Bajo I_sol = 1,000 W/m² '
@@ -571,7 +517,7 @@ FOLIO = {'slug': 'b04',
                         'Raman et al. (2014, DOI 10.1038/nature13883, 3,848 publicaciones citantes; conteo de enunciados: '
                         '16 de apoyo, 2,657 de mención, 1 de contraste; caché 2026-12-01) y Heyman (1995, DOI 10.1017/cbo9781107050310, '
                         '501 publicaciones citantes; conteo de enunciados: 7 de apoyo, 284 de mención, 0 de contraste; caché 2026-11-30) sin avisos de retractación.'],
- 't2_t3_open_horizon_es': ['Premios Holcim (octava y última edición, cerrada en febrero de 2025, ganadores en noviembre de '
-                           '2025, solo obras comisionadas) y Global Cooling Prize ($3M, cerrado en 2021): '
+ 't2_t3_open_horizon_es': ['Premios Holcim (octava edición, cerrada en febrero de 2025, ganadores en noviembre de '
+                           '2025, solo proyectos en desarrollo) y Global Cooling Prize ($3M, cerrado en 2021): '
                            'cualquier validación real exigiría una obra comisionada o prototipo exterior '
                            'instrumentado frente a ensuciamiento, viento, pandeo y condensación higrométrica.']}

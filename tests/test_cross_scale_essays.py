@@ -25,7 +25,7 @@ from test_informatico_seo import DANGLING, FORMULA, SITE, parse, url_to_file  # 
 
 class CrossScaleEssaysTests(unittest.TestCase):
     def test_seven_essays_and_hub_built_in_english_and_spanish_with_seo_and_jsonld(self) -> None:
-        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14", "ES.15", "ES.16", "ES.17", "ES.18", "ES.19"])
+        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14", "ES.15", "ES.16", "ES.17", "ES.18", "ES.19", "ES.20", "ES.21", "ES.22", "ES.23", "ES.24", "ES.25"])
         self.assertEqual(
             [e["slug"] for e in ESSAYS],
             [
@@ -48,6 +48,12 @@ class CrossScaleEssaysTests(unittest.TestCase):
                 "impedance-quarter-wave-bragg-sieve",
                 "how-to-trust-this",
                 "buckling-imperfection-snap-through-sieve",
+                "bigger-cooler-cools-less",
+                "satellite-that-never-set",
+                "air-pressure-rises-as-you-climb",
+                "fracture-size-effect-fatigue-sieve",
+                "capillary-wicking-kelvin-hysteresis-sieve",
+                "humid-air-cools-wet-cloth",
             ],
         )
 
@@ -99,6 +105,19 @@ class CrossScaleEssaysTests(unittest.TestCase):
             en_raw = en_file.read_text(encoding="utf-8")
             self.assertEqual(builder.to_spanish_static(en_raw, swap=False, shift=False), en_raw)
 
+    def test_every_essay_page_shows_its_own_instrument(self) -> None:
+        # ES.18 once showed the ES.03 instrument because its branch sat after the default return.
+        kinds = [cse._instrument_kind(e) for e in ESSAYS]
+        self.assertEqual(len(set(kinds)), len(kinds))
+        for e, kind in zip(ESSAYS, kinds):
+            for prefix in (RESEARCH, RESEARCH / "es-mx"):
+                txt = (prefix / "essays" / e["slug"] / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(re.findall(r'data-cs-instrument="([a-z_]+)"', txt), [kind], e["code"])
+
+    def test_unknown_instrument_kind_is_refused(self) -> None:
+        with self.assertRaises(ValueError):
+            cse.render_instrument({**ESSAYS[0], "instrument_kind": "nope", "instrument": {"kind": "nope"}}, False)
+
     def test_unique_plates_cached_dois_and_verifiers_with_planted_defects(self) -> None:
         cache = json.loads((ROOT / "data" / "folio-citations.cache.json").read_text(encoding="utf-8"))
         seen_hashes: dict[str, str] = {}
@@ -114,6 +133,9 @@ class CrossScaleEssaysTests(unittest.TestCase):
 
             self.assertGreaterEqual(len(e["sources"]), 6, e["code"])
             for s in e["sources"]:
+                if "doi" not in s:  # a thesis with no DOI is cited by its repository address
+                    self.assertTrue(s["url"].startswith("https://"), f"{e['code']} source {s['id']} has neither a DOI nor an https address")
+                    continue
                 key = f"doi:{s['doi'].lower()}"
                 self.assertIn(key, cache, f"{e['code']} source {key} missing from offline DOI cache")
 
@@ -134,10 +156,10 @@ class CrossScaleEssaysTests(unittest.TestCase):
         for rel in ("physics/index.html", "timegravity/index.html"):
             txt = (RESEARCH / rel).read_text(encoding="utf-8")
             self.assertIn('id="cross-scale-essays"', txt, rel)
-            for e in ESSAYS:
-                self.assertIn(f"essays/{e['slug']}/", txt, rel)
-            # In plain words since 2026-11-28, with the count taken from the essay list.
-            self.assertIn(f">{len(ESSAYS)} essays in seven parts on how the same mathematical ideas connect", txt, rel)
+            # Only the essays tagged physics have a card here, with the count taken from the list.
+            physics = [e for e in ESSAYS if e["pillar"] == "physics"]
+            self.assertIn(f'data-en="{len(physics)} essays" data-es="{len(physics)} ensayos"', txt, rel)
+            self.assertEqual(txt.count('class="tp-rack-card tp-essay-card"'), len(physics), rel)
             self.assertNotIn("crown sieve, and iso-P_o", txt, rel)
         # The cover (magazine pass, phase 2) no longer carries the showcase: it links to the hub by a plain name.
         for rel in ("index.html", "es-mx/index.html"):
@@ -159,6 +181,12 @@ class CrossScaleEssaysTests(unittest.TestCase):
             (SKILLS / "impedance-quarter-wave-bragg-sieve" / "ImpedanceBraggSieve.lean", 13),
             (SKILLS / "how-to-trust-this" / "HowToTrustThis.lean", 9),
             (SKILLS / "buckling-imperfection-snap-through-sieve" / "BucklingSnapSieve.lean", 14),
+            (SKILLS / "bigger-cooler-cools-less" / "FourRowCooler.lean", 18),
+            (SKILLS / "satellite-that-never-set" / "SatelliteElevation.lean", 7),
+            (SKILLS / "air-pressure-rises-as-you-climb" / "PressureWithHeight.lean", 5),
+            (SKILLS / "fracture-size-effect-fatigue-sieve" / "FractureSizeFatigueSieve.lean", 15),
+            (SKILLS / "capillary-wicking-kelvin-hysteresis-sieve" / "CapillaryKelvinSieve.lean", 16),
+            (SKILLS / "humid-air-cools-wet-cloth" / "WetBulbBounds.lean", 12),
         ):
             self.assertTrue(lean_rel.is_file(), f"Missing Lean 4 companion {lean_rel}")
             lean_src = lean_rel.read_text(encoding="utf-8")
@@ -189,6 +217,27 @@ class CrossScaleEssaysTests(unittest.TestCase):
             "warning: declaration uses 'sorry'"
         )
         self.assertIn("warning: declaration uses 'sorry'", _filter_elan_shim_output(spoofed))
+
+    def test_format_source_cell_linear_time_and_citation_shapes(self) -> None:
+        import time
+
+        self.assertEqual(
+            cse._format_source_cell("Bose, S. et al. Spin Entanglement Witness.", 2017),
+            "<td>Bose, S. et al. <cite>Spin Entanglement Witness.</cite> (2017)</td>",
+        )
+        self.assertEqual(
+            cse._format_source_cell(
+                "Lee, J. G., Adelberger, E. G. & Heckel, B. R. New Test.", 2020
+            ),
+            "<td>Lee, J. G., Adelberger, E. G. &amp; Heckel, B. R. <cite>New Test.</cite> (2020)</td>",
+        )
+        # Adversarial input from CodeQL py/redos alert must complete in linear time.
+        hostile = "', A." + " &', A." * 5000
+        t0 = time.perf_counter()
+        out = cse._format_source_cell(hostile, 2026)
+        elapsed = time.perf_counter() - t0
+        self.assertLess(elapsed, 0.5, f"_format_source_cell took {elapsed:.3f}s on adversarial input")
+        self.assertIn("(2026)", out)
 
 
 if __name__ == "__main__":

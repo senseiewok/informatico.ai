@@ -11,7 +11,6 @@
  *  - [data-cs-instrument="kinematic"]   (ES.04): Maxwell-Calladine rank-nullity rigidity vs su(4) microcausality normalizer.
  *  - [data-cs-instrument="island_page"] (ES.05): Unitary QES saddle switch vs subalgebra coarse-graining vs Doob h-transform.
  *  - [data-cs-instrument="wdw_clock"]   (ES.06): 64x64 Page-Wootters clock/branch conditioner & bilateral CPMG parity filter.
- *  - [data-cs-predict]: Predict-before-reveal interactive commitment prompt.
  */
 
 const KB = 1.380649e-23;
@@ -31,36 +30,6 @@ function fmtSci(x) {
   const ax = Math.abs(x);
   if (ax >= 0.01 && ax < 1000) return x.toPrecision(3);
   return x.toExponential(2);
-}
-
-function initPredict(root) {
-  const answer = root.getAttribute("data-answer");
-  const verdict = root.querySelector("[data-cs-verdict]");
-  const buttons = root.querySelectorAll("button[data-choice]");
-  let chosen = null;
-
-  function renderVerdict() {
-    if (!chosen || !verdict) return;
-    const isEs = lang() === "es";
-    const right = chosen === answer;
-    const prefix = right
-      ? (isEs ? "Predicción acertada: " : "Prediction confirmed: ")
-      : (isEs ? "Contraste instructivo: " : "Instructive contrast: ");
-    const explain = root.getAttribute(isEs ? "data-explain-es" : "data-explain-en") || "";
-    verdict.hidden = false;
-    verdict.setAttribute("data-correct", String(right));
-    verdict.textContent = prefix + explain;
-  }
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      chosen = btn.getAttribute("data-choice");
-      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      renderVerdict();
-    });
-  });
-  window.addEventListener("tp-lang-change", renderVerdict);
-  root.setAttribute("data-cs-ready", "true");
 }
 
 function initMesoscopic(root) {
@@ -4134,11 +4103,1136 @@ function initBucklingSnapSieve(root) {
   render();
 }
 
+/** ES.20: solve four tube rows from the heat balance; also returns each row's tube temperatures. */
+export function solveCoolerRows(ntu, r, steps = 400) {
+  const k = -Math.expm1(-ntu / 4);
+  const a = (r * k) / steps;
+  let air = new Array(steps + 1).fill(0);
+  let t = 1;
+  const rows = [];
+  for (let row = 0; row < 4; row += 1) {
+    const tube = new Array(steps + 1).fill(0);
+    let prev = -1;
+    for (let j = 0; j <= steps; j += 1) {
+      const i = row % 2 === 0 ? j : steps - j;
+      if (prev >= 0) t = (t * (1 + a / 2) - (a * (air[prev] + air[i])) / 2) / (1 - a / 2);
+      tube[i] = t;
+      prev = i;
+    }
+    rows.push(tube);
+    air = air.map((g, i) => (1 - k) * g + k * tube[i]);
+  }
+  const mean = (air.reduce((x, y) => x + y, 0) - (air[0] + air[steps]) / 2) / steps;
+  return { share: mean / t, rows: rows.map((tube) => tube.map((v) => v / t)) };
+}
+
+export function coolerFormulaShare(ntu, r, packaged = false) {
+  const k = -Math.expm1(-ntu / 4);
+  const u = 1 - k / 2;
+  const e = Math.exp(2 * k * r);
+  const middle = packaged ? 1 - (r / 8) * k * u * e : (1 - 2 * r * k * u) * e;
+  const xi = (k / 2) * (1 - k / 2 + (k * k) / 4) + k * u * middle + e * e * u * u * u;
+  return (1 - 1 / xi) / r;
+}
+
+function initCoolerRows(root) {
+  const ntuInput = root.querySelector('[data-cs-input="ntu"]');
+  const ratioInput = root.querySelector('[data-cs-input="ratio"]');
+  const read = (key, txt) => {
+    const el = root.querySelector(`[data-cs-read="${key}"]`);
+    if (el) el.textContent = txt;
+  };
+  const pct = (v) => `${(v * 100).toFixed(2)}%`;
+  const yOf = (v) => 220 - 190 * v;
+
+  function render() {
+    const isEs = lang() === "es";
+    const ntu = Number(ntuInput.value);
+    const r = Number(ratioInput.value);
+    const sol = solveCoolerRows(ntu, r);
+    const right = coolerFormulaShare(ntu, r);
+    const pack = coolerFormulaShare(ntu, r, true);
+    read("ntu", ntu.toFixed(1));
+    read("ratio", r.toFixed(2));
+    read("solved", pct(sol.share));
+    read("right", pct(right));
+    read("package", pct(pack));
+    // Labels sit at the right-hand end of each line, pushed apart when lines are close.
+    const ends = sol.rows.map((tube, i) => ({ i: i + 1, y: yOf(tube[tube.length - 1]) + 4 })).sort((p, q) => p.y - q.y);
+    for (let j = 1; j < ends.length; j += 1) ends[j].y = Math.max(ends[j].y, ends[j - 1].y + 14);
+    const over = Math.max(0, ends[ends.length - 1].y - 224);
+    ends.forEach(({ i, y }) => root.querySelector(`[data-cr-label="${i}"]`).setAttribute("y", (y - over).toFixed(1)));
+    sol.rows.forEach((tube, i) => {
+      const pts = tube.filter((_, j) => j % 10 === 0).map((v, j) => `${(54 + 9.4 * j).toFixed(1)},${yOf(v).toFixed(1)}`);
+      root.querySelector(`[data-cr-row="${i + 1}"]`).setAttribute("points", pts.join(" "));
+    });
+    const airY = yOf(sol.share);
+    const airLine = root.querySelector("[data-cr-air]");
+    airLine.setAttribute("y1", airY.toFixed(1));
+    airLine.setAttribute("y2", airY.toFixed(1));
+    root.querySelector("[data-cr-airlabel]").setAttribute("y", (airY > 200 ? airY - 7 : airY + 16).toFixed(1));
+    const status = root.querySelector("[data-cs-status]");
+    const gap = Math.abs(pack - sol.share) * 100;
+    status.setAttribute("data-state", gap < 1 ? "pass" : "defect");
+    const matches = Math.abs(right - sol.share) < 5e-5;
+    const tailEs = matches ? " La corregida coincide." : " La corregida no coincide.";
+    const tailEn = matches ? " The corrected one matches." : " The corrected one does not match.";
+    status.textContent = isEs
+      ? `La fórmula del paquete se aparta ${gap.toFixed(1)} puntos del cálculo fila por fila.${tailEs}`
+      : `The package formula is ${gap.toFixed(1)} points away from the row-by-row solution.${tailEn}`;
+  }
+
+  [ntuInput, ratioInput].forEach((el) => el.addEventListener("input", render));
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
+/** ES.21: one half hour of the sky as [direction, height in tenths of a degree, received] triples. */
+export function readSky(text) {
+  return text.split("|").map((half) => {
+    const v = half.split(",").map(Number);
+    return Array.from({ length: v.length / 3 }, (_, i) => v.slice(3 * i, 3 * i + 3));
+  });
+}
+
+function initGpsSky(root) {
+  const sky = readSky(root.getAttribute("data-gs-sky"));
+  const input = root.querySelector('[data-cs-input="time"]');
+  const button = root.querySelector("[data-gs-old]");
+  const layer = root.querySelector("[data-gs-dots]");
+  const dots = sky[0].map(() => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("r", "6");
+    c.setAttribute("stroke-width", "2.4");
+    layer.appendChild(c);
+    return c;
+  });
+  let old = false;
+  const read = (key, txt) => {
+    root.querySelector(`[data-cs-read="${key}"]`).textContent = txt;
+  };
+
+  function render() {
+    const isEs = lang() === "es";
+    const now = sky[Number(input.value)];
+    const heard = now.filter((s) => s[2] === 1).length;
+    const up = now.filter((s) => s[1] > 0).length;
+    now.forEach(([az, tenths, got], i) => {
+      const c = dots[i];
+      const far = 120 * (1 - Math.abs(tenths) / 900);
+      const turn = (az * Math.PI) / 180;
+      c.setAttribute("cx", (170 + far * Math.sin(turn)).toFixed(1));
+      c.setAttribute("cy", (150 - far * Math.cos(turn)).toFixed(1));
+      c.setAttribute("visibility", tenths > 0 || old ? "visible" : "hidden");
+      c.setAttribute("fill", got ? "var(--tp-verdigris)" : "var(--tp-vellum)");
+      c.setAttribute("stroke", tenths > 0 ? "var(--tp-verdigris)" : "var(--tp-minium)");
+      c.setAttribute("stroke-dasharray", tenths > 0 ? "none" : "3.2 3.1");
+    });
+    const mins = Number(input.value) * 30;
+    const time = `${String(Math.floor(mins / 60)).padStart(2, "0")}:${mins % 60 ? "30" : "00"}`;
+    read("time", time);
+    input.setAttribute("aria-valuetext", time);
+    read("heard", String(heard));
+    read("right", String(up));
+    read("package", String(now.length));
+    button.setAttribute("aria-pressed", String(old));
+    const status = root.querySelector("[data-cs-status]");
+    status.setAttribute("data-state", old ? "defect" : "pass");
+    if (old) {
+      status.textContent = isEs
+        ? `La fórmula del paquete pone ${now.length} satélites en el cielo. ${now.length - up} están en realidad bajo el horizonte y el receptor no escuchó ninguno de ellos.`
+        : `The package's formula puts ${now.length} satellites in the sky. ${now.length - up} are really below the horizon, and the receiver heard none of them.`;
+    } else {
+      status.textContent = isEs
+        ? `La fórmula corregida pone ${up} satélites en el cielo. El receptor escuchó ${heard} de ellos.`
+        : `The corrected formula puts ${up} satellites in the sky. The receiver heard ${heard} of them.`;
+    }
+  }
+
+  input.addEventListener("input", render);
+  button.addEventListener("click", () => {
+    old = !old;
+    render();
+  });
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
+/** ES.22: air pressure in hPa at a height, by the formula or as coded in meteorology-conversion 1.0.3. */
+export function airPressure(height, celsius, coded) {
+  return 1013.25 * (1 - (0.0065 * height) / (celsius + (coded ? -273.15 : 273.15))) ** (9.807 / (0.0065 * 287));
+}
+
+function pressGroup(root, attr, onPick) {
+  const all = [...root.querySelectorAll(`[${attr}]`)];
+  all.forEach((b) => b.addEventListener("click", () => {
+    all.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    onPick(b.getAttribute(attr));
+  }));
+}
+
+const SAFE_SWIPE_MAP_BASES = ["../../images/maps/", "../../../images/maps/"];
+const SAFE_SWIPE_PLACES = { june: "june", mexico: "mexico" };
+const SAFE_SWIPE_LAYERS = { pm: "pm", et: "et" };
+const SWIPE_VERSION_HEX_RE = /^[0-9a-f]{1,12}$/;
+
+export function sanitizeSwipeMapVersion(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  if (!SWIPE_VERSION_HEX_RE.test(trimmed)) return "";
+  const parsed = Number.parseInt(trimmed, 16);
+  if (!Number.isSafeInteger(parsed) || parsed < 0) return "";
+  const padLen = Math.min(12, Math.max(1, trimmed.length));
+  return parsed.toString(16).padStart(padLen, "0");
+}
+
+export function buildSwipeMapImageHref(rawBase, rawPlace, rawLayer, index, rawVersion) {
+  const cleanBase = typeof rawBase === "string" ? rawBase.replace(/[^/]*$/, "") : "";
+  const safeBase = SAFE_SWIPE_MAP_BASES.find((p) => p === cleanBase);
+  const safePlace = typeof rawPlace === "string" && Object.hasOwn(SAFE_SWIPE_PLACES, rawPlace)
+    ? SAFE_SWIPE_PLACES[rawPlace]
+    : "";
+  const safeLayer = typeof rawLayer === "string" && Object.hasOwn(SAFE_SWIPE_LAYERS, rawLayer)
+    ? SAFE_SWIPE_LAYERS[rawLayer]
+    : "";
+  const safeIndex = index === 0 ? "0" : index === 1 ? "1" : "";
+  if (!safeBase || !safePlace || !safeLayer || !safeIndex) return "";
+  const safeVersion = sanitizeSwipeMapVersion(rawVersion);
+  return safeVersion
+    ? `${safeBase}${safePlace}-${safeLayer}${safeIndex}.png?v=${safeVersion}`
+    : `${safeBase}${safePlace}-${safeLayer}${safeIndex}.png`;
+}
+
+function initSwipeMap(root) {
+  const svg = root.querySelector(".tp-swipe-svg");
+  const range = root.querySelector("[data-sw-range]");
+  const imgs = [0, 1].map((i) => root.querySelector(`[data-sw-img="${i}"]`));
+  const pin = root.querySelector("[data-sw-pin]");
+  const say = root.querySelector("[data-sw-read]");
+  const rawBase = (imgs[0].getAttribute("href") || "").replace(/[^/]*$/, "");
+  const base = SAFE_SWIPE_MAP_BASES.find((p) => p === rawBase) || "../../images/maps/";
+  const version = sanitizeSwipeMapVersion(root.getAttribute("data-v"));
+  const dates = { june: ["ECOSTRESS, June 11, 2026.", "ECOSTRESS, 11 de junio de 2026."], mexico: ["ECOSTRESS, November 27, 2019.", "ECOSTRESS, 27 de noviembre de 2019."] };
+  const tops = { june: { pm: 8, et: 5 }, mexico: { pm: 6, et: 5 } };
+  let place = "june";
+  let layer = "pm";
+  let spot = null;
+  let grid = null;
+  let asked = false;
+
+  // Text the page's own language switch also reads, so it never goes stale.
+  const put = (el, en, es) => {
+    el.setAttribute("data-en", en);
+    el.setAttribute("data-es", es);
+    el.textContent = lang() === "es" ? es : en;
+  };
+  const cut = (percent) => {
+    const p = Math.max(0, Math.min(100, percent));
+    const x = p * 4.8;
+    root.querySelector("[data-sw-clip]").setAttribute("x", x.toFixed(1));
+    root.querySelector("[data-sw-clip]").setAttribute("width", (480 - x).toFixed(1));
+    root.querySelector("[data-sw-seam]").setAttribute("transform", `translate(${x.toFixed(1)} 0)`);
+    range.value = String(Math.round(p));
+    const isEs = lang() === "es";
+    range.setAttribute("aria-valuetext", isEs ? `${Math.round(p)} % como se publicó` : `${Math.round(p)}% as published`);
+  };
+  const load = () => {
+    imgs.forEach((im, i) => {
+      const href = buildSwipeMapImageHref(base, place, layer, i, version);
+      if (href) im.setAttribute("href", href);
+    });
+    const top = tops[place][layer];
+    put(root.querySelector("[data-sw-top]"), `${top} mm a day or more`, `${top} mm al día o más`);
+    put(root.querySelector("[data-sw-date]"), ...dates[place]);
+  };
+  async function read() {
+    if (!spot) return;
+    const [c, r] = spot;
+    pin.setAttribute("transform", `translate(${c * 12 + 6} ${r * 12 + 6})`);
+    pin.setAttribute("visibility", "visible");
+    if (!grid) {
+      if (asked) return;
+      asked = true;
+      try {
+        const gridUrl = version ? `${base}grid.json?v=${version}` : `${base}grid.json`;
+        const res = await fetch(gridUrl);
+        if (!res.ok) throw new Error(String(res.status));
+        grid = await res.json();
+      } catch {
+        asked = false;
+        put(say, "The numbers did not load. Tap again to retry.", "Los números no cargaron. Toca otra vez para reintentar.");
+        return;
+      }
+    }
+    const [h, pm0, pm1, et0, et1, ta] = grid[place].cells[spot[1] * 40 + spot[0]];
+    if (pm0 === undefined) {
+      put(say, `Height: about ${h} m.\nCloud, water or no data here.`, `Altura: unos ${h} m.\nAquí hay nube, agua o faltan datos.`);
+      return;
+    }
+    const [was, now] = (layer === "pm" ? [pm0, pm1] : [et0, et1]).map((v) => (v / 100).toFixed(1));
+    const [good, bad] = [false, true].map((coded) => Math.round(airPressure(h, ta / 10, coded)));
+    put(say,
+      `Height: about ${h} m.\nAir pressure: ${good} hPa by the formula, ${bad} in the code.\nWater: ${was} mm a day as published, ${now} with the code corrected.`,
+      `Altura: unos ${h} m.\nPresión del aire: ${good} hPa según la fórmula, ${bad} en el código.\nAgua: ${was} mm al día como se publicó, ${now} con el código corregido.`);
+  }
+
+  const at = (ev) => {
+    const b = svg.getBoundingClientRect();
+    return [((ev.clientX - b.left) / b.width) * 480, ((ev.clientY - b.top) / b.height) * 480];
+  };
+  let dragging = false;
+  let moved = false;
+  let start = 0;
+  svg.addEventListener("pointerdown", (ev) => {
+    start = ev.clientX;
+    moved = false;
+    dragging = Math.abs(at(ev)[0] - Number(range.value) * 4.8) < 22;
+    if (dragging) svg.setPointerCapture(ev.pointerId);
+  });
+  svg.addEventListener("pointermove", (ev) => {
+    // A press on the seam that does not move is a tap on the map.
+    if (Math.abs(ev.clientX - start) > 4) moved = true;
+    if (dragging && moved) cut(at(ev)[0] / 4.8);
+  });
+  svg.addEventListener("pointercancel", () => { dragging = false; });
+  svg.addEventListener("pointerup", (ev) => {
+    if (!dragging || !moved) {
+      spot = at(ev).map((v) => Math.max(0, Math.min(39, Math.floor(v / 12))));
+      read();
+    }
+    dragging = false;
+  });
+  svg.addEventListener("keydown", (ev) => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+    if (!step) return;
+    ev.preventDefault();
+    spot = spot ? spot.map((v, i) => Math.max(0, Math.min(39, v + step[i]))) : [20, 20];
+    read();
+  });
+  range.addEventListener("input", () => cut(Number(range.value)));
+  pressGroup(root, "data-sw-place", (v) => {
+    if (!Object.hasOwn(SAFE_SWIPE_PLACES, v)) return;
+    place = SAFE_SWIPE_PLACES[v];
+    load();
+    read();
+  });
+  pressGroup(root, "data-sw-layer", (v) => {
+    if (!Object.hasOwn(SAFE_SWIPE_LAYERS, v)) return;
+    layer = SAFE_SWIPE_LAYERS[v];
+    load();
+    read();
+  });
+  window.addEventListener("tp-lang-change", () => cut(Number(range.value)));
+  root.setAttribute("data-cs-ready", "true");
+  cut(50);
+}
+
+function initWaterBands(root) {
+  const rows = JSON.parse(root.getAttribute("data-wb"));
+  const bars = root.querySelector("[data-wb-bars]");
+  const status = root.querySelector("[data-cs-status]");
+  const chart = root.querySelector("[data-wb-svg]");
+  let scene = "june";
+  let col = 1;
+  const make = (tag, attrs, text) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    if (text) el.textContent = text;
+    bars.appendChild(el);
+  };
+
+  function render() {
+    const isEs = lang() === "es";
+    const now = rows[scene];
+    bars.replaceChildren();
+    now.forEach((row, i) => {
+      const y = 48 + i * 39;
+      const drop = Math.abs(row[col]);
+      const name = row[0] || (isEs ? "Nivel del mar" : "Sea level");
+      make("text", { x: 140, y: y + 20, "text-anchor": "end", fill: "var(--tp-ink)", "font-size": 14 }, name);
+      make("rect", { x: 150, y, width: (drop * 7).toFixed(1), height: 28, fill: col === 1 ? "var(--tp-minium)" : "var(--tp-prussian)" });
+      make("text", { x: 158 + drop * 7, y: y + 20, fill: "var(--tp-ink)", "font-size": 14, "font-weight": 700 }, `${Math.round(drop)}%`);
+    });
+    const most = now.reduce((a, b) => (Math.abs(b[col]) > Math.abs(a[col]) ? b : a));
+    const top = Math.round(Math.abs(most[col]));
+    const each = now.map((row) => `${row[0] || (isEs ? "Nivel del mar" : "Sea level")}: ${Math.round(Math.abs(row[col]))}%`).join(", ");
+    chart.setAttribute("aria-label", (isEs ? "Cuánta agua menos con el código corregido. " : "How much less water with the code corrected. ") + each);
+    const less = most === now[now.length - 1] ? "" : isEs ? " Más arriba cambia menos." : " Higher up it changes less.";
+    status.setAttribute("data-state", scene === "coast" ? "pass" : "defect");
+    if (scene === "coast") {
+      status.textContent = isEs
+        ? `En la costa casi nada cambia: ${top} por ciento menos agua.`
+        : `At the coast almost nothing changes: ${top} percent less water.`;
+    } else {
+      status.textContent = isEs
+        ? `El mayor cambio está entre ${most[0].replace("–", " y ")}: ${top} por ciento menos agua con el código corregido.${less}`
+        : `The biggest change is between ${most[0].replace("–", " and ")}: ${top} percent less water with the code corrected.${less}`;
+    }
+  }
+  pressGroup(root, "data-wb-scene", (v) => { scene = v; render(); });
+  pressGroup(root, "data-wb-layer", (v) => { col = Number(v); render(); });
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
+function initFractureFatigueSieve(root) {
+  const rInput = root.querySelector('[data-cs-input="notch_r"]');
+  const betaInput = root.querySelector('[data-cs-input="size_beta"]');
+  const sInput = root.querySelector('[data-cs-input="paris_s"]');
+  const uInput = root.querySelector('[data-cs-input="fed_u"]');
+  const koBtn = root.querySelector("[data-cs-knockout]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const ktCurve = root.querySelector("[data-ff-kt-curve]");
+  const ktDot = root.querySelector("[data-ff-kt-dot]");
+  const bzDot = root.querySelector("[data-ff-bz-dot]");
+  const parisCurve = root.querySelector("[data-ff-paris-curve]");
+  const parisDot = root.querySelector("[data-ff-paris-dot]");
+
+  const reads = {};
+  root.querySelectorAll("[data-cs-read]").forEach((el) => {
+    reads[el.getAttribute("data-cs-read")] = el;
+  });
+
+  let knockout = false;
+
+  function clampNum(raw, lo, hi, fallback) {
+    const s = raw == null ? "" : String(raw).trim();
+    if (!s) return fallback;
+    const v = Number(s);
+    return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
+  }
+
+  function feddersenY(u) {
+    if (u <= 0) return 1.0;
+    const c = Math.cos(0.5 * Math.PI * Math.min(0.70, u));
+    return Math.sqrt(1.0 / c);
+  }
+
+  function integrateParisM4(uMax, sScale) {
+    // Log-space composite Simpson over x = ln(a) from a_i = 0.10 to a_c = 1.00 (400 even steps)
+    const ai = 0.10;
+    const ac = 1.00;
+    const n = 400;
+    const x0 = Math.log(ai);
+    const x1 = Math.log(ac);
+    const h = (x1 - x0) / n;
+    const f = (x) => {
+      const a = Math.exp(x);
+      const u = uMax > 0 ? uMax * (a / ac) : 0.0;
+      const y = feddersenY(u);
+      return Math.exp(-x) / Math.pow(y, 4);
+    };
+    let acc = f(x0) + f(x1);
+    for (let k = 1; k < n; k += 1) {
+      acc += (k % 2 === 1 ? 4.0 : 2.0) * f(x0 + k * h);
+    }
+    return ((acc * h) / 3.0) / Math.pow(sScale, 4);
+  }
+
+  function render() {
+    const isEs = document.documentElement.lang.toLowerCase().startsWith("es");
+    const r = clampNum(rInput?.value, 0.5, 8.0, 4.0);
+    const beta = clampNum(betaInput?.value, 0.25, 15.0, 1.0);
+    const s = clampNum(sInput?.value, 0.80, 2.00, 1.25);
+    const uMax = clampNum(uInput?.value, 0.00, 0.70, 0.00);
+
+    const ktExact = 1.0 + 2.0 * r;
+    const ktShown = knockout ? 1.0 : ktExact;
+    const peakExact = 0.20 * ktExact;
+    const peakShown = 0.20 * ktShown;
+    const ktPass = peakShown <= 1.0 + 1e-12;
+
+    const bzExact = 1.0 / Math.sqrt(1.0 + beta);
+    const bzNaive = Math.min(1.0, 1.0 / Math.sqrt(beta));
+    const bzShown = knockout ? bzNaive : bzExact;
+    const bzDropPct = (bzExact / bzNaive - 1.0) * 100.0;
+    const bzPass = bzShown >= 0.80 - 1e-12;
+
+    const nfExact = integrateParisM4(uMax, s);
+    const relExact = nfExact / 9.0;
+    const relLin = 1.0 / s;
+    const relShown = knockout ? relLin : relExact;
+    const parisPass = relShown >= 0.50 - 1e-12;
+
+    // Zone 1 curve & dot
+    if (ktCurve) {
+      const pts = [];
+      for (let i = 0; i <= 30; i += 1) {
+        const rv = 0.5 + (i / 30.0) * 7.5;
+        const kx = 32.0 + ((rv - 0.5) / 7.5) * 228.0;
+        const ky = 250.0 - ((knockout ? 1.0 : (1.0 + 2.0 * rv)) / 18.0) * 202.0;
+        pts.push(`${kx.toFixed(1)},${ky.toFixed(1)}`);
+      }
+      ktCurve.setAttribute("points", pts.join(" "));
+    }
+    if (ktDot) {
+      const kx = 32.0 + ((r - 0.5) / 7.5) * 228.0;
+      const ky = 250.0 - (ktShown / 18.0) * 202.0;
+      ktDot.setAttribute("cx", kx.toFixed(1));
+      ktDot.setAttribute("cy", ky.toFixed(1));
+      ktDot.setAttribute("fill", ktPass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    }
+
+    // Zone 2 Bažant dot (log10 beta in [-1, log10(16)])
+    if (bzDot) {
+      const logFrac = (Math.log10(beta) - (-1.0)) / (Math.log10(16.0) - (-1.0));
+      const bx = 304.0 + Math.min(1.0, Math.max(0.0, logFrac)) * 232.0;
+      const by = 128.0 - bzShown * 82.0;
+      bzDot.setAttribute("cx", bx.toFixed(1));
+      bzDot.setAttribute("cy", by.toFixed(1));
+      bzDot.setAttribute("fill", bzPass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    }
+
+    // Zone 3 Paris curve & dot
+    const fedScale = integrateParisM4(uMax, 1.0) / 9.0;
+    if (parisCurve) {
+      const pts = [];
+      for (let i = 0; i <= 48; i += 1) {
+        const sv = 0.80 + (i / 48.0) * 1.20;
+        const px = 304.0 + ((sv - 0.80) / 1.20) * 232.0;
+        const lv = knockout ? Math.min(1.20, 1.0 / sv) : Math.min(1.20, fedScale / Math.pow(sv, 4));
+        const py = 276.0 - (lv / 1.20) * 88.0;
+        pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      parisCurve.setAttribute("points", pts.join(" "));
+    }
+    if (parisDot) {
+      const px = 304.0 + ((s - 0.80) / 1.20) * 232.0;
+      const py = 276.0 - (Math.min(1.20, relShown) / 1.20) * 88.0;
+      parisDot.setAttribute("cx", px.toFixed(1));
+      parisDot.setAttribute("cy", py.toFixed(1));
+      parisDot.setAttribute("fill", parisPass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    }
+
+    if (reads.notch_r) {
+      const tag = Math.abs(r - 1.0) < 0.01 ? (isEs ? " (círculo Kirsch)" : " (Kirsch circle)") : (Math.abs(r - 4.0) < 0.01 ? (isEs ? " (muesca 4:1)" : " (4:1 notch)") : "");
+      reads.notch_r.textContent = `${r.toFixed(1)}${tag}`;
+    }
+    if (reads.size_beta) {
+      const tag = Math.abs(beta - 1.0) < 0.01 ? (isEs ? " (cruce)" : " (crossover)") : "";
+      reads.size_beta.textContent = `${beta.toFixed(2)}${tag}`;
+    }
+    if (reads.paris_s) {
+      const pctLoad = Math.round((s - 1.0) * 100);
+      const tag = pctLoad === 0 ? "" : (isEs ? ` (${pctLoad > 0 ? "+" : ""}${pctLoad}% carga)` : ` (${pctLoad > 0 ? "+" : ""}${pctLoad}% load)`);
+      reads.paris_s.textContent = `${s.toFixed(2)}${tag}`;
+    }
+    if (reads.fed_u) {
+      reads.fed_u.textContent = uMax <= 1e-6
+        ? (isEs ? "0.00 (placa infinita)" : "0.00 (infinite plate)")
+        : `${uMax.toFixed(2)} (Y = ${feddersenY(uMax).toFixed(3)})`;
+    }
+
+    if (reads.kt_svg) {
+      reads.kt_svg.textContent = knockout
+        ? (isEs ? `DEFECTO: K_t = 1.00 (oculta ${peakExact.toFixed(2)})` : `DEFECT: K_t = 1.00 (hides ${peakExact.toFixed(2)})`)
+        : `K_t = ${ktExact.toFixed(2)} · σ_max/σ_u = ${peakExact.toFixed(2)} (r = ${r.toFixed(1)})`;
+    }
+    if (reads.bz_svg) {
+      const bzDropStr = `${bzDropPct < 0 ? "−" : ""}${Math.abs(bzDropPct).toFixed(1)}%`;
+      reads.bz_svg.textContent = knockout
+        ? (isEs ? `DEFECTO: ingenua = ${bzNaive.toFixed(4)} (oculta ${bzExact.toFixed(4)})` : `DEFECT: naive = ${bzNaive.toFixed(4)} (hides ${bzExact.toFixed(4)})`)
+        : `σ_N/f₀ = ${bzExact.toFixed(4)} (β = ${beta.toFixed(2)} · ${bzDropStr} vs min)`;
+    }
+    if (reads.paris_svg) {
+      reads.paris_svg.textContent = knockout
+        ? (isEs ? `DEFECTO: 1/s = ${(relLin * 100).toFixed(2)}% (oculta ${(relExact * 100).toFixed(2)}%)` : `DEFECT: 1/s = ${(relLin * 100).toFixed(2)}% (hides ${(relExact * 100).toFixed(2)}%)`)
+        : `${isEs ? "Vida" : "Life"} = ${(relExact * 100).toFixed(2)}% (s = ${s.toFixed(2)} · 2a_c/W = ${uMax.toFixed(2)})`;
+    }
+
+    if (reads.kt_gate) {
+      const pf = ktPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+      reads.kt_gate.textContent = knockout
+        ? (isEs ? `Nominal 0.20 (${pf} · pico real ${peakExact.toFixed(2)})` : `Nominal 0.20 (${pf} · true peak ${peakExact.toFixed(2)})`)
+        : `${peakExact.toFixed(2)} ${ktPass ? "≤" : ">"} 1.00 (${pf} · K_t = ${ktExact.toFixed(1)})`;
+    }
+    if (reads.bz_gate) {
+      const pf = bzPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+      reads.bz_gate.textContent = knockout
+        ? (isEs ? `Ingenua ${bzNaive.toFixed(4)} (${pf} · real ${bzExact.toFixed(4)})` : `Naive ${bzNaive.toFixed(4)} (${pf} · true ${bzExact.toFixed(4)})`)
+        : `${bzExact.toFixed(4)} ${bzPass ? "≥" : "<"} 0.80 (${pf} · ${isEs ? "ingenua" : "naive"} ${bzNaive.toFixed(4)})`;
+    }
+    if (reads.paris_gate) {
+      const pf = parisPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+      reads.paris_gate.textContent = knockout
+        ? (isEs ? `Lineal ${(relLin * 100).toFixed(2)}% (${pf} · real ${(relExact * 100).toFixed(2)}%)` : `Linear ${(relLin * 100).toFixed(2)}% (${pf} · true ${(relExact * 100).toFixed(2)}%)`)
+        : `${(relExact * 100).toFixed(2)}% ${parisPass ? "≥" : "<"} 50% (${pf} · N_f = ${nfExact.toFixed(2)})`;
+    }
+
+    if (statusEl) {
+      if (knockout) {
+        statusEl.textContent = isEs
+          ? `Defecto ingenuo activo: oculta pico Inglis ${peakExact.toFixed(2)}, cruce Bažant ${bzExact.toFixed(4)} y vida Paris ${(relExact * 100).toFixed(2)}%.`
+          : `Planted naive defect active: hides Inglis peak ${peakExact.toFixed(2)}, Bažant crossover ${bzExact.toFixed(4)}, and Paris life ${(relExact * 100).toFixed(2)}%.`;
+        statusEl.setAttribute("data-state", "defect");
+      } else {
+        statusEl.textContent = isEs
+          ? `Lectura en vivo: r = ${r.toFixed(1)} da K_t = ${ktExact.toFixed(1)}; β = ${beta.toFixed(2)} da σ_N/f₀ = ${bzExact.toFixed(4)}; s = ${s.toFixed(2)} con 2a_c/W = ${uMax.toFixed(2)} da vida ${(relExact * 100).toFixed(2)}%.`
+          : `Live readout: r = ${r.toFixed(1)} gives K_t = ${ktExact.toFixed(1)}; β = ${beta.toFixed(2)} gives σ_N/f₀ = ${bzExact.toFixed(4)}; s = ${s.toFixed(2)} with 2a_c/W = ${uMax.toFixed(2)} gives ${(relExact * 100).toFixed(2)}% life.`;
+        statusEl.setAttribute("data-state", (ktPass && bzPass && parisPass) ? "pass" : "defect");
+      }
+    }
+  }
+
+  [rInput, betaInput, sInput, uInput].forEach((el) => {
+    if (el) el.addEventListener("input", render);
+  });
+  if (koBtn) {
+    koBtn.addEventListener("click", () => {
+      knockout = !knockout;
+      koBtn.setAttribute("aria-pressed", String(knockout));
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
+function initCapillaryKelvinSieve(root) {
+  const svgEl = root.querySelector(".tp-essay-svg");
+  const poreInput = root.querySelector('[data-cs-input="pore_r"]');
+  const cosInput = root.querySelector('[data-cs-input="cos_th"]');
+  const logtInput = root.querySelector('[data-cs-input="log_t"]');
+  const rhInput = root.querySelector('[data-cs-input="rh_cond"]');
+  const koBtn = root.querySelector("[data-cs-knockout]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const wideCeil = root.querySelector("[data-ck-wide-ceiling]");
+  const wideCurve = root.querySelector("[data-ck-wide-curve]");
+  const timeLine = root.querySelector("[data-ck-time-line]");
+  const narrowCurve = root.querySelector("[data-ck-narrow-curve]");
+  const wideDot = root.querySelector("[data-ck-wide-dot]");
+  const narrowDot = root.querySelector("[data-ck-narrow-dot]");
+  const pullCurve = root.querySelector("[data-ck-pull-curve]");
+  const spdCurve = root.querySelector("[data-ck-spd-curve]");
+  const pullDot = root.querySelector("[data-ck-pull-dot]");
+  const spdDot = root.querySelector("[data-ck-spd-dot]");
+  const cohanCurve = root.querySelector("[data-ck-cohan-curve]");
+  const gapLine = root.querySelector("[data-ck-gap-line]");
+  const cohanDot = root.querySelector("[data-ck-cohan-dot]");
+  const reads = {};
+  root.querySelectorAll("[data-cs-read]").forEach((el) => { reads[el.getAttribute("data-cs-read")] = el; });
+  let knockout = false;
+
+  const RK_WATER_NM = 1.078238;
+
+  function clampNum(raw, lo, hi, fallback) {
+    const s = raw == null ? "" : String(raw).trim();
+    if (!s) return fallback;
+    const v = Number(s);
+    return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
+  }
+
+  function solveWashburnU(tau) {
+    if (!(tau > 0.0)) return 0.0;
+    let lo = tau;
+    let hi = tau + 1.0;
+    let z = tau < 0.2 ? Math.sqrt(2.0 * tau) : tau + (1.0 - Math.exp(-tau));
+    if (!(lo < z && z < hi)) z = 0.5 * (lo + hi);
+    for (let it = 0; it < 60; it += 1) {
+      const f = z + Math.expm1(-z) - tau;
+      if (Math.abs(f) < 1e-13 * Math.max(1.0, tau)) break;
+      if (f < 0.0) lo = z;
+      else hi = z;
+      const fp = -Math.expm1(-z);
+      const cand = fp > 1e-14 ? z - f / fp : 0.5 * (lo + hi);
+      z = (lo < cand && cand < hi) ? cand : 0.5 * (lo + hi);
+    }
+    return -Math.expm1(-z);
+  }
+
+  function render() {
+    const isEs = lang() === "es";
+    if (svgEl) {
+      const aria = svgEl.getAttribute(isEs ? "data-aria-es" : "data-aria-en");
+      if (aria) svgEl.setAttribute("aria-label", aria);
+    }
+    const rhoR = clampNum(poreInput?.value, 0.25, 1.00, 0.25);
+    const cosTh = clampNum(cosInput?.value, -0.50, 1.00, 1.00);
+    const logT = clampNum(logtInput?.value, -1.50, 2.30, 0.34);
+    const rhCond = clampNum(rhInput?.value, 0.20, 0.95, 0.80);
+    const tTilde = Math.pow(10.0, logT);
+    const unitPore = Math.abs(rhoR - 1.0) < 1e-6;
+
+    // Gate 1: Young-Laplace pressure & Jurin height
+    const dpExact = cosTh / rhoR;
+    const dpShown = knockout ? cosTh : dpExact;
+    const neutral = Math.abs(cosTh) < 1e-9;
+    const hydrophobic = cosTh < -1e-9;
+    const wetting = cosTh > 1e-9;
+
+    // Gate 2: Wetting Lucas-Washburn speed & gravity race (strictly for cosTh > 0)
+    const speedExact = wetting ? Math.sqrt(cosTh * rhoR) : 0.0;
+    const speedNaive = wetting ? Math.sqrt(cosTh / rhoR) : 0.0;
+    const speedShown = knockout ? speedNaive : speedExact;
+    const hw = wetting ? cosTh * solveWashburnU(tTilde / Math.max(cosTh, 1e-9)) : 0.0;
+    const rho3 = rhoR * rhoR * rhoR;
+    const hn = wetting ? (cosTh / rhoR) * solveWashburnU((rho3 * tTilde) / Math.max(cosTh, 1e-9)) : 0.0;
+
+    // Gate 3: Cohan open-cylinder hysteresis
+    const rhEvapExact = rhCond * rhCond;
+    const rhEvapShown = knockout ? rhCond : rhEvapExact;
+    const gapShown = rhCond - rhEvapShown;
+    const rNm = (-1.0 / (2.0 * Math.log(rhCond))) * RK_WATER_NM;
+
+    // Zone 1 SVG updates (wide ceiling, wide curve, narrow curve, time cursor, both dots)
+    const tx = 32.0 + ((logT - (-1.50)) / 3.85) * 228.0;
+    if (wideCeil) {
+      const yCeil = 250.0 - (Math.max(0.0, cosTh) / 4.25) * 202.0;
+      wideCeil.setAttribute("y1", yCeil.toFixed(1));
+      wideCeil.setAttribute("y2", yCeil.toFixed(1));
+    }
+    if (timeLine) {
+      timeLine.setAttribute("x1", tx.toFixed(1));
+      timeLine.setAttribute("x2", tx.toFixed(1));
+    }
+    if (wideCurve) {
+      const wpts = [];
+      for (let i = 0; i <= 48; i += 1) {
+        const lt = -1.5 + (i / 48.0) * 3.85;
+        const tv = Math.pow(10.0, lt);
+        const rx = 32.0 + (i / 48.0) * 228.0;
+        const hwv = wetting ? cosTh * solveWashburnU(tv / Math.max(cosTh, 1e-9)) : 0.0;
+        const ry = 250.0 - (Math.min(4.25, Math.max(0.0, hwv)) / 4.25) * 202.0;
+        wpts.push(`${rx.toFixed(1)},${ry.toFixed(1)}`);
+      }
+      wideCurve.setAttribute("points", wpts.join(" "));
+    }
+    if (narrowCurve) {
+      const pts = [];
+      for (let i = 0; i <= 48; i += 1) {
+        const lt = -1.5 + (i / 48.0) * 3.85;
+        const tv = Math.pow(10.0, lt);
+        const rx = 32.0 + (i / 48.0) * 228.0;
+        const hnv = wetting ? (cosTh / rhoR) * solveWashburnU((rho3 * tv) / Math.max(cosTh, 1e-9)) : 0.0;
+        const ry = 250.0 - (Math.min(4.25, Math.max(0.0, hnv)) / 4.25) * 202.0;
+        pts.push(`${rx.toFixed(1)},${ry.toFixed(1)}`);
+      }
+      narrowCurve.setAttribute("points", pts.join(" "));
+    }
+    if (wideDot) {
+      wideDot.setAttribute("cx", tx.toFixed(1));
+      wideDot.setAttribute("cy", (250.0 - (Math.min(4.25, Math.max(0.0, hw)) / 4.25) * 202.0).toFixed(1));
+    }
+    if (narrowDot) {
+      narrowDot.setAttribute("cx", tx.toFixed(1));
+      narrowDot.setAttribute("cy", (250.0 - (Math.min(4.25, Math.max(0.0, hn)) / 4.25) * 202.0).toFixed(1));
+    }
+
+    // Zone 2 SVG updates (both pullCurve and spdCurve react to cosTh, wetting, and knockout)
+    if (pullCurve) {
+      const ppts = [];
+      for (let i = 0; i <= 36; i += 1) {
+        const rv = 0.25 + (i / 36.0) * 1.25;
+        const px = 304.0 + ((rv - 0.25) / 1.25) * 232.0;
+        const pv = Math.min(4.5, Math.abs(knockout ? cosTh : cosTh / rv));
+        const py = 128.0 - (pv / 4.5) * 82.0;
+        ppts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      pullCurve.setAttribute("points", ppts.join(" "));
+    }
+    if (spdCurve) {
+      const pts = [];
+      for (let i = 0; i <= 36; i += 1) {
+        const rv = 0.25 + (i / 36.0) * 1.25;
+        const px = 304.0 + ((rv - 0.25) / 1.25) * 232.0;
+        const sv = wetting ? (knockout ? Math.min(4.5, Math.sqrt(cosTh / rv)) : Math.sqrt(cosTh * rv)) : 0.0;
+        const py = 128.0 - (sv / 4.5) * 82.0;
+        pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      spdCurve.setAttribute("points", pts.join(" "));
+    }
+    const px = 304.0 + ((rhoR - 0.25) / 1.25) * 232.0;
+    if (pullDot) {
+      pullDot.setAttribute("cx", px.toFixed(1));
+      pullDot.setAttribute("cy", (128.0 - (Math.min(4.5, Math.abs(dpShown)) / 4.5) * 82.0).toFixed(1));
+    }
+    if (spdDot) {
+      spdDot.setAttribute("cx", px.toFixed(1));
+      spdDot.setAttribute("cy", (128.0 - (Math.min(4.5, speedShown) / 4.5) * 82.0).toFixed(1));
+    }
+
+    // Zone 3 SVG updates
+    if (cohanCurve) {
+      const pts = [];
+      for (let i = 0; i <= 30; i += 1) {
+        const xv = 0.20 + (i / 30.0) * 0.75;
+        const hx = 304.0 + ((xv - 0.20) / 0.75) * 232.0;
+        const yv = knockout ? xv : xv * xv;
+        pts.push(`${hx.toFixed(1)},${(276.0 - yv * 86.0).toFixed(1)}`);
+      }
+      cohanCurve.setAttribute("points", pts.join(" "));
+    }
+    const hx = 304.0 + ((rhCond - 0.20) / 0.75) * 232.0;
+    const hyRev = 276.0 - rhCond * 86.0;
+    const hyEv = 276.0 - rhEvapShown * 86.0;
+    if (gapLine) {
+      gapLine.setAttribute("x1", hx.toFixed(1));
+      gapLine.setAttribute("x2", hx.toFixed(1));
+      gapLine.setAttribute("y1", hyRev.toFixed(1));
+      gapLine.setAttribute("y2", hyEv.toFixed(1));
+    }
+    if (cohanDot) {
+      cohanDot.setAttribute("cx", hx.toFixed(1));
+      cohanDot.setAttribute("cy", hyEv.toFixed(1));
+      cohanDot.setAttribute("fill", knockout ? "var(--tp-minium)" : "var(--tp-verdigris)");
+    }
+
+    if (reads.pore_r) {
+      const tag = Math.abs(rhoR - 0.25) < 0.01 ? (isEs ? " (cuarto de radio)" : " (quarter radius)") : (Math.abs(rhoR - 0.50) < 0.01 ? (isEs ? " (mitad de radio)" : " (half radius)") : "");
+      reads.pore_r.textContent = `${rhoR.toFixed(2)}${tag}`;
+    }
+    if (reads.cos_th) {
+      const tag = hydrophobic ? (isEs ? " (barrera hidrofóbica)" : " (hydrophobic barrier)") : (neutral ? (isEs ? " (θ = 90° neutro)" : " (θ = 90° neutral)") : (isEs ? " (humectable)" : " (wetting)"));
+      reads.cos_th.textContent = `${cosTh.toFixed(2)}${tag}`;
+    }
+    if (reads.log_t) {
+      const nearCross = wetting && Math.abs(rhoR - 0.25) < 0.01 && Math.abs(tTilde - 2.1886 * cosTh) < 0.12 * cosTh;
+      reads.log_t.textContent = nearCross
+        ? (isEs ? `t̃ = ${tTilde.toFixed(2)} (cruce)` : `t̃ = ${tTilde.toFixed(2)} (crossover)`)
+        : `t̃ = ${tTilde.toFixed(2)}`;
+    }
+    if (reads.rh_cond) {
+      reads.rh_cond.textContent = `${Math.round(rhCond * 100)}% (r ≈ ${rNm.toFixed(2)} nm)`;
+    }
+
+    if (reads.race_svg) {
+      if (neutral) {
+        reads.race_svg.textContent = isEs ? "c=0 (θ=90°): menisco plano" : "c=0 (θ=90°): flat meniscus";
+      } else if (hydrophobic) {
+        reads.race_svg.textContent = isEs ? "c<0: barrera hidrofóbica" : "c<0: hydrophobic barrier";
+      } else {
+        const leader = unitPore
+          ? (isEs ? "IGUAL" : "EQUAL")
+          : (Math.abs(hn - hw) < 0.02 * cosTh ? (isEs ? "CRUCE" : "CROSS") : (hn > hw ? (isEs ? "FINO" : "NARROW") : (isEs ? "ANCHO" : "WIDE")));
+        reads.race_svg.textContent = `h_w=${hw.toFixed(3)} h_n=${hn.toFixed(3)} (t̃=${tTilde.toFixed(2)} ${leader})`;
+      }
+    }
+    if (reads.ps_svg) {
+      if (knockout) {
+        reads.ps_svg.textContent = wetting
+          ? (isEs ? `DEF: ΔP=${dpShown.toFixed(2)} v=${speedNaive.toFixed(2)}×` : `DEF: ΔP=${dpShown.toFixed(2)} v=${speedNaive.toFixed(2)}×`)
+          : (isEs ? `DEF: ΔP=${dpShown.toFixed(2)} (real ${dpExact.toFixed(2)})` : `DEF: ΔP=${dpShown.toFixed(2)} (true ${dpExact.toFixed(2)})`);
+      } else {
+        reads.ps_svg.textContent = `ΔP=${dpExact.toFixed(2)}× · v=${speedExact.toFixed(2)}× (ρ=${rhoR.toFixed(2)})`;
+      }
+    }
+    if (reads.cohan_svg) {
+      reads.cohan_svg.textContent = knockout
+        ? (isEs ? `DEF: rev ${Math.round(rhCond * 100)}% (real ${Math.round(rhEvapExact * 100)}%)` : `DEF: rev ${Math.round(rhCond * 100)}% (true ${Math.round(rhEvapExact * 100)}%)`)
+        : `${isEs ? "HR" : "RH"}: ${Math.round(rhCond * 100)}%→${Math.round(rhEvapExact * 100)}% (Δ=${Math.round(gapShown * 100)}%)`;
+    }
+
+    if (reads.g1_gate) {
+      if (neutral) {
+        reads.g1_gate.textContent = isEs ? "0.00× neutro (menisco plano, θ = 90°)" : "0.00× neutral (flat meniscus, θ = 90°)";
+      } else if (knockout) {
+        reads.g1_gate.textContent = unitPore
+          ? (isEs ? `DEFECTO ${dpShown.toFixed(2)}× (coincide en ρ=1)` : `DEFECT ${dpShown.toFixed(2)}× (agrees at ρ=1)`)
+          : (isEs ? `DEFECTO ${dpShown.toFixed(2)}× (oculta ${dpExact.toFixed(2)}×)` : `DEFECT ${dpShown.toFixed(2)}× (hides ${dpExact.toFixed(2)}×)`);
+      } else if (hydrophobic) {
+        reads.g1_gate.textContent = isEs ? `${dpExact.toFixed(2)}× barrera hidrofóbica` : `${dpExact.toFixed(2)}× hydrophobic barrier`;
+      } else {
+        reads.g1_gate.textContent = isEs ? `${dpExact.toFixed(2)}× succión (techo ${dpExact.toFixed(2)}×)` : `${dpExact.toFixed(2)}× suction (${dpExact.toFixed(2)}× ceiling)`;
+      }
+    }
+    if (reads.g2_gate) {
+      if (!wetting) {
+        reads.g2_gate.textContent = isEs ? "Comp. 2 inactiva (requiere cos θ > 0)" : "Gate 2 inactive (requires cos θ > 0)";
+      } else {
+        const rat = hw > 1e-9 ? hn / hw : 0.0;
+        reads.g2_gate.textContent = knockout
+          ? (unitPore
+              ? (isEs ? `DEFECTO ${speedShown.toFixed(2)}× (coincide en ρ=1)` : `DEFECT ${speedShown.toFixed(2)}× (agrees at ρ=1)`)
+              : (isEs ? `DEFECTO ${speedShown.toFixed(2)}× (real ${speedExact.toFixed(2)}×)` : `DEFECT ${speedShown.toFixed(2)}× (true ${speedExact.toFixed(2)}×)`))
+          : (isEs ? `${speedExact.toFixed(2)}× rapidez · h_n/h_w = ${rat.toFixed(2)}` : `${speedExact.toFixed(2)}× speed · h_n/h_w = ${rat.toFixed(2)}`);
+      }
+    }
+    if (reads.g3_gate) {
+      reads.g3_gate.textContent = knockout
+        ? (isEs ? `DEFECTO rev. ${(rhEvapShown * 100).toFixed(1)}% (real ${(rhEvapExact * 100).toFixed(1)}%)` : `DEFECT rev. ${(rhEvapShown * 100).toFixed(1)}% (true ${(rhEvapExact * 100).toFixed(1)}%)`)
+        : (isEs ? `${(rhEvapExact * 100).toFixed(1)}% (trampa ΔRH = ${(gapShown * 100).toFixed(1)}%)` : `${(rhEvapExact * 100).toFixed(1)}% (ΔRH = ${(gapShown * 100).toFixed(1)}% trap)`);
+    }
+
+    if (statusEl) {
+      if (knockout) {
+        statusEl.textContent = wetting
+          ? (unitPore
+              ? (isEs
+                  ? `Defecto sembrado activo (ρ_r = 1.00): sin 1/r coincide aquí con el poro base (${dpExact.toFixed(2)}×, ${speedExact.toFixed(2)}×), pero borra la brecha de Cohan de ${((rhCond - rhEvapExact) * 100).toFixed(1)}%.`
+                  : `Planted naive defect active (ρ_r = 1.00): flat pull and 1/r speed agree at unit radius (${dpExact.toFixed(2)}×, ${speedExact.toFixed(2)}×), while erasing the ${((rhCond - rhEvapExact) * 100).toFixed(1)}% Cohan gap.`)
+              : (isEs
+                  ? `Defecto sembrado activo: omite 1/r en ΔP (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×), afirma rapidez ${speedNaive.toFixed(2)}× vs. ${speedExact.toFixed(2)}× y borra la brecha de Cohan de ${((rhCond - rhEvapExact) * 100).toFixed(1)}%.`
+                  : `Planted naive defect active: drops 1/r pull (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×), claims ${speedNaive.toFixed(2)}× speed vs. ${speedExact.toFixed(2)}×, and erases the ${((rhCond - rhEvapExact) * 100).toFixed(1)}% Cohan gap.`))
+          : (isEs
+              ? `Defecto sembrado activo (cos θ = ${cosTh.toFixed(2)} ≤ 0): omite 1/r en ΔP (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×) y borra la brecha de Cohan de ${((rhCond - rhEvapExact) * 100).toFixed(1)}%; Compuerta 2 inactiva.`
+              : `Planted naive defect active (cos θ = ${cosTh.toFixed(2)} ≤ 0): drops 1/r in ΔP (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×) and erases the ${((rhCond - rhEvapExact) * 100).toFixed(1)}% Cohan gap; Gate 2 inactive.`);
+        statusEl.setAttribute("data-state", "defect");
+      } else if (neutral) {
+        statusEl.textContent = isEs
+          ? `Mojado neutro (cos θ = 0.00, θ = 90°): menisco plano con empuje capilar cero (ΔP = 0.00×); la imbibición de Washburn requiere cos θ > 0.`
+          : `Neutral wetting (cos θ = 0.00, θ = 90°): flat meniscus with zero capillary drive (ΔP = 0.00×); Washburn imbibition strictly requires cos θ > 0.`;
+        statusEl.setAttribute("data-state", "pass");
+      } else if (hydrophobic) {
+        statusEl.textContent = isEs
+          ? `Régimen hidrofóbico (cos θ = ${cosTh.toFixed(2)} < 0): Young–Laplace produce barrera de entrada (${dpExact.toFixed(2)}×); la imbibición de Washburn requiere cos θ > 0.`
+          : `Hydrophobic regime (cos θ = ${cosTh.toFixed(2)} < 0): Young–Laplace creates an entry barrier (${dpExact.toFixed(2)}×); Washburn imbibition strictly requires cos θ > 0.`;
+        statusEl.setAttribute("data-state", "pass");
+      } else {
+        statusEl.textContent = isEs
+          ? `Lectura en vivo: ρ_r = ${rhoR.toFixed(2)} da succión ${dpExact.toFixed(2)}× pero rapidez inicial ${speedExact.toFixed(2)}×; en t̃ = ${tTilde.toFixed(2)}, h_w = ${hw.toFixed(3)} frente a h_n = ${hn.toFixed(3)}; Cohan vacía en ${(rhEvapExact * 100).toFixed(1)}%.`
+          : `Live readout: ρ_r = ${rhoR.toFixed(2)} gives ${dpExact.toFixed(2)}× pull yet ${speedExact.toFixed(2)}× early speed; at t̃ = ${tTilde.toFixed(2)}, h_w = ${hw.toFixed(3)} vs. h_n = ${hn.toFixed(3)}; Cohan empties at ${(rhEvapExact * 100).toFixed(1)}%.`;
+        statusEl.setAttribute("data-state", "pass");
+      }
+    }
+  }
+
+  [poreInput, cosInput, logtInput, rhInput].forEach((el) => {
+    if (el) el.addEventListener("input", render);
+  });
+  if (koBtn) {
+    koBtn.addEventListener("click", () => {
+      knockout = !knockout;
+      koBtn.setAttribute("aria-pressed", String(knockout));
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
+export function esWaterHpaLab(tempC) {
+  const t = tempC + 273.15;
+  const lnP =
+    -5.8002206e3 / t
+    + 1.3914993
+    - 4.8640239e-2 * t
+    + 4.1764768e-5 * t * t
+    - 1.4452093e-8 * t * t * t
+    + 6.5459673 * Math.log(t);
+  return Math.exp(lnP) / 100.0;
+}
+
+export function esIceHpaLab(tempC) {
+  const t = tempC + 273.15;
+  const lnP =
+    -5.6745359e3 / t
+    + 6.3925247
+    - 9.6778430e-3 * t
+    + 6.2215701e-7 * t * t
+    + 2.0747825e-9 * t * t * t
+    - 9.4840240e-13 * t * t * t * t
+    + 4.1635019 * Math.log(t);
+  return Math.exp(lnP) / 100.0;
+}
+
+export function dewPointLab(tempC, rhPct) {
+  assertLabWetBulbInputs(tempC, rhPct, 1013.25);
+  if (rhPct <= 0) return -80.0;
+  if (rhPct >= 100) return tempC;
+  const e = (rhPct / 100.0) * esWaterHpaLab(tempC);
+  let lo = -80.0;
+  let hi = tempC;
+  for (let i = 0; i < 70; i += 1) {
+    const mid = 0.5 * (lo + hi);
+    if (esWaterHpaLab(mid) < e) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+function assertLabWetBulbInputs(tempC, rhPct, pressureHpa) {
+  if (!Number.isFinite(tempC) || tempC < -50 || tempC > 60) throw new RangeError("tempC out of range");
+  if (!Number.isFinite(rhPct) || rhPct < 0 || rhPct > 100) throw new RangeError("rhPct out of range");
+  if (!Number.isFinite(pressureHpa) || pressureHpa < 500 || pressureHpa > 1100) throw new RangeError("pressureHpa out of range");
+}
+
+export function wetBulbLab(tempC, rhPct, pressureHpa = 1013.25, iceWick = false) {
+  assertLabWetBulbInputs(tempC, rhPct, pressureHpa);
+  const e = (rhPct / 100.0) * esWaterHpaLab(tempC);
+  const w = (0.621945 * e) / (pressureHpa - e);
+  let useIce = iceWick && tempC <= 0.0;
+  if (iceWick && tempC > 0.0) {
+    const liq = wetBulbLab(tempC, rhPct, pressureHpa, false);
+    if (liq <= 0.0) useIce = true;
+  }
+  let lo = -80.0;
+  let hi = useIce ? Math.min(0.0, tempC + 2.0) : tempC;
+  for (let i = 0; i < 70; i += 1) {
+    const mid = 0.5 * (lo + hi);
+    const es = useIce && mid <= 0.0 ? esIceHpaLab(mid) : esWaterHpaLab(mid);
+    if (es >= pressureHpa) {
+      hi = mid;
+      continue;
+    }
+    const ws = (0.621945 * es) / (pressureHpa - es);
+    const lv = useIce ? (2834.0 + (1.86 - 2.11) * mid) : (2501.0 + (1.86 - 4.186) * mid);
+    const res = (1.006 + 1.86 * w) * (tempC - mid) - lv * (ws - w);
+    if (res > 0.0) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+export function wetBulbStullLab(tempC, rhPct) {
+  assertLabWetBulbInputs(tempC, rhPct, 1013.25);
+  return (
+    tempC * Math.atan(0.151977 * Math.sqrt(rhPct + 8.313659))
+    + Math.atan(tempC + rhPct)
+    - Math.atan(rhPct - 1.676331)
+    + 0.00391838 * Math.pow(rhPct, 1.5) * Math.atan(0.023101 * rhPct)
+    - 4.686035
+  );
+}
+
+function initWetBulbCurves(root) {
+  const tInput = root.querySelector('[data-cs-input="temp"]');
+  const rhInput = root.querySelector('[data-cs-input="rh"]');
+  const pInput = root.querySelector('[data-cs-input="pressure"]');
+  const phaseBtn = root.querySelector("[data-wb-phase]");
+  const balCurve = root.querySelector("[data-wb-bal-curve]");
+  const iceCurve = root.querySelector("[data-wb-ice-curve]");
+  const stuCurve = root.querySelector("[data-wb-stull-curve]");
+  const airLine = root.querySelector("[data-wb-air-line]");
+  const airLabel = root.querySelector("[data-wb-air-label]");
+  const ymaxEl = root.querySelector("[data-wb-ymax]");
+  const yminEl = root.querySelector("[data-wb-ymin]");
+  const rhLine = root.querySelector("[data-wb-rh-line]");
+  const balDot = root.querySelector("[data-wb-bal-dot]");
+  const stuDot = root.querySelector("[data-wb-stull-dot]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const setRead = (k, v) => {
+    const el = root.querySelector(`[data-cs-read="${k}"]`);
+    if (el) el.textContent = v;
+  };
+  let iceMode = false;
+
+  function render() {
+    const isEs = document.documentElement.lang.toLowerCase().startsWith("es");
+    const T = parseFloat(tInput?.value ?? "-10");
+    const rh = parseFloat(rhInput?.value ?? "30");
+    const P = parseFloat(pInput?.value ?? "1013");
+    const activeIce = iceMode && (T <= 0.0 || wetBulbLab(T, rh, P, false) <= 0.0);
+
+    const balPts = [];
+    const icePts = [];
+    const stuPts = [];
+    let yMin = Infinity;
+    let yMax = -Infinity;
+    const rhSamples = [];
+    for (let r = 5; r < 100; r += 2) rhSamples.push(r);
+    rhSamples.push(100);
+    for (const r of rhSamples) {
+      const vb = wetBulbLab(T, r, P, iceMode);
+      const vi = wetBulbLab(T, r, P, true);
+      const vs = wetBulbStullLab(T, r);
+      balPts.push([r, vb]);
+      icePts.push([r, vi]);
+      stuPts.push([r, vs]);
+      yMin = Math.min(yMin, vb, vi, vs);
+      yMax = Math.max(yMax, T, vb, vi, vs);
+    }
+    yMin -= 0.4;
+    yMax += 0.4;
+    const wx = (r) => 56.0 + ((r - 5.0) / 95.0) * 474.0;
+    const wy = (v) => 222.0 - ((v - yMin) / (yMax - yMin)) * 184.0;
+    const toPoly = (pts) => pts.map(([r, v]) => `${wx(r).toFixed(1)},${wy(v).toFixed(1)}`).join(" ");
+
+    if (balCurve) balCurve.setAttribute("points", toPoly(balPts));
+    if (iceCurve) iceCurve.setAttribute("points", toPoly(icePts));
+    if (stuCurve) stuCurve.setAttribute("points", toPoly(stuPts));
+    const ay = wy(T);
+    if (airLine) {
+      airLine.setAttribute("y1", ay.toFixed(1));
+      airLine.setAttribute("y2", ay.toFixed(1));
+    }
+    if (airLabel) {
+      airLabel.setAttribute("y", Math.max(48, ay - 6).toFixed(1));
+      airLabel.textContent = `T = ${T.toFixed(1)} °C`;
+    }
+    if (ymaxEl) ymaxEl.textContent = `${yMax.toFixed(1)}°`;
+    if (yminEl) yminEl.textContent = `${yMin.toFixed(1)}°`;
+
+    const twBal = wetBulbLab(T, rh, P, activeIce);
+    const twStu = wetBulbStullLab(T, rh);
+    const td = dewPointLab(T, rh);
+    const dx = wx(rh);
+    if (rhLine) {
+      rhLine.setAttribute("x1", dx.toFixed(1));
+      rhLine.setAttribute("x2", dx.toFixed(1));
+    }
+    if (balDot) {
+      balDot.setAttribute("cx", dx.toFixed(1));
+      balDot.setAttribute("cy", wy(twBal).toFixed(1));
+    }
+    if (stuDot) {
+      stuDot.setAttribute("cx", dx.toFixed(1));
+      stuDot.setAttribute("cy", wy(twStu).toFixed(1));
+    }
+
+    setRead("temp", `${T.toFixed(1)} °C`);
+    setRead("rh", `${Math.round(rh)}%`);
+    setRead("pressure", `${Math.round(P)} hPa`);
+    setRead("balance", `${twBal.toFixed(2)} °C`);
+    setRead("stull", `${twStu.toFixed(2)} °C`);
+    const diff = twStu - twBal;
+    setRead("diff", `${diff >= 0 ? "+" : ""}${diff.toFixed(2)} °C`);
+    setRead("dew", `${td.toFixed(2)} °C`);
+
+    if (phaseBtn) {
+      phaseBtn.setAttribute("aria-pressed", String(iceMode));
+      phaseBtn.textContent = isEs
+        ? (iceMode ? "Mecha Bajo 0 °C: Hielo (volver a Líquida)" : "Cambiar Mecha Bajo 0 °C: Líquida → Hielo")
+        : (iceMode ? "Below-0 °C Wick: Frozen Ice (switch to Liquid)" : "Switch Below-0 °C Wick: Liquid → Frozen Ice");
+    }
+
+    if (statusEl) {
+      const slopeStu = rh < 100 ? wetBulbStullLab(T, rh + 1) - twStu : twStu - wetBulbStullLab(T, rh - 1);
+      let st = "pass";
+      if (activeIce && twBal > T) {
+        statusEl.textContent = isEs
+          ? `Sobre mecha congelada a ${T.toFixed(1)} °C y ${Math.round(rh)}% HR, el aire supera la saturación sobre hielo y la escarcha calienta el bulbo a ${twBal.toFixed(2)} °C.`
+          : `On a frozen ice wick at ${T.toFixed(1)} °C and ${Math.round(rh)}% RH, the air is supersaturated over ice and frost deposition warms the bulb to ${twBal.toFixed(2)} °C.`;
+        st = "warn";
+      } else if (twStu > T) {
+        statusEl.textContent = isEs
+          ? `Stull arroja ${twStu.toFixed(2)} °C, ${(twStu - T).toFixed(2)} °C arriba del aire seco (${T.toFixed(1)} °C); el balance líquido marca ${twBal.toFixed(2)} °C.`
+          : `Stull outputs ${twStu.toFixed(2)} °C, ${(twStu - T).toFixed(2)} °C warmer than the air (${T.toFixed(1)} °C); the liquid heat balance reads ${twBal.toFixed(2)} °C.`;
+        st = "warn";
+      } else if (slopeStu < 0) {
+        statusEl.textContent = isEs
+          ? `Zona invertida de Stull: subir la humedad aquí hace bajar a Stull (${twStu.toFixed(2)} °C) mientras el balance de calor sube (${twBal.toFixed(2)} °C).`
+          : `Stull inverted slope: raising humidity here lowers Stull (${twStu.toFixed(2)} °C) while the heat balance rises (${twBal.toFixed(2)} °C).`;
+        st = "warn";
+      } else {
+        statusEl.textContent = isEs
+          ? `Lectura en vivo: balance ${twBal.toFixed(2)} °C, Stull ${twStu.toFixed(2)} °C (diferencia ${diff >= 0 ? "+" : ""}${diff.toFixed(2)} °C a ${Math.round(P)} hPa).`
+          : `Live readout: heat balance ${twBal.toFixed(2)} °C, Stull ${twStu.toFixed(2)} °C (difference ${diff >= 0 ? "+" : ""}${diff.toFixed(2)} °C at ${Math.round(P)} hPa).`;
+      }
+      statusEl.setAttribute("data-state", st);
+    }
+  }
+
+  [tInput, rhInput, pInput].forEach((el) => {
+    if (el) el.addEventListener("input", render);
+  });
+  if (phaseBtn) {
+    phaseBtn.addEventListener("click", () => {
+      iceMode = !iceMode;
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
   });
-  once("[data-cs-predict]", initPredict);
   once('[data-cs-instrument="mesoscopic"]', initMesoscopic);
   once('[data-cs-instrument="epistemic"]', initEpistemic);
   once('[data-cs-instrument="tur_pores"]', initTurPores);
@@ -4158,6 +5252,13 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="impedance_bragg_sieve"]', initImpedanceBraggSieve);
   once('[data-cs-instrument="trust_provenance_dag"]', initTrustProvenanceDag);
   once('[data-cs-instrument="buckling_snap_sieve"]', initBucklingSnapSieve);
+  once('[data-cs-instrument="cooler_rows"]', initCoolerRows);
+  once('[data-cs-instrument="gps_sky"]', initGpsSky);
+  once('[data-cs-instrument="water_bands"]', initWaterBands);
+  once("[data-cs-swipe]", initSwipeMap);
+  once('[data-cs-instrument="fracture_fatigue_sieve"]', initFractureFatigueSieve);
+  once('[data-cs-instrument="capillary_kelvin_sieve"]', initCapillaryKelvinSieve);
+  once('[data-cs-instrument="wet_bulb_curves"]', initWetBulbCurves);
 }
 
 if (typeof document !== "undefined") {

@@ -49,7 +49,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - Left: the model's collapse time against mass for the chosen radius and displacement. Right: the R0 exclusion line with the Gran Sasso and XENONnT bounds and the parameter-free value on the excluded side.
 - Knockout: gravity off (G → 0), the model predicts nothing. Planted defect: the bound painted on the wrong side.
-- Predict before you reveal: how many photons the parameter-free model would have produced at Gran Sasso.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)

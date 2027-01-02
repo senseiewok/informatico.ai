@@ -17,9 +17,9 @@ A plain-text companion to the essay at https://informatico.ai/architecture/a09/ 
 3. Separate unrounded kappa = 1.4234 m^-1 (128.6 mm parabolic, 124.7 mm arc at L = 425 mm) from the page slider (1.42 m^-1 giving 128.2 mm with 240 mm cap, vent 64.5% * (kappa/1.42) in [12%, 92%], label switch below 0.45 m^-1).
 
 ## How it works, in four stages
-- Stage 1 (Orthotropic Cell-Wall Sorption): Below fiber saturation (assumed ~28% MC), this model assumes European beech swells tangentially at α_T = 0.0032 per %MC (0.32%/%MC) and longitudinally at α_L = 0.00012 per %MC (0.012%/%MC); both are assumed round constants.
-- Stage 2 (Timoshenko Adaptation, DOI 10.1364/JOSA.11.000233): Bonding passive longitudinal restraint ply 1 (h_1, E_1) to active tangential ply 2 (h_2, E_2) with Δε = (α_T − α_L)ΔMC = 0.01848 and assumed m = h_1/h_2 = 2, n = E_1/E_2 = 10.6 gives f = 0.4621 and κ = 1.4234 m⁻¹ (1.42 m⁻¹ rounded; m = n = 1 gives 4.62 m⁻¹).
-- Stage 3 (Slider Heuristic & Boundary): At L = 425 mm, unrounded κ = 1.4234 m⁻¹ gives ½ κ L² = 128.6 mm (124.7 mm arc), while the page slider scales from 1.42 m⁻¹ to 128.2 mm (240 mm cap) and scales vent area in [12%, 92%]. Not for real structures.
+- Stage 1 (Orthotropic Cell-Wall Sorption): Below fiber saturation (about 28% MC assumed), this model assumes European beech swells tangentially at α_T = 0.0032/%MC and longitudinally at α_L = 0.00012/%MC.
+- Stage 2 (Timoshenko Adaptation, DOI 10.1364/JOSA.11.000233): Bonding longitudinal restraint ply 1 (h_1, E_1) to tangential ply 2 (h_2, E_2) at ΔMC = 6.0%, h = 6.0 mm (Δε = 0.01848) with assumed m = h_1/h_2 = 2 and n = E_1/E_2 = 10.6 gives f = 0.4621 and κ = 1.4234 m⁻¹ (1.42 m⁻¹ rounded; m = n = 1 gives 4.62 m⁻¹).
+- Stage 3 (Slider Heuristic & Boundary): At L = 425 mm, unrounded κ = 1.4234 m⁻¹ gives ½ κ L² = 128.6 mm (124.7 mm arc). The page slider scales from 1.42 m⁻¹ to 128.2 mm (240 mm cap) and clamps vent area to [12%, 92%]; none may size real structures.
 - Stage 4 (Self-Shaping Mass Timber): Grönquist et al. (2019, DOI 10.1126/sciadv.aax1311) modeled self-shaping wood bilayers for curved mass timber, applied in Urbach Tower components (Wood et al. 2020).
 
 ## Reference values stated in the essay
@@ -28,8 +28,13 @@ A plain-text companion to the essay at https://informatico.ai/architecture/a09/ 
 - **Vent Opening (Illustrative)**: `64.5% Free Area (Illustrative)`
 - **Model Check**: `ACTUATION WITHOUT MOTORS (MODEL)`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/architecture/a09/verify_a09_timoshenko_hygroscopic.py
+python skills/architecture/a09/verify_a09_timoshenko_hygroscopic.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.1364/JOSA.11.000233 (Scite report: https://scite.ai/reports/10.1364/JOSA.11.000233)

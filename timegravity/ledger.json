@@ -897,6 +897,26 @@
       "note": "Real-time optimal quantum control of mechanical motion at room temperature: a silica nanosphere of 71.5 nm radius cooled near its ground state; from re-heating measurements at different background pressures, decoherence (heating) rates due to backaction, 2 pi x 18.8 kHz, and due to residual gas molecules, 2 pi x 0.6 kHz, at 9.2e-9 mbar. Read from arXiv:2012.15188v2. A measured gas-collision heating rate, not the loss of a spatial superposition."
     },
     {
+      "id": "T05-BRACCINI2026",
+      "label": "PROPOSED",
+      "doi": "10.48550/arXiv.2611.38148",
+      "year": 2026,
+      "collaboration": "Braccini, Panella, Serafini, Bose & Oppenheim (arXiv)",
+      "kind": "preprint",
+      "review_by": "2027-06-24",
+      "note": "Continuous Markovian classical gravity cannot entangle two identical plane-separated bodies unless the mass density is smeared at the scale of their separation; for spheres that smearing cuts the force to 16 % of Newton's or less; road map of force, noise and entanglement tests. Authors declare AI use. Preprint, PROPOSED at most."
+    },
+    {
+      "id": "T05-FABIANO2026",
+      "label": "PROPOSED",
+      "doi": "10.48550/arXiv.2603.26075",
+      "year": 2026,
+      "collaboration": "Fabiano, Fujita, Matsumura & Carney (arXiv)",
+      "kind": "preprint",
+      "review_by": "2027-06-24",
+      "note": "Any Galilean-invariant, time-local, on-average-Newtonian gravity that does not entangle must inject a minimum noise, about 1e-18 m/s^2/sqrt(Hz) for masses 1 mm apart. Preprint, PROPOSED at most."
+    },
+    {
       "id": "T08-PENZIAS1965",
       "label": "MEASURED",
       "doi": "10.1086/148307",

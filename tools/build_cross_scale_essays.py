@@ -11,15 +11,19 @@ import hashlib
 import html
 import json
 import math
+import re
 import struct
 import sys
 import zlib
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+from folios.essays import essay_headline, first_published, newest_first  # noqa: E402
 import build_longform_folios as B  # noqa: E402
+import standalone_checkers  # noqa: E402
 from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
 from folios.playgrounds_essays_meta import ESSAYS_PLAYGROUNDS_META  # noqa: E402
@@ -1621,6 +1625,394 @@ def generate_essay_plates() -> dict[str, str]:
     p19_bytes = _encode_png(w, h, b19)
     (PLATES_DIR / "essay19.png").write_bytes(p19_bytes)
     hashes["essay19"] = hashlib.sha256(p19_bytes).hexdigest()[:8]
+
+    # Plate 20: essay20.png (The Cooler That Got Worse as It Got Bigger; drawn from the essay's own formulas, no text)
+    from folios.essays.e20_bigger_cooler_cools_less import effectiveness as _eff20, xi_corrected as _xic20, xi_package as _xip20
+    b20 = _make_canvas(w, h, (16, 25, 38))
+    ice20, amber20, copper20, blue20 = (230, 233, 238), (232, 168, 85), (214, 110, 78), (110, 168, 214)
+    # Left: one tube through four rows, hot at the top (where it enters) and cooler at the bottom.
+    rows20 = [500.0, 390.0, 280.0, 170.0]
+    for ax20 in range(92, 500, 34):
+        _draw_line(b20, w, h, float(ax20), 72.0, float(ax20), 566.0, 1.6, blue20, 0.20)
+    for i20, ry20 in enumerate(rows20):
+        f20 = i20 / 3.0
+        col20 = tuple(int(round(c0 + (c1 - c0) * f20)) for c0, c1 in zip(blue20, copper20))
+        _draw_line(b20, w, h, 104.0, ry20, 476.0, ry20, 17.0, col20, 1.0)
+        for fx20 in range(116, 470, 17):
+            _draw_line(b20, w, h, float(fx20), ry20 - 27.0, float(fx20), ry20 + 27.0, 2.0, ice20, 0.34)
+        if i20 < 3:
+            ex20 = 476.0 if i20 % 2 == 0 else 104.0
+            sg20 = 1.0 if i20 % 2 == 0 else -1.0
+            prev20 = None
+            for ai20 in range(25):
+                th20 = -math.pi / 2 + math.pi * ai20 / 24.0
+                pt20 = (ex20 + sg20 * 40.0 * math.cos(th20), ry20 - 55.0 - 55.0 * math.sin(th20))
+                if prev20 is not None:
+                    _draw_line(b20, w, h, prev20[0], prev20[1], pt20[0], pt20[1], 17.0, col20, 1.0)
+                prev20 = pt20
+    # Right: share of the gap closed against size, corrected (light) and package (copper), R = 0.2, size 0 to 8.
+    gx0, gx1, gy0, gy1 = 640.0, 1140.0, 84.0, 556.0
+    _draw_line(b20, w, h, gx0, gy1, gx1, gy1, 2.4, ice20, 0.8)
+    _draw_line(b20, w, h, gx0, gy0, gx0, gy1, 2.4, ice20, 0.8)
+    for gd20 in range(int(gx0), int(gx1), 20):
+        _draw_line(b20, w, h, float(gd20), gy0, float(gd20 + 10), gy0, 1.6, ice20, 0.4)
+    for fn20, col20, lw20 in ((_xip20, copper20, 5.6), (_xic20, ice20, 5.6)):
+        prev20 = (gx0, gy1)
+        for si20 in range(1, 161):
+            n20 = 8.0 * si20 / 160.0
+            pt20 = (gx0 + (gx1 - gx0) * si20 / 160.0, gy1 - (gy1 - gy0) * _eff20(fn20(n20, 0.2), 0.2))
+            _draw_line(b20, w, h, prev20[0], prev20[1], pt20[0], pt20[1], lw20, col20, 1.0)
+            prev20 = pt20
+        if fn20 is _xip20:
+            _draw_disc(b20, w, h, prev20[0], prev20[1], 11.0, amber20)
+    p20_bytes = _encode_png(w, h, b20)
+    (PLATES_DIR / "essay20.png").write_bytes(p20_bytes)
+    hashes["essay20"] = hashlib.sha256(p20_bytes).hexdigest()[:8]
+
+    # Plate 21: essay21.png (The Satellite That Never Set; the GPS sky over Greenbelt at one real moment, no text)
+    from folios.essays.e21_satellite_that_never_set import goddard_sky as _sky21
+    b21 = _make_canvas(w, h, (14, 20, 34))
+    ice21, green21, copper21, blue21 = (230, 233, 238), (110, 208, 176), (232, 120, 88), (110, 142, 190)
+    now21 = _sky21()[24]
+    for cx21, old21 in ((320.0, False), (w - 320.0, True)):
+        cy21, rad21 = h / 2.0, 252.0
+        _draw_disc(b21, w, h, cx21, cy21, rad21, (24, 36, 60))
+        for ring21 in (rad21, rad21 * 2 / 3, rad21 / 3):
+            _draw_ring(b21, w, h, cx21, cy21, ring21, 3.0 if ring21 == rad21 else 1.4, blue21)
+        for az21, el21, heard21 in zip(now21[0::3], now21[1::3], now21[2::3]):
+            if el21 < 0 and not old21:
+                continue
+            far21 = rad21 * (1 - abs(el21) / 900.0)
+            px21 = cx21 + far21 * math.sin(math.radians(az21))
+            py21 = cy21 - far21 * math.cos(math.radians(az21))
+            if el21 < 0:
+                _draw_ring(b21, w, h, px21, py21, 11.0, 3.4, copper21)
+            else:
+                _draw_disc(b21, w, h, px21, py21, 11.0, green21 if heard21 else ice21)
+    p21_bytes = _encode_png(w, h, b21)
+    (PLATES_DIR / "essay21.png").write_bytes(p21_bytes)
+    hashes["essay21"] = hashlib.sha256(p21_bytes).hexdigest()[:8]
+    # Plate 22 (essay22.png) is a crop of the two real maps in the article, drawn offline from the satellite scene and kept as is.
+    p22 = PLATES_DIR / "essay22.png"
+    if p22.is_file():
+        hashes["essay22"] = hashlib.sha256(p22.read_bytes()).hexdigest()[:8]
+    # Plate 23: essay23.png (Fracture, Size Effect & Fatigue-Life Sieves — 3-zone Okabe-Ito zero-text plate)
+    b23 = _make_canvas(w, h, stone)
+    _fill_rect(b23, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b23, w, h, 618, 36, 1164, 304, vellum)
+    _fill_rect(b23, w, h, 618, 326, 1164, 594, vellum)
+    # Left Zone: Inglis-Kirsch K_t(r) = 1 + 2r vs nominal K_t = 1 + elliptical notch flow inset
+    lx0, lx1, ly0, ly1 = 76.0, 548.0, 76.0, 556.0
+    for gx in range(135, 550, 78):
+        _draw_line(b23, w, h, gx, ly0, gx, ly1, 1.0, rule, 0.55)
+    for gy in range(136, 556, 84):
+        _draw_line(b23, w, h, lx0, gy, lx1, gy, 1.0, rule, 0.55)
+    _draw_line(b23, w, h, lx0, ly1, lx1, ly1, 2.4, ink, 0.85)
+    _draw_line(b23, w, h, lx0, ly0, lx0, ly1, 2.4, ink, 0.85)
+    # Inset elliptical hole schematic: vertical major axis a = 48 perpendicular to horizontal uniaxial tension streamlines
+    ecx, ecy = 200.0, 178.0
+    for si in range(72):
+        th1 = (si / 72.0) * 2.0 * math.pi
+        th2 = ((si + 1) / 72.0) * 2.0 * math.pi
+        _draw_line(b23, w, h, ecx + 14.0 * math.cos(th1), ecy + 48.0 * math.sin(th1),
+                   ecx + 14.0 * math.cos(th2), ecy + 48.0 * math.sin(th2), 3.0, oi_vermillion, 0.90)
+    for sy_off in (-58.0, -34.0, 34.0, 58.0):
+        prev_fl = None
+        for si in range(48):
+            xf = 112.0 + (si / 47.0) * 176.0
+            dx_f = (xf - ecx) / 26.0
+            # Horizontal tension streamlines crowd tightly over the top and bottom tips (y = ecy +/- 48)
+            bump = (22.0 if sy_off < 0 else -22.0) * math.exp(-1.4 * dx_f * dx_f)
+            yf = ecy + sy_off - bump
+            if prev_fl is not None:
+                _draw_line(b23, w, h, prev_fl[0], prev_fl[1], xf, yf, 2.0, oi_blue, 0.48)
+            prev_fl = (xf, yf)
+    # Dashed nominal K_t = 1 baseline & dashed elastic ceiling K_t = 5 (for nominal 1/5)
+    def _k20x(rv: float) -> float:
+        return lx0 + (rv / 8.0) * (lx1 - lx0)
+    def _k20y(ktv: float) -> float:
+        return ly1 - (ktv / 18.0) * (ly1 - ly0)
+    for si in range(0, 60, 2):
+        xa = lx0 + (si / 60.0) * (lx1 - lx0)
+        xb = lx0 + ((si + 1) / 60.0) * (lx1 - lx0)
+        _draw_line(b23, w, h, xa, _k20y(1.0), xb, _k20y(1.0), 2.4, oi_amber, 0.85)
+        _draw_line(b23, w, h, xa, _k20y(5.0), xb, _k20y(5.0), 2.2, oi_green, 0.78)
+    # Shade overload wedge between K_t = 1 + 2r and K_t = 5 for r in [2, 8]
+    for si in range(48):
+        rv = 2.0 + (si / 47.0) * 6.0
+        px = _k20x(rv)
+        _draw_line(b23, w, h, px, _k20y(1.0 + 2.0 * rv), px, _k20y(5.0), 4.0, oi_vermillion, 0.16)
+    _draw_line(b23, w, h, _k20x(0.0), _k20y(1.0), _k20x(8.0), _k20y(17.0), 4.4, oi_blue, 0.96)
+    for rv_m, col_m in ((1.0, oi_green), (2.0, oi_amber), (4.0, oi_vermillion)):
+        mx, my = _k20x(rv_m), _k20y(1.0 + 2.0 * rv_m)
+        _draw_disc(b23, w, h, mx, my, 9.5, vellum)
+        _draw_ring(b23, w, h, mx, my, 9.5, 3.2, col_m)
+        _draw_disc(b23, w, h, mx, my, 4.2, col_m)
+
+    # Top-Right Zone: Bažant Type-2 Size Effect 1/sqrt(1 + beta) vs strength (1) & LEFM (1/sqrt(beta))
+    bx0, bx1, by0, by1 = 648.0, 1134.0, 66.0, 276.0
+    _draw_line(b23, w, h, bx0, by1, bx1, by1, 2.2, ink, 0.82)
+    _draw_line(b23, w, h, bx0, by0, bx0, by1, 2.2, ink, 0.82)
+    def _b20x(bv: float) -> float:
+        # log-like spacing over beta in [0.1, 16]
+        t_log = (math.log10(bv) - math.log10(0.1)) / (math.log10(16.0) - math.log10(0.1))
+        return bx0 + t_log * (bx1 - bx0)
+    def _b20y(sv: float) -> float:
+        return by1 - (sv / 1.12) * (by1 - by0)
+    # Naive piecewise asymptote min(1, 1/sqrt(beta)) dashed amber + shaded knockdown gap
+    prev_bz, prev_nv = None, None
+    for si in range(96):
+        bv = 0.1 * ((160.0) ** (si / 95.0))
+        s_bz = 1.0 / math.sqrt(1.0 + bv)
+        s_nv = min(1.0, 1.0 / math.sqrt(bv))
+        px = _b20x(bv)
+        py_bz = _b20y(s_bz)
+        py_nv = _b20y(s_nv)
+        if si % 2 == 0:
+            _draw_line(b23, w, h, px, py_nv, px, py_bz, 3.2, oi_amber, 0.22)
+        if prev_bz is not None:
+            if si % 3 != 0:
+                _draw_line(b23, w, h, prev_nv[0], prev_nv[1], px, py_nv, 2.6, oi_amber, 0.90)
+            _draw_line(b23, w, h, prev_bz[0], prev_bz[1], px, py_bz, 4.2, oi_blue, 0.96)
+        prev_bz, prev_nv = (px, py_bz), (px, py_nv)
+    # Crossover vertical gap at beta = 1 (1.0 -> 0.7071)
+    cx1 = _b20x(1.0)
+    _draw_line(b23, w, h, cx1, _b20y(1.0), cx1, _b20y(math.sqrt(0.5)), 3.2, oi_vermillion, 0.92)
+    for bv_m, col_m in ((0.25, oi_green), (1.0, oi_vermillion), (3.0, oi_blue), (15.0, oi_amber)):
+        mx, my = _b20x(bv_m), _b20y(1.0 / math.sqrt(1.0 + bv_m))
+        _draw_disc(b23, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b23, w, h, mx, my, 8.5, 3.0, col_m)
+        _draw_disc(b23, w, h, mx, my, 3.8, col_m)
+
+    # Bottom-Right Zone: Paris m = 4 stress cliff (1/s^4) vs naive linear (1/s) & Feddersen finite-width curve
+    px0, px1, py0, py1 = 648.0, 1134.0, 354.0, 566.0
+    _draw_line(b23, w, h, px0, py1, px1, py1, 2.2, ink, 0.82)
+    _draw_line(b23, w, h, px0, py0, px0, py1, 2.2, ink, 0.82)
+    def _p20x(sv: float) -> float:
+        return px0 + ((sv - 1.0) / 1.1) * (px1 - px0)
+    def _p20y(lv: float) -> float:
+        return py1 - (lv / 1.08) * (py1 - py0)
+    # 50% life floor horizontal dashed line
+    for si in range(0, 52, 2):
+        xa = px0 + (si / 52.0) * (px1 - px0)
+        xb = px0 + ((si + 1) / 52.0) * (px1 - px0)
+        _draw_line(b23, w, h, xa, _p20y(0.5), xb, _p20y(0.5), 2.0, ink, 0.45)
+    prev_m4, prev_lin, prev_fed = None, None, None
+    fed_scale = 8.05935 / 9.0
+    for si in range(96):
+        sv = 1.0 + (si / 95.0) * 1.10
+        l_m4 = 1.0 / (sv ** 4)
+        l_fed = fed_scale / (sv ** 4)
+        l_lin = 1.0 / sv
+        px = _p20x(sv)
+        py_m4, py_fed, py_lin = _p20y(l_m4), _p20y(l_fed), _p20y(l_lin)
+        if si % 2 == 0:
+            _draw_line(b23, w, h, px, py_lin, px, py_m4, 3.0, oi_vermillion, 0.18)
+        if prev_m4 is not None:
+            if si % 3 != 0:
+                _draw_line(b23, w, h, prev_lin[0], prev_lin[1], px, py_lin, 2.4, oi_amber, 0.88)
+            _draw_line(b23, w, h, prev_fed[0], prev_fed[1], px, py_fed, 3.0, oi_green, 0.88)
+            _draw_line(b23, w, h, prev_m4[0], prev_m4[1], px, py_m4, 4.2, oi_vermillion, 0.96)
+        prev_m4, prev_lin, prev_fed = (px, py_m4), (px, py_lin), (px, py_fed)
+    # Mark s = 1.25 vertical cliff (80% linear vs 40.96% m=4)
+    sx125 = _p20x(1.25)
+    _draw_line(b23, w, h, sx125, _p20y(0.80), sx125, _p20y(256.0 / 625.0), 3.2, oi_vermillion, 0.95)
+    for sv_m, lv_m, col_m in ((1.0, 1.0, oi_green), (1.25, 256.0 / 625.0, oi_vermillion), (2.0, 1.0 / 16.0, oi_blue)):
+        mx, my = _p20x(sv_m), _p20y(lv_m)
+        _draw_disc(b23, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b23, w, h, mx, my, 8.5, 3.0, col_m)
+        _draw_disc(b23, w, h, mx, my, 3.8, col_m)
+
+    p23_bytes = _encode_png(w, h, b23)
+    (PLATES_DIR / "essay23.png").write_bytes(p23_bytes)
+    hashes["essay23"] = hashlib.sha256(p23_bytes).hexdigest()[:8]
+
+    # Plate 24: essay24.png (Capillary Pressure, Washburn Crossover & Kelvin Hysteresis — 3-zone Okabe-Ito zero-text plate)
+    from folios.essays.e24_capillary_wicking_kelvin_hysteresis_sieve import (
+        find_wide_narrow_crossover as _cross24,
+        solve_washburn_gravity_u as _u24,
+    )
+    b24 = _make_canvas(w, h, stone)
+    _fill_rect(b24, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b24, w, h, 618, 36, 1164, 304, vellum)
+    _fill_rect(b24, w, h, 618, 326, 1164, 594, vellum)
+    # Left Zone: Wide (rho_w = 1, blue) vs. Quarter-Radius (rho_n = 1/4, green) gravity-restrained race on log10(t_tilde) in [-1.5, 2.35]
+    # Plus two-tube glass capillary inset at upper-left showing wide low meniscus vs. narrow high meniscus
+    lx0, lx1, ly0, ly1 = 76.0, 548.0, 76.0, 556.0
+    for gx in range(135, 550, 78):
+        _draw_line(b24, w, h, gx, ly0, gx, ly1, 1.0, rule, 0.55)
+    for gy in range(136, 556, 84):
+        _draw_line(b24, w, h, lx0, gy, lx1, gy, 1.0, rule, 0.55)
+    _draw_line(b24, w, h, lx0, ly1, lx1, ly1, 2.4, ink, 0.85)
+    _draw_line(b24, w, h, lx0, ly0, lx0, ly1, 2.4, ink, 0.85)
+    # Tube inset (top-left of Left Zone): water reservoir + wide tube (low climb) + narrow tube (4x high climb)
+    _fill_rect(b24, w, h, 100, 224, 240, 260, oi_blue, 0.24)
+    _draw_line(b24, w, h, 100.0, 224.0, 240.0, 224.0, 2.2, oi_blue, 0.85)
+    # Wide tube walls & water column
+    _fill_rect(b24, w, h, 118, 190, 158, 224, oi_blue, 0.42)
+    _draw_line(b24, w, h, 118.0, 96.0, 118.0, 244.0, 2.4, ink, 0.78)
+    _draw_line(b24, w, h, 158.0, 96.0, 158.0, 244.0, 2.4, ink, 0.78)
+    # Concave meniscus arc in wide tube
+    for si in range(16):
+        u1 = si / 16.0
+        u2 = (si + 1) / 16.0
+        x1m = 118.0 + u1 * 40.0
+        x2m = 118.0 + u2 * 40.0
+        y1m = 190.0 + 7.0 * math.sin(math.pi * u1)
+        y2m = 190.0 + 7.0 * math.sin(math.pi * u2)
+        _draw_line(b24, w, h, x1m, y1m, x2m, y2m, 2.8, oi_blue, 0.95)
+    # Narrow tube walls & 4x higher water column
+    _fill_rect(b24, w, h, 194, 114, 208, 224, oi_green, 0.48)
+    _draw_line(b24, w, h, 194.0, 96.0, 194.0, 244.0, 2.4, ink, 0.78)
+    _draw_line(b24, w, h, 208.0, 96.0, 208.0, 244.0, 2.4, ink, 0.78)
+    _draw_line(b24, w, h, 194.0, 114.0, 208.0, 114.0, 3.0, oi_green, 0.95)
+
+    def _c24_tx(tv: float) -> float:
+        lt = (math.log10(tv) - (-1.5)) / (2.35 - (-1.5))
+        return lx0 + max(0.0, min(1.0, lt)) * (lx1 - lx0)
+
+    def _c24_hy(hv: float) -> float:
+        return ly1 - (hv / 4.25) * (ly1 - ly0)
+
+    # Dashed h_eq ceilings at h = 1.0 (wide) and h = 4.0 (narrow)
+    for si in range(0, 60, 2):
+        xa = lx0 + (si / 60.0) * (lx1 - lx0)
+        xb = lx0 + ((si + 1) / 60.0) * (lx1 - lx0)
+        _draw_line(b24, w, h, xa, _c24_hy(1.0), xb, _c24_hy(1.0), 1.8, oi_blue, 0.45)
+        _draw_line(b24, w, h, xa, _c24_hy(4.0), xb, _c24_hy(4.0), 1.8, oi_green, 0.45)
+    prev_w24, prev_n24 = None, None
+    for si in range(120):
+        lt = -1.5 + (si / 119.0) * 3.85
+        tv = 10.0 ** lt
+        hw = _u24(tv)
+        hn = 4.0 * _u24(tv / 64.0)
+        px = _c24_tx(tv)
+        pyw, pyn = _c24_hy(hw), _c24_hy(hn)
+        if si % 2 == 0:
+            col_sh = oi_blue if hw > hn else oi_green
+            _draw_line(b24, w, h, px, pyw, px, pyn, 3.0, col_sh, 0.14)
+        if prev_w24 is not None:
+            _draw_line(b24, w, h, prev_w24[0], prev_w24[1], px, pyw, 4.2, oi_blue, 0.96)
+            _draw_line(b24, w, h, prev_n24[0], prev_n24[1], px, pyn, 4.2, oi_green, 0.96)
+        prev_w24, prev_n24 = (px, pyw), (px, pyn)
+    cr24 = _cross24(0.25)
+    cx24, cy24 = _c24_tx(cr24["t_cross"]), _c24_hy(cr24["h_cross"])
+    _draw_line(b24, w, h, cx24, ly0 + 24.0, cx24, ly1, 2.2, oi_vermillion, 0.65)
+    _draw_disc(b24, w, h, cx24, cy24, 10.0, vellum)
+    _draw_ring(b24, w, h, cx24, cy24, 10.0, 3.4, oi_vermillion)
+    _draw_disc(b24, w, h, cx24, cy24, 4.4, oi_vermillion)
+
+    # Top-Right Zone: Opposing Pull (1/rho_r, vermillion, clipped at 4.5) vs. Early Speed (sqrt(rho_r), blue) crossing at (1, 1)
+    tx0, tx1, ty0, ty1 = 648.0, 1134.0, 66.0, 276.0
+    _draw_line(b24, w, h, tx0, ty1, tx1, ty1, 2.2, ink, 0.82)
+    _draw_line(b24, w, h, tx0, ty0, tx0, ty1, 2.2, ink, 0.82)
+    def _t24x(rv: float) -> float:
+        return tx0 + ((rv - 0.22) / (1.50 - 0.22)) * (tx1 - tx0)
+    def _t24y(yv: float) -> float:
+        return ty1 - (min(4.5, yv) / 4.5) * (ty1 - ty0)
+    prev_p24, prev_s24 = None, None
+    for si in range(96):
+        rv = 0.23 + (si / 95.0) * 1.27
+        pv = min(4.5, 1.0 / rv)
+        sv = math.sqrt(rv)
+        px = _t24x(rv)
+        pyp, pys = _t24y(pv), _t24y(sv)
+        if si % 2 == 0 and rv < 1.0:
+            _draw_line(b24, w, h, px, pyp, px, pys, 3.0, oi_vermillion, 0.14)
+        if prev_p24 is not None:
+            _draw_line(b24, w, h, prev_p24[0], prev_p24[1], px, pyp, 4.0, oi_vermillion, 0.96)
+            _draw_line(b24, w, h, prev_s24[0], prev_s24[1], px, pys, 4.0, oi_blue, 0.96)
+        prev_p24, prev_s24 = (px, pyp), (px, pys)
+    # Vertical spread at rho_r = 0.25 (pull 4.0 vs speed 0.5) and crossing dot at (1.0, 1.0)
+    qx24 = _t24x(0.25)
+    _draw_line(b24, w, h, qx24, _t24y(4.0), qx24, _t24y(0.5), 3.0, oi_amber, 0.92)
+    for rv_m, yv_m, col_m in ((0.25, 4.0, oi_vermillion), (0.25, 0.5, oi_blue), (1.0, 1.0, oi_green)):
+        mx, my = _t24x(rv_m), _t24y(yv_m)
+        _draw_disc(b24, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b24, w, h, mx, my, 8.5, 3.0, col_m)
+        _draw_disc(b24, w, h, mx, my, 3.8, col_m)
+
+    # Bottom-Right Zone: Cohan Hysteresis RH_evap = RH_cond^2 (blue) vs reversible RH_evap = RH_cond (amber dashed)
+    hx0, hx1, hy0, hy1 = 648.0, 1134.0, 354.0, 566.0
+    _draw_line(b24, w, h, hx0, hy1, hx1, hy1, 2.2, ink, 0.82)
+    _draw_line(b24, w, h, hx0, hy0, hx0, hy1, 2.2, ink, 0.82)
+    def _h24x(xv: float) -> float:
+        return hx0 + xv * (hx1 - hx0)
+    def _h24y(yv: float) -> float:
+        return hy1 - yv * (hy1 - hy0)
+    prev_ev, prev_rv = None, None
+    for si in range(96):
+        xv = si / 95.0
+        px = _h24x(xv)
+        py_rv = _h24y(xv)
+        py_ev = _h24y(xv * xv)
+        if si % 2 == 0 and 0.05 < xv < 0.98:
+            _draw_line(b24, w, h, px, py_rv, px, py_ev, 3.2, oi_blue, 0.16)
+        if prev_ev is not None:
+            if si % 3 != 0:
+                _draw_line(b24, w, h, prev_rv[0], prev_rv[1], px, py_rv, 2.6, oi_amber, 0.90)
+            _draw_line(b24, w, h, prev_ev[0], prev_ev[1], px, py_ev, 4.2, oi_blue, 0.96)
+        prev_ev, prev_rv = (px, py_ev), (px, py_rv)
+    # Maximum hysteresis gap bar at x = 0.5 (from 0.50 down to 0.25) and 80% -> 64% benchmark
+    _draw_line(b24, w, h, _h24x(0.50), _h24y(0.50), _h24x(0.50), _h24y(0.25), 3.6, oi_vermillion, 0.95)
+    _draw_line(b24, w, h, _h24x(0.80), _h24y(0.80), _h24x(0.80), _h24y(0.64), 3.0, oi_green, 0.90)
+    for xv_m, yv_m, col_m in ((0.50, 0.25, oi_vermillion), (0.50, 0.50, oi_amber), (0.80, 0.64, oi_green)):
+        mx, my = _h24x(xv_m), _h24y(yv_m)
+        _draw_disc(b24, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b24, w, h, mx, my, 8.5, 3.0, col_m)
+        _draw_disc(b24, w, h, mx, my, 3.8, col_m)
+
+    p24_bytes = _encode_png(w, h, b24)
+    (PLATES_DIR / "essay24.png").write_bytes(p24_bytes)
+    hashes["essay24"] = hashlib.sha256(p24_bytes).hexdigest()[:8]
+
+    # Plate 25: essay25.png (The Formula Where Humid Air Cools a Wet Cloth; drawn from ES.25 equations at -10 C, zero text)
+    from folios.essays.e25_humid_air_cools_wet_cloth import (
+        wet_bulb as _wb25,
+        wet_bulb_ice as _wbi25,
+        wet_bulb_stull as _wbs25,
+    )
+    b25 = _make_canvas(w, h, (16, 25, 38))
+    ice25, copper25, teal25, slate25, amber25 = (232, 236, 241), (218, 112, 78), (94, 198, 174), (118, 146, 178), (236, 176, 84)
+    # Left panel: stylized thermometer bulb with mist droplets & evaporation waves (pure geometry)
+    bx25, by25 = 248.0, 420.0
+    _draw_line(b25, w, h, bx25, 118.0, bx25, by25, 22.0, (44, 62, 86), 1.0)
+    _draw_line(b25, w, h, bx25, 210.0, bx25, by25, 10.0, teal25, 1.0)
+    _draw_disc(b25, w, h, bx25, by25, 42.0, (44, 62, 86), 1.0)
+    _draw_disc(b25, w, h, bx25, by25, 30.0, teal25, 1.0)
+    _draw_ring(b25, w, h, bx25, by25, 56.0, 4.0, ice25, 0.72)
+    for ring_r in (78.0, 106.0, 134.0):
+        _draw_ring(b25, w, h, bx25, by25, ring_r, 2.0, slate25, 0.34)
+    # Right panel: Tw(RH) at T = -10 C, P = 1013.25 hPa, RH 5%..100%, Tw in [-13.5..-9.4 C]
+    px0, px1, py0, py1 = 500.0, 1136.0, 88.0, 548.0
+    def _p25x(rh_v: float) -> float:
+        return px0 + ((rh_v - 5.0) / 95.0) * (px1 - px0)
+    def _p25y(tw_v: float) -> float:
+        return py1 - ((tw_v - (-13.5)) / 4.1) * (py1 - py0)
+    # Shaded band where Stull slides downwards (14% to 46% RH)
+    _fill_rect(b25, w, h, int(_p25x(14.0)), int(py0), int(_p25x(46.0)), int(py1), copper25, 0.14)
+    _draw_line(b25, w, h, px0, py1, px1, py1, 2.4, ice25, 0.85)
+    _draw_line(b25, w, h, px0, py0, px0, py1, 2.4, ice25, 0.85)
+    # Dashed T = -10 C air-temperature ceiling
+    y_air25 = _p25y(-10.0)
+    for dx25 in range(int(px0), int(px1), 22):
+        _draw_line(b25, w, h, float(dx25), y_air25, float(min(dx25 + 11, int(px1))), y_air25, 2.0, slate25, 0.65)
+    # Curves: ice-bulb (amber thin), Stull (copper), liquid enthalpy balance (ice/light)
+    for fn25, col25, lw25 in ((_wbi25, amber25, 2.8), (_wbs25, copper25, 5.4), (_wb25, ice25, 5.4)):
+        prev25 = None
+        for i25 in range(191):
+            rh_v = 5.0 + 95.0 * i25 / 190.0
+            pt25 = (_p25x(rh_v), _p25y(fn25(-10.0, rh_v)))
+            if prev25 is not None:
+                _draw_line(b25, w, h, prev25[0], prev25[1], pt25[0], pt25[1], lw25, col25, 1.0)
+            prev25 = pt25
+    # Highlight markers at Stull local peak (14%) and trough (46%)
+    for rh_m in (14.0, 46.0):
+        _draw_disc(b25, w, h, _p25x(rh_m), _p25y(_wbs25(-10.0, rh_m)), 10.0, amber25, 1.0)
+        _draw_disc(b25, w, h, _p25x(rh_m), _p25y(_wb25(-10.0, rh_m)), 9.0, teal25, 1.0)
+    p25_bytes = _encode_png(w, h, b25)
+    (PLATES_DIR / "essay25.png").write_bytes(p25_bytes)
+    hashes["essay25"] = hashlib.sha256(p25_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -1632,26 +2024,6 @@ def plate_hash(plate_slug: str) -> str:
 # ---------------------------------------------------------------------------
 # Interactive SVG Instruments for ES.01, ES.02, ES.03
 # ---------------------------------------------------------------------------
-
-def render_predict_box(essay: dict, is_es: bool = False) -> str:
-    pred = essay["predict"]
-    btns = []
-    for ch in pred["choices"]:
-        btns.append(
-            f'          <button type="button" class="tp-cta" data-choice="{a(ch["id"])}" aria-pressed="false" '
-            f'data-en="{a(ch["en"])}" data-es="{a(ch["es"])}">{t(ch["en"])}</button>'
-        )
-    btns_html = "\n".join(btns)
-    aria_pred = "Predice antes de revelar" if is_es else "Predict before reveal"
-    return f"""    <section class="tp-essay-predict" data-cs-predict data-answer="{a(pred['answer'])}" data-explain-en="{a(pred['explain_en'])}" data-explain-es="{a(pred['explain_es'])}" aria-label="{aria_pred}">
-      <p class="tp-kicker" data-en="Predict Before You Reveal · Active Intuition Check" data-es="Predice Antes de Revelar · Prueba de Intuición">Predict Before You Reveal · Active Intuition Check</p>
-      {bi("p", pred["question_en"], pred["question_es"], "tp-essay-predict-q")}
-      <div class="tp-essay-predict-btns">
-{btns_html}
-      </div>
-      <p class="tp-essay-predict-verdict" data-cs-verdict hidden role="status"></p>
-    </section>"""
-
 
 def render_instrument(essay: dict, is_es: bool = False) -> str:
     kind = _instrument_kind(essay)
@@ -3044,49 +3416,468 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
 
+    if kind == "fracture_fatigue_sieve":
+        svg_aria_en = (
+            "Three-zone fracture mechanics observatory showing Inglis elliptical stress concentration, "
+            "Bažant Type-2 size effect crossover at D equals D0, and Paris m equals 4 fatigue life with Feddersen finite-width shift"
+        )
+        svg_aria_es = (
+            "Observatorio de fractura de tres zonas mostrando concentración de Inglis, "
+            "efecto de escala Tipo 2 de Bažant en D igual a D0 y vida de fatiga de Paris m igual a 4 con ajuste de Feddersen"
+        )
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+
+        # Zone 1: Inglis K_t(r) = 1 + 2r over r in [0.5, 8.0], K_t in [0, 18]
+        kt_pts = []
+        for idx_k in range(31):
+            rv = 0.5 + (idx_k / 30.0) * 7.5
+            kx = 32.0 + ((rv - 0.5) / 7.5) * 228.0
+            ky = 250.0 - ((1.0 + 2.0 * rv) / 18.0) * 202.0
+            kt_pts.append(f"{kx:.1f},{ky:.1f}")
+        kt_poly = " ".join(kt_pts)
+        # Default r = 4.0 -> K_t = 9.0
+        kt_dot_x = 32.0 + ((4.0 - 0.5) / 7.5) * 228.0
+        kt_dot_y = 250.0 - (9.0 / 18.0) * 202.0
+
+        # Zone 2: Bažant Type-2 sigma_N/f_0 = 1/sqrt(1 + beta) over log10(beta) in [-1, log10(16)] (beta in [0.1, 16.0])
+        bz_pts, nv_pts = [], []
+        for idx_b in range(49):
+            bv = 0.1 * ((160.0) ** (idx_b / 48.0))
+            bx = 304.0 + (idx_b / 48.0) * 232.0
+            s_bz = 1.0 / math.sqrt(1.0 + bv)
+            s_nv = min(1.0, 1.0 / math.sqrt(bv))
+            bz_pts.append(f"{bx:.1f},{128.0 - s_bz * 82.0:.1f}")
+            nv_pts.append(f"{bx:.1f},{128.0 - s_nv * 82.0:.1f}")
+        bz_poly = " ".join(bz_pts)
+        nv_poly = " ".join(nv_pts)
+        # Default beta = 1.0 -> log10(1) = 0 -> frac = 1 / log10(160)
+        bz_frac1 = (0.0 - (-1.0)) / (math.log10(16.0) - (-1.0))
+        bz_dot_x = 304.0 + bz_frac1 * 232.0
+        bz_dot_y = 128.0 - math.sqrt(0.5) * 82.0
+
+        # Zone 3: Paris m = 4 relative life 1/s^4 vs naive 1/s over s in [0.80, 2.00], life in [0, 1.20]
+        p4_pts, pl_pts = [], []
+        for idx_p in range(49):
+            sv = 0.80 + (idx_p / 48.0) * 1.20
+            px = 304.0 + ((sv - 0.80) / 1.20) * 232.0
+            l4 = min(1.20, 1.0 / (sv ** 4))
+            ll = min(1.20, 1.0 / sv)
+            p4_pts.append(f"{px:.1f},{276.0 - (l4 / 1.20) * 88.0:.1f}")
+            pl_pts.append(f"{px:.1f},{276.0 - (ll / 1.20) * 88.0:.1f}")
+        p4_poly = " ".join(p4_pts)
+        pl_poly = " ".join(pl_pts)
+        # Default s = 1.25 -> 1/s^4 = 256/625 = 0.4096
+        p_dot_x = 304.0 + ((1.25 - 0.80) / 1.20) * 232.0
+        p_dot_y = 276.0 - ((256.0 / 625.0) / 1.20) * 88.0
+
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="fracture_fatigue_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Fracture, Size Effect &amp; Fatigue Observatory · ES.23" data-es="Observatorio Interactivo de Fractura, Escala y Fatiga · ES.23">Interactive Fracture, Size Effect &amp; Fatigue Observatory · ES.23</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Inglis Stress Concentration, Bažant Type-2 Crossover &amp; Paris m = 4 Fatigue Cliff" data-es="Concentración de Inglis, Cruce Tipo 2 de Bažant y Precipicio de Fatiga Paris m = 4">Inglis Stress Concentration, Bažant Type-2 Crossover &amp; Paris m = 4 Fatigue Cliff</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="1 · Inglis Uniaxial K_t(r) = 1 + 2r" data-es="1 · Inglis Uniaxial K_t(r) = 1 + 2r">1 · Inglis Uniaxial K_t(r) = 1 + 2r</text>
+          <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="193.9" x2="260" y2="193.9" stroke="var(--tp-verdigris)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="32" y1="238.8" x2="260" y2="238.8" stroke="var(--tp-sienna)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline data-ff-kt-curve points="{kt_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <circle data-ff-kt-dot cx="{kt_dot_x:.1f}" cy="{kt_dot_y:.1f}" r="5.6" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.6"/>
+          <text data-cs-read="kt_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="K_t = 9.00 · σ_max/σ_u = 1.80 (r = 4.0)" data-es="K_t = 9.00 · σ_max/σ_u = 1.80 (r = 4.0)">K_t = 9.00 · σ_max/σ_u = 1.80 (r = 4.0)</text>
+
+          <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="2 · Bažant Type-2 σ_N / f₀ (β = D/D₀)" data-es="2 · Bažant Tipo 2 σ_N / f₀ (β = D/D₀)">2 · Bažant Type-2 σ_N / f₀ (β = D/D₀)</text>
+          <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <line x1="304" y1="62.4" x2="536" y2="62.4" stroke="var(--tp-verdigris)" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <polyline points="{nv_poly}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polyline points="{bz_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>
+          <circle data-ff-bz-dot cx="{bz_dot_x:.1f}" cy="{bz_dot_y:.1f}" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="bz_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="σ_N/f₀ = 0.7071 (β = 1.00 · −29.3% vs min)" data-es="σ_N/f₀ = 0.7071 (β = 1.00 · −29.3% vs min)">σ_N/f₀ = 0.7071 (β = 1.00 · −29.3% vs min)</text>
+
+          <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="3 · Paris m = 4 Life &amp; Feddersen (2a_c/W)" data-es="3 · Vida Paris m = 4 y Feddersen (2a_c/W)">3 · Paris m = 4 Life &amp; Feddersen (2a_c/W)</text>
+          <line x1="304" y1="239.3" x2="536" y2="239.3" stroke="var(--tp-verdigris)" stroke-width="1.1" stroke-dasharray="3 3"/>
+          <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <polyline points="{pl_poly}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polyline data-ff-paris-curve points="{p4_poly}" fill="none" stroke="var(--tp-minium)" stroke-width="2.6"/>
+          <circle data-ff-paris-dot cx="{p_dot_x:.1f}" cy="{p_dot_y:.1f}" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="paris_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="Life = 40.96% (s = 1.25 · 2a_c/W = 0.00)" data-es="Vida = 40.96% (s = 1.25 · 2a_c/W = 0.00)">Life = 40.96% (s = 1.25 · 2a_c/W = 0.00)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Notch aspect ratio r = a/b (nominal load σ_nom/σ_u = 0.20)" data-es="Razón de muesca r = a/b (carga nominal σ_nom/σ_u = 0.20)">Notch aspect ratio r = a/b (nominal load σ_nom/σ_u = 0.20)</span>
+            <strong data-cs-read="notch_r" data-en="4.0 (4:1 notch)" data-es="4.0 (muesca 4:1)">4.0 (4:1 notch)</strong>
+            <input type="range" min="0.5" max="8.0" step="0.5" value="4.0" data-cs-input="notch_r">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Specimen size ratio β = D / D₀ (0.25 to 15.0)" data-es="Razón de tamaño β = D / D₀ (0.25 a 15.0)">Specimen size ratio β = D / D₀ (0.25 to 15.0)</span>
+            <strong data-cs-read="size_beta" data-en="1.00 (crossover)" data-es="1.00 (cruce)">1.00 (crossover)</strong>
+            <input type="range" min="0.25" max="15.00" step="0.25" value="1.00" data-cs-input="size_beta">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Cyclic stress scale s = Δσ / Δσ₀ (Paris m = 4)" data-es="Escala de esfuerzo cíclico s = Δσ / Δσ₀ (Paris m = 4)">Cyclic stress scale s = Δσ / Δσ₀ (Paris m = 4)</span>
+            <strong data-cs-read="paris_s" data-en="1.25 (+25% load)" data-es="1.25 (+25% carga)">1.25 (+25% load)</strong>
+            <input type="range" min="0.80" max="2.00" step="0.05" value="1.25" data-cs-input="paris_s">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Panel finite-width ratio u_max = 2a_c / W (≤ 0.70)" data-es="Razón de ancho finito u_max = 2a_c / W (≤ 0.70)">Panel finite-width ratio u_max = 2a_c / W (≤ 0.70)</span>
+            <strong data-cs-read="fed_u" data-en="0.00 (infinite plate)" data-es="0.00 (placa infinita)">0.00 (infinite plate)</strong>
+            <input type="range" min="0.00" max="0.70" step="0.10" value="0.00" data-cs-input="fed_u">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Gate 1 (σ_max/σ_u ≤ 1.00):" data-es="Compuerta 1 (σ_max/σ_u ≤ 1.00):">Gate 1 (σ_max/σ_u ≤ 1.00):</span> <strong data-cs-read="kt_gate" data-en="1.80 &gt; 1.00 (FAIL · K_t = 9.0)" data-es="1.80 &gt; 1.00 (FALLA · K_t = 9.0)">1.80 &gt; 1.00 (FAIL · K_t = 9.0)</strong></div>
+            <div><span data-en="Gate 2 (σ_N/f₀ ≥ 0.80):" data-es="Compuerta 2 (σ_N/f₀ ≥ 0.80):">Gate 2 (σ_N/f₀ ≥ 0.80):</span> <strong data-cs-read="bz_gate" data-en="0.7071 &lt; 0.80 (FAIL · naive 1.0000)" data-es="0.7071 &lt; 0.80 (FALLA · ingenua 1.0000)">0.7071 &lt; 0.80 (FAIL · naive 1.0000)</strong></div>
+            <div><span data-en="Gate 3 (Life ≥ 50%):" data-es="Compuerta 3 (Vida ≥ 50%):">Gate 3 (Life ≥ 50%):</span> <strong data-cs-read="paris_gate" data-en="40.96% &lt; 50% (FAIL · N_f = 3.69)" data-es="40.96% &lt; 50% (FALLA · N_f = 3.69)">40.96% &lt; 50% (FAIL · N_f = 3.69)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Nominal / Piecewise / Linear Planted Defect" data-es="Alternar Defecto Nominal / Lineal Ingenuo">Toggle Nominal / Piecewise / Linear Planted Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
+    if kind == "wet_bulb_curves":
+        from folios.essays.e25_humid_air_cools_wet_cloth import wet_bulb as _wb_i, wet_bulb_ice as _wbi_i, wet_bulb_stull as _wbs_i
+        svg_aria_en = "Wet-bulb temperature versus relative humidity: heat balance (liquid or ice wick) compared against Stull (2011) and the air-temperature ceiling"
+        svg_aria_es = "Temperatura de bulbo húmedo frente a la humedad relativa: balance de calor (mecha líquida o hielo) comparado con Stull (2011) y el techo de temperatura del aire"
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+        t0, rh0, p0 = -10.0, 30.0, 1013.25
+        y_min, y_max = -13.5, -9.2
+        def _wx(rv: float) -> float:
+            return 56.0 + ((rv - 5.0) / 95.0) * 474.0
+        def _wy(tv: float) -> float:
+            return 222.0 - ((tv - y_min) / (y_max - y_min)) * 184.0
+        rh_pts = list(range(5, 100, 2)) + [100]
+        bal_pts = " ".join(f"{_wx(rv):.1f},{_wy(_wb_i(t0, rv, p0)):.1f}" for rv in rh_pts)
+        ice_pts = " ".join(f"{_wx(rv):.1f},{_wy(_wbi_i(t0, rv, p0)):.1f}" for rv in rh_pts)
+        stu_pts = " ".join(f"{_wx(rv):.1f},{_wy(_wbs_i(t0, rv, p0)):.1f}" for rv in rh_pts)
+        dx0 = _wx(rh0)
+        by0 = _wy(_wb_i(t0, rh0, p0))
+        sy0 = _wy(_wbs_i(t0, rh0, p0))
+        ay0 = _wy(t0)
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="wet_bulb_curves" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        {bi("p", "Interactive Psychrometric Observatory · ES.25", "Observatorio Psicrométrico Interactivo · ES.25", "tp-kicker")}
+        {bi("h2", "Heat Balance vs. Stull Across Temperature, Humidity, Pressure & Wick Phase", "Balance de Calor frente a Stull Según Temperatura, Humedad, Presión y Fase de la Mecha", "tp-h2", 'id="inst-heading"')}
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 270" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="6" y="6" width="548" height="258" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <line x1="56" y1="222" x2="530" y2="222" stroke="var(--tp-ink)" stroke-width="1.4"/>
+          <line x1="56" y1="38" x2="56" y2="222" stroke="var(--tp-ink)" stroke-width="1.4"/>
+          <line data-wb-air-line x1="56" y1="{ay0:.1f}" x2="530" y2="{ay0:.1f}" stroke="var(--tp-slate)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text data-wb-air-label x="64" y="{ay0 - 6:.1f}" fill="var(--tp-slate)" font-size="10" font-family="monospace">T = -10.0 °C</text>
+          <text data-wb-ymax x="50" y="42" text-anchor="end" fill="var(--tp-ink)" font-size="10" font-family="monospace">-9.2°</text>
+          <text data-wb-ymin x="50" y="224" text-anchor="end" fill="var(--tp-ink)" font-size="10" font-family="monospace">-13.5°</text>
+          <text x="56" y="238" fill="var(--tp-ink)" font-size="10" font-family="monospace">5% RH</text>
+          <text x="293" y="238" text-anchor="middle" fill="var(--tp-ink)" font-size="10" font-family="monospace">50% RH</text>
+          <text x="530" y="238" text-anchor="end" fill="var(--tp-ink)" font-size="10" font-family="monospace">100% RH</text>
+          <polyline data-wb-ice-curve points="{ice_pts}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polyline data-wb-stull-curve points="{stu_pts}" fill="none" stroke="var(--tp-minium)" stroke-width="2.6"/>
+          <polyline data-wb-bal-curve points="{bal_pts}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <line data-wb-rh-line x1="{dx0:.1f}" y1="38" x2="{dx0:.1f}" y2="222" stroke="var(--tp-rule)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle data-wb-stull-dot cx="{dx0:.1f}" cy="{sy0:.1f}" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <circle data-wb-bal-dot cx="{dx0:.1f}" cy="{by0:.1f}" r="5.6" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="wb_legend" x="56" y="256" fill="var(--tp-ink)" font-size="10" font-family="monospace" data-en="Blue: Heat balance · Red: Stull (2011) · Dashed amber: Frozen ice wick (&lt;0 °C)" data-es="Azul: Balance de calor · Rojo: Stull (2011) · Ámbar punteada: Mecha congelada (&lt;0 °C)">Blue: Heat balance · Red: Stull (2011) · Dashed amber: Frozen ice wick (&lt;0 °C)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            {bi("span", "Air temperature T (-20 to 50 °C)", "Temperatura del aire T (-20 a 50 °C)")}
+            <strong data-cs-read="temp">-10.0 °C</strong>
+            <input type="range" min="-20" max="50" step="1" value="-10" data-cs-input="temp">
+          </label>
+          <label class="tp-essay-ctrl">
+            {bi("span", "Relative humidity RH (5 to 100%)", "Humedad relativa RH (5 a 100%)")}
+            <strong data-cs-read="rh">30%</strong>
+            <input type="range" min="5" max="100" step="1" value="30" data-cs-input="rh">
+          </label>
+          <label class="tp-essay-ctrl">
+            {bi("span", "Station pressure P (650 to 1050 hPa)", "Presión de estación P (650 a 1050 hPa)")}
+            <strong data-cs-read="pressure">1013 hPa</strong>
+            <input type="range" min="650" max="1050" step="5" value="1013" data-cs-input="pressure">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div>{bi("span", "Heat balance (active wick):", "Balance de calor (mecha activa):")} <strong data-cs-read="balance">-12.35 °C</strong></div>
+            <div>{bi("span", "Stull (2011) formula:", "Fórmula de Stull (2011):")} <strong data-cs-read="stull">-11.86 °C</strong></div>
+            <div>{bi("span", "Difference (Stull − balance):", "Diferencia (Stull − balance):")} <strong data-cs-read="diff">+0.49 °C</strong></div>
+            <div>{bi("span", "Dew point (liquid):", "Punto de rocío (líquido):")} <strong data-cs-read="dew">-24.21 °C</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-wb-phase aria-pressed="false" data-en="Switch Below-0 °C Wick: Liquid → Frozen Ice" data-es="Cambiar Mecha Bajo 0 °C: Líquida → Hielo">Switch Below-0 °C Wick: Liquid → Frozen Ice</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
+    if kind == "capillary_kelvin_sieve":
+        from folios.essays.e24_capillary_wicking_kelvin_hysteresis_sieve import (
+            find_wide_narrow_crossover as _cross24i,
+            solve_washburn_gravity_u as _u24i,
+        )
+        svg_aria_en = (
+            "Three-zone capillarity observatory: wide versus narrow gravity-restrained capillary rise crossover, "
+            "opposing Young-Laplace pull versus Lucas-Washburn early wicking speed, and Cohan squared condensation hysteresis"
+        )
+        svg_aria_es = (
+            "Observatorio capilar de tres zonas: cruce de ascenso con gravedad entre poro ancho y fino, "
+            "succión Young-Laplace frente a rapidez inicial Lucas-Washburn e histéresis cuadrática de Cohan"
+        )
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+
+        # Zone 1: Wide (rho_w = 1) vs Narrow (default rho_n = 0.25) height h/h_0 over log10(t_tilde) in [-1.5, 2.35]
+        w_pts, n_pts = [], []
+        for idx_r in range(49):
+            lt = -1.5 + (idx_r / 48.0) * 3.85
+            tv = 10.0 ** lt
+            rx = 32.0 + (idx_r / 48.0) * 228.0
+            hw = _u24i(tv)
+            hn = 4.0 * _u24i(tv / 64.0)
+            w_pts.append(f"{rx:.1f},{250.0 - (hw / 4.25) * 202.0:.1f}")
+            n_pts.append(f"{rx:.1f},{250.0 - (hn / 4.25) * 202.0:.1f}")
+        w_poly = " ".join(w_pts)
+        n_poly = " ".join(n_pts)
+        cr_i = _cross24i(0.25)
+        t_def = cr_i["t_cross"]
+        lt_def = (math.log10(t_def) - (-1.5)) / 3.85
+        r_dot_x = 32.0 + lt_def * 228.0
+        w_dot_y = 250.0 - (_u24i(t_def) / 4.25) * 202.0
+        n_dot_y = 250.0 - ((4.0 * _u24i(t_def / 64.0)) / 4.25) * 202.0
+
+        # Zone 2: Opposing 1/rho_r (pull, clipped at 4.5) and sqrt(rho_r) (speed) over rho_r in [0.25, 1.50]
+        pull_pts, spd_pts = [], []
+        for idx_p in range(37):
+            rv = 0.25 + (idx_p / 36.0) * 1.25
+            px = 304.0 + ((rv - 0.25) / 1.25) * 232.0
+            pull_pts.append(f"{px:.1f},{128.0 - (min(4.5, 1.0 / rv) / 4.5) * 82.0:.1f}")
+            spd_pts.append(f"{px:.1f},{128.0 - (math.sqrt(rv) / 4.5) * 82.0:.1f}")
+        pull_poly = " ".join(pull_pts)
+        spd_poly = " ".join(spd_pts)
+        p_dot_x = 304.0
+        p_dot_y = 128.0 - (4.0 / 4.5) * 82.0
+        s_dot_y = 128.0 - (0.5 / 4.5) * 82.0
+
+        # Zone 3: Cohan RH_evap = RH_cond^2 vs reversible diagonal over RH_cond in [0.20, 0.95]
+        ev_pts, rv_pts = [], []
+        for idx_h in range(31):
+            xv = 0.20 + (idx_h / 30.0) * 0.75
+            hx = 304.0 + ((xv - 0.20) / 0.75) * 232.0
+            ev_pts.append(f"{hx:.1f},{276.0 - (xv * xv) * 86.0:.1f}")
+            rv_pts.append(f"{hx:.1f},{276.0 - xv * 86.0:.1f}")
+        ev_poly = " ".join(ev_pts)
+        rv_poly = " ".join(rv_pts)
+        # Default RH_cond = 0.80 -> RH_evap = 0.64
+        h_dot_x = 304.0 + ((0.80 - 0.20) / 0.75) * 232.0
+        h_dot_y = 276.0 - 0.64 * 86.0
+        h_rev_y = 276.0 - 0.80 * 86.0
+
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="capillary_kelvin_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Capillarity, Washburn Crossover &amp; Kelvin Hysteresis Observatory · ES.24" data-es="Observatorio Interactivo de Capilaridad, Cruce Washburn e Histéresis Kelvin · ES.24">Interactive Capillarity, Washburn Crossover &amp; Kelvin Hysteresis Observatory · ES.24</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Wide vs. Narrow Gravity Race, Opposing Pull/Speed Curves &amp; Cohan Squared Hysteresis" data-es="Carrera con Gravedad Ancho vs. Fino, Succión/Rapidez Opuestas e Histéresis Cuadrática de Cohan">Wide vs. Narrow Gravity Race, Opposing Pull/Speed Curves &amp; Cohan Squared Hysteresis</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="11" font-weight="700" data-en="1 · Gravity Race: ρ=1 vs. Narrow ρ_r" data-es="1 · Carrera: Ancho ρ=1 vs. Fino ρ_r">1 · Gravity Race: ρ=1 vs. Narrow ρ_r</text>
+          <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line data-ck-wide-ceiling x1="32" y1="{250.0 - (1.0 / 4.25) * 202.0:.1f}" x2="260" y2="{250.0 - (1.0 / 4.25) * 202.0:.1f}" stroke="var(--tp-prussian)" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <line data-ck-time-line x1="{r_dot_x:.1f}" y1="48" x2="{r_dot_x:.1f}" y2="250" stroke="var(--tp-minium)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline data-ck-wide-curve points="{w_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>
+          <polyline data-ck-narrow-curve points="{n_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.6"/>
+          <circle data-ck-wide-dot cx="{r_dot_x:.1f}" cy="{w_dot_y:.1f}" r="5.0" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <circle data-ck-narrow-dot cx="{r_dot_x:.1f}" cy="{n_dot_y:.1f}" r="5.4" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="race_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="10" data-en="h_w=0.957 h_n=0.957 (t̃=2.19 CROSS)" data-es="h_w=0.957 h_n=0.957 (t̃=2.19 CRUCE)">h_w=0.957 h_n=0.957 (t̃=2.19 CROSS)</text>
+
+          <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="11" font-weight="700" data-en="2 · Pull (1/ρ_r) vs. Speed (√ρ_r)" data-es="2 · Succión (1/ρ_r) vs. Rapidez (√ρ_r)">2 · Pull (1/ρ_r) vs. Speed (√ρ_r)</text>
+          <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <polyline data-ck-pull-curve points="{pull_poly}" fill="none" stroke="var(--tp-minium)" stroke-width="2.4"/>
+          <polyline data-ck-spd-curve points="{spd_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.4"/>
+          <circle data-ck-pull-dot cx="{p_dot_x:.1f}" cy="{p_dot_y:.1f}" r="4.8" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.4"/>
+          <circle data-ck-spd-dot cx="{p_dot_x:.1f}" cy="{s_dot_y:.1f}" r="4.8" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.4"/>
+          <text data-cs-read="ps_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="10" data-en="ΔP=4.00× · v=0.50× (ρ=0.25)" data-es="ΔP=4.00× · v=0.50× (ρ=0.25)">ΔP=4.00× · v=0.50× (ρ=0.25)</text>
+
+          <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="11" font-weight="700" data-en="3 · Open-Pore Cohan: RH_evap = RH_cond²" data-es="3 · Cohan Poro Abierto: RH_evap=RH_cond²">3 · Open-Pore Cohan: RH_evap = RH_cond²</text>
+          <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <polyline points="{rv_poly}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polyline data-ck-cohan-curve points="{ev_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>
+          <line data-ck-gap-line x1="{h_dot_x:.1f}" y1="{h_rev_y:.1f}" x2="{h_dot_x:.1f}" y2="{h_dot_y:.1f}" stroke="var(--tp-minium)" stroke-width="2.4"/>
+          <circle data-ck-cohan-dot cx="{h_dot_x:.1f}" cy="{h_dot_y:.1f}" r="5.2" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="cohan_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="10" data-en="RH: 80%→64% (Δ=16%)" data-es="HR: 80%→64% (Δ=16%)">RH: 80%→64% (Δ=16%)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Narrow pore radius ratio ρ_r = r/r₀ (0.25 to 1.00)" data-es="Razón de radio fino ρ_r = r/r₀ (0.25 a 1.00)">Narrow pore radius ratio ρ_r = r/r₀ (0.25 to 1.00)</span>
+            <strong data-cs-read="pore_r" data-en="0.25 (quarter radius)" data-es="0.25 (cuarto de radio)">0.25 (quarter radius)</strong>
+            <input type="range" min="0.25" max="1.00" step="0.05" value="0.25" data-cs-input="pore_r">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Wetting cosine c = cos θ (Gate 1 allows &lt; 0; Gate 2 requires &gt; 0)" data-es="Coseno de mojado c = cos θ (Comp. 1 permite &lt; 0; Comp. 2 exige &gt; 0)">Wetting cosine c = cos θ (Gate 1 allows &lt; 0; Gate 2 requires &gt; 0)</span>
+            <strong data-cs-read="cos_th" data-en="1.00 (wetting)" data-es="1.00 (humectable)">1.00 (wetting)</strong>
+            <input type="range" min="-0.50" max="1.00" step="0.25" value="1.00" data-cs-input="cos_th">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Log10 scaled time log₁₀(t̃ = t/t_g(r₀)) (crossover ≈ 0.34)" data-es="Tiempo logarítmico log₁₀(t̃ = t/t_g(r₀)) (cruce ≈ 0.34)">Log10 scaled time log₁₀(t̃ = t/t_g(r₀)) (crossover ≈ 0.34)</span>
+            <strong data-cs-read="log_t" data-en="t̃ = 2.19 (crossover)" data-es="t̃ = 2.19 (cruce)">t̃ = 2.19 (crossover)</strong>
+            <input type="range" min="-1.50" max="2.30" step="0.02" value="0.34" data-cs-input="log_t">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Condensation humidity RH_cond (20% to 95%)" data-es="Humedad de condensación RH_cond (20% a 95%)">Condensation humidity RH_cond (20% to 95%)</span>
+            <strong data-cs-read="rh_cond" data-en="80% (r ≈ 2.42 nm)" data-es="80% (r ≈ 2.42 nm)">80% (r ≈ 2.42 nm)</strong>
+            <input type="range" min="0.20" max="0.95" step="0.05" value="0.80" data-cs-input="rh_cond">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Gate 1 (Young–Laplace ΔP/ΔP₀):" data-es="Compuerta 1 (Young–Laplace ΔP/ΔP₀):">Gate 1 (Young–Laplace ΔP/ΔP₀):</span> <strong data-cs-read="g1_gate" data-en="4.00× suction (4.00× ceiling)" data-es="4.00× succión (techo 4.00×)">4.00× suction (4.00× ceiling)</strong></div>
+            <div><span data-en="Gate 2 (Early L/L₀ · Gravity Race):" data-es="Compuerta 2 (L/L₀ · Carrera):">Gate 2 (Early L/L₀ · Gravity Race):</span> <strong data-cs-read="g2_gate" data-en="0.50× speed · h_n/h_w = 1.00" data-es="0.50× rapidez · h_n/h_w = 1.00">0.50× speed · h_n/h_w = 1.00</strong></div>
+            <div><span data-en="Gate 3 (Cohan Emptying RH_evap):" data-es="Compuerta 3 (Vaciado Cohan RH_evap):">Gate 3 (Cohan Emptying RH_evap):</span> <strong data-cs-read="g3_gate" data-en="64.0% (ΔRH = 16.0% trap)" data-es="64.0% (trampa ΔRH = 16.0%)">64.0% (ΔRH = 16.0% trap)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Planted Flat-Pull / 1/r-Speed / Reversible Defect" data-es="Alternar Defecto Sin 1/r / Rapidez 1/r / Reversible">Toggle Planted Flat-Pull / 1/r-Speed / Reversible Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
     svg_aria = (
         "Cota de la Relación de Incertidumbre Termodinámica en Q_TUR = 2 con punto operativo en vivo"
         if is_es
         else "Thermodynamic Uncertainty Relation bound line at Q_TUR = 2 with live operating point"
     )
-    return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="tur_pores" aria-labelledby="inst-heading">
+    if kind == "water_bands":
+        from folios.essays.e22_air_pressure_rises_as_you_climb import scenes
+        got = scenes()
+        rows = {k: ([["", s["model"], s["main"]]] if k == "coast" else [[f"{b[0]}–{b[0] + 500} m", b[2], b[3]] for b in s["bands"]]) for k, s in got.items()}
+        svg_aria = (
+            "Barras: cuánto baja la pérdida de agua al corregir el código, por cada 500 metros de altura"
+            if is_es
+            else "Bars: how much lower the water loss is once the code is corrected, for each 500 meters of height"
+        )
+        ticks = "\n".join(
+            f'          <line x1="{150 + 7 * v}" y1="40" x2="{150 + 7 * v}" y2="280" stroke="var(--tp-rule)"/><text x="{150 + 7 * v}" y="30" text-anchor="middle" fill="var(--tp-ink)" font-size="13">{v}%</text>'
+            for v in (0, 10, 20, 30, 40, 50)
+        )
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="water_bands" data-wb="{a(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))}" aria-labelledby="inst-heading">
       <div class="tp-essay-obs-head">
-        <p class="tp-kicker" data-en="Interactive Thermodynamic Clock &amp; Barrier Explorer · ES.03" data-es="Explorador Termodinámico de Relojes y Barreras · ES.03">Interactive Thermodynamic Clock &amp; Barrier Explorer · ES.03</p>
-        <h2 id="inst-heading" class="tp-h2" data-en="Markovian Clock Precision Bound (Q_TUR ≥ 2) &amp; Kramers Barrier Rescue" data-es="Cota de Precisión en Relojes Markovianos (Q_TUR ≥ 2) y Rescate de Kramers">Markovian Clock Precision Bound (Q_TUR ≥ 2) &amp; Kramers Barrier Rescue</h2>
+        {bi("p", "Real data · ES.22", "Datos reales · ES.22", "tp-kicker")}
+        {bi("h2", "How the Change Varies with Height", "Cómo Varía el Cambio con la Altura", "tp-h2", 'id="inst-heading"')}
       </div>
       <div class="tp-essay-obs-grid">
-        <svg class="tp-essay-svg" viewBox="0 0 560 260" role="img" aria-label="{svg_aria}">
-          <rect x="8" y="8" width="544" height="244" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
-          <rect x="60" y="212" width="370" height="30" fill="var(--tp-minium-soft)"/>
-          <line x1="60" y1="212" x2="430" y2="212" stroke="var(--tp-minium)" stroke-width="2.5" stroke-dasharray="6 4"/>
-          <text x="440" y="216" fill="var(--tp-minium)" font-size="12" font-weight="700">Q_TUR = 2</text>
-          <text x="70" y="232" fill="var(--tp-minium)" font-size="11" data-en="Forbidden classical Markovian region (Q_TUR &lt; 2)" data-es="Región markoviana clásica prohibida (Q_TUR &lt; 2)">Forbidden classical Markovian region (Q_TUR &lt; 2)</text>
-          <line x1="60" y1="40" x2="60" y2="242" stroke="var(--tp-ink)" stroke-width="1.5"/>
-          <circle data-tur-point cx="240.0" cy="160.9" r="9" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="2.5"/>
-          <text x="72" y="58" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="Operating point above universal 2 k_B dissipation floor" data-es="Punto operativo sobre el piso universal de disipación 2 k_B">Operating point above universal 2 k_B dissipation floor</text>
+        <svg class="tp-essay-svg" viewBox="0 0 560 300" role="img" data-wb-svg aria-label="{svg_aria}">
+          <rect x="4" y="4" width="552" height="292" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+{ticks}
+          <g data-wb-bars></g>
+        </svg>
+        <div class="tp-essay-controls">
+          <div class="tp-swipe-row" role="group" aria-label="Satellite pass" data-aria-en="Satellite pass" data-aria-es="Paso del satélite">
+{_buttons("data-wb-scene", (("june", "Colorado, June", "Colorado, junio"), ("august", "Colorado, August", "Colorado, agosto"), ("mexico", "Mexico City", "Ciudad de México"), ("coast", "Georgia coast", "Costa de Georgia")))}
+          </div>
+          <div class="tp-swipe-row" role="group" aria-label="Map" data-aria-en="Map" data-aria-es="Mapa">
+{_buttons("data-wb-layer", (("1", "This model", "Este modelo"), ("2", "Main map", "Mapa principal")))}
+          </div>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+    if kind == "gps_sky":
+        from folios.essays.e21_satellite_that_never_set import goddard_sky
+        svg_aria = (
+            "Mapa del cielo sobre Greenbelt, Maryland: el centro es justo arriba y el borde es el horizonte. Cada punto es un satélite GPS"
+            if is_es
+            else "Map of the sky over Greenbelt, Maryland: the center is straight up and the rim is the horizon. Each dot is a GPS satellite"
+        )
+        sky = "|".join(",".join(str(v) for v in half) for half in goddard_sky())
+        rings = "\n".join(f'          <circle cx="170" cy="150" r="{r}" fill="none" stroke="var(--tp-rule-strong)"/>' for r in (40, 80))
+        sides = "\n".join(
+            f'          <text x="{x}" y="{y}" text-anchor="middle" fill="var(--tp-ink)" font-size="13" data-en="{en}" data-es="{es}">{en}</text>'
+            for x, y, en, es in ((170, 22, "N", "N"), (170, 288, "S", "S"), (302, 155, "E", "E"), (38, 155, "W", "O"))
+        )
+        keys = "\n".join(
+            f'          <circle cx="342" cy="{y}" r="6" fill="{fill}" stroke="{line}" stroke-width="2.4"{' stroke-dasharray="3.2 3.1"' if "minium" in line else ""}/>'
+            f'<text x="358" y="{y + 5}" fill="var(--tp-ink)" font-size="13" data-en="{en}" data-es="{es}">{en}</text>'
+            for y, fill, line, en, es in (
+                (104, "var(--tp-verdigris)", "var(--tp-verdigris)", "Heard by the receiver", "El receptor lo escuchó"),
+                (134, "var(--tp-vellum)", "var(--tp-verdigris)", "Above the horizon, not heard", "Sobre el horizonte, sin oírse"),
+                (164, "var(--tp-vellum)", "var(--tp-minium)", "Really below the horizon", "En realidad, bajo el horizonte"),
+            )
+        )
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="gps_sky" data-gs-sky="{sky}" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        {bi("p", "Real data · ES.21", "Datos reales · ES.21", "tp-kicker")}
+        {bi("h2", "One Day of GPS over NASA Goddard", "Un Día de GPS sobre NASA Goddard", "tp-h2", 'id="inst-heading"')}
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 300" role="img" aria-label="{svg_aria}">
+          <rect x="4" y="4" width="552" height="292" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <circle cx="170" cy="150" r="120" fill="var(--tp-vellum)" stroke="var(--tp-ink)" stroke-width="2"/>
+{rings}
+{sides}
+{keys}
+          <g data-gs-dots></g>
         </svg>
         <div class="tp-essay-controls">
           <label class="tp-essay-ctrl">
-            <span data-en="Cycle thermodynamic affinity A (k_B T, e.g. ATP ≈ 20)" data-es="Afinidad termodinámica por ciclo A (k_B T, ej. ATP ≈ 20)">Cycle thermodynamic affinity A (k_B T, e.g. ATP ≈ 20)</span>
-            <strong data-cs-read="affinity">20.0 k_B T</strong>
-            <input type="range" min="1" max="40" step="1" value="20" data-cs-input="affinity">
-          </label>
-          <label class="tp-essay-ctrl">
-            <span data-en="Markov ring states per tick N_states" data-es="Estados del anillo markoviano por pulso N_states">Markov ring states per tick N_states</span>
-            <strong data-cs-read="states">4</strong>
-            <input type="range" min="2" max="12" step="1" value="4" data-cs-input="states">
-          </label>
-          <label class="tp-essay-ctrl">
-            <span data-en="Allosteric / thermal barrier reduction ΔΔG‡ (k_B T)" data-es="Reducción de barrera de activación ΔΔG‡ (k_B T)">Allosteric / thermal barrier reduction ΔΔG‡ (k_B T)</span>
-            <strong data-cs-read="ddg">3.0 k_B T</strong>
-            <input type="range" min="0" max="6" step="0.5" value="3.0" data-cs-input="ddg">
+            {bi("span", "Time on December 10, 2026 (GPS time)", "Hora del 10 de diciembre de 2026 (hora GPS)")}
+            <strong data-cs-read="time">12:00</strong>
+            <input type="range" min="0" max="47" step="1" value="24" data-cs-input="time">
           </label>
           <div class="tp-essay-readout-box">
-            <div><span>Q_TUR:</span> <strong data-cs-read="qtur" data-en="5.068 ≥ 2 (PASS)" data-es="5.068 ≥ 2 (PASA)">5.068 ≥ 2 (PASS)</strong></div>
-            <div><span data-en="Cycle Fano factor Var(N)/⟨N⟩:" data-es="Factor de Fano cíclico Var(N)/⟨N⟩:">Cycle Fano factor Var(N)/⟨N⟩:</span> <strong data-cs-read="relvar">0.253</strong></div>
-            <div><span data-en="Kramers flux multiplier:" data-es="Multiplicador de flujo Kramers:">Kramers flux multiplier:</span> <strong data-cs-read="boost">20.1×</strong></div>
+            <div>{bi("span", "Heard by the receiver:", "Escuchados por el receptor:")} <strong data-cs-read="heard">–</strong></div>
+            <div>{bi("span", "In the sky, corrected formula:", "En el cielo, fórmula corregida:")} <strong data-cs-read="right">–</strong></div>
+            <div>{bi("span", "In the sky, package's formula:", "En el cielo, fórmula del paquete:")} <strong data-cs-read="package">–</strong></div>
           </div>
-          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Perpetuum-Mobile Defect" data-es="Alternar Defecto de Móvil Perpetuo">Toggle Perpetuum-Mobile Defect</button>
+          <button type="button" class="tp-cta" data-gs-old aria-pressed="false" data-en="Show the sky by the package's formula" data-es="Mostrar el cielo según el paquete">Show the sky by the package's formula</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+    if kind == "cooler_rows":
+        svg_aria = (
+            "Temperatura del fluido a lo largo del tubo en las cuatro filas, con el aire que sale al final"
+            if is_es
+            else "Temperature of the fluid along the tube in each of the four rows, with the air leaving at the end"
+        )
+        ticks = "\n".join(
+            f'          <line x1="54" y1="{y}" x2="430" y2="{y}" stroke="var(--tp-rule)"/><text x="48" y="{y + 4}" text-anchor="end" fill="var(--tp-ink)" font-size="11">{lab}</text>'
+            for y, lab in ((30, "100%"), (125, "50%"), (220, "0%"))
+        )
+        lines = "\n".join(
+            f'          <polyline data-cr-row="{i}" points="" fill="none" stroke="{col}" stroke-width="2.6"/>'
+            f'<text data-cr-label="{i}" x="438" y="40" fill="var(--tp-ink)" font-size="12" data-en="Row {i}" data-es="Fila {i}">Row {i}</text>'
+            for i, col in ((1, "var(--tp-prussian)"), (2, "var(--tp-verdigris)"), (3, "var(--tp-sienna)"), (4, "var(--tp-minium)"))
+        )
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="cooler_rows" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        {bi("p", "Interactive model · ES.20", "Modelo interactivo · ES.20", "tp-kicker")}
+        {bi("h2", "Inside the Four Rows", "Dentro de las Cuatro Filas", "tp-h2", 'id="inst-heading"')}
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 250" role="img" aria-label="{svg_aria}">
+          <rect x="4" y="4" width="552" height="242" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+{ticks}
+{lines}
+          <line x1="54" y1="125" x2="430" y2="125" data-cr-air stroke="var(--tp-ink)" stroke-width="2" stroke-dasharray="6 5"/>
+          <text data-cr-airlabel x="60" y="118" fill="var(--tp-ink)" font-size="12" data-en="Mean air leaving" data-es="Aire medio al salir">Mean air leaving</text>
+          <text x="54" y="238" fill="var(--tp-ink)" font-size="11" data-en="Tube temperature, from one end of the row to the other" data-es="Temperatura del tubo, de un extremo de la fila al otro">Tube temperature, from one end of the row to the other</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            {bi("span", "Cooler size (NTU)", "Tamaño del enfriador (NTU)")}
+            <strong data-cs-read="ntu">4.0</strong>
+            <input type="range" min="0.5" max="8" step="0.1" value="4" data-cs-input="ntu">
+          </label>
+          <label class="tp-essay-ctrl">
+            {bi("span", "Heat the air carries, compared with the tube fluid (R)", "Calor que lleva el aire, comparado con el fluido del tubo (R)")}
+            <strong data-cs-read="ratio">0.20</strong>
+            <input type="range" min="0.05" max="1.5" step="0.05" value="0.2" data-cs-input="ratio">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div>{bi("span", "Solved row by row:", "Resuelto fila por fila:")} <strong data-cs-read="solved">96.34%</strong></div>
+            <div>{bi("span", "Corrected formula:", "Fórmula corregida:")} <strong data-cs-read="right">96.34%</strong></div>
+            <div>{bi("span", "Package formula:", "Fórmula del paquete:")} <strong data-cs-read="package">84.90%</strong></div>
+          </div>
         </div>
       </div>
       <p class="tp-essay-status" data-cs-status role="status"></p>
@@ -3148,14 +3939,135 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       </div>
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
+    if kind != "tur_pores":
+        raise ValueError(f"Unknown essay instrument: {kind!r}")
+    return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="tur_pores" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Thermodynamic Clock &amp; Barrier Explorer · ES.03" data-es="Explorador Termodinámico de Relojes y Barreras · ES.03">Interactive Thermodynamic Clock &amp; Barrier Explorer · ES.03</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Markovian Clock Precision Bound (Q_TUR ≥ 2) &amp; Kramers Barrier Rescue" data-es="Cota de Precisión en Relojes Markovianos (Q_TUR ≥ 2) y Rescate de Kramers">Markovian Clock Precision Bound (Q_TUR ≥ 2) &amp; Kramers Barrier Rescue</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 260" role="img" aria-label="{svg_aria}">
+          <rect x="8" y="8" width="544" height="244" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <rect x="60" y="212" width="370" height="30" fill="var(--tp-minium-soft)"/>
+          <line x1="60" y1="212" x2="430" y2="212" stroke="var(--tp-minium)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="440" y="216" fill="var(--tp-minium)" font-size="12" font-weight="700">Q_TUR = 2</text>
+          <text x="70" y="232" fill="var(--tp-minium)" font-size="11" data-en="Forbidden classical Markovian region (Q_TUR &lt; 2)" data-es="Región markoviana clásica prohibida (Q_TUR &lt; 2)">Forbidden classical Markovian region (Q_TUR &lt; 2)</text>
+          <line x1="60" y1="40" x2="60" y2="242" stroke="var(--tp-ink)" stroke-width="1.5"/>
+          <circle data-tur-point cx="240.0" cy="160.9" r="9" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="2.5"/>
+          <text x="72" y="58" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="Operating point above universal 2 k_B dissipation floor" data-es="Punto operativo sobre el piso universal de disipación 2 k_B">Operating point above universal 2 k_B dissipation floor</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Cycle thermodynamic affinity A (k_B T, e.g. ATP ≈ 20)" data-es="Afinidad termodinámica por ciclo A (k_B T, ej. ATP ≈ 20)">Cycle thermodynamic affinity A (k_B T, e.g. ATP ≈ 20)</span>
+            <strong data-cs-read="affinity">20.0 k_B T</strong>
+            <input type="range" min="1" max="40" step="1" value="20" data-cs-input="affinity">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Markov ring states per tick N_states" data-es="Estados del anillo markoviano por pulso N_states">Markov ring states per tick N_states</span>
+            <strong data-cs-read="states">4</strong>
+            <input type="range" min="2" max="12" step="1" value="4" data-cs-input="states">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Allosteric / thermal barrier reduction ΔΔG‡ (k_B T)" data-es="Reducción de barrera de activación ΔΔG‡ (k_B T)">Allosteric / thermal barrier reduction ΔΔG‡ (k_B T)</span>
+            <strong data-cs-read="ddg">3.0 k_B T</strong>
+            <input type="range" min="0" max="6" step="0.5" value="3.0" data-cs-input="ddg">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div><span>Q_TUR:</span> <strong data-cs-read="qtur" data-en="5.068 ≥ 2 (PASS)" data-es="5.068 ≥ 2 (PASA)">5.068 ≥ 2 (PASS)</strong></div>
+            <div><span data-en="Cycle Fano factor Var(N)/⟨N⟩:" data-es="Factor de Fano cíclico Var(N)/⟨N⟩:">Cycle Fano factor Var(N)/⟨N⟩:</span> <strong data-cs-read="relvar">0.253</strong></div>
+            <div><span data-en="Kramers flux multiplier:" data-es="Multiplicador de flujo Kramers:">Kramers flux multiplier:</span> <strong data-cs-read="boost">20.1×</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Perpetuum-Mobile Defect" data-es="Alternar Defecto de Móvil Perpetuo">Toggle Perpetuum-Mobile Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
 
 
 # ---------------------------------------------------------------------------
 # Block, Sidenote, Source, Skill, Pager & Hub Renderers
 # ---------------------------------------------------------------------------
 
+def render_link(link: dict) -> str:
+    # A relative address is one of our own pages: it opens in place and keeps the reader's language.
+    away = ' target="_blank" rel="noopener noreferrer"' if link["url"].startswith("https:") else ""
+    return (f'<a href="{a(link["url"])}"{away} '
+            f'data-en="{a(link["en"])}" data-es="{a(link["es"])}">{t(link["en"])}</a>')
+
+
+def _buttons(attr: str, options: tuple) -> str:
+    return "\n".join(
+        f'            <button type="button" class="tp-cta" {attr}="{key}" aria-pressed="{"true" if i == 0 else "false"}" data-en="{a(en)}" data-es="{a(es)}">{t(en)}</button>'
+        for i, (key, en, es) in enumerate(options)
+    )
+
+
+def render_swipe_map() -> str:
+    """Two real maps of the same land with a seam to drag. Works as a still half-and-half picture without JavaScript."""
+    maps = RESEARCH / "images" / "maps"
+    names = [f"{place}-{layer}.png" for place in ("june", "mexico") for layer in ("pm0", "pm1", "et0", "et1")]
+    v = hashlib.sha256(b"".join((maps / n).read_bytes() for n in names) + (maps / "grid.json").read_bytes()).hexdigest()[:8]
+    # viridis, light to dark: the colors stay in order in gray and for color-blind readers
+    stops = "".join(f'<stop offset="{i * 25}%" stop-color="{c}"/>' for i, c in enumerate(("#fde725", "#5ec962", "#21918c", "#3b528b", "#440154")))
+    return f"""        <figure class="tp-swipe" data-cs-swipe data-v="{v}">
+          <div class="tp-swipe-row" role="group" aria-label="Place" data-aria-en="Place" data-aria-es="Lugar">
+{_buttons("data-sw-place", (("june", "Colorado Rockies", "Rocosas de Colorado"), ("mexico", "Mexico City and Toluca", "Ciudad de México y Toluca")))}
+          </div>
+          <div class="tp-swipe-row" role="group" aria-label="Map" data-aria-en="Map" data-aria-es="Mapa">
+{_buttons("data-sw-layer", (("pm", "This model", "Este modelo"), ("et", "Main map", "Mapa principal")))}
+          </div>
+          <div class="tp-swipe-ends" aria-hidden="true">{bi("span", "◀ As published", "◀ Como se publicó")}{bi("span", "Code corrected ▶", "Código corregido ▶")}</div>
+          <svg class="tp-swipe-svg" viewBox="0 0 480 480" tabindex="0" role="group" aria-label="Map of water leaving the land. Use the arrow keys to read a point" data-aria-en="Map of water leaving the land. Use the arrow keys to read a point" data-aria-es="Mapa del agua que la tierra y las plantas le dan al aire. Usa las flechas para leer un punto">
+            <defs><clipPath id="sw-clip"><rect data-sw-clip x="240" y="0" width="240" height="480"/></clipPath></defs>
+            <image data-sw-img="0" href="../../images/maps/june-pm0.png?v={v}" width="480" height="480"/>
+            <image data-sw-img="1" href="../../images/maps/june-pm1.png?v={v}" width="480" height="480" clip-path="url(#sw-clip)"/>
+            <g data-sw-pin visibility="hidden"><circle r="9" fill="none" stroke="#111" stroke-width="5"/><circle r="9" fill="none" stroke="#fff" stroke-width="2.4"/></g>
+            <g data-sw-seam transform="translate(240 0)"><line y1="0" y2="480" stroke="#111" stroke-width="5"/><line y1="0" y2="480" stroke="#fff" stroke-width="2.4"/><circle cy="240" r="17" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M-5 -6 -11 0 -5 6 M5 -6 11 0 5 6" transform="translate(0 240)" fill="none" stroke="#111" stroke-width="2.2"/></g>
+          </svg>
+          <label class="tp-swipe-range">{bi("span", "Slide the seam", "Mueve la línea")}<input type="range" min="0" max="100" step="1" value="50" data-sw-range></label>
+          <div class="tp-swipe-key">
+            <svg viewBox="0 0 300 34" role="img" aria-label="Color scale, light to dark, from no water to the most water" data-aria-en="Color scale, light to dark, from no water to the most water" data-aria-es="Escala de color, de claro a oscuro, de nada de agua a la mayor cantidad"><defs><linearGradient id="sw-grad">{stops}</linearGradient></defs><rect x="1" y="1" width="298" height="14" fill="url(#sw-grad)" stroke="var(--tp-rule-strong)"/><text x="1" y="30" fill="var(--tp-ink)" font-size="13">0</text><text data-sw-top x="299" y="30" text-anchor="end" fill="var(--tp-ink)" font-size="13" data-en="8 mm a day or more" data-es="8 mm al día o más">8 mm a day or more</text></svg>
+            {bi("p", "Darker means more water leaving the land. Gray is cloud, open water or no data. The black line marks 3000 meters.", "Más oscuro quiere decir más agua que la tierra y las plantas le dan al aire. El gris es nube, agua abierta o falta de datos. La línea negra marca los 3000 metros.")}
+          </div>
+          <p class="tp-swipe-read" data-sw-read role="status" data-en="Tap the map to read any spot." data-es="Toca el mapa para leer cualquier punto.">Tap the map to read any spot.</p>
+          <figcaption class="tp-swipe-cap">
+            {bi("span", "ECOSTRESS, June 11, 2026.", "ECOSTRESS, 11 de junio de 2026.", "", "data-sw-date")}
+            {bi("span", "About 110 kilometers across, north at the top. Corrected half: our rerun, with both corrections. Maps made by us from NASA ECOSTRESS data. Contains modified Copernicus Sentinel data 2019 and 2026. NASA has not reviewed or endorsed them.", "Unos 110 kilómetros de lado, el norte arriba. Mitad corregida: nuestro cálculo, con las dos correcciones. Mapas hechos por nosotros con datos ECOSTRESS de la NASA. Contiene datos modificados de Copernicus Sentinel (Contains modified Copernicus Sentinel data 2019, 2026). La NASA no los ha revisado ni avalado.")}
+          </figcaption>
+        </figure>"""
+
+
+def render_day_strips() -> str:
+    """One day of four objects in the sky, minute by minute: a bar for NASA's answer over a bar for the package's formula."""
+    from folios.essays.e21_satellite_that_never_set import day_above_horizon
+    names = (("Space station", "Estación espacial"), ("Hubble telescope", "Telescopio Hubble"), ("The Moon", "La Luna"), ("Webb telescope", "Telescopio Webb"))
+    parts = []
+    for i, ((en, es), (nasa, package)) in enumerate(zip(names, day_above_horizon(), strict=True)):
+        y = 6 + i * 74
+        parts.append(f'            <text x="0" y="{y + 14}" fill="var(--tp-ink)" font-size="17" data-en="{a(en)}" data-es="{a(es)}">{t(en)}</text>')
+        for top, up, color in ((y + 22, nasa, "verdigris"), (y + 42, package, "minium")):
+            parts.append(f'            <rect x="0" y="{top}" width="480" height="17" fill="var(--tp-mortar)"/>')
+            edges = [k for k in range(len(up) + 1) if (k < len(up) and up[k]) != (k > 0 and up[k - 1])]
+            for start, end in zip(edges[0::2], edges[1::2], strict=True):
+                wide = 480 * (end - start) / len(up)
+                parts.append(f'            <rect x="{480 * start / len(up):.1f}" y="{top}" width="{wide:.1f}" height="17" fill="var(--tp-{color})"/>')
+    aria_en = "Bars for one day, left to right. By NASA the space station and Hubble are up in short bursts and the Moon and Webb for less than, or about, half the day. By the package's formula all four are up all day"
+    aria_es = "Barras de un día, de izquierda a derecha. Según la NASA, la estación espacial y Hubble están arriba en ratos cortos, y la Luna y Webb menos de medio día o cerca de medio día. Según la fórmula del paquete, los cuatro están arriba todo el día"
+    return f"""        <figure class="tp-swipe tp-day-strips">
+          <svg class="tp-day-svg" viewBox="0 0 480 296" role="img" aria-label="{a(aria_en)}" data-aria-en="{a(aria_en)}" data-aria-es="{a(aria_es)}">
+{chr(10).join(parts)}
+          </svg>
+          <figcaption class="tp-swipe-cap">
+            {bi("span", "One day from left to right. A colored stretch means above the horizon. Top bar of each pair, green: NASA. Bottom bar, red: the package's formula.", "Un día de izquierda a derecha. Un tramo de color quiere decir sobre el horizonte. Barra de arriba de cada par, verde: la NASA. Barra de abajo, roja: la fórmula del paquete.")}
+          </figcaption>
+        </figure>"""
+
+
 def render_block(blk: dict) -> str:
     btype = blk["type"]
+    if btype == "link":
+        return f"        <p>{render_link(blk)}</p>"
     if btype == "p":
         return f"        {bi('p', blk['en'], blk['es'])}"
     if btype in ("bridge", "analogy"):
@@ -3180,20 +4092,41 @@ def render_block(blk: dict) -> str:
         for row in blk["rows"]:
             tds = []
             for idx, cell in enumerate(row):
+                if isinstance(cell, dict):
+                    tag, close = ('th scope="row"', "th") if idx == 0 else ("td", "td")
+                    tds.append(f"<{tag}>{render_link(cell)}</{close}>")
+                    continue
                 ce, cs = cell if isinstance(cell, (tuple, list)) else (str(cell), str(cell))
                 tag = 'th scope="row"' if idx == 0 else "td"
                 close = "th" if idx == 0 else "td"
                 tds.append(f'<{tag} data-en="{a(ce)}" data-es="{a(cs)}">{t(ce)}</{close}>')
             trs.append("              <tr>" + "".join(tds) + "</tr>")
         trs_html = "\n".join(trs)
+        # Rows named by a link, and tables that ask for it, keep words and numbers whole on a phone.
+        names = " tp-essay-table-names" if blk.get("whole_words") or any(isinstance(row[0], dict) for row in blk["rows"]) else ""
         return f"""        <div class="tp-essay-table-wrap">
-          <table class="tp-telemetry-benchmark-table">
+          <table class="tp-telemetry-benchmark-table{names}">
             <caption data-en="{a(blk['caption_en'])}" data-es="{a(blk['caption_es'])}">{t(blk['caption_en'])}</caption>
             <thead><tr>{ths}</tr></thead>
             <tbody>
 {trs_html}
             </tbody>
           </table>
+        </div>"""
+    if btype == "swipe_map":
+        return render_swipe_map()
+    if btype == "day_strips":
+        return render_day_strips()
+    if btype == "lean":
+        # The statement is cut from the checked file at build time, so the page cannot drift from the proof.
+        src = (Path(__file__).resolve().parent.parent / blk["file"]).read_text(encoding="utf-8")
+        start = src.index(f"theorem {blk['theorem']} ")
+        code = src[start:src.index(" := by", start)]
+        url = f"https://github.com/senseiewok/informatico.ai/blob/main/{blk['file']}"
+        return f"""        <div class="tp-essay-eq">
+          {bi("span", blk["label_en"], blk["label_es"], "tp-essay-eq-label")}
+          <pre class="tp-essay-lean" tabindex="0" role="region" aria-label="{a(blk['label_en'])}" data-aria-en="{a(blk['label_en'])}" data-aria-es="{a(blk['label_es'])}"><code translate="no">{t(code)}</code></pre>
+          <p class="tp-essay-eq-note"><a href="{a(url)}" target="_blank" rel="noopener noreferrer" data-en="{a(blk['link_en'])}" data-es="{a(blk['link_es'])}">{t(blk['link_en'])}</a></p>
         </div>"""
     raise ValueError(f"Unknown essay block type: {btype!r}")
 
@@ -3208,27 +4141,78 @@ def render_sections(essay: dict) -> str:
 {blocks}
         </section>"""
         )
+    if essay.get("pause_en"):  # one fact from the essay, large and alone, after the second section
+        out.insert(2, f'        <blockquote class="tp-pullquote">{bi("p", essay["pause_en"], essay["pause_es"])}</blockquote>')
     return "\n".join(out)
+
+
+_SINGLE_AUTHOR_RX = re.compile(r"[\w'’-]+,[ \t]+[A-Z]\.(?:[ \t]*[A-Z]\.)*")
+_AUTHOR_SEP_RX = re.compile(r",[ \t]*(?:&[ \t]+)?|[ \t]+&[ \t]+")
+_ET_AL_RX = re.compile(r"[ \t]+et al\.")
+
+
+def _split_author_prefix(raw_citation: str) -> tuple[str, str] | None:
+    """Split a leading author list from the title in strictly linear time (no nested quantifiers)."""
+    m = _SINGLE_AUTHOR_RX.match(raw_citation)
+    if not m:
+        return None
+    pos = m.end()
+    while True:
+        sep = _AUTHOR_SEP_RX.match(raw_citation, pos)
+        if not sep:
+            break
+        nxt = _SINGLE_AUTHOR_RX.match(raw_citation, sep.end())
+        if not nxt:
+            break
+        pos = nxt.end()
+    et_al = _ET_AL_RX.match(raw_citation, pos)
+    if et_al:
+        pos = et_al.end()
+    if pos >= len(raw_citation) or not raw_citation[pos].isspace():
+        return None
+    rest = raw_citation[pos:].lstrip()
+    if not rest:
+        return None
+    return raw_citation[:pos], rest
+
+
+def _format_source_cell(raw_citation: str, year: object) -> str:
+    """Wrap work/venue titles in <cite> (WHATWG §4.5.6), keeping authors, descriptors, and year outside."""
+    yr = t(str(year))
+    if " — " in raw_citation:
+        authors, _, rest = raw_citation.partition(" — ")
+        return f"<td>{t(authors)} — <cite>{t(rest)}</cite> ({yr})</td>"
+    m = re.match(r"^(.+?\((?:\d{4}[a-z]?|[^)]+Collaboration)\)\.)\s+(.+)$", raw_citation)
+    if m:
+        return f"<td>{t(m.group(1)).rstrip()} <cite>{t(m.group(2))}</cite> ({yr})</td>"
+    split = _split_author_prefix(raw_citation)
+    if split:
+        authors, rest = split
+        return f"<td>{t(authors).rstrip()} <cite>{t(rest)}</cite> ({yr})</td>"
+    return f"<td><cite>{t(raw_citation)}</cite> ({yr})</td>"
 
 
 def render_sources(essay: dict) -> str:
     rows = []
     for s in essay["sources"]:
-        doi = s["doi"]
-        url = f"https://doi.org/{doi}"
+        doi = s.get("doi") or urlsplit(s["url"]).netloc
+        url = f"https://doi.org/{doi}" if s.get("doi") else s["url"]
+        cite = _format_source_cell(s["citation"], s["year"])
+        if s.get("citation_es"):
+            cite = bi("td", f"{s['citation']} ({s['year']})", f"{s['citation_es']} ({s['year']})")
         rows.append(
             f"""              <tr>
                 <th scope="row"><code>{t(s['id'])}</code></th>
-                <td>{t(s['citation'])} ({t(str(s['year']))})</td>
+                {cite}
                 <td><a href="{a(url)}" target="_blank" rel="noopener noreferrer"><code>{t(doi)}</code></a></td>
                 <td data-en="{a(s['role_en'])}" data-es="{a(s['role_es'])}">{t(s['role_en'])}</td>
               </tr>"""
         )
     rows_html = "\n".join(rows)
     return f"""        <section id="sources" class="tp-essay-sec">
-          <h2 class="tp-h2" data-en="Primary Sources &amp; Offline DOI Ledger" data-es="Fuentes Primarias y Registro DOI sin Conexión">Primary Sources &amp; Offline DOI Ledger</h2>
+          <h2 class="tp-h2" data-en="Sources" data-es="Fuentes">Sources</h2>
           <div class="tp-essay-table-wrap">
-            <table class="tp-telemetry-benchmark-table">
+            <table class="tp-telemetry-benchmark-table tp-essay-sources">
               <thead>
                 <tr>
                   <th scope="col">ID</th>
@@ -3245,20 +4229,28 @@ def render_sources(essay: dict) -> str:
         </section>"""
 
 
-def render_skill_box(essay: dict, is_es: bool = False) -> str:
+def render_skill_box(essay: dict, is_es: bool = False, rel_res: str = "../..") -> str:
     sp = _skill_path(essay)
     vp = _verifier_path(essay)
     gh_skill = f"https://github.com/senseiewok/informatico.ai/blob/main/{sp}"
     gh_ver = f"https://github.com/senseiewok/informatico.ai/blob/main/{vp}"
+    fn = Path(vp).name
+    short, short_en, short_es, short_link = standalone_checkers.reproduce_href(essay["slug"], rel_res), "", "", ""
+    if short:
+        short_en = " The shorter `reproduce.py` prints only the wrong value and the right value."
+        short_es = " El archivo `reproduce.py`, más corto, muestra solo el valor equivocado y el correcto."
+        short_link = (f'\n            <a class="tp-cta" href="{a(short)}" download="reproduce.py" data-en="Download the short version (reproduce.py)" '
+                      f'data-es="Descargar la versión corta (reproduce.py)">Download the short version (reproduce.py)</a>')
     aria_skill = "SKILL.md portable y verificador en Python" if is_es else "Portable SKILL.md and Python verifier"
     return f"""        <aside class="tp-plain-bridge-box tp-essay-skill-box" aria-label="{aria_skill}">
           {bi("span", "Portable AI SKILL.md & Deterministic Python Verifier", "Compañero SKILL.md Portable y Verificador en Python", "tp-plain-bridge-kicker")}
           {bi("p",
-              f"Run `python {vp}` locally (standard library only, zero network calls) to recompute every equation on this page, and `--planted-defect` to check that the verifier fails closed when a regime or epistemic rule is broken.",
-              f"Ejecuta `python {vp}` localmente (solo biblioteca estándar, cero red) para recalcular cada ecuación de esta página, y `--planted-defect` para comprobar que el verificador falla en cerrado ante un defecto plantado.")}
+              f"Download the verifier and run `python {fn}` in any folder (one file, standard library only, zero network calls). It prints the article's numbers beside the ones it computes. Add `--planted-defect` to check that it fails when a defect is planted.{short_en}",
+              f"Descarga el verificador y ejecuta `python {fn}` en cualquier carpeta (un solo archivo, solo biblioteca estándar, cero red). Muestra los números del artículo junto a los que calcula. Agrega `--planted-defect` para comprobar que falla ante un defecto plantado.{short_es}")}
           <p class="tp-series-rack-ctas">
+            <a class="tp-cta" href="{a(standalone_checkers.href(vp, rel_res))}" download="{a(fn)}" data-en="Download the verifier ({a(fn)})" data-es="Descargar el verificador ({a(fn)})">Download the verifier ({t(fn)})</a>{short_link}
             <a class="tp-cta" href="{a(gh_skill)}" target="_blank" rel="noopener noreferrer"><code>{t(sp)}</code> →</a>
-            <a class="tp-cta" href="{a(gh_ver)}" target="_blank" rel="noopener noreferrer"><code>{t(vp)}</code> →</a>
+            <a class="tp-cta" href="{a(gh_ver)}" target="_blank" rel="noopener noreferrer" data-en="Read the checker (needs the full repository) →" data-es="Leer el verificador (necesita el repositorio completo) →">Read the checker (needs the full repository) →</a>
           </p>
         </aside>"""
 
@@ -3272,23 +4264,24 @@ def render_sidenotes(essay: dict) -> str:
           {bi("p", sn["en"], sn["es"])}
         </div>"""
         )
-    return "\n".join(notes)
+    return B.rail_notes(*notes)
 
 
 def render_essay_cards(essays: list[dict], rel_res: str, is_es: bool = False) -> str:
     cards = []
     for es_doc in essays:
         slug = es_doc["slug"]
+        head_en, head_es = essay_headline(es_doc)
         pslug = _plate_slug(es_doc)
         v = plate_hash(pslug)
         href = B._href(rel_res, f"essays/{slug}/")
         img_src = B._href(rel_res, f"plates/{pslug}.png?v={v}")
-        alt_txt = es_doc["title_es"] if is_es else es_doc["title_en"]
+        alt_txt = head_es if is_es else head_en
         cards.append(
             f"""        <a class="tp-rack-card tp-essay-card" href="{a(href)}">
           <span class="tp-rack-thumb-wrap"><img class="tp-essay-thumb" src="{a(img_src)}" alt="{a(alt_txt)}" width="1200" height="630" loading="lazy" decoding="async"></span>
           <span class="tp-rack-top"><span class="tp-rack-id" data-en="{a(es_doc['code'])} · Cross-Scale" data-es="{a(es_doc['code'])} · Entre Escalas">{t(es_doc['code'])} · Cross-Scale</span><span class="tp-rack-badge" data-en="{a(es_doc['reading_time_en'])}" data-es="{a(es_doc['reading_time_es'])}">{t(es_doc['reading_time_en'])}</span></span>
-          <strong class="tp-rack-title" data-en="{a(es_doc['title_en'])}" data-es="{a(es_doc['title_es'])}">{t(es_doc['title_en'])}</strong>
+          <strong class="tp-rack-title" data-en="{a(head_en)}" data-es="{a(head_es)}">{t(head_en)}</strong>
           <span class="tp-rack-dek" data-en="{a(es_doc['card_dek_en'])}" data-es="{a(es_doc['card_dek_es'])}">{t(es_doc['card_dek_en'])}</span>
         </a>"""
         )
@@ -3312,7 +4305,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     image = f"https://informatico.ai/plates/{pslug}.png"
     crumbs = [
         ("Informatico.ai", B.page_url("", lang)),
-        ("Ensayos entre Escalas" if is_es else "Cross-Scale Essays", B.page_url("essays/", lang)),
+        ("Ensayos entre escalas" if is_es else "Essays across scales", B.page_url("essays/", lang)),
         (essay["code"], canon),
     ]
     ld = B._ld(
@@ -3322,71 +4315,95 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         canon,
         lang,
         image=image,
-        date_published=edate,
+        date_published=first_published(essay),
         date_modified=edate,
         crumbs=crumbs,
     )
     head = B.render_head(full_title, seo_d, path, "article", image, rel_root, rel_res, ld, lang)
 
-    jumps = [("#instrument", "Interactive Observatory", "Observatorio Interactivo")]
+    jumps = [(f"#tp-pg-title-{slug}", "Play", "Jugar"), ("#instrument", "Interactive Observatory", "Observatorio Interactivo")]
     for sec in essay["sections"]:
         jumps.append((f"#{sec['id']}", sec["short_en"], sec["short_es"]))
     jumps.append(("#sources", "Sources", "Fuentes"))
+    series_html = f'        {bi("p", essay["series_en"], essay["series_es"], "tp-essay-series")}\n' if essay.get("series_en") else ""
     jump_html = "\n".join(
         f'      <a class="tp-essay-jump-pill" href="{a(jh)}" data-en="{a(je)}" data-es="{a(js)}">{t(je)}</a>'
         for jh, je, js in jumps
     )
 
     idx = next(i for i, e in enumerate(essays) if e["slug"] == slug)
-    prev_e = essays[(idx - 1) % len(essays)]
-    next_e = essays[(idx + 1) % len(essays)]
+    def near(i: int) -> dict | None:
+        if not 0 <= i < len(essays):
+            return None
+        e = essays[i]
+        img = f'<img class="tp-next-img" src="{rel_res}/plates/{_plate_slug(e)}.png" width="1200" height="630" alt="" loading="lazy" decoding="async">'
+        return {"href": f"../{a(e['slug'])}/", "title_en": e["title_en"], "title_es": e["title_es"],
+                "line_en": e["card_dek_en"], "line_es": e["card_dek_es"], "image": img}
+
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
     aria_jump = "Secciones del ensayo" if is_es else "Sections of this essay"
-    aria_bound = "Límite de investigación no clínica" if is_es else "Non-clinical research boundary"
+    if "boundary_en" in essay:  # an essay's own limits, where the shared notice does not fit its subject
+        aria_bound = "Límites de esta página" if is_es else "Limits of this page"
+        bound_html = (bi("strong", "LIMITS OF THIS PAGE", "LÍMITES DE ESTA PÁGINA") + "\n          "
+                      + bi("span", essay["boundary_en"], essay["boundary_es"]))
+    else:
+        aria_bound = "Límite de investigación no clínica" if is_es else "Non-clinical research boundary"
+        bound_html = ('<strong data-en="NON-CLINICAL RESEARCH &amp; PHYSICS BOUNDARY" data-es="LÍMITE DE INVESTIGACIÓN FÍSICA NO CLÍNICA">'
+                      "NON-CLINICAL RESEARCH &amp; PHYSICS BOUNDARY</strong>\n          "
+                      + bi("span", BOUNDARY_BANNER_EN, BOUNDARY_BANNER_ES))
     aria_essay = "Ensayo" if is_es else "Essay"
     aria_rail = f"Notas al margen de {essay['code']}" if is_es else f"{essay['code']} margin notes"
-    aria_pager = "Navegación de ensayos entre escalas" if is_es else "Cross-Scale Essay navigation"
-    plate_alt = f"Lámina esquemática de {essay['title_es']}" if is_es else f"{essay['title_en']} schematic diagram"
+    plate_alt = essay.get("plate_alt_es" if is_es else "plate_alt_en") or (
+        f"Lámina esquemática de {essay['title_es']}" if is_es else f"{essay['title_en']} schematic diagram"
+    )
 
-    lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
+    plate_credit = ""
+    if essay.get("plate_credit_en"):
+        plate_credit = "\n        " + bi("figcaption", essay["plate_credit_en"], essay["plate_credit_es"], "tp-plate-credit")
+
+    lt_gloss = lt_json = ""
     if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
-        lt_depth = f'      <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
-        lt_poe = f'      <section class="tp-lt-card tp-lt-poe" data-lt-poe="{a(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>\n'
-        lt_gloss = f'      <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
-        lt_checks = f'      <section class="tp-lt-card tp-lt-checks" data-lt-checks="{a(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>\n'
-        lt_worked = f'      <section class="tp-lt-card tp-lt-worked" data-lt-worked="{a(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>\n'
+        if LEARNING_TOOLS_META[slug].get("glossary"):  # a page without its own words gets no list
+            lt_gloss = f'      <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'      <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
+    # The plain headline is the large line and the technical title stays the h1 under it, as on the folios.
+    headline_html = ""
+    if essay.get("headline_en"):
+        headline_html = bi("p", essay["headline_en"], essay["headline_es"], "tp-headline-eyebrow") + "\n        "
+    # An essay with a plain deck shows it under the title; its technical standfirst then opens the specialists' fold.
+    deck_en, deck_es = essay.get("deck_en") or essay["standfirst_en"], essay.get("deck_es") or essay["standfirst_es"]
+    lab_note_html = ""
+    if essay.get("deck_en"):
+        lab_note_html = "          " + bi("p", essay["standfirst_en"], essay["standfirst_es"], "tp-method-subtitle") + "\n"
     return f"""{head}
 <body class="tp-body tp-page-folio tp-page-cross-essay">
-{B.render_masthead(rel_res, "physics", lang)}
-{B.render_contents_dialog(rel_res, catalog, slug, active_pillar="physics")}
+{B.render_masthead(rel_res, essay["pillar"], lang)}
+{B.render_contents_dialog(rel_res, catalog, slug, active_pillar=essay["pillar"])}
   <main id="main" class="tp-shell" tabindex="-1">
     <nav class="tp-breadcrumb-bar" aria-label="{aria_crumb}">
       <ol class="tp-breadcrumb-list">
         <li class="tp-crumb-item"><a class="tp-crumb-link" href="../../">Informatico.ai</a></li>
-        <li class="tp-crumb-item"><a class="tp-crumb-link" href="../" data-en="Cross-Scale Essays" data-es="Ensayos entre Escalas">Cross-Scale Essays</a></li>
+        <li class="tp-crumb-item"><a class="tp-crumb-link" href="../" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a></li>
         <li class="tp-crumb-item" aria-current="page"><span>{t(essay['code'])}</span></li>
       </ol>
     </nav>
     <div id="tp-folio-mount" data-folio-id="{a(essay['code'])}" data-folio-slug="{a(slug)}">
       <section class="tp-hero">
-        <p class="tp-kicker">{bi("span", essay["kicker_en"], essay["kicker_es"])} · {bi("span", essay["reading_time_en"], essay["reading_time_es"])}</p>
-        <h1 class="tp-h1" data-en="{a(essay['title_en'])}" data-es="{a(essay['title_es'])}">{t(essay['title_en'])}</h1>
-        {bi("p", essay["standfirst_en"], essay["standfirst_es"], "tp-standfirst")}
+        <p class="tp-kicker">{bi("span", f"Essay · {essay['code']}", f"Ensayo · {essay['code']}")} · {bi("span", essay["reading_time_en"].split(" · ")[0], essay["reading_time_es"].split(" · ")[0])}</p>
+        {headline_html}<h1 class="tp-h1" data-en="{a(essay['title_en'])}" data-es="{a(essay['title_es'])}">{t(essay['title_en'])}</h1>
+{series_html}        {bi("p", deck_en, deck_es, "tp-standfirst")}
         <div class="tz-dignity-stamp" role="note" aria-label="{aria_bound}">
-          <strong data-en="NON-CLINICAL RESEARCH &amp; PHYSICS BOUNDARY" data-es="LÍMITE DE INVESTIGACIÓN FÍSICA NO CLÍNICA">NON-CLINICAL RESEARCH &amp; PHYSICS BOUNDARY</strong>
-          {bi("span", BOUNDARY_BANNER_EN, BOUNDARY_BANNER_ES)}
+          {bound_html}
         </div>
       </section>
       <figure class="tp-essay-lead-plate">
-        <img src="{rel_res}/plates/{pslug}.png?v={v}" width="1200" height="630" loading="eager" decoding="async" alt="{a(plate_alt)}">
+        <img src="{rel_res}/plates/{pslug}.png?v={v}" width="1200" height="630" loading="eager" decoding="async" alt="{a(plate_alt)}">{plate_credit}
       </figure>
       <nav class="tp-essay-jump-bar" aria-label="{aria_jump}">
 {jump_html}
       </nav>
-{render_predict_box(essay, is_es=is_es)}
-{lt_depth}{lt_poe}      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
         <header class="tp-pg-head">
           <span class="tp-pg-kicker" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
           <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['title_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}</h3>
@@ -3398,21 +4415,21 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if is_es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
         <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
       </section>
-{lt_gloss}{lt_checks}      <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
+{lt_gloss}      <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
         <summary class="tp-deep-lab-summary">
-          <span class="tp-deep-lab-title" data-en="Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders" data-es="Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos">{'Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos' if is_es else 'Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders'}</span>
+          <span class="tp-deep-lab-title" data-en="The full model, for specialists" data-es="El modelo completo, para especialistas">{'El modelo completo, para especialistas' if is_es else 'The full model, for specialists'}</span>
           <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry" data-es="Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría">{'Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría' if is_es else 'For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry'}</span>
         </summary>
         <div class="tp-deep-lab-body">
-{render_instrument(essay, is_es=is_es)}
+{lab_note_html}{render_instrument(essay, is_es=is_es)}
         </div>
       </details>
-{lt_worked}{lt_json}
+{lt_json}
       <section class="tp-folio-layout" aria-label="{aria_essay}">
         <div class="tp-prose">
 {render_sections(essay)}
           {bi("p", essay["ai_line_en"], essay["ai_line_es"], "tg-ai-line")}
-{render_skill_box(essay, is_es=is_es)}
+{render_skill_box(essay, is_es=is_es, rel_res=rel_res)}
 {render_sources(essay)}
         </div>
         <aside class="tp-rail" aria-label="{a(aria_rail)}">
@@ -3420,20 +4437,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         </aside>
       </section>
     </div>
-    <nav class="tp-pager" aria-label="{aria_pager}">
-      <a class="tp-pager-link tp-pager-prev" href="../{a(prev_e['slug'])}/">
-        <span class="tp-pager-dir" data-en="← Companion Essay · {a(prev_e['code'])}" data-es="← Ensayo Compañero · {a(prev_e['code'])}">← Companion Essay · {t(prev_e['code'])}</span>
-        <strong class="tp-pager-title" data-en="{a(prev_e['title_en'])}" data-es="{a(prev_e['title_es'])}">{t(prev_e['title_en'])}</strong>
-      </a>
-      <a class="tp-pager-link tp-pager-next" href="../{a(next_e['slug'])}/">
-        <span class="tp-pager-dir" data-en="Next Essay · {a(next_e['code'])} →" data-es="Siguiente Ensayo · {a(next_e['code'])} →">Next Essay · {t(next_e['code'])} →</span>
-        <strong class="tp-pager-title" data-en="{a(next_e['title_en'])}" data-es="{a(next_e['title_es'])}">{t(next_e['title_en'])}</strong>
-      </a>
-    </nav>
-    <p class="tp-pager-all">
-      <a href="../" data-en="All {len(essays)} Cross-Scale Essays →" data-es="Los {len(essays)} Ensayos entre Escalas →">All {len(essays)} Cross-Scale Essays →</a> ·
-      <a href="../../timegravity/" data-en="Time &amp; Gravity (T.00–T.12) →" data-es="Tiempo y Gravedad (T.00–T.12) →">Time &amp; Gravity (T.00–T.12) →</a>
-    </p>
+{B.next_nav(section_en="the essays", section_es="los ensayos", next_en="Next essay", next_es="Siguiente ensayo", index_href="../", all_en=f"All {len(essays)} essays", all_es=f"Los {len(essays)} ensayos", nxt=near(idx + 1), prev=near(idx - 1))}
 {B.render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>
@@ -3441,6 +4445,33 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
 </body>
 </html>
 """
+
+
+# The seven groups in writing order: first essay, one past the last, and a plain name (EN, ES) that says what the
+# essays in it are about. The hub shows them newest first. The last one is open: a new essay joins it.
+MOVEMENTS = (
+    (0, 3, "Diamonds, labels and clocks", "Diamantes, etiquetas y relojes"),
+    (3, 6, "Frames, horizons and an equation with no time", "Armazones, horizontes y una ecuación sin tiempo"),
+    (6, 9, "Proposed tabletop tests of gravity", "Pruebas de mesa propuestas para la gravedad"),
+    (9, 12, "Filters for ideas, and gates that run one way", "Filtros para ideas y compuertas de un solo sentido"),
+    (12, 15, "Shapes, bottlenecks and waiting times", "Formas, cuellos de botella y tiempos de espera"),
+    (15, 18, "Shaking, waves and how we check our work", "Vibraciones, ondas y cómo comprobamos nuestro trabajo"),
+    (18, None, "Things that snap or crack, and three answers that must never happen",
+     "Cosas que saltan o se agrietan, y tres respuestas que nunca deberían pasar"),
+)
+
+
+# The hub opens on the three stories a reader can hold at once; each clause is that essay's own title, retold.
+HUB_STANDFIRST_EN = (
+    "A cooler that cools less as it grows. A satellite that never sets. Air pressure that rises as you climb. "
+    "Three of these essays each follow one answer that must never happen. The rest show how the same mathematical "
+    "structures connect falling clocks, stone vaults and living pores. The newest are first."
+)
+HUB_STANDFIRST_ES = (
+    "Un enfriador que enfría menos al crecer. Un satélite que nunca se oculta. Una presión del aire que aumenta conforme subes la montaña. "
+    "Tres de estos ensayos siguen, cada uno, una respuesta que nunca debería pasar. Los demás muestran cómo las mismas "
+    "estructuras matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos. Los más nuevos van primero."
+)
 
 
 def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> str:
@@ -3455,137 +4486,64 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     image = "https://informatico.ai/plates/essay01.png"
     crumbs = [
         ("Informatico.ai", B.page_url("", lang)),
-        ("Ensayos entre Escalas" if is_es else "Cross-Scale Essays", canon),
+        ("Ensayos entre escalas" if is_es else "Essays across scales", canon),
     ]
     ld = B._ld("CollectionPage", seo_t.replace(f" | {BRAND}", ""), seo_d, canon, lang, image=image, crumbs=crumbs)
     head = B.render_head(seo_t, seo_d, path, "website", image, rel_root, rel_res, ld, lang)
-    cards_m1 = render_essay_cards(essays[:3], rel_res, is_es=is_es)
-    cards_m2 = render_essay_cards(essays[3:6], rel_res, is_es=is_es)
-    cards_m3 = render_essay_cards(essays[6:9], rel_res, is_es=is_es)
-    cards_m4 = render_essay_cards(essays[9:12], rel_res, is_es=is_es)
-    cards_m5 = render_essay_cards(essays[12:15], rel_res, is_es=is_es)
-    cards_m6 = render_essay_cards(essays[15:18], rel_res, is_es=is_es)
-    cards_m7 = render_essay_cards(essays[18:21], rel_res, is_es=is_es)
+    racks = []
+    for first, stop, head_en, head_es in reversed(MOVEMENTS):
+        members = essays[first:stop]
+        group = newest_first(members)
+        if not group:
+            continue
+        codes = f"{members[0]['code']}–{members[-1]['code']}"
+        racks.append(f"""    <section class="tp-issue-rack" aria-label="{a(head_es if is_es else head_en)}">
+      <div class="tp-section-head">
+        <p class="tp-kicker">{t(codes)}</p>
+        <h2 class="tp-h2" data-en="{a(head_en)}" data-es="{a(head_es)}">{t(head_en)}</h2>
+      </div>
+      <div class="tp-rack-grid">
+{render_essay_cards(group, rel_res, is_es=is_es)}
+      </div>
+    </section>""")
+    racks_html = "\n".join(racks)
+    newest_slug = newest_first(essays)[0]["slug"]
+    n = len(essays)
+    # The three stories that share a series line, each named by its own title and linked from the top of the hub.
+    stories = [e for e in essays if e.get("series_en")]
+    story_links = " · ".join(
+        f'<a class="tp-text-link" href="{a(e["slug"])}/" data-en="{a(essay_headline(e)[0])}" data-es="{a(essay_headline(e)[1])}">{t(essay_headline(e)[0])}</a>'
+        for e in stories)
+    stories_html = (f'      <p class="tp-essay-series"><span data-en="The three stories:" data-es="Las tres historias:">The three stories:</span> {story_links}</p>\n'
+                    if len(stories) == 3 else "")
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
-    aria_rack1 = "Movimiento I: Pisos, Registros y Relojes" if is_es else "Movement I: Floors, Ledgers & Clocks"
-    aria_rack2 = "Movimiento II: Celosías, Horizontes y Operadores Atemporales" if is_es else "Movement II: Frames, Horizons & Timeless Operators"
-    aria_rack3 = "Movimiento III: Horizontes Paralelos, Islas Cuánticas y Fronteras Epistémicas" if is_es else "Movement III: Parallel Horizons, Quantum Islands & Epistemic Boundaries"
-    aria_rack4 = "Movimiento IV · Coda y Corona" if is_es else "Movement IV · Coda & Crown"
-    aria_rack5 = "Movimiento V · Inmersión, Gargantas, Rezago Difusivo y Cribas" if is_es else "Movement V · Embedding, Throats, Diffusive Lag & Sieves"
-    aria_rack6 = "Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia" if is_es else "Movement VI · Damping Paradoxes, Critical Coupling & Resonance"
-    aria_rack7 = "Movimiento VII · Estabilidad No Lineal, Imperfecciones y Chasquido Súbito" if is_es else "Movement VII · Nonlinear Stability, Imperfection Knockdowns & Snap-Through"
-
-    m2_section = ""
-    if essays[3:6]:
-        m2_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack2}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement II · ES.04–ES.06 · Rigidity, Horizons &amp; Coupled Formal Proof" data-es="Movimiento II · ES.04–ES.06 · Rigidez, Horizontes y Prueba Formal Acoplada">Movement II · ES.04–ES.06 · Rigidity, Horizons &amp; Coupled Formal Proof</p>
-        <h2 class="tp-h2" data-en="Frames, Horizons, and One Timeless Operator" data-es="Celosías, Horizontes y un Operador Atemporal">Frames, Horizons, and One Timeless Operator</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m2}
-      </div>
-    </section>"""
-
-    m3_section = ""
-    if essays[6:9]:
-        m3_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack3}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement III · ES.07–ES.09 · Parallel Horizons, Schur Identifiability &amp; Multipartite Clocks" data-es="Movimiento III · ES.07–ES.09 · Horizontes Paralelos, Identificabilidad de Schur y Relojes Multipartitos">Movement III · ES.07–ES.09 · Parallel Horizons, Schur Identifiability &amp; Multipartite Clocks</p>
-        <h2 class="tp-h2" data-en="The Parallel Horizon, Nuisance-Orthogonal Identifiability, and Multipartite Quantum Clocks" data-es="El Horizonte Paralelo, la Identificabilidad Ortogonal y los Relojes Cuánticos Multipartitos">The Parallel Horizon, Nuisance-Orthogonal Identifiability, and Multipartite Quantum Clocks</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m3}
-      </div>
-    </section>"""
-
-    m4_section = ""
-    if essays[9:12]:
-        m4_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack4}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement IV · Coda &amp; Crown · ES.10–ES.12" data-es="Movimiento IV · Coda y Corona · ES.10–ES.12">Movement IV · Coda &amp; Crown · ES.10–ES.12</p>
-        <h2 class="tp-h2" data-en="Signed Biharmonic Sieves, Chiral Locking, and Irreversible Cycle Gates" data-es="Cribas Biarmónicas, Bloqueo Quiral y Compuertas Cíclicas Irreversibles">Signed Biharmonic Sieves, Chiral Locking, and Irreversible Cycle Gates</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m4}
-      </div>
-    </section>"""
-
-    m5_section = ""
-    if essays[12:15]:
-        m5_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack5}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement V · Spatial Geometry, Spanning Throats &amp; Diffusive Lag · ES.13–ES.15" data-es="Movimiento V · Geometría Espacial, Gargantas y Rezago Difusivo · ES.13–ES.15">Movement V · Spatial Geometry, Spanning Throats &amp; Diffusive Lag · ES.13–ES.15</p>
-        <h2 class="tp-h2" data-en="Polyhedral Winding Chambers, Bottleneck Throats, and Diffusive Lag Sieves" data-es="Cámaras de Devanado Poliedral, Gargantas Cuello de Botella y Cribas de Rezago Difusivo">Polyhedral Winding Chambers, Bottleneck Throats, and Diffusive Lag Sieves</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m5}
-      </div>
-    </section>"""
-
-    m6_section = ""
-    if essays[15:18]:
-        m6_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack6}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18" data-es="Movimiento VI · Amortiguamiento, Impedancia y Cine Verificable · ES.16–ES.18">Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18</p>
-        <h2 class="tp-h2" data-en="Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema" data-es="Cruces de Amortiguamiento, Bandas de Bragg y Cine Científico Verificable">Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m6}
-      </div>
-    </section>"""
-
-    m7_section = ""
-    if essays[18:21]:
-        m7_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack7}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through · ES.19" data-es="Movimiento VII · Estabilidad No Lineal, Abatimientos de Koiter y Chasquido · ES.19">Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through · ES.19</p>
-        <h2 class="tp-h2" data-en="Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs" data-es="Esbeltez de Pandeo, Imperfecciones de Koiter y Precipicios de Chasquido">Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m7}
-      </div>
-    </section>"""
 
     return f"""{head}
 <body class="tp-body tp-page-hub">
-{B.render_masthead(rel_res, "physics", lang)}
-{B.render_contents_dialog(rel_res, catalog, active_pillar="physics")}
+{B.render_masthead(rel_res, "essays", lang)}
+{B.render_contents_dialog(rel_res, catalog, active_pillar="essays")}
   <main id="main" class="tp-shell" tabindex="-1">
     <nav class="tp-breadcrumb-bar" aria-label="{aria_crumb}">
       <ol class="tp-breadcrumb-list">
         <li class="tp-crumb-item"><a class="tp-crumb-link" href="../">Informatico.ai</a></li>
-        <li class="tp-crumb-item" aria-current="page"><span data-en="Cross-Scale Essays" data-es="Ensayos entre Escalas">Cross-Scale Essays</span></li>
+        <li class="tp-crumb-item" aria-current="page"><span data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</span></li>
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 19 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 19 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 19 Standalone Essays · Seven Movements &amp; Formal Verification</p>
-      <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Nineteen standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Diecinueve ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado y cribas de pandeo, Koiter y chasquido súbito— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Nineteen standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
+      <p class="tp-kicker" data-en="{n} essays" data-es="{n} ensayos">{n} essays</p>
+      <h1 class="tp-h1" data-en="Essays Across Scales: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Essays Across Scales: Clocks, Stone, and Living Matter</h1>
+      {bi("p", HUB_STANDFIRST_EN, HUB_STANDFIRST_ES, "tp-standfirst")}
       <div class="tp-series-rack-ctas">
-        <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
-        <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
-        <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
-        <a class="tp-cta" href="how-to-trust-this/" data-en="Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →" data-es="Leer ES.18 · Cómo Confiar en Esto (Pruebas, Crio-ME y Cine) →">Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →</a>
-        <a class="tp-cta" href="buckling-imperfection-snap-through-sieve/" data-en="Start Movement VII · ES.19 Buckling &amp; Snap-Through →" data-es="Iniciar Movimiento VII · ES.19 Pandeo y Chasquido →">Start Movement VII · ES.19 Buckling &amp; Snap-Through →</a>
-        <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
+        <a class="tp-cta tp-cta-primary" href="{newest_slug}/" data-en="Start with the newest" data-es="Empieza por lo más nuevo">Start with the newest</a>
+        <a class="tp-cta" href="how-to-trust-this/" data-en="How we check our work" data-es="Cómo comprobamos nuestro trabajo">How we check our work</a>
+        <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity, in 14 steps" data-es="Tiempo y Gravedad, en 14 pasos">Time &amp; Gravity, in 14 steps</a>
       </div>
+{stories_html}    </section>
+{racks_html}
+    <section class="tp-specialists" aria-labelledby="for-specialists">
+      <h2 id="for-specialists" class="tp-h2" data-en="For specialists" data-es="Para especialistas">For specialists</h2>
+      <p data-en="Across the collection, the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="En toda la colección, las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado, cribas de pandeo, Koiter y chasquido súbito, y cribas de fractura de Inglis, escala de Bažant y fatiga de Paris— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, vigas fisuradas, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Across the collection, the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
     </section>
-    <section class="tp-issue-rack" aria-label="{aria_rack1}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement I · ES.01–ES.03 · Thermal Baths, Epistemic Ledgers &amp; Markov Clocks" data-es="Movimiento I · ES.01–ES.03 · Baños Térmicos, Registros Epistémicos y Relojes Markovianos">Movement I · ES.01–ES.03 · Thermal Baths, Epistemic Ledgers &amp; Markov Clocks</p>
-        <h2 class="tp-h2" data-en="Floors, Ledgers, and Dissipative Clocks" data-es="Pisos, Registros y Relojes Disipativos">Floors, Ledgers, and Dissipative Clocks</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m1}
-      </div>
-    </section>{m2_section}{m3_section}{m4_section}{m5_section}{m6_section}{m7_section}
 {B.render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>
@@ -3603,7 +4561,9 @@ def write_essay_pages(catalog: dict | None = None) -> list[Path]:
     generate_essay_plates()
     essays = load_essays()
     catalog = catalog or B.update_catalogs()
+    B.write_contents_index_module(catalog)
     written: list[Path] = []
+    standalone_checkers.write("skills/essays/")
 
     en_hub = RESEARCH / "essays"
     es_hub = RESEARCH / B.ES_PREFIX.strip("/") / "essays"

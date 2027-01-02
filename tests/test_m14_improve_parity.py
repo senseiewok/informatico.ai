@@ -222,6 +222,38 @@ class M14ImproveParityTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, r"M14_CE_TABLE keys drifted"):
             self.v.verify_solvers_js_table(truncated_js, report["all_dimensions"])
 
+    def test_citation_exact_years_and_sidenote_solver_accuracy(self) -> None:
+        cache = json.loads((ROOT / "data" / "folio-citations.cache.json").read_text(encoding="utf-8"))
+        doi_re = re.compile(r"10\.\d{4,9}/[^\s,;\"')\]\\<]+")
+        for src in m14.LONGFORM_DATA["sources"]:
+            m_doi = doi_re.search(src)
+            m_yr = re.search(r"\((\d{4})\)", src)
+            if m_doi and m_yr:
+                doi_key = "doi:" + m_doi.group(0).rstrip(".").lower()
+                self.assertIn(doi_key, cache)
+                self.assertEqual(int(m_yr.group(1)), cache[doi_key]["year"], src)
+
+        for field_val in (m14.LONGFORM_DATA["act4_deepening"], m14.ES_TRANSLATION["act4_deepening_es"]):
+            self.assertNotIn("Li (2024", field_val)
+            self.assertIn("Li (2025", field_val)
+            self.assertIsNone(re.search(r"\b(?:proved|demostró)\b", field_val, re.I))
+
+        sn2_en = m14.FOLIO["sidenote_2"]["body"]
+        sn2_es = m14.ES_TRANSLATION["sidenote_2_es"]["body"]
+        self.assertNotIn("(norm² = 32 in (1/√8) ℤ²⁴)", sn2_en)
+        self.assertNotIn("(norma² = 32 en (1/√8) ℤ²⁴)", sn2_es)
+        self.assertIn("unscaled", sn2_en)
+        self.assertIn("sin escalar", sn2_es)
+        self.assertIn("codeword enumeration", sn2_en)
+        self.assertIn("enumeración directa de palabras", sn2_es)
+
+        self.assertIn("f̂(0) > 0", m14.LONGFORM_DATA["act1_body"])
+        self.assertIn("f̂(0) > 0", m14.ES_TRANSLATION["act1_body_es"])
+
+        self.assertNotIn("radial profile", m14.LONGFORM_DATA["walkthrough"][2])
+        self.assertNotIn("perfil radial", m14.ES_TRANSLATION["walkthrough_es"][2])
+        self.assertIn("beso", m14.ES_TRANSLATION["act1_body_es"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

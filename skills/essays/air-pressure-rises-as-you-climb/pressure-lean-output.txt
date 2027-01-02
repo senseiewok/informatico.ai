@@ -1,0 +1,5 @@
+'PressureWithHeight.same_at_sea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PressureWithHeight.pressure_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PressureWithHeight.coded_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PressureWithHeight.coded_too_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PressureWithHeight.agree_only_at_sea' depends on axioms: [propext, Classical.choice, Quot.sound]

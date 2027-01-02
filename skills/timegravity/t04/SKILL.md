@@ -46,7 +46,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - The visibility curve against height difference for the chosen hold time and clock frequency; a marker at the chosen Δh; two clock faces on the two arms.
 - Knockout: switch gravity off (g → 0) and the curve is flat at 1: without the slope in the rate of time there is no which-path information. Planted defect: a clock that never ticks (ω → 0), also flat at 1, which is why the verifier insists on a zero.
-- Predict before you reveal: the reader guesses how much visibility a 1 m, 1 s optical clock loses.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)
