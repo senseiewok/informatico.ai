@@ -4065,7 +4065,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
     return f"""{head}
 <body class="tp-body tp-page-folio tg-page">
 {B.render_masthead(rel_res, "physics", lang)}
-{B.render_contents_dialog(rel_res, catalog, active_pillar="physics")}
+{B.render_contents_dialog(rel_res, catalog, active_slug=(slug or "t00"), active_pillar="physics")}
   <main id="main" class="tp-shell" tabindex="-1">
 {breadcrumb(rel_res, page)}
 <div id="tp-folio-mount" data-folio-id="{page['code']}" data-folio-slug="{plate_slug(page)}">
@@ -4110,6 +4110,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
 
 def write_pages(catalog: dict | None = None) -> list[Path]:
     catalog = catalog or B.update_catalogs()
+    B.write_contents_index_module(catalog)
     written = []
     standalone_checkers.write("skills/timegravity/")
     for page in PAGES:

@@ -1208,6 +1208,7 @@ PAGE_RENDERERS = {MONOGRAPH_SLUG: render_monograph, LUNAR_SLUG: render_lunar_mon
 def write_pages(catalog: dict | None = None) -> list[Path]:
     if catalog is None:
         catalog = B.update_catalogs()
+    B.write_contents_index_module(catalog)
     res = ROOT / "src"
     es_root = res / B.ES_PREFIX.strip("/")
     written: list[Path] = []

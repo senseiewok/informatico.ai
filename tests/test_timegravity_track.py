@@ -485,11 +485,13 @@ class TimeGravityBatch3Tests(unittest.TestCase):
         mark Physics as the current masthead item and carry Physics in the breadcrumb."""
         pages = list(RESEARCH.rglob("index.html"))
         self.assertGreater(len(pages), 130)
+        idx_txt = (RESEARCH / "modules" / "contents-index.mjs").read_text(encoding="utf-8")
+        self.assertIn('"id":"T.07"', idx_txt, "contents-index.mjs lacks T.07")
         for page in pages:
             txt = page.read_text(encoding="utf-8")
             self.assertNotIn('data-tp-nav="timegravity"', txt, f"{page} still has a Time & Gravity masthead item")
             self.assertRegex(txt, 'aria-label="(Time and Gravity steps|Pasos de Tiempo y Gravedad)"', f"{page} lacks the Contents-dialog series block")
-            self.assertIn("T.07", txt, f"{page} Contents dialog lacks T.07")
+            self.assertIn('data-contents-group="timegravity"', txt, f"{page} Contents dialog lacks timegravity group container")
             after_physics = txt.split('data-pillar="physics"', 1)[1]
             next_col = after_physics.find('class="tp-contents-col"')
             series_at = after_physics.find('class="tp-contents-series"')

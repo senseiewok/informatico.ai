@@ -141,16 +141,23 @@ class BountyBoundaryTests(unittest.TestCase):
             self.assertNotIn("tp-bounty-crucible", main, page)
 
     def test_cover_contents_drawer_may_name_prizes_but_never_a_verdict(self) -> None:
-        """A decision, written down: the site-wide Contents drawer (<dialog id="tp-contents">) lists every essay.
-        Since the plain headlines (magazine pass, phase 3) it shows each essay's headline, and the technical
-        title, which may name a prize and its sum ("$5M XPRIZE Quantum Applications"), stays in the entry's
+        """A decision, written down: the site-wide Contents drawer (<dialog id="tp-contents"> + modules/contents-index.mjs)
+        lists every essay. Since the plain headlines (magazine pass, phase 3) it shows each essay's headline, and the
+        technical title, which may name a prize and its sum ("$5M XPRIZE Quantum Applications"), stays in the entry's
         search text so a reader can still find the essay by it. That is navigation and is allowed, shown or
         searched. What neither may carry is a word that reads as a result: a verdict, a pass, a win or an
         award."""
+        raw_idx = (SRC / "modules" / "contents-index.mjs").read_text(encoding="utf-8")
+        m_idx = re.search(r"export const CONTENTS_INDEX = (\[.*\]);\s*\Z", raw_idx, re.S)
+        self.assertIsNotNone(m_idx, "contents-index.mjs must export CONTENTS_INDEX")
+        idx_rows = json.loads(m_idx.group(1))
+        idx_strings = [s for r in idx_rows for s in (r["id"], r["en"], r["es"])]
+        idx_search = [r["search"] for r in idx_rows]
+
         for page in COVERS:
             html = page.read_text(encoding="utf-8")
-            strings = strings_in(html, "dialog", "tp-contents")
-            search = search_strings_in(html, "dialog", "tp-contents")
+            strings = strings_in(html, "dialog", "tp-contents") + idx_strings
+            search = search_strings_in(html, "dialog", "tp-contents") + idx_search
             self.assertGreater(len(strings), 72, page)
             self.assertGreater(len(search), 72, page)
             named = [s for s in search if re.search(PRIZE_NAME.pattern, s, re.I)]
