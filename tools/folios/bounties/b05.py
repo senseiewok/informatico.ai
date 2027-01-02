@@ -178,14 +178,12 @@ FOLIO = {'slug': 'b05',
              'Cranmer, M. (2023). Interpretable machine learning for science with PySR and '
              'SymbolicRegression.jl. arXiv:2305.01582'],
  'act1_plain_bridge': 'Real fluid sensors are messy. Probes in a river or wind tunnel record speed and pressure many times a second, while wire hum, temperature drift, and vibration add static to every reading. Feed those jittery numbers into an ordinary fit, and the math memorizes the static alongside the flow. You get back a cluttered formula packed with tiny terms that fail on the next test. The core challenge of physics discovery is separating real nature from sensor clutter. Many physical laws rely on only a handful of active effects, such as forward momentum steepening a wave while viscosity smooths its crest. A pruning rule sets every weight whose size falls below a chosen cutoff to zero. What survives is a short equation a person can read and check on paper. The model on this page never takes real measurements; it shows only that pruning step and the score that follows on made-up weights.',
- 'act1_stakes': 'Modern wind tunnels, ocean buoys, and laboratory diagnostics record dense velocity '
-                'and pressure fields far faster than analysts can fit equations by hand. A black-box '
-                'network may interpolate those streams, yet its weights do not state which physical '
-                'operators act on the flow or whether a candidate model obeys conservation structure '
-                'outside the training range. Sparse identification (PySINDy) and evolutionary symbolic '
-                'regression (PySR) aim to return compact equations that researchers may inspect, test '
-                'against symmetries, and check on paper. This page isolates only the simulated '
-                'thresholding and description-length steps on six made-up weights.',
+ 'act1_stakes': 'A black-box fit may interpolate dense velocity and pressure fields without naming '
+                'which physical operators act on the flow or whether a fit obeys conservation '
+                'outside its training window. Sparse identification (PySINDy) and symbolic search '
+                '(PySR) aim to return compact candidate equations that researchers may test against '
+                'symmetries on paper. This page isolates only the simulated thresholding and '
+                'description-length steps on six made-up weights.',
  'act2_analogy': 'Think of an orchardist pruning an apple tree in early spring. The candidate '
                  'mathematical terms are branches competing for space. Only two carry the real fluid '
                  'motion: a steep branch pushing waves forward (nonlinear advection, u·u_x) and a '
@@ -336,28 +334,6 @@ FOLIO = {'slug': 'b05',
                          'roadblock_es': 'Extender la recuperación confiable a cierres '
                                          'turbulentos 3D con verificación formal de simetrías en '
                                          'Lean 4.'}],
- 'toy_model_title_en': 'Try It in Your Head in 20 Seconds: Snipping 4 Fake Noise Terms to Reveal a '
-                       '2-Term Fluid Law',
- 'toy_model_title_es': 'Pruébalo en tu Cabeza en 20 Segundos: Podar 4 Términos Falsos de Ruido '
-                       'para Revelar una Ley de 2 Términos',
- 'toy_model_en': 'Suppose a fluid wave obeys the clean 2-term Burgers law: u_t = −1.00 u·u_x + '
-                 '0.10 u_xx (wave steepening plus viscosity). When a noisy sensor (σ = 0.02) '
-                 'measures the wave, ordinary regression guesses a messy 6-term formula: u_t = '
-                 '+0.004(1) − 0.004(u) + 0.003(u_x) − 0.999(u·u_x) + 0.100(u_xx) + 0.005(u³). Now '
-                 'apply the STLSQ pruning rule with cutoff λ = 0.05: erase every number whose size is smaller '
-                 'than 0.05! Instantly, 0.004, −0.004, 0.003, and 0.005 all drop to exact zero, '
-                 'leaving only −1.00 u·u_x and +0.10 u_xx. Just be careful: if you raise the '
-                 'scissors to λ = 0.10 or above, you snip off the 0.0996 u_xx viscosity '
-                 'term (UNDERFIT)!',
- 'toy_model_es': 'Supón que una onda en un fluido obedece la ley limpia de Burgers de 2 términos: '
-                 'u_t = −1.00 u·u_x + 0.10 u_xx (empinamiento de la ola más viscosidad). Cuando un '
-                 'sensor con ruido (σ = 0.02) mide la ola, una regresión común propone una fórmula '
-                 'sucia de 6 términos: u_t = +0.004(1) − 0.004(u) + 0.003(u_x) − 0.999(u·u_x) + '
-                 '0.100(u_xx) + 0.005(u³). Ahora aplica la tijera STLSQ con umbral λ = 0.05: '
-                 '¡borra todo número cuyo valor absoluto sea menor a 0.05! Al instante, 0.004, −0.004, 0.003 y 0.005 caen '
-                 'a cero exacto, dejando solo −1.00 u·u_x y +0.10 u_xx. Pero cuidado: si subes la '
-                 'tijera a λ = 0.10 o más, ¡cortarás la viscosidad 0.0996 '
-                 'u_xx (SUBAJUSTE)!',
  'act1_dropcap_es': 'Imagina un sensor que mide una ola en un fluido, con un poco de ruido eléctrico en cada lectura. Un ajuste ordinario de esas lecturas devuelve una fórmula de seis términos. Dos son grandes, cercanos a −1.00 y 0.10. Cuatro son diminutos: 0.004, −0.004, 0.003 y 0.005. ¿Cuáles términos son la física y cuáles son solo ruido? Johannes Kepler enfrentó esa decisión a mano cuando buscó la ley más simple detrás de las observaciones de Marte de Tycho Brahe. En 2016, Steven Brunton, Joshua Proctor y J. Nathan Kutz construyeron un método a partir del supuesto de que las ecuaciones de muchos sistemas físicos tienen solo unos cuantos términos importantes. Su programa busca esos pocos términos y lleva el resto a cero. Los seis pesos de esta página se inventaron para el ejemplo; no se tomó ninguna medición.',
  'act1_body_es': 'Los flujos de descubrimiento abierto de EDPs combinan tres bibliotecas externas: '
                  'Dedalus (Burns et al. 2020, DOI 10.1103/PhysRevResearch.2.023068) para '
@@ -373,15 +349,13 @@ FOLIO = {'slug': 'b05',
                  'autocontenido de 6 operadores (N = 200). Con ruido de sensor σ = 0.02 y umbral '
                  'λ = 0.05, el modelo anula los cuatro términos espurios y selecciona u_t = -1.00 '
                  'u·u_x + 0.10 u_xx con valor de modelo L_MDL = -1073.45 nats.',
- 'act1_stakes_es': 'Los túneles de viento, las boyas oceánicas y los diagnósticos de laboratorio '
-                   'registran campos densos de velocidad y presión mucho más rápido de lo que un '
-                   'analista puede ajustar ecuaciones a mano. Una red de caja negra puede '
-                   'interpolar esas series, pero sus pesos no dicen qué operadores físicos actúan '
-                   'sobre el flujo ni si el modelo respeta la conservación fuera del rango de '
-                   'entrenamiento. La identificación dispersa (PySINDy) y la regresión simbólica '
-                   'evolutiva (PySR) buscan devolver ecuaciones compactas que un investigador '
-                   'pueda revisar en papel. Esta página aísla solo los pasos sintéticos de poda y '
-                   'longitud de descripción sobre seis pesos inventados.',
+ 'act1_stakes_es': 'Un ajuste de caja negra puede interpolar campos densos de velocidad y presión '
+                   'sin indicar qué operadores físicos actúan sobre el flujo ni si el ajuste '
+                   'respeta la conservación fuera del rango de entrenamiento. La identificación '
+                   'dispersa (PySINDy) y la búsqueda simbólica (PySR) buscan devolver ecuaciones '
+                   'candidatas compactas que pueden revisarse frente a simetrías en papel. Esta '
+                   'página aísla solo los pasos sintéticos de poda y longitud de descripción '
+                   'sobre seis pesos inventados.',
  'pullquote_es': 'En el modelo de esta página, un corte de 0.05 borra cuatro términos de ruido y conserva los dos reales.',
  'act1_title_es': 'Acto I — Seis términos en un ajuste, dos de ellos reales',
  'act2_intuition_es': 'En presencia de ruido de sensor σ, los mínimos cuadrados ordinarios '

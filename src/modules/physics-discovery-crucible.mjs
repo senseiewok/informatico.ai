@@ -502,12 +502,44 @@ function bindBountyWorkbench(wb) {
         `${activeCount}/6 ops`,
       ];
 
-      // Update B.05 bespoke Domain Panel 1 elements (operator bar baseline y = 236; u_xx = 0.10 spans 40 px to y = 196)
+      // Update B.05 bespoke Domain Panel 1 elements (operator bar baseline y = 236; 400 px per |ξ| unit, capped at 84 px -> y = 152)
+      const lamClamped = Math.min(0.20, Math.max(0.0, p1));
+      const lyRaw = Number((236 - lamClamped * 400).toFixed(2));
       const lamLine = wb.querySelector("[data-bw-b05-lambda]");
       if (lamLine) {
-        const ly = Math.round(236 - Math.min(0.20, p1) * 400);
-        lamLine.setAttribute("y1", String(ly));
-        lamLine.setAttribute("y2", String(ly));
+        lamLine.setAttribute("y1", String(lyRaw));
+        lamLine.setAttribute("y2", String(lyRaw));
+      }
+      for (let k = 0; k < 6; k += 1) {
+        const rawPx = Math.abs(rawWeights[k]) * 400;
+        const kept = Math.abs(stlsqWeights[k]) > 0.0;
+        const isPhysical = k === 3 || k === 4;
+        const clipped = rawPx > 84;
+        const barH = Math.min(84, Number(rawPx.toFixed(2)));
+        const barY = Number((236 - barH).toFixed(2));
+        const barFill = kept
+          ? isPhysical
+            ? "var(--tp-verdigris)"
+            : "var(--tp-minium)"
+          : "var(--tp-rule-strong)";
+        const opBar = wb.querySelector(`[data-bw-b05-op="${k}"]`);
+        if (opBar) {
+          opBar.setAttribute("y", String(barY));
+          opBar.setAttribute("height", String(barH));
+          opBar.setAttribute("fill", barFill);
+          opBar.setAttribute("opacity", kept ? (isPhysical ? "0.95" : "0.92") : "0.55");
+          opBar.setAttribute("data-weight", String(rawWeights[k]));
+          opBar.setAttribute("data-kept", kept ? "true" : "false");
+          opBar.setAttribute("data-clipped", clipped ? "true" : "false");
+        }
+        const opLbl = wb.querySelector(`[data-bw-b05-op-label="${k}"]`);
+        if (opLbl) {
+          opLbl.setAttribute(
+            "fill",
+            kept ? (isPhysical ? "var(--tp-verdigris)" : "var(--tp-minium)") : "var(--tp-graphite)"
+          );
+          opLbl.setAttribute("font-weight", kept ? "700" : "400");
+        }
       }
       const wave = wb.querySelector("[data-bw-b05-wave]");
       if (wave) {
@@ -676,45 +708,13 @@ function bindBountyWorkbench(wb) {
   if (s0) {
     s0.addEventListener("input", () => {
       stopSweep();
-      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
-    if (prevFn && typeof window.removeEventListener === "function") {
-      window.removeEventListener("tp-lang-change", prevFn);
-    }
-    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
-    window.addEventListener("tp-lang-change", evaluateBountyState);
-  }
-  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
-    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
-    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
-    const obs = new MutationObserver(() => evaluateBountyState());
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    BOUNTY_LANG_OBSERVERS.set(wb, obs);
-  }
-
-  evaluateBountyState();
+      evaluateBountyState();
     });
   }
   if (s1) {
     s1.addEventListener("input", () => {
       stopSweep();
-      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
-    if (prevFn && typeof window.removeEventListener === "function") {
-      window.removeEventListener("tp-lang-change", prevFn);
-    }
-    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
-    window.addEventListener("tp-lang-change", evaluateBountyState);
-  }
-  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
-    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
-    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
-    const obs = new MutationObserver(() => evaluateBountyState());
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    BOUNTY_LANG_OBSERVERS.set(wb, obs);
-  }
-
-  evaluateBountyState();
+      evaluateBountyState();
     });
   }
 
@@ -739,29 +739,12 @@ function bindBountyWorkbench(wb) {
           const wave = 0.5 - 0.5 * Math.cos(t * Math.PI * 2.0);
           let v0Now = min0 + (max0 - min0) * (0.25 + 0.65 * wave);
           let v1Now = min1 + (max1 - min1) * wave;
-          if (step0 >= 1) v0Now = Math.round(v0Now / step0) * step0;
-          else v0Now = Math.round(v0Now / step0) * step0;
+          v0Now = Math.round(v0Now / step0) * step0;
           if (step1 >= 1) v1Now = Math.round(v1Now / step1) * step1;
           else v1Now = Number((Math.round(v1Now / step1) * step1).toFixed(4));
           s0.value = String(v0Now);
           s1.value = String(v1Now);
-          if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
-    if (prevFn && typeof window.removeEventListener === "function") {
-      window.removeEventListener("tp-lang-change", prevFn);
-    }
-    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
-    window.addEventListener("tp-lang-change", evaluateBountyState);
-  }
-  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
-    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
-    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
-    const obs = new MutationObserver(() => evaluateBountyState());
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    BOUNTY_LANG_OBSERVERS.set(wb, obs);
-  }
-
-  evaluateBountyState();
+          evaluateBountyState();
           if (t < 1.0) {
             sweepTimer = requestAnimationFrame(tick);
           } else {
@@ -773,23 +756,7 @@ function bindBountyWorkbench(wb) {
             else if (slug === "b04") { s0.value = "2.56"; s1.value = "0.97"; }
             else if (slug === "b05") { s0.value = "0.02"; s1.value = "0.05"; }
             else { s0.value = "64"; s1.value = "0.0"; }
-            if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
-    if (prevFn && typeof window.removeEventListener === "function") {
-      window.removeEventListener("tp-lang-change", prevFn);
-    }
-    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
-    window.addEventListener("tp-lang-change", evaluateBountyState);
-  }
-  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
-    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
-    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
-    const obs = new MutationObserver(() => evaluateBountyState());
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    BOUNTY_LANG_OBSERVERS.set(wb, obs);
-  }
-
-  evaluateBountyState();
+            evaluateBountyState();
           }
         };
         sweepTimer = requestAnimationFrame(tick);
@@ -811,23 +778,7 @@ function bindBountyWorkbench(wb) {
         else if (slug === "b05") { s0.value = "0.02"; s1.value = "0.05"; }
         else { s0.value = "64"; s1.value = "0.0"; }
       }
-      if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-    const prevFn = BOUNTY_LANG_LISTENERS.get(wb);
-    if (prevFn && typeof window.removeEventListener === "function") {
-      window.removeEventListener("tp-lang-change", prevFn);
-    }
-    BOUNTY_LANG_LISTENERS.set(wb, evaluateBountyState);
-    window.addEventListener("tp-lang-change", evaluateBountyState);
-  }
-  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined" && document.documentElement) {
-    const prevObs = BOUNTY_LANG_OBSERVERS.get(wb);
-    if (prevObs && typeof prevObs.disconnect === "function") prevObs.disconnect();
-    const obs = new MutationObserver(() => evaluateBountyState());
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    BOUNTY_LANG_OBSERVERS.set(wb, obs);
-  }
-
-  evaluateBountyState();
+      evaluateBountyState();
     });
   });
 
