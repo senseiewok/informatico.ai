@@ -21,6 +21,14 @@ from tests.test_magazine_cover import page
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 ROUTER_JS = SRC / "modules" / "folio-router.mjs"
+INDEX_MJS = SRC / "modules" / "contents-index.mjs"
+
+
+def _load_contents_index() -> list[dict]:
+    text = INDEX_MJS.read_text(encoding="utf-8")
+    m = re.search(r"export const CONTENTS_INDEX = (\[.*\]);\s*\Z", text, re.S)
+    assert m is not None, "contents-index.mjs must export CONTENTS_INDEX JSON array"
+    return json.loads(m.group(1))
 
 
 class ContentsChooserMarkupTests(unittest.TestCase):
@@ -29,30 +37,37 @@ class ContentsChooserMarkupTests(unittest.TestCase):
         for selector in (".tp-contents-controls", ".tp-contents-lens-btn", ".tp-contents-continue", 'li[data-read="true"]'):
             self.assertIn(selector, css)
 
+        index_rows = _load_contents_index()
+        self.assertGreater(len(index_rows), 80)
+        for row in index_rows:
+            self.assertNotIn("data-item-key", row)
+            self.assertRegex(row["path"], r"^[a-z0-9-]+(?:/[a-z0-9-]+)*/$")
+
         for rel in ("index.html", "es-mx/index.html", "engineering/e07/index.html", "es-mx/math/m11/index.html"):
             dialog = page(rel).by_id("tp-contents")
             self.assertIsNotNone(dialog, rel)
-            # Chooser controls are injected cleanly by folio-router.mjs with zero HTML byte overhead.
+            # Chooser controls and drawer list items hydrate from shared modules/contents-index.mjs with zero HTML bloat.
             self.assertIsNone(dialog.by_id("tp-contents-continue"), rel)
-            items = [
+            groups = [ol for ol in dialog.find_all("ol") if "data-contents-group" in ol.attrs]
+            self.assertGreaterEqual(len(groups), 11, rel)
+            inline_items = [
                 li for li in dialog.find_all("li")
                 if "data-contents-item" in li.attrs or "data-contents-bounty-item" in li.attrs
             ]
-            self.assertGreater(len(items), 80, rel)
-            for li in items:
-                self.assertNotIn("data-item-key", li.attrs, rel)
+            self.assertEqual(inline_items, [], rel)
 
     def test_folio_router_is_csp_safe_and_api_free(self) -> None:
-        js = ROUTER_JS.read_text(encoding="utf-8")
-        code_only = re.sub(r"/\*.*?\*/|//[^\n]*", "", js, flags=re.S)
-        self.assertNotIn(".innerHTML", code_only)
-        self.assertNotIn(".style.", code_only)
-        self.assertNotIn("fetch(", code_only)
-        self.assertNotIn("XMLHttpRequest", code_only)
-        self.assertNotIn("https://", code_only)
-        self.assertNotIn("http://", code_only)
-        for forbidden in ("coming soon", "release date", "publishing date", "world economic forum", "gates foundation"):
-            self.assertNotIn(forbidden, js.lower())
+        for mod_path in (ROUTER_JS, INDEX_MJS):
+            js = mod_path.read_text(encoding="utf-8")
+            code_only = re.sub(r"/\*.*?\*/|//[^\n]*", "", js, flags=re.S)
+            self.assertNotIn(".innerHTML", code_only, mod_path.name)
+            self.assertNotIn(".style.", code_only, mod_path.name)
+            self.assertNotIn("fetch(", code_only, mod_path.name)
+            self.assertNotIn("XMLHttpRequest", code_only, mod_path.name)
+            self.assertNotIn("https://", code_only, mod_path.name)
+            self.assertNotIn("http://", code_only, mod_path.name)
+            for forbidden in ("coming soon", "release date", "publishing date", "world economic forum", "gates foundation"):
+                self.assertNotIn(forbidden, js.lower(), mod_path.name)
 
 
 @unittest.skipIf(shutil.which("node") is None, "Node.js is not installed")
@@ -61,7 +76,8 @@ class ContentsChooserNodeModuleTests(unittest.TestCase):
         router_uri = ROUTER_JS.resolve().as_uri()
         script = f"""
 import assert from "node:assert/strict";
-import {{ normalizeItemKey, lensesForKey, initFolioRouter }} from {json.dumps(router_uri)};
+import {{ normalizeItemKey, lensesForKey, hydrateContentsDialog, initFolioRouter }} from {json.dumps(router_uri)};
+import {{ CONTENTS_INDEX }} from {json.dumps(INDEX_MJS.resolve().as_uri())};
 
 assert.equal(normalizeItemKey("../../engineering/e07/"), "engineering/e07/");
 assert.equal(normalizeItemKey("./es-mx/math/m11/"), "math/m11/");
@@ -284,6 +300,34 @@ dialog.querySelector('[data-clear-reading-memory]').dispatch("click");
 assert.equal(store.size, 0);
 assert.equal(dialog.querySelector("#tp-contents-continue").hidden, true);
 assert.equal(liM11.hidden, false);
+// Verify hydrateContentsDialog populates empty <ol data-contents-group="..."> skeletons at nested /es-mx/ depth.
+const esDocEl = new MockEl("html");
+esDocEl.lang = "es-MX";
+const skelDialog = new MockEl("dialog");
+skelDialog.setAttribute("id", "tp-contents");
+skelDialog.setAttribute("data-active-item", "engineering/e06/");
+const secLink = new MockEl("a");
+secLink.setAttribute("data-contents-section", "engineering");
+secLink.setAttribute("href", "../../engineering/");
+skelDialog.appendChild(secLink);
+for (const g of ["engineering", "architecture", "physics", "math", "eng-specials", "arch-specials", "timegravity", "essays", "space", "bounties", "toolchain", "city-tools"]) {{
+  const ol = new MockEl("ol");
+  ol.setAttribute("data-contents-group", g);
+  skelDialog.appendChild(ol);
+}}
+hydrateContentsDialog(skelDialog, {{
+  documentElement: esDocEl,
+  createElement: (tag) => new MockEl(tag),
+  createTextNode: (txt) => {{ const sp = new MockEl("span"); sp.textContent = txt; return sp; }},
+}}, CONTENTS_INDEX);
+const hydratedItems = skelDialog.querySelectorAll("li[data-contents-item], li[data-contents-bounty-item]");
+assert.ok(hydratedItems.length > 80, "expected >80 hydrated items");
+const activeLinks = skelDialog.querySelectorAll('a[aria-current="page"]');
+assert.equal(activeLinks.length, 1);
+assert.equal(activeLinks[0].getAttribute("href"), "../../engineering/e06/");
+const activeTitle = activeLinks[0].querySelector(".tp-contents-title");
+assert.equal(activeTitle.textContent, activeTitle.getAttribute("data-es"));
+
 console.log("NODE_CHOOSER_OK");
 """
         proc = subprocess.run(

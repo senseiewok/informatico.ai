@@ -579,6 +579,13 @@ class HeadlineSurfaceTests(unittest.TestCase):
                         self.assertTrue(fronts[slug].attrs[key].endswith(" · " + tech.attrs[key]), f"{rel}: {slug}")
             self.assertGreaterEqual(compared, 6, rel)
 
+    @staticmethod
+    def _contents_index() -> list[dict]:
+        raw = (SRC / "modules" / "contents-index.mjs").read_text(encoding="utf-8")
+        m = re.search(r"export const CONTENTS_INDEX = (\[.*\]);\s*\Z", raw, re.S)
+        assert m is not None, "contents-index.mjs must export CONTENTS_INDEX"
+        return json.loads(m.group(1))
+
     def test_contents_drawer_shows_the_headline_and_keeps_the_technical_title_searchable(self) -> None:
         pages = [
             ("index.html", "en"), ("es-mx/index.html", "es"), ("engineering/e07/index.html", "en"),
@@ -586,33 +593,34 @@ class HeadlineSurfaceTests(unittest.TestCase):
             ("timegravity/index.html", "en"), ("es-mx/engineering/golf-gti/index.html", "es"),
             ("essays/index.html", "en"), ("toolchain/ai-loop/index.html", "en"), ("about/index.html", "en"),
         ]
-        for rel, lang in pages:
+        for rel, _lang in pages:
             dialog = page(rel).by_id("tp-contents")
             self.assertIsNotNone(dialog, rel)
-            seen = set()
-            for item in dialog.find_all("li"):
-                link = item.find("a")
-                if link is None or "data-search" not in item.attrs:
-                    continue
-                slug = link.attrs["href"].rstrip("/").rpartition("/")[2]
-                title = item.find("span", "tp-contents-title")
-                if slug not in HEADLINES:
-                    continue
-                seen.add(slug)
-                entry = HEADLINES[slug]
-                self.assertEqual((title.attrs["data-en"], title.attrs["data-es"]), (entry["headline_en"], entry["headline_es"]), f"{rel}: {slug}")
-                self.assertEqual(title.text(), entry[f"headline_{lang}"], f"{rel}: {slug}")
-                search = item.attrs["data-search"]
-                self.assertEqual(search, search.lower(), f"{rel}: {slug}")
-                tech_en, tech_es = self._technical(slug)
-                for needle in (tech_en, tech_es, entry["headline_en"], entry["headline_es"]):
-                    self.assertIn(needle.lower(), search, f"{rel}: {slug}: {needle!r} is not searchable")
-                self.assertIsNotNone(FOLIO_CODE.search(item.find("span", "tp-contents-id").text()), f"{rel}: {slug}")
-            self.assertEqual(sorted(seen), sorted(HEADLINES), rel)
+            groups = {ol.attrs.get("data-contents-group") for ol in dialog.find_all("ol") if "data-contents-group" in ol.attrs}
+            for required_group in (
+                "engineering", "eng-specials", "architecture", "arch-specials", "physics",
+                "timegravity", "math", "essays", "space", "bounties", "toolchain", "city-tools",
+            ):
+                self.assertIn(required_group, groups, f"{rel}: missing group {required_group}")
+
+        seen = set()
+        for row in self._contents_index():
+            slug = row["path"].rstrip("/").rpartition("/")[2]
+            if slug not in HEADLINES:
+                continue
+            seen.add(slug)
+            entry = HEADLINES[slug]
+            self.assertEqual((row["en"], row["es"]), (entry["headline_en"], entry["headline_es"]), slug)
+            search = row["search"]
+            self.assertEqual(search, search.lower(), slug)
+            tech_en, tech_es = self._technical(slug)
+            for needle in (tech_en, tech_es, entry["headline_en"], entry["headline_es"]):
+                self.assertIn(needle.lower(), search, f"{slug}: {needle!r} is not searchable")
+            self.assertIsNotNone(FOLIO_CODE.search(row["id"]), slug)
+        self.assertEqual(sorted(seen), sorted(HEADLINES))
 
     def test_out_of_scope_drawer_titles_are_unchanged(self) -> None:
-        dialog = page("index.html").by_id("tp-contents")
-        titles = {t.attrs["data-en"] for t in dialog.find_all("span", "tp-contents-title")}
+        titles = {row["en"] for row in self._contents_index()}
         for expected in (
             "One Brief, Eight Answers: the Golf GTI", "Wheels at the Corners: MINI to F56 JCW",
             "One Stone Forest, Eight Moves: La Sagrada Família",

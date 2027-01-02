@@ -2549,12 +2549,64 @@ def render_contents_sections(rel_res: str, active_pillar: str = "") -> str:
       </nav>"""
 
 
-def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", active_pillar: str = "") -> str:
-    """Every essay, one click from any page: a native <dialog> with the section list, search, four columns of titles.
+def build_contents_index_entries(catalog: dict) -> list[dict]:
+    """Single source of truth for the site-wide Contents Drawer items across all 12 groups.
 
-    The heading takes the opening focus (autofocus), so a phone does not raise its keyboard over the list;
-    folio-router.mjs moves focus on to the search field where there is a keyboard and a fine pointer."""
-    tg_items = []
+    Emitted once to src/modules/contents-index.mjs and hydrated synchronously by folio-router.mjs,
+    eliminating the 288-HTML-file rebuild/redeploy cascade whenever a single folio headline changes."""
+    entries: list[dict] = []
+    for p_key in ("engineering", "architecture", "physics", "math"):
+        for f in catalog["pillars"].get(p_key, []):
+            slug = f["slug"]
+            es_meta = get_folio_es_meta(slug, f, f["colophon"])
+            title_en = decf_title(f["title"])
+            title_es = decf_title(es_meta["title_es"])
+            head_en, head_es = plain_headline(slug)
+            search = f"{f['folio_id']} {head_en} {head_es} {title_en} {title_es} {EXTRA_SEARCH_WORDS.get(slug, '')}".strip().lower()
+            entries.append({
+                "group": p_key,
+                "kind": "item",
+                "path": f"{p_key}/{slug}/",
+                "slug": slug,
+                "id": f["folio_id"],
+                "en": head_en,
+                "es": head_es,
+                "search": search,
+            })
+
+    entries.extend([
+        {
+            "group": "eng-specials",
+            "kind": "bounty",
+            "path": "engineering/golf-gti/",
+            "slug": "golf-gti",
+            "id": "CC.01",
+            "en": "One Brief, Eight Answers: the Golf GTI",
+            "es": "Un reto, ocho respuestas: el Golf GTI",
+            "search": "cc.01 golf gti one brief eight answers un reto ocho respuestas",
+        },
+        {
+            "group": "eng-specials",
+            "kind": "bounty",
+            "path": "engineering/mini-jcw/",
+            "slug": "mini-jcw",
+            "id": "CC.03",
+            "en": "Wheels at the Corners: MINI to F56 JCW",
+            "es": "Ruedas en las esquinas: del Mini al F56 JCW",
+            "search": "cc.03 mini jcw john cooper works hot chili wheels at the corners ruedas en las esquinas brands hatch",
+        },
+        {
+            "group": "arch-specials",
+            "kind": "bounty",
+            "path": "architecture/sagrada-familia/",
+            "slug": "sagrada-familia",
+            "id": "CC.02",
+            "en": "One Stone Forest, Eight Moves: La Sagrada Família",
+            "es": "Un bosque de piedra, ocho hitos: Sagrada Família",
+            "search": "cc.02 sagrada familia one stone forest eight moves un bosque de piedra ocho hitos",
+        },
+    ])
+
     tg_by_code = {p["code"]: p for p in TIMEGRAVITY_PAGES}
     for m in TIMEGRAVITY_TRACK_MAP:
         tg = tg_by_code.get(m["code"])
@@ -2562,141 +2614,194 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
             continue
         tg_slug = tg["slug"]
         tg_path = "timegravity/" + (f"{tg_slug}/" if tg_slug else "")
-        tg_cur = ' aria-current="page"' if (tg_slug or "t00") == active_slug else ""
-        tg_search = esc(f"{tg['code']} {tg['title_en']} {tg['title_es']}".lower())
-        tg_items.append(
-            f'<li data-contents-bounty-item data-search="{tg_search}"><a href="{_href(rel_res, tg_path)}"{tg_cur}>'
-            f'<span class="tp-contents-id">{esc(tg["code"])}</span> '
-            f'<span class="tp-contents-title" data-en="{esc(tg["title_en"])}" data-es="{esc(tg["title_es"])}">{esc(tg["title_en"])}</span></a></li>'
-        )
-    tg_items_html = "\n            ".join(tg_items)
+        entries.append({
+            "group": "timegravity",
+            "kind": "bounty",
+            "path": tg_path,
+            "slug": tg_slug or "t00",
+            "id": tg["code"],
+            "en": tg["title_en"],
+            "es": tg["title_es"],
+            "search": f"{tg['code']} {tg['title_en']} {tg['title_es']}".lower(),
+        })
+
+    from folios.essays import essay_headline, newest_first  # noqa: E402
+    for es_doc in newest_first():
+        e_slug = es_doc["slug"]
+        e_head_en, e_head_es = essay_headline(es_doc)
+        e_search = f"{es_doc['code']} {es_doc.get('headline_en', '')} {es_doc.get('headline_es', '')} {es_doc['title_en']} {es_doc['title_es']} {es_doc.get('search_words', '')}".strip().lower()
+        entries.append({
+            "group": "essays",
+            "kind": "bounty",
+            "path": f"essays/{e_slug}/",
+            "slug": e_slug,
+            "id": es_doc["code"],
+            "en": e_head_en,
+            "es": e_head_es,
+            "search": e_search,
+        })
+
+    import build_space_section  # noqa: E402
+    for sp in build_space_section.SPACE_FOLIOS:
+        sp_slug = sp["slug"]
+        sp_search = f"{sp['folio_id']} {sp['title']} {sp['title_es']} {sp.get('search_words', '')}".strip().lower()
+        entries.append({
+            "group": "space",
+            "kind": "bounty",
+            "path": f"space/{sp_slug}/",
+            "slug": sp_slug,
+            "id": sp["folio_id"],
+            "en": sp["title"],
+            "es": sp["title_es"],
+            "search": sp_search,
+        })
+
+    for b in BOUNTY_FOLIOS:
+        b_slug = b["slug"]
+        b_head_en, b_head_es = plain_headline(b_slug)
+        b_search = f"{b['folio_id']} {b['bounty_id']} {b_head_en} {b_head_es} {b['title']} {b['title_es']}".lower()
+        entries.append({
+            "group": "bounties",
+            "kind": "bounty",
+            "path": f"bounties/{b_slug}/",
+            "slug": b_slug,
+            "id": f"{b['folio_id']} · {b['bounty_id']}",
+            "en": b_head_en,
+            "es": b_head_es,
+            "search": b_search,
+        })
+
+    for t in TOOLCHAIN_FOLIOS:
+        t_slug = t["slug"]
+        t_head_en, t_head_es = plain_headline(t_slug)
+        t_search = f"{t['folio_id']} {t['tool_id']} {t_head_en} {t_head_es} {t['title']} {t['title_es']}".lower()
+        entries.append({
+            "group": "toolchain",
+            "kind": "bounty",
+            "path": f"toolchain/{t_slug}/",
+            "slug": t_slug,
+            "id": f"{t['folio_id']} · {t['tool_id']}",
+            "en": t_head_en,
+            "es": t_head_es,
+            "search": t_search,
+        })
+
+    for c in CITY_TOOLS:
+        c_slug = c["slug"]
+        c_search = f"{c['tool_id']} {c['question_en']} {c['question_es']}".lower()
+        entries.append({
+            "group": "city-tools",
+            "kind": "bounty",
+            "path": f"toolchain/{c_slug}/",
+            "slug": c_slug,
+            "id": c["tool_id"],
+            "en": c["question_en"],
+            "es": c["question_es"],
+            "search": c_search,
+        })
+
+    return entries
+
+
+def write_contents_index_module(catalog: dict, res_dir: Path | None = None) -> Path:
+    """Write src/modules/contents-index.mjs when its generated content changes."""
+    target_dir = (res_dir if res_dir is not None else (ROOT / "src")) / "modules"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    out_path = target_dir / "contents-index.mjs"
+    entries = build_contents_index_entries(catalog)
+    rows = [json.dumps({k: v for k, v in row.items() if k != "slug"}, ensure_ascii=False, separators=(",", ":")) for row in entries]
+    body = (
+        "// Generated by tools/build_longform_folios.py — shared Contents Drawer index.\n"
+        "export const CONTENTS_INDEX = [\n  "
+        + ",\n  ".join(rows)
+        + "\n];\n"
+    )
+    if not out_path.is_file() or out_path.read_text(encoding="utf-8") != body:
+        out_path.write_text(body, encoding="utf-8", newline="\n")
+    return out_path
+
+
+_ACTIVE_PATH_CACHE: tuple[tuple, dict[str, str]] | None = None
+
+
+def _catalog_slug_fingerprint(catalog: dict) -> tuple:
+    pillars = catalog.get("pillars", {})
+    return tuple(
+        (p_key, tuple(f.get("slug", "") for f in pillars.get(p_key, [])))
+        for p_key in ("engineering", "architecture", "physics", "math")
+    )
+
+
+def _slug_to_contents_path_map(catalog: dict) -> dict[str, str]:
+    global _ACTIVE_PATH_CACHE
+    fp = _catalog_slug_fingerprint(catalog)
+    if _ACTIVE_PATH_CACHE is not None and _ACTIVE_PATH_CACHE[0] == fp:
+        return _ACTIVE_PATH_CACHE[1]
+    mapping: dict[str, str] = {}
+    for row in build_contents_index_entries(catalog):
+        slug = row["slug"]
+        if slug in mapping and mapping[slug] != row["path"]:
+            raise ValueError(f"Duplicate Contents Drawer slug {slug!r}: {mapping[slug]!r} vs {row['path']!r}")
+        mapping[slug] = row["path"]
+    _ACTIVE_PATH_CACHE = (fp, mapping)
+    return mapping
+
+
+def _resolve_active_contents_path(catalog: dict, active_slug: str) -> str:
+    if not active_slug:
+        return ""
+    return _slug_to_contents_path_map(catalog).get(active_slug, "")
+
+
+def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", active_pillar: str = "") -> str:
+    """Every essay, one click from any page: a native <dialog> with the section list, search, four columns of titles.
+
+    The static HTML carries the section nav, search header, and empty <ol data-contents-group="..."> skeletons;
+    folio-router.mjs synchronously hydrates the list items from shared modules/contents-index.mjs so editing one
+    essay's headline updates one module file instead of rewriting all 288 HTML pages.
+    The heading takes the opening focus (autofocus), so a phone does not raise its keyboard over the list;
+    folio-router.mjs moves focus on to the search field where there is a keyboard and a fine pointer."""
     tg_series_html = f"""
           <section class="tp-contents-series" aria-label="Time and Gravity steps" data-aria-en="Time and Gravity steps" data-aria-es="Pasos de Tiempo y Gravedad">
             <h3><a href="{_href(rel_res, 'timegravity/')}" data-en="Series · Time &amp; Gravity · 14 steps (T.00–T.13)" data-es="Serie · Tiempo y Gravedad · 14 pasos (T.00–T.13)">Series · Time &amp; Gravity · 14 steps (T.00–T.13)</a></h3>
-            <ol>
-            {tg_items_html}
-            </ol>
+            <ol data-contents-group="timegravity"></ol>
           </section>"""
     eng_series_html = f"""
           <section class="tp-contents-series" aria-label="Engineering specials" data-aria-en="Engineering specials" data-aria-es="Especiales de ingeniería">
             <h3><a href="{_href(rel_res, 'engineering/#cult-classics-eng')}" data-en="Engineering · Specials" data-es="Ingeniería · Especiales">Engineering · Specials</a></h3>
-            <ol>
-            <li data-contents-bounty-item data-search="cc.01 golf gti one brief eight answers un reto ocho respuestas"><a href="{_href(rel_res, 'engineering/golf-gti/')}"{' aria-current="page"' if active_slug == "golf-gti" else ""}><span class="tp-contents-id">CC.01</span> <span class="tp-contents-title" data-en="One Brief, Eight Answers: the Golf GTI" data-es="Un reto, ocho respuestas: el Golf GTI">One Brief, Eight Answers: the Golf GTI</span></a></li>
-            <li data-contents-bounty-item data-search="cc.03 mini jcw john cooper works hot chili wheels at the corners ruedas en las esquinas brands hatch"><a href="{_href(rel_res, 'engineering/mini-jcw/')}"{' aria-current="page"' if active_slug == "mini-jcw" else ""}><span class="tp-contents-id">CC.03</span> <span class="tp-contents-title" data-en="Wheels at the Corners: MINI to F56 JCW" data-es="Ruedas en las esquinas: del Mini al F56 JCW">Wheels at the Corners: MINI to F56 JCW</span></a></li>
-            </ol>
+            <ol data-contents-group="eng-specials"></ol>
           </section>"""
     arch_series_html = f"""
           <section class="tp-contents-series" aria-label="Architecture specials" data-aria-en="Architecture specials" data-aria-es="Especiales de arquitectura">
             <h3><a href="{_href(rel_res, 'architecture/sagrada-familia/')}" data-en="Architecture · Specials" data-es="Arquitectura · Especiales">Architecture · Specials</a></h3>
-            <ol>
-            <li data-contents-bounty-item data-search="cc.02 sagrada familia one stone forest eight moves un bosque de piedra ocho hitos"><a href="{_href(rel_res, 'architecture/sagrada-familia/')}"{' aria-current="page"' if active_slug == "sagrada-familia" else ""}><span class="tp-contents-id">CC.02</span> <span class="tp-contents-title" data-en="One Stone Forest, Eight Moves: La Sagrada Família" data-es="Un bosque de piedra, ocho hitos: Sagrada Família">One Stone Forest, Eight Moves: La Sagrada Família</span></a></li>
-            </ol>
+            <ol data-contents-group="arch-specials"></ol>
           </section>"""
     cols = []
     for p_key in ("engineering", "architecture", "physics", "math"):
-        items = []
-        for f in catalog["pillars"].get(p_key, []):
-            slug = f["slug"]
-            es_meta = get_folio_es_meta(slug, f, f["colophon"])
-            title_en = decf_title(f["title"])
-            title_es = decf_title(es_meta["title_es"])
-            cur = ' aria-current="page"' if slug == active_slug else ""
-            # The list shows the plain headline; the technical titles stay searchable.
-            head_en, head_es = plain_headline(slug)
-            search = esc(f"{f['folio_id']} {head_en} {head_es} {title_en} {title_es} {EXTRA_SEARCH_WORDS.get(slug, '')}".strip().lower())
-            items.append(
-                f'<li data-contents-item data-search="{search}"><a href="{_href(rel_res, p_key + "/" + slug + "/")}"{cur}>'
-                f'<span class="tp-contents-id">{esc(f["folio_id"])}</span> '
-                f'<span class="tp-contents-title" data-en="{esc(head_en)}" data-es="{esc(head_es)}">{esc(head_en)}</span></a></li>'
-            )
-        items_html = "\n            ".join(items)
         en, es = PILLAR_SHORT_TITLES[p_key], PILLAR_SHORT_TITLES_ES[p_key]
         extra_col = {"engineering": eng_series_html, "architecture": arch_series_html, "physics": tg_series_html}.get(p_key, "")
         cols.append(
             f"""        <section class="tp-contents-col" data-pillar="{p_key}">
           <h3><a href="{_href(rel_res, p_key + "/")}" data-en="{esc(en)}" data-es="{esc(es)}">{esc(en)}</a></h3>
-          <ol>
-            {items_html}
-          </ol>{extra_col}
+          <ol data-contents-group="{p_key}"></ol>{extra_col}
         </section>"""
         )
     cols_html = "\n".join(cols)
-    bounty_items = []
-    for b in BOUNTY_FOLIOS:
-        b_slug = b["slug"]
-        b_cur = ' aria-current="page"' if b_slug == active_slug else ""
-        b_head_en, b_head_es = plain_headline(b_slug)
-        b_search = esc(f"{b['folio_id']} {b['bounty_id']} {b_head_en} {b_head_es} {b['title']} {b['title_es']}".lower())
-        bounty_items.append(
-            f'<li data-contents-bounty-item data-search="{b_search}"><a href="{_href(rel_res, "bounties/" + b_slug + "/")}"{b_cur}>'
-            f'<span class="tp-contents-id">{esc(b["folio_id"])} · {esc(b["bounty_id"])}</span> '
-            f'<span class="tp-contents-title" data-en="{esc(b_head_en)}" data-es="{esc(b_head_es)}">{esc(b_head_en)}</span></a></li>'
-        )
-    bounty_items_html = "\n            ".join(bounty_items)
-    tool_items = []
-    for t in TOOLCHAIN_FOLIOS:
-        t_slug = t["slug"]
-        t_cur = ' aria-current="page"' if t_slug == active_slug else ""
-        t_head_en, t_head_es = plain_headline(t_slug)
-        t_search = esc(f"{t['folio_id']} {t['tool_id']} {t_head_en} {t_head_es} {t['title']} {t['title_es']}".lower())
-        tool_items.append(
-            f'<li data-contents-bounty-item data-search="{t_search}"><a href="{_href(rel_res, "toolchain/" + t_slug + "/")}"{t_cur}>'
-            f'<span class="tp-contents-id">{esc(t["folio_id"])} · {esc(t["tool_id"])}</span> '
-            f'<span class="tp-contents-title" data-en="{esc(t_head_en)}" data-es="{esc(t_head_es)}">{esc(t_head_en)}</span></a></li>'
-        )
-    tool_items_html = "\n            ".join(tool_items)
-    city_items = []
-    for c in CITY_TOOLS:
-        c_slug = c["slug"]
-        c_cur = ' aria-current="page"' if c_slug == active_slug else ""
-        c_search = esc(f"{c['tool_id']} {c['question_en']} {c['question_es']}".lower())
-        city_items.append(
-            f'<li data-contents-bounty-item data-search="{c_search}"><a href="{_href(rel_res, "toolchain/" + c_slug + "/")}"{c_cur}>'
-            f'<span class="tp-contents-id">{esc(c["tool_id"])}</span> '
-            f'<span class="tp-contents-title" data-en="{esc(c["question_en"])}" data-es="{esc(c["question_es"])}">{esc(c["question_en"])}</span></a></li>'
-        )
     city_section_html = ""
-    if city_items:
-        city_items_html = "\n            ".join(city_items)
+    if CITY_TOOLS:
         city_section_html = f"""
       <section class="tp-contents-bounties" aria-label="City tools" data-aria-en="City tools" data-aria-es="Herramientas de ciudad">
         <h3><a href="{_href(rel_res, 'toolchain/')}#tp-city-tools" data-en="{esc(CITY_TOOLS_GROUP_TITLE_EN)}" data-es="{esc(CITY_TOOLS_GROUP_TITLE_ES)}">{esc(CITY_TOOLS_GROUP_TITLE_EN)}</a></h3>
-        <ol>
-            {city_items_html}
-        </ol>
+        <ol data-contents-group="city-tools"></ol>
       </section>"""
-    from folios.essays import essay_headline, newest_first  # noqa: E402
-    essay_items = []
-    for es_doc in newest_first():
-        e_slug = es_doc["slug"]
-        e_head_en, e_head_es = essay_headline(es_doc)
-        e_cur = ' aria-current="page"' if e_slug == active_slug else ""
-        e_search = esc(f"{es_doc['code']} {es_doc.get('headline_en', '')} {es_doc.get('headline_es', '')} {es_doc['title_en']} {es_doc['title_es']} {es_doc.get('search_words', '')}".strip().lower())
-        essay_items.append(
-            f'<li data-contents-bounty-item data-search="{e_search}"><a href="{_href(rel_res, "essays/" + e_slug + "/")}"{e_cur}>'
-            f'<span class="tp-contents-id">{esc(es_doc["code"])}</span> '
-            f'<span class="tp-contents-title" data-en="{esc(e_head_en)}" data-es="{esc(e_head_es)}">{esc(e_head_en)}</span></a></li>'
-        )
-    essay_items_html = "\n            ".join(essay_items)
-    import build_space_section  # noqa: E402
-    space_items = []
-    for sp in build_space_section.SPACE_FOLIOS:
-        sp_slug = sp["slug"]
-        sp_cur = ' aria-current="page"' if sp_slug == active_slug else ""
-        sp_search = esc(f"{sp['folio_id']} {sp['title']} {sp['title_es']} {sp.get('search_words', '')}".strip().lower())
-        space_items.append(
-            f'<li data-contents-bounty-item data-search="{sp_search}"><a href="{_href(rel_res, "space/" + sp_slug + "/")}"{sp_cur}>'
-            f'<span class="tp-contents-id">{esc(sp["folio_id"])}</span> '
-            f'<span class="tp-contents-title" data-en="{esc(sp["title"])}" data-es="{esc(sp["title_es"])}">{esc(sp["title"])}</span></a></li>'
-        )
     space_section_html = f"""
       <section class="tp-contents-bounties" aria-label="Space and Cosmos" data-aria-en="Space and Cosmos" data-aria-es="Espacio y Cosmos">
         <h3><a href="{_href(rel_res, 'space/')}" data-en="Space &amp; Cosmos" data-es="Espacio y Cosmos">Space &amp; Cosmos</a></h3>
-        <ol>
-            {chr(10).join(space_items)}
-        </ol>
+        <ol data-contents-group="space"></ol>
       </section>"""
-    return f"""  <dialog id="tp-contents" class="tp-contents" aria-labelledby="tp-contents-title">
+    active_item = _resolve_active_contents_path(catalog, active_slug)
+    active_attr = f' data-active-item="{esc(active_item)}"' if active_item else ""
+    return f"""  <dialog id="tp-contents" class="tp-contents" aria-labelledby="tp-contents-title"{active_attr}>
     <div class="tp-contents-inner">
       <div class="tp-contents-head">
         <h2 id="tp-contents-title" tabindex="-1" autofocus data-en="Contents" data-es="Contenido">Contents</h2>
@@ -2710,21 +2815,15 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
       </div>
       <section class="tp-contents-bounties" aria-label="Essays across scales" data-aria-en="Essays across scales" data-aria-es="Ensayos entre escalas">
         <h3><a href="{_href(rel_res, 'essays/')}" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a></h3>
-        <ol>
-            {essay_items_html}
-        </ol>
+        <ol data-contents-group="essays"></ol>
       </section>{space_section_html}
       <section class="tp-contents-bounties" aria-label="Bounties: open problems" data-aria-en="Bounties: open problems" data-aria-es="Retos: problemas abiertos">
         <h3><a href="{_href(rel_res, 'bounties/')}" data-en="Bounties: open problems" data-es="Retos: problemas abiertos">Bounties: open problems</a></h3>
-        <ol>
-            {bounty_items_html}
-        </ol>
+        <ol data-contents-group="bounties"></ol>
       </section>
       <section class="tp-contents-bounties" aria-label="Toolbox: 3D files and tools" data-aria-en="Toolbox: 3D files and tools" data-aria-es="Herramientas: archivos 3D">
         <h3><a href="{_href(rel_res, 'toolchain/')}" data-en="Toolbox: 3D files and tools" data-es="Herramientas: archivos 3D">Toolbox: 3D files and tools</a></h3>
-        <ol>
-            {tool_items_html}
-        </ol>
+        <ol data-contents-group="toolchain"></ol>
       </section>{city_section_html}
     </div>
   </dialog>"""
@@ -7974,6 +8073,7 @@ def main() -> None:
 
     res_dir = ROOT / "src"
     es_dir = res_dir / ES_PREFIX.strip("/")
+    write_contents_index_module(catalog, res_dir)
     hub_html = render_hub_index(catalog)
     (res_dir / "index.html").write_text(hub_html, encoding="utf-8", newline="\n")
     es_dir.mkdir(parents=True, exist_ok=True)

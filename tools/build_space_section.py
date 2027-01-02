@@ -1135,6 +1135,7 @@ python -X utf8 skills/space/lunar-base-oxygen-vaults-mobility/verify_space_lunar
 def write_pages(catalog: dict | None = None) -> list[Path]:
     if catalog is None:
         catalog = B.update_catalogs()
+    B.write_contents_index_module(catalog)
     res = ROOT / "src"
     es_root = res / B.ES_PREFIX.strip("/")
     written: list[Path] = []

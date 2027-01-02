@@ -39,7 +39,9 @@ param(
     # The domain named by the server's certificate (the part after the first dot of its name). No default; asked for if not given.
     [string] $ServerCertDomain = $env:DEPLOY_CERT_DOMAIN,
     [switch] $DryRun,
-    [switch] $Force
+    [switch] $Force,
+    # Re-verify every file against the live site over HTTPS/FTPS instead of trusting deploy-manifest.local.json, while still skipping identical live files.
+    [switch] $IgnoreManifest
 )
 
 $ErrorActionPreference = 'Stop'
@@ -184,94 +186,295 @@ function Get-LiveFileUrl([string] $baseSiteUrl, [string] $relPath) {
     return "$baseSiteUrl/$($relPath)"
 }
 
-# Check live site in bounded batches of 20 to skip files that are already identical (unless -Force is set).
-$unchangedCount = 0
-if (-not $Force -and $SiteUrl) {
+$sha256Engine = [System.Security.Cryptography.SHA256]::Create()
+function Get-NormalizedBytesSha256([byte[]] $rawBytes, [bool] $isText) {
+    $normBytes = $rawBytes
+    if ($isText -and $rawBytes.Length -gt 0) {
+        $normStr = [System.Text.Encoding]::UTF8.GetString($rawBytes).Replace("`r`n", "`n")
+        $normBytes = [System.Text.Encoding]::UTF8.GetBytes($normStr)
+    }
+    $hashBytes = $sha256Engine.ComputeHash($normBytes)
+    return ([System.BitConverter]::ToString($hashBytes).Replace('-', '').ToLowerInvariant())
+}
+
+$manifestFile = Join-Path $PSScriptRoot 'deploy-manifest.local.json'
+function Save-DeployManifestAtomic([hashtable] $entriesMap) {
+    if ($DryRun) { return }
+    $orderedFiles = [ordered]@{}
+    foreach ($k in ($entriesMap.Keys | Sort-Object)) {
+        $orderedFiles[$k] = $entriesMap[$k]
+    }
+    $payload = [ordered]@{
+        version   = 1
+        siteUrl   = $SiteUrl.TrimEnd('/')
+        server    = $Server
+        port      = $Port
+        user      = $User
+        remoteDir = $RemoteDir
+        updatedAt = [DateTime]::UtcNow.ToString('o')
+        files     = $orderedFiles
+    }
+    $jsonText = ($payload | ConvertTo-Json -Depth 6) + "`n"
+    # Keep .local.json suffix in the same directory as $manifestFile so .gitignore (*.local.json) and check_upload.py block it even on crash.
+    $tmpPath = Join-Path (Split-Path -Parent $manifestFile) "deploy-manifest.$PID.tmp.local.json"
+    $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
     try {
-        Add-Type -AssemblyName System.Net.Http -ErrorAction SilentlyContinue
-        [System.Net.ServicePointManager]::DefaultConnectionLimit = 24
-        $httpClient = [System.Net.Http.HttpClient]::new()
-        $httpClient.Timeout = [TimeSpan]::FromSeconds(20)
-        $httpClient.DefaultRequestHeaders.CacheControl = [System.Net.Http.Headers.CacheControlHeaderValue]::Parse('no-cache')
-        $httpClient.DefaultRequestHeaders.UserAgent.ParseAdd($DeployUserAgent)
-        $baseSiteUrl = $SiteUrl.TrimEnd('/')
-        $changedFiles = @()
-        Write-Host "Comparing $($files.Count) local files against live site (skipping already-uploaded files)..." -ForegroundColor Cyan
-        for ($i = 0; $i -lt $files.Count; $i += 20) {
-            $end = [Math]::Min($i + 19, $files.Count - 1)
-            $batch = @($files[$i..$end])
-            $probes = @($batch | ForEach-Object {
-                $rel = $_.FullName.Substring($src.Length + 1) -replace '\\', '/'
-                $liveUrl = Get-LiveFileUrl $baseSiteUrl $rel
-                [pscustomobject]@{
-                    File = $_
-                    Rel  = $rel
-                    Url  = $liveUrl
-                    Task = $httpClient.GetByteArrayAsync($liveUrl)
-                }
-            })
-            foreach ($p in $probes) {
-                $localBytes = [System.IO.File]::ReadAllBytes($p.File.FullName)
-                $same = $false
-                for ($try = 1; $try -le 2 -and -not $same; $try++) {
-                    try {
-                        $remoteBytes = if ($try -eq 1) { $p.Task.GetAwaiter().GetResult() } else { $httpClient.GetByteArrayAsync($p.Url).GetAwaiter().GetResult() }
-                        if ($localBytes.Length -eq $remoteBytes.Length) {
-                            $same = [System.Linq.Enumerable]::SequenceEqual([byte[]]$localBytes, [byte[]]$remoteBytes)
-                        }
-                        if (-not $same -and $p.File.Extension.ToLowerInvariant() -in $textExts) {
-                            $locStr = [System.Text.Encoding]::UTF8.GetString($localBytes).Replace("`r`n", "`n")
-                            $remStr = [System.Text.Encoding]::UTF8.GetString($remoteBytes).Replace("`r`n", "`n")
-                            $same = ($locStr -ceq $remStr)
-                        }
-                        break
-                    } catch {
-                        $same = $false
-                    }
-                }
-                if (-not $same -and $p.File.Extension.ToLowerInvariant() -eq '.md') {
-                    # Apache .htaccess blocks .md over HTTP (404/403); verify directly over FTPS so .md files are not re-uploaded every run.
-                    $mdRemote = ConvertTo-UrlPath ((@($RemoteDir, $p.Rel) | Where-Object { $_ }) -join '/')
-                    $tmpMd = [System.IO.Path]::GetTempFileName()
-                    try {
-                        $ftpsMd = Invoke-Curl @('-o', $tmpMd, "$baseUrl/$mdRemote")
-                        if ($ftpsMd.Code -eq 0 -and (Test-Path -LiteralPath $tmpMd)) {
-                            $ftpsBytes = [System.IO.File]::ReadAllBytes($tmpMd)
-                            $same = ($localBytes.Length -eq $ftpsBytes.Length) -and [System.Linq.Enumerable]::SequenceEqual([byte[]]$localBytes, [byte[]]$ftpsBytes)
-                            if (-not $same) {
-                                $locStr = [System.Text.Encoding]::UTF8.GetString($localBytes).Replace("`r`n", "`n")
-                                $remStr = [System.Text.Encoding]::UTF8.GetString($ftpsBytes).Replace("`r`n", "`n")
-                                $same = ($locStr -ceq $remStr)
-                            }
-                        }
-                    } catch {
-                    } finally {
-                        Remove-Item -LiteralPath $tmpMd -Force -ErrorAction SilentlyContinue
-                    }
-                }
-                if ($same) {
-                    $unchangedCount++
-                } else {
-                    $changedFiles += $p.File
-                }
-            }
+        [System.IO.File]::WriteAllText($tmpPath, $jsonText, $utf8NoBom)
+        Move-Item -LiteralPath $tmpPath -Destination $manifestFile -Force
+    } finally {
+        if (Test-Path -LiteralPath $tmpPath) {
+            Remove-Item -LiteralPath $tmpPath -Force -ErrorAction SilentlyContinue
         }
-        $httpClient.Dispose()
-        $files = $changedFiles
-    } catch {
-        # If live HTTP probe fails (e.g. before initial cutover), fall back to uploading all files.
     }
 }
 
-# Prioritize core styles/scripts, root index/404/SEO files, modules, and HTML pages before heavy media/3D artifacts.
+function Read-DeployManifestEntries($loadedObj, [hashtable] $knownLocalHashes) {
+    $parsedEntries = @{}
+    if (-not $loadedObj -or -not $loadedObj.files) { return $parsedEntries }
+    foreach ($prop in $loadedObj.files.PSObject.Properties) {
+        $relKey = [string]$prop.Name
+        $recHash = if ($prop.Value -and $prop.Value.sha256) { ([string]$prop.Value.sha256).ToLowerInvariant() } else { '' }
+        $rawUtc = if ($prop.Value) { $prop.Value.updatedUtc } else { $null }
+        $recTime = if ($rawUtc -is [DateTime]) {
+            $rawUtc.ToUniversalTime().ToString('o')
+        } elseif ($rawUtc -is [DateTimeOffset]) {
+            $rawUtc.UtcDateTime.ToString('o')
+        } elseif ($rawUtc) {
+            [string]$rawUtc
+        } else {
+            ''
+        }
+        if ($knownLocalHashes.ContainsKey($relKey) -and $recHash -cmatch '\A[0-9a-f]{64}\z') {
+            $parsedEntries[$relKey] = [ordered]@{ sha256 = $recHash; updatedUtc = $recTime }
+        }
+    }
+    return $parsedEntries
+}
+
+function Select-UnverifiedCandidateFiles([object[]] $candidateFiles, [string] $srcRoot, [hashtable] $verifiedMap, [hashtable] $localHashes) {
+    return @($candidateFiles | Where-Object {
+        $r = $_.FullName.Substring($srcRoot.Length + 1) -replace '\\', '/'
+        -not ($verifiedMap.ContainsKey($r) -and ($verifiedMap[$r].sha256 -ceq $localHashes[$r]))
+    })
+}
+
+function Get-DeploySortRank([string] $relPath) {
+    if ($relPath -in @('styles.css', 'informatico.css', 'timegravity.css', 'informatico.js')) { return -1 }
+    if ($relPath -match '^modules/') { return 0 }
+    if ($relPath -notmatch '/') { return 1 }
+    if ($relPath -match '\.html$') { return 2 }
+    if ($relPath -match '^(audio|plates)/') { return 4 }
+    return 3
+}
+
+# Compute local normalized SHA-256 hashes once across src/ (<0.4s for 1,143 files) and prune stale manifest paths.
+$localHashByRel = @{}
+$localIsTextByRel = @{}
+foreach ($f in $files) {
+    $rel = $f.FullName.Substring($src.Length + 1) -replace '\\', '/'
+    $isTxt = $f.Extension.ToLowerInvariant() -in $textExts
+    $localIsTextByRel[$rel] = $isTxt
+    $localHashByRel[$rel] = Get-NormalizedBytesSha256 ([System.IO.File]::ReadAllBytes($f.FullName)) $isTxt
+}
+
+$manifestMap = @{}
+$trustedManifestMap = @{}
+if (-not $Force -and -not $IgnoreManifest -and $SiteUrl -and (Test-Path -LiteralPath $manifestFile)) {
+    try {
+        $loadedManifest = Get-Content -Raw -LiteralPath $manifestFile | ConvertFrom-Json
+        $scopeMatches = (
+            $loadedManifest -and
+            $loadedManifest.version -eq 1 -and
+            ([string]$loadedManifest.siteUrl -ceq $SiteUrl.TrimEnd('/')) -and
+            ([string]$loadedManifest.server -ceq $Server) -and
+            ([int]$loadedManifest.port -eq $Port) -and
+            ([string]$loadedManifest.user -ceq $User) -and
+            ([string]$loadedManifest.remoteDir -ceq $RemoteDir) -and
+            $loadedManifest.files
+        )
+        if ($scopeMatches) {
+            $manifestMap = Read-DeployManifestEntries $loadedManifest $localHashByRel
+        }
+    } catch {
+        Write-Warning "deploy-manifest.local.json could not be parsed; rebuilding via live site check."
+        $manifestMap = @{}
+    }
+}
+
+# Validate live canaries before trusting local manifest entries so server rollbacks or manual edits are caught.
+if ($manifestMap.Count -gt 0 -and $SiteUrl) {
+    $canaryCandidates = [System.Collections.Generic.List[string]]::new()
+    foreach ($fixedCanary in @('index.html', 'informatico.css', 'modules/contents-index.mjs', 'modules/folio-router.mjs')) {
+        if ($manifestMap.ContainsKey($fixedCanary) -and -not $canaryCandidates.Contains($fixedCanary)) {
+            $canaryCandidates.Add($fixedCanary)
+        }
+    }
+    $recentTracked = @(
+        $manifestMap.GetEnumerator() |
+        Where-Object { -not $_.Key.EndsWith('.md') } |
+        Sort-Object { $_.Value.updatedUtc } -Descending |
+        Select-Object -First 2
+    )
+    foreach ($rt in $recentTracked) {
+        if (-not $canaryCandidates.Contains($rt.Key)) { $canaryCandidates.Add($rt.Key) }
+    }
+    $canariesOk = ($canaryCandidates.Count -gt 0)
+    if (-not $canariesOk) {
+        Write-Host "Local deploy manifest has no HTTP-verifiable canaries -- running full live verification." -ForegroundColor Yellow
+    } else {
+        try {
+            Add-Type -AssemblyName System.Net.Http -ErrorAction SilentlyContinue
+            $hcCanary = [System.Net.Http.HttpClient]::new()
+            try {
+                $hcCanary.Timeout = [TimeSpan]::FromSeconds(15)
+                $hcCanary.DefaultRequestHeaders.CacheControl = [System.Net.Http.Headers.CacheControlHeaderValue]::Parse('no-cache, no-store')
+                $hcCanary.DefaultRequestHeaders.UserAgent.ParseAdd($DeployUserAgent)
+                $baseSiteUrl = $SiteUrl.TrimEnd('/')
+                $canaryBust = [Guid]::NewGuid().ToString('N')
+                foreach ($cRel in $canaryCandidates) {
+                    try {
+                        $cUrl = Get-LiveFileUrl $baseSiteUrl $cRel
+                        $cBytes = $hcCanary.GetByteArrayAsync("$($cUrl)?nocache=$canaryBust").GetAwaiter().GetResult()
+                        $cLiveHash = Get-NormalizedBytesSha256 $cBytes ([bool]$localIsTextByRel[$cRel])
+                        if ($cLiveHash -cne $manifestMap[$cRel].sha256) {
+                            Write-Host "Live canary '$cRel' differs from local deploy manifest -- running full live verification." -ForegroundColor Yellow
+                            $canariesOk = $false
+                            break
+                        }
+                    } catch {
+                        Write-Host "Live canary '$cRel' check failed ($($_.Exception.Message)) -- running full live verification." -ForegroundColor Yellow
+                        $canariesOk = $false
+                        break
+                    }
+                }
+            } finally {
+                $hcCanary.Dispose()
+            }
+        } catch {
+            Write-Host "Could not initialize HTTP canary client ($($_.Exception.Message)) -- running full live verification." -ForegroundColor Yellow
+            $canariesOk = $false
+        }
+    }
+    if ($canariesOk) {
+        $trustedManifestMap = $manifestMap
+    } else {
+        $manifestMap = @{}
+    }
+}
+
+# Skip files matching verified local manifest immediately (0 HTTP calls), then probe remaining candidates in gentle batches of 8 with ?nocache=.
+$unchangedCount = 0
+$manifestSkippedCount = 0
+$verifiedLiveMap = @{}
+foreach ($kv in $trustedManifestMap.GetEnumerator()) {
+    $verifiedLiveMap[$kv.Key] = $kv.Value
+}
+if (-not $Force -and $SiteUrl) {
+    $filesToProbe = @()
+    foreach ($f in $files) {
+        $rel = $f.FullName.Substring($src.Length + 1) -replace '\\', '/'
+        if ($trustedManifestMap.ContainsKey($rel) -and ($trustedManifestMap[$rel].sha256 -ceq $localHashByRel[$rel])) {
+            $unchangedCount++
+            $manifestSkippedCount++
+        } else {
+            $filesToProbe += $f
+        }
+    }
+    if ($filesToProbe.Count -gt 0) {
+        try {
+            Add-Type -AssemblyName System.Net.Http -ErrorAction SilentlyContinue
+            [System.Net.ServicePointManager]::DefaultConnectionLimit = 16
+            $httpClient = [System.Net.Http.HttpClient]::new()
+            try {
+                $httpClient.Timeout = [TimeSpan]::FromSeconds(30)
+                $httpClient.DefaultRequestHeaders.CacheControl = [System.Net.Http.Headers.CacheControlHeaderValue]::Parse('no-cache, no-store')
+                $httpClient.DefaultRequestHeaders.UserAgent.ParseAdd($DeployUserAgent)
+                $baseSiteUrl = $SiteUrl.TrimEnd('/')
+                $probeBust = [Guid]::NewGuid().ToString('N')
+                $changedFiles = @()
+                Write-Host "Comparing $($filesToProbe.Count) candidate file(s) against live site ($manifestSkippedCount skipped via verified local manifest)..." -ForegroundColor Cyan
+                for ($i = 0; $i -lt $filesToProbe.Count; $i += 8) {
+                    $end = [Math]::Min($i + 7, $filesToProbe.Count - 1)
+                    $batch = @($filesToProbe[$i..$end])
+                    $probes = @($batch | ForEach-Object {
+                        $rel = $_.FullName.Substring($src.Length + 1) -replace '\\', '/'
+                        $liveUrl = Get-LiveFileUrl $baseSiteUrl $rel
+                        $isMd = $_.Extension.ToLowerInvariant() -eq '.md'
+                        [pscustomobject]@{
+                            File = $_
+                            Rel  = $rel
+                            Url  = $liveUrl
+                            IsMd = $isMd
+                            Task = if ($isMd) { $null } else { $httpClient.GetByteArrayAsync("$($liveUrl)?nocache=$probeBust") }
+                        }
+                    })
+                    foreach ($p in $probes) {
+                        $localHash = $localHashByRel[$p.Rel]
+                        $isTxt = [bool]$localIsTextByRel[$p.Rel]
+                        $same = $false
+                        $lastProbeErr = $null
+                        if (-not $p.IsMd) {
+                            for ($try = 1; $try -le 3 -and -not $same; $try++) {
+                                try {
+                                    $retryBust = if ($try -eq 1) { $probeBust } else { [Guid]::NewGuid().ToString('N') }
+                                    $remoteBytes = if ($try -eq 1) { $p.Task.GetAwaiter().GetResult() } else { $httpClient.GetByteArrayAsync("$($p.Url)?nocache=$retryBust").GetAwaiter().GetResult() }
+                                    $remoteHash = Get-NormalizedBytesSha256 $remoteBytes $isTxt
+                                    $same = ($localHash -ceq $remoteHash)
+                                    $lastProbeErr = $null
+                                    break
+                                } catch {
+                                    $lastProbeErr = $_.Exception.Message
+                                    if ($lastProbeErr -match '\b404\b') {
+                                        $lastProbeErr = $null
+                                        break
+                                    }
+                                    if ($try -lt 3) { Start-Sleep -Milliseconds (400 * $try) }
+                                }
+                            }
+                            if (-not $same -and $lastProbeErr) {
+                                Write-Host "  [probe note: live check for $($p.Rel) failed after 3 tries ($lastProbeErr); queuing for FTPS upload]" -ForegroundColor Yellow
+                            }
+                        } else {
+                            # Apache .htaccess blocks .md over HTTP (404/403); verify directly over FTPS when manifest misses.
+                            $mdRemote = ConvertTo-UrlPath ((@($RemoteDir, $p.Rel) | Where-Object { $_ }) -join '/')
+                            $tmpMd = [System.IO.Path]::GetTempFileName()
+                            try {
+                                $ftpsMd = Invoke-Curl @('-o', $tmpMd, "$baseUrl/$mdRemote")
+                                if ($ftpsMd.Code -eq 0 -and (Test-Path -LiteralPath $tmpMd)) {
+                                    $ftpsBytes = [System.IO.File]::ReadAllBytes($tmpMd)
+                                    $same = ($localHash -ceq (Get-NormalizedBytesSha256 $ftpsBytes $true))
+                                }
+                            } catch {
+                            } finally {
+                                Remove-Item -LiteralPath $tmpMd -Force -ErrorAction SilentlyContinue
+                            }
+                        }
+                        if ($same) {
+                            $unchangedCount++
+                            $verifiedLiveMap[$p.Rel] = [ordered]@{ sha256 = $localHash; updatedUtc = [DateTime]::UtcNow.ToString('o') }
+                        } else {
+                            $changedFiles += $p.File
+                        }
+                    }
+                }
+                $files = $changedFiles
+            } finally {
+                $httpClient.Dispose()
+            }
+        } catch {
+            # If live HTTP probe fails mid-run or before initial cutover, keep only hash-matching verified files skipped and queue all remaining candidates.
+            $files = Select-UnverifiedCandidateFiles $filesToProbe $src $verifiedLiveMap $localHashByRel
+            $unchangedCount = $localHashByRel.Count - $files.Count
+        }
+    } else {
+        $files = @()
+    }
+}
+
+# Prioritize core styles/scripts, ES modules (such as contents-index.mjs & folio-router.mjs before HTML pages that import them), root index/404/SEO files, and subpage HTML before heavy media/3D artifacts.
 $files = @($files | Sort-Object @{ Expression = {
     $r = $_.FullName.Substring($src.Length + 1) -replace '\\', '/'
-    if ($r -in @('styles.css', 'informatico.css', 'timegravity.css', 'informatico.js')) { -1 }
-    elseif ($r -notmatch '/') { 0 }
-    elseif ($r -match '^modules/') { 1 }
-    elseif ($r -match '\.html$') { 2 }
-    elseif ($r -match '^(audio|plates)/') { 4 }
-    else { 3 }
+    Get-DeploySortRank $r
 }}, @{ Expression = { $_.FullName } })
 
 ''
@@ -279,10 +482,14 @@ $files = @($files | Sort-Object @{ Expression = {
 "Login folder contains: $(($root | Sort-Object) -join ', ')"
 "Upload target: $remoteLabel"
 if ($unchangedCount -gt 0) {
-    "Already up to date on live site: $unchangedCount file(s) (skipped; pass -Force to re-upload all)."
+    $liveVerifiedNow = $unchangedCount - $manifestSkippedCount
+    "Already up to date on live site: $unchangedCount file(s) ($manifestSkippedCount via local manifest + canary check, $liveVerifiedNow verified live; pass -IgnoreManifest to re-probe all or -Force to re-upload all)."
 }
 ''
 if ($files.Count -eq 0) {
+    if (-not $DryRun -and $verifiedLiveMap.Count -gt 0) {
+        Save-DeployManifestAtomic $verifiedLiveMap
+    }
     'All web files on the live site already match local src/. Nothing to upload.'
     return
 }
@@ -296,6 +503,9 @@ if ($skipped) {
 
 if ($DryRun) { 'Dry run: nothing was uploaded.'; return }
 if ((Read-Host 'Type DEPLOY to upload to the live site') -cne 'DEPLOY') { 'Cancelled; nothing was uploaded.'; return }
+if ($verifiedLiveMap.Count -gt 0) {
+    Save-DeployManifestAtomic $verifiedLiveMap
+}
 
 function Test-LiveFileUploaded($fileInfo, [string] $relPath, [string] $remoteUrlPath = '') {
     $localBytes = [System.IO.File]::ReadAllBytes($fileInfo.FullName)
@@ -387,6 +597,8 @@ foreach ($f in $files) {
         Start-Sleep -Seconds $waitSec
     }
     if (-not $ok) { throw "Upload of $rel failed after $uploaded file(s): $(Get-CurlError $lastRes). Re-run ./deploy/deploy.ps1 to resume from file $($uploaded + 1) (already-uploaded files are skipped automatically)." }
+    $verifiedLiveMap[$rel] = [ordered]@{ sha256 = $localHashByRel[$rel]; updatedUtc = [DateTime]::UtcNow.ToString('o') }
+    Save-DeployManifestAtomic $verifiedLiveMap
     $uploaded++
     "  uploaded $rel"
 }
